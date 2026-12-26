@@ -13,6 +13,8 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 - Design system: [.catalog/design-system.md](.catalog/design-system.md)
 - Tasks: [.catalog/mvp/mvp.md](.catalog/mvp/mvp.md)
 - Issues: [thaifurforo/coral-compass](https://github.com/thaifurforo/coral-compass/issues)
+- Milestone: [MVP](https://github.com/thaifurforo/coral-compass/milestone/1)
+- Quadro: [Coral Compass](https://github.com/users/thaifurforo/projects/4)
 - Configuração do harness: [harness.config.yaml](harness.config.yaml)
 - Skills do harness e demais skills do projeto: [.agents/skills](.agents/skills)
 
