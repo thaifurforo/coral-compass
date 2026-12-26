@@ -27,18 +27,19 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}preview/
+      url: https://thaifurforo.github.io/coral-compass/preview/
     steps:
       - name: Conferir o pull request
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ inputs.pr_number }}
         run: |
           if ! printf '%s' "${PR_NUMBER}" | grep -Eq '^[1-9][0-9]*$'; then
             echo "Informe o número de um pull request."
             exit 1
           fi
-          state="$(gh pr view "${PR_NUMBER}" --json state --jq .state)"
+          state="$(gh pr view "${PR_NUMBER}" --repo "${GITHUB_REPOSITORY}" --json state --jq .state)"
           if [ "${state}" != "OPEN" ]; then
             echo "O pull request ${PR_NUMBER} precisa estar aberto."
             exit 1

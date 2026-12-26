@@ -1,7 +1,15 @@
 import { createBrowserCatalogReader } from '../repository/catalog-store.ts'
 import { loadCatalog } from '../service/catalog-load.ts'
-import type { AppLanguage, CatalogDocument, CatalogLoadError, CatalogReader } from '../types/catalog.ts'
+import type { AppLanguage, CatalogDocument, CatalogLoadError, CatalogReader, GameTerm } from '../types/catalog.ts'
 import type { PersonalStateError, PlayerState } from '../types/player-state.ts'
+import { clearAppSession, rememberAppSession } from './app-session.ts'
+import {
+  displayNameWarningVisible,
+  isAppLanguage,
+  resolveCatalogDisplayNames,
+  resolveTermDisplayName,
+  setLanguage,
+} from './language.ts'
 import {
   emptyPersonalState,
   persistPersonalState,
@@ -15,6 +23,7 @@ export type StartedApp = {
   personalState: PlayerState
   catalogVersion: string
   catalog: CatalogDocument
+  terms: GameTerm[]
   persistenceError: PersonalStateError | null
 }
 
@@ -29,13 +38,24 @@ export type StartAppOptions = PersonalStateRuntimeOptions & {
   catalogReader?: CatalogReader
 }
 
-export { persistPersonalState }
+export {
+  displayNameWarningVisible,
+  isAppLanguage,
+  persistPersonalState,
+  resolveCatalogDisplayNames,
+  resolveTermDisplayName,
+  setLanguage,
+}
+
+export type { AppLanguage, DisplayName, GameTerm } from '../types/catalog.ts'
+export type { PersonalStateError, PlayerState } from '../types/player-state.ts'
 
 export async function startApp(options: StartAppOptions = {}): Promise<StartAppResult> {
   const reader = options.catalogReader ?? createBrowserCatalogReader()
   const loaded = await loadCatalog(reader)
 
   if (!loaded.ok) {
+    clearAppSession()
     return loaded
   }
 
@@ -43,12 +63,19 @@ export async function startApp(options: StartAppOptions = {}): Promise<StartAppR
   const personalState = restored.ok && restored.document ? restored.document : emptyPersonalState()
   const persistenceError = restored.ok ? null : restored.error
 
+  rememberAppSession({
+    catalog: loaded.catalog,
+    language: personalState.language,
+    personalState,
+  })
+
   return {
     ok: true,
     language: personalState.language,
     personalState,
     catalogVersion: loaded.catalog.manifest.catalogVersion,
     catalog: loaded.catalog,
+    terms: loaded.catalog.terms,
     persistenceError,
   }
 }

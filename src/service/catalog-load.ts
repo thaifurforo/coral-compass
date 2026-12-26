@@ -25,6 +25,31 @@ function asString(value: unknown): string | null {
   return typeof value === 'string' && value.trim() !== '' ? value : null
 }
 
+function readIcons(value: unknown): GameIcon[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const icons: GameIcon[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const termId = asString(entry.termId)
+    const iconStatus = entry.iconStatus
+    if (!termId || (iconStatus !== 'informed' && iconStatus !== 'missing')) {
+      return null
+    }
+    icons.push({
+      termId,
+      assetPath: typeof entry.assetPath === 'string' ? entry.assetPath : undefined,
+      iconStatus,
+      sourceId: typeof entry.sourceId === 'string' ? entry.sourceId : undefined,
+    })
+  }
+  return icons
+}
+
 function readItems(value: unknown): CatalogItem[] | null {
   if (!Array.isArray(value)) {
     return null
@@ -37,10 +62,9 @@ function readItems(value: unknown): CatalogItem[] | null {
     }
     const id = asString(entry.id)
     const termId = asString(entry.termId)
-    if (!id || !termId) {
-      return null
-    }
     if (
+      !id ||
+      !termId ||
       typeof entry.sellable !== 'boolean' ||
       typeof entry.hasQuality !== 'boolean' ||
       typeof entry.museumDonatable !== 'boolean'
@@ -78,31 +102,6 @@ function readUtensils(value: unknown): CatalogUtensil[] | null {
   return utensils
 }
 
-function readIcons(value: unknown): GameIcon[] | null {
-  if (!Array.isArray(value)) {
-    return null
-  }
-
-  const icons: GameIcon[] = []
-  for (const entry of value) {
-    if (!isRecord(entry)) {
-      return null
-    }
-    const termId = asString(entry.termId)
-    const iconStatus = entry.iconStatus
-    if (!termId || (iconStatus !== 'informed' && iconStatus !== 'missing')) {
-      return null
-    }
-    icons.push({
-      termId,
-      assetPath: typeof entry.assetPath === 'string' ? entry.assetPath : undefined,
-      iconStatus,
-      sourceId: typeof entry.sourceId === 'string' ? entry.sourceId : undefined,
-    })
-  }
-  return icons
-}
-
 export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadResult> {
   let raw: string
   try {
@@ -136,10 +135,14 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
     return failure('O catálogo está inválido. Os itens não foram inventados.')
   }
 
+  const icons = readIcons(parsed.icons)
+  if (!icons) {
+    return failure('O catálogo está inválido. Os itens não foram inventados.')
+  }
+
   const items = readItems(parsed.items)
   const utensils = readUtensils(parsed.utensils)
-  const icons = readIcons(parsed.icons)
-  if (!items || !utensils || !icons) {
+  if (!items || !utensils) {
     return failure('O catálogo está inválido. Os itens não foram inventados.')
   }
 

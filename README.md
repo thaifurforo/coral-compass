@@ -30,4 +30,4 @@ A cópia de trabalho prevista fica em `F:\Users\thaif\Documents\programacao\cora
 
 O repositório público é [thaifurforo/coral-compass](https://github.com/thaifurforo/coral-compass). Não versionar progresso pessoal do jogo, saves, tokens nem arquivos `.env`.
 
-Para publicar, o GitHub Pages precisa usar **GitHub Actions** como fonte. A pipe manual de teste é o workflow **Publicar preview**.
+Para publicar, o GitHub Pages precisa usar **GitHub Actions** como fonte. A pipe manual de teste é o workflow **Publicar preview**, disparado a partir da branch `main`.

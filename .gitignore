@@ -34,3 +34,6 @@ npm-debug.log*
 Thumbs.db
 __pycache__/
 *.pyc
+
+# Skills e configuração local de agentes
+.agents/
