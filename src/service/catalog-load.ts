@@ -1,14 +1,19 @@
 import { EXPECTED_CATALOG_VERSION } from '../config/app.ts'
 import type {
   CatalogDocument,
+  CatalogIngredientGroup,
+  CatalogIngredientGroupMember,
   CatalogItem,
   CatalogLoadError,
   CatalogReader,
+  CatalogRecipe,
+  CatalogRecipeIngredient,
   CatalogUtensil,
   CropKind,
   GameIcon,
   ItemPrice,
   PlantingFact,
+  RecipeKind,
 } from '../types/catalog.ts'
 
 export type CatalogLoadResult =
@@ -21,6 +26,7 @@ const failure = (message: string): CatalogLoadResult => ({
 })
 
 const CROP_KINDS: CropKind[] = ['land', 'fruit-plant', 'fruit-tree', 'ocean']
+const RECIPE_KINDS: RecipeKind[] = ['cooking', 'crafting']
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -38,6 +44,20 @@ function asNullableNumber(value: unknown): number | null | undefined {
     return value
   }
   return undefined
+}
+
+function asNullableString(value: unknown): string | null | undefined {
+  if (value === null || value === undefined) {
+    return null
+  }
+  if (typeof value === 'string' && value.trim() !== '') {
+    return value
+  }
+  return undefined
+}
+
+function asPositiveInteger(value: unknown): number | null {
+  return typeof value === 'number' && Number.isInteger(value) && value > 0 ? value : null
 }
 
 function asNullableBoolean(value: unknown): boolean | null | undefined {
@@ -199,6 +219,132 @@ function readPlantingFacts(value: unknown): PlantingFact[] | null {
   return facts
 }
 
+function readIngredientGroups(value: unknown): CatalogIngredientGroup[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const groups: CatalogIngredientGroup[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const id = asString(entry.id)
+    const termId = asString(entry.termId)
+    if (!id || !termId) {
+      return null
+    }
+    groups.push({ id, termId })
+  }
+  return groups
+}
+
+function readIngredientGroupMembers(value: unknown): CatalogIngredientGroupMember[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const members: CatalogIngredientGroupMember[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const groupId = asString(entry.groupId)
+    const itemId = asString(entry.itemId)
+    if (!groupId || !itemId) {
+      return null
+    }
+    members.push({ groupId, itemId })
+  }
+  return members
+}
+
+function readRecipes(value: unknown): CatalogRecipe[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const recipes: CatalogRecipe[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const id = asString(entry.id)
+    const termId = asString(entry.termId)
+    const kind = asString(entry.kind)
+    const outputItemId = asString(entry.outputItemId)
+    const outputQuantity = asPositiveInteger(entry.outputQuantity)
+    const utensilId = asNullableString(entry.utensilId)
+    if (
+      !id ||
+      !termId ||
+      !kind ||
+      !RECIPE_KINDS.includes(kind as RecipeKind) ||
+      !outputItemId ||
+      !outputQuantity ||
+      utensilId === undefined
+    ) {
+      return null
+    }
+    if (kind === 'cooking' && !utensilId) {
+      return null
+    }
+    if (kind === 'crafting' && utensilId) {
+      return null
+    }
+    recipes.push({
+      id,
+      termId,
+      kind,
+      utensilId,
+      outputItemId,
+      outputQuantity,
+    })
+  }
+  return recipes
+}
+
+function readRecipeIngredients(value: unknown): CatalogRecipeIngredient[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const ingredients: CatalogRecipeIngredient[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const recipeId = asString(entry.recipeId)
+    const position = asPositiveInteger(entry.position)
+    const quantity = asPositiveInteger(entry.quantity)
+    const itemId = asNullableString(entry.itemId)
+    const groupId = asNullableString(entry.groupId)
+    const alternativeKey = asNullableString(entry.alternativeKey)
+    if (
+      !recipeId ||
+      !position ||
+      !quantity ||
+      itemId === undefined ||
+      groupId === undefined ||
+      alternativeKey === undefined
+    ) {
+      return null
+    }
+    if ((itemId && groupId) || (!itemId && !groupId)) {
+      return null
+    }
+    ingredients.push({
+      recipeId,
+      position,
+      quantity,
+      itemId,
+      groupId,
+      alternativeKey,
+    })
+  }
+  return ingredients
+}
+
 export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadResult> {
   let raw: string
   try {
@@ -241,7 +387,20 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   const utensils = readUtensils(parsed.utensils)
   const itemPrices = readItemPrices(parsed.itemPrices)
   const plantingFacts = readPlantingFacts(parsed.plantingFacts)
-  if (!items || !utensils || !itemPrices || !plantingFacts) {
+  const recipes = readRecipes(parsed.recipes)
+  const recipeIngredients = readRecipeIngredients(parsed.recipeIngredients)
+  const ingredientGroups = readIngredientGroups(parsed.ingredientGroups)
+  const ingredientGroupMembers = readIngredientGroupMembers(parsed.ingredientGroupMembers)
+  if (
+    !items ||
+    !utensils ||
+    !itemPrices ||
+    !plantingFacts ||
+    !recipes ||
+    !recipeIngredients ||
+    !ingredientGroups ||
+    !ingredientGroupMembers
+  ) {
     return failure('O catálogo está inválido. Os itens não foram inventados.')
   }
 
@@ -269,6 +428,10 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       icons,
       itemPrices,
       plantingFacts,
+      recipes,
+      recipeIngredients,
+      ingredientGroups,
+      ingredientGroupMembers,
     },
   }
 }

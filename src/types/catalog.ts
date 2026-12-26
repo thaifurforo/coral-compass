@@ -57,6 +57,36 @@ export type CatalogUtensil = {
   termId: string
 }
 
+export type RecipeKind = 'cooking' | 'crafting'
+
+export type CatalogRecipe = {
+  id: string
+  termId: string
+  kind: RecipeKind | string
+  utensilId: string | null
+  outputItemId: string
+  outputQuantity: number
+}
+
+export type CatalogRecipeIngredient = {
+  recipeId: string
+  position: number
+  quantity: number
+  itemId: string | null
+  groupId: string | null
+  alternativeKey: string | null
+}
+
+export type CatalogIngredientGroup = {
+  id: string
+  termId: string
+}
+
+export type CatalogIngredientGroupMember = {
+  groupId: string
+  itemId: string
+}
+
 export type ItemPrice = {
   itemId: string
   quality: string
@@ -88,6 +118,25 @@ export type CatalogDocument = {
   icons: GameIcon[]
   itemPrices: ItemPrice[]
   plantingFacts: PlantingFact[]
+  recipes: CatalogRecipe[]
+  recipeIngredients: CatalogRecipeIngredient[]
+  ingredientGroups: CatalogIngredientGroup[]
+  ingredientGroupMembers: CatalogIngredientGroupMember[]
+}
+
+export type RecipeReadiness = 'ready' | 'almost' | 'blocked'
+
+export type RecipeSearchHit = {
+  id: string
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+}
+
+export type RecipeSearchStatus = 'idle' | 'no-result' | 'results'
+
+export type RecipeSearchResult = {
+  status: RecipeSearchStatus
+  hits: RecipeSearchHit[]
 }
 
 export type ItemPreference = 'sell' | 'keep'

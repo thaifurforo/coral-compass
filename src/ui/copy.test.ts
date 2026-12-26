@@ -17,3 +17,9 @@ test('os estados da busca acompanham o idioma da interface', () => {
   expect(copy['pt-BR'].searchNoResult).toBe('Nenhum item com esse nome. Tente outro trecho.')
   expect(copy.en.searchNoResult).toBe('No item with that name. Try another snippet.')
 })
+
+test('os estados de receita acompanham o idioma da interface', () => {
+  expect(copy['pt-BR'].recipesNoneReady).toBe('Nenhuma receita pronta com o inventário atual.')
+  expect(copy['pt-BR'].recipesNoResult).toBe('Nenhuma receita com esse nome. Tente outro trecho.')
+  expect(copy.en.recipesNoneReady).toBe('No recipe is ready with the current inventory.')
+})

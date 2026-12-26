@@ -104,6 +104,10 @@ const catalog: CatalogDocument = {
       sourceId: 'wiki-cauliflower',
     },
   ],
+  recipes: [],
+  recipeIngredients: [],
+  ingredientGroups: [],
+  ingredientGroupMembers: [],
   plantingFacts: [
     {
       itemId: 'turnip',

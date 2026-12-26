@@ -17,6 +17,7 @@ import { CalendarScreen } from './CalendarScreen.tsx'
 import { copy } from './copy.ts'
 import { dateSummaryText, type UiLanguage } from './date-summary.ts'
 import { InventoryScreen } from './InventoryScreen.tsx'
+import { RecipesScreen } from './RecipesScreen.tsx'
 import { SearchScreen } from './search-screen.tsx'
 import { TAB_ORDER, tabLabel, type TabId } from './tabs.ts'
 
@@ -320,10 +321,10 @@ export function App() {
         ) : tab === 'busca' ? (
           <SearchScreen language={language} />
         ) : tab === 'receitas' ? (
-          <section className="placeholder-state">
-            <h1>{text.recipesTitle}</h1>
-            <p className="body-text">{text.recipesHint}</p>
-          </section>
+          <RecipesScreen
+            key={`${language}:${JSON.stringify(started.personalState.inventory)}:${started.personalState.ownedUtensils.join(',')}`}
+            language={language}
+          />
         ) : tab === 'inventario' ? (
           <InventoryScreen
             started={started}
