@@ -3,6 +3,7 @@ import { publicAssetUrl } from '../runtime/public-assets.ts'
 import { startApp, type StartAppResult } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import { dateSummaryText, type UiLanguage } from './date-summary.ts'
+import { SearchScreen } from './search-screen.tsx'
 import { TAB_ORDER, tabLabel, type TabId } from './tabs.ts'
 
 function TabIcon({ id }: { id: TabId }) {
@@ -39,28 +40,6 @@ function TabIcon({ id }: { id: TabId }) {
       <rect x="4" y="6" width="16" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
       <path d="M8 4v4M16 4v4M4 10h16" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
-  )
-}
-
-function SearchChromeIcon() {
-  return (
-    <svg className="screen-icon" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
-      <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" strokeWidth="2" />
-    </svg>
-  )
-}
-
-function EmptyIllustration() {
-  return (
-    <div className="empty-illustration" aria-hidden="true">
-      <svg viewBox="0 0 180 72" width="180" height="72">
-        <circle cx="142" cy="18" r="8" fill="#fdf4e2" />
-        <path d="M78 48 88 22l10 26z" fill="#3e7976" />
-        <ellipse cx="70" cy="52" rx="16" ry="8" fill="#6be0da" />
-        <ellipse cx="108" cy="54" rx="14" ry="7" fill="#fb6c78" />
-      </svg>
-    </div>
   )
 }
 
@@ -176,24 +155,7 @@ export function App() {
             <p className="alert">{started.error.message}</p>
           </section>
         ) : tab === 'busca' ? (
-          <section>
-            <div className="screen-heading">
-              <SearchChromeIcon />
-              <div>
-                <h1>{text.searchTitle}</h1>
-                <p className="hint">{text.searchHint}</p>
-                <p className="support">{text.iconHint}</p>
-              </div>
-            </div>
-            <div className="field search-field">
-              <label htmlFor="item-name">{text.itemName}</label>
-              <input id="item-name" type="text" autoComplete="off" />
-            </div>
-            <div className="empty-state">
-              <EmptyIllustration />
-              <p className="body-text">{text.searchEmpty}</p>
-            </div>
-          </section>
+          <SearchScreen language={language} />
         ) : tab === 'receitas' ? (
           <section className="placeholder-state">
             <h1>{text.recipesTitle}</h1>

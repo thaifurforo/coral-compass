@@ -1,0 +1,135 @@
+import { mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { expect, test } from 'vitest'
+import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
+import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
+import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
+import type { PlayerState } from '../types/player-state.ts'
+import { persistPersonalState, startApp } from './start-app.ts'
+import { searchItems } from './search-items.ts'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const seedRoot = join(here, '..', '..', 'catalog')
+
+async function startSeed(personalState?: PlayerState) {
+  const storage = createMemoryPersonalStorage()
+  if (personalState) {
+    expect(persistPersonalState(personalState, { personalStorage: storage })).toEqual({ ok: true })
+  }
+
+  const started = await startApp({
+    catalogReader: createFileCatalogReader(seedRoot),
+    personalStorage: storage,
+  })
+  expect(started.ok).toBe(true)
+  return started
+}
+
+test('o semente encontra Turnip pelo nome em inglês', async () => {
+  await startSeed()
+
+  const result = searchItems({ query: 'Turnip', language: 'pt-BR' })
+
+  expect(result.status).toBe('results')
+  expect(result.hits.map((hit) => hit.id)).toEqual(['turnip'])
+  expect(result.hits[0]?.displayName.text).toBe('Turnip')
+  expect(result.hits[0]?.displayName.ptBrConfirmed).toBe(false)
+  expect(result.hits[0]?.icon).toEqual({
+    status: 'informed',
+    path: '/catalog/icons/turnip.png',
+  })
+})
+
+test('o semente encontra Turnip por trecho, sem diferenciar maiúsculas', async () => {
+  await startSeed()
+
+  const result = searchItems({ query: 'turn', language: 'en' })
+
+  expect(result.hits.map((hit) => hit.id)).toEqual(['turnip'])
+})
+
+test('nome em pt-BR ainda não confirmado no semente não encontra Turnip', async () => {
+  await startSeed()
+
+  const result = searchItems({ query: 'Nabo', language: 'pt-BR' })
+
+  expect(result.status).toBe('no-result')
+  expect(result.hits).toEqual([])
+})
+
+test('busca sem resultado não devolve outro item do semente', async () => {
+  await startSeed()
+
+  const result = searchItems({ query: 'xyzzy', language: 'pt-BR' })
+
+  expect(result.status).toBe('no-result')
+  expect(result.hits).toEqual([])
+})
+
+test('a busca com uma letra permanece no estado vazio', async () => {
+  await startSeed()
+
+  const result = searchItems({ query: 'T', language: 'pt-BR' })
+
+  expect(result.status).toBe('idle')
+  expect(result.hits).toEqual([])
+})
+
+test('a preferência gravada aparece no resultado da busca', async () => {
+  await startSeed({
+    schemaVersion: PERSONAL_SCHEMA_VERSION,
+    language: 'pt-BR',
+    day: null,
+    season: null,
+    year: null,
+    townRank: null,
+    greenhouseUnlocked: false,
+    oceanFarmUnlocked: false,
+    inventory: {},
+    ownedUtensils: [],
+    museumMarks: {},
+    offeringMarks: {},
+    preferences: { turnip: 'sell' },
+  })
+
+  const result = searchItems({ query: 'Turnip', language: 'pt-BR' })
+
+  expect(result.hits[0]?.preference).toBe('sell')
+})
+
+test('a marca de museu do semente aparece no item doável', async () => {
+  await startSeed({
+    schemaVersion: PERSONAL_SCHEMA_VERSION,
+    language: 'en',
+    day: null,
+    season: null,
+    year: null,
+    townRank: null,
+    greenhouseUnlocked: false,
+    oceanFarmUnlocked: false,
+    inventory: {},
+    ownedUtensils: [],
+    museumMarks: { shrimp: true },
+    offeringMarks: {},
+    preferences: {},
+  })
+
+  const result = searchItems({ query: 'Shrimp', language: 'en' })
+
+  expect(result.hits[0]?.museum).toEqual({ donated: true })
+})
+
+test('sem catálogo carregado a busca não inventa item', async () => {
+  const catalogRoot = mkdtempSync(join(tmpdir(), 'coral-search-missing-'))
+  const started = await startApp({
+    catalogReader: createFileCatalogReader(catalogRoot),
+  })
+
+  expect(started.ok).toBe(false)
+
+  const result = searchItems({ query: 'Turnip', language: 'pt-BR' })
+
+  expect(result.hits).toEqual([])
+})
