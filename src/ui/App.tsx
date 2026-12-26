@@ -151,6 +151,11 @@ export function App() {
       </nav>
 
       <main className="content">
+        {started?.ok && started.persistenceError ? (
+          <section className="status-state">
+            <p className="alert">{started.persistenceError.message}</p>
+          </section>
+        ) : null}
         {!started ? (
           <section className="status-state">
             <p className="body-text">{text.catalogLoading}</p>

@@ -9,3 +9,5 @@ export const CATALOG_JSON_FILE = 'catalog.json'
 export const CATALOG_PUBLIC_BASE = '/catalog'
 
 export const PERSONAL_SCHEMA_VERSION = 1
+
+export const PERSONAL_STORAGE_KEY = 'coral-compass.player-state'
