@@ -1,0 +1,106 @@
+import { EXPECTED_CATALOG_VERSION } from '../config/app.ts'
+import type { CatalogDocument, CatalogLoadError, CatalogReader, GameIcon } from '../types/catalog.ts'
+
+export type CatalogLoadResult =
+  | { ok: true; catalog: CatalogDocument }
+  | { ok: false; error: CatalogLoadError }
+
+const failure = (message: string): CatalogLoadResult => ({
+  ok: false,
+  error: { message, items: [] },
+})
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
+}
+
+function asString(value: unknown): string | null {
+  return typeof value === 'string' && value.trim() !== '' ? value : null
+}
+
+function readIcons(value: unknown): GameIcon[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const icons: GameIcon[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const termId = asString(entry.termId)
+    const iconStatus = entry.iconStatus
+    if (!termId || (iconStatus !== 'informed' && iconStatus !== 'missing')) {
+      return null
+    }
+    icons.push({
+      termId,
+      assetPath: typeof entry.assetPath === 'string' ? entry.assetPath : undefined,
+      iconStatus,
+      sourceId: typeof entry.sourceId === 'string' ? entry.sourceId : undefined,
+    })
+  }
+  return icons
+}
+
+export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadResult> {
+  let raw: string
+  try {
+    raw = await reader.readCatalogText()
+  } catch {
+    return failure('Não foi possível carregar o catálogo. Os itens não foram inventados.')
+  }
+
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(raw)
+  } catch {
+    return failure('O catálogo está inválido. Os itens não foram inventados.')
+  }
+
+  if (!isRecord(parsed) || !isRecord(parsed.manifest)) {
+    return failure('O catálogo está inválido. Os itens não foram inventados.')
+  }
+
+  const catalogVersion = asString(parsed.manifest.catalogVersion)
+  const generatedAt = asString(parsed.manifest.generatedAt)
+  if (!catalogVersion || !generatedAt) {
+    return failure('O catálogo está inválido. Os itens não foram inventados.')
+  }
+
+  if (catalogVersion !== EXPECTED_CATALOG_VERSION) {
+    return failure('A versão do catálogo não é a esperada. Os itens não foram inventados.')
+  }
+
+  if (!Array.isArray(parsed.sources) || !Array.isArray(parsed.terms)) {
+    return failure('O catálogo está inválido. Os itens não foram inventados.')
+  }
+
+  const icons = readIcons(parsed.icons)
+  if (!icons) {
+    return failure('O catálogo está inválido. Os itens não foram inventados.')
+  }
+
+  for (const icon of icons) {
+    if (icon.iconStatus !== 'informed') {
+      continue
+    }
+    if (!icon.assetPath || !(await reader.iconFileExists(icon.assetPath))) {
+      return failure('O catálogo está inválido porque falta um arquivo de ícone. Os itens não foram inventados.')
+    }
+  }
+
+  return {
+    ok: true,
+    catalog: {
+      manifest: {
+        catalogVersion,
+        generatedAt,
+        notes: typeof parsed.manifest.notes === 'string' ? parsed.manifest.notes : undefined,
+      },
+      sources: parsed.sources as CatalogDocument['sources'],
+      terms: parsed.terms as CatalogDocument['terms'],
+      icons,
+    },
+  }
+}

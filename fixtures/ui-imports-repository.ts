@@ -1,3 +1,3 @@
-import { readCatalogVersion } from '../src/repository/catalog-store.ts'
+import { createBrowserCatalogReader } from '../src/repository/catalog-store.ts'
 
-export const leakedVersion = readCatalogVersion
+export const leakedReader = createBrowserCatalogReader
