@@ -16,6 +16,27 @@ test('o semente publicado tem versão, termos obrigatórios, fonte e arquivo de 
   assert.deepEqual(errors, [])
 })
 
+test('os fatos do semente apontam para coralisland.wiki', () => {
+  const catalog = loadCatalog(catalogPath)
+  const sources = new Map(catalog.sources.map((source) => [source.id, source]))
+  const requiredIds = [
+    ...catalog.terms.map((term) => term.sourceId),
+    ...catalog.itemPrices.map((price) => price.sourceId),
+    ...catalog.plantingFacts.map((fact) => fact.sourceId),
+    ...catalog.icons.map((icon) => icon.sourceId),
+    ...catalog.fieldTraces.map((trace) => trace.sourceId),
+  ]
+  for (const sourceId of requiredIds) {
+    const source = sources.get(sourceId)
+    assert.equal(Boolean(source), true, `fonte ausente: ${sourceId}`)
+    assert.equal(
+      source.url.startsWith('https://coralisland.wiki/'),
+      true,
+      `fonte ${sourceId} precisa vir de coralisland.wiki`,
+    )
+  }
+})
+
 test('falha quando o manifesto não tem versão', () => {
   const catalog = loadCatalog(catalogPath)
   catalog.manifest.catalogVersion = ''
