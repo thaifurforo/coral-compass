@@ -1,6 +1,6 @@
 # Coral Compass — Solução técnica do MVP
 
-Tracking: `project_tracking.tool: local`. A solução técnica vive neste arquivo e nos documentos abaixo. Não há issue externa.
+Tracking: `project_tracking.tool: github`. A solução técnica vive neste arquivo e nos documentos abaixo. A issue correspondente é [#4](https://github.com/thaifurforo/coral-compass/issues/4).
 
 ## Documentos
 

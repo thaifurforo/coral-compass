@@ -12,6 +12,7 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 - Interface: [.catalog/interface.md](.catalog/interface.md)
 - Design system: [.catalog/design-system.md](.catalog/design-system.md)
 - Tasks: [.catalog/mvp/mvp.md](.catalog/mvp/mvp.md)
+- Issues: [thaifurforo/coral-compass](https://github.com/thaifurforo/coral-compass/issues)
 - Configuração do harness: [harness.config.yaml](harness.config.yaml)
 - Skills do harness e demais skills do projeto: [.agents/skills](.agents/skills)
 
@@ -33,7 +34,7 @@ O aplicativo oferece pt-BR e inglês, com padrão pt-BR. Todo nome do jogo em pt
 
 ## Repositório público
 
-O repositório pretendido é público: `thaifurforo/coral-compass`.
+O repositório público é `thaifurforo/coral-compass`.
 
 Não commitar, colar em issue, pull request, log ou documentação:
 

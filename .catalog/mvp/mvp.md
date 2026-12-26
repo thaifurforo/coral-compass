@@ -8,7 +8,35 @@ Arquitetura: [.catalog/architecture.md](../architecture.md)
 Interface: [.catalog/interface.md](../interface.md)
 Solução técnica: [.catalog/tech-solution.md](../tech-solution.md)
 
-Tracking: `project_tracking.tool: local`. Release: `none`. Não há changelog de release nesta etapa.
+Tracking: `project_tracking.tool: github`, repositório `thaifurforo/coral-compass`. Release: `none`. Não há changelog de release nesta etapa.
+
+O quadro GitHub Project da conta pessoal não pôde ser criado por esta integração. As issues abaixo são o registro das stories e das tasks. O markdown continua como texto de especificação.
+
+| Item | Issue |
+|---|---|
+| PRD | [#3](https://github.com/thaifurforo/coral-compass/issues/3) |
+| Arquitetura e solução técnica | [#4](https://github.com/thaifurforo/coral-compass/issues/4) |
+| US-01 | [#5](https://github.com/thaifurforo/coral-compass/issues/5) |
+| US-02 | [#6](https://github.com/thaifurforo/coral-compass/issues/6) |
+| US-03 | [#7](https://github.com/thaifurforo/coral-compass/issues/7) |
+| US-04 | [#8](https://github.com/thaifurforo/coral-compass/issues/8) |
+| US-05 | [#9](https://github.com/thaifurforo/coral-compass/issues/9) |
+| US-06 | [#10](https://github.com/thaifurforo/coral-compass/issues/10) |
+| T-01 | [#11](https://github.com/thaifurforo/coral-compass/issues/11) |
+| T-02 | [#12](https://github.com/thaifurforo/coral-compass/issues/12) |
+| T-03 | [#13](https://github.com/thaifurforo/coral-compass/issues/13) |
+| T-04 | [#14](https://github.com/thaifurforo/coral-compass/issues/14) |
+| T-05 | [#15](https://github.com/thaifurforo/coral-compass/issues/15) |
+| T-06 | [#16](https://github.com/thaifurforo/coral-compass/issues/16) |
+| T-07 | [#17](https://github.com/thaifurforo/coral-compass/issues/17) |
+| T-08 | [#18](https://github.com/thaifurforo/coral-compass/issues/18) |
+| T-09 | [#19](https://github.com/thaifurforo/coral-compass/issues/19) |
+| T-10 | [#20](https://github.com/thaifurforo/coral-compass/issues/20) |
+| T-11 | [#21](https://github.com/thaifurforo/coral-compass/issues/21) |
+| T-12 | [#22](https://github.com/thaifurforo/coral-compass/issues/22) |
+| T-13 | [#23](https://github.com/thaifurforo/coral-compass/issues/23) |
+| T-14 | [#24](https://github.com/thaifurforo/coral-compass/issues/24) |
+| T-15 | [#25](https://github.com/thaifurforo/coral-compass/issues/25) |
 
 ## Decisões deste breakdown
 

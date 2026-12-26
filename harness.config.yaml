@@ -6,8 +6,11 @@ project:
   name: Coral Compass
 
 project_tracking:
-  tool: local
-  source_of_truth: markdown
+  tool: github
+  source_of_truth: issues
+  github:
+    repository: thaifurforo/coral-compass
+    milestone_policy: thematic
 
 release_management:
   strategy: none
