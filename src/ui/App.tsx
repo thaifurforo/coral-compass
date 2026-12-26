@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 import { publicAssetUrl } from '../runtime/public-assets.ts'
-import { startApp, type StartAppResult } from '../runtime/start-app.ts'
+import {
+  isAppLanguage,
+  setLanguage as persistLanguage,
+  startApp,
+  type StartAppResult,
+} from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import { dateSummaryText, type UiLanguage } from './date-summary.ts'
 import { SearchScreen } from './search-screen.tsx'
@@ -73,6 +78,23 @@ export function App() {
     language,
   )
 
+  function chooseLanguage(next: string) {
+    if (!isAppLanguage(next)) {
+      return
+    }
+    setLanguage(next)
+    if (!started?.ok) {
+      return
+    }
+    const switched = persistLanguage(started.personalState, { language: next })
+    setStarted({
+      ...started,
+      language: switched.language,
+      personalState: switched.personalState,
+      persistenceError: switched.persistenceError,
+    })
+  }
+
   return (
     <div className="app-shell">
       <header className="site-header">
@@ -90,10 +112,7 @@ export function App() {
               id="language-select"
               value={language}
               onChange={(event) => {
-                const next = event.target.value
-                if (next === 'pt-BR' || next === 'en') {
-                  setLanguage(next)
-                }
+                chooseLanguage(event.target.value)
               }}
             >
               <option value="pt-BR">{text.portuguese}</option>
