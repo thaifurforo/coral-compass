@@ -263,6 +263,16 @@ h1 {
   font-weight: 700;
 }
 
+.game-name {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.game-name-text {
+  font-weight: 700;
+}
+
 .personal-actions {
   margin-bottom: var(--space-section);
 }
