@@ -1,6 +1,14 @@
 import { DEFAULT_LANGUAGE, PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
+import { createPersonalExportFile } from '../repository/personal-export-file.ts'
 import { createBrowserPersonalStateRepository, createPersonalStateRepository } from '../repository/player-state-store.ts'
+import {
+  INVALID_IMPORT_MESSAGE,
+  parseImportedPlayerState,
+  serializePlayerStateExport,
+} from '../service/personal-file.ts'
 import type {
+  PersonalExportFile,
+  PersonalStateError,
   PersonalStateRepository,
   PersonalStateWriteResult,
   PersonalStorage,
@@ -47,4 +55,70 @@ export function persistPersonalState(
   options: PersonalStateRuntimeOptions = {},
 ): PersonalStateWriteResult {
   return resolvePersonalStateRepository(options).write(state)
+}
+
+export type PersonalExportResult =
+  | { ok: true; file: PersonalExportFile }
+  | { ok: false; error: PersonalStateError }
+
+export type PersonalImportResult =
+  | { ok: true; personalState: PlayerState }
+  | { ok: false; error: PersonalStateError }
+
+export type PersonalClearResult =
+  | { ok: true; personalState: PlayerState }
+  | { ok: false; error: PersonalStateError }
+
+function invalidFileError(): PersonalStateError {
+  return { code: 'invalid-file', message: INVALID_IMPORT_MESSAGE }
+}
+
+function currentPersonalState(options: PersonalStateRuntimeOptions): PlayerState | PersonalStateError {
+  const restored = resolvePersonalStateRepository(options).read()
+  if (!restored.ok) {
+    return restored.error
+  }
+  return restored.document ?? emptyPersonalState()
+}
+
+function isPersonalStateError(value: PlayerState | PersonalStateError): value is PersonalStateError {
+  return 'code' in value && 'message' in value && !('schemaVersion' in value)
+}
+
+export function exportPlayerState(options: PersonalStateRuntimeOptions = {}): PersonalExportResult {
+  const current = currentPersonalState(options)
+  if (isPersonalStateError(current)) {
+    return { ok: false, error: current }
+  }
+
+  return {
+    ok: true,
+    file: createPersonalExportFile(serializePlayerStateExport(current)),
+  }
+}
+
+export function importPlayerState(
+  raw: string,
+  options: PersonalStateRuntimeOptions = {},
+): PersonalImportResult {
+  const imported = parseImportedPlayerState(raw)
+  if (!imported.ok) {
+    return { ok: false, error: invalidFileError() }
+  }
+
+  const written = resolvePersonalStateRepository(options).write(imported.document)
+  if (!written.ok) {
+    return written
+  }
+
+  return { ok: true, personalState: imported.document }
+}
+
+export function clearPlayerState(options: PersonalStateRuntimeOptions = {}): PersonalClearResult {
+  const empty = emptyPersonalState()
+  const written = resolvePersonalStateRepository(options).write(empty)
+  if (!written.ok) {
+    return written
+  }
+  return { ok: true, personalState: empty }
 }
