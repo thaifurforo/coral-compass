@@ -90,6 +90,8 @@ function catalogFixture(overrides?: Partial<CatalogDocument>): CatalogDocument {
     items: [turnipItem, cauliflowerItem, shrimpItem],
     utensils: [],
     icons,
+    itemPrices: [],
+    plantingFacts: [],
     ...overrides,
   }
 }

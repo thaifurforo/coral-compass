@@ -3,6 +3,7 @@ import { loadCatalog } from '../service/catalog-load.ts'
 import type { AppLanguage, CatalogDocument, CatalogLoadError, CatalogReader, GameTerm } from '../types/catalog.ts'
 import type { PersonalStateError, PlayerState } from '../types/player-state.ts'
 import { clearAppSession, rememberAppSession } from './app-session.ts'
+import { clearCalendarSession, rememberCalendarSession } from './calendar.ts'
 import {
   displayNameWarningVisible,
   isAppLanguage,
@@ -62,12 +63,14 @@ export async function startApp(options: StartAppOptions = {}): Promise<StartAppR
 
   if (!loaded.ok) {
     clearAppSession()
+    clearCalendarSession()
     return loaded
   }
 
   const restored = resolvePersonalStateRepository(options).read()
   const personalState = restored.ok && restored.document ? restored.document : emptyPersonalState()
   const persistenceError = restored.ok ? null : restored.error
+  rememberCalendarSession(loaded.catalog, personalState, options)
 
   rememberAppSession({
     catalog: loaded.catalog,

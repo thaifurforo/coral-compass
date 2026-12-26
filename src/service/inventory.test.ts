@@ -60,6 +60,8 @@ const catalog: CatalogDocument = {
     { termId: 'pot', assetPath: 'icons/pot.png', iconStatus: 'informed', sourceId: 'wiki-pot' },
     { termId: 'skillet', iconStatus: 'missing' },
   ],
+  itemPrices: [],
+  plantingFacts: [],
 }
 
 function emptyState(overrides: Partial<PlayerState> = {}): PlayerState {

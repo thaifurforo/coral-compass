@@ -1,0 +1,101 @@
+import { expect, test } from 'vitest'
+import type { CatalogDocument } from '../types/catalog.ts'
+import type { PlayerState } from '../types/player-state.ts'
+import { applyCalendar, validateCalendarInput } from './calendar.ts'
+
+const catalog: CatalogDocument = {
+  manifest: { catalogVersion: 'seed-0.1.1', generatedAt: '2026-12-26' },
+  sources: [],
+  terms: [
+    {
+      id: 'town-rank-f',
+      kind: 'town-rank',
+      nameEn: 'F',
+      namePtBr: null,
+      ptBrStatus: 'unconfirmed',
+      sourceId: 'wiki-turnip',
+    },
+  ],
+  icons: [],
+  items: [],
+  utensils: [],
+  itemPrices: [],
+  plantingFacts: [
+    {
+      itemId: 'turnip',
+      cropKind: 'land',
+      growthDays: 4,
+      growthDaysStatus: 'informed',
+      regrows: false,
+      regrowIntervalDays: null,
+      seasons: 'spring',
+      townRankRequired: 'F',
+      sourceId: 'wiki-turnip',
+    },
+  ],
+}
+
+const emptyState: PlayerState = {
+  schemaVersion: 1,
+  language: 'pt-BR',
+  day: 20,
+  season: 'spring',
+  year: 1,
+  townRank: 'F',
+  greenhouseUnlocked: false,
+  oceanFarmUnlocked: false,
+  inventory: {},
+  ownedUtensils: [],
+  museumMarks: {},
+  offeringMarks: {},
+  preferences: {},
+}
+
+const validInput = {
+  day: 20,
+  season: 'spring',
+  year: 1,
+  townRank: 'F',
+  greenhouseUnlocked: false,
+  oceanFarmUnlocked: false,
+}
+
+test('dia 29 é recusado com a mensagem de 1 a 28', () => {
+  const result = validateCalendarInput({ ...validInput, day: 29 }, catalog, 'pt-BR')
+
+  expect(result.ok).toBe(false)
+  if (result.ok) {
+    return
+  }
+  expect(result.error.message).toBe('Dia precisa ser um inteiro de 1 a 28.')
+})
+
+test('dia inválido mantém o último calendário válido', () => {
+  const result = applyCalendar(emptyState, { ...validInput, day: 29 }, catalog, 'pt-BR')
+
+  expect(result.ok).toBe(false)
+  expect(result.state.day).toBe(20)
+  expect(result.state.season).toBe('spring')
+})
+
+test('dia 0, dia decimal e ano 0 também são recusados', () => {
+  expect(validateCalendarInput({ ...validInput, day: 0 }, catalog, 'pt-BR').ok).toBe(false)
+  expect(validateCalendarInput({ ...validInput, day: 1.5 }, catalog, 'pt-BR').ok).toBe(false)
+  expect(validateCalendarInput({ ...validInput, year: 0 }, catalog, 'pt-BR').ok).toBe(false)
+})
+
+test('estação, rank e desbloqueios válidos são aceitos', () => {
+  const result = validateCalendarInput(
+    { ...validInput, season: 'Spring', greenhouseUnlocked: true, oceanFarmUnlocked: true },
+    catalog,
+    'pt-BR',
+  )
+
+  expect(result.ok).toBe(true)
+  if (!result.ok) {
+    return
+  }
+  expect(result.calendar.season).toBe('spring')
+  expect(result.calendar.greenhouseUnlocked).toBe(true)
+  expect(result.calendar.oceanFarmUnlocked).toBe(true)
+})

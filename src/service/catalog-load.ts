@@ -5,7 +5,10 @@ import type {
   CatalogLoadError,
   CatalogReader,
   CatalogUtensil,
+  CropKind,
   GameIcon,
+  ItemPrice,
+  PlantingFact,
 } from '../types/catalog.ts'
 
 export type CatalogLoadResult =
@@ -17,12 +20,34 @@ const failure = (message: string): CatalogLoadResult => ({
   error: { message, items: [] },
 })
 
+const CROP_KINDS: CropKind[] = ['land', 'fruit-plant', 'fruit-tree', 'ocean']
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
 }
 
 function asString(value: unknown): string | null {
   return typeof value === 'string' && value.trim() !== '' ? value : null
+}
+
+function asNullableNumber(value: unknown): number | null | undefined {
+  if (value === null || value === undefined) {
+    return null
+  }
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return value
+  }
+  return undefined
+}
+
+function asNullableBoolean(value: unknown): boolean | null | undefined {
+  if (value === null || value === undefined) {
+    return null
+  }
+  if (typeof value === 'boolean') {
+    return value
+  }
+  return undefined
 }
 
 function readIcons(value: unknown): GameIcon[] | null {
@@ -102,6 +127,78 @@ function readUtensils(value: unknown): CatalogUtensil[] | null {
   return utensils
 }
 
+function readItemPrices(value: unknown): ItemPrice[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const prices: ItemPrice[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const itemId = asString(entry.itemId)
+    const quality = asString(entry.quality)
+    const amountStatus = asString(entry.amountStatus)
+    const amount = asNullableNumber(entry.amount)
+    if (!itemId || !quality || !amountStatus || amount === undefined) {
+      return null
+    }
+    prices.push({
+      itemId,
+      quality,
+      amount,
+      amountStatus,
+      sourceId: typeof entry.sourceId === 'string' ? entry.sourceId : undefined,
+    })
+  }
+  return prices
+}
+
+function readPlantingFacts(value: unknown): PlantingFact[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const facts: PlantingFact[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const itemId = asString(entry.itemId)
+    const cropKind = asString(entry.cropKind)
+    const growthDaysStatus = asString(entry.growthDaysStatus)
+    const sourceId = asString(entry.sourceId)
+    const growthDays = asNullableNumber(entry.growthDays)
+    const regrows = asNullableBoolean(entry.regrows)
+    const regrowIntervalDays = asNullableNumber(entry.regrowIntervalDays)
+    if (
+      !itemId ||
+      !cropKind ||
+      !CROP_KINDS.includes(cropKind as CropKind) ||
+      !growthDaysStatus ||
+      !sourceId ||
+      growthDays === undefined ||
+      regrows === undefined ||
+      regrowIntervalDays === undefined
+    ) {
+      return null
+    }
+    facts.push({
+      itemId,
+      cropKind,
+      growthDays,
+      growthDaysStatus,
+      regrows,
+      regrowIntervalDays,
+      seasons: typeof entry.seasons === 'string' ? entry.seasons : null,
+      townRankRequired: typeof entry.townRankRequired === 'string' ? entry.townRankRequired : null,
+      sourceId,
+    })
+  }
+  return facts
+}
+
 export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadResult> {
   let raw: string
   try {
@@ -142,7 +239,9 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
 
   const items = readItems(parsed.items)
   const utensils = readUtensils(parsed.utensils)
-  if (!items || !utensils) {
+  const itemPrices = readItemPrices(parsed.itemPrices)
+  const plantingFacts = readPlantingFacts(parsed.plantingFacts)
+  if (!items || !utensils || !itemPrices || !plantingFacts) {
     return failure('O catálogo está inválido. Os itens não foram inventados.')
   }
 
@@ -168,6 +267,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       items,
       utensils,
       icons,
+      itemPrices,
+      plantingFacts,
     },
   }
 }

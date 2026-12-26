@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { rememberAppSession } from '../runtime/app-session.ts'
+import { getCalendarForm, rememberCalendarSession } from '../runtime/calendar.ts'
 import { publicAssetUrl } from '../runtime/public-assets.ts'
 import {
   clearPlayerState,
@@ -11,6 +13,7 @@ import {
   type PlayerState,
   type StartAppResult,
 } from '../runtime/start-app.ts'
+import { CalendarScreen } from './CalendarScreen.tsx'
 import { copy } from './copy.ts'
 import { dateSummaryText, type UiLanguage } from './date-summary.ts'
 import { InventoryScreen } from './InventoryScreen.tsx'
@@ -87,10 +90,11 @@ export function App() {
 
   const text = copy[language]
   const personalState = started?.ok ? started.personalState : null
+  const calendarForm = started?.ok ? getCalendarForm(language) : null
   const dateText = dateSummaryText(
     {
       day: personalState?.day ?? null,
-      season: personalState?.season ?? null,
+      season: calendarForm?.seasonSummary ?? personalState?.season ?? null,
       year: personalState?.year ?? null,
     },
     language,
@@ -105,6 +109,12 @@ export function App() {
       return
     }
     const switched = persistLanguage(started.personalState, { language: next })
+    rememberCalendarSession(started.catalog, switched.personalState)
+    rememberAppSession({
+      catalog: started.catalog,
+      language: switched.language,
+      personalState: switched.personalState,
+    })
     setStarted({
       ...started,
       language: switched.language,
@@ -118,6 +128,12 @@ export function App() {
       if (!current?.ok) {
         return current
       }
+      rememberCalendarSession(current.catalog, next)
+      rememberAppSession({
+        catalog: current.catalog,
+        language: next.language,
+        personalState: next,
+      })
       return {
         ...current,
         language: next.language,
@@ -312,13 +328,40 @@ export function App() {
           <InventoryScreen
             started={started}
             language={language}
-            onStartedChange={(next) => setStarted(next)}
+            onStartedChange={(next) => {
+              rememberCalendarSession(next.catalog, next.personalState)
+              rememberAppSession({
+                catalog: next.catalog,
+                language: next.language,
+                personalState: next.personalState,
+              })
+              setStarted(next)
+            }}
           />
         ) : (
-          <section className="placeholder-state">
-            <h1>{text.calendarTitle}</h1>
-            <p className="body-text">{text.calendarHint}</p>
-          </section>
+          <CalendarScreen
+            key={language}
+            language={language}
+            onCalendarSaved={(date) => {
+              setStarted((current) => {
+                if (!current?.ok) {
+                  return current
+                }
+                return {
+                  ...current,
+                  personalState: {
+                    ...current.personalState,
+                    day: date.day,
+                    season: date.season,
+                    year: date.year,
+                    townRank: date.townRank,
+                    greenhouseUnlocked: date.greenhouseUnlocked,
+                    oceanFarmUnlocked: date.oceanFarmUnlocked,
+                  },
+                }
+              })
+            }}
+          />
         )}
       </main>
     </div>

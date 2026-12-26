@@ -57,6 +57,28 @@ export type CatalogUtensil = {
   termId: string
 }
 
+export type ItemPrice = {
+  itemId: string
+  quality: string
+  amount: number | null
+  amountStatus: string
+  sourceId?: string
+}
+
+export type CropKind = 'land' | 'fruit-plant' | 'fruit-tree' | 'ocean'
+
+export type PlantingFact = {
+  itemId: string
+  cropKind: CropKind | string
+  growthDays: number | null
+  growthDaysStatus: string
+  regrows: boolean | null
+  regrowIntervalDays: number | null
+  seasons: string | null
+  townRankRequired: string | null
+  sourceId: string
+}
+
 export type CatalogDocument = {
   manifest: CatalogManifest
   sources: KnowledgeSource[]
@@ -64,6 +86,8 @@ export type CatalogDocument = {
   items: CatalogItem[]
   utensils: CatalogUtensil[]
   icons: GameIcon[]
+  itemPrices: ItemPrice[]
+  plantingFacts: PlantingFact[]
 }
 
 export type ItemPreference = 'sell' | 'keep'
