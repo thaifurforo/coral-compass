@@ -27,4 +27,4 @@ Não há conta, API, leitura de save nem consulta à wiki durante o uso.
 
 ## Próxima etapa
 
-`harness-tasks`. A revisão da arquitetura para o ícone do jogo e a interface foram aprovadas. As tasks foram escritas e aguardam aprovação. A implementação só começa depois dessa aprovação.
+`harness-implementation`. A revisão da arquitetura para o ícone do jogo, a interface e as tasks foram aprovadas. A implementação começa por T-01 e T-02.

@@ -1,6 +1,6 @@
 # Epic: MVP — Coral Compass
 
-Status: escrito e aguardando aprovação
+Status: aprovado. A implementação começa por T-01 e T-02, cada uma na própria branch e no próprio pull request.
 Criado: 2026-12-26
 Branch de integração: `main`
 PRD: [.catalog/PRD.md](../PRD.md)

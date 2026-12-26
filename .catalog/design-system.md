@@ -1,6 +1,6 @@
 # Coral Compass — Design system
 
-Status: aprovado junto com a interface. Não iniciar implementação antes das tasks.
+Status: aprovado junto com a interface. As tasks foram aprovadas. A implementação começa por T-01 e T-02.
 
 Os tokens abaixo saíram do ícone aprovado e do protótipo com a paleta ajustada. A tipografia do produto é Trebuchet MS.
 
