@@ -23,4 +23,4 @@ Não há conta, API, leitura de save nem consulta à wiki durante o uso.
 
 ## Próxima etapa
 
-`harness-interface`, depois da revisão desta arquitetura. A implementação só começa depois de interface e tasks.
+`harness-interface`. A arquitetura foi aprovada. A implementação só começa depois de interface e tasks.

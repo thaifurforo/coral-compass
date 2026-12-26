@@ -11,7 +11,7 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 - Solução técnica: [.catalog/tech-solution.md](.catalog/tech-solution.md)
 - Configuração do harness: [harness.config.yaml](harness.config.yaml)
 
-A arquitetura está escrita e ainda precisa de revisão. Não iniciar interface nem implementação antes dessa revisão. A próxima etapa do harness é `harness-interface`.
+A arquitetura foi aprovada. A interface está em debate e ainda não foi escrita. Não iniciar implementação antes da interface e das tasks. A etapa atual do harness é `harness-interface`.
 
 ## Camadas
 
