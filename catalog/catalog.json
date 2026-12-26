@@ -1,0 +1,898 @@
+{
+  "manifest": {
+    "catalogVersion": "seed-0.1.0",
+    "generatedAt": "2026-12-26",
+    "notes": "Semente do MVP. Nomes pt-BR ainda não confirmados pelo texto do jogo."
+  },
+  "sources": [
+    {
+      "id": "fandom-turnip",
+      "name": "Turnip",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Turnip",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-cauliflower",
+      "name": "Cauliflower",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Cauliflower",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-shrimp",
+      "name": "Shrimp",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Shrimp",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-sake",
+      "name": "Sake",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Sake",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-fish-soup",
+      "name": "Fish soup",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Fish_soup",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-cooking",
+      "name": "Cooking",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Cooking",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-any-fish",
+      "name": "Fish (group)",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Any_fish",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-any-vegetable",
+      "name": "Vegetable (group)",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Any_vegetable",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-lake-temple",
+      "name": "Lake Temple",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Lake_Temple",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-seasoning-set",
+      "name": "Seasoning set",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Seasoning_Set",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-chef-knife",
+      "name": "Chef knife",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Chef_Knife",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-ceramic-bowl",
+      "name": "Ceramic bowl",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Ceramic_Bowl",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-grill",
+      "name": "Grill",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Grill",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-blender",
+      "name": "Blender",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Blender",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-pot",
+      "name": "Pot",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Pot",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-skillet",
+      "name": "Skillet",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Skillet",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-oven",
+      "name": "Oven",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Oven",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-frying-pan",
+      "name": "Frying pan",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Frying_Pan",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "fandom-museum",
+      "name": "Museum",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Museum",
+      "capturedAt": "2026-12-26"
+    }
+  ],
+  "terms": [
+    {
+      "id": "turnip",
+      "kind": "item",
+      "nameEn": "Turnip",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "id": "cauliflower",
+      "kind": "item",
+      "nameEn": "Cauliflower",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-cauliflower"
+    },
+    {
+      "id": "shrimp",
+      "kind": "item",
+      "nameEn": "Shrimp",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-shrimp"
+    },
+    {
+      "id": "sake",
+      "kind": "item",
+      "nameEn": "Sake",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-sake"
+    },
+    {
+      "id": "fish-soup",
+      "kind": "item",
+      "nameEn": "Fish soup",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-fish-soup"
+    },
+    {
+      "id": "seasoning-set",
+      "kind": "utensil",
+      "nameEn": "Seasoning Set",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-seasoning-set"
+    },
+    {
+      "id": "chef-knife",
+      "kind": "utensil",
+      "nameEn": "Chef Knife",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-chef-knife"
+    },
+    {
+      "id": "ceramic-bowl",
+      "kind": "utensil",
+      "nameEn": "Ceramic Bowl",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-ceramic-bowl"
+    },
+    {
+      "id": "grill",
+      "kind": "utensil",
+      "nameEn": "Grill",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-grill"
+    },
+    {
+      "id": "blender",
+      "kind": "utensil",
+      "nameEn": "Blender",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-blender"
+    },
+    {
+      "id": "pot",
+      "kind": "utensil",
+      "nameEn": "Pot",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-pot"
+    },
+    {
+      "id": "skillet",
+      "kind": "utensil",
+      "nameEn": "Skillet",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-skillet"
+    },
+    {
+      "id": "oven",
+      "kind": "utensil",
+      "nameEn": "Oven",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-oven"
+    },
+    {
+      "id": "frying-pan",
+      "kind": "utensil",
+      "nameEn": "Frying Pan",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-frying-pan"
+    },
+    {
+      "id": "any-fish",
+      "kind": "ingredient-group",
+      "nameEn": "Any fish",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-any-fish"
+    },
+    {
+      "id": "any-vegetable",
+      "kind": "ingredient-group",
+      "nameEn": "Any vegetable",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-any-vegetable"
+    },
+    {
+      "id": "quality-basic",
+      "kind": "quality",
+      "nameEn": "Basic",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "id": "quality-bronze",
+      "kind": "quality",
+      "nameEn": "Bronze",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "id": "quality-silver",
+      "kind": "quality",
+      "nameEn": "Silver",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "id": "quality-gold",
+      "kind": "quality",
+      "nameEn": "Gold",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "id": "quality-osmium",
+      "kind": "quality",
+      "nameEn": "Osmium",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "id": "season-spring",
+      "kind": "season",
+      "nameEn": "Spring",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "id": "town-rank-f",
+      "kind": "town-rank",
+      "nameEn": "F",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "id": "spring-sesajen",
+      "kind": "offering",
+      "nameEn": "Spring Sesajen",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-lake-temple"
+    },
+    {
+      "id": "crop-altar",
+      "kind": "altar",
+      "nameEn": "Crop altar",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-lake-temple"
+    },
+    {
+      "id": "recipe-fish-soup",
+      "kind": "recipe",
+      "nameEn": "Fish soup",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "fandom-fish-soup"
+    }
+  ],
+  "items": [
+    {
+      "id": "turnip",
+      "termId": "turnip",
+      "sellable": true,
+      "hasQuality": true,
+      "museumDonatable": false
+    },
+    {
+      "id": "cauliflower",
+      "termId": "cauliflower",
+      "sellable": true,
+      "hasQuality": true,
+      "museumDonatable": false
+    },
+    {
+      "id": "shrimp",
+      "termId": "shrimp",
+      "sellable": true,
+      "hasQuality": true,
+      "museumDonatable": true
+    },
+    {
+      "id": "sake",
+      "termId": "sake",
+      "sellable": true,
+      "hasQuality": true,
+      "museumDonatable": false
+    },
+    {
+      "id": "fish-soup",
+      "termId": "fish-soup",
+      "sellable": true,
+      "hasQuality": true,
+      "museumDonatable": false
+    }
+  ],
+  "itemPrices": [
+    {
+      "itemId": "turnip",
+      "quality": "basic",
+      "amount": 40,
+      "amountStatus": "informed",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "itemId": "turnip",
+      "quality": "bronze",
+      "amount": 46,
+      "amountStatus": "informed",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "itemId": "turnip",
+      "quality": "silver",
+      "amount": 52,
+      "amountStatus": "informed",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "itemId": "turnip",
+      "quality": "gold",
+      "amount": 60,
+      "amountStatus": "informed",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "itemId": "turnip",
+      "quality": "osmium",
+      "amount": 80,
+      "amountStatus": "informed",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "itemId": "cauliflower",
+      "quality": "basic",
+      "amount": 175,
+      "amountStatus": "informed",
+      "sourceId": "fandom-cauliflower"
+    },
+    {
+      "itemId": "cauliflower",
+      "quality": "bronze",
+      "amount": 201,
+      "amountStatus": "informed",
+      "sourceId": "fandom-cauliflower"
+    },
+    {
+      "itemId": "cauliflower",
+      "quality": "silver",
+      "amount": 228,
+      "amountStatus": "informed",
+      "sourceId": "fandom-cauliflower"
+    },
+    {
+      "itemId": "cauliflower",
+      "quality": "gold",
+      "amount": 263,
+      "amountStatus": "informed",
+      "sourceId": "fandom-cauliflower"
+    },
+    {
+      "itemId": "cauliflower",
+      "quality": "osmium",
+      "amount": 350,
+      "amountStatus": "informed",
+      "sourceId": "fandom-cauliflower"
+    },
+    {
+      "itemId": "shrimp",
+      "quality": "basic",
+      "amount": 35,
+      "amountStatus": "informed",
+      "sourceId": "fandom-shrimp"
+    },
+    {
+      "itemId": "shrimp",
+      "quality": "bronze",
+      "amount": 40,
+      "amountStatus": "informed",
+      "sourceId": "fandom-shrimp"
+    },
+    {
+      "itemId": "shrimp",
+      "quality": "silver",
+      "amount": 46,
+      "amountStatus": "informed",
+      "sourceId": "fandom-shrimp"
+    },
+    {
+      "itemId": "shrimp",
+      "quality": "gold",
+      "amount": 53,
+      "amountStatus": "informed",
+      "sourceId": "fandom-shrimp"
+    },
+    {
+      "itemId": "shrimp",
+      "quality": "osmium",
+      "amount": 70,
+      "amountStatus": "informed",
+      "sourceId": "fandom-shrimp"
+    },
+    {
+      "itemId": "sake",
+      "quality": "basic",
+      "amount": 460,
+      "amountStatus": "informed",
+      "sourceId": "fandom-sake"
+    },
+    {
+      "itemId": "sake",
+      "quality": "bronze",
+      "amount": 530,
+      "amountStatus": "informed",
+      "sourceId": "fandom-sake"
+    },
+    {
+      "itemId": "sake",
+      "quality": "silver",
+      "amount": 600,
+      "amountStatus": "informed",
+      "sourceId": "fandom-sake"
+    },
+    {
+      "itemId": "sake",
+      "quality": "gold",
+      "amount": 690,
+      "amountStatus": "informed",
+      "sourceId": "fandom-sake"
+    },
+    {
+      "itemId": "sake",
+      "quality": "osmium",
+      "amount": 920,
+      "amountStatus": "informed",
+      "sourceId": "fandom-sake"
+    },
+    {
+      "itemId": "fish-soup",
+      "quality": "basic",
+      "amount": 260,
+      "amountStatus": "informed",
+      "sourceId": "fandom-fish-soup"
+    },
+    {
+      "itemId": "fish-soup",
+      "quality": "bronze",
+      "amount": 299,
+      "amountStatus": "informed",
+      "sourceId": "fandom-fish-soup"
+    },
+    {
+      "itemId": "fish-soup",
+      "quality": "silver",
+      "amount": 325,
+      "amountStatus": "informed",
+      "sourceId": "fandom-fish-soup"
+    },
+    {
+      "itemId": "fish-soup",
+      "quality": "gold",
+      "amount": 390,
+      "amountStatus": "informed",
+      "sourceId": "fandom-fish-soup"
+    },
+    {
+      "itemId": "fish-soup",
+      "quality": "osmium",
+      "amount": 520,
+      "amountStatus": "informed",
+      "sourceId": "fandom-fish-soup"
+    }
+  ],
+  "utensils": [
+    {
+      "id": "seasoning-set",
+      "termId": "seasoning-set"
+    },
+    {
+      "id": "chef-knife",
+      "termId": "chef-knife"
+    },
+    {
+      "id": "ceramic-bowl",
+      "termId": "ceramic-bowl"
+    },
+    {
+      "id": "grill",
+      "termId": "grill"
+    },
+    {
+      "id": "blender",
+      "termId": "blender"
+    },
+    {
+      "id": "pot",
+      "termId": "pot"
+    },
+    {
+      "id": "skillet",
+      "termId": "skillet"
+    },
+    {
+      "id": "oven",
+      "termId": "oven"
+    },
+    {
+      "id": "frying-pan",
+      "termId": "frying-pan"
+    }
+  ],
+  "ingredientGroups": [
+    {
+      "id": "any-fish",
+      "termId": "any-fish"
+    },
+    {
+      "id": "any-vegetable",
+      "termId": "any-vegetable"
+    }
+  ],
+  "ingredientGroupMembers": [
+    {
+      "groupId": "any-fish",
+      "itemId": "shrimp"
+    },
+    {
+      "groupId": "any-vegetable",
+      "itemId": "turnip"
+    },
+    {
+      "groupId": "any-vegetable",
+      "itemId": "cauliflower"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe-fish-soup",
+      "termId": "recipe-fish-soup",
+      "kind": "cooking",
+      "utensilId": "pot",
+      "outputItemId": "fish-soup",
+      "outputQuantity": 2
+    }
+  ],
+  "recipeIngredients": [
+    {
+      "recipeId": "recipe-fish-soup",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "sake",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-fish-soup",
+      "position": 2,
+      "quantity": 1,
+      "itemId": null,
+      "groupId": "any-fish",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-fish-soup",
+      "position": 3,
+      "quantity": 1,
+      "itemId": null,
+      "groupId": "any-vegetable",
+      "alternativeKey": null
+    }
+  ],
+  "templeOfferings": [
+    {
+      "id": "spring-sesajen",
+      "termId": "spring-sesajen",
+      "altarTermId": "crop-altar"
+    }
+  ],
+  "offeringRequirements": [
+    {
+      "offeringId": "spring-sesajen",
+      "itemId": "turnip",
+      "quantity": 1,
+      "requiredQuality": null
+    }
+  ],
+  "plantingFacts": [
+    {
+      "itemId": "turnip",
+      "cropKind": "land",
+      "growthDays": 4,
+      "growthDaysStatus": "informed",
+      "regrows": false,
+      "regrowIntervalDays": null,
+      "seasons": "spring",
+      "townRankRequired": "F",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "itemId": "cauliflower",
+      "cropKind": "land",
+      "growthDays": 10,
+      "growthDaysStatus": "informed",
+      "regrows": false,
+      "regrowIntervalDays": null,
+      "seasons": "spring",
+      "townRankRequired": "F",
+      "sourceId": "fandom-cauliflower"
+    }
+  ],
+  "icons": [
+    {
+      "termId": "turnip",
+      "assetPath": "icons/turnip.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "termId": "cauliflower",
+      "assetPath": "icons/cauliflower.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-cauliflower"
+    },
+    {
+      "termId": "shrimp",
+      "assetPath": "icons/shrimp.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-shrimp"
+    },
+    {
+      "termId": "sake",
+      "assetPath": "icons/sake.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-sake"
+    },
+    {
+      "termId": "fish-soup",
+      "assetPath": "icons/fish-soup.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-fish-soup"
+    },
+    {
+      "termId": "recipe-fish-soup",
+      "assetPath": "icons/fish-soup.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-fish-soup"
+    },
+    {
+      "termId": "seasoning-set",
+      "assetPath": "icons/seasoning-set.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-seasoning-set"
+    },
+    {
+      "termId": "chef-knife",
+      "assetPath": "icons/chef-knife.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-chef-knife"
+    },
+    {
+      "termId": "ceramic-bowl",
+      "assetPath": "icons/ceramic-bowl.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-ceramic-bowl"
+    },
+    {
+      "termId": "grill",
+      "assetPath": "icons/grill.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-grill"
+    },
+    {
+      "termId": "blender",
+      "assetPath": "icons/blender.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-blender"
+    },
+    {
+      "termId": "pot",
+      "assetPath": "icons/pot.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-pot"
+    },
+    {
+      "termId": "skillet",
+      "assetPath": "icons/skillet.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-skillet"
+    },
+    {
+      "termId": "oven",
+      "assetPath": "icons/oven.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-oven"
+    },
+    {
+      "termId": "frying-pan",
+      "assetPath": "icons/frying-pan.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-frying-pan"
+    },
+    {
+      "termId": "any-fish",
+      "assetPath": "icons/any-fish.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-any-fish"
+    },
+    {
+      "termId": "any-vegetable",
+      "assetPath": "icons/any-vegetable.webp",
+      "iconStatus": "informed",
+      "sourceId": "fandom-any-vegetable"
+    }
+  ],
+  "fieldTraces": [
+    {
+      "entityKind": "item",
+      "entityId": "turnip",
+      "fieldName": "sellPrice",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "cauliflower",
+      "fieldName": "sellPrice",
+      "sourceId": "fandom-cauliflower"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "shrimp",
+      "fieldName": "sellPrice",
+      "sourceId": "fandom-shrimp"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "sake",
+      "fieldName": "sellPrice",
+      "sourceId": "fandom-sake"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "fish-soup",
+      "fieldName": "sellPrice",
+      "sourceId": "fandom-fish-soup"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "turnip",
+      "fieldName": "museumDonatable",
+      "sourceId": "fandom-museum",
+      "note": "Turnip é vegetal. A wiki de doação lista artefato, fóssil, gema, peixe, inseto e criatura oceânica."
+    },
+    {
+      "entityKind": "item",
+      "entityId": "shrimp",
+      "fieldName": "museumDonatable",
+      "sourceId": "fandom-shrimp"
+    },
+    {
+      "entityKind": "planting",
+      "entityId": "turnip",
+      "fieldName": "growthDays",
+      "sourceId": "fandom-turnip"
+    },
+    {
+      "entityKind": "planting",
+      "entityId": "cauliflower",
+      "fieldName": "growthDays",
+      "sourceId": "fandom-cauliflower"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-fish-soup",
+      "fieldName": "ingredients",
+      "sourceId": "fandom-fish-soup"
+    },
+    {
+      "entityKind": "offering",
+      "entityId": "spring-sesajen",
+      "fieldName": "requirements",
+      "sourceId": "fandom-lake-temple"
+    },
+    {
+      "entityKind": "quality",
+      "entityId": "quality-basic",
+      "fieldName": "sourceLabel",
+      "sourceId": "fandom-turnip"
+    }
+  ],
+  "divergences": [
+    {
+      "field": "quality-basic.nameEn",
+      "catalogValue": "Basic",
+      "sourceLabel": "Base",
+      "sourceId": "fandom-turnip",
+      "note": "A wiki rotula a primeira coluna de preço como Base. O domínio usa Basic."
+    },
+    {
+      "field": "utensils",
+      "catalogValue": "9 utensílios de partida",
+      "sourceLabel": "Iron Skewer também aparece na página Cooking",
+      "sourceId": "fandom-cooking",
+      "note": "Iron Skewer fica de fora até a validação confirmar que ainda existe no jogo."
+    }
+  ]
+}
