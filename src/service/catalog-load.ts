@@ -12,9 +12,11 @@ import type {
   IngredientGroup,
   IngredientGroupMember,
   ItemPrice,
+  OfferingRequirement,
   PlantingFact,
   RecipeIngredient,
   RecipeKind,
+  TempleOffering,
 } from '../types/catalog.ts'
 
 export type CatalogLoadResult =
@@ -327,6 +329,49 @@ function readArtisanUses(value: unknown): ArtisanUse[] | null {
   return uses
 }
 
+function readTempleOfferings(value: unknown): TempleOffering[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const offerings: TempleOffering[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const id = asString(entry.id)
+    const termId = asString(entry.termId)
+    const altarTermId = asString(entry.altarTermId)
+    if (!id || !termId || !altarTermId) {
+      return null
+    }
+    offerings.push({ id, termId, altarTermId })
+  }
+  return offerings
+}
+
+function readOfferingRequirements(value: unknown): OfferingRequirement[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const requirements: OfferingRequirement[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const offeringId = asString(entry.offeringId)
+    const itemId = asString(entry.itemId)
+    const quantity = asPositiveInteger(entry.quantity)
+    const requiredQuality = asNullableString(entry.requiredQuality)
+    if (!offeringId || !itemId || !quantity || requiredQuality === undefined) {
+      return null
+    }
+    requirements.push({ offeringId, itemId, quantity, requiredQuality })
+  }
+  return requirements
+}
+
 function readPlantingFacts(value: unknown): PlantingFact[] | null {
   if (!Array.isArray(value)) {
     return null
@@ -418,6 +463,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   const ingredientGroups = readIngredientGroups(parsed.ingredientGroups)
   const ingredientGroupMembers = readIngredientGroupMembers(parsed.ingredientGroupMembers)
   const artisanUses = readArtisanUses(parsed.artisanUses)
+  const templeOfferings = readTempleOfferings(parsed.templeOfferings)
+  const offeringRequirements = readOfferingRequirements(parsed.offeringRequirements)
   if (
     !items ||
     !utensils ||
@@ -427,7 +474,9 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
     !recipeIngredients ||
     !ingredientGroups ||
     !ingredientGroupMembers ||
-    !artisanUses
+    !artisanUses ||
+    !templeOfferings ||
+    !offeringRequirements
   ) {
     return failure('O catálogo está inválido. Os itens não foram inventados.')
   }
@@ -461,6 +510,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       ingredientGroups,
       ingredientGroupMembers,
       artisanUses,
+      templeOfferings,
+      offeringRequirements,
     },
   }
 }

@@ -59,3 +59,20 @@ test('item inexistente no Runtime é erro', async () => {
 
   expect(result.ok).toBe(false)
 })
+
+test('a ficha de Turnip do semente mostra museu, Spring Sesajen e preferência vazia', async () => {
+  await startSeed()
+
+  const result = getItem({ itemId: 'turnip', language: 'en' })
+
+  expect(result.ok).toBe(true)
+  if (!result.ok) {
+    return
+  }
+
+  expect(result.item.museum).toEqual({ donatable: false, donated: false })
+  expect(result.item.offerings[0]?.offeringName.text).toBe('Spring Sesajen')
+  expect(result.item.offerings[0]?.altarName.text).toBe('Crop altar')
+  expect(result.item.offerings[0]?.quantity).toBe(1)
+  expect(result.item.preference).toBeNull()
+})

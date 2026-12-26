@@ -133,6 +133,8 @@ const catalog: CatalogDocument = {
   ingredientGroups: [],
   ingredientGroupMembers: [],
   artisanUses: [],
+  templeOfferings: [],
+  offeringRequirements: [],
 }
 
 function state(overrides: Partial<PlayerState> = {}): PlayerState {

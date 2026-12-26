@@ -120,6 +120,19 @@ export type ArtisanUse = {
   sourceId: string
 }
 
+export type TempleOffering = {
+  id: string
+  termId: string
+  altarTermId: string
+}
+
+export type OfferingRequirement = {
+  offeringId: string
+  itemId: string
+  quantity: number
+  requiredQuality: string | null
+}
+
 export type CatalogDocument = {
   manifest: CatalogManifest
   sources: KnowledgeSource[]
@@ -134,6 +147,8 @@ export type CatalogDocument = {
   ingredientGroups: IngredientGroup[]
   ingredientGroupMembers: IngredientGroupMember[]
   artisanUses: ArtisanUse[]
+  templeOfferings: TempleOffering[]
+  offeringRequirements: OfferingRequirement[]
 }
 
 export type QualityId = 'basic' | 'bronze' | 'silver' | 'gold' | 'osmium'
@@ -168,6 +183,20 @@ export type ItemArtisanUse = {
   machineIcon: ResolvedGameIcon
 }
 
+export type ItemMuseum = {
+  donatable: boolean
+  donated: boolean
+}
+
+export type ItemOffering = {
+  offeringId: string
+  offeringName: DisplayName
+  altarName: DisplayName
+  quantity: number
+  requiredQualityName: DisplayName | null
+  completed: boolean
+}
+
 export type ItemSheet = {
   id: string
   displayName: DisplayName
@@ -178,6 +207,9 @@ export type ItemSheet = {
   uses: ItemRecipeUse[]
   artisanUses: ItemArtisanUse[]
   artisanInformed: boolean
+  museum: ItemMuseum
+  offerings: ItemOffering[]
+  preference: ItemPreference | null
 }
 
 export type RecipeIngredientView = {

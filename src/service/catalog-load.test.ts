@@ -33,4 +33,15 @@ test('a carga do semente devolve itens e os 9 utensílios do catálogo', async (
     'cauliflower',
   ])
   expect(loaded.catalog.artisanUses).toEqual([])
+  expect(loaded.catalog.templeOfferings).toEqual([
+    { id: 'spring-sesajen', termId: 'spring-sesajen', altarTermId: 'crop-altar' },
+  ])
+  expect(loaded.catalog.offeringRequirements).toEqual([
+    {
+      offeringId: 'spring-sesajen',
+      itemId: 'turnip',
+      quantity: 1,
+      requiredQuality: null,
+    },
+  ])
 })
