@@ -396,6 +396,8 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Preço do MVP sem a habilidade Crop Price.
 - Progresso pessoal fora do repositório.
 - Documentação em português brasileiro.
+- Publicação do aplicativo no GitHub Pages do repositório público, em `https://thaifurforo.github.io/coral-compass/`.
+- Ambiente de teste no GitHub Pages em `https://thaifurforo.github.io/coral-compass/preview/`, publicado à mão a partir de um pull request. O merge em `main` publica a produção.
 
 ### Decisões adiadas
 - Ranking de plantio e lucro.

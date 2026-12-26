@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { publicAssetUrl } from '../runtime/public-assets.ts'
 import { startApp, type StartAppResult } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import { dateSummaryText, type UiLanguage } from './date-summary.ts'
@@ -97,7 +98,7 @@ export function App() {
     <div className="app-shell">
       <header className="site-header">
         <div className="brand">
-          <img className="brand-mark" src="/logo-mark.png" alt="" />
+          <img className="brand-mark" src={publicAssetUrl('logo-mark.png')} alt="" />
           <div>
             <p className="brand-name">Coral Compass</p>
             <p className="brand-subtitle">{text.subtitle}</p>
@@ -127,7 +128,7 @@ export function App() {
         </div>
       </header>
 
-      <img className="scene" src="/concept-cena.png" alt="" />
+      <img className="scene" src={publicAssetUrl('concept-cena.png')} alt="" />
 
       <nav className="tabs" aria-label={text.tabsNav}>
         {TAB_ORDER.map((item) => {

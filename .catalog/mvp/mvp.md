@@ -43,6 +43,7 @@ As issues abaixo são o registro das stories e das tasks. Elas estão no milesto
 - Catálogo: primeiro um conjunto semente validado, com fonte e ícone. A ampliação para a cobertura do MVP vem depois dessa validação.
 - Stories: agrupadas por tela. Fundação e catálogo ficam em stories próprias, porque não são telas.
 - Implementação: uma branch e um pull request por task. A base é `main`, ou a branch da task da qual ela depende, enquanto essa dependência não estiver em `main`.
+- Cada pull request roda o CI descrito em [cicd.md](../cicd.md). O merge em `main` publica o GitHub Pages de produção só se esses sensores passarem. O ambiente de teste publica à mão o pull request escolhido.
 - Nome da branch: `cursor/t-XX-descricao-dba7`, em minúsculas.
 - Estimativa: o tamanho relativo fica em P, M ou G, sem prazo em dias.
 

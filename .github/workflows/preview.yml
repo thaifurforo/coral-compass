@@ -1,0 +1,145 @@
+name: Publicar preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Número do pull request a publicar no ambiente de teste
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    name: Publicar o pull request no Pages de teste
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}preview/
+    steps:
+      - name: Conferir o pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+        run: |
+          if ! printf '%s' "${PR_NUMBER}" | grep -Eq '^[1-9][0-9]*$'; then
+            echo "Informe o número de um pull request."
+            exit 1
+          fi
+          state="$(gh pr view "${PR_NUMBER}" --json state --jq .state)"
+          if [ "${state}" != "OPEN" ]; then
+            echo "O pull request ${PR_NUMBER} precisa estar aberto."
+            exit 1
+          fi
+
+      - name: Checkout da produção
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: production-src
+
+      - name: Checkout do pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/pull/${{ inputs.pr_number }}/head
+          path: preview-src
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: |
+            production-src/package-lock.json
+            preview-src/package-lock.json
+
+      - name: Sensores e build da produção
+        working-directory: production-src
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+          npm audit --audit-level=high
+          npm run build
+          npm run check:dist
+        env:
+          GITHUB_PAGES: 'true'
+          PAGES_BASE_PATH: /coral-compass/
+
+      - name: Sensores e build do pull request
+        working-directory: preview-src
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+          npm audit --audit-level=high
+          npm run build
+          DIST_DIR=dist PAGES_BASE_PATH=/coral-compass/preview/ npm run check:dist
+        env:
+          GITHUB_PAGES: 'true'
+          PAGES_BASE_PATH: /coral-compass/preview/
+
+      - name: Montar produção e preview
+        run: |
+          if [ -f preview-src/scripts/assemble-pages.mjs ]; then
+            assemble="preview-src/scripts/assemble-pages.mjs"
+          else
+            assemble="production-src/scripts/assemble-pages.mjs"
+          fi
+          node "${assemble}" \
+            --production production-src/dist \
+            --preview preview-src/dist \
+            --out pages-dist
+
+      - name: Guardar o preview para o próximo deploy de produção
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pages-preview-dist
+          path: preview-src/dist
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: true
+          include-hidden-files: true
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Enviar artefato
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ./pages-dist
+
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Smoke test da publicação
+        run: |
+          url="${{ steps.deployment.outputs.page_url }}"
+          for attempt in 1 2 3 4 5 6; do
+            if curl --fail --silent --show-error --location "${url}" >/dev/null \
+              && curl --fail --silent --show-error --location "${url}preview/" >/dev/null \
+              && curl --fail --silent --show-error --location "${url}preview/health.json" >/dev/null \
+              && curl --fail --silent --show-error --location "${url}preview/catalog/catalog.json" >/dev/null; then
+              echo "Preview respondeu em ${url}preview/"
+              exit 0
+            fi
+            echo "Aguardando a publicação (${attempt}/6)"
+            sleep 10
+          done
+          echo "O preview não respondeu em ${url}preview/"
+          exit 1

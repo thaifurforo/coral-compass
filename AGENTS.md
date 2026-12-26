@@ -12,6 +12,7 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 - Interface: [.catalog/interface.md](.catalog/interface.md)
 - Design system: [.catalog/design-system.md](.catalog/design-system.md)
 - Tasks: [.catalog/mvp/mvp.md](.catalog/mvp/mvp.md)
+- CI/CD: [.catalog/cicd.md](.catalog/cicd.md)
 - Issues: [thaifurforo/coral-compass](https://github.com/thaifurforo/coral-compass/issues)
 - Milestone: [MVP](https://github.com/thaifurforo/coral-compass/milestone/1)
 - Quadro: [Coral Compass](https://github.com/users/thaifurforo/projects/4)
@@ -19,6 +20,8 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 - Skills do harness e demais skills do projeto: [.agents/skills](.agents/skills)
 
 A revisão da arquitetura para o ícone do jogo, a interface e as tasks foram aprovadas. A etapa atual do harness é `harness-implementation`. Cada task de implementação usa branch e pull request próprios. A primeira leva aprovada é T-01 e T-02.
+
+O aplicativo será publicado no GitHub Pages em `https://thaifurforo.github.io/coral-compass/`. Cada pull request roda o CI de [.catalog/cicd.md](.catalog/cicd.md). O Pages de produção só atualiza depois do merge em `main`. O ambiente de teste fica em `https://thaifurforo.github.io/coral-compass/preview/` e publica à mão o pull request escolhido.
 
 ## Camadas
 

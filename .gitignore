@@ -17,6 +17,9 @@ coral-compass-export*.json
 node_modules
 dist
 dist-ssr
+pages-dist
+production-dist
+preview-dist
 *.local
 *.tsbuildinfo
 .vitest/

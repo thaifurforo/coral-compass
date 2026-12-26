@@ -34,3 +34,18 @@ repository:
   intended_github: thaifurforo/coral-compass
   visibility: public
   local_path: 'F:\Users\thaif\Documents\programacao\coral-compass'
+
+publication:
+  host: github-pages
+  production:
+    repository: thaifurforo/coral-compass
+    url: https://thaifurforo.github.io/coral-compass/
+    base_path: /coral-compass/
+    source: github-actions
+    trigger: merge-main
+  preview:
+    repository: thaifurforo/coral-compass
+    url: https://thaifurforo.github.io/coral-compass/preview/
+    base_path: /coral-compass/preview/
+    source: github-actions
+    trigger: manual-workflow-dispatch

@@ -1,0 +1,89 @@
+# Coral Compass — CI/CD e publicação
+
+O aplicativo é estático e é publicado no GitHub Pages do repositório `thaifurforo/coral-compass`.
+
+| Ambiente | URL | Quando publica |
+|---|---|---|
+| Produção | [https://thaifurforo.github.io/coral-compass/](https://thaifurforo.github.io/coral-compass/) | Automático no merge em `main` |
+| Teste | [https://thaifurforo.github.io/coral-compass/preview/](https://thaifurforo.github.io/coral-compass/preview/) | Manual, para o pull request escolhido |
+
+O GitHub Pages entrega um site por repositório. O preview oficial de pull request ainda não está disponível para este repositório. Produção fica na raiz do site. Teste fica em `/preview/`. O último preview publicado substitui o anterior.
+
+A base da produção é `/coral-compass/`. A base do teste é `/coral-compass/preview/`. O desenvolvimento local continua em `/`.
+
+## Princípio
+
+Os sensores rodam em cada pull request, durante a implementação. A publicação em produção acontece só depois do merge em `main`, e só se os sensores tiverem passado. O ambiente de teste só muda quando alguém dispara a pipe manual.
+
+```text
+custo de correção:
+  local < CI do pull request < preview manual < merge em main < site publicado
+```
+
+## Sensores por pull request
+
+O workflow [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) dispara em todo `pull_request`, em push para `main` e sob demanda.
+
+Gates, nesta ordem:
+
+1. `npm run lint` — ESLint e bloqueio de import fora da ordem das camadas
+2. `npm run typecheck` — TypeScript strict
+3. `npm test` — Vitest e validação do catálogo semente
+4. `npm audit --audit-level=high`
+5. `npm run build` com `PAGES_BASE_PATH=/coral-compass/`
+6. `npm run check:dist` — `index.html`, `404.html`, `health.json`, `.nojekyll` e o catálogo
+
+No pull request, o `dist` fica disponível como artefato. O Pages de produção não é atualizado pelo pull request.
+
+## Publicação de produção
+
+Depois do merge em `main`, o mesmo workflow reconstrói o site e publica com GitHub Actions.
+
+Se já existir um preview publicado, o deploy de produção recoloca a pasta `preview/` no artefato. Sem isso, a publicação da raiz apagaria o ambiente de teste. O artefato do preview vale 90 dias. Se o último preview tiver expirado, a produção publica sem a pasta de teste até a próxima pipe manual.
+
+A fonte do GitHub Pages precisa estar em **GitHub Actions**. Sem essa configuração, o job de deploy falha.
+
+O smoke test depois do deploy confere a página, `health.json` e `catalog/catalog.json`. Se o preview estiver no artefato, o teste também confere `/preview/`.
+
+## Publicação de teste
+
+A pipe manual é o workflow [`.github/workflows/preview.yml`](../.github/workflows/preview.yml), **Publicar preview**.
+
+1. Abrir Actions do repositório.
+2. Escolher **Publicar preview**.
+3. Informar o número do pull request.
+4. Rodar o workflow.
+
+O workflow lê a `main` e o head do pull request aberto, repete os sensores, gera a produção com base `/coral-compass/`, gera o preview com base `/coral-compass/preview/` e publica os dois no mesmo site.
+
+O pull request precisa incluir o suporte a `PAGES_BASE_PATH`. Pull request antigo, sem essa base, não deve ir para o ambiente de teste.
+
+O `localStorage` de produção e o de teste compartilham a origem `https://thaifurforo.github.io`. O preview grava em `coral-compass.preview.player-state`. A produção grava em `coral-compass.player-state`.
+
+## Saúde contínua
+
+O workflow [`.github/workflows/gc.yml`](../.github/workflows/gc.yml) repete os sensores às segundas-feiras, 9h no horário de Brasília.
+
+## O que esta stack não usa
+
+- Dockerfile e servidor de aplicação. O GitHub Pages entrega arquivos estáticos. O PRD proíbe servidor que guarde dado da jogadora.
+- Endpoint HTTP de processo. A saúde publicada é o arquivo estático `health.json`, com `status` e versão do catálogo.
+- Segredo de deploy além do `GITHUB_TOKEN` do próprio workflow.
+- Preview automático a cada push do pull request. A publicação de teste é manual.
+- Segundo repositório Pages.
+- O parâmetro `preview` de `actions/deploy-pages`. Esse recurso ainda não está disponível para o público.
+
+## Variáveis
+
+| Nome | Onde | Uso |
+|---|---|---|
+| `GITHUB_PAGES` | CI | Marca o build para GitHub Pages |
+| `PAGES_BASE_PATH` | CI e preview | Base pública: `/coral-compass/` ou `/coral-compass/preview/` |
+| `GITHUB_TOKEN` | GitHub Actions | Publicação no Pages |
+
+Não há `.env` de produção. Progresso pessoal continua só no navegador.
+
+## Configuração única no GitHub
+
+1. Em Settings → Pages, escolher Source **GitHub Actions**.
+2. Opcional: proteger o environment `github-pages` para aceitar deploy só a partir dos workflows de publicação.
