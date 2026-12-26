@@ -11,7 +11,7 @@ Tracking: `project_tracking.tool: local`. A solução técnica vive neste arquiv
 
 ## Solução
 
-O MVP é um aplicativo web estático. React e TypeScript mostram as telas. O catálogo do jogo fica em JSON versionado, com fonte por campo e nome em inglês e em pt-BR. As regras de preço, busca, receita, calendário e idioma ficam fora da UI. O progresso pessoal fica no navegador e pode ser exportado e importado em arquivo local.
+O MVP é um aplicativo web estático. React e TypeScript mostram as telas. O catálogo do jogo fica em JSON versionado, com fonte por campo, nome em inglês e em pt-BR, e o ícone do jogo já ingerido. As regras de preço, busca, receita, calendário, idioma e referência de ícone ficam fora da UI. O progresso pessoal fica no navegador e pode ser exportado e importado em arquivo local.
 
 Não há conta, API, leitura de save nem consulta à wiki durante o uso.
 
@@ -20,7 +20,8 @@ Não há conta, API, leitura de save nem consulta à wiki durante o uso.
 - Motor de decisão, lucro e ranking de plantio
 - Servidor, banco remoto e sincronização
 - Tradução de nome do jogo pela interface
+- Busca do ícone na wiki durante o uso, ou escolha do ícone pela interface
 
 ## Próxima etapa
 
-`harness-interface`. A arquitetura foi aprovada. A implementação só começa depois de interface e tasks.
+`harness-interface`. A revisão da arquitetura para o ícone do jogo foi gravada e espera aprovação. A implementação só começa depois de interface e tasks.

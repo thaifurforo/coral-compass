@@ -121,6 +121,15 @@ CREATE TABLE planting_fact (
   source_id TEXT NOT NULL
 );
 
+CREATE TABLE game_icon (
+  term_id TEXT PRIMARY KEY,
+  asset_path TEXT,
+  icon_status TEXT NOT NULL, -- informed | missing
+  source_id TEXT,
+  FOREIGN KEY (term_id) REFERENCES game_term(id),
+  FOREIGN KEY (source_id) REFERENCES knowledge_source(id)
+);
+
 CREATE TABLE field_trace (
   entity_kind TEXT NOT NULL,
   entity_id TEXT NOT NULL,
@@ -174,8 +183,8 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 ## Agregados
 
 ### Catálogo
-- `CatalogManifest`, `KnowledgeSource`, `GameTerm`, `FieldTrace`
-- Responsabilidade: versionar fatos do jogo e a fonte de cada campo.
+- `CatalogManifest`, `KnowledgeSource`, `GameTerm`, `GameIcon`, `FieldTrace`
+- Responsabilidade: versionar fatos do jogo, o ícone do jogo e a fonte de cada campo.
 
 ### Item
 - `Item`, `ItemPrice`, `ArtisanUse`, `PlantingFact`
@@ -197,6 +206,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 
 - `Locale`: `pt-BR` ou `en`
 - `DisplayName`: texto mostrado, idioma pedido e se o pt-BR está confirmado
+- `GameIcon`: caminho do arquivo ingerido, ou status `missing` quando a ingestão não tiver o ícone
 - `Quality`
 - `Season`
 - `TownRank`
@@ -208,6 +218,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 ## Relacionamentos
 
 - Um `GameTerm` nomeia um item, receita, utensílio, oferta, altar, grupo, qualidade, estação, rank, máquina ou local.
+- Um `GameIcon` pertence ao termo de item, receita, grupo de ingrediente ou utensílio. O caminho só existe quando `icon_status` for `informed`.
 - Um item pode ter preços por qualidade, usos artesanais, fato de plantio, marca de museu e preferência.
 - Uma receita tem ingredientes. O ingrediente aponta para um item ou para um grupo. Alternativas compartilham `alternative_key`.
 - Receita de cozinha aponta para um utensílio. Crafting não aponta.
@@ -234,11 +245,15 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - O calendário não calcula lucro.
 - Importação inválida não altera o estado atual.
 - Limpar estado pessoal não apaga o catálogo.
+- A consulta devolve o ícone ingerido do termo. A UI não escolhe ícone pelo id e não busca a wiki.
+- Ícone com status `missing` não esconde o nome. A tela mostra o nome e o aviso de ícone ausente.
+- O ícone publicado é o ícone do jogo disponível na wiki registrada. Desenho próprio não substitui esse ícone.
 
 ## Fontes de verdade
 
 ### Catálogo
 - Fatos de preço, receita, museu, templo e plantio: wiki registrada na ingestão, com divergência anotada.
+- Ícone de item, receita, grupo de ingrediente e utensílio: arquivo do jogo baixado na ingestão, com a URL da wiki registrada.
 - Nome em pt-BR: texto do jogo. Wiki, guia e tradução literal não confirmam esse nome.
 
 ### Estado pessoal

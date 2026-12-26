@@ -8,7 +8,7 @@
 | Build | Vite, template `react-ts` | O MVP é aplicativo web estático. Vite gera HTML, CSS e JS sem servidor de aplicação | RNF-01 |
 | Estilo e primitivos | Tailwind CSS + shadcn/ui | A documentação oficial do shadcn/ui cobre instalação em Vite. Os primitivos ficam na UI | RNF-04, RNF-07 |
 | Domínio | TypeScript strict | Preço, busca, receitas, calendário e idioma ficam em funções tipadas e testáveis | RNF-02, RNF-03, RNF-06, RNF-09 |
-| Catálogo | JSON versionado no repositório | O catálogo fica separado da interface, com versão, fonte e data | RNF-03, RNF-09 |
+| Catálogo | JSON versionado e arquivos de ícone no repositório | O catálogo fica separado da interface, com versão, fonte, data e o ícone do jogo já ingerido | RNF-03, RNF-09 |
 | Estado pessoal | `localStorage` | Marcações, inventário, data e idioma são um documento pequeno. A MDN indica Web Storage para dado pequeno e persistente no navegador | RNF-01, RNF-05 |
 | Arquivo pessoal | JSON local de exportação e importação | Recupera o estado se o navegador limpar os dados. O arquivo não entra no repositório | RNF-05, RNF-08 |
 | Testes | Vitest | Runner nativo do Vite para as regras de domínio e para o contrato do estado pessoal | RNF-02, RNF-06 |
@@ -22,6 +22,7 @@
 - Catálogo lido de arquivos versionados. Progresso pessoal só no navegador e no arquivo de exportação.
 - Ingestão do catálogo acontece antes do uso, fora do aplicativo. O MVP não lê a wiki durante a consulta.
 - Nomes do jogo ficam no catálogo em inglês e em pt-BR. A UI só escolhe o texto já confirmado.
+- Ícones de item, receita, grupo e utensílio ficam no catálogo, com a fonte da wiki. A consulta devolve a referência do arquivo. A UI não busca a wiki.
 
 ## Alternativas descartadas
 

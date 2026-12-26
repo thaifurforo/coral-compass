@@ -7,11 +7,11 @@
 | Tipagem | A linguagem permite type-checking estático? | Sim. TypeScript strict cobre catálogo, estado pessoal e regras. |
 | Módulos | É possível definir limites de módulo verificáveis? | Sim. As camadas abaixo podem ser bloqueadas por regra de import. |
 | Framework | O framework abstrai detalhes que o agente não precisa gerenciar? | Sim. Vite e React cobrem build e tela. As regras do jogo ficam fora da UI. |
-| Testabilidade | A arquitetura é naturalmente testável? | Sim. Preço, busca, receita, calendário, idioma e importação são funções puras sobre catálogo e estado. |
+| Testabilidade | A arquitetura é naturalmente testável? | Sim. Preço, busca, receita, calendário, idioma, referência de ícone e importação são funções puras sobre catálogo e estado. |
 | Observabilidade | Logs estruturados são naturais nesta stack? | Em parte. O MVP não tem servidor. Falha de catálogo, persistência e importação deve aparecer na tela, com motivo. Log local no console basta para desenvolvimento. |
 
 ### Leitura
-A harnessability é alta se preço, calendário, classificação de receita e escolha de nome ficarem no Service. O risco é a UI calcular preço, decidir receita pronta ou traduzir nome do jogo.
+A harnessability é alta se preço, calendário, classificação de receita, escolha de nome e referência de ícone ficarem no Service. O risco é a UI calcular preço, decidir receita pronta, traduzir nome do jogo ou escolher ícone pelo id.
 
 ## 2. Stack Recomendada
 
@@ -26,7 +26,7 @@ Types → Config → Repository → Service → Runtime → UI
 ```
 
 ### Types
-- Responsabilidade: entidades, ids, enums, `DisplayName`, estado pessoal e formato de exportação.
+- Responsabilidade: entidades, ids, enums, `DisplayName`, `GameIcon`, estado pessoal e formato de exportação.
 - Pode importar: biblioteca padrão da linguagem.
 - Não pode importar: Config, Repository, Service, Runtime, UI.
 
@@ -36,16 +36,17 @@ Types → Config → Repository → Service → Runtime → UI
 - Não pode importar: Repository, Service, Runtime, UI.
 
 ### Repository
-- Responsabilidade: ler o JSON do catálogo, ler e gravar o estado pessoal, ler e gravar o arquivo de exportação.
+- Responsabilidade: ler o JSON do catálogo, ler o arquivo de ícone já ingerido, ler e gravar o estado pessoal, ler e gravar o arquivo de exportação.
 - Pode importar: Types, Config.
 - Não pode importar: Service, Runtime, UI.
-- Não calcula preço, não classifica receita e não escolhe nome de exibição.
+- Não calcula preço, não classifica receita, não escolhe nome de exibição e não busca a wiki.
 
 ### Service
-- Responsabilidade: busca, ficha, preço, museu, templo, preferência, inventário, classificação de receita, calendário, resolução de nome e validação de importação.
+- Responsabilidade: busca, ficha, preço, museu, templo, preferência, inventário, classificação de receita, calendário, resolução de nome, resolução de ícone e validação de importação.
 - Pode importar: Types, Config, Repository.
 - Não pode importar: Runtime, UI.
 - Não traduz nome. Só devolve o texto confirmado ou o fallback explícito.
+- Não escolhe ícone pelo id. Só devolve o arquivo ingerido ou a marca de ícone ausente.
 
 ### Runtime
 - Responsabilidade: iniciar o aplicativo, carregar catálogo, restaurar estado, entregar casos de uso para a UI e tratar falha de carga, quota e importação.
@@ -57,6 +58,7 @@ Types → Config → Repository → Service → Runtime → UI
 - Pode importar: Runtime e Types de apresentação expostos pelo Runtime.
 - Não pode importar: Repository, Service, Config de persistência, nem regra de domínio.
 - Não lê `localStorage` direto e não interpreta o JSON do catálogo.
+- Não busca a wiki e não monta o caminho do ícone. Mostra só a referência devolvida pelo Runtime.
 
 ### Regras mecânicas
 - TypeScript em modo strict.
@@ -72,9 +74,11 @@ graph TD
   RT --> REPO[Repository]
   SVC --> REPO
   REPO --> CAT[Catalogo JSON versionado]
+  REPO --> ICON[Arquivos de icone ingeridos]
   REPO --> LS[localStorage]
   REPO --> FILE[Arquivo local de exportacao]
   SVC --> NAME[Resolucao de nome]
+  SVC --> ICO[Resolucao de icone]
   SVC --> PRICE[Preco por qualidade]
   SVC --> RECIPE[Classificacao de receita]
   SVC --> PLANT[Calendario de plantio]
@@ -88,6 +92,8 @@ Ver [domain.md](./domain.md).
 
 O MVP não tem API HTTP. Os contratos abaixo são operações do Runtime. A UI não chama Repository nem Service direto.
 
+A referência do ícone aponta para o arquivo publicado com o catálogo. Quando a ingestão não tiver o ícone, a referência vem com status `missing` e sem caminho. A consulta ainda devolve o nome. A tela mostra o nome e o aviso de ícone ausente.
+
 ### `startApp`
 Entrada: nenhuma.
 Saída: idioma, estado pessoal, versão do catálogo.
@@ -100,17 +106,18 @@ A troca não altera ids, marcações nem quantidades.
 
 ### `searchItems`
 Entrada: `{ query: string }`
-Saída: lista com id, nome de exibição, aviso de pt-BR não confirmado, preferência e marca de museu quando couber.
+Saída: lista com id, nome de exibição, aviso de pt-BR não confirmado, referência do ícone, preferência e marca de museu quando couber.
 Busca vazia não lista o catálogo inteiro como se fosse resultado. Busca sem resultado devolve lista vazia.
 
 ### `getItem`
 Entrada: `{ itemId: string }`
-Saída: ficha com preços, usos, museu, ofertas, preferência e fatos ausentes marcados como não informados.
+Saída: ficha com preços, usos, museu, ofertas, preferência, referência do ícone do item e dos nomes de receita, grupo e utensílio mostrados, e fatos ausentes marcados como não informados.
 Erro: item inexistente.
 
 ### `searchRecipes` e `getRecipe`
 Entrada de busca: `{ query: string }`
-Saída da receita: ingredientes, quantidades, utensílio quando for cozinha, quantidade produzida e nomes já resolvidos no idioma atual.
+Saída da busca: id, nome de exibição, aviso de pt-BR não confirmado e referência do ícone da receita.
+Saída da receita: ingredientes, quantidades, utensílio quando for cozinha, quantidade produzida, nomes já resolvidos no idioma atual e referência do ícone da receita, de cada ingrediente e do utensílio.
 
 ### `setInventoryQuantity`
 Entrada: `{ itemId: string, quantity: number }`
@@ -119,15 +126,19 @@ Erro: quantidade que não seja inteiro maior ou igual a zero.
 ### `setUtensilOwned`
 Entrada: `{ utensilId: string, owned: boolean }`
 
+### `listInventory` e `listUtensils`
+Saída do inventário: cada item com quantidade gravada, nome de exibição e referência do ícone.
+Saída dos utensílios: cada utensílio do catálogo, se está marcado e a referência do ícone.
+
 ### `listRecipeReadiness`
-Saída: receitas prontas, quase prontas e bloqueadas, com o que falta.
+Saída: receitas prontas, quase prontas e bloqueadas, com o que falta, o nome de exibição e a referência do ícone da receita.
 
 ### `setCalendar`
 Entrada: `{ day, season, year, townRank, greenhouseUnlocked, oceanFarmUnlocked }`
 Erro: dia fora de 1 a 28, ano menor que 1, estação ou rank inválido. O último valor válido permanece.
 
 ### `listPlantings`
-Saída: culturas viáveis e inviáveis, com fatos e motivo. Sem data válida, a operação pede a data e não lista plantio.
+Saída: culturas viáveis e inviáveis, com fatos, motivo, nome de exibição e referência do ícone da cultura. Sem data válida, a operação pede a data e não lista plantio.
 
 ### `setMuseumDonated`, `setOfferingCompleted`, `setPreference`
 Entrada: id e o novo estado.
@@ -135,7 +146,7 @@ Marcar museu não conclui oferta. Concluir oferta não marca museu.
 
 ### `exportPlayerState`
 Saída: arquivo JSON com `schemaVersion`, idioma, data, desbloqueios, inventário, utensílios, museu, ofertas e preferências.
-O catálogo não entra no arquivo.
+O catálogo e os arquivos de ícone não entram no arquivo.
 
 ### `importPlayerState`
 Entrada: arquivo escolhido pela jogadora.
@@ -161,10 +172,10 @@ sequenceDiagram
   UI->>RT: searchItems
   RT->>S: Buscar nos dois nomes
   S->>R: Ler catalogo em memoria
-  S-->>UI: Resultados com nome do idioma atual
+  S-->>UI: Resultados com nome do idioma atual e referencia do icone
   U->>UI: Abre um resultado
   UI->>RT: getItem
-  RT->>S: Montar ficha com preco, usos, museu e templo
+  RT->>S: Montar ficha com preco, usos, museu, templo e icones
   S-->>UI: Ficha
 ```
 
@@ -183,7 +194,7 @@ sequenceDiagram
   RT->>R: Gravar estado pessoal
   UI->>RT: listRecipeReadiness
   RT->>S: Classificar pronta, quase pronta ou bloqueada
-  S-->>UI: Listas e faltas
+  S-->>UI: Listas, faltas e referencia do icone da receita
 ```
 
 ### Listar plantio da data
@@ -200,7 +211,7 @@ sequenceDiagram
   RT->>S: Validar data
   UI->>RT: listPlantings
   RT->>S: Aplicar D+N, estacao, estufa, rank e fazenda submarina
-  S-->>UI: Viaveis e inviaveis com motivo
+  S-->>UI: Viaveis e inviaveis com motivo e referencia do icone
 ```
 
 ### Trocar idioma
@@ -288,6 +299,13 @@ Alternativas: scraper dentro do app; catálogo editável pela jogadora.
 Consequências: o aplicativo lê catálogo pronto. Divergência entre wikis fica registrada na ingestão. Nome em pt-BR sem texto do jogo fica não confirmado.
 RF/RNF atendido: RNF-03, RNF-06, RNF-09.
 
+### ADR-07
+Decisão: o ícone do jogo entra no catálogo na ingestão, com o arquivo e a fonte da wiki. Cada consulta que mostra item, receita, grupo, utensílio ou cultura devolve essa referência.
+Contexto: a direção visual aprovada exige o ícone do jogo. O aplicativo não lê a wiki durante o uso, e a UI não escolhe ícone pelo id.
+Alternativas: a UI montar o ícone pelo id; buscar a wiki na consulta; mostrar só o nome quando o arquivo faltar.
+Consequências: atualizar ícone exige nova versão do catálogo. Ícone não ingerido aparece como ausente, e o nome continua visível. O arquivo de exportação pessoal não leva o catálogo nem os ícones.
+RF/RNF atendido: RF-01, RF-03, RF-07, RF-08, RF-09, RF-11, RNF-03, RNF-09.
+
 ## 9. Riscos Técnicos
 
 | Risco | Severidade | Mitigação |
@@ -299,6 +317,7 @@ RF/RNF atendido: RNF-03, RNF-06, RNF-09.
 | Catálogo grande deixar a busca lenta | Médio | Índice em memória com os dois nomes, montado na carga |
 | Importação aceitar arquivo de outra versão e corromper marcações | Médio | `schemaVersion` obrigatória; arquivo inválido não grava |
 | Texto do jogo em pt-BR incompleto | Alto | `unconfirmed` ou `game-shows-english`; o app não completa a tradução |
+| Ícone ausente, trocado ou buscado pela UI | Alto | Arquivo e fonte gravados na ingestão; consulta devolve a referência ou `missing`; a UI não monta o caminho |
 
 ## 10. Configuração de Sensores Computacionais
 
@@ -307,9 +326,10 @@ Feedforward:
 - [ ] ESLint com regra de camada e mensagem de remediação
 - [x] AGENTS.md apontando para `.catalog/`
 - [ ] Catálogo com schema e versão
+- [ ] Ícone de item, receita, grupo e utensílio com arquivo local e fonte
 
 Feedback:
-- [ ] Testes Vitest de preço, busca bilíngue, fallback de nome, classificação de receita, calendário `D+N` e importação inválida
+- [ ] Testes Vitest de preço, busca bilíngue, fallback de nome, referência de ícone, classificação de receita, calendário `D+N` e importação inválida
 - [ ] Teste de que a UI não importa Repository nem Service
 - [ ] Teste de que exportação e importação preservam idioma e marcações
 - [ ] Build de produção do Vite
@@ -318,30 +338,30 @@ Feedback:
 
 | RF | Componentes |
 |---|---|
-| RF-01 | Service de busca, catálogo de termos, UI de busca |
+| RF-01 | Service de busca, catálogo de termos, ícone do item, UI de busca |
 | RF-02 | Service de preço, `item_price`, ficha |
-| RF-03 | Service de usos, receitas, grupos e uso artesanal |
+| RF-03 | Service de usos, receitas, grupos, uso artesanal e ícones desses nomes |
 | RF-04 | Service de museu, `museum_mark` |
 | RF-05 | Service de templo, `offering_mark` |
 | RF-06 | Service de preferência, `item_preference` |
-| RF-07 | Service de receita, UI de receita |
-| RF-08 | Service de inventário e utensílio |
-| RF-09 | Service de classificação de receita |
+| RF-07 | Service de receita, ícone da receita, dos ingredientes e do utensílio, UI de receita |
+| RF-08 | Service de inventário e utensílio, ícone do item e do utensílio |
+| RF-09 | Service de classificação de receita, ícone da receita |
 | RF-10 | Service de calendário, `player_state` |
-| RF-11 | Service de plantio, `planting_fact` |
+| RF-11 | Service de plantio, `planting_fact`, ícone da cultura |
 | RF-12 | Repository de estado pessoal |
 | RF-13 | Repository de arquivo, validação de importação |
 | RF-14 | Service de nome, `game_term`, idioma em `player_state` |
 
 ## 12. Pontos para a interface
 
-A etapa de interface define telas, e não muda estes contratos, salvo se o fluxo visual exigir dado que o Runtime ainda não devolve:
-- busca de item e de receita
-- ficha do item
-- inventário e utensílios
-- listas de receita
-- data e calendário
+A etapa de interface define telas. A revisão desta arquitetura já inclui a referência do ícone nas consultas. A interface ainda não está escrita. Os contratos atuais cobrem:
+- busca de item e de receita, com referência do ícone
+- ficha do item, com referência do ícone do item e dos usos mostrados
+- inventário e utensílios, com referência do ícone
+- listas de receita, com referência do ícone
+- data e calendário, com referência do ícone da cultura
 - museu e templo a partir da ficha
 - seletor de idioma
 - exportar, importar e limpar estado
-- estados vazio, sem resultado, dado não informado, pt-BR não confirmado e erro de importação
+- estados vazio, sem resultado, dado não informado, pt-BR não confirmado, ícone ausente e erro de importação
