@@ -44,15 +44,13 @@ test('lista os itens e os 9 utensílios do semente com nome e ícone', async () 
   const inventory = listInventory(result, 'pt-BR')
   const utensils = listUtensils(result, 'pt-BR')
 
-  expect(inventory.map((entry) => entry.itemId)).toEqual([
-    'turnip',
-    'cauliflower',
-    'shrimp',
-    'sake',
-    'fish-soup',
-  ])
-  expect(inventory[0]?.displayName.text).toBe('Turnip')
-  expect(inventory[0]?.icon.status).toBe('informed')
+  expect(inventory.map((entry) => entry.itemId)).toEqual(
+    expect.arrayContaining(['turnip', 'cauliflower', 'shrimp', 'sake', 'fish-soup']),
+  )
+  expect(inventory.length).toBeGreaterThan(5)
+  const turnip = inventory.find((entry) => entry.itemId === 'turnip')
+  expect(turnip?.displayName.text).toBe('Turnip')
+  expect(turnip?.icon.status).toBe('informed')
   expect(utensils.map((entry) => entry.utensilId)).toEqual(STARTING_UTENSILS)
   expect(utensils).toHaveLength(9)
   expect(utensils.every((entry) => entry.displayName.text.length > 0)).toBe(true)

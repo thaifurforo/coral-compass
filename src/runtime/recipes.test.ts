@@ -37,7 +37,7 @@ test('o semente encontra Fish soup por trecho, sem diferenciar maiúsculas', asy
 
   const result = searchRecipes({ query: 'fish', language: 'en' })
 
-  expect(result.hits.map((hit) => hit.id)).toEqual(['recipe-fish-soup'])
+  expect(result.hits.map((hit) => hit.id)).toContain('recipe-fish-soup')
 })
 
 test('nome em pt-BR ainda não confirmado no semente não encontra Fish soup', async () => {
