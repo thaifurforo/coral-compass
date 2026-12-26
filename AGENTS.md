@@ -10,6 +10,7 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 - Domínio: [.catalog/domain.md](.catalog/domain.md)
 - Solução técnica: [.catalog/tech-solution.md](.catalog/tech-solution.md)
 - Configuração do harness: [harness.config.yaml](harness.config.yaml)
+- Skills do harness e demais skills do projeto: [.agents/skills](.agents/skills)
 
 A arquitetura foi aprovada. A interface está em debate e ainda não foi escrita. Não iniciar implementação antes da interface e das tasks. A etapa atual do harness é `harness-interface`.
 
