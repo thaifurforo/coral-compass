@@ -20,6 +20,11 @@ const catalog: CatalogDocument = {
   items: [],
   utensils: [],
   itemPrices: [],
+  recipes: [],
+  recipeIngredients: [],
+  ingredientGroups: [],
+  ingredientGroupMembers: [],
+  artisanUses: [],
   plantingFacts: [
     {
       itemId: 'turnip',

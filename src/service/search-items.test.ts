@@ -92,6 +92,11 @@ function catalogFixture(overrides?: Partial<CatalogDocument>): CatalogDocument {
     icons,
     itemPrices: [],
     plantingFacts: [],
+    recipes: [],
+    recipeIngredients: [],
+    ingredientGroups: [],
+    ingredientGroupMembers: [],
+    artisanUses: [],
     ...overrides,
   }
 }
