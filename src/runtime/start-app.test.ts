@@ -3,8 +3,11 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
+import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
-import { startApp } from './start-app.ts'
+import { createMemoryPersonalStorage, createQuotaExceededStorage } from '../repository/memory-storage.ts'
+import type { PlayerState } from '../types/player-state.ts'
+import { persistPersonalState, startApp } from './start-app.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const seedRoot = join(here, '..', '..', 'catalog')
@@ -23,6 +26,83 @@ test('startApp carrega o semente e devolve idioma, estado e versão', async () =
   expect(result.catalogVersion).toBe('seed-0.1.1')
   expect(result.personalState.language).toBe('pt-BR')
   expect(result.personalState.inventory).toEqual({})
+  expect(result.persistenceError).toBeNull()
+})
+
+test('startApp restaura o estado pessoal gravado', async () => {
+  const storage = createMemoryPersonalStorage()
+  const saved: PlayerState = {
+    schemaVersion: PERSONAL_SCHEMA_VERSION,
+    language: 'en',
+    day: 8,
+    season: 'summer',
+    year: 1,
+    townRank: 'D',
+    greenhouseUnlocked: true,
+    oceanFarmUnlocked: false,
+    inventory: { turnip: 3 },
+    ownedUtensils: ['pot'],
+    museumMarks: { turnip: true },
+    offeringMarks: { 'spring-offering': false },
+    preferences: { turnip: 'sell' },
+  }
+
+  expect(persistPersonalState(saved, { personalStorage: storage })).toEqual({ ok: true })
+
+  const result = await startApp({
+    catalogReader: createFileCatalogReader(seedRoot),
+    personalStorage: storage,
+  })
+
+  expect(result.ok).toBe(true)
+  if (!result.ok) {
+    return
+  }
+
+  expect(result.language).toBe('en')
+  expect(result.personalState).toEqual(saved)
+  expect(result.catalogVersion).toBe('seed-0.1.1')
+  expect(result.persistenceError).toBeNull()
+})
+
+test('quota estourada devolve erro e o catálogo permanece consultável', async () => {
+  const written = persistPersonalState(
+    {
+      schemaVersion: PERSONAL_SCHEMA_VERSION,
+      language: 'en',
+      day: 1,
+      season: 'spring',
+      year: 1,
+      townRank: null,
+      greenhouseUnlocked: false,
+      oceanFarmUnlocked: false,
+      inventory: {},
+      ownedUtensils: [],
+      museumMarks: {},
+      offeringMarks: {},
+      preferences: {},
+    },
+    { personalStorage: createQuotaExceededStorage() },
+  )
+
+  expect(written.ok).toBe(false)
+  if (written.ok) {
+    return
+  }
+  expect(written.error.code).toBe('quota-exceeded')
+  expect(written.error.message.length).toBeGreaterThan(0)
+
+  const result = await startApp({
+    catalogReader: createFileCatalogReader(seedRoot),
+    personalStorage: createQuotaExceededStorage(),
+  })
+
+  expect(result.ok).toBe(true)
+  if (!result.ok) {
+    return
+  }
+  expect(result.catalogVersion).toBe('seed-0.1.1')
+  expect(result.language).toBe('pt-BR')
 })
 
 test('catálogo inválido devolve erro e não inventa item', async () => {
