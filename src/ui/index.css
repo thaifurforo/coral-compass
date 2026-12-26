@@ -481,6 +481,104 @@ h1 {
   background: var(--paper);
 }
 
+.item-sheet,
+.recipe-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+}
+
+.sheet-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sheet-heading h1 {
+  margin-bottom: 8px;
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-section);
+}
+
+.sheet-block {
+  padding: var(--space-section);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-block);
+  background: var(--paper);
+}
+
+.sheet-block h2 {
+  margin: 0 0 12px;
+}
+
+.sheet-block-uses {
+  background: var(--rose-soft);
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.price-table th,
+.price-table td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.price-table th {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.quality-warning {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.use-list,
+.ingredient-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.use-button,
+.ingredient-row,
+.artisan-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.use-button {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.use-button-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ingredient-row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
 @media (max-width: 640px) {
   .site-header {
     align-items: flex-start;
@@ -505,5 +603,9 @@ h1 {
 
   .quantity-field {
     width: 100%;
+  }
+
+  .sheet-grid {
+    grid-template-columns: 1fr;
   }
 }

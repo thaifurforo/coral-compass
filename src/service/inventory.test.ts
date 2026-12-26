@@ -62,6 +62,11 @@ const catalog: CatalogDocument = {
   ],
   itemPrices: [],
   plantingFacts: [],
+  recipes: [],
+  recipeIngredients: [],
+  ingredientGroups: [],
+  ingredientGroupMembers: [],
+  artisanUses: [],
 }
 
 function emptyState(overrides: Partial<PlayerState> = {}): PlayerState {

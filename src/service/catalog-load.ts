@@ -1,14 +1,19 @@
 import { EXPECTED_CATALOG_VERSION } from '../config/app.ts'
 import type {
+  ArtisanUse,
   CatalogDocument,
   CatalogItem,
   CatalogLoadError,
   CatalogReader,
+  CatalogRecipe,
   CatalogUtensil,
   CropKind,
   GameIcon,
+  IngredientGroup,
+  IngredientGroupMember,
   ItemPrice,
   PlantingFact,
+  RecipeIngredient,
 } from '../types/catalog.ts'
 
 export type CatalogLoadResult =
@@ -48,6 +53,20 @@ function asNullableBoolean(value: unknown): boolean | null | undefined {
     return value
   }
   return undefined
+}
+
+function asNullableString(value: unknown): string | null | undefined {
+  if (value === null || value === undefined) {
+    return null
+  }
+  if (typeof value === 'string' && value.trim() !== '') {
+    return value
+  }
+  return undefined
+}
+
+function asPositiveInteger(value: unknown): number | null {
+  return typeof value === 'number' && Number.isInteger(value) && value > 0 ? value : null
 }
 
 function readIcons(value: unknown): GameIcon[] | null {
@@ -155,6 +174,140 @@ function readItemPrices(value: unknown): ItemPrice[] | null {
   return prices
 }
 
+function readRecipes(value: unknown): CatalogRecipe[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const recipes: CatalogRecipe[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const id = asString(entry.id)
+    const termId = asString(entry.termId)
+    const kind = asString(entry.kind)
+    const outputItemId = asString(entry.outputItemId)
+    const outputQuantity = asPositiveInteger(entry.outputQuantity)
+    const utensilId = asNullableString(entry.utensilId)
+    if (!id || !termId || !kind || !outputItemId || !outputQuantity || utensilId === undefined) {
+      return null
+    }
+    recipes.push({
+      id,
+      termId,
+      kind,
+      utensilId,
+      outputItemId,
+      outputQuantity,
+    })
+  }
+  return recipes
+}
+
+function readRecipeIngredients(value: unknown): RecipeIngredient[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const ingredients: RecipeIngredient[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const recipeId = asString(entry.recipeId)
+    const position = asPositiveInteger(entry.position)
+    const quantity = asPositiveInteger(entry.quantity)
+    const itemId = asNullableString(entry.itemId)
+    const groupId = asNullableString(entry.groupId)
+    const alternativeKey = asNullableString(entry.alternativeKey)
+    if (
+      !recipeId ||
+      !position ||
+      !quantity ||
+      itemId === undefined ||
+      groupId === undefined ||
+      alternativeKey === undefined
+    ) {
+      return null
+    }
+    ingredients.push({
+      recipeId,
+      position,
+      quantity,
+      itemId,
+      groupId,
+      alternativeKey,
+    })
+  }
+  return ingredients
+}
+
+function readIngredientGroups(value: unknown): IngredientGroup[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const groups: IngredientGroup[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const id = asString(entry.id)
+    const termId = asString(entry.termId)
+    if (!id || !termId) {
+      return null
+    }
+    groups.push({ id, termId })
+  }
+  return groups
+}
+
+function readIngredientGroupMembers(value: unknown): IngredientGroupMember[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const members: IngredientGroupMember[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const groupId = asString(entry.groupId)
+    const itemId = asString(entry.itemId)
+    if (!groupId || !itemId) {
+      return null
+    }
+    members.push({ groupId, itemId })
+  }
+  return members
+}
+
+function readArtisanUses(value: unknown): ArtisanUse[] | null {
+  if (value === undefined) {
+    return []
+  }
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const uses: ArtisanUse[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const itemId = asString(entry.itemId)
+    const machineTermId = asString(entry.machineTermId)
+    const productItemId = asString(entry.productItemId)
+    const sourceId = asString(entry.sourceId)
+    if (!itemId || !machineTermId || !productItemId || !sourceId) {
+      return null
+    }
+    uses.push({ itemId, machineTermId, productItemId, sourceId })
+  }
+  return uses
+}
+
 function readPlantingFacts(value: unknown): PlantingFact[] | null {
   if (!Array.isArray(value)) {
     return null
@@ -241,7 +394,22 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   const utensils = readUtensils(parsed.utensils)
   const itemPrices = readItemPrices(parsed.itemPrices)
   const plantingFacts = readPlantingFacts(parsed.plantingFacts)
-  if (!items || !utensils || !itemPrices || !plantingFacts) {
+  const recipes = readRecipes(parsed.recipes)
+  const recipeIngredients = readRecipeIngredients(parsed.recipeIngredients)
+  const ingredientGroups = readIngredientGroups(parsed.ingredientGroups)
+  const ingredientGroupMembers = readIngredientGroupMembers(parsed.ingredientGroupMembers)
+  const artisanUses = readArtisanUses(parsed.artisanUses)
+  if (
+    !items ||
+    !utensils ||
+    !itemPrices ||
+    !plantingFacts ||
+    !recipes ||
+    !recipeIngredients ||
+    !ingredientGroups ||
+    !ingredientGroupMembers ||
+    !artisanUses
+  ) {
     return failure('O catálogo está inválido. Os itens não foram inventados.')
   }
 
@@ -269,6 +437,11 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       icons,
       itemPrices,
       plantingFacts,
+      recipes,
+      recipeIngredients,
+      ingredientGroups,
+      ingredientGroupMembers,
+      artisanUses,
     },
   }
 }
