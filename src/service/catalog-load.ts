@@ -1,18 +1,19 @@
 import { EXPECTED_CATALOG_VERSION } from '../config/app.ts'
 import type {
+  ArtisanUse,
   CatalogDocument,
-  CatalogIngredientGroup,
-  CatalogIngredientGroupMember,
   CatalogItem,
   CatalogLoadError,
   CatalogReader,
   CatalogRecipe,
-  CatalogRecipeIngredient,
   CatalogUtensil,
   CropKind,
   GameIcon,
+  IngredientGroup,
+  IngredientGroupMember,
   ItemPrice,
   PlantingFact,
+  RecipeIngredient,
   RecipeKind,
 } from '../types/catalog.ts'
 
@@ -46,6 +47,16 @@ function asNullableNumber(value: unknown): number | null | undefined {
   return undefined
 }
 
+function asNullableBoolean(value: unknown): boolean | null | undefined {
+  if (value === null || value === undefined) {
+    return null
+  }
+  if (typeof value === 'boolean') {
+    return value
+  }
+  return undefined
+}
+
 function asNullableString(value: unknown): string | null | undefined {
   if (value === null || value === undefined) {
     return null
@@ -58,16 +69,6 @@ function asNullableString(value: unknown): string | null | undefined {
 
 function asPositiveInteger(value: unknown): number | null {
   return typeof value === 'number' && Number.isInteger(value) && value > 0 ? value : null
-}
-
-function asNullableBoolean(value: unknown): boolean | null | undefined {
-  if (value === null || value === undefined) {
-    return null
-  }
-  if (typeof value === 'boolean') {
-    return value
-  }
-  return undefined
 }
 
 function readIcons(value: unknown): GameIcon[] | null {
@@ -175,90 +176,6 @@ function readItemPrices(value: unknown): ItemPrice[] | null {
   return prices
 }
 
-function readPlantingFacts(value: unknown): PlantingFact[] | null {
-  if (!Array.isArray(value)) {
-    return null
-  }
-
-  const facts: PlantingFact[] = []
-  for (const entry of value) {
-    if (!isRecord(entry)) {
-      return null
-    }
-    const itemId = asString(entry.itemId)
-    const cropKind = asString(entry.cropKind)
-    const growthDaysStatus = asString(entry.growthDaysStatus)
-    const sourceId = asString(entry.sourceId)
-    const growthDays = asNullableNumber(entry.growthDays)
-    const regrows = asNullableBoolean(entry.regrows)
-    const regrowIntervalDays = asNullableNumber(entry.regrowIntervalDays)
-    if (
-      !itemId ||
-      !cropKind ||
-      !CROP_KINDS.includes(cropKind as CropKind) ||
-      !growthDaysStatus ||
-      !sourceId ||
-      growthDays === undefined ||
-      regrows === undefined ||
-      regrowIntervalDays === undefined
-    ) {
-      return null
-    }
-    facts.push({
-      itemId,
-      cropKind,
-      growthDays,
-      growthDaysStatus,
-      regrows,
-      regrowIntervalDays,
-      seasons: typeof entry.seasons === 'string' ? entry.seasons : null,
-      townRankRequired: typeof entry.townRankRequired === 'string' ? entry.townRankRequired : null,
-      sourceId,
-    })
-  }
-  return facts
-}
-
-function readIngredientGroups(value: unknown): CatalogIngredientGroup[] | null {
-  if (!Array.isArray(value)) {
-    return null
-  }
-
-  const groups: CatalogIngredientGroup[] = []
-  for (const entry of value) {
-    if (!isRecord(entry)) {
-      return null
-    }
-    const id = asString(entry.id)
-    const termId = asString(entry.termId)
-    if (!id || !termId) {
-      return null
-    }
-    groups.push({ id, termId })
-  }
-  return groups
-}
-
-function readIngredientGroupMembers(value: unknown): CatalogIngredientGroupMember[] | null {
-  if (!Array.isArray(value)) {
-    return null
-  }
-
-  const members: CatalogIngredientGroupMember[] = []
-  for (const entry of value) {
-    if (!isRecord(entry)) {
-      return null
-    }
-    const groupId = asString(entry.groupId)
-    const itemId = asString(entry.itemId)
-    if (!groupId || !itemId) {
-      return null
-    }
-    members.push({ groupId, itemId })
-  }
-  return members
-}
-
 function readRecipes(value: unknown): CatalogRecipe[] | null {
   if (!Array.isArray(value)) {
     return null
@@ -304,12 +221,12 @@ function readRecipes(value: unknown): CatalogRecipe[] | null {
   return recipes
 }
 
-function readRecipeIngredients(value: unknown): CatalogRecipeIngredient[] | null {
+function readRecipeIngredients(value: unknown): RecipeIngredient[] | null {
   if (!Array.isArray(value)) {
     return null
   }
 
-  const ingredients: CatalogRecipeIngredient[] = []
+  const ingredients: RecipeIngredient[] = []
   for (const entry of value) {
     if (!isRecord(entry)) {
       return null
@@ -343,6 +260,115 @@ function readRecipeIngredients(value: unknown): CatalogRecipeIngredient[] | null
     })
   }
   return ingredients
+}
+
+function readIngredientGroups(value: unknown): IngredientGroup[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const groups: IngredientGroup[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const id = asString(entry.id)
+    const termId = asString(entry.termId)
+    if (!id || !termId) {
+      return null
+    }
+    groups.push({ id, termId })
+  }
+  return groups
+}
+
+function readIngredientGroupMembers(value: unknown): IngredientGroupMember[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const members: IngredientGroupMember[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const groupId = asString(entry.groupId)
+    const itemId = asString(entry.itemId)
+    if (!groupId || !itemId) {
+      return null
+    }
+    members.push({ groupId, itemId })
+  }
+  return members
+}
+
+function readArtisanUses(value: unknown): ArtisanUse[] | null {
+  if (value === undefined) {
+    return []
+  }
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const uses: ArtisanUse[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const itemId = asString(entry.itemId)
+    const machineTermId = asString(entry.machineTermId)
+    const productItemId = asString(entry.productItemId)
+    const sourceId = asString(entry.sourceId)
+    if (!itemId || !machineTermId || !productItemId || !sourceId) {
+      return null
+    }
+    uses.push({ itemId, machineTermId, productItemId, sourceId })
+  }
+  return uses
+}
+
+function readPlantingFacts(value: unknown): PlantingFact[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const facts: PlantingFact[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const itemId = asString(entry.itemId)
+    const cropKind = asString(entry.cropKind)
+    const growthDaysStatus = asString(entry.growthDaysStatus)
+    const sourceId = asString(entry.sourceId)
+    const growthDays = asNullableNumber(entry.growthDays)
+    const regrows = asNullableBoolean(entry.regrows)
+    const regrowIntervalDays = asNullableNumber(entry.regrowIntervalDays)
+    if (
+      !itemId ||
+      !cropKind ||
+      !CROP_KINDS.includes(cropKind as CropKind) ||
+      !growthDaysStatus ||
+      !sourceId ||
+      growthDays === undefined ||
+      regrows === undefined ||
+      regrowIntervalDays === undefined
+    ) {
+      return null
+    }
+    facts.push({
+      itemId,
+      cropKind,
+      growthDays,
+      growthDaysStatus,
+      regrows,
+      regrowIntervalDays,
+      seasons: typeof entry.seasons === 'string' ? entry.seasons : null,
+      townRankRequired: typeof entry.townRankRequired === 'string' ? entry.townRankRequired : null,
+      sourceId,
+    })
+  }
+  return facts
 }
 
 export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadResult> {
@@ -391,6 +417,7 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   const recipeIngredients = readRecipeIngredients(parsed.recipeIngredients)
   const ingredientGroups = readIngredientGroups(parsed.ingredientGroups)
   const ingredientGroupMembers = readIngredientGroupMembers(parsed.ingredientGroupMembers)
+  const artisanUses = readArtisanUses(parsed.artisanUses)
   if (
     !items ||
     !utensils ||
@@ -399,7 +426,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
     !recipes ||
     !recipeIngredients ||
     !ingredientGroups ||
-    !ingredientGroupMembers
+    !ingredientGroupMembers ||
+    !artisanUses
   ) {
     return failure('O catálogo está inválido. Os itens não foram inventados.')
   }
@@ -432,6 +460,7 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       recipeIngredients,
       ingredientGroups,
       ingredientGroupMembers,
+      artisanUses,
     },
   }
 }

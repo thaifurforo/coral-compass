@@ -24,6 +24,7 @@ const catalog: CatalogDocument = {
   recipeIngredients: [],
   ingredientGroups: [],
   ingredientGroupMembers: [],
+  artisanUses: [],
   plantingFacts: [
     {
       itemId: 'turnip',

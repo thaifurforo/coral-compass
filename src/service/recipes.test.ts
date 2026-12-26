@@ -260,6 +260,7 @@ const catalog: CatalogDocument = {
   recipeIngredients,
   ingredientGroups,
   ingredientGroupMembers,
+  artisanUses: [],
 }
 
 function emptyState(overrides: Partial<PlayerState> = {}): PlayerState {

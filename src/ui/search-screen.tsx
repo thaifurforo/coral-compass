@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { searchItems, type ItemSearchHit } from '../runtime/search-items.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
+import { ItemSheetScreen } from './item-sheet.tsx'
+import { RecipeSheetScreen } from './recipe-sheet.tsx'
 
 function EmptyIllustration() {
   return (
@@ -91,9 +93,32 @@ export function SearchScreen({ language }: { language: UiLanguage }) {
   const text = copy[language]
   const [query, setQuery] = useState('')
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
+  const [openRecipeId, setOpenRecipeId] = useState<string | null>(null)
   const result = searchItems({ query, language })
-  const selectedHitId =
-    selectedItemId && result.hits.some((hit) => hit.id === selectedItemId) ? selectedItemId : null
+
+  if (selectedItemId && openRecipeId) {
+    return (
+      <RecipeSheetScreen
+        recipeId={openRecipeId}
+        language={language}
+        onBack={() => setOpenRecipeId(null)}
+      />
+    )
+  }
+
+  if (selectedItemId) {
+    return (
+      <ItemSheetScreen
+        itemId={selectedItemId}
+        language={language}
+        onBack={() => {
+          setSelectedItemId(null)
+          setOpenRecipeId(null)
+        }}
+        onOpenRecipe={setOpenRecipeId}
+      />
+    )
+  }
 
   return (
     <section>
@@ -132,7 +157,7 @@ export function SearchScreen({ language }: { language: UiLanguage }) {
               key={hit.id}
               hit={hit}
               language={language}
-              selected={selectedHitId === hit.id}
+              selected={false}
               onSelect={setSelectedItemId}
             />
           ))}

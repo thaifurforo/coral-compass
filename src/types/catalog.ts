@@ -57,36 +57,6 @@ export type CatalogUtensil = {
   termId: string
 }
 
-export type RecipeKind = 'cooking' | 'crafting'
-
-export type CatalogRecipe = {
-  id: string
-  termId: string
-  kind: RecipeKind | string
-  utensilId: string | null
-  outputItemId: string
-  outputQuantity: number
-}
-
-export type CatalogRecipeIngredient = {
-  recipeId: string
-  position: number
-  quantity: number
-  itemId: string | null
-  groupId: string | null
-  alternativeKey: string | null
-}
-
-export type CatalogIngredientGroup = {
-  id: string
-  termId: string
-}
-
-export type CatalogIngredientGroupMember = {
-  groupId: string
-  itemId: string
-}
-
 export type ItemPrice = {
   itemId: string
   quality: string
@@ -109,6 +79,47 @@ export type PlantingFact = {
   sourceId: string
 }
 
+export type RecipeKind = 'cooking' | 'crafting'
+
+export type CatalogRecipe = {
+  id: string
+  termId: string
+  kind: RecipeKind | string
+  utensilId: string | null
+  outputItemId: string
+  outputQuantity: number
+}
+
+export type RecipeIngredient = {
+  recipeId: string
+  position: number
+  quantity: number
+  itemId: string | null
+  groupId: string | null
+  alternativeKey: string | null
+}
+
+export type IngredientGroup = {
+  id: string
+  termId: string
+}
+
+export type IngredientGroupMember = {
+  groupId: string
+  itemId: string
+}
+
+export type CatalogRecipeIngredient = RecipeIngredient
+export type CatalogIngredientGroup = IngredientGroup
+export type CatalogIngredientGroupMember = IngredientGroupMember
+
+export type ArtisanUse = {
+  itemId: string
+  machineTermId: string
+  productItemId: string
+  sourceId: string
+}
+
 export type CatalogDocument = {
   manifest: CatalogManifest
   sources: KnowledgeSource[]
@@ -119,10 +130,86 @@ export type CatalogDocument = {
   itemPrices: ItemPrice[]
   plantingFacts: PlantingFact[]
   recipes: CatalogRecipe[]
-  recipeIngredients: CatalogRecipeIngredient[]
-  ingredientGroups: CatalogIngredientGroup[]
-  ingredientGroupMembers: CatalogIngredientGroupMember[]
+  recipeIngredients: RecipeIngredient[]
+  ingredientGroups: IngredientGroup[]
+  ingredientGroupMembers: IngredientGroupMember[]
+  artisanUses: ArtisanUse[]
 }
+
+export type QualityId = 'basic' | 'bronze' | 'silver' | 'gold' | 'osmium'
+
+export type PriceAmountStatus = 'informed' | 'calculated' | 'missing' | 'not-sellable'
+
+export type ItemPriceRow = {
+  quality: QualityId | 'single'
+  qualityName: DisplayName | null
+  amount: number | null
+  amountStatus: PriceAmountStatus
+}
+
+export type ItemUseVia = 'name' | 'group'
+
+export type ItemRecipeUse = {
+  recipeId: string
+  recipeName: DisplayName
+  recipeIcon: ResolvedGameIcon
+  kind: RecipeKind | string
+  via: ItemUseVia
+  groupName: DisplayName | null
+  groupIcon: ResolvedGameIcon | null
+  utensilName: DisplayName | null
+  utensilIcon: ResolvedGameIcon | null
+}
+
+export type ItemArtisanUse = {
+  productName: DisplayName
+  productIcon: ResolvedGameIcon
+  machineName: DisplayName
+  machineIcon: ResolvedGameIcon
+}
+
+export type ItemSheet = {
+  id: string
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+  sellable: boolean
+  hasQuality: boolean
+  prices: ItemPriceRow[]
+  uses: ItemRecipeUse[]
+  artisanUses: ItemArtisanUse[]
+  artisanInformed: boolean
+}
+
+export type RecipeIngredientView = {
+  position: number
+  quantity: number
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+  kind: 'item' | 'group' | 'alternative'
+}
+
+export type RecipeSheet = {
+  id: string
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+  kind: RecipeKind | string
+  outputQuantity: number
+  ingredients: RecipeIngredientView[]
+  utensilName: DisplayName | null
+  utensilIcon: ResolvedGameIcon | null
+}
+
+export type ItemLookupError = {
+  message: string
+}
+
+export type GetItemResult =
+  | { ok: true; item: ItemSheet }
+  | { ok: false; error: ItemLookupError }
+
+export type GetRecipeResult =
+  | { ok: true; recipe: RecipeSheet }
+  | { ok: false; error: ItemLookupError }
 
 export type RecipeReadiness = 'ready' | 'almost' | 'blocked'
 

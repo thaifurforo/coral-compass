@@ -104,10 +104,6 @@ const catalog: CatalogDocument = {
       sourceId: 'wiki-cauliflower',
     },
   ],
-  recipes: [],
-  recipeIngredients: [],
-  ingredientGroups: [],
-  ingredientGroupMembers: [],
   plantingFacts: [
     {
       itemId: 'turnip',
@@ -132,6 +128,11 @@ const catalog: CatalogDocument = {
       sourceId: 'wiki-cauliflower',
     },
   ],
+  recipes: [],
+  recipeIngredients: [],
+  ingredientGroups: [],
+  ingredientGroupMembers: [],
+  artisanUses: [],
 }
 
 function state(overrides: Partial<PlayerState> = {}): PlayerState {

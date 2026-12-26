@@ -32,4 +32,5 @@ test('a carga do semente devolve itens e os 9 utensílios do catálogo', async (
     'turnip',
     'cauliflower',
   ])
+  expect(loaded.catalog.artisanUses).toEqual([])
 })
