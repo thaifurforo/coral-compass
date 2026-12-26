@@ -12,7 +12,7 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 - Configuração do harness: [harness.config.yaml](harness.config.yaml)
 - Skills do harness e demais skills do projeto: [.agents/skills](.agents/skills)
 
-A revisão da arquitetura para o ícone do jogo foi gravada e espera aprovação. A interface está em debate e ainda não foi escrita. Não iniciar implementação antes da interface e das tasks. A etapa atual do harness é a revisão de `harness-architecture`, antes de retomar `harness-interface`.
+A revisão da arquitetura para o ícone do jogo foi aprovada. A interface está em debate e ainda não foi escrita. Não iniciar implementação antes da interface e das tasks. A etapa atual do harness é `harness-interface`.
 
 ## Camadas
 
