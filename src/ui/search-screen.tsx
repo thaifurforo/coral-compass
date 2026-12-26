@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { searchItems, type ItemSearchHit } from '../runtime/search-items.ts'
+import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { ItemSheetScreen } from './item-sheet.tsx'
@@ -89,7 +90,15 @@ function SearchHitButton({
   )
 }
 
-export function SearchScreen({ language }: { language: UiLanguage }) {
+export function SearchScreen({
+  language,
+  started,
+  onStartedChange,
+}: {
+  language: UiLanguage
+  started: StartedApp
+  onStartedChange: (started: StartedApp) => void
+}) {
   const text = copy[language]
   const [query, setQuery] = useState('')
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
@@ -111,6 +120,8 @@ export function SearchScreen({ language }: { language: UiLanguage }) {
       <ItemSheetScreen
         itemId={selectedItemId}
         language={language}
+        started={started}
+        onStartedChange={onStartedChange}
         onBack={() => {
           setSelectedItemId(null)
           setOpenRecipeId(null)

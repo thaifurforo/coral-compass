@@ -97,6 +97,8 @@ function catalogFixture(overrides?: Partial<CatalogDocument>): CatalogDocument {
     ingredientGroups: [],
     ingredientGroupMembers: [],
     artisanUses: [],
+    templeOfferings: [],
+    offeringRequirements: [],
     ...overrides,
   }
 }

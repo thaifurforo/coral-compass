@@ -49,7 +49,7 @@ O semente permanece: Turnip, Cauliflower, Shrimp, Sake, Fish soup e os 9 utensí
 - 18 ícones sem arquivo próprio na wiki: Pickled bluecole, Pickled labu, Pickled marinip, Pickled pink coralcap, Pickled pumpkin, Pickled red reefbud, Pickled spring sealeaf, Pickled sweet potato, Pickled twinshade sealeaf, Pickled wasabi, Maple tree, Oak tree, Pine tree, Poplar tree, Mahogany tree, Large buffalo milk, Large century ostrich egg e Large ostrich mayonnaise. Esses termos estão publicados com `iconStatus` `missing`. Arquivos de semente de árvore não foram usados como ícone da árvore.
 - Preço de venda ausente na fonte. 455 itens entram por outro dado de cobertura e ficam sem preço publicado. A ficha deve mostrar o dado como não informado, sem inventar valor.
 - Crop Price e Fish Price. O preço publicado é o preço base da wiki, sem o bônus de habilidade.
-- Marcação de museu, templo e preferência. Isso é T-08 e não entra neste catálogo.
+- A marcação de museu, templo e preferência continua na interface já publicada; este catálogo só acrescenta os itens, as ofertas e os fatos.
 
 Item sem nenhum dado de cobertura não foi publicado.
 

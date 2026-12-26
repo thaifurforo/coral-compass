@@ -1,4 +1,11 @@
+import { useState } from 'react'
 import { getItem, type ItemSheet } from '../runtime/get-item.ts'
+import {
+  setMuseumDonated,
+  setOfferingCompleted,
+  setPreference,
+} from '../runtime/personal-marks.ts'
+import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
 
@@ -45,16 +52,30 @@ function recipeUseLabel(use: ItemSheet['uses'][number]): string {
 export function ItemSheetScreen({
   itemId,
   language,
+  started,
+  onStartedChange,
   onBack,
   onOpenRecipe,
 }: {
   itemId: string
   language: UiLanguage
+  started: StartedApp
+  onStartedChange: (started: StartedApp) => void
   onBack: () => void
   onOpenRecipe: (recipeId: string) => void
 }) {
   const text = copy[language]
+  const [persistError, setPersistError] = useState<string | null>(null)
   const result = getItem({ itemId, language })
+
+  function applyWrite(next: ReturnType<typeof setPreference>) {
+    if (!next.ok) {
+      setPersistError(next.error.message)
+      return
+    }
+    setPersistError(null)
+    onStartedChange(next.started)
+  }
 
   if (!result.ok) {
     return (
@@ -85,6 +106,8 @@ export function ItemSheetScreen({
           <p className="support">{text.itemSheetIconHint}</p>
         </div>
       </div>
+
+      {persistError ? <p className="alert">{persistError}</p> : null}
 
       <div className="sheet-grid">
         <section className="sheet-block">
@@ -180,6 +203,113 @@ export function ItemSheetScreen({
             </span>
           </p>
         ))}
+      </section>
+
+      <div className="sheet-grid">
+        <section className="sheet-block">
+          <h2>{text.museumTitle}</h2>
+          {!item.museum.donatable ? (
+            <p className="body-text">{text.museumCannotDonate}</p>
+          ) : (
+            <>
+              <p className="body-text">{text.museumCanDonate}</p>
+              <p className="body-text">
+                {item.museum.donated ? text.museumDonated : text.museumPending}
+              </p>
+              <button
+                className="button"
+                type="button"
+                onClick={() => {
+                  applyWrite(
+                    setMuseumDonated(
+                      { itemId: item.id, donated: !item.museum.donated },
+                      { started },
+                    ),
+                  )
+                }}
+              >
+                {item.museum.donated ? text.museumUnmark : text.museumMark}
+              </button>
+            </>
+          )}
+        </section>
+
+        <section className="sheet-block">
+          <h2>{text.templeTitle}</h2>
+          {item.offerings.length === 0 ? (
+            <p className="body-text">{text.templeNone}</p>
+          ) : (
+            <ul className="offering-list">
+              {item.offerings.map((offering) => (
+                <li key={offering.offeringId} className="offering-row">
+                  <p className="body-text">
+                    {offering.offeringName.text} · {offering.altarName.text} · {text.templeQuantity}{' '}
+                    {offering.quantity}
+                    {offering.requiredQualityName
+                      ? ` · ${text.templeQuality} ${offering.requiredQualityName.text}`
+                      : ''}
+                  </p>
+                  {language === 'pt-BR' &&
+                  (!offering.offeringName.ptBrConfirmed ||
+                    !offering.altarName.ptBrConfirmed ||
+                    (offering.requiredQualityName && !offering.requiredQualityName.ptBrConfirmed)) ? (
+                    <p className="alert">{text.ptBrUnconfirmed}</p>
+                  ) : null}
+                  <button
+                    className="button"
+                    type="button"
+                    onClick={() => {
+                      applyWrite(
+                        setOfferingCompleted(
+                          { offeringId: offering.offeringId, completed: !offering.completed },
+                          { started },
+                        ),
+                      )
+                    }}
+                  >
+                    {offering.completed ? text.unmarkOffering : text.markOffering}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+
+      <section className="sheet-block">
+        <h2>{text.preferenceTitle}</h2>
+        <div className="preference-actions">
+          <button
+            className="button"
+            type="button"
+            aria-pressed={item.preference === 'sell'}
+            onClick={() => {
+              applyWrite(setPreference({ itemId: item.id, preference: 'sell' }, { started }))
+            }}
+          >
+            {text.preferenceSell}
+          </button>
+          <button
+            className="button"
+            type="button"
+            aria-pressed={item.preference === 'keep'}
+            onClick={() => {
+              applyWrite(setPreference({ itemId: item.id, preference: 'keep' }, { started }))
+            }}
+          >
+            {text.preferenceKeep}
+          </button>
+          <button
+            className="button"
+            type="button"
+            aria-pressed={item.preference === null}
+            onClick={() => {
+              applyWrite(setPreference({ itemId: item.id, preference: null }, { started }))
+            }}
+          >
+            {text.preferenceNone}
+          </button>
+        </div>
       </section>
     </section>
   )

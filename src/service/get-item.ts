@@ -6,12 +6,17 @@ import type {
   GameTerm,
   GetItemResult,
   ItemArtisanUse,
+  ItemMuseum,
+  ItemOffering,
+  ItemPreference,
   ItemPriceRow,
   ItemRecipeUse,
   QualityId,
   RecipeIngredient,
   ResolvedGameIcon,
 } from '../types/catalog.ts'
+import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
+import type { PlayerState } from '../types/player-state.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 
@@ -207,16 +212,90 @@ function artisanFor(
   }
 }
 
+function emptyPersonalMarks(): PlayerState {
+  return {
+    schemaVersion: PERSONAL_SCHEMA_VERSION,
+    language: 'pt-BR',
+    day: null,
+    season: null,
+    year: null,
+    townRank: null,
+    greenhouseUnlocked: false,
+    oceanFarmUnlocked: false,
+    inventory: {},
+    ownedUtensils: [],
+    museumMarks: {},
+    offeringMarks: {},
+    preferences: {},
+  }
+}
+
+function museumFor(item: CatalogItem, personalState: PlayerState): ItemMuseum {
+  if (!item.museumDonatable) {
+    return { donatable: false, donated: false }
+  }
+
+  return {
+    donatable: true,
+    donated: personalState.museumMarks[item.id] === true,
+  }
+}
+
+function preferenceFor(personalState: PlayerState, itemId: string): ItemPreference | null {
+  const preference = personalState.preferences[itemId]
+  return preference === 'sell' || preference === 'keep' ? preference : null
+}
+
+function qualityDisplay(
+  catalog: CatalogDocument,
+  quality: string,
+  language: AppLanguage,
+): DisplayName {
+  return displayForTerm(catalog, `quality-${quality}`, language)
+}
+
+function offeringsFor(
+  catalog: CatalogDocument,
+  item: CatalogItem,
+  language: AppLanguage,
+  personalState: PlayerState,
+): ItemOffering[] {
+  const requirements = catalog.offeringRequirements.filter((entry) => entry.itemId === item.id)
+  const offerings: ItemOffering[] = []
+
+  for (const requirement of requirements) {
+    const offering = catalog.templeOfferings.find((entry) => entry.id === requirement.offeringId)
+    if (!offering) {
+      continue
+    }
+
+    offerings.push({
+      offeringId: offering.id,
+      offeringName: displayForTerm(catalog, offering.termId, language),
+      altarName: displayForTerm(catalog, offering.altarTermId, language),
+      quantity: requirement.quantity,
+      requiredQualityName: requirement.requiredQuality
+        ? qualityDisplay(catalog, requirement.requiredQuality, language)
+        : null,
+      completed: personalState.offeringMarks[offering.id] === true,
+    })
+  }
+
+  return offerings
+}
+
 export function getItem(input: {
   catalog: CatalogDocument
   itemId: string
   language: AppLanguage
+  personalState?: PlayerState
 }): GetItemResult {
   const item = input.catalog.items.find((entry) => entry.id === input.itemId)
   if (!item) {
     return { ok: false, error: { message: UNKNOWN_ITEM_MESSAGE } }
   }
 
+  const personalState = input.personalState ?? emptyPersonalMarks()
   const artisan = artisanFor(input.catalog, item, input.language)
 
   return {
@@ -231,6 +310,9 @@ export function getItem(input: {
       uses: usesFor(input.catalog, item, input.language),
       artisanUses: artisan.artisanUses,
       artisanInformed: artisan.artisanInformed,
+      museum: museumFor(item, personalState),
+      offerings: offeringsFor(input.catalog, item, input.language, personalState),
+      preference: preferenceFor(personalState, item.id),
     },
   }
 }

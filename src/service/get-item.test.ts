@@ -93,6 +93,8 @@ function catalogFixture(overrides?: Partial<CatalogDocument>): CatalogDocument {
       term('pebble', 'item', 'Pebble'),
       term('token', 'item', 'Token'),
       term('relic', 'item', 'Relic'),
+      term('spring-sesajen', 'offering', 'Spring Sesajen'),
+      term('crop-altar', 'altar', 'Crop altar'),
       ...qualityTerms,
     ],
     items: [
@@ -224,6 +226,17 @@ function catalogFixture(overrides?: Partial<CatalogDocument>): CatalogDocument {
       { groupId: 'any-vegetable', itemId: 'cauliflower' },
     ] satisfies IngredientGroupMember[],
     artisanUses: [],
+    templeOfferings: [
+      { id: 'spring-sesajen', termId: 'spring-sesajen', altarTermId: 'crop-altar' },
+    ],
+    offeringRequirements: [
+      {
+        offeringId: 'spring-sesajen',
+        itemId: 'turnip',
+        quantity: 1,
+        requiredQuality: null,
+      },
+    ],
     ...overrides,
   }
 }
