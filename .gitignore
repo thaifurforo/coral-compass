@@ -13,6 +13,18 @@ player-state/
 *.player-state.json
 coral-compass-export*.json
 
+# Dependências e build
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
 # Sistema
 .DS_Store
 Thumbs.db
