@@ -58,3 +58,10 @@ test('em inglês, o nome exibido é o nome original', () => {
   expect(resolved.text).toBe('Turnip')
   expect(resolved.language).toBe('en')
 })
+
+test('em inglês, nome sem confirmação continua no nome original e sem exigir o texto em pt-BR', () => {
+  const resolved = resolveDisplayName(unconfirmedTurnip, 'en')
+
+  expect(resolved.text).toBe('Turnip')
+  expect(resolved.language).toBe('en')
+})

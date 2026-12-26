@@ -51,8 +51,9 @@ A pipe manual é o workflow [`.github/workflows/preview.yml`](../.github/workflo
 
 1. Abrir Actions do repositório.
 2. Escolher **Publicar preview**.
-3. Informar o número do pull request.
-4. Rodar o workflow.
+3. Em **Use workflow from**, escolher a branch `main`.
+4. Informar o número do pull request.
+5. Rodar o workflow.
 
 O workflow lê a `main` e o head do pull request aberto, repete os sensores, gera a produção com base `/coral-compass/`, gera o preview com base `/coral-compass/preview/` e publica os dois no mesmo site.
 

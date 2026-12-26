@@ -78,10 +78,27 @@ export type CatalogDocument = {
   manifest: CatalogManifest
   sources: KnowledgeSource[]
   terms: GameTerm[]
-  icons: GameIcon[]
   items: CatalogItem[]
+  icons: GameIcon[]
   itemPrices: ItemPrice[]
   plantingFacts: PlantingFact[]
+}
+
+export type ItemPreference = 'sell' | 'keep'
+
+export type ItemSearchHit = {
+  id: string
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+  preference: ItemPreference | null
+  museum: { donated: boolean } | null
+}
+
+export type ItemSearchStatus = 'idle' | 'no-result' | 'results'
+
+export type ItemSearchResult = {
+  status: ItemSearchStatus
+  hits: ItemSearchHit[]
 }
 
 export type CatalogLoadError = {
