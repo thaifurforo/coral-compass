@@ -25,7 +25,7 @@ export const copy = {
     tabsNav: 'Seções da consulta',
   },
   en: {
-    subtitle: 'Consulta de Coral Island',
+    subtitle: 'Coral Island lookup',
     language: 'Language',
     portuguese: 'Português',
     english: 'English',
