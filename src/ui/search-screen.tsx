@@ -1,0 +1,143 @@
+import { useState } from 'react'
+import { searchItems, type ItemSearchHit } from '../runtime/search-items.ts'
+import { copy } from './copy.ts'
+import type { UiLanguage } from './date-summary.ts'
+
+function EmptyIllustration() {
+  return (
+    <div className="empty-illustration" aria-hidden="true">
+      <svg viewBox="0 0 180 72" width="180" height="72">
+        <circle cx="142" cy="18" r="8" fill="#fdf4e2" />
+        <path d="M78 48 88 22l10 26z" fill="#3e7976" />
+        <ellipse cx="70" cy="52" rx="16" ry="8" fill="#6be0da" />
+        <ellipse cx="108" cy="54" rx="14" ry="7" fill="#fb6c78" />
+      </svg>
+    </div>
+  )
+}
+
+function SearchChromeIcon() {
+  return (
+    <svg className="screen-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" strokeWidth="2" />
+    </svg>
+  )
+}
+
+function preferenceLabel(
+  preference: ItemSearchHit['preference'],
+  language: UiLanguage,
+): string | null {
+  if (preference === 'sell') {
+    return copy[language].preferenceSell
+  }
+  if (preference === 'keep') {
+    return copy[language].preferenceKeep
+  }
+  return null
+}
+
+function SearchHitButton({
+  hit,
+  language,
+  selected,
+  onSelect,
+}: {
+  hit: ItemSearchHit
+  language: UiLanguage
+  selected: boolean
+  onSelect: (itemId: string) => void
+}) {
+  const text = copy[language]
+  const preference = preferenceLabel(hit.preference, language)
+
+  return (
+    <li>
+      <button
+        className="search-result"
+        type="button"
+        aria-pressed={selected}
+        onClick={() => onSelect(hit.id)}
+      >
+        {hit.icon.status === 'informed' ? (
+          <img
+            className="game-icon"
+            src={hit.icon.path}
+            alt={`${language === 'en' ? 'Game icon:' : 'Ícone do jogo:'} ${hit.displayName.text}`}
+          />
+        ) : (
+          <span className="game-icon game-icon-missing" aria-hidden="true" />
+        )}
+        <span className="search-result-body">
+          <span className="search-result-name">{hit.displayName.text}</span>
+          {hit.displayName.ptBrConfirmed || language === 'en' ? null : (
+            <span className="alert">{text.ptBrUnconfirmed}</span>
+          )}
+          {hit.icon.status === 'missing' ? <span className="alert">{text.iconMissing}</span> : null}
+          {preference ? <span className="search-result-meta">{preference}</span> : null}
+          {hit.museum ? (
+            <span className="search-result-meta">
+              {hit.museum.donated ? text.museumDonated : text.museumPending}
+            </span>
+          ) : null}
+        </span>
+      </button>
+    </li>
+  )
+}
+
+export function SearchScreen({ language }: { language: UiLanguage }) {
+  const text = copy[language]
+  const [query, setQuery] = useState('')
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
+  const result = searchItems({ query, language })
+  const selectedHitId =
+    selectedItemId && result.hits.some((hit) => hit.id === selectedItemId) ? selectedItemId : null
+
+  return (
+    <section>
+      <div className="screen-heading">
+        <SearchChromeIcon />
+        <div>
+          <h1>{text.searchTitle}</h1>
+          <p className="hint">{text.searchHint}</p>
+          <p className="support">{text.iconHint}</p>
+        </div>
+      </div>
+      <div className="field search-field">
+        <label htmlFor="item-name">{text.itemName}</label>
+        <input
+          id="item-name"
+          type="text"
+          autoComplete="off"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </div>
+      {result.status === 'idle' ? (
+        <div className="empty-state">
+          <EmptyIllustration />
+          <p className="body-text">{text.searchEmpty}</p>
+        </div>
+      ) : result.status === 'no-result' ? (
+        <div className="empty-state">
+          <EmptyIllustration />
+          <p className="body-text">{text.searchNoResult}</p>
+        </div>
+      ) : (
+        <ul className="search-results">
+          {result.hits.map((hit) => (
+            <SearchHitButton
+              key={hit.id}
+              hit={hit}
+              language={language}
+              selected={selectedHitId === hit.id}
+              onSelect={setSelectedItemId}
+            />
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
