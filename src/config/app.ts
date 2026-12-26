@@ -2,7 +2,7 @@ import type { AppLanguage } from '../types/catalog.ts'
 
 export const DEFAULT_LANGUAGE: AppLanguage = 'pt-BR'
 
-export const EXPECTED_CATALOG_VERSION = 'mvp-0.2.0'
+export const EXPECTED_CATALOG_VERSION = 'mvp-0.3.0'
 
 export const CATALOG_JSON_FILE = 'catalog.json'
 

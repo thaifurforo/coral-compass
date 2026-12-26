@@ -1,8 +1,10 @@
 # Catálogo do MVP
 
-Versão: `mvp-0.2.0`
+Versão: `mvp-0.3.0`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26, no Chrome real desta sessão. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. O ícone publicado é o arquivo do jogo servido por essa wiki, gravado em `catalog/icons/`. Item, receita ou termo sem arquivo local fica com `iconStatus` `missing`.
+
+Os nomes em pt-BR foram lidos no `Game.locres` da instalação local do jogo, nas pastas `en` e `pt-BR`. O cruzamento usa o inglês do catálogo e prefere `DT_InventoryItems` para item, receita, utensílio e máquina, e `SculptureQuality` para qualidade. Capitalização diferente da wiki casa com o texto do jogo. O dump da localização não entra no repositório.
 
 ## Validação na wiki
 
@@ -34,11 +36,11 @@ O catálogo publicado tem 886 itens, todos com pelo menos um dado de cobertura: 
 - 1011 ícones informados com arquivo local
 - Qualidades Basic, Bronze, Silver, Gold e Osmium, estações e Town Rank já usados pelas telas
 
-O semente permanece: Turnip, Cauliflower, Shrimp, Sake, Fish soup e os 9 utensílios.
+O semente permanece: Turnip, Cauliflower, Shrimp, Sake, Fish soup e os 9 utensílios. No texto do jogo, esses nomes em pt-BR são Nabo, Couve-flor, Camarão, Saquê, Sopa de peixe, Conjunto de Temperos, Faca de Chef, Tigela de Cerâmica, Grelha, Liquidificador, Panela, Frigideira de ferro, Forno e Frigideira.
 
 ## O que ficou de fora
 
-- Nome em pt-BR confirmado. Não houve leitura do texto do jogo nesta ingestão. Todo termo publicado está `unconfirmed`, sem tradução inventada.
+- Nome em pt-BR sem chave única no `Game.locres`. 954 termos estão `confirmed`. 69 termos estão `game-shows-english`, porque a chave em inglês existe e a chave pt-BR falta; o jogo volta ao inglês, como em Banana e Wasabi. 53 termos permanecem `unconfirmed`: Any egg, Any edible ingredient, Rainbow fish, Snakehead, Monkfish, Yellowtail, Damselfish, Mandarin, Yellowfin tuna, Giant sea bass, Great white shark, Raja Ampat shark, Little Wood Satyr Butterfly, Crowned Hairstreak Butterfly, Assam Silk Moth, Janetta Forester Butterfly, Tarantula, Spicebush Swallowtail Butterfly, Birdwing Butterfly, Magnolia Green Jumper, Banded Wollybear, Eastern Black Swallowtail, Saddleback, Striped Garden Caterpillar, Olivewing Butterfly, Bloodbelly Comb Jellyfish, Unfinished clay statue, Stingray jewel plate, Cassete player, CI JO, Seaweed, Donut, Sauteed chard, Brussel sprouts kimchi, Pickled brussel sprouts, Larkspur, Lily (flower), Large goat milk, Large llama wool, Poplar tree, Mahogany tree, Gold kelp essence, Silver kelp essence, Large ostrich mayonnaise, Green lip mussel, receita Donut, receita Sauteed chard, Ocean Scavengables, Fresh Water Fish, Salt Water Fish, Monster Drop, Master Slime offering e Pandazen offering.
 - Iron Skewer. A página Cooking de `coralisland.wiki` lista só os 9 utensílios de partida.
 - 105 receitas de crafting da lista Crafting. A lista informa ingredientes, mas não informa o rendimento. Sem rendimento, a receita não foi publicada.
 - Produtos do Dehydrator. A página Artisan lida nesta ingestão não trouxe a seção de produtos dessa máquina.
@@ -65,7 +67,7 @@ Item sem nenhum dado de cobertura não foi publicado.
 ## Como validar
 
 ```bash
-node --test scripts/validate-seed.test.mjs
+node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs
 ```
 
-A ingestão do conjunto ampliado fica em `scripts/ingest-mvp-catalog.mjs`, fora da interface.
+A ingestão do conjunto ampliado fica em `scripts/ingest-mvp-catalog.mjs`, fora da interface. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `scripts/apply-game-ptbr.mjs` aplica os nomes ao catálogo publicado. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.

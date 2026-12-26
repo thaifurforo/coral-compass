@@ -464,8 +464,8 @@ test('a ficha de Turnip do semente fica fora do museu e entra em Spring Sesajen'
 
   expect(result.item.museum).toEqual({ donatable: false, donated: false })
   expect(result.item.offerings).toHaveLength(1)
-  expect(result.item.offerings[0]?.offeringName.text).toBe('Spring Sesajen')
-  expect(result.item.offerings[0]?.altarName.text).toBe('Crop altar')
+  expect(result.item.offerings[0]?.offeringName.text).toBe('Sesajen de Primavera')
+  expect(result.item.offerings[0]?.altarName.text).toBe('Altar de Plantações')
   expect(result.item.offerings[0]?.quantity).toBe(1)
 })
 

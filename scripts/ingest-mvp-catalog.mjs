@@ -8,7 +8,7 @@ const ingestDir = join(root, '.ingest')
 const catalogRoot = join(root, 'catalog')
 const iconsDir = join(catalogRoot, 'icons')
 const CAPTURED_AT = '2026-12-26'
-const CATALOG_VERSION = 'mvp-0.2.0'
+const CATALOG_VERSION = 'mvp-0.3.0'
 
 const QUALITIES = ['basic', 'bronze', 'silver', 'gold', 'osmium']
 const STARTING_UTENSILS = [

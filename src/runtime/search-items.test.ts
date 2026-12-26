@@ -35,8 +35,8 @@ test('o semente encontra Turnip pelo nome em inglês', async () => {
   expect(result.status).toBe('results')
   expect(result.hits.map((hit) => hit.id)).toContain('turnip')
   const turnip = result.hits.find((hit) => hit.id === 'turnip')
-  expect(turnip?.displayName.text).toBe('Turnip')
-  expect(turnip?.displayName.ptBrConfirmed).toBe(false)
+  expect(turnip?.displayName.text).toBe('Nabo')
+  expect(turnip?.displayName.ptBrConfirmed).toBe(true)
   expect(turnip?.icon).toEqual({
     status: 'informed',
     path: '/catalog/icons/turnip.png',
@@ -51,13 +51,14 @@ test('o semente encontra Turnip por trecho, sem diferenciar maiúsculas', async 
   expect(result.hits.map((hit) => hit.id)).toContain('turnip')
 })
 
-test('nome em pt-BR ainda não confirmado no semente não encontra Turnip', async () => {
+test('o semente encontra Turnip pelo nome em pt-BR confirmado', async () => {
   await startSeed()
 
   const result = searchItems({ query: 'Nabo', language: 'pt-BR' })
 
-  expect(result.status).toBe('no-result')
-  expect(result.hits).toEqual([])
+  expect(result.status).toBe('results')
+  expect(result.hits.map((hit) => hit.id)).toContain('turnip')
+  expect(result.hits.find((hit) => hit.id === 'turnip')?.displayName.text).toBe('Nabo')
 })
 
 test('busca sem resultado não devolve outro item do semente', async () => {

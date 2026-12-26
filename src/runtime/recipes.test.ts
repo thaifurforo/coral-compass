@@ -28,8 +28,8 @@ test('o semente encontra Fish soup pelo nome em inglês', async () => {
 
   expect(result.status).toBe('results')
   expect(result.hits.map((hit) => hit.id)).toEqual(['recipe-fish-soup'])
-  expect(result.hits[0]?.displayName.text).toBe('Fish soup')
-  expect(result.hits[0]?.displayName.ptBrConfirmed).toBe(false)
+  expect(result.hits[0]?.displayName.text).toBe('Sopa de peixe')
+  expect(result.hits[0]?.displayName.ptBrConfirmed).toBe(true)
 })
 
 test('o semente encontra Fish soup por trecho, sem diferenciar maiúsculas', async () => {
@@ -40,13 +40,14 @@ test('o semente encontra Fish soup por trecho, sem diferenciar maiúsculas', asy
   expect(result.hits.map((hit) => hit.id)).toContain('recipe-fish-soup')
 })
 
-test('nome em pt-BR ainda não confirmado no semente não encontra Fish soup', async () => {
+test('o semente encontra Fish soup pelo nome em pt-BR confirmado', async () => {
   await startSeed()
 
-  const result = searchRecipes({ query: 'Sopa', language: 'pt-BR' })
+  const result = searchRecipes({ query: 'Sopa de peixe', language: 'pt-BR' })
 
-  expect(result.status).toBe('no-result')
-  expect(result.hits).toEqual([])
+  expect(result.status).toBe('results')
+  expect(result.hits.map((hit) => hit.id)).toEqual(['recipe-fish-soup'])
+  expect(result.hits[0]?.displayName.text).toBe('Sopa de peixe')
 })
 
 test('busca de receita sem resultado não devolve outra receita do semente', async () => {

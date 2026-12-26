@@ -107,7 +107,7 @@ test('quota estourada ao gravar o idioma devolve erro e o catálogo permanece co
   if (!result.ok) {
     return
   }
-  expect(result.catalogVersion).toBe('mvp-0.2.0')
+  expect(result.catalogVersion).toBe('mvp-0.3.0')
 })
 
 test('em pt-BR, nome confirmado resolve para o texto do jogo', () => {
@@ -173,8 +173,8 @@ test('startApp devolve os termos do catálogo para resolver o nome no idioma atu
 
   const inPortuguese = resolveTermDisplayName(turnip, 'pt-BR')
   const inEnglish = resolveTermDisplayName(turnip, 'en')
-  expect(inPortuguese.text).toBe('Turnip')
+  expect(inPortuguese.text).toBe('Nabo')
   expect(inEnglish.text).toBe('Turnip')
-  expect(displayNameWarningVisible(inPortuguese)).toBe(true)
+  expect(displayNameWarningVisible(inPortuguese)).toBe(false)
   expect(displayNameWarningVisible(inEnglish)).toBe(false)
 })

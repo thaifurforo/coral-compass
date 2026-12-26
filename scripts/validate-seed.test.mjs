@@ -19,14 +19,14 @@ test('o semente publicado tem versão, termos obrigatórios, fonte e arquivo de 
 test('os fatos do semente apontam para coralisland.wiki', () => {
   const catalog = loadCatalog(catalogPath)
   const sources = new Map(catalog.sources.map((source) => [source.id, source]))
-  const requiredIds = [
-    ...catalog.terms.map((term) => term.sourceId),
+  const wikiIds = [
+    ...catalog.terms.filter((term) => term.ptBrStatus === 'unconfirmed').map((term) => term.sourceId),
     ...catalog.itemPrices.map((price) => price.sourceId),
     ...catalog.plantingFacts.map((fact) => fact.sourceId),
     ...catalog.icons.map((icon) => icon.sourceId),
-    ...catalog.fieldTraces.map((trace) => trace.sourceId),
+    ...catalog.fieldTraces.filter((trace) => trace.fieldName !== 'namePtBr').map((trace) => trace.sourceId),
   ]
-  for (const sourceId of requiredIds) {
+  for (const sourceId of wikiIds) {
     const source = sources.get(sourceId)
     assert.equal(Boolean(source), true, `fonte ausente: ${sourceId}`)
     assert.equal(
@@ -35,6 +35,37 @@ test('os fatos do semente apontam para coralisland.wiki', () => {
       `fonte ${sourceId} precisa vir de coralisland.wiki`,
     )
   }
+})
+
+test('o semente confirma Turnip, utensílios e Fish soup pelo texto do jogo', () => {
+  const catalog = loadCatalog(catalogPath)
+  const sources = new Map(catalog.sources.map((source) => [source.id, source]))
+  const terms = new Map(catalog.terms.map((term) => [term.id, term]))
+  const expected = {
+    turnip: 'Nabo',
+    'fish-soup': 'Sopa de peixe',
+    'recipe-fish-soup': 'Sopa de peixe',
+    pot: 'Panela',
+    'seasoning-set': 'Conjunto de Temperos',
+    'chef-knife': 'Faca de Chef',
+    'ceramic-bowl': 'Tigela de Cerâmica',
+    grill: 'Grelha',
+    blender: 'Liquidificador',
+    skillet: 'Frigideira de ferro',
+    oven: 'Forno',
+    'frying-pan': 'Frigideira',
+  }
+
+  for (const [id, namePtBr] of Object.entries(expected)) {
+    const term = terms.get(id)
+    assert.equal(term?.namePtBr, namePtBr, id)
+    assert.equal(term?.ptBrStatus, 'confirmed', id)
+    assert.equal(sources.get(term.sourceId)?.kind, 'game-text', id)
+  }
+
+  const banana = terms.get('banana')
+  assert.equal(banana?.ptBrStatus, 'game-shows-english')
+  assert.equal(sources.get(banana.sourceId)?.kind, 'game-text')
 })
 
 test('falha quando o manifesto não tem versão', () => {
@@ -62,6 +93,16 @@ test('falha quando um nome pt-BR confirmado não aponta para fonte do jogo', () 
   const catalog = loadCatalog(catalogPath)
   catalog.terms[0].ptBrStatus = 'confirmed'
   catalog.terms[0].namePtBr = 'Nome inventado'
+  catalog.terms[0].sourceId = 'wiki-crop'
+  const errors = validateSeed(catalog, catalogRoot)
+  assert.equal(errors.some((error) => error.includes('fonte do jogo')), true)
+})
+
+test('falha quando game-shows-english não aponta para fonte do jogo', () => {
+  const catalog = loadCatalog(catalogPath)
+  catalog.terms[0].ptBrStatus = 'game-shows-english'
+  catalog.terms[0].namePtBr = catalog.terms[0].nameEn
+  catalog.terms[0].sourceId = 'wiki-crop'
   const errors = validateSeed(catalog, catalogRoot)
   assert.equal(errors.some((error) => error.includes('fonte do jogo')), true)
 })

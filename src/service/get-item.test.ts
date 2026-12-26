@@ -597,12 +597,12 @@ test('a ficha de Turnip do semente mostra preço próprio e uso em Fish soup', a
     return
   }
 
-  expect(result.item.displayName.text).toBe('Turnip')
+  expect(result.item.displayName.text).toBe('Nabo')
   expect(result.item.prices.map((row) => row.amount)).toEqual([40, 46, 52, 60, 80])
   const fishSoup = result.item.uses.find((use) => use.recipeId === 'recipe-fish-soup')
-  expect(fishSoup?.recipeName.text).toBe('Fish soup')
-  expect(fishSoup?.groupName?.text).toBe('Any vegetable')
-  expect(fishSoup?.utensilName?.text).toBe('Pot')
+  expect(fishSoup?.recipeName.text).toBe('Sopa de peixe')
+  expect(fishSoup?.groupName?.text).toBe('Qualquer Vegetal')
+  expect(fishSoup?.utensilName?.text).toBe('Panela')
   expect(fishSoup?.recipeIcon.status).toBe('informed')
   expect(fishSoup?.groupIcon?.status).toBe('informed')
   expect(fishSoup?.utensilIcon?.status).toBe('informed')
