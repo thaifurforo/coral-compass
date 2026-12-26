@@ -21,7 +21,7 @@ Consultar um item em Coral Island exige abrir várias páginas da wiki. Preço p
 - Quem está completando museu e templo e não quer doar de novo o que já entregou.
 - Quem quer saber se uma receita já pode ser feita, ou se falta pouco.
 - Quem planta no fim da estação e corre o risco de a cultura morrer antes da primeira colheita.
-- Quem joga em pt-BR e precisa achar o item pelo nome que aparece no jogo, não pelo nome da wiki em inglês.
+- Quem joga em pt-BR e precisa achar o que o jogo mostra pelo nome do jogo, inclusive item e utensílio, e não pelo nome da wiki em inglês.
 
 ### Posicionamento do produto
 O MVP é um catálogo consultável com estado pessoal persistido. Ele não lê save, não recomenda a ação do dia e não escolhe a cultura mais lucrativa. Essa camada de decisão fica para a fase 2.
@@ -31,7 +31,7 @@ O MVP é um catálogo consultável com estado pessoal persistido. Ele não lê s
 ### In
 - Aplicativo web, usável em desktop e celular.
 - Busca de item por nome, inclusive busca parcial, no nome em inglês e no nome em pt-BR do jogo.
-- Seleção de idioma do aplicativo, com padrão pt-BR. Os nomes exibidos seguem o idioma escolhido: pt-BR usa o nome como aparece no jogo, e inglês usa o nome original.
+- Seleção de idioma do aplicativo, com padrão pt-BR. Todo nome que o jogo mostra segue o idioma escolhido, não só o nome do item: receita, utensílio de cozinha, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina artesanal, local e demais termos do jogo. Em pt-BR, o texto é o do jogo. Em inglês, é o nome original.
 - Ficha do item com preço de venda em Basic, Bronze, Silver, Gold e Osmium, quando a qualidade se aplica, ou indicação de que o item não tem qualidade ou não pode ser vendido.
 - Usos do item em receitas de cozinha e de crafting, com caminho até a receita.
 - Usos artesanais como fato na ficha, por exemplo Turnip virar picles no Mason jar, sem planejador de máquinas.
@@ -56,7 +56,7 @@ O MVP é um catálogo consultável com estado pessoal persistido. Ele não lê s
 - Preço com a habilidade Crop Price. O MVP mostra o preço sem essa habilidade.
 - Inventário separado por qualidade.
 - Motor de decisão no estilo FOM Oracle.
-- Tradução literal ou inventada de nome do jogo. O nome em pt-BR só entra quando for o texto que o jogo mostra.
+- Tradução literal ou inventada de nome do jogo. O texto em pt-BR só entra quando for o que o jogo mostra, para qualquer nome do jogo.
 - Planilha como forma do produto.
 
 ### Cobertura do catálogo no MVP
@@ -64,7 +64,7 @@ Entram no catálogo os itens que tenham pelo menos um destes dados: preço de ve
 
 O catálogo cobre culturas de terra, plantas frutíferas, árvores frutíferas, culturas oceânicas, itens doáveis no museu e itens pedidos pelas ofertas do Lake Temple, inclusive ofertas de Guardian.
 
-Cada item, receita, utensílio, oferta e grupo de ingrediente do catálogo guarda o nome original em inglês e o nome em pt-BR como aparece no jogo. Guia comunitário, wiki em português e tradução literal não substituem o texto do jogo.
+Todo termo que o jogo nomeia e que o aplicativo mostra guarda o nome original em inglês e o nome em pt-BR como aparece no jogo. Isso inclui item, receita, utensílio de cozinha, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina artesanal e local do jogo. Guia comunitário, wiki em português e tradução literal não substituem o texto do jogo.
 
 ## 3. Personas
 
@@ -74,7 +74,7 @@ Consulta o aplicativo no segundo monitor ou no celular enquanto joga.
 **Motivações**
 - Saber rápido o que fazer com um item.
 - Ver preço, receita, museu e templo no mesmo lugar.
-- Buscar o item pelo nome que aparece no jogo em pt-BR.
+- Ver e buscar qualquer nome do jogo, inclusive utensílio de cozinha, como o jogo mostra em pt-BR.
 
 **Frustrações**
 - Várias páginas da wiki para uma única dúvida.
@@ -121,7 +121,7 @@ O sistema deve permitir buscar um item pelo nome, inclusive por trecho do nome, 
 O sistema deve mostrar o preço de venda do item em cada qualidade aplicável.
 
 **Critérios de aceite**
-- [ ] CA-05: item com qualidade mostra os preços Basic, Bronze, Silver, Gold e Osmium.
+- [ ] CA-05: item com qualidade mostra os preços de Basic, Bronze, Silver, Gold e Osmium. O nome exibido de cada qualidade segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
 - [ ] CA-06: quando a fonte informa preço próprio por qualidade, a ficha usa esse preço e não só o multiplicador.
 - [ ] CA-07: quando a fonte só informa o preço Basic, a ficha calcula Bronze com 1,15, Silver com 1,30, Gold com 1,50 e Osmium com 2,00, e arredonda o resultado para o inteiro mais próximo. Metade arredonda para cima. Exemplo: Basic 50 vira 58, 65, 75 e 100.
 - [ ] CA-08: item sem qualidade mostra o preço único, quando existir.
@@ -134,10 +134,10 @@ O sistema deve listar as receitas de cozinha e de crafting que usam o item, incl
 **Critérios de aceite**
 - [ ] CA-11: a ficha lista cada receita de cozinha que pede o item pelo nome.
 - [ ] CA-12: a ficha lista cada receita de crafting que pede o item pelo nome.
-- [ ] CA-13: se a receita pede um grupo, como Any fish ou Any vegetable, a ficha de um item desse grupo mostra essa receita.
+- [ ] CA-13: se a receita pede um grupo, como Any fish ou Any vegetable, a ficha de um item desse grupo mostra essa receita. O nome do grupo e da receita segue o idioma escolhido.
 - [ ] CA-14: cada uso leva à receita correspondente.
 - [ ] CA-15: item sem uso em cozinha ou crafting informa que não entra nessas receitas.
-- [ ] CA-16: a ficha também mostra uso artesanal conhecido, com o produto e a máquina, quando a fonte tiver esse dado.
+- [ ] CA-16: a ficha também mostra uso artesanal conhecido, com o produto e a máquina, quando a fonte tiver esse dado. O nome do produto e da máquina segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
 
 ### RF-04 — Informar e marcar doação no museu
 O sistema deve informar se o item pode ser doado no museu e permitir marcar ou desmarcar essa doação.
@@ -154,8 +154,8 @@ O sistema deve informar se o item pode ser doado no museu e permitir marcar ou d
 O sistema deve informar em quais ofertas do Lake Temple o item entra e permitir marcar ou desmarcar cada oferta como concluída.
 
 **Critérios de aceite**
-- [ ] CA-23: a ficha lista cada oferta que pede o item, com altar, nome da oferta e quantidade pedida.
-- [ ] CA-24: quando a oferta exige qualidade, como Osmium, a ficha mostra essa exigência.
+- [ ] CA-23: a ficha lista cada oferta que pede o item, com altar, nome da oferta e quantidade pedida. Altar e oferta seguem o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
+- [ ] CA-24: quando a oferta exige qualidade, como Osmium, a ficha mostra essa exigência. O nome da qualidade segue o idioma escolhido.
 - [ ] CA-25: item que não entra em oferta do templo informa essa condição.
 - [ ] CA-26: a jogadora consegue marcar uma oferta como concluída.
 - [ ] CA-27: a jogadora consegue desmarcar a oferta.
@@ -177,8 +177,8 @@ O sistema deve permitir buscar uma receita de cozinha ou de crafting e mostrar i
 
 **Critérios de aceite**
 - [ ] CA-35: a busca por nome completo ou parcial, em inglês ou no nome em pt-BR do jogo, encontra a receita.
-- [ ] CA-36: a receita de cozinha mostra cada ingrediente, a quantidade, o utensílio e a quantidade produzida.
-- [ ] CA-37: ingrediente genérico aparece como grupo, por exemplo Any vegetable, e não como um item inventado.
+- [ ] CA-36: a receita de cozinha mostra cada ingrediente, a quantidade, o utensílio e a quantidade produzida. Ingrediente e utensílio usam o nome do idioma escolhido.
+- [ ] CA-37: ingrediente genérico aparece como grupo, por exemplo Any vegetable, e não como um item inventado. O nome do grupo segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
 - [ ] CA-38: alternativa explícita da fonte, como Shrimp ou Crab, aparece como alternativa.
 - [ ] CA-39: a receita de crafting mostra ingredientes, quantidades e quantidade produzida.
 - [ ] CA-40: busca de receita sem resultado mostra estado vazio.
@@ -191,7 +191,7 @@ O sistema deve permitir registrar a quantidade em estoque de cada item e quais u
 - [ ] CA-42: quantidade zero significa que o item não está em estoque.
 - [ ] CA-43: o inventário do MVP guarda uma quantidade por item, sem separar qualidade.
 - [ ] CA-44: a jogadora marca e desmarca cada utensílio de cozinha como possuído.
-- [ ] CA-45: a lista de utensílios do MVP é a lista validada na ingestão do catálogo. A lista de partida tem 9 utensílios: Seasoning Set, Chef Knife, Ceramic Bowl, Grill, Blender, Pot, Skillet, Oven e Frying Pan. Iron Skewer, citado em fonte antiga, só entra se a validação confirmar que ainda existe no jogo.
+- [ ] CA-45: a lista de utensílios do MVP é a lista validada na ingestão do catálogo. A lista de partida tem 9 utensílios, identificados em inglês por Seasoning Set, Chef Knife, Ceramic Bowl, Grill, Blender, Pot, Skillet, Oven e Frying Pan. Com pt-BR selecionado, cada utensílio aparece com o nome do jogo, não com tradução literal e não com o nome em inglês, salvo quando o próprio jogo ainda mostrar o inglês. Iron Skewer, citado em fonte antiga, só entra se a validação confirmar que ainda existe no jogo.
 - [ ] CA-46: inventário e utensílios continuam depois de fechar e reabrir o aplicativo no mesmo navegador.
 
 ### RF-09 — Classificar receitas pelo que já existe
@@ -212,9 +212,9 @@ O sistema deve permitir informar dia, estação, ano, Town Rank, se a estufa est
 
 **Critérios de aceite**
 - [ ] CA-55: dia aceita somente inteiro de 1 a 28.
-- [ ] CA-56: estação aceita Spring, Summer, Fall e Winter.
+- [ ] CA-56: estação aceita Spring, Summer, Fall e Winter. O nome exibido da estação segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
 - [ ] CA-57: ano aceita inteiro maior ou igual a 1.
-- [ ] CA-58: Town Rank aceita os ranks usados pela fonte para liberar semente.
+- [ ] CA-58: Town Rank aceita os ranks usados pela fonte para liberar semente. O nome exibido do rank segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
 - [ ] CA-59: estufa e fazenda submarina são marcações independentes de liberado ou não liberado.
 - [ ] CA-60: data, rank e desbloqueios continuam depois de fechar e reabrir o aplicativo no mesmo navegador.
 - [ ] CA-61: valor fora da faixa é recusado e o último valor válido permanece.
@@ -256,17 +256,18 @@ O sistema deve exportar e importar o estado pessoal em arquivo, para reduzir a p
 - [ ] CA-82: o arquivo exportado não é enviado para o repositório nem para um servidor do produto.
 
 ### RF-14 — Selecionar o idioma
-O sistema deve permitir escolher o idioma do aplicativo entre pt-BR e inglês. O padrão é pt-BR. Os nomes de itens, receitas, utensílios, ofertas e grupos de ingrediente devem aparecer no idioma escolhido. O nome em pt-BR deve ser o texto do jogo, não uma tradução literal do inglês.
+O sistema deve permitir escolher o idioma do aplicativo entre pt-BR e inglês. O padrão é pt-BR. Todo nome do jogo mostrado pelo aplicativo deve aparecer no idioma escolhido. Isso vale para item, receita, utensílio de cozinha, ingrediente, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina artesanal, local do jogo e qualquer outro termo que o jogo nomeia. O texto em pt-BR deve ser o do jogo, não uma tradução literal do inglês. Texto próprio da interface, como botão e mensagem, também acompanha o idioma, mas não é nome do jogo.
 
 **Critérios de aceite**
 - [ ] CA-84: na primeira abertura, sem idioma salvo, o aplicativo usa pt-BR.
 - [ ] CA-85: a jogadora consegue trocar o idioma para inglês e voltar para pt-BR.
-- [ ] CA-86: com pt-BR selecionado, a ficha, a busca, o inventário, as receitas e o calendário mostram o nome em pt-BR do jogo.
+- [ ] CA-86: com pt-BR selecionado, a ficha, a busca, o inventário, as receitas, os utensílios, o museu, o templo e o calendário mostram cada nome do jogo com o texto do jogo em pt-BR.
 - [ ] CA-87: com inglês selecionado, as mesmas telas mostram o nome original em inglês.
 - [ ] CA-88: os textos da interface, como botões, estados vazios e mensagens, acompanham o idioma escolhido.
 - [ ] CA-89: o idioma escolhido continua depois de fechar e reabrir o aplicativo no mesmo navegador.
-- [ ] CA-90: se o catálogo ainda não tiver o nome em pt-BR do jogo para um item, o aplicativo mostra o nome em inglês e informa que o nome em pt-BR não foi confirmado. Ele não inventa uma tradução.
+- [ ] CA-90: se o catálogo ainda não tiver o texto do jogo em pt-BR para um nome, o aplicativo mostra o nome em inglês e informa que o texto em pt-BR não foi confirmado. Ele não inventa uma tradução. Isso vale para item, utensílio e qualquer outro nome do jogo.
 - [ ] CA-91: a exportação e a importação do estado pessoal incluem o idioma escolhido.
+- [ ] CA-92: com pt-BR selecionado, a receita de cozinha e a lista de utensílios mostram o nome do utensílio como aparece no jogo. Seasoning Set, Chef Knife, Ceramic Bowl, Grill, Blender, Pot, Skillet, Oven e Frying Pan são os nomes originais usados para identificar esses utensílios, e não o texto a exibir quando o idioma for pt-BR e o jogo tiver tradução própria.
 
 ## 5. Requisitos Não Funcionais
 
@@ -280,13 +281,13 @@ A busca de item e de receita deve responder durante a digitação, com o catálo
 O catálogo deve ficar separado da interface, com versão, fonte e data de cada conjunto de dados.
 
 ### RNF-04 — Idioma e telas
-O aplicativo deve oferecer pt-BR e inglês, com padrão pt-BR. No pt-BR, nomes de itens, receitas, utensílios, ofertas e grupos de ingrediente devem ser os textos do jogo. No inglês, devem ser os nomes originais. A interface deve ser utilizável em desktop e celular.
+O aplicativo deve oferecer pt-BR e inglês, com padrão pt-BR. No pt-BR, todo nome do jogo deve ser o texto do jogo, inclusive utensílio de cozinha, qualidade, estação, oferta e local. No inglês, deve ser o nome original. A interface deve ser utilizável em desktop e celular.
 
 ### RNF-05 — Estado recuperável
 O estado pessoal deve poder ser recuperado pelo arquivo de exportação.
 
 ### RNF-06 — Dado ausente explícito
-Dado que a fonte não informa deve aparecer como “não informado na fonte”. O sistema não inventa preço, receita, tempo de crescimento, oferta ou nome em pt-BR.
+Dado que a fonte não informa deve aparecer como “não informado na fonte”. O sistema não inventa preço, receita, tempo de crescimento, oferta ou texto do jogo em pt-BR.
 
 ### RNF-07 — Estados de interface
 A interface deve ter estado vazio, estado sem resultado e erro de importação, com texto compreensível.
@@ -295,7 +296,7 @@ A interface deve ter estado vazio, estado sem resultado e erro de importação, 
 Progresso pessoal, save e arquivo de exportação não devem ser versionados no repositório público.
 
 ### RNF-09 — Fonte rastreável
-Cada preço, receita, doação, oferta, regra de plantio e nome em pt-BR deve poder ser ligado à fonte usada na ingestão. O nome em pt-BR só é aceito quando a fonte for o texto do jogo.
+Cada preço, receita, doação, oferta, regra de plantio e texto do jogo em pt-BR deve poder ser ligado à fonte usada na ingestão. O texto em pt-BR só é aceito quando a fonte for o próprio jogo.
 
 ## 6. Fluxo de Usuário
 
@@ -316,7 +317,7 @@ Cada preço, receita, doação, oferta, regra de plantio e nome em pt-BR deve po
 2. Item sem preço, sem receita ou sem dado de plantio mostra “não informado na fonte” no campo correspondente.
 3. Importação inválida mantém o estado anterior e explica o erro.
 4. Sem data informada, o catálogo de itens e receitas continua utilizável, e o calendário pede a data antes de listar plantios.
-5. Se o nome em pt-BR do jogo ainda não estiver confirmado, a tela mostra o nome em inglês e avisa que o nome em pt-BR não foi confirmado.
+5. Se o texto do jogo em pt-BR ainda não estiver confirmado para um nome, inclusive utensílio, a tela mostra o nome em inglês e avisa que o texto em pt-BR não foi confirmado.
 
 ## 7. Métricas de Sucesso
 
@@ -343,8 +344,8 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Meta: exportar, limpar o estado e importar o arquivo restaura marcações e inventário.
 
 ### KPI-06 — Nome do jogo em pt-BR
-- Baseline atual: a wiki de referência está em inglês, e a jogadora que joga em pt-BR precisa traduzir o nome de cabeça.
-- Meta: com o idioma padrão, a busca pelo nome em pt-BR do jogo abre a mesma ficha que a busca pelo nome em inglês. Trocar para inglês mostra o nome original.
+- Baseline atual: a wiki de referência está em inglês, e a jogadora que joga em pt-BR precisa traduzir o nome de cabeça, inclusive o de utensílio.
+- Meta: com o idioma padrão, todo nome do jogo aparece com o texto do jogo em pt-BR. A busca pelo nome em pt-BR do item abre a mesma ficha que a busca pelo nome em inglês. Trocar para inglês mostra o nome original.
 
 ## 8. Riscos e Dependências
 
@@ -352,7 +353,7 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Coral Island Wiki no Fandom: https://coralisland.fandom.com/wiki/Coral_Island_Wiki
 - Wiki comunitária mais atual: https://coralisland.wiki
 - Páginas de referência já usadas neste PRD: Crop, Produce Quality, Museum, Museum Donation, Lake Temple, Cooking, Crafting, utensílios, Fruit plant, Fruit tree, Greenhouse, Season e Ocean crops.
-- Nomes em pt-BR: o texto que o jogo mostra. Wiki em inglês, guia comunitário e tradução literal não são fonte desse nome.
+- Textos do jogo em pt-BR: o que o jogo mostra para cada nome, inclusive utensílio. Wiki em inglês, guia comunitário e tradução literal não são fonte desse texto.
 
 ### Riscos de dados
 - Fandom e coralisland.wiki podem divergir. A ingestão deve registrar a divergência e escolher uma fonte por campo, sem misturar preço de uma com tempo de crescimento de outra sem nota.
@@ -361,7 +362,7 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Ingrediente genérico e oferta com qualidade Osmium, se mal modelados, quebram a lista de receitas e a ficha do templo.
 - O catálogo é grande. Item fora da cobertura definida na seção 2 não deve aparecer como se estivesse completo.
 - A localização pt-BR do jogo pode estar incompleta ou divergir de guias comunitários. Nome tirado de guia, wiki ou tradução literal pode não ser o texto que a jogadora vê no jogo.
-- A wiki em inglês não é fonte suficiente para o nome em pt-BR.
+- A wiki em inglês não é fonte suficiente para o texto do jogo em pt-BR, nem para item, nem para utensílio, nem para os outros nomes do jogo.
 
 ### Riscos de produto
 - Inventário sem qualidade não confirma sozinho uma oferta que exige Osmium. O MVP mostra a exigência e não finge que a quantidade basta.
@@ -371,8 +372,8 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 
 ### Mitigações
 - Catálogo versionado, com fonte por campo.
-- Validar utensílios, ofertas e um conjunto pequeno de itens conhecidos, incluindo Turnip e o nome em pt-BR desse item no jogo, antes de ampliar a ingestão.
-- Guardar os dois nomes no catálogo e recusar nome em pt-BR sem fonte do jogo.
+- Validar utensílios, ofertas e um conjunto pequeno de itens conhecidos, incluindo Turnip, o texto do jogo em pt-BR desse item e o texto do jogo em pt-BR de cada utensílio, antes de ampliar a ingestão.
+- Guardar os dois textos de cada nome do jogo no catálogo e recusar texto em pt-BR sem fonte do jogo.
 - Exportação e importação no MVP.
 - Calendário com a regra D+N escrita e com o exemplo do dia 20.
 - Lucro, save e presentes permanecem fora do MVP.
@@ -387,7 +388,7 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Plantio no MVP: calendário e fatos. Sem ranking de lucro.
 - Planilha descartada.
 - Idioma do aplicativo: pt-BR por padrão, com opção de inglês.
-- Nome em pt-BR: o texto do jogo, não tradução literal.
+- Nome em pt-BR: o texto do jogo, não tradução literal. A regra vale para todo nome do jogo, inclusive utensílio de cozinha, e não só para item.
 - Busca aceita o nome em pt-BR do jogo e o nome original em inglês.
 - Museu marcado por item. Templo marcado por oferta concluída.
 - Inventário do MVP com uma quantidade por item, sem qualidade.
@@ -413,7 +414,7 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Museu aceita artefato, fóssil, gema, inseto, peixe e criatura oceânica. Cada item doável entra uma vez.
 - Lake Temple tem os altares Crop, Catch, Advanced e Rare, mais ofertas de Guardian. Uma oferta pede vários itens e quantidades.
 - Cozinha exige utensílio. Ingrediente pode ser específico ou genérico.
-- O jogo tem localização oficial em português brasileiro. O nome em pt-BR do catálogo deve copiar o texto do jogo. Quando o jogo ainda mostra o nome em inglês, o catálogo registra essa ausência e não completa com tradução própria.
+- O jogo tem localização oficial em português brasileiro. Todo nome do jogo no catálogo deve copiar o texto do jogo, inclusive utensílio de cozinha. Quando o jogo ainda mostra o nome em inglês, o catálogo registra essa ausência e não completa com tradução própria.
 
 ### Referências
 - Pedido original desta especificação.

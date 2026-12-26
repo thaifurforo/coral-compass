@@ -13,7 +13,7 @@ Não iniciar arquitetura nem implementação antes do PRD ser revisado. A próxi
 
 Toda a documentação do repositório, descrições de commit e textos de acompanhamento devem ser escritos em português brasileiro, com acentuação correta.
 
-O aplicativo oferece pt-BR e inglês, com padrão pt-BR. Nome em pt-BR de item, receita, utensílio, oferta ou grupo de ingrediente deve ser o texto do jogo, não tradução literal. O nome original em inglês também fica no catálogo. Quando o PRD citar um item, pode usar o nome em inglês da wiki e, se o nome do jogo em pt-BR já estiver confirmado, pode citar os dois.
+O aplicativo oferece pt-BR e inglês, com padrão pt-BR. Todo nome do jogo em pt-BR deve ser o texto do jogo, não tradução literal. A regra vale para item, receita, utensílio de cozinha, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina artesanal, local e qualquer outro termo que o jogo nomeia. O nome original em inglês também fica no catálogo. Quando o PRD citar um nome do jogo, pode usar o nome em inglês da wiki e, se o texto do jogo em pt-BR já estiver confirmado, pode citar os dois.
 
 ## Repositório público
 

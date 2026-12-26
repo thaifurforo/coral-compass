@@ -1,6 +1,6 @@
 # Coral Compass
 
-Guia de consulta para Coral Island. O MVP cataloga itens, receitas, museu, templo e o que ainda dá para plantar na data informada. O idioma padrão é pt-BR, com opção de inglês. Os nomes em pt-BR devem ser os do jogo.
+Guia de consulta para Coral Island. O MVP cataloga itens, receitas, museu, templo e o que ainda dá para plantar na data informada. O idioma padrão é pt-BR, com opção de inglês. Em pt-BR, todo nome do jogo, inclusive utensílio de cozinha, deve ser o texto do jogo.
 
 O PRD está em [.catalog/PRD.md](.catalog/PRD.md). O aplicativo ainda não foi implementado.
 
