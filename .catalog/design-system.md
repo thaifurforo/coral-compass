@@ -1,0 +1,76 @@
+# Coral Compass — Design system
+
+Status: escrito e aguardando aprovação. Não iniciar implementação antes da aprovação da interface.
+
+Os tokens abaixo saíram do ícone aprovado e do protótipo com a paleta ajustada. A tipografia do produto é Trebuchet MS.
+
+## Cores
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--mist` | `#f4fcfb` | Fundo da página |
+| `--paper` | `#fffaf4` | Superfície de campo, painel e aba inativa |
+| `--ink` | `#325d5b` | Texto principal e título de conteúdo |
+| `--muted` | `#407c78` | Texto de apoio |
+| `--line` | `#c7eeea` | Borda e divisor |
+| `--sky` | `#6be0da` | Turquesa do ícone, faixa ilustrada e destaque |
+| `--sky-deep` | `#3e7976` | Texto e ícone sobre fundo claro de turquesa |
+| `--sky-soft` | `#e5faf8` | Fundo de bloco informativo |
+| `--cream` | `#fdf4e2` | Creme do ícone e detalhe da cena |
+| `--rose` | `#fb6c78` | Coral do ícone. Só marca e ilustração, não texto |
+| `--rose-deep` | `#b5475b` | Nome da marca, aviso e texto sobre fundo rosado |
+| `--rose-soft` | `#ffe8ea` | Fundo da aba ativa e do bloco do que não amadurece |
+| `--coral-start` | `#fe7f68` | Início do degradê do coral no logo |
+| `--coral-end` | `#fb5e7a` | Fim do degradê do coral no logo |
+
+O logo mantém as cores originais do ícone, inclusive o degradê do coral. A interface usa a paleta acima. O coral claro `#fb6c78` não é cor de texto: o contraste com o fundo fica abaixo de 3:1.
+
+Texto principal usa `--ink`. Texto de apoio usa `--muted`. Aviso e nome da marca usam `--rose-deep`.
+
+## Tipografia
+
+| Papel | Família | Tamanho | Peso |
+|---|---|---|---|
+| Marca | Trebuchet MS, Segoe UI, sans-serif | 22px | 700 |
+| Título de tela | Trebuchet MS, Segoe UI, sans-serif | 28px no desktop, 26px no celular | 700 |
+| Título de bloco | Trebuchet MS, Segoe UI, sans-serif | 18px | 700 |
+| Corpo | Trebuchet MS, Segoe UI, sans-serif | 16px | 400 |
+| Apoio | Trebuchet MS, Segoe UI, sans-serif | 14px | 400 |
+| Aba | Trebuchet MS, Segoe UI, sans-serif | 14px | 700 |
+
+Não usar fonte serifada. A pilha de fallback só entra quando Trebuchet MS não estiver instalada.
+
+## Espaço, raio e elevação
+
+| Token | Valor | Uso |
+|---|---|---|
+| Espaço base | 8px | Intervalo interno |
+| Espaço de seção | 16px | Entre blocos |
+| Espaço de tela | 24px | Margem do conteúdo |
+| Raio de controle | 12px | Botão, campo, aba |
+| Raio de bloco | 16px | Painel e estado vazio |
+| Raio do logo | círculo | Marca recortada |
+| Elevação | nenhuma sombra pesada | Separação por borda `--line` e fundo |
+
+## Componentes
+
+- **Button.** Altura mínima de 40px. Primário com fundo `--sky-deep` e texto claro. Secundário com fundo `--paper`, borda `--line` e texto `--ink`. Estado pressionado usa `aria-pressed`.
+- **Input.** Rótulo visível acima do campo. Fundo `--paper`. Foco com contorno visível em `--sky-deep`.
+- **Select.** Mesmo tratamento do campo. Usado no idioma, na estação e no Town Rank.
+- **Link de navegação interna.** Resultado de busca, uso de receita e linha de plantio são botões com nome acessível, não links sem rótulo.
+- **Heading.** Um `h1` por tela. Blocos da ficha usam `h2`.
+- **Surface.** Painel com fundo `--paper` ou `--sky-soft`, borda `--line` e raio de 16px.
+- **Aba.** Quatro abas. A ativa tem fundo `--rose-soft` e texto `--ink`, para o contraste ficar em pelo menos 4,5:1. As outras têm fundo `--paper` e texto `--ink`.
+- **Ícone do jogo.** Imagem vinda da referência do catálogo, com texto alternativo “Ícone do jogo:” seguido do nome exibido. Se a referência vier `missing`, a tela mostra o nome e o aviso de ícone ausente.
+- **Aviso.** Texto `--rose-deep` para pt-BR não confirmado, ícone ausente, dado não informado e erro.
+- **Ilustração de cromo.** SVG da cena, da busca, do inventário e do calendário. Não substitui o ícone do jogo.
+
+## Ícone do jogo e cromo
+
+O ícone de item, receita, grupo de ingrediente, utensílio e cultura é o ícone do jogo, o mesmo disponível nas wikis. Ele entra no catálogo na ingestão. A UI só exibe a referência devolvida pela consulta.
+
+Ícones de aba, seta, moeda, museu e templo são cromo da interface. Eles não representam item do jogo.
+
+## Movimento
+
+A troca de aba e de tela é imediata. Não há animação obrigatória. Se alguma transição for adicionada depois, ela deve respeitar `prefers-reduced-motion`.

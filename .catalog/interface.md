@@ -1,0 +1,226 @@
+# Coral Compass — Interface
+
+Status: escrita e aguardando aprovação. A etapa atual continua `harness-interface`. Não iniciar `harness-tasks` nem implementação antes da aprovação.
+
+Entrada: [PRD.md](./PRD.md) e [architecture.md](./architecture.md), com a revisão do ícone do jogo já aprovada. Tokens e componentes estão em [design-system.md](./design-system.md).
+
+Os mockups são referência visual do protótipo aprovado. Quando o protótipo mostra dado de exemplo, nome em inglês ainda não confirmado ou um controle só de demonstração, vale o texto deste documento e o PRD.
+
+## 1. Identidade visual
+
+Marca: Coral Compass. Subtítulo: Consulta de Coral Island.
+
+Tom: consulta clara, acolhedora e ilustrada, próxima da identidade do jogo, sem imitar uma wiki.
+
+Logo: o ícone enviado pela usuária, com coral ramificado e agulha de bússola. As cores originais foram mantidas, inclusive o degradê do coral, de cerca de `#fe7f68` a `#fb5e7a`. O fundo branco foi removido. A paleta da interface foi ajustada a essas cores. Tipografia: Trebuchet MS. Navegação no celular: duas abas por linha.
+
+### Assets
+
+- Marca, fundo transparente: [assets/interface/logo-mark.png](./assets/interface/logo-mark.png)
+- Marca com nome: [assets/interface/logo-full.png](./assets/interface/logo-full.png)
+- Variante monocromática: [assets/interface/logo-mono.png](./assets/interface/logo-mono.png)
+- Paleta: [assets/interface/moodboard.png](./assets/interface/moodboard.png)
+- Cena ilustrada do cabeçalho: [assets/interface/concept-cena.png](./assets/interface/concept-cena.png)
+
+A marca com nome foi rasterizada com uma sans disponível no ambiente de documentação. No produto, o nome usa Trebuchet MS.
+
+Uso do logo:
+
+- Cabeçalho: marca circular ao lado de “Coral Compass”.
+- Ícone do aplicativo: a marca, sem o nome.
+- Impressão ou fundo de uma cor: a variante monocromática.
+- Não recolorir o coral, não achatar o degradê e não recolocar fundo branco.
+
+## 2. Design system
+
+Resumo. O detalhe está em [design-system.md](./design-system.md).
+
+| Token | Valor | Uso |
+|---|---|---|
+| Cor primária | `#6be0da` | Turquesa do ícone e da cena |
+| Cor de texto | `#325d5b` | Texto principal |
+| Cor de marca em texto | `#b5475b` | Nome, aviso e aba ativa |
+| Superfície | `#fffaf4` | Campo, painel e aba |
+| Fundo | `#f4fcfb` | Página |
+| Tipografia | Trebuchet MS | Marca, título e corpo |
+| Espaçamento base | 8px | Ritmo interno |
+| Raio | 12px em controle, 16px em bloco | Botão, campo, painel |
+
+Componentes base: Button, Input, Select, Heading, Surface, aba, aviso e ícone do jogo.
+
+## 3. Casco e navegação
+
+O casco é fixo em todas as telas:
+
+1. Cabeçalho com a marca, o seletor de idioma, o resumo da data e o botão Exportar.
+2. Cena ilustrada.
+3. Quatro abas: Busca, Receitas, Inventário e Calendário.
+4. Conteúdo da tela.
+
+No desktop, as quatro abas ficam em uma linha. No celular, a partir de 640px de largura para baixo, as abas ficam em grade de duas colunas: Busca e Receitas na primeira linha, Inventário e Calendário na segunda.
+
+O idioma padrão é pt-BR. O seletor troca para inglês e volta. Nome do jogo segue o idioma, com o texto do jogo em pt-BR. Se o texto em pt-BR não estiver confirmado, a tela mostra o nome em inglês e o aviso “Texto em pt-BR não confirmado. A tela mostra o nome em inglês.”
+
+O resumo da data mostra dia, estação e ano já gravados. Sem data, o resumo diz que a data ainda não foi informada.
+
+Exportar, no cabeçalho, abre a tela de estado pessoal. Nessa tela, “Baixar cópia” gera o arquivo JSON. O arquivo não inclui catálogo nem ícones.
+
+```mermaid
+flowchart TD
+  casco[Casco: marca, idioma, data, Exportar]
+  casco --> busca[Busca]
+  casco --> receitas[Receitas]
+  casco --> inventario[Inventário]
+  casco --> calendario[Calendário]
+  casco --> estado[Estado pessoal]
+  busca --> ficha[Ficha do item]
+  ficha --> receita[Ficha da receita]
+  receitas --> receita
+  ficha --> busca
+  receita --> receitas
+```
+
+## 4. Mapa de telas
+
+| Tela | Objetivo | Entrada | Saída | Estados |
+|---|---|---|---|---|
+| Busca | Achar um item pelo nome | Texto com pelo menos duas letras | Lista com ícone, nome e preferência quando houver | Carregando catálogo, vazio inicial, sem resultado, erro de catálogo |
+| Ficha do item | Ver preço, usos, museu, templo e preferência | Item escolhido | Marcações pessoais e abertura da receita | Carregando, item inexistente, dado não informado, pt-BR não confirmado, ícone ausente |
+| Receitas | Buscar receita e ver prontidão | Texto de busca e inventário atual | Listas de prontas, quase prontas e bloqueadas | Vazio de busca, sem resultado, nenhuma receita pronta, carregando |
+| Ficha da receita | Ver ingredientes, utensílio e rendimento | Receita escolhida | Fatos da receita | Receita inexistente, pt-BR não confirmado, ícone ausente |
+| Inventário | Registrar quantidade e utensílios | Quantidade e marcação | Estado pessoal gravado | Lista do catálogo, quantidade inválida |
+| Calendário | Informar data e ver plantios | Dia, estação, ano, rank e desbloqueios | Viáveis e inviáveis, com motivo | Data ausente, dia inválido, lista vazia de um dos blocos |
+| Estado pessoal | Exportar, importar e limpar | Arquivo local | Cópia baixada ou estado restaurado | Erro de importação, confirmação de limpeza |
+
+## 5. UX por tela
+
+### Busca
+
+Mockups: [assets/interface/mockup-busca.png](./assets/interface/mockup-busca.png) e [assets/interface/mockup-celular.png](./assets/interface/mockup-celular.png).
+
+Hierarquia: título “Buscar item”, texto de apoio, regra do ícone, campo “Nome do item”, resultado.
+
+A busca começa com duas letras e aceita nome em inglês e nome em pt-BR do jogo. O resultado mostra o ícone do jogo, o nome no idioma atual e a preferência quando ela não estiver vazia. Selecionar o resultado abre a ficha.
+
+Estados:
+
+- Antes da busca: “Digite parte do nome para ver os itens.”
+- Sem resultado: “Nenhum item com esse nome. Tente outro trecho.”
+- Catálogo indisponível: a tela explica a falha e não inventa itens.
+
+### Ficha do item
+
+Mockup: [assets/interface/mockup-ficha.png](./assets/interface/mockup-ficha.png).
+
+Hierarquia: voltar à busca, ícone do jogo, nome, avisos, preço, usos, museu, templo e preferência.
+
+A ficha mostra preço por qualidade quando o item tem qualidade, preço único quando não tem, e a condição de item que não pode ser vendido. Uso de receita mostra ícone e nome da receita, do grupo e do utensílio, e abre a receita. Museu e templo têm marcação independente. Preferência: vender, manter ou sem preferência.
+
+O mockup usa Turnip e Fish soup como exemplo do protótipo. A ficha real cobre o catálogo do MVP. Dado que a fonte não informa aparece como “não informado na fonte”.
+
+### Receitas
+
+Mockup da lista: [assets/interface/mockup-receitas.png](./assets/interface/mockup-receitas.png).
+
+A tela tem busca por nome, a regra do ícone e três blocos: Prontas, Quase prontas e Bloqueadas. Quase pronta mostra o que falta. Bloqueada permanece visível, sem esconder o nome.
+
+Sem receita pronta: “Nenhuma receita pronta com o inventário atual.” Busca de receita sem resultado mostra estado vazio.
+
+O mockup da lista é um recorte do protótipo e pode mostrar só o bloco com exemplo. A implementação mostra os três blocos e o que falta, conforme o RF-09.
+
+### Ficha da receita
+
+Mockup: [assets/interface/mockup-receita.png](./assets/interface/mockup-receita.png).
+
+Mostra ícone do jogo, nome, tipo, rendimento, ingredientes com quantidade e, se for cozinha, o utensílio. Grupo genérico aparece como grupo. Alternativa explícita aparece como alternativa. O ícone da receita, de cada ingrediente e do utensílio vem do catálogo.
+
+A nota do mockup sobre conferir só Turnip e Pot é limite do protótipo. A prontidão real usa o inventário e os utensílios gravados.
+
+### Inventário
+
+Mockup: [assets/interface/mockup-inventario.png](./assets/interface/mockup-inventario.png).
+
+Cada item do catálogo tem ícone, nome e campo de quantidade inteira maior ou igual a zero. A quantidade não separa qualidade. Utensílios aparecem como botões com ícone do jogo e nome no idioma atual. Em pt-BR, o nome do utensílio é o texto do jogo.
+
+O mockup mostra só dois itens e três utensílios de exemplo. A tela real lista o catálogo e os nove utensílios validados.
+
+### Calendário
+
+Mockup: [assets/interface/mockup-calendario.png](./assets/interface/mockup-calendario.png).
+
+Campos: dia, estação, ano, Town Rank, estufa liberada e fazenda submarina liberada. Nome de estação e de rank segue o idioma. Dia fora de 1 a 28 mostra “Dia precisa ser um inteiro de 1 a 28.” e o último valor válido permanece.
+
+A lista separa “Ainda pode plantar” e “Não amadurece a tempo”. Cada linha mostra os fatos do RF-11 e o motivo em texto. A lista não ordena por lucro. Sem data válida, o calendário pede a data e não lista plantio.
+
+O mockup usa as linhas de exemplo do PRD. A implementação lista as culturas do catálogo, com ícone do jogo.
+
+### Estado pessoal
+
+Mockup: [assets/interface/mockup-estado.png](./assets/interface/mockup-estado.png).
+
+Texto: o arquivo fica só neste navegador. Nada é enviado.
+
+Ações reais:
+
+- Baixar cópia
+- Escolher arquivo para importar
+- Limpar estado, com confirmação
+
+Arquivo inválido: “Arquivo inválido. O estado atual foi mantido.” O botão “Mostrar erro de importação” existe só no protótipo e não entra no produto.
+
+## 6. Estados comuns
+
+| Estado | Onde aparece | Texto ou comportamento |
+|---|---|---|
+| Carregando catálogo | Abertura | A tela informa que o catálogo está carregando e não mostra lista inventada |
+| Catálogo ausente ou inválido | Abertura | A tela explica a falha |
+| Vazio inicial | Busca e receitas | Pede o nome antes de listar |
+| Sem resultado | Busca e receitas | Diz que não há resultado e não abre outra ficha |
+| Dado não informado | Ficha, receita, calendário | “não informado na fonte” |
+| pt-BR não confirmado | Qualquer nome do jogo | Mostra o inglês e o aviso |
+| Ícone ausente | Qualquer ícone do jogo | Mostra o nome e avisa que o ícone não está no catálogo |
+| Erro de data | Calendário | Recusa o valor e mantém o último válido |
+| Erro de importação | Estado pessoal | Mantém o estado atual |
+| Nenhuma receita pronta | Receitas | Informa que o inventário atual não completa receita |
+
+Carregamento do catálogo é local e curto. Mesmo assim, a abertura não pode parecer uma lista vazia sem explicação.
+
+## 7. Acessibilidade
+
+- Texto principal e texto de apoio passam de 4,5:1 sobre o fundo e sobre a superfície.
+- Coral claro do logo não é usado como texto.
+- Todo campo tem rótulo visível.
+- Aba ativa usa `aria-current="page"`.
+- Ícone do jogo tem texto alternativo com o nome exibido. Ícone só decorativo fica oculto para leitor de tela.
+- Foco visível em campo, botão, aba e resultado.
+- A ordem do teclado segue cabeçalho, abas e conteúdo.
+- A interface funciona em desktop e celular, com as abas em duas colunas no celular.
+- Não há animação necessária. Movimento futuro respeita redução de movimento.
+
+## 8. Idioma na interface
+
+Textos de botão, estado e mensagem acompanham o idioma. Nomes do jogo não são traduzidos pela interface. O mockup ainda mostra alguns nomes em inglês porque o protótipo usou o texto ainda não confirmado. Na implementação, o nome em pt-BR entra quando o catálogo tiver o texto do jogo.
+
+## 9. Gate de arquitetura
+
+| Impacto | Sim ou não | Detalhe |
+|---|---|---|
+| Contratos de API ou payloads | Não | As telas usam as operações já aprovadas, inclusive referência de ícone, `listInventory` e `listUtensils` |
+| Rotas, deep links ou navegação | Não | As quatro abas e as fichas são navegação da UI estática. Não criam API nem boundary novo |
+| Estado cliente vs servidor | Não | Continua sem servidor. Estado pessoal no navegador. Catálogo versionado com o aplicativo |
+| Auth, permissões ou fluxo multi-step | Não | Sem conta |
+| Boundaries UI, Runtime, SSR ou CSR | Não | A UI continua chamando só o Runtime |
+| Novo módulo ou pacote de UI compartilhada | Não | O design system é documentação e componentes da própria UI |
+
+O gate está limpo. A revisão da arquitetura para o ícone já foi aprovada antes desta escrita. Tipografia, grade do celular, logo e paleta não mudam contrato.
+
+## 10. Fora desta interface
+
+- Recomendação de plantio, lucro e ranking
+- Conta, sincronização e leitura de save
+- Busca de ícone na wiki durante o uso
+- Tela fora do PRD
+
+## 11. Próximo passo
+
+Aguardar aprovação desta interface escrita. Depois da aprovação, a próxima etapa é `harness-tasks`.

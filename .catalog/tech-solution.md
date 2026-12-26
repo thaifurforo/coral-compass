@@ -8,6 +8,8 @@ Tracking: `project_tracking.tool: local`. A solução técnica vive neste arquiv
 - Arquitetura: [architecture.md](./architecture.md)
 - Stack: [stack.md](./stack.md)
 - Domínio: [domain.md](./domain.md)
+- Interface: [interface.md](./interface.md)
+- Design system: [design-system.md](./design-system.md)
 
 ## Solução
 
@@ -24,4 +26,4 @@ Não há conta, API, leitura de save nem consulta à wiki durante o uso.
 
 ## Próxima etapa
 
-`harness-interface`. A revisão da arquitetura para o ícone do jogo foi aprovada. A implementação só começa depois de interface e tasks.
+`harness-interface`. A revisão da arquitetura para o ícone do jogo foi aprovada. A interface foi escrita e aguarda aprovação. A implementação só começa depois dessa aprovação e das tasks.

@@ -9,10 +9,12 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 - Stack: [.catalog/stack.md](.catalog/stack.md)
 - Domínio: [.catalog/domain.md](.catalog/domain.md)
 - Solução técnica: [.catalog/tech-solution.md](.catalog/tech-solution.md)
+- Interface: [.catalog/interface.md](.catalog/interface.md)
+- Design system: [.catalog/design-system.md](.catalog/design-system.md)
 - Configuração do harness: [harness.config.yaml](harness.config.yaml)
 - Skills do harness e demais skills do projeto: [.agents/skills](.agents/skills)
 
-A revisão da arquitetura para o ícone do jogo foi aprovada. A interface está em debate e ainda não foi escrita. Não iniciar implementação antes da interface e das tasks. A etapa atual do harness é `harness-interface`.
+A revisão da arquitetura para o ícone do jogo foi aprovada. A interface está escrita em [.catalog/interface.md](.catalog/interface.md) e [.catalog/design-system.md](.catalog/design-system.md), com assets em `.catalog/assets/interface/`, e aguarda aprovação. Não iniciar implementação antes da aprovação da interface e das tasks. A etapa atual do harness é `harness-interface`.
 
 ## Camadas
 
