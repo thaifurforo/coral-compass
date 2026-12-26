@@ -11,7 +11,10 @@ import {
   setLanguage,
 } from './language.ts'
 import {
+  clearPlayerState,
   emptyPersonalState,
+  exportPlayerState,
+  importPlayerState,
   persistPersonalState,
   resolvePersonalStateRepository,
   type PersonalStateRuntimeOptions,
@@ -39,7 +42,10 @@ export type StartAppOptions = PersonalStateRuntimeOptions & {
 }
 
 export {
+  clearPlayerState,
   displayNameWarningVisible,
+  exportPlayerState,
+  importPlayerState,
   isAppLanguage,
   persistPersonalState,
   resolveCatalogDisplayNames,
@@ -48,7 +54,7 @@ export {
 }
 
 export type { AppLanguage, DisplayName, GameTerm } from '../types/catalog.ts'
-export type { PersonalStateError, PlayerState } from '../types/player-state.ts'
+export type { PersonalExportFile, PersonalStateError, PlayerState } from '../types/player-state.ts'
 
 export async function startApp(options: StartAppOptions = {}): Promise<StartAppResult> {
   const reader = options.catalogReader ?? createBrowserCatalogReader()

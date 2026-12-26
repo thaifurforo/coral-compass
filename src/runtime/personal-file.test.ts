@@ -1,0 +1,144 @@
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { expect, test } from 'vitest'
+import { PERSONAL_SCHEMA_VERSION, PERSONAL_STORAGE_KEY } from '../config/app.ts'
+import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
+import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
+import type { PlayerState } from '../types/player-state.ts'
+import {
+  clearPlayerState,
+  exportPlayerState,
+  importPlayerState,
+  persistPersonalState,
+  startApp,
+} from './start-app.ts'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const seedRoot = join(here, '..', '..', 'catalog')
+
+const savedState: PlayerState = {
+  schemaVersion: PERSONAL_SCHEMA_VERSION,
+  language: 'en',
+  day: 12,
+  season: 'spring',
+  year: 2,
+  townRank: 'C',
+  greenhouseUnlocked: true,
+  oceanFarmUnlocked: true,
+  inventory: { turnip: 4 },
+  ownedUtensils: ['pot'],
+  museumMarks: { turnip: true },
+  offeringMarks: { 'spring-offering': true },
+  preferences: { turnip: 'keep' },
+}
+
+test('exportar, limpar e importar restaura marcações, inventário e idioma', async () => {
+  const storage = createMemoryPersonalStorage()
+  expect(persistPersonalState(savedState, { personalStorage: storage })).toEqual({ ok: true })
+
+  const exported = exportPlayerState({ personalStorage: storage })
+  expect(exported.ok).toBe(true)
+  if (!exported.ok) {
+    return
+  }
+
+  const payload = JSON.parse(exported.file.contents) as Record<string, unknown>
+  expect(payload.schemaVersion).toBe(PERSONAL_SCHEMA_VERSION)
+  expect(payload.language).toBe('en')
+  expect(payload.inventory).toEqual({ turnip: 4 })
+  expect(payload.museumMarks).toEqual({ turnip: true })
+  expect(payload).not.toHaveProperty('catalog')
+  expect(exported.file.fileName.length).toBeGreaterThan(0)
+
+  const cleared = clearPlayerState({ personalStorage: storage })
+  expect(cleared.ok).toBe(true)
+  if (!cleared.ok) {
+    return
+  }
+  expect(cleared.personalState.language).toBe('pt-BR')
+  expect(cleared.personalState.inventory).toEqual({})
+  expect(cleared.personalState.museumMarks).toEqual({})
+
+  const afterClear = await startApp({
+    catalogReader: createFileCatalogReader(seedRoot),
+    personalStorage: storage,
+  })
+  expect(afterClear.ok).toBe(true)
+  if (!afterClear.ok) {
+    return
+  }
+  expect(afterClear.language).toBe('pt-BR')
+  expect(afterClear.personalState.inventory).toEqual({})
+  expect(afterClear.catalogVersion).toBe('seed-0.1.1')
+
+  const imported = importPlayerState(exported.file.contents, { personalStorage: storage })
+  expect(imported.ok).toBe(true)
+  if (!imported.ok) {
+    return
+  }
+  expect(imported.personalState).toEqual(savedState)
+  expect(imported.personalState.language).toBe('en')
+
+  const restored = await startApp({
+    catalogReader: createFileCatalogReader(seedRoot),
+    personalStorage: storage,
+  })
+  expect(restored.ok).toBe(true)
+  if (!restored.ok) {
+    return
+  }
+  expect(restored.personalState).toEqual(savedState)
+  expect(restored.language).toBe('en')
+  expect(restored.catalogVersion).toBe('seed-0.1.1')
+})
+
+test('arquivo inválido não grava e mantém o estado atual', async () => {
+  const storage = createMemoryPersonalStorage()
+  expect(persistPersonalState(savedState, { personalStorage: storage })).toEqual({ ok: true })
+  const previous = storage.getItem(PERSONAL_STORAGE_KEY)
+
+  const imported = importPlayerState('{"schemaVersion":99,"language":"en"}', {
+    personalStorage: storage,
+  })
+
+  expect(imported.ok).toBe(false)
+  if (imported.ok) {
+    return
+  }
+  expect(imported.error.message).toBe('Arquivo inválido. O estado atual foi mantido.')
+  expect(storage.getItem(PERSONAL_STORAGE_KEY)).toBe(previous)
+
+  const restored = await startApp({
+    catalogReader: createFileCatalogReader(seedRoot),
+    personalStorage: storage,
+  })
+  expect(restored.ok).toBe(true)
+  if (!restored.ok) {
+    return
+  }
+  expect(restored.personalState).toEqual(savedState)
+})
+
+test('limpar o estado pessoal volta o idioma a pt-BR e o catálogo permanece', async () => {
+  const storage = createMemoryPersonalStorage()
+  expect(persistPersonalState(savedState, { personalStorage: storage })).toEqual({ ok: true })
+
+  const cleared = clearPlayerState({ personalStorage: storage })
+  expect(cleared.ok).toBe(true)
+  if (!cleared.ok) {
+    return
+  }
+  expect(cleared.personalState.language).toBe('pt-BR')
+
+  const started = await startApp({
+    catalogReader: createFileCatalogReader(seedRoot),
+    personalStorage: storage,
+  })
+  expect(started.ok).toBe(true)
+  if (!started.ok) {
+    return
+  }
+  expect(started.catalogVersion).toBe('seed-0.1.1')
+  expect(started.language).toBe('pt-BR')
+  expect(started.personalState.museumMarks).toEqual({})
+})

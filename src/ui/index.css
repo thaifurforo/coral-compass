@@ -405,7 +405,29 @@ h1 {
 }
 
 .personal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
   margin-bottom: var(--space-section);
+}
+
+.personal-file input[type='file'] {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.personal-confirm {
+  margin-top: var(--space-section);
+  padding: var(--space-section);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-block);
+  background: var(--paper);
 }
 
 @media (max-width: 640px) {

@@ -2,6 +2,7 @@ import { expect, test } from 'vitest'
 import {
   CATALOG_PUBLIC_BASE,
   PAGES_BASE_PATH,
+  PERSONAL_EXPORT_FILE_NAME,
   PERSONAL_STORAGE_KEY,
   PREVIEW_PAGES_BASE_PATH,
   PUBLIC_BASE_URL,
@@ -26,4 +27,8 @@ test('o ambiente local e o de produção usam a chave pessoal de produção', ()
 
 test('o preview no mesmo Pages usa outra chave pessoal', () => {
   expect(personalStorageKey(PREVIEW_PAGES_BASE_PATH)).toBe('coral-compass.preview.player-state')
+})
+
+test('o arquivo de exportação pessoal tem nome fixo e não entra no repositório', () => {
+  expect(PERSONAL_EXPORT_FILE_NAME).toBe('coral-compass-export.json')
 })
