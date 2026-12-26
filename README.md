@@ -4,6 +4,19 @@ Guia de consulta para Coral Island. O MVP cataloga itens, receitas, museu, templ
 
 O PRD está em [.catalog/PRD.md](.catalog/PRD.md). A arquitetura está em [.catalog/architecture.md](.catalog/architecture.md). A revisão dessa arquitetura, com o ícone do jogo no catálogo, foi aprovada. A interface está em [.catalog/interface.md](.catalog/interface.md) e foi aprovada. As tasks estão em [.catalog/mvp/mvp.md](.catalog/mvp/mvp.md) e nas issues do repositório [thaifurforo/coral-compass](https://github.com/thaifurforo/coral-compass/issues). Elas aguardam aprovação. O aplicativo ainda não foi implementado.
 
+Esta branch cria o scaffold do aplicativo.
+
+## Desenvolvimento
+
+```bash
+npm install
+npm run build
+npm run lint
+npm run dev
+```
+
+O lint bloqueia import fora da ordem Types → Config → Repository → Service → Runtime → UI.
+
 ## Pasta local
 
 A cópia de trabalho prevista fica em `F:\Users\thaif\Documents\programacao\coral-compass`.
