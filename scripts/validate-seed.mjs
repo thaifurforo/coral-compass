@@ -1,0 +1,79 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+
+const STARTING_UTENSILS = [
+  'seasoning-set',
+  'chef-knife',
+  'ceramic-bowl',
+  'grill',
+  'blender',
+  'pot',
+  'skillet',
+  'oven',
+  'frying-pan',
+]
+
+export function loadCatalog(catalogPath) {
+  return JSON.parse(readFileSync(catalogPath, 'utf8'))
+}
+
+export function validateSeed(catalog, catalogRoot) {
+  const errors = []
+  const version = catalog?.manifest?.catalogVersion
+  if (typeof version !== 'string' || version.trim() === '') {
+    errors.push('O manifesto precisa de catalogVersion.')
+  }
+
+  const sources = new Map((catalog.sources ?? []).map((source) => [source.id, source]))
+  const terms = new Map((catalog.terms ?? []).map((term) => [term.id, term]))
+
+  for (const id of ['turnip', 'fish-soup', ...STARTING_UTENSILS]) {
+    if (!terms.has(id)) {
+      errors.push(`Falta o termo ${id} no semente.`)
+    }
+  }
+
+  for (const utensilId of STARTING_UTENSILS) {
+    const utensil = (catalog.utensils ?? []).find((entry) => entry.id === utensilId)
+    if (!utensil) {
+      errors.push(`Falta o utensílio ${utensilId} no semente.`)
+    }
+  }
+
+  for (const icon of catalog.icons ?? []) {
+    if (icon.iconStatus !== 'informed') {
+      continue
+    }
+    if (!icon.sourceId || !sources.has(icon.sourceId)) {
+      errors.push(`Ícone informado de ${icon.termId} precisa de fonte.`)
+    }
+    if (!icon.assetPath || !existsSync(join(catalogRoot, icon.assetPath))) {
+      errors.push(`Ícone informado de ${icon.termId} precisa de arquivo local.`)
+    }
+  }
+
+  for (const term of catalog.terms ?? []) {
+    if (!term.sourceId || !sources.has(term.sourceId)) {
+      errors.push(`O termo ${term.id} precisa de fonte.`)
+    }
+    if (term.ptBrStatus !== 'confirmed') {
+      continue
+    }
+    const source = sources.get(term.sourceId)
+    if (!term.namePtBr || source?.kind !== 'game-text') {
+      errors.push(`Nome pt-BR confirmado de ${term.id} precisa apontar para fonte do jogo.`)
+    }
+  }
+
+  for (const trace of catalog.fieldTraces ?? []) {
+    if (!trace.sourceId || !sources.has(trace.sourceId)) {
+      errors.push(`O campo ${trace.entityId}.${trace.fieldName} precisa de fonte.`)
+    }
+  }
+
+  return errors
+}
+
+export function catalogRootFromFile(catalogPath) {
+  return dirname(catalogPath)
+}
