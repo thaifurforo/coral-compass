@@ -1,0 +1,164 @@
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { expect, test } from 'vitest'
+import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
+import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
+import {
+  listInventory,
+  listUtensils,
+  setInventoryQuantity,
+  setUtensilOwned,
+} from './inventory.ts'
+import { startApp } from './start-app.ts'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const seedRoot = join(here, '..', '..', 'catalog')
+
+const STARTING_UTENSILS = [
+  'seasoning-set',
+  'chef-knife',
+  'ceramic-bowl',
+  'grill',
+  'blender',
+  'pot',
+  'skillet',
+  'oven',
+  'frying-pan',
+]
+
+async function startSeed(storage = createMemoryPersonalStorage()) {
+  const result = await startApp({
+    catalogReader: createFileCatalogReader(seedRoot),
+    personalStorage: storage,
+  })
+  expect(result.ok).toBe(true)
+  return { result, storage }
+}
+
+test('lista os itens e os 9 utensílios do semente com nome e ícone', async () => {
+  const { result } = await startSeed()
+  if (!result.ok) {
+    return
+  }
+
+  const inventory = listInventory(result, 'pt-BR')
+  const utensils = listUtensils(result, 'pt-BR')
+
+  expect(inventory.map((entry) => entry.itemId)).toEqual([
+    'turnip',
+    'cauliflower',
+    'shrimp',
+    'sake',
+    'fish-soup',
+  ])
+  expect(inventory[0]?.displayName.text).toBe('Turnip')
+  expect(inventory[0]?.icon.status).toBe('informed')
+  expect(utensils.map((entry) => entry.utensilId)).toEqual(STARTING_UTENSILS)
+  expect(utensils).toHaveLength(9)
+  expect(utensils.every((entry) => entry.displayName.text.length > 0)).toBe(true)
+  expect(utensils.every((entry) => entry.icon.status === 'informed')).toBe(true)
+})
+
+test('grava quantidade e posse no estado pessoal', async () => {
+  const { result, storage } = await startSeed()
+  if (!result.ok) {
+    return
+  }
+
+  const quantity = setInventoryQuantity({ itemId: 'turnip', quantity: 2 }, {
+    started: result,
+    personalStorage: storage,
+  })
+  expect(quantity.ok).toBe(true)
+  if (!quantity.ok) {
+    return
+  }
+
+  const owned = setUtensilOwned({ utensilId: 'pot', owned: true }, {
+    started: quantity.started,
+    personalStorage: storage,
+  })
+  expect(owned.ok).toBe(true)
+  if (!owned.ok) {
+    return
+  }
+
+  expect(listInventory(owned.started, 'pt-BR').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(2)
+  expect(listUtensils(owned.started, 'pt-BR').find((entry) => entry.utensilId === 'pot')?.owned).toBe(true)
+})
+
+test('quantidade inválida é recusada e o último valor válido permanece', async () => {
+  const { result, storage } = await startSeed()
+  if (!result.ok) {
+    return
+  }
+
+  const saved = setInventoryQuantity({ itemId: 'shrimp', quantity: 5 }, {
+    started: result,
+    personalStorage: storage,
+  })
+  expect(saved.ok).toBe(true)
+  if (!saved.ok) {
+    return
+  }
+
+  const rejected = setInventoryQuantity({ itemId: 'shrimp', quantity: -3 }, {
+    started: saved.started,
+    personalStorage: storage,
+  })
+  expect(rejected.ok).toBe(false)
+  if (rejected.ok) {
+    return
+  }
+  expect(rejected.error.message.length).toBeGreaterThan(0)
+  expect(listInventory(saved.started, 'pt-BR').find((entry) => entry.itemId === 'shrimp')?.quantity).toBe(5)
+})
+
+test('quantidade 0 tira o item do estoque e o estado continua depois de recarregar', async () => {
+  const { result, storage } = await startSeed()
+  if (!result.ok) {
+    return
+  }
+
+  const withStock = setInventoryQuantity({ itemId: 'turnip', quantity: 4 }, {
+    started: result,
+    personalStorage: storage,
+  })
+  expect(withStock.ok).toBe(true)
+  if (!withStock.ok) {
+    return
+  }
+
+  const owned = setUtensilOwned({ utensilId: 'oven', owned: true }, {
+    started: withStock.started,
+    personalStorage: storage,
+  })
+  expect(owned.ok).toBe(true)
+  if (!owned.ok) {
+    return
+  }
+
+  const cleared = setInventoryQuantity({ itemId: 'turnip', quantity: 0 }, {
+    started: owned.started,
+    personalStorage: storage,
+  })
+  expect(cleared.ok).toBe(true)
+  if (!cleared.ok) {
+    return
+  }
+  expect(cleared.started.personalState.inventory.turnip).toBeUndefined()
+  expect(listInventory(cleared.started, 'pt-BR').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(0)
+
+  const reloaded = await startApp({
+    catalogReader: createFileCatalogReader(seedRoot),
+    personalStorage: storage,
+  })
+  expect(reloaded.ok).toBe(true)
+  if (!reloaded.ok) {
+    return
+  }
+
+  expect(reloaded.personalState.inventory.turnip).toBeUndefined()
+  expect(listInventory(reloaded, 'pt-BR').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(0)
+  expect(listUtensils(reloaded, 'pt-BR').find((entry) => entry.utensilId === 'oven')?.owned).toBe(true)
+})

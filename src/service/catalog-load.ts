@@ -4,6 +4,7 @@ import type {
   CatalogItem,
   CatalogLoadError,
   CatalogReader,
+  CatalogUtensil,
   GameIcon,
 } from '../types/catalog.ts'
 
@@ -81,6 +82,26 @@ function readItems(value: unknown): CatalogItem[] | null {
   return items
 }
 
+function readUtensils(value: unknown): CatalogUtensil[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const utensils: CatalogUtensil[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const id = asString(entry.id)
+    const termId = asString(entry.termId)
+    if (!id || !termId) {
+      return null
+    }
+    utensils.push({ id, termId })
+  }
+  return utensils
+}
+
 export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadResult> {
   let raw: string
   try {
@@ -120,7 +141,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   }
 
   const items = readItems(parsed.items)
-  if (!items) {
+  const utensils = readUtensils(parsed.utensils)
+  if (!items || !utensils) {
     return failure('O catálogo está inválido. Os itens não foram inventados.')
   }
 
@@ -144,6 +166,7 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       sources: parsed.sources as CatalogDocument['sources'],
       terms: parsed.terms as CatalogDocument['terms'],
       items,
+      utensils,
       icons,
     },
   }

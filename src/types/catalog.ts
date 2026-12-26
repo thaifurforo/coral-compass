@@ -52,11 +52,17 @@ export type CatalogItem = {
   museumDonatable: boolean
 }
 
+export type CatalogUtensil = {
+  id: string
+  termId: string
+}
+
 export type CatalogDocument = {
   manifest: CatalogManifest
   sources: KnowledgeSource[]
   terms: GameTerm[]
   items: CatalogItem[]
+  utensils: CatalogUtensil[]
   icons: GameIcon[]
 }
 
