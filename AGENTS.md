@@ -5,9 +5,21 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 ## Documentos
 
 - PRD: [.catalog/PRD.md](.catalog/PRD.md)
+- Arquitetura: [.catalog/architecture.md](.catalog/architecture.md)
+- Stack: [.catalog/stack.md](.catalog/stack.md)
+- Domínio: [.catalog/domain.md](.catalog/domain.md)
+- Solução técnica: [.catalog/tech-solution.md](.catalog/tech-solution.md)
 - Configuração do harness: [harness.config.yaml](harness.config.yaml)
 
-Não iniciar arquitetura nem implementação antes do PRD ser revisado. A próxima etapa do harness é `harness-architecture`.
+A arquitetura está escrita e ainda precisa de revisão. Não iniciar interface nem implementação antes dessa revisão. A próxima etapa do harness é `harness-interface`.
+
+## Camadas
+
+```text
+Types → Config → Repository → Service → Runtime → UI
+```
+
+A UI não calcula preço, não classifica receita, não decide plantio e não traduz nome do jogo. Persistência passa pelo Repository. Regra de domínio fica no Service.
 
 ## Idioma
 
@@ -28,7 +40,7 @@ Não commitar, colar em issue, pull request, log ou documentação:
 
 Nome e e-mail de autor de commit não são dados sensíveis.
 
-Dados do jogo vindos da wiki podem ser versionados, com a fonte registrada.
+Dados do jogo vindos da wiki podem ser versionados, com a fonte registrada. Nome em pt-BR só entra no catálogo quando a fonte for o texto do jogo.
 
 Antes de cada push, revisar o diff em busca de secret ou dado pessoal. Se algo sensível já tiver sido enviado, parar, avisar e orientar a rotação do segredo. Não tentar esconder o vazamento só apagando o arquivo no commit seguinte.
 

@@ -1,0 +1,246 @@
+# Coral Compass — Domínio
+
+O modelo abaixo é lógico. O catálogo é JSON versionado. O estado pessoal é um documento JSON no navegador. Não há banco no servidor.
+
+## Catálogo
+
+```sql
+CREATE TABLE catalog_manifest (
+  catalog_version TEXT PRIMARY KEY,
+  generated_at TEXT NOT NULL,
+  notes TEXT
+);
+
+CREATE TABLE knowledge_source (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  kind TEXT NOT NULL, -- wiki | game-text
+  url TEXT,
+  captured_at TEXT NOT NULL
+);
+
+CREATE TABLE game_term (
+  id TEXT PRIMARY KEY,
+  kind TEXT NOT NULL, -- item | recipe | utensil | offering | altar | ingredient-group | quality | season | town-rank | machine | place
+  name_en TEXT NOT NULL,
+  name_pt_br TEXT,
+  pt_br_status TEXT NOT NULL, -- confirmed | unconfirmed | game-shows-english
+  source_id TEXT NOT NULL,
+  FOREIGN KEY (source_id) REFERENCES knowledge_source(id)
+);
+
+CREATE TABLE item (
+  id TEXT PRIMARY KEY,
+  term_id TEXT NOT NULL,
+  sellable INTEGER NOT NULL,
+  has_quality INTEGER NOT NULL,
+  museum_donatable INTEGER NOT NULL,
+  FOREIGN KEY (term_id) REFERENCES game_term(id)
+);
+
+CREATE TABLE item_price (
+  item_id TEXT NOT NULL,
+  quality TEXT NOT NULL, -- basic | bronze | silver | gold | osmium | single
+  amount INTEGER,
+  amount_status TEXT NOT NULL, -- informed | calculated | missing | not-sellable
+  source_id TEXT,
+  PRIMARY KEY (item_id, quality),
+  FOREIGN KEY (item_id) REFERENCES item(id)
+);
+
+CREATE TABLE utensil (
+  id TEXT PRIMARY KEY,
+  term_id TEXT NOT NULL,
+  FOREIGN KEY (term_id) REFERENCES game_term(id)
+);
+
+CREATE TABLE ingredient_group (
+  id TEXT PRIMARY KEY,
+  term_id TEXT NOT NULL,
+  FOREIGN KEY (term_id) REFERENCES game_term(id)
+);
+
+CREATE TABLE ingredient_group_member (
+  group_id TEXT NOT NULL,
+  item_id TEXT NOT NULL,
+  PRIMARY KEY (group_id, item_id)
+);
+
+CREATE TABLE recipe (
+  id TEXT PRIMARY KEY,
+  term_id TEXT NOT NULL,
+  kind TEXT NOT NULL, -- cooking | crafting
+  utensil_id TEXT,
+  output_item_id TEXT NOT NULL,
+  output_quantity INTEGER NOT NULL,
+  FOREIGN KEY (term_id) REFERENCES game_term(id)
+);
+
+CREATE TABLE recipe_ingredient (
+  recipe_id TEXT NOT NULL,
+  position INTEGER NOT NULL,
+  quantity INTEGER NOT NULL,
+  item_id TEXT,
+  group_id TEXT,
+  alternative_key TEXT,
+  PRIMARY KEY (recipe_id, position)
+);
+
+CREATE TABLE artisan_use (
+  item_id TEXT NOT NULL,
+  machine_term_id TEXT NOT NULL,
+  product_item_id TEXT NOT NULL,
+  source_id TEXT NOT NULL,
+  PRIMARY KEY (item_id, machine_term_id, product_item_id)
+);
+
+CREATE TABLE temple_offering (
+  id TEXT PRIMARY KEY,
+  term_id TEXT NOT NULL,
+  altar_term_id TEXT NOT NULL,
+  FOREIGN KEY (term_id) REFERENCES game_term(id)
+);
+
+CREATE TABLE offering_requirement (
+  offering_id TEXT NOT NULL,
+  item_id TEXT NOT NULL,
+  quantity INTEGER NOT NULL,
+  required_quality TEXT,
+  PRIMARY KEY (offering_id, item_id)
+);
+
+CREATE TABLE planting_fact (
+  item_id TEXT PRIMARY KEY,
+  crop_kind TEXT NOT NULL, -- land | fruit-plant | fruit-tree | ocean
+  growth_days INTEGER,
+  growth_days_status TEXT NOT NULL, -- informed | missing
+  regrows INTEGER,
+  regrow_interval_days INTEGER,
+  seasons TEXT,
+  town_rank_required TEXT,
+  source_id TEXT NOT NULL
+);
+
+CREATE TABLE field_trace (
+  entity_kind TEXT NOT NULL,
+  entity_id TEXT NOT NULL,
+  field_name TEXT NOT NULL,
+  source_id TEXT NOT NULL,
+  PRIMARY KEY (entity_kind, entity_id, field_name)
+);
+```
+
+## Estado pessoal
+
+```sql
+CREATE TABLE player_state (
+  schema_version INTEGER PRIMARY KEY,
+  language TEXT NOT NULL, -- pt-BR | en
+  day INTEGER,
+  season TEXT,
+  year INTEGER,
+  town_rank TEXT,
+  greenhouse_unlocked INTEGER NOT NULL,
+  ocean_farm_unlocked INTEGER NOT NULL
+);
+
+CREATE TABLE inventory_quantity (
+  item_id TEXT PRIMARY KEY,
+  quantity INTEGER NOT NULL
+);
+
+CREATE TABLE owned_utensil (
+  utensil_id TEXT PRIMARY KEY
+);
+
+CREATE TABLE museum_mark (
+  item_id TEXT PRIMARY KEY,
+  donated INTEGER NOT NULL
+);
+
+CREATE TABLE offering_mark (
+  offering_id TEXT PRIMARY KEY,
+  completed INTEGER NOT NULL
+);
+
+CREATE TABLE item_preference (
+  item_id TEXT PRIMARY KEY,
+  preference TEXT NOT NULL -- sell | keep
+);
+```
+
+Preferência ausente significa “sem preferência”. Quantidade ausente significa zero.
+
+## Agregados
+
+### Catálogo
+- `CatalogManifest`, `KnowledgeSource`, `GameTerm`, `FieldTrace`
+- Responsabilidade: versionar fatos do jogo e a fonte de cada campo.
+
+### Item
+- `Item`, `ItemPrice`, `ArtisanUse`, `PlantingFact`
+- Responsabilidade: ficha de consulta, preço, museu, uso artesanal e plantio.
+
+### Receita
+- `Recipe`, `RecipeIngredient`, `IngredientGroup`, `Utensil`
+- Responsabilidade: ingredientes, grupo genérico, alternativa e utensílio de cozinha.
+
+### Templo
+- `TempleOffering`, `OfferingRequirement`
+- Responsabilidade: altar, itens, quantidade e qualidade pedida.
+
+### Progresso
+- `PlayerState` e as marcações pessoais
+- Responsabilidade: o que a jogadora já fez, tem ou prefere. Não altera o catálogo.
+
+## Objetos de valor
+
+- `Locale`: `pt-BR` ou `en`
+- `DisplayName`: texto mostrado, idioma pedido e se o pt-BR está confirmado
+- `Quality`
+- `Season`
+- `TownRank`
+- `SellKeepPreference`
+- `RecipeReadiness`: `ready`, `almost`, `blocked`
+- `PlantingVerdict`: viável ou inviável, com motivo
+- `MissingFact`: campo sem dado na fonte
+
+## Relacionamentos
+
+- Um `GameTerm` nomeia um item, receita, utensílio, oferta, altar, grupo, qualidade, estação, rank, máquina ou local.
+- Um item pode ter preços por qualidade, usos artesanais, fato de plantio, marca de museu e preferência.
+- Uma receita tem ingredientes. O ingrediente aponta para um item ou para um grupo. Alternativas compartilham `alternative_key`.
+- Receita de cozinha aponta para um utensílio. Crafting não aponta.
+- Um grupo tem muitos itens.
+- Uma oferta tem altar e vários requisitos.
+- O estado pessoal referencia ids do catálogo e não copia nome, preço nem regra.
+
+## Regras de domínio
+
+- Busca compara o texto digitado com `name_en` e com `name_pt_br` confirmado, sem diferenciar maiúsculas. O idioma da tela não restringe a busca.
+- Nome exibido: em `en`, `name_en`. Em `pt-BR`, `name_pt_br` quando `pt_br_status` for `confirmed`. Se o status for `game-shows-english` ou `unconfirmed`, mostra `name_en` e sinaliza que o pt-BR não foi confirmado.
+- `name_pt_br` só entra como confirmado quando a fonte for o texto do jogo.
+- Preço calculado: Bronze `basic * 1.15`, Silver `basic * 1.30`, Gold `basic * 1.50`, Osmium `basic * 2`. Arredonda para o inteiro mais próximo. Metade arredonda para cima. Preço próprio da fonte vence o multiplicador.
+- Crop Price não entra no preço.
+- Grupo genérico é cumprido por qualquer membro em estoque, somando quantidades até a pedida.
+- Alternativa explícita aceita qualquer um dos itens da alternativa.
+- Receita pronta: ingredientes nas quantidades e, se for cozinha, utensílio possuído.
+- Quase pronta: faltam no máximo 2 ingredientes distintos, ou falta só o utensílio. Faltar o utensílio e 1 ou 2 ingredientes continua quase pronta. Faltar 3 ou mais ingredientes distintos é bloqueada.
+- Falta de quantidade conta como falta daquele ingrediente.
+- Crafting não exige utensílio.
+- Dia de colheita: plantio no dia `D` com `N` dias de crescimento colhe no dia `D+N`. Cultura de uma estação é viável quando `D+N <= 28`.
+- Cultura de duas estações segue viável na segunda estação. Estufa impede tratar cultura de terra como morta na virada. Árvore frutífera amadurece em 28 dias, não morre fora de estação e só frutifica na estação dela. Cultura oceânica só entra com a fazenda submarina liberada.
+- Town Rank abaixo do exigido marca a semente como bloqueada e não a remove da lista.
+- O calendário não calcula lucro.
+- Importação inválida não altera o estado atual.
+- Limpar estado pessoal não apaga o catálogo.
+
+## Fontes de verdade
+
+### Catálogo
+- Fatos de preço, receita, museu, templo e plantio: wiki registrada na ingestão, com divergência anotada.
+- Nome em pt-BR: texto do jogo. Wiki, guia e tradução literal não confirmam esse nome.
+
+### Estado pessoal
+- Navegador da jogadora e arquivo de exportação.
+- Esse estado não é fonte do catálogo e não entra no repositório.
