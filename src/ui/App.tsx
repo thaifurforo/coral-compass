@@ -31,6 +31,7 @@ export function App() {
       <h1>Coral Compass</h1>
       <p>Idioma inicial: {started.language}</p>
       <p>Versão do catálogo: {started.catalogVersion}</p>
+      {started.persistenceError ? <p>{started.persistenceError.message}</p> : null}
     </main>
   )
 }

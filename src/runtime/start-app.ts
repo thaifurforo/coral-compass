@@ -1,14 +1,20 @@
-import { DEFAULT_LANGUAGE, PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
 import { createBrowserCatalogReader } from '../repository/catalog-store.ts'
 import { loadCatalog } from '../service/catalog-load.ts'
 import type { AppLanguage, CatalogLoadError, CatalogReader } from '../types/catalog.ts'
-import type { PlayerState } from '../types/player-state.ts'
+import type { PersonalStateError, PlayerState } from '../types/player-state.ts'
+import {
+  emptyPersonalState,
+  persistPersonalState,
+  resolvePersonalStateRepository,
+  type PersonalStateRuntimeOptions,
+} from './personal-state.ts'
 
 export type StartedApp = {
   ok: true
   language: AppLanguage
   personalState: PlayerState
   catalogVersion: string
+  persistenceError: PersonalStateError | null
 }
 
 export type FailedStart = {
@@ -18,27 +24,11 @@ export type FailedStart = {
 
 export type StartAppResult = StartedApp | FailedStart
 
-export type StartAppOptions = {
+export type StartAppOptions = PersonalStateRuntimeOptions & {
   catalogReader?: CatalogReader
 }
 
-function emptyPersonalState(): PlayerState {
-  return {
-    schemaVersion: PERSONAL_SCHEMA_VERSION,
-    language: DEFAULT_LANGUAGE,
-    day: null,
-    season: null,
-    year: null,
-    townRank: null,
-    greenhouseUnlocked: false,
-    oceanFarmUnlocked: false,
-    inventory: {},
-    ownedUtensils: [],
-    museumMarks: {},
-    offeringMarks: {},
-    preferences: {},
-  }
-}
+export { persistPersonalState }
 
 export async function startApp(options: StartAppOptions = {}): Promise<StartAppResult> {
   const reader = options.catalogReader ?? createBrowserCatalogReader()
@@ -48,12 +38,15 @@ export async function startApp(options: StartAppOptions = {}): Promise<StartAppR
     return loaded
   }
 
-  const personalState = emptyPersonalState()
+  const restored = resolvePersonalStateRepository(options).read()
+  const personalState = restored.ok && restored.document ? restored.document : emptyPersonalState()
+  const persistenceError = restored.ok ? null : restored.error
 
   return {
     ok: true,
     language: personalState.language,
     personalState,
     catalogVersion: loaded.catalog.manifest.catalogVersion,
+    persistenceError,
   }
 }

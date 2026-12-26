@@ -15,3 +15,28 @@ export type PlayerState = {
   offeringMarks: Record<string, boolean>
   preferences: Record<string, 'sell' | 'keep'>
 }
+
+export type PersonalStorage = {
+  getItem: (key: string) => string | null
+  setItem: (key: string, value: string) => void
+}
+
+export type PersonalStateErrorCode = 'quota-exceeded' | 'unavailable' | 'invalid-document'
+
+export type PersonalStateError = {
+  code: PersonalStateErrorCode
+  message: string
+}
+
+export type PersonalStateReadResult =
+  | { ok: true; document: PlayerState | null }
+  | { ok: false; error: PersonalStateError }
+
+export type PersonalStateWriteResult =
+  | { ok: true }
+  | { ok: false; error: PersonalStateError }
+
+export type PersonalStateRepository = {
+  read: () => PersonalStateReadResult
+  write: (state: PlayerState) => PersonalStateWriteResult
+}
