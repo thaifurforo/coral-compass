@@ -115,7 +115,7 @@ jobs:
               chosen="${id}"
               break
             fi
-          done < <(gh run list --workflow preview.yml --status success --limit 20 --json databaseId --jq '.[].databaseId')
+          done < <(gh run list --repo "${GITHUB_REPOSITORY}" --workflow preview.yml --status success --limit 20 --json databaseId --jq '.[].databaseId')
           echo "run_id=${chosen}" >> "$GITHUB_OUTPUT"
 
       - name: Recuperar o preview publicado
