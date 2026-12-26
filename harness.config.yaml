@@ -11,6 +11,7 @@ project_tracking:
   github:
     repository: thaifurforo/coral-compass
     milestone_policy: thematic
+    project_url: https://github.com/users/thaifurforo/projects/4
 
 release_management:
   strategy: none

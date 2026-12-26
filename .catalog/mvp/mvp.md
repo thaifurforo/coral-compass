@@ -1,6 +1,6 @@
 # Epic: MVP — Coral Compass
 
-Status: escrito e aguardando aprovação
+Status: aprovado. A implementação começa por T-01 e T-02, cada uma na própria branch e no próprio pull request.
 Criado: 2026-12-26
 Branch de integração: `main`
 PRD: [.catalog/PRD.md](../PRD.md)
@@ -10,7 +10,7 @@ Solução técnica: [.catalog/tech-solution.md](../tech-solution.md)
 
 Tracking: `project_tracking.tool: github`, repositório `thaifurforo/coral-compass`. Release: `none`. Não há changelog de release nesta etapa.
 
-O quadro GitHub Project da conta pessoal não pôde ser criado por esta integração. As issues abaixo são o registro das stories e das tasks. O markdown continua como texto de especificação.
+As issues abaixo são o registro das stories e das tasks. Elas estão no milestone [MVP](https://github.com/thaifurforo/coral-compass/milestone/1) e no quadro [Coral Compass](https://github.com/users/thaifurforo/projects/4). As stories são sub-issues do PRD, e cada task é sub-issue da sua story. O markdown continua como texto de especificação.
 
 | Item | Issue |
 |---|---|
