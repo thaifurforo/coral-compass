@@ -1,0 +1,32 @@
+# harness.config.yaml
+# Gerado para o Coral Compass.
+# Tracking e release são eixos separados.
+
+project:
+  name: Coral Compass
+
+project_tracking:
+  tool: local
+  source_of_truth: markdown
+
+release_management:
+  strategy: none
+
+hierarchy:
+  level1: epic
+  level2: user-story
+  level3: task
+
+delivery_docs:
+  path: .catalog
+
+skills:
+  tlc_spec_driven: false
+  context7: false
+  superpowers: false
+  mermaid_studio: false
+
+repository:
+  intended_github: thaifurforo/coral-compass
+  visibility: public
+  local_path: 'F:\Users\thaif\Documents\programacao\coral-compass'

@@ -1,0 +1,390 @@
+# PRD — Coral Compass
+
+## 1. Visão Geral
+
+### Nome do produto
+Coral Compass
+
+### Objetivo principal
+Criar um aplicativo web de consulta para Coral Island. O MVP é uma base de dados de itens: a jogadora busca um item e vê preço de venda por qualidade, usos em cozinha e crafting, se o item pode ser doado no museu, se entra em oferta do templo, a preferência pessoal de vender ou manter e o que já foi marcado. O mesmo aplicativo consulta receitas, cruza receitas com inventário e utensílios, e usa dia, estação e ano para listar o que ainda pode ser plantado, com fatos de crescimento e preço.
+
+### Problema
+Consultar um item em Coral Island exige abrir várias páginas da wiki. Preço por qualidade, receitas, museu e templo ficam espalhados. A wiki também não guarda o que já foi doado, o inventário, os utensílios nem a preferência pessoal de vender ou manter.
+
+### Por que resolver agora
+- A jogadora já usa wiki e memória durante a partida e perde tempo repetindo a mesma consulta.
+- Museu e templo pedem controle persistente: um item do museu entra uma vez, e uma oferta do templo pede vários itens.
+- O projeto de referência, FOM Oracle, mostrou que um assistente completo de decisão é maior do que o necessário neste primeiro passo. Coral Compass começa pelo catálogo.
+
+### Quem perde sem isso
+- Quem precisa decidir, no meio da partida, se vende, guarda, cozinha, doa ou oferece um item.
+- Quem está completando museu e templo e não quer doar de novo o que já entregou.
+- Quem quer saber se uma receita já pode ser feita, ou se falta pouco.
+- Quem planta no fim da estação e corre o risco de a cultura morrer antes da primeira colheita.
+
+### Posicionamento do produto
+O MVP é um catálogo consultável com estado pessoal persistido. Ele não lê save, não recomenda a ação do dia e não escolhe a cultura mais lucrativa. Essa camada de decisão fica para a fase 2.
+
+## 2. Escopo
+
+### In
+- Aplicativo web, usável em desktop e celular.
+- Busca de item por nome, inclusive busca parcial.
+- Ficha do item com preço de venda em Basic, Bronze, Silver, Gold e Osmium, quando a qualidade se aplica, ou indicação de que o item não tem qualidade ou não pode ser vendido.
+- Usos do item em receitas de cozinha e de crafting, com caminho até a receita.
+- Usos artesanais como fato na ficha, por exemplo Turnip virar picles no Mason jar, sem planejador de máquinas.
+- Museu: informar se o item pode ser doado e permitir marcar ou desmarcar “já doei”.
+- Templo, o Lake Temple: informar em quais ofertas o item entra, a quantidade pedida e a exigência de qualidade quando houver, e permitir marcar ou desmarcar a oferta como concluída.
+- Preferência pessoal vender, manter ou sem preferência, editável a qualquer momento e visível na ficha e na busca.
+- Busca de receita de cozinha ou crafting, com ingredientes, quantidades, utensílio de cozinha e quantidade produzida.
+- Inventário manual com quantidade por item, sem separar qualidade.
+- Marcação de quais utensílios de cozinha a jogadora já possui.
+- Listas de receitas prontas, quase prontas e bloqueadas.
+- Registro de dia, estação, ano, Town Rank, estufa liberada e fazenda submarina liberada.
+- Calendário de plantio com fatos: dias de crescimento, rebrota, estações, preço base e preço por qualidade, e se a primeira colheita ainda cabe na janela.
+- Persistência no navegador, entre sessões, de doações, ofertas, preferências, inventário, utensílios, data e desbloqueios informados.
+- Exportação e importação desse estado em arquivo local.
+
+### Out
+- Leitura ou alteração de save.
+- Ranking de lucro, lucro por dia, escolha da melhor cultura, fertilizante, corvos e cultura gigante.
+- Presentes de NPC, missões, animais e combate como sistemas próprios.
+- Rastrear máquinas artesanais possuídas e o que está processando.
+- Conta online, sincronização entre aparelhos e leitura automática da wiki durante o uso.
+- Preço com a habilidade Crop Price. O MVP mostra o preço sem essa habilidade.
+- Inventário separado por qualidade.
+- Motor de decisão no estilo FOM Oracle.
+- Nomes de itens em português.
+- Planilha como forma do produto.
+
+### Cobertura do catálogo no MVP
+Entram no catálogo os itens que tenham pelo menos um destes dados: preço de venda, uso em receita de cozinha, uso em receita de crafting, uso artesanal, doação de museu, oferta de templo ou plantio. Item sem nenhum desses dados pode ficar de fora, e a ausência deve ser explícita na documentação do catálogo.
+
+O catálogo cobre culturas de terra, plantas frutíferas, árvores frutíferas, culturas oceânicas, itens doáveis no museu e itens pedidos pelas ofertas do Lake Temple, inclusive ofertas de Guardian.
+
+## 3. Personas
+
+### Persona 1 — Jogadora em partida
+Consulta o aplicativo no segundo monitor ou no celular enquanto joga.
+
+**Motivações**
+- Saber rápido o que fazer com um item.
+- Ver preço, receita, museu e templo no mesmo lugar.
+
+**Frustrações**
+- Várias páginas da wiki para uma única dúvida.
+- Esquecer se o item já foi doado.
+
+### Persona 2 — Completionist de museu e templo
+Usa as marcações para ver o que ainda falta.
+
+**Motivações**
+- Não doar de novo um item de museu já entregue.
+- Saber quais ofertas do templo ainda estão abertas e quais itens elas pedem.
+
+**Frustrações**
+- Controle manual em papel ou planilha.
+- Oferta que pede quantidade ou qualidade específica.
+
+### Persona 3 — Sessão curta de plantio
+Abre o aplicativo, atualiza o dia e vê o que ainda pode plantar.
+
+**Motivações**
+- Não plantar cultura que não amadurece antes da virada da estação.
+- Ver tempo de crescimento, rebrota e preço sem calcular na mão.
+
+**Frustrações**
+- Estação de 28 dias.
+- Cultura de uma estação plantada tarde demais.
+
+### Fora do MVP
+A persona que quer recomendação do melhor plantio ou da melhor ação do dia fica para a fase 2.
+
+## 4. Requisitos Funcionais
+
+### RF-01 — Buscar item
+O sistema deve permitir buscar um item pelo nome, inclusive por trecho do nome, e abrir a ficha desse item.
+
+**Critérios de aceite**
+- [ ] CA-01: a busca por um nome completo conhecido, como Turnip, retorna esse item.
+- [ ] CA-02: a busca por um trecho do nome retorna os itens cujo nome contém esse trecho, sem diferenciar maiúsculas de minúsculas.
+- [ ] CA-03: uma busca sem resultado mostra estado vazio e não abre ficha de outro item.
+- [ ] CA-04: selecionar um resultado abre a ficha do item escolhido.
+
+### RF-02 — Mostrar preço de venda por qualidade
+O sistema deve mostrar o preço de venda do item em cada qualidade aplicável.
+
+**Critérios de aceite**
+- [ ] CA-05: item com qualidade mostra os preços Basic, Bronze, Silver, Gold e Osmium.
+- [ ] CA-06: quando a fonte informa preço próprio por qualidade, a ficha usa esse preço e não só o multiplicador.
+- [ ] CA-07: quando a fonte só informa o preço Basic, a ficha calcula Bronze com 1,15, Silver com 1,30, Gold com 1,50 e Osmium com 2,00, e arredonda o resultado para o inteiro mais próximo. Metade arredonda para cima. Exemplo: Basic 50 vira 58, 65, 75 e 100.
+- [ ] CA-08: item sem qualidade mostra o preço único, quando existir.
+- [ ] CA-09: item que não pode ser vendido mostra essa condição e não inventa preço.
+- [ ] CA-10: a ficha não aplica o bônus da habilidade Crop Price.
+
+### RF-03 — Listar usos do item em receitas
+O sistema deve listar as receitas de cozinha e de crafting que usam o item, inclusive quando a receita pede um grupo genérico ao qual o item pertence.
+
+**Critérios de aceite**
+- [ ] CA-11: a ficha lista cada receita de cozinha que pede o item pelo nome.
+- [ ] CA-12: a ficha lista cada receita de crafting que pede o item pelo nome.
+- [ ] CA-13: se a receita pede um grupo, como Any fish ou Any vegetable, a ficha de um item desse grupo mostra essa receita.
+- [ ] CA-14: cada uso leva à receita correspondente.
+- [ ] CA-15: item sem uso em cozinha ou crafting informa que não entra nessas receitas.
+- [ ] CA-16: a ficha também mostra uso artesanal conhecido, com o produto e a máquina, quando a fonte tiver esse dado.
+
+### RF-04 — Informar e marcar doação no museu
+O sistema deve informar se o item pode ser doado no museu e permitir marcar ou desmarcar essa doação.
+
+**Critérios de aceite**
+- [ ] CA-17: item doável no museu mostra que pode ser doado. No MVP, isso vale para artefato, fóssil, gema, inseto, peixe e criatura oceânica.
+- [ ] CA-18: item que não é doável no museu, como uma cultura comum, mostra que não pode ser doado.
+- [ ] CA-19: a jogadora consegue marcar o item doável como já doado.
+- [ ] CA-20: a jogadora consegue desmarcar a doação.
+- [ ] CA-21: a marcação continua depois de fechar e reabrir o aplicativo no mesmo navegador.
+- [ ] CA-22: a busca consegue mostrar se o item doável já foi marcado como doado.
+
+### RF-05 — Informar e marcar ofertas do templo
+O sistema deve informar em quais ofertas do Lake Temple o item entra e permitir marcar ou desmarcar cada oferta como concluída.
+
+**Critérios de aceite**
+- [ ] CA-23: a ficha lista cada oferta que pede o item, com altar, nome da oferta e quantidade pedida.
+- [ ] CA-24: quando a oferta exige qualidade, como Osmium, a ficha mostra essa exigência.
+- [ ] CA-25: item que não entra em oferta do templo informa essa condição.
+- [ ] CA-26: a jogadora consegue marcar uma oferta como concluída.
+- [ ] CA-27: a jogadora consegue desmarcar a oferta.
+- [ ] CA-28: a marcação da oferta continua depois de fechar e reabrir o aplicativo no mesmo navegador.
+- [ ] CA-29: marcar a oferta não marca automaticamente o item como doado no museu, e marcar o museu não conclui a oferta.
+
+### RF-06 — Guardar preferência de vender ou manter
+O sistema deve permitir definir, alterar e limpar a preferência pessoal de vender ou manter, e mostrar essa preferência na ficha e na busca.
+
+**Critérios de aceite**
+- [ ] CA-30: a ficha permite escolher vender, manter ou sem preferência.
+- [ ] CA-31: a preferência pode ser alterada depois da primeira escolha.
+- [ ] CA-32: a preferência aparece na ficha do item.
+- [ ] CA-33: o resultado da busca mostra a preferência quando ela não está vazia.
+- [ ] CA-34: a preferência continua depois de fechar e reabrir o aplicativo no mesmo navegador.
+
+### RF-07 — Buscar receita
+O sistema deve permitir buscar uma receita de cozinha ou de crafting e mostrar ingredientes, quantidades, utensílio quando for cozinha, e quantidade produzida.
+
+**Critérios de aceite**
+- [ ] CA-35: a busca por nome completo ou parcial encontra a receita.
+- [ ] CA-36: a receita de cozinha mostra cada ingrediente, a quantidade, o utensílio e a quantidade produzida.
+- [ ] CA-37: ingrediente genérico aparece como grupo, por exemplo Any vegetable, e não como um item inventado.
+- [ ] CA-38: alternativa explícita da fonte, como Shrimp ou Crab, aparece como alternativa.
+- [ ] CA-39: a receita de crafting mostra ingredientes, quantidades e quantidade produzida.
+- [ ] CA-40: busca de receita sem resultado mostra estado vazio.
+
+### RF-08 — Registrar inventário e utensílios
+O sistema deve permitir registrar a quantidade em estoque de cada item e quais utensílios de cozinha a jogadora já possui.
+
+**Critérios de aceite**
+- [ ] CA-41: a jogadora informa uma quantidade inteira maior ou igual a zero para um item do catálogo.
+- [ ] CA-42: quantidade zero significa que o item não está em estoque.
+- [ ] CA-43: o inventário do MVP guarda uma quantidade por item, sem separar qualidade.
+- [ ] CA-44: a jogadora marca e desmarca cada utensílio de cozinha como possuído.
+- [ ] CA-45: a lista de utensílios do MVP é a lista validada na ingestão do catálogo. A lista de partida tem 9 utensílios: Seasoning Set, Chef Knife, Ceramic Bowl, Grill, Blender, Pot, Skillet, Oven e Frying Pan. Iron Skewer, citado em fonte antiga, só entra se a validação confirmar que ainda existe no jogo.
+- [ ] CA-46: inventário e utensílios continuam depois de fechar e reabrir o aplicativo no mesmo navegador.
+
+### RF-09 — Classificar receitas pelo que já existe
+O sistema deve classificar receitas de cozinha e de crafting em prontas, quase prontas e bloqueadas, e mostrar o que falta.
+
+**Critérios de aceite**
+- [ ] CA-47: receita pronta tem todos os ingredientes, nas quantidades pedidas, e, se for cozinha, o utensílio marcado como possuído.
+- [ ] CA-48: para ingrediente genérico, qualquer item do grupo em estoque pode cumprir a quantidade pedida.
+- [ ] CA-49: receita quase pronta falta no máximo 2 ingredientes distintos, ou falta somente o utensílio e os ingredientes estão completos.
+- [ ] CA-50: falta de quantidade conta como falta daquele ingrediente. Ter 8 de um item que a receita pede 10 deixa esse ingrediente faltando.
+- [ ] CA-51: receita quase pronta mostra quais ingredientes ou qual utensílio faltam.
+- [ ] CA-52: receita aparece como bloqueada quando faltam 3 ou mais ingredientes distintos. Faltar só o utensílio, com ingredientes completos, continua sendo quase pronta. Faltar o utensílio e também 1 ou 2 ingredientes continua sendo quase pronta, porque a falta de ingredientes ainda está no limite.
+- [ ] CA-53: a classificação muda quando o inventário ou os utensílios mudam.
+- [ ] CA-54: crafting não exige utensílio de cozinha.
+
+### RF-10 — Registrar data e desbloqueios
+O sistema deve permitir informar dia, estação, ano, Town Rank, se a estufa está liberada e se a fazenda submarina está liberada.
+
+**Critérios de aceite**
+- [ ] CA-55: dia aceita somente inteiro de 1 a 28.
+- [ ] CA-56: estação aceita Spring, Summer, Fall e Winter.
+- [ ] CA-57: ano aceita inteiro maior ou igual a 1.
+- [ ] CA-58: Town Rank aceita os ranks usados pela fonte para liberar semente.
+- [ ] CA-59: estufa e fazenda submarina são marcações independentes de liberado ou não liberado.
+- [ ] CA-60: data, rank e desbloqueios continuam depois de fechar e reabrir o aplicativo no mesmo navegador.
+- [ ] CA-61: valor fora da faixa é recusado e o último valor válido permanece.
+
+### RF-11 — Listar plantios viáveis para a data
+O sistema deve listar o que pode ser plantado na data informada e separar o que não chega a render a primeira colheita a tempo. A lista mostra fatos e não ordena por lucro.
+
+**Critérios de aceite**
+- [ ] CA-62: a lista inclui culturas de terra, plantas frutíferas e árvores frutíferas.
+- [ ] CA-63: culturas oceânicas entram na lista somente quando a fazenda submarina está marcada como liberada.
+- [ ] CA-64: cada linha mostra nome, tipo, dias até a primeira colheita, se rebrota, intervalo de rebrota quando houver, estações, preço Basic e preços por qualidade.
+- [ ] CA-65: semente cujo Town Rank exigido é maior que o rank informado aparece marcada como ainda bloqueada.
+- [ ] CA-66: cultura de terra de uma estação só é viável se a estação atual for a dela e a primeira colheita couber até o dia 28.
+- [ ] CA-67: a wiki conta o dia do plantio no tempo de crescimento. Se a cultura leva N dias e é plantada no dia D, a primeira colheita cai no dia D+N. Ela é viável nessa estação quando D+N for no máximo 28.
+- [ ] CA-68: cultura de duas estações continua viável na segunda estação, mesmo depois do dia 28 da primeira.
+- [ ] CA-69: com a estufa marcada como liberada, cultura de terra não é tratada como morta na virada da estação.
+- [ ] CA-70: árvore frutífera leva 28 dias para amadurecer, não morre fora de estação e só frutifica na estação dela. A lista mostra esses fatos e não a trata como cultura que morre na virada.
+- [ ] CA-71: planta frutífera usa os dias de crescimento e as duas estações informados pela fonte, e morre quando essa janela acaba, salvo na estufa.
+- [ ] CA-72: cultura oceânica não depende da estação e só pode ser plantada na fazenda submarina.
+- [ ] CA-73: a lista separa o que é viável do que não amadurece a tempo, com o motivo em texto.
+- [ ] CA-74: a lista não calcula lucro, lucro por dia nem recomendação de qual cultura plantar.
+- [ ] CA-75: exemplo de aceite: no dia 20 de uma estação, cultura de 10 dias que só cresce naquela estação aparece como inviável, porque 20+10 passa de 28. Cultura de 4 dias da mesma estação aparece como viável, porque 20+4 é 24.
+
+### RF-12 — Persistir o estado pessoal
+O sistema deve persistir, no mesmo navegador, marcações de museu, ofertas do templo, preferências, inventário, utensílios, data, Town Rank e desbloqueios.
+
+**Critérios de aceite**
+- [ ] CA-76: depois de recarregar a página, doações, ofertas, preferências, inventário, utensílios, data, rank, estufa e fazenda submarina permanecem.
+- [ ] CA-77: o catálogo do jogo não depende desse estado pessoal para ser consultado.
+- [ ] CA-78: limpar o estado pessoal não apaga o catálogo.
+
+### RF-13 — Exportar e importar o estado pessoal
+O sistema deve exportar e importar o estado pessoal em arquivo, para reduzir a perda se o navegador limpar os dados.
+
+**Critérios de aceite**
+- [ ] CA-79: a exportação gera um arquivo com doações, ofertas, preferências, inventário, utensílios, data, rank e desbloqueios.
+- [ ] CA-80: a importação de um arquivo exportado pelo próprio aplicativo restaura esse estado.
+- [ ] CA-81: arquivo inválido é recusado, com mensagem, e o estado atual não é apagado.
+- [ ] CA-82: o arquivo exportado não é enviado para o repositório nem para um servidor do produto.
+
+## 5. Requisitos Não Funcionais
+
+### RNF-01 — Uso sem conta
+O aplicativo deve funcionar sem conta e sem servidor que guarde dados da jogadora.
+
+### RNF-02 — Busca imediata
+A busca de item e de receita deve responder durante a digitação, com o catálogo completo do MVP carregado.
+
+### RNF-03 — Catálogo versionado
+O catálogo deve ficar separado da interface, com versão, fonte e data de cada conjunto de dados.
+
+### RNF-04 — Idioma e telas
+A interface deve estar em português brasileiro. Nomes de itens, receitas, utensílios, estações e ranks permanecem em inglês, como na wiki. A interface deve ser utilizável em desktop e celular.
+
+### RNF-05 — Estado recuperável
+O estado pessoal deve poder ser recuperado pelo arquivo de exportação.
+
+### RNF-06 — Dado ausente explícito
+Dado que a fonte não informa deve aparecer como “não informado na fonte”. O sistema não inventa preço, receita, tempo de crescimento ou oferta.
+
+### RNF-07 — Estados de interface
+A interface deve ter estado vazio, estado sem resultado e erro de importação, com texto compreensível.
+
+### RNF-08 — Privacidade do progresso
+Progresso pessoal, save e arquivo de exportação não devem ser versionados no repositório público.
+
+### RNF-09 — Fonte rastreável
+Cada preço, receita, doação, oferta e regra de plantio deve poder ser ligado à fonte usada na ingestão.
+
+## 6. Fluxo de Usuário
+
+1. A jogadora abre o aplicativo.
+2. Informa dia, estação, ano e Town Rank, e marca se a estufa e a fazenda submarina já estão liberadas.
+3. Busca um item e abre a ficha.
+4. Lê preço por qualidade, usos em receita, museu, templo e preferência.
+5. Marca doação de museu, conclui oferta do templo ou altera a preferência vender ou manter.
+6. Atualiza quantidades do inventário e marca os utensílios que já possui.
+7. Busca uma receita ou abre a lista do que está pronto, quase pronto ou bloqueado.
+8. Abre o calendário e vê o que ainda pode ser plantado, com os fatos de cada cultura, e o que não amadurece a tempo.
+9. Fecha e reabre o aplicativo. Marcações, inventário e data continuam no mesmo navegador.
+10. Quando quiser guardar uma cópia, exporta o estado pessoal. Se o navegador perder os dados, importa esse arquivo.
+
+### Fluxos alternativos
+1. Busca sem resultado mostra estado vazio.
+2. Item sem preço, sem receita ou sem dado de plantio mostra “não informado na fonte” no campo correspondente.
+3. Importação inválida mantém o estado anterior e explica o erro.
+4. Sem data informada, o catálogo de itens e receitas continua utilizável, e o calendário pede a data antes de listar plantios.
+
+## 7. Métricas de Sucesso
+
+O produto é de uso pessoal. As métricas são de aceitação do MVP, não de crescimento.
+
+### KPI-01 — Consulta de item sem wiki
+- Baseline atual: a consulta exige várias páginas da wiki.
+- Meta: para Turnip, a ficha mostra preço por qualidade, usos conhecidos, que o item não vai ao museu e que entra na oferta Spring Sesajen.
+
+### KPI-02 — Persistência depois de recarregar
+- Baseline atual: wiki e memória não guardam o progresso pessoal.
+- Meta: depois de recarregar a página, doação, oferta, preferência, inventário, utensílio e data permanecem.
+
+### KPI-03 — Receita com ingrediente genérico
+- Baseline atual: a jogadora confere na mão se “Any fish” aceita o peixe que tem.
+- Meta: uma receita que pede Any fish fica pronta quando o inventário tem a quantidade pedida de um peixe do grupo.
+
+### KPI-04 — Corte do calendário
+- Baseline atual: a conta de dias até a virada da estação é manual.
+- Meta: no dia 20, cultura de 10 dias exclusiva da estação aparece como inviável, e cultura de 4 dias da mesma estação aparece como viável.
+
+### KPI-05 — Recuperação por arquivo
+- Baseline atual: dado só no navegador se perde se o site for limpo.
+- Meta: exportar, limpar o estado e importar o arquivo restaura marcações e inventário.
+
+## 8. Riscos e Dependências
+
+### Dependências externas
+- Coral Island Wiki no Fandom: https://coralisland.fandom.com/wiki/Coral_Island_Wiki
+- Wiki comunitária mais atual: https://coralisland.wiki
+- Páginas de referência já usadas neste PRD: Crop, Produce Quality, Museum, Museum Donation, Lake Temple, Cooking, Crafting, utensílios, Fruit plant, Fruit tree, Greenhouse, Season e Ocean crops.
+
+### Riscos de dados
+- Fandom e coralisland.wiki podem divergir. A ingestão deve registrar a divergência e escolher uma fonte por campo, sem misturar preço de uma com tempo de crescimento de outra sem nota.
+- A página Crop de coralisland.wiki estava atualizada em 2026-10-22. A ingestão deve preferir a fonte mais completa e atual, e manter o Fandom como fonte pedida e como conferência.
+- A lista de utensílios diverge entre fontes. A ingestão valida a lista antes de fechar o catálogo.
+- Ingrediente genérico e oferta com qualidade Osmium, se mal modelados, quebram a lista de receitas e a ficha do templo.
+- O catálogo é grande. Item fora da cobertura definida na seção 2 não deve aparecer como se estivesse completo.
+
+### Riscos de produto
+- Inventário sem qualidade não confirma sozinho uma oferta que exige Osmium. O MVP mostra a exigência e não finge que a quantidade basta.
+- Dado só no navegador se perde sem exportação.
+- Calendário errado na contagem do dia de plantio faz a jogadora plantar cultura que morre na virada.
+- Transformar o MVP em recomendador de lucro antes do catálogo estar estável repete o risco de escopo do FOM Oracle.
+
+### Mitigações
+- Catálogo versionado, com fonte por campo.
+- Validar utensílios, ofertas e um conjunto pequeno de itens conhecidos, incluindo Turnip, antes de ampliar a ingestão.
+- Exportação e importação no MVP.
+- Calendário com a regra D+N escrita e com o exemplo do dia 20.
+- Lucro, save e presentes permanecem fora do MVP.
+
+## 9. Anexos / Decisões Adiadas
+
+### Decisões já tomadas
+- Nome do produto: Coral Compass.
+- Repositório pretendido: `thaifurforo/coral-compass`, público.
+- Forma: aplicativo web, com estado pessoal no navegador.
+- MVP: base de dados de itens, não tomador de decisão.
+- Plantio no MVP: calendário e fatos. Sem ranking de lucro.
+- Planilha descartada.
+- Interface em português, nomes do jogo em inglês.
+- Museu marcado por item. Templo marcado por oferta concluída.
+- Inventário do MVP com uma quantidade por item, sem qualidade.
+- Quase pronta: faltam no máximo 2 ingredientes distintos, ou falta só o utensílio.
+- Preço do MVP sem a habilidade Crop Price.
+- Progresso pessoal fora do repositório.
+- Documentação em português brasileiro.
+
+### Decisões adiadas
+- Ranking de plantio e lucro.
+- Leitura de save.
+- Presentes de NPC, missões e outros sistemas no estilo FOM Oracle.
+- Inventário separado por qualidade.
+- Nomes de itens em português.
+- Atualização automática do catálogo quando a wiki mudar.
+- Planejador de máquinas artesanais.
+- Nome de exibição na interface, se um dia for diferente de Coral Compass.
+
+### Regras de domínio registradas para a ingestão
+- Qualidade: Basic 1, Bronze 1,15, Silver 1,30, Gold 1,50, Osmium 2. Alguns itens têm preço próprio por qualidade.
+- Estação tem 28 dias. Cultura de terra fora da janela morre na virada, salvo cultura de duas estações, estufa ou cultura oceânica.
+- Árvore frutífera amadurece em 28 dias, não morre fora de estação e só frutifica na estação dela.
+- Planta frutífera ocupa regra própria de crescimento e janela de duas estações, conforme a fonte.
+- Museu aceita artefato, fóssil, gema, inseto, peixe e criatura oceânica. Cada item doável entra uma vez.
+- Lake Temple tem os altares Crop, Catch, Advanced e Rare, mais ofertas de Guardian. Uma oferta pede vários itens e quantidades.
+- Cozinha exige utensílio. Ingrediente pode ser específico ou genérico.
+
+### Referências
+- Pedido original desta especificação.
+- Projeto de referência: https://github.com/thaifurforo/fom-oracle
+- PRD de referência: `.catalog/PRD.md` do FOM Oracle, usado como ideia de produto e não como escopo a copiar.

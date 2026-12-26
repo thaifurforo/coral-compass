@@ -1,0 +1,18 @@
+# Segredos e ambiente local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+
+# Progresso pessoal do jogo — não versionar
+exports/
+player-state/
+*.player-state.json
+coral-compass-export*.json
+
+# Sistema
+.DS_Store
+Thumbs.db
