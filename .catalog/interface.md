@@ -1,6 +1,6 @@
 # Coral Compass — Interface
 
-Status: escrita e aguardando aprovação. A etapa atual continua `harness-interface`. Não iniciar `harness-tasks` nem implementação antes da aprovação.
+Status: aprovada. A próxima etapa é `harness-tasks`. Não iniciar implementação antes das tasks.
 
 Entrada: [PRD.md](./PRD.md) e [architecture.md](./architecture.md), com a revisão do ícone do jogo já aprovada. Tokens e componentes estão em [design-system.md](./design-system.md).
 
@@ -223,4 +223,4 @@ O gate está limpo. A revisão da arquitetura para o ícone já foi aprovada ant
 
 ## 11. Próximo passo
 
-Aguardar aprovação desta interface escrita. Depois da aprovação, a próxima etapa é `harness-tasks`.
+A interface foi aprovada. A próxima etapa é `harness-tasks`.

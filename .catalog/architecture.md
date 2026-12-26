@@ -355,7 +355,7 @@ Feedback:
 
 ## 12. Pontos para a interface
 
-A etapa de interface define telas. A revisão desta arquitetura já inclui a referência do ícone nas consultas. A interface foi escrita e aguarda aprovação. Os contratos atuais cobrem:
+A etapa de interface define telas. A revisão desta arquitetura já inclui a referência do ícone nas consultas. A interface foi aprovada. Os contratos atuais cobrem:
 - busca de item e de receita, com referência do ícone
 - ficha do item, com referência do ícone do item e dos usos mostrados
 - inventário e utensílios, com referência do ícone
