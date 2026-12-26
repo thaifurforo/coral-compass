@@ -13,11 +13,14 @@
 | Arquivo pessoal | JSON local de exportação e importação | Recupera o estado se o navegador limpar os dados. O arquivo não entra no repositório | RNF-05, RNF-08 |
 | Testes | Vitest | Runner nativo do Vite para as regras de domínio e para o contrato do estado pessoal | RNF-02, RNF-06 |
 | Limite de camadas | TypeScript strict + ESLint com regra de import | Impede a UI de importar repositório ou regra de domínio | RNF-03, RNF-09 |
-| CI | Ainda não configurada | `release_management.strategy` é `none`. A etapa de CI/CD define o pipeline depois | RNF-08 |
+| Publicação | GitHub Pages, via GitHub Actions | Um site por repositório. Produção na raiz. Teste em `/preview/`, publicado pela pipe manual | RNF-01, RNF-08 |
+| CI | GitHub Actions em cada pull request | Lint, type-check, testes, auditoria e build com a base `/coral-compass/` rodam antes do merge. O Pages de produção só atualiza depois do merge em `main`. O Pages de teste publica só pela pipe manual | RNF-01, RNF-08 |
 
 ## Direção geral
 
 - Aplicativo web estático, usável em desktop e celular.
+- Publicação de produção no GitHub Pages em `https://thaifurforo.github.io/coral-compass/`.
+- Ambiente de teste no GitHub Pages em `https://thaifurforo.github.io/coral-compass/preview/`, publicado à mão a partir de um pull request.
 - Sem conta, sem API e sem servidor que guarde dado da jogadora.
 - Catálogo lido de arquivos versionados. Progresso pessoal só no navegador e no arquivo de exportação.
 - Ingestão do catálogo acontece antes do uso, fora do aplicativo. O MVP não lê a wiki durante a consulta.
@@ -41,3 +44,7 @@
 ### Backend com banco
 - Facilitaria sincronizar aparelhos.
 - Descartado porque o PRD deixa conta e sincronização fora do MVP e proíbe servidor que guarde dado da jogadora.
+
+### Publicar a partir da branch `gh-pages` ou da pasta `/docs`
+- O GitHub Pages também publica arquivos já commitados.
+- Descartado porque o Vite precisa de build, e o artefato gerado não deve entrar no repositório. A publicação sai do workflow, depois dos sensores do pull request.

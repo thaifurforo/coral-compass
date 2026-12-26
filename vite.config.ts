@@ -1,4 +1,4 @@
-import { cpSync, createReadStream, existsSync, statSync } from 'node:fs'
+import { cpSync, createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { extname, join, normalize, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -6,10 +6,38 @@ import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vitest/config'
 
 const catalogRoot = resolve(fileURLToPath(new URL('.', import.meta.url)), 'catalog')
+const pagesBasePath = '/coral-compass/'
+
+function normalizeBase(value: string): string {
+  const withLeading = value.startsWith('/') ? value : `/${value}`
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`
+}
 
 const mimeByExtension: Record<string, string> = {
   '.json': 'application/json',
   '.png': 'image/png',
+}
+
+function resolveBase(): string {
+  if (process.env.PAGES_BASE_PATH) {
+    return normalizeBase(process.env.PAGES_BASE_PATH)
+  }
+
+  if (process.env.GITHUB_PAGES === 'true') {
+    return pagesBasePath
+  }
+
+  const event = process.env.npm_lifecycle_event
+  if (event === 'build' || event === 'preview') {
+    return pagesBasePath
+  }
+
+  return '/'
+}
+
+function catalogMountPath(base: string): string {
+  const prefix = base.endsWith('/') ? base : `${base}/`
+  return `${prefix}catalog`
 }
 
 function serveCatalog(req: IncomingMessage, res: ServerResponse, next: () => void) {
@@ -27,23 +55,52 @@ function serveCatalog(req: IncomingMessage, res: ServerResponse, next: () => voi
   createReadStream(filePath).pipe(res)
 }
 
-function catalogAssets(): Plugin {
+function catalogAssets(base: string): Plugin {
+  const mountPath = catalogMountPath(base)
+
   return {
     name: 'catalog-assets',
     configureServer(server) {
-      server.middlewares.use('/catalog', serveCatalog)
+      server.middlewares.use(mountPath, serveCatalog)
     },
     configurePreviewServer(server) {
-      server.middlewares.use('/catalog', serveCatalog)
+      server.middlewares.use(mountPath, serveCatalog)
     },
     closeBundle() {
-      cpSync(catalogRoot, join(process.cwd(), 'dist', 'catalog'), { recursive: true })
+      const distRoot = join(process.cwd(), 'dist')
+      mkdirSync(distRoot, { recursive: true })
+      cpSync(catalogRoot, join(distRoot, 'catalog'), { recursive: true })
+
+      const catalog = JSON.parse(readFileSync(join(catalogRoot, 'catalog.json'), 'utf8')) as {
+        manifest?: { catalogVersion?: string }
+      }
+      writeFileSync(
+        join(distRoot, 'health.json'),
+        `${JSON.stringify(
+          {
+            status: 'ok',
+            app: 'coral-compass',
+            catalogVersion: catalog.manifest?.catalogVersion ?? null,
+          },
+          null,
+          2,
+        )}\n`,
+      )
+      writeFileSync(join(distRoot, '.nojekyll'), '')
+
+      const indexPath = join(distRoot, 'index.html')
+      if (existsSync(indexPath)) {
+        cpSync(indexPath, join(distRoot, '404.html'))
+      }
     },
   }
 }
 
+const base = resolveBase()
+
 export default defineConfig({
-  plugins: [react(), catalogAssets()],
+  base,
+  plugins: [react(), catalogAssets(base)],
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],

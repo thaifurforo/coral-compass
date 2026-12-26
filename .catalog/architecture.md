@@ -6,7 +6,7 @@
 |---|---|---|
 | Tipagem | A linguagem permite type-checking estático? | Sim. TypeScript strict cobre catálogo, estado pessoal e regras. |
 | Módulos | É possível definir limites de módulo verificáveis? | Sim. As camadas abaixo podem ser bloqueadas por regra de import. |
-| Framework | O framework abstrai detalhes que o agente não precisa gerenciar? | Sim. Vite e React cobrem build e tela. As regras do jogo ficam fora da UI. |
+| Framework | O framework abstrai detalhes que o agente não precisa gerenciar? | Sim. Vite e React cobrem build e tela. O GitHub Pages entrega o `dist`. As regras do jogo ficam fora da UI. |
 | Testabilidade | A arquitetura é naturalmente testável? | Sim. Preço, busca, receita, calendário, idioma, referência de ícone e importação são funções puras sobre catálogo e estado. |
 | Observabilidade | Logs estruturados são naturais nesta stack? | Em parte. O MVP não tem servidor. Falha de catálogo, persistência e importação deve aparecer na tela, com motivo. Log local no console basta para desenvolvimento. |
 
@@ -15,7 +15,7 @@ A harnessability é alta se preço, calendário, classificação de receita, esc
 
 ## 2. Stack Recomendada
 
-Ver [stack.md](./stack.md).
+Ver [stack.md](./stack.md). Publicação e pipeline: [cicd.md](./cicd.md).
 
 ## 3. Padrão de Camadas
 
@@ -31,7 +31,7 @@ Types → Config → Repository → Service → Runtime → UI
 - Não pode importar: Config, Repository, Service, Runtime, UI.
 
 ### Config
-- Responsabilidade: versão esperada do catálogo, chave do `localStorage`, versão do schema pessoal, idioma padrão `pt-BR` e nome do arquivo de exportação.
+- Responsabilidade: versão esperada do catálogo, chave do `localStorage`, versão do schema pessoal, idioma padrão `pt-BR`, nome do arquivo de exportação, base pública do Vite e caminho publicado do catálogo.
 - Pode importar: Types.
 - Não pode importar: Repository, Service, Runtime, UI.
 
@@ -59,6 +59,7 @@ Types → Config → Repository → Service → Runtime → UI
 - Não pode importar: Repository, Service, Config de persistência, nem regra de domínio.
 - Não lê `localStorage` direto e não interpreta o JSON do catálogo.
 - Não busca a wiki e não monta o caminho do ícone. Mostra só a referência devolvida pelo Runtime.
+- Não monta o caminho da publicação. Logo e cena usam a URL devolvida pelo Runtime, já com a base do GitHub Pages quando o build for de produção.
 
 ### Regras mecânicas
 - TypeScript em modo strict.
@@ -82,6 +83,9 @@ graph TD
   SVC --> PRICE[Preco por qualidade]
   SVC --> RECIPE[Classificacao de receita]
   SVC --> PLANT[Calendario de plantio]
+  BUILD[Vite dist] --> PAGES[GitHub Pages]
+  CAT --> BUILD
+  ICON --> BUILD
 ```
 
 ## 5. Modelo de Dados
@@ -93,6 +97,8 @@ Ver [domain.md](./domain.md).
 O MVP não tem API HTTP. Os contratos abaixo são operações do Runtime. A UI não chama Repository nem Service direto.
 
 A referência do ícone aponta para o arquivo publicado com o catálogo. Quando a ingestão não tiver o ícone, a referência vem com status `missing` e sem caminho. A consulta ainda devolve o nome. A tela mostra o nome e o aviso de ícone ausente.
+
+No GitHub Pages, o aplicativo, o catálogo e os ícones ficam sob `/coral-compass/`. `import.meta.env.BASE_URL` entra em Config. Repository e Service montam o caminho do catálogo a partir dessa base. A UI não concatena `/catalog` nem `/coral-compass/`.
 
 ### `startApp`
 Entrada: nenhuma.
@@ -306,6 +312,27 @@ Alternativas: a UI montar o ícone pelo id; buscar a wiki na consulta; mostrar s
 Consequências: atualizar ícone exige nova versão do catálogo. Ícone não ingerido aparece como ausente, e o nome continua visível. O arquivo de exportação pessoal não leva o catálogo nem os ícones.
 RF/RNF atendido: RF-01, RF-03, RF-07, RF-08, RF-09, RF-11, RNF-03, RNF-09.
 
+### ADR-08
+Decisão: publicar o `dist` do Vite no GitHub Pages do repositório, em `https://thaifurforo.github.io/coral-compass/`, com base `/coral-compass/`.
+Contexto: o MVP é um site estático, o repositório é público e não há servidor de aplicação.
+Alternativas: branch `gh-pages`; pasta `/docs`; Netlify, Vercel ou Cloudflare Pages; domínio próprio.
+Consequências: o build de produção precisa da base do repositório. Caminho absoluto a partir da raiz do domínio quebra catálogo, ícone e logo. O `localStorage` fica na origem `https://thaifurforo.github.io`, com chave própria do aplicativo. Desenvolvimento local continua na base `/`.
+RF/RNF atendido: RNF-01, RNF-04, RNF-08.
+
+### ADR-09
+Decisão: o CI roda em cada pull request, com lint, type-check, testes, auditoria e build do Pages. A publicação em `main` só acontece depois desses sensores.
+Contexto: a implementação já está em andamento, com um pull request por task. Deixar o pipeline para o fim esconde quebra de camada, tipo, catálogo ou base pública.
+Alternativas: CI só no merge; publicar o pull request em um segundo site; CI só local.
+Consequências: cada task precisa passar no mesmo pipeline. O Pages de produção não muda no pull request. Não há Dockerfile, porque o Pages entrega arquivo estático.
+RF/RNF atendido: RNF-01, RNF-03, RNF-08, RNF-09.
+
+### ADR-10
+Decisão: o ambiente de teste fica no mesmo GitHub Pages, em `https://thaifurforo.github.io/coral-compass/preview/`. A publicação desse caminho é manual e usa o pull request escolhido. O merge em `main` atualiza a produção e preserva a pasta `preview/`.
+Contexto: o Pages entrega um site por repositório. O preview oficial de pull request ainda não está disponível para o público. Publicar só o preview apagaria a produção, e publicar só a produção apagaria o preview.
+Alternativas: segundo repositório Pages; uma URL por pull request; esperar o preview oficial.
+Consequências: o build de teste usa a base `/coral-compass/preview/`. Cada deploy monta produção e preview no mesmo artefato. O último preview publicado substitui o anterior. A chave do `localStorage` de teste é `coral-compass.preview.player-state`.
+RF/RNF atendido: RNF-01, RNF-04, RNF-08.
+
 ## 9. Riscos Técnicos
 
 | Risco | Severidade | Mitigação |
@@ -318,21 +345,32 @@ RF/RNF atendido: RF-01, RF-03, RF-07, RF-08, RF-09, RF-11, RNF-03, RNF-09.
 | Importação aceitar arquivo de outra versão e corromper marcações | Médio | `schemaVersion` obrigatória; arquivo inválido não grava |
 | Texto do jogo em pt-BR incompleto | Alto | `unconfirmed` ou `game-shows-english`; o app não completa a tradução |
 | Ícone ausente, trocado ou buscado pela UI | Alto | Arquivo e fonte gravados na ingestão; consulta devolve a referência ou `missing`; a UI não monta o caminho |
+| Build publicado com base `/` no GitHub Pages | Alto | CI gera o `dist` com a base do ambiente e confere `index.html`; Config lê `BASE_URL` |
+| Pages ainda configurado para branch, ou workflow sem permissão | Médio | Fonte **GitHub Actions**; job de deploy com `pages: write` e `id-token: write` |
+| `localStorage` compartilhado com outros sites em `thaifurforo.github.io` | Médio | Produção usa `coral-compass.player-state`; preview usa `coral-compass.preview.player-state`; exportação continua disponível |
+| Preview publicado a partir de pull request sem a base `/coral-compass/preview/` | Alto | A pipe manual só deve publicar pull request que já lê `PAGES_BASE_PATH` |
+| Deploy de produção apagar a pasta `preview/` | Alto | O artefato de produção recoloca o último preview publicado antes do deploy |
 
 ## 10. Configuração de Sensores Computacionais
 
 Feedforward:
-- [ ] TypeScript strict
-- [ ] ESLint com regra de camada e mensagem de remediação
+- [x] TypeScript strict
+- [x] ESLint com regra de camada e mensagem de remediação
 - [x] AGENTS.md apontando para `.catalog/`
-- [ ] Catálogo com schema e versão
-- [ ] Ícone de item, receita, grupo e utensílio com arquivo local e fonte
+- [x] Catálogo com schema e versão
+- [x] Ícone de item, receita, grupo e utensílio com arquivo local e fonte
+- [x] Base pública do GitHub Pages em Config
 
 Feedback:
-- [ ] Testes Vitest de preço, busca bilíngue, fallback de nome, referência de ícone, classificação de receita, calendário `D+N` e importação inválida
-- [ ] Teste de que a UI não importa Repository nem Service
+- [ ] Testes Vitest de preço, busca bilíngue, classificação de receita, calendário `D+N` e importação inválida
+- [x] Testes de fallback de nome e referência de ícone
+- [x] Teste de que a UI não importa Repository nem Service
 - [ ] Teste de que exportação e importação preservam idioma e marcações
-- [ ] Build de produção do Vite
+- [x] Build de produção do Vite
+- [x] CI em cada pull request: lint, type-check, testes, auditoria e build do Pages
+- [x] Publicação no GitHub Pages depois do merge em `main`
+- [x] Pipe manual de preview em `/coral-compass/preview/`
+- [x] Sensor semanal de saúde contínua
 
 ## 11. Rastreabilidade RF → Componentes
 
@@ -365,3 +403,31 @@ A etapa de interface define telas. A revisão desta arquitetura já inclui a ref
 - seletor de idioma
 - exportar, importar e limpar estado
 - estados vazio, sem resultado, dado não informado, pt-BR não confirmado, ícone ausente e erro de importação
+
+## 13. Publicação e CI
+
+Detalhe em [cicd.md](./cicd.md).
+
+```mermaid
+sequenceDiagram
+  participant Dev as Branch da task
+  participant PR as Pull request
+  participant CI as GitHub Actions
+  participant Preview as Pages de teste
+  participant Main as main
+  participant Pages as Pages de produção
+
+  Dev->>PR: Abre ou atualiza o pull request
+  PR->>CI: lint, type-check, testes, audit e build /coral-compass/
+  alt sensores falham
+    CI-->>PR: Bloqueia o merge
+  else sensores passam
+    CI-->>PR: Artefato do dist disponível
+    opt publicação manual de teste
+      PR->>Preview: Pipe manual publica o pull request escolhido
+    end
+    PR->>Main: Merge
+    Main->>CI: Repete os sensores e publica
+    CI->>Pages: dist estático
+  end
+```

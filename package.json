@@ -8,7 +8,10 @@
     "build": "tsc -b && vite build",
     "lint": "eslint . && node scripts/check-layer-lint.mjs",
     "preview": "vite preview",
-    "test": "vitest run && node --test scripts/validate-seed.test.mjs"
+    "typecheck": "tsc -b --pretty false",
+    "test": "vitest run && node --test scripts/validate-seed.test.mjs",
+    "check:dist": "node scripts/check-dist.mjs",
+    "assemble:pages": "node scripts/assemble-pages.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

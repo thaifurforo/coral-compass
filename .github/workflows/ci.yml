@@ -1,0 +1,168 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  quality:
+    name: Sensores do pull request
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Lint e camadas
+        run: npm run lint
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Testes
+        run: npm test
+
+      - name: Auditoria de dependências
+        run: npm audit --audit-level=high
+
+      - name: Build de produção para o GitHub Pages
+        run: npm run build
+        env:
+          GITHUB_PAGES: 'true'
+          PAGES_BASE_PATH: /coral-compass/
+
+      - name: Conferir artefato publicado
+        run: npm run check:dist
+        env:
+          PAGES_BASE_PATH: /coral-compass/
+
+      - name: Guardar o build do pull request
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coral-compass-pages-${{ github.event.pull_request.number }}
+          path: dist
+          if-no-files-found: error
+          include-hidden-files: true
+
+  deploy:
+    name: Publicar no GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: quality
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Build de produção para o GitHub Pages
+        run: npm run build
+        env:
+          GITHUB_PAGES: 'true'
+          PAGES_BASE_PATH: /coral-compass/
+
+      - name: Conferir artefato publicado
+        run: npm run check:dist
+        env:
+          PAGES_BASE_PATH: /coral-compass/
+
+      - name: Localizar o último preview publicado
+        id: preview-run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chosen=""
+          while IFS= read -r id; do
+            [ -z "${id}" ] && continue
+            available="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/artifacts" --jq '[.artifacts[] | select(.name == "pages-preview-dist" and .expired == false)] | length')"
+            if [ "${available}" != "0" ]; then
+              chosen="${id}"
+              break
+            fi
+          done < <(gh run list --workflow preview.yml --status success --limit 20 --json databaseId --jq '.[].databaseId')
+          echo "run_id=${chosen}" >> "$GITHUB_OUTPUT"
+
+      - name: Recuperar o preview publicado
+        if: steps.preview-run.outputs.run_id != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pages-preview-dist
+          path: preview-dist
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ steps.preview-run.outputs.run_id }}
+
+      - name: Montar o site com o preview preservado
+        run: |
+          if [ -f preview-dist/index.html ]; then
+            node scripts/assemble-pages.mjs --production dist --preview preview-dist --out pages-dist
+          else
+            node scripts/assemble-pages.mjs --production dist --out pages-dist
+          fi
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Enviar artefato
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ./pages-dist
+
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Smoke test da publicação
+        run: |
+          url="${{ steps.deployment.outputs.page_url }}"
+          for attempt in 1 2 3 4 5 6; do
+            if curl --fail --silent --show-error --location "${url}" >/dev/null \
+              && curl --fail --silent --show-error --location "${url}health.json" >/dev/null \
+              && curl --fail --silent --show-error --location "${url}catalog/catalog.json" >/dev/null; then
+              if [ -f pages-dist/preview/index.html ]; then
+                curl --fail --silent --show-error --location "${url}preview/" >/dev/null
+                curl --fail --silent --show-error --location "${url}preview/health.json" >/dev/null
+              fi
+              echo "Publicação respondeu em ${url}"
+              exit 0
+            fi
+            echo "Aguardando a publicação (${attempt}/6)"
+            sleep 10
+          done
+          echo "A publicação não respondeu em ${url}"
+          exit 1

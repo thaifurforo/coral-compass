@@ -2,23 +2,25 @@
 
 Guia de consulta para Coral Island. O MVP cataloga itens, receitas, museu, templo e o que ainda dá para plantar na data informada. O idioma padrão é pt-BR, com opção de inglês. Em pt-BR, todo nome do jogo, inclusive utensílio de cozinha, deve ser o texto do jogo.
 
-O PRD está em [.catalog/PRD.md](.catalog/PRD.md). A arquitetura está em [.catalog/architecture.md](.catalog/architecture.md). A revisão dessa arquitetura, com o ícone do jogo no catálogo, foi aprovada. A interface está em [.catalog/interface.md](.catalog/interface.md) e foi aprovada. As tasks estão em [.catalog/mvp/mvp.md](.catalog/mvp/mvp.md) e nas issues do repositório [thaifurforo/coral-compass](https://github.com/thaifurforo/coral-compass/issues), no milestone MVP e no quadro Coral Compass. Elas foram aprovadas.
+O PRD está em [.catalog/PRD.md](.catalog/PRD.md). A arquitetura está em [.catalog/architecture.md](.catalog/architecture.md). A interface está em [.catalog/interface.md](.catalog/interface.md). As tasks estão em [.catalog/mvp/mvp.md](.catalog/mvp/mvp.md) e nas issues do repositório [thaifurforo/coral-compass](https://github.com/thaifurforo/coral-compass/issues), no milestone MVP e no quadro Coral Compass.
 
-O scaffold, o catálogo semente e a carga do catálogo já estão na `main`. Esta branch faz T-04: o Service resolve `DisplayName` e `GameIcon`. Em pt-BR, o nome confirmado do jogo é o texto exibido. Sem confirmação, o aplicativo devolve o inglês e o aviso. Ícone ausente devolve `missing`.
+O aplicativo publicado fica em [https://thaifurforo.github.io/coral-compass/](https://thaifurforo.github.io/coral-compass/). O ambiente de teste fica em [https://thaifurforo.github.io/coral-compass/preview/](https://thaifurforo.github.io/coral-compass/preview/). O pipeline está em [.catalog/cicd.md](.catalog/cicd.md). Cada pull request roda lint, type-check, testes, auditoria e o build com a base `/coral-compass/`. O GitHub Pages de produção atualiza depois do merge em `main`. O Pages de teste publica à mão o pull request escolhido.
 
 ## Desenvolvimento
 
 ```bash
 npm install
 npm test
-npm run build
+npm run typecheck
 npm run lint
+npm run build
+npm run preview
 npm run dev
 ```
 
 O lint bloqueia import fora da ordem Types → Config → Repository → Service → Runtime → UI.
 
-O casco com abas fica para T-05. A busca e a ficha usam essa resolução nas tasks seguintes. A persistência do estado pessoal fica para T-12.
+`npm run dev` serve o aplicativo em `/`. `npm run build` e `npm run preview` usam a base `/coral-compass/` do GitHub Pages. No preview, abra `http://localhost:4173/coral-compass/`.
 
 ## Pasta local
 
@@ -27,3 +29,5 @@ A cópia de trabalho prevista fica em `F:\Users\thaif\Documents\programacao\cora
 ## Repositório
 
 O repositório público é [thaifurforo/coral-compass](https://github.com/thaifurforo/coral-compass). Não versionar progresso pessoal do jogo, saves, tokens nem arquivos `.env`.
+
+Para publicar, o GitHub Pages precisa usar **GitHub Actions** como fonte. A pipe manual de teste é o workflow **Publicar preview**.
