@@ -88,7 +88,7 @@ function readStringList(value: unknown): string[] | null {
   return [...value]
 }
 
-function parsePlayerState(raw: string): PlayerState | null {
+export function parsePlayerStateDocument(raw: string): PlayerState | null {
   let parsed: unknown
   try {
     parsed = JSON.parse(raw)
@@ -185,7 +185,7 @@ export function createPersonalStateRepository(storage: PersonalStorage): Persona
         return { ok: true, document: null }
       }
 
-      const document = parsePlayerState(raw)
+      const document = parsePlayerStateDocument(raw)
       if (!document) {
         return { ok: false, error: persistError('invalid-document', INVALID_MESSAGE) }
       }

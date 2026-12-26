@@ -18,6 +18,7 @@ const catalog: CatalogDocument = {
   ],
   icons: [],
   items: [],
+  utensils: [],
   itemPrices: [],
   plantingFacts: [
     {

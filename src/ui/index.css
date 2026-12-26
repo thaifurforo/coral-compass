@@ -115,6 +115,72 @@ input[type='text'] {
   color: var(--ink);
 }
 
+h2 {
+  margin: 24px 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.inventory-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.inventory-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-section);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.inventory-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.icon-missing {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.quantity-field {
+  width: min(220px, 100%);
+}
+
+.quantity-field input {
+  width: 100%;
+}
+
+.utensil-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.utensil-button {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.utensil-button[aria-pressed='true'] {
+  border-color: var(--sky);
+  background: var(--sky-soft);
+}
+
 .calendar-form {
   display: flex;
   flex-wrap: wrap;
@@ -165,14 +231,6 @@ input[type='text'] {
 .planting-row h3 {
   margin: 0 0 4px;
   font-size: 16px;
-}
-
-.game-icon {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-  image-rendering: pixelated;
-  flex: none;
 }
 
 .planting-facts {
@@ -398,7 +456,29 @@ h1 {
 }
 
 .personal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
   margin-bottom: var(--space-section);
+}
+
+.personal-file input[type='file'] {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.personal-confirm {
+  margin-top: var(--space-section);
+  padding: var(--space-section);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-block);
+  background: var(--paper);
 }
 
 @media (max-width: 640px) {
@@ -416,5 +496,14 @@ h1 {
 
   h1 {
     font-size: 26px;
+  }
+
+  .inventory-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .quantity-field {
+    width: 100%;
   }
 }

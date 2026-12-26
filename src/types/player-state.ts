@@ -21,7 +21,17 @@ export type PersonalStorage = {
   setItem: (key: string, value: string) => void
 }
 
-export type PersonalStateErrorCode = 'quota-exceeded' | 'unavailable' | 'invalid-document'
+export type PersonalExportFile = {
+  fileName: string
+  mimeType: 'application/json'
+  contents: string
+}
+
+export type PersonalStateErrorCode =
+  | 'quota-exceeded'
+  | 'unavailable'
+  | 'invalid-document'
+  | 'invalid-file'
 
 export type PersonalStateError = {
   code: PersonalStateErrorCode

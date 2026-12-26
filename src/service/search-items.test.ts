@@ -88,6 +88,7 @@ function catalogFixture(overrides?: Partial<CatalogDocument>): CatalogDocument {
     sources: [],
     terms: [turnipTerm, cauliflowerTerm, shrimpTerm, potTerm],
     items: [turnipItem, cauliflowerItem, shrimpItem],
+    utensils: [],
     icons,
     itemPrices: [],
     plantingFacts: [],

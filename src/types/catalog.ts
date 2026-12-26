@@ -52,6 +52,11 @@ export type CatalogItem = {
   museumDonatable: boolean
 }
 
+export type CatalogUtensil = {
+  id: string
+  termId: string
+}
+
 export type ItemPrice = {
   itemId: string
   quality: string
@@ -79,6 +84,7 @@ export type CatalogDocument = {
   sources: KnowledgeSource[]
   terms: GameTerm[]
   items: CatalogItem[]
+  utensils: CatalogUtensil[]
   icons: GameIcon[]
   itemPrices: ItemPrice[]
   plantingFacts: PlantingFact[]

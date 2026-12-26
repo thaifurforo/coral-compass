@@ -12,6 +12,8 @@ export const CATALOG_PUBLIC_BASE = `${PUBLIC_BASE_URL}catalog`
 
 export const PERSONAL_SCHEMA_VERSION = 1
 
+export const PERSONAL_EXPORT_FILE_NAME = 'coral-compass-export.json'
+
 export const PAGES_BASE_PATH = '/coral-compass/'
 
 export const PAGES_SITE_URL = 'https://thaifurforo.github.io/coral-compass/'

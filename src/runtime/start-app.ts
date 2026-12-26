@@ -1,6 +1,6 @@
 import { createBrowserCatalogReader } from '../repository/catalog-store.ts'
 import { loadCatalog } from '../service/catalog-load.ts'
-import type { AppLanguage, CatalogLoadError, CatalogReader, GameTerm } from '../types/catalog.ts'
+import type { AppLanguage, CatalogDocument, CatalogLoadError, CatalogReader, GameTerm } from '../types/catalog.ts'
 import type { PersonalStateError, PlayerState } from '../types/player-state.ts'
 import { clearAppSession, rememberAppSession } from './app-session.ts'
 import { clearCalendarSession, rememberCalendarSession } from './calendar.ts'
@@ -12,7 +12,10 @@ import {
   setLanguage,
 } from './language.ts'
 import {
+  clearPlayerState,
   emptyPersonalState,
+  exportPlayerState,
+  importPlayerState,
   persistPersonalState,
   resolvePersonalStateRepository,
   type PersonalStateRuntimeOptions,
@@ -23,6 +26,7 @@ export type StartedApp = {
   language: AppLanguage
   personalState: PlayerState
   catalogVersion: string
+  catalog: CatalogDocument
   terms: GameTerm[]
   persistenceError: PersonalStateError | null
 }
@@ -39,7 +43,10 @@ export type StartAppOptions = PersonalStateRuntimeOptions & {
 }
 
 export {
+  clearPlayerState,
   displayNameWarningVisible,
+  exportPlayerState,
+  importPlayerState,
   isAppLanguage,
   persistPersonalState,
   resolveCatalogDisplayNames,
@@ -48,7 +55,7 @@ export {
 }
 
 export type { AppLanguage, DisplayName, GameTerm } from '../types/catalog.ts'
-export type { PersonalStateError, PlayerState } from '../types/player-state.ts'
+export type { PersonalExportFile, PersonalStateError, PlayerState } from '../types/player-state.ts'
 
 export async function startApp(options: StartAppOptions = {}): Promise<StartAppResult> {
   const reader = options.catalogReader ?? createBrowserCatalogReader()
@@ -76,6 +83,7 @@ export async function startApp(options: StartAppOptions = {}): Promise<StartAppR
     language: personalState.language,
     personalState,
     catalogVersion: loaded.catalog.manifest.catalogVersion,
+    catalog: loaded.catalog,
     terms: loaded.catalog.terms,
     persistenceError,
   }

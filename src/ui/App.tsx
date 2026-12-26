@@ -1,15 +1,22 @@
 import { useEffect, useState } from 'react'
-import { getCalendarForm } from '../runtime/calendar.ts'
+import { rememberAppSession } from '../runtime/app-session.ts'
+import { getCalendarForm, rememberCalendarSession } from '../runtime/calendar.ts'
 import { publicAssetUrl } from '../runtime/public-assets.ts'
 import {
+  clearPlayerState,
+  exportPlayerState,
+  importPlayerState,
   isAppLanguage,
   setLanguage as persistLanguage,
   startApp,
+  type PersonalExportFile,
+  type PlayerState,
   type StartAppResult,
 } from '../runtime/start-app.ts'
 import { CalendarScreen } from './CalendarScreen.tsx'
 import { copy } from './copy.ts'
 import { dateSummaryText, type UiLanguage } from './date-summary.ts'
+import { InventoryScreen } from './InventoryScreen.tsx'
 import { SearchScreen } from './search-screen.tsx'
 import { TAB_ORDER, tabLabel, type TabId } from './tabs.ts'
 
@@ -50,11 +57,23 @@ function TabIcon({ id }: { id: TabId }) {
   )
 }
 
+function downloadPersonalFile(file: PersonalExportFile) {
+  const blob = new Blob([file.contents], { type: file.mimeType })
+  const url = URL.createObjectURL(blob)
+  const anchor = document.createElement('a')
+  anchor.href = url
+  anchor.download = file.fileName
+  anchor.click()
+  URL.revokeObjectURL(url)
+}
+
 export function App() {
   const [started, setStarted] = useState<StartAppResult | null>(null)
   const [language, setLanguage] = useState<UiLanguage>('pt-BR')
   const [tab, setTab] = useState<TabId>('busca')
   const [personalOpen, setPersonalOpen] = useState(false)
+  const [personalMessage, setPersonalMessage] = useState<string | null>(null)
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false)
 
   useEffect(() => {
     void startApp().then((result) => {
@@ -90,12 +109,80 @@ export function App() {
       return
     }
     const switched = persistLanguage(started.personalState, { language: next })
+    rememberCalendarSession(started.catalog, switched.personalState)
+    rememberAppSession({
+      catalog: started.catalog,
+      language: switched.language,
+      personalState: switched.personalState,
+    })
     setStarted({
       ...started,
       language: switched.language,
       personalState: switched.personalState,
       persistenceError: switched.persistenceError,
     })
+  }
+
+  function applyPersonalState(next: PlayerState) {
+    setStarted((current) => {
+      if (!current?.ok) {
+        return current
+      }
+      rememberCalendarSession(current.catalog, next)
+      rememberAppSession({
+        catalog: current.catalog,
+        language: next.language,
+        personalState: next,
+      })
+      return {
+        ...current,
+        language: next.language,
+        personalState: next,
+        persistenceError: null,
+      }
+    })
+    setLanguage(next.language)
+  }
+
+  function handleDownloadCopy() {
+    const exported = exportPlayerState()
+    if (!exported.ok) {
+      setPersonalMessage(exported.error.message)
+      return
+    }
+    downloadPersonalFile(exported.file)
+    setPersonalMessage(null)
+  }
+
+  async function handleImportFile(file: File | undefined) {
+    if (!file) {
+      return
+    }
+
+    const contents = await file.text()
+    const imported = importPlayerState(contents)
+    if (!imported.ok) {
+      setPersonalMessage(
+        imported.error.code === 'invalid-file' ? text.invalidImport : imported.error.message,
+      )
+      return
+    }
+
+    applyPersonalState(imported.personalState)
+    setPersonalMessage(null)
+    setClearConfirmOpen(false)
+  }
+
+  function handleClearState() {
+    const cleared = clearPlayerState()
+    if (!cleared.ok) {
+      setPersonalMessage(cleared.error.message)
+      return
+    }
+
+    applyPersonalState(cleared.personalState)
+    setPersonalMessage(null)
+    setClearConfirmOpen(false)
   }
 
   return (
@@ -123,7 +210,15 @@ export function App() {
             </select>
           </div>
           <p className="date-summary">{dateText}</p>
-          <button className="button" type="button" onClick={() => setPersonalOpen(true)}>
+          <button
+            className="button"
+            type="button"
+            onClick={() => {
+              setPersonalOpen(true)
+              setPersonalMessage(null)
+              setClearConfirmOpen(false)
+            }}
+          >
             {text.export}
           </button>
         </div>
@@ -171,6 +266,52 @@ export function App() {
             </div>
             <h1>{text.personalTitle}</h1>
             <p className="body-text">{text.personalNote}</p>
+            <div className="personal-actions">
+              <button className="button button-primary" type="button" onClick={handleDownloadCopy}>
+                {text.downloadCopy}
+              </button>
+              <div className="field personal-file">
+                <label htmlFor="personal-import">{text.chooseFile}</label>
+                <input
+                  id="personal-import"
+                  type="file"
+                  accept="application/json,.json"
+                  onChange={(event) => {
+                    const file = event.target.files?.[0]
+                    event.target.value = ''
+                    void handleImportFile(file)
+                  }}
+                />
+              </div>
+              <button
+                className="button"
+                type="button"
+                onClick={() => {
+                  setClearConfirmOpen(true)
+                  setPersonalMessage(null)
+                }}
+              >
+                {text.clearState}
+              </button>
+            </div>
+            {clearConfirmOpen ? (
+              <div className="personal-confirm">
+                <p className="body-text">{text.clearConfirmText}</p>
+                <div className="personal-actions">
+                  <button className="button button-primary" type="button" onClick={handleClearState}>
+                    {text.confirmClear}
+                  </button>
+                  <button
+                    className="button"
+                    type="button"
+                    onClick={() => setClearConfirmOpen(false)}
+                  >
+                    {text.cancelClear}
+                  </button>
+                </div>
+              </div>
+            ) : null}
+            {personalMessage ? <p className="alert">{personalMessage}</p> : null}
           </section>
         ) : !started.ok ? (
           <section className="status-state">
@@ -184,10 +325,19 @@ export function App() {
             <p className="body-text">{text.recipesHint}</p>
           </section>
         ) : tab === 'inventario' ? (
-          <section className="placeholder-state">
-            <h1>{text.inventoryTitle}</h1>
-            <p className="body-text">{text.inventoryHint}</p>
-          </section>
+          <InventoryScreen
+            started={started}
+            language={language}
+            onStartedChange={(next) => {
+              rememberCalendarSession(next.catalog, next.personalState)
+              rememberAppSession({
+                catalog: next.catalog,
+                language: next.language,
+                personalState: next.personalState,
+              })
+              setStarted(next)
+            }}
+          />
         ) : (
           <CalendarScreen
             key={language}
