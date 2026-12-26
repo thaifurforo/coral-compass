@@ -1,6 +1,6 @@
 import { createBrowserCatalogReader } from '../repository/catalog-store.ts'
 import { loadCatalog } from '../service/catalog-load.ts'
-import type { AppLanguage, CatalogLoadError, CatalogReader } from '../types/catalog.ts'
+import type { AppLanguage, CatalogDocument, CatalogLoadError, CatalogReader } from '../types/catalog.ts'
 import type { PersonalStateError, PlayerState } from '../types/player-state.ts'
 import {
   emptyPersonalState,
@@ -14,6 +14,7 @@ export type StartedApp = {
   language: AppLanguage
   personalState: PlayerState
   catalogVersion: string
+  catalog: CatalogDocument
   persistenceError: PersonalStateError | null
 }
 
@@ -47,6 +48,7 @@ export async function startApp(options: StartAppOptions = {}): Promise<StartAppR
     language: personalState.language,
     personalState,
     catalogVersion: loaded.catalog.manifest.catalogVersion,
+    catalog: loaded.catalog,
     persistenceError,
   }
 }

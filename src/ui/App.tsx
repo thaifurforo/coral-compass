@@ -3,6 +3,7 @@ import { publicAssetUrl } from '../runtime/public-assets.ts'
 import { startApp, type StartAppResult } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import { dateSummaryText, type UiLanguage } from './date-summary.ts'
+import { InventoryScreen } from './InventoryScreen.tsx'
 import { TAB_ORDER, tabLabel, type TabId } from './tabs.ts'
 
 function TabIcon({ id }: { id: TabId }) {
@@ -200,10 +201,11 @@ export function App() {
             <p className="body-text">{text.recipesHint}</p>
           </section>
         ) : tab === 'inventario' ? (
-          <section className="placeholder-state">
-            <h1>{text.inventoryTitle}</h1>
-            <p className="body-text">{text.inventoryHint}</p>
-          </section>
+          <InventoryScreen
+            started={started}
+            language={language}
+            onStartedChange={(next) => setStarted(next)}
+          />
         ) : (
           <section className="placeholder-state">
             <h1>{text.calendarTitle}</h1>

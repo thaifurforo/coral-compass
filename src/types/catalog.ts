@@ -44,10 +44,25 @@ export type ResolvedGameIcon =
   | { status: 'informed'; path: string }
   | { status: 'missing' }
 
+export type CatalogItem = {
+  id: string
+  termId: string
+  sellable: boolean
+  hasQuality: boolean
+  museumDonatable: boolean
+}
+
+export type CatalogUtensil = {
+  id: string
+  termId: string
+}
+
 export type CatalogDocument = {
   manifest: CatalogManifest
   sources: KnowledgeSource[]
   terms: GameTerm[]
+  items: CatalogItem[]
+  utensils: CatalogUtensil[]
   icons: GameIcon[]
 }
 
