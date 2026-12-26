@@ -1,0 +1,37 @@
+import { expect, test } from 'vitest'
+import type { GameIcon } from '../types/catalog.ts'
+import { resolveGameIcon } from './game-icon.ts'
+
+const informedTurnip: GameIcon = {
+  termId: 'turnip',
+  assetPath: 'icons/turnip.png',
+  iconStatus: 'informed',
+  sourceId: 'wiki-turnip',
+}
+
+const missingIcon: GameIcon = {
+  termId: 'unknown-item',
+  iconStatus: 'missing',
+}
+
+test('ícone informado devolve o caminho publicado com o catálogo', () => {
+  const resolved = resolveGameIcon('turnip', [informedTurnip])
+
+  expect(resolved.status).toBe('informed')
+  if (resolved.status !== 'informed') {
+    return
+  }
+  expect(resolved.path).toBe('/catalog/icons/turnip.png')
+})
+
+test('ícone ausente devolve missing e sem caminho', () => {
+  const resolved = resolveGameIcon('unknown-item', [missingIcon])
+
+  expect(resolved).toEqual({ status: 'missing' })
+})
+
+test('termo sem ícone no catálogo devolve missing', () => {
+  const resolved = resolveGameIcon('turnip', [])
+
+  expect(resolved).toEqual({ status: 'missing' })
+})

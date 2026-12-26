@@ -21,8 +21,16 @@ export type GameTerm = {
   kind: string
   nameEn: string
   namePtBr?: string | null
-  ptBrStatus: string
+  ptBrStatus: PtBrStatus | string
   sourceId: string
+}
+
+export type PtBrStatus = 'confirmed' | 'unconfirmed' | 'game-shows-english'
+
+export type DisplayName = {
+  text: string
+  language: AppLanguage
+  ptBrConfirmed: boolean
 }
 
 export type GameIcon = {
@@ -31,6 +39,10 @@ export type GameIcon = {
   iconStatus: 'informed' | 'missing'
   sourceId?: string
 }
+
+export type ResolvedGameIcon =
+  | { status: 'informed'; path: string }
+  | { status: 'missing' }
 
 export type CatalogDocument = {
   manifest: CatalogManifest
