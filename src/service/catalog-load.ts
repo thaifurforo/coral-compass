@@ -14,6 +14,7 @@ import type {
   ItemPrice,
   PlantingFact,
   RecipeIngredient,
+  RecipeKind,
 } from '../types/catalog.ts'
 
 export type CatalogLoadResult =
@@ -26,6 +27,7 @@ const failure = (message: string): CatalogLoadResult => ({
 })
 
 const CROP_KINDS: CropKind[] = ['land', 'fruit-plant', 'fruit-tree', 'ocean']
+const RECIPE_KINDS: RecipeKind[] = ['cooking', 'crafting']
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -190,7 +192,21 @@ function readRecipes(value: unknown): CatalogRecipe[] | null {
     const outputItemId = asString(entry.outputItemId)
     const outputQuantity = asPositiveInteger(entry.outputQuantity)
     const utensilId = asNullableString(entry.utensilId)
-    if (!id || !termId || !kind || !outputItemId || !outputQuantity || utensilId === undefined) {
+    if (
+      !id ||
+      !termId ||
+      !kind ||
+      !RECIPE_KINDS.includes(kind as RecipeKind) ||
+      !outputItemId ||
+      !outputQuantity ||
+      utensilId === undefined
+    ) {
+      return null
+    }
+    if (kind === 'cooking' && !utensilId) {
+      return null
+    }
+    if (kind === 'crafting' && utensilId) {
       return null
     }
     recipes.push({
@@ -229,6 +245,9 @@ function readRecipeIngredients(value: unknown): RecipeIngredient[] | null {
       groupId === undefined ||
       alternativeKey === undefined
     ) {
+      return null
+    }
+    if ((itemId && groupId) || (!itemId && !groupId)) {
       return null
     }
     ingredients.push({

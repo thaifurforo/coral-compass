@@ -473,6 +473,77 @@ h1 {
   color: var(--ink);
 }
 
+.recipe-block {
+  margin-top: var(--space-section);
+  padding: var(--space-section);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-block);
+}
+
+.recipe-block h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.recipe-block-ready {
+  background: var(--sky-soft);
+}
+
+.recipe-block-almost {
+  background: var(--rose-soft);
+}
+
+.recipe-block-blocked {
+  background: var(--sky-soft);
+}
+
+.recipe-list,
+.recipe-ingredient-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recipe-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.recipe-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.recipe-missing {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.recipe-sheet-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: var(--space-section);
+}
+
+.recipe-ingredient {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
 .personal-confirm {
   margin-top: var(--space-section);
   padding: var(--space-section);

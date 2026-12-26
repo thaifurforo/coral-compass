@@ -109,6 +109,10 @@ export type IngredientGroupMember = {
   itemId: string
 }
 
+export type CatalogRecipeIngredient = RecipeIngredient
+export type CatalogIngredientGroup = IngredientGroup
+export type CatalogIngredientGroupMember = IngredientGroupMember
+
 export type ArtisanUse = {
   itemId: string
   machineTermId: string
@@ -206,6 +210,21 @@ export type GetItemResult =
 export type GetRecipeResult =
   | { ok: true; recipe: RecipeSheet }
   | { ok: false; error: ItemLookupError }
+
+export type RecipeReadiness = 'ready' | 'almost' | 'blocked'
+
+export type RecipeSearchHit = {
+  id: string
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+}
+
+export type RecipeSearchStatus = 'idle' | 'no-result' | 'results'
+
+export type RecipeSearchResult = {
+  status: RecipeSearchStatus
+  hits: RecipeSearchHit[]
+}
 
 export type ItemPreference = 'sell' | 'keep'
 

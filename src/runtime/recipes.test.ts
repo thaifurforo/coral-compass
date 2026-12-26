@@ -1,0 +1,175 @@
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { expect, test } from 'vitest'
+import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
+import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
+import { rememberAppSession } from './app-session.ts'
+import { setInventoryQuantity, setUtensilOwned } from './inventory.ts'
+import { getRecipe, listRecipeReadiness, searchRecipes } from './recipes.ts'
+import { startApp } from './start-app.ts'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const seedRoot = join(here, '..', '..', 'catalog')
+
+async function startSeed() {
+  const storage = createMemoryPersonalStorage()
+  const started = await startApp({
+    catalogReader: createFileCatalogReader(seedRoot),
+    personalStorage: storage,
+  })
+  expect(started.ok).toBe(true)
+  return { started, storage }
+}
+
+test('o semente encontra Fish soup pelo nome em inglês', async () => {
+  await startSeed()
+
+  const result = searchRecipes({ query: 'Fish soup', language: 'pt-BR' })
+
+  expect(result.status).toBe('results')
+  expect(result.hits.map((hit) => hit.id)).toEqual(['recipe-fish-soup'])
+  expect(result.hits[0]?.displayName.text).toBe('Fish soup')
+  expect(result.hits[0]?.displayName.ptBrConfirmed).toBe(false)
+})
+
+test('o semente encontra Fish soup por trecho, sem diferenciar maiúsculas', async () => {
+  await startSeed()
+
+  const result = searchRecipes({ query: 'fish', language: 'en' })
+
+  expect(result.hits.map((hit) => hit.id)).toEqual(['recipe-fish-soup'])
+})
+
+test('nome em pt-BR ainda não confirmado no semente não encontra Fish soup', async () => {
+  await startSeed()
+
+  const result = searchRecipes({ query: 'Sopa', language: 'pt-BR' })
+
+  expect(result.status).toBe('no-result')
+  expect(result.hits).toEqual([])
+})
+
+test('busca de receita sem resultado não devolve outra receita do semente', async () => {
+  await startSeed()
+
+  const result = searchRecipes({ query: 'xyzzy', language: 'pt-BR' })
+
+  expect(result.status).toBe('no-result')
+  expect(result.hits).toEqual([])
+})
+
+test('a ficha do semente mostra Sake, Any fish, Any vegetable, Pot e rendimento 2', async () => {
+  await startSeed()
+
+  const sheet = getRecipe({ recipeId: 'recipe-fish-soup', language: 'en' })
+
+  expect(sheet.ok).toBe(true)
+  if (!sheet.ok) {
+    return
+  }
+
+  expect(sheet.recipe.ingredients.map((entry) => entry.displayName.text)).toEqual([
+    'Sake',
+    'Any fish',
+    'Any vegetable',
+  ])
+  expect(sheet.recipe.utensil?.displayName.text).toBe('Pot')
+  expect(sheet.recipe.outputQuantity).toBe(2)
+  expect(sheet.recipe.icon.status).toBe('informed')
+})
+
+test('com Shrimp, Sake, Turnip e Pot a Fish soup fica pronta no semente', async () => {
+  const { started, storage } = await startSeed()
+  if (!started.ok) {
+    return
+  }
+
+  let current = started
+  for (const itemId of ['sake', 'shrimp', 'turnip'] as const) {
+    const quantity = setInventoryQuantity({ itemId, quantity: 1 }, { started: current, personalStorage: storage })
+    expect(quantity.ok).toBe(true)
+    if (!quantity.ok) {
+      return
+    }
+    current = quantity.started
+  }
+
+  const owned = setUtensilOwned({ utensilId: 'pot', owned: true }, { started: current, personalStorage: storage })
+  expect(owned.ok).toBe(true)
+  if (!owned.ok) {
+    return
+  }
+
+  rememberAppSession({
+    catalog: owned.started.catalog,
+    language: owned.started.language,
+    personalState: owned.started.personalState,
+  })
+
+  const listed = listRecipeReadiness({ language: 'en' })
+  expect(listed.ready.map((entry) => entry.id)).toContain('recipe-fish-soup')
+})
+
+test('mudar o inventário muda a classificação da receita no semente', async () => {
+  const { started, storage } = await startSeed()
+  if (!started.ok) {
+    return
+  }
+
+  const empty = listRecipeReadiness({ language: 'en' })
+  expect(empty.ready.map((entry) => entry.id)).not.toContain('recipe-fish-soup')
+  expect(empty.blocked.map((entry) => entry.id)).toContain('recipe-fish-soup')
+
+  let current = started
+  for (const itemId of ['sake', 'shrimp', 'turnip'] as const) {
+    const quantity = setInventoryQuantity({ itemId, quantity: 1 }, { started: current, personalStorage: storage })
+    expect(quantity.ok).toBe(true)
+    if (!quantity.ok) {
+      return
+    }
+    current = quantity.started
+  }
+  const owned = setUtensilOwned({ utensilId: 'pot', owned: true }, { started: current, personalStorage: storage })
+  expect(owned.ok).toBe(true)
+  if (!owned.ok) {
+    return
+  }
+
+  rememberAppSession({
+    catalog: owned.started.catalog,
+    language: owned.started.language,
+    personalState: owned.started.personalState,
+  })
+
+  const ready = listRecipeReadiness({ language: 'en' })
+  expect(ready.ready.map((entry) => entry.id)).toContain('recipe-fish-soup')
+
+  const unmarked = setUtensilOwned(
+    { utensilId: 'pot', owned: false },
+    { started: owned.started, personalStorage: storage },
+  )
+  expect(unmarked.ok).toBe(true)
+  if (!unmarked.ok) {
+    return
+  }
+
+  rememberAppSession({
+    catalog: unmarked.started.catalog,
+    language: unmarked.started.language,
+    personalState: unmarked.started.personalState,
+  })
+
+  const almost = listRecipeReadiness({ language: 'en' })
+  const almostSoup = almost.almost.find((entry) => entry.id === 'recipe-fish-soup')
+  expect(almostSoup).toBeDefined()
+  expect(almostSoup?.missing.map((entry) => entry.displayName.text)).toEqual(['Pot'])
+})
+
+test('sem catálogo carregado a busca de receita não inventa resultado', async () => {
+  const { clearAppSession } = await import('./app-session.ts')
+  clearAppSession()
+
+  const result = searchRecipes({ query: 'Fish soup', language: 'pt-BR' })
+
+  expect(result.hits).toEqual([])
+})

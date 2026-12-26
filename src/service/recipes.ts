@@ -1,0 +1,407 @@
+import type {
+  AppLanguage,
+  CatalogDocument,
+  CatalogRecipe,
+  CatalogRecipeIngredient,
+  DisplayName,
+  GameTerm,
+  RecipeKind,
+  RecipeSearchHit,
+  RecipeSearchResult,
+  ResolvedGameIcon,
+} from '../types/catalog.ts'
+import type { PlayerState } from '../types/player-state.ts'
+import { resolveDisplayName } from './display-name.ts'
+import { resolveGameIcon } from './game-icon.ts'
+
+const MIN_SEARCH_LENGTH = 2
+const ALMOST_MISSING_LIMIT = 2
+
+export const UNKNOWN_RECIPE_MESSAGE = 'A receita não está no catálogo.'
+
+export type RecipeIngredientKind = 'item' | 'group' | 'alternative'
+
+export type RecipeNamedRef = {
+  id: string
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+}
+
+export type RecipeIngredientView = {
+  kind: RecipeIngredientKind
+  quantity: number
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+  alternatives?: RecipeNamedRef[]
+}
+
+export type RecipeUtensilView = {
+  utensilId: string
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+}
+
+export type RecipeSheet = {
+  id: string
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+  kind: RecipeKind
+  outputQuantity: number
+  ingredients: RecipeIngredientView[]
+  utensil: RecipeUtensilView | null
+}
+
+export type RecipeSheetResult =
+  | { ok: true; recipe: RecipeSheet }
+  | { ok: false; error: { message: string } }
+
+export type RecipeMissing = {
+  kind: 'ingredient' | 'utensil'
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+}
+
+export type RecipeReadinessEntry = {
+  id: string
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+  missing: RecipeMissing[]
+}
+
+export type RecipeReadinessList = {
+  ready: RecipeReadinessEntry[]
+  almost: RecipeReadinessEntry[]
+  blocked: RecipeReadinessEntry[]
+}
+
+type IngredientSlot = {
+  quantity: number
+  rows: CatalogRecipeIngredient[]
+}
+
+function normalize(value: string): string {
+  return value.trim().toLocaleLowerCase()
+}
+
+function confirmedPtBrName(term: GameTerm): string | null {
+  if (term.ptBrStatus !== 'confirmed') {
+    return null
+  }
+  if (typeof term.namePtBr !== 'string' || term.namePtBr.trim() === '') {
+    return null
+  }
+  return term.namePtBr
+}
+
+function matchesQuery(term: GameTerm, query: string): boolean {
+  if (normalize(term.nameEn).includes(query)) {
+    return true
+  }
+
+  const ptBrName = confirmedPtBrName(term)
+  return ptBrName !== null && normalize(ptBrName).includes(query)
+}
+
+function termById(catalog: CatalogDocument, termId: string): GameTerm | undefined {
+  return catalog.terms.find((term) => term.id === termId)
+}
+
+function displayForTerm(
+  catalog: CatalogDocument,
+  termId: string,
+  language: AppLanguage,
+): DisplayName {
+  const term = termById(catalog, termId)
+  if (!term) {
+    return { text: termId, language, ptBrConfirmed: false }
+  }
+  return resolveDisplayName(term, language)
+}
+
+function itemTermId(catalog: CatalogDocument, itemId: string): string {
+  return catalog.items.find((item) => item.id === itemId)?.termId ?? itemId
+}
+
+function groupTermId(catalog: CatalogDocument, groupId: string): string {
+  return catalog.ingredientGroups.find((group) => group.id === groupId)?.termId ?? groupId
+}
+
+function utensilTermId(catalog: CatalogDocument, utensilId: string): string {
+  return catalog.utensils.find((utensil) => utensil.id === utensilId)?.termId ?? utensilId
+}
+
+function namedRef(
+  catalog: CatalogDocument,
+  id: string,
+  termId: string,
+  language: AppLanguage,
+): RecipeNamedRef {
+  return {
+    id,
+    displayName: displayForTerm(catalog, termId, language),
+    icon: resolveGameIcon(termId, catalog.icons),
+  }
+}
+
+function alternativeJoiner(language: AppLanguage): string {
+  return language === 'en' ? ' or ' : ' ou '
+}
+
+function combinedDisplayName(names: DisplayName[], language: AppLanguage): DisplayName {
+  return {
+    text: names.map((name) => name.text).join(alternativeJoiner(language)),
+    language,
+    ptBrConfirmed: names.every((name) => name.ptBrConfirmed),
+  }
+}
+
+function slotsForRecipe(catalog: CatalogDocument, recipeId: string): IngredientSlot[] {
+  const rows = catalog.recipeIngredients
+    .filter((entry) => entry.recipeId === recipeId)
+    .slice()
+    .sort((left, right) => left.position - right.position)
+
+  const slots: IngredientSlot[] = []
+  const seenKeys = new Set<string>()
+
+  for (const row of rows) {
+    if (row.alternativeKey) {
+      if (seenKeys.has(row.alternativeKey)) {
+        continue
+      }
+      seenKeys.add(row.alternativeKey)
+      const alternatives = rows.filter((entry) => entry.alternativeKey === row.alternativeKey)
+      slots.push({
+        quantity: row.quantity,
+        rows: alternatives,
+      })
+      continue
+    }
+
+    slots.push({ quantity: row.quantity, rows: [row] })
+  }
+
+  return slots
+}
+
+function stockOf(personalState: PlayerState, itemId: string): number {
+  return personalState.inventory[itemId] ?? 0
+}
+
+function groupStock(catalog: CatalogDocument, groupId: string, personalState: PlayerState): number {
+  return catalog.ingredientGroupMembers
+    .filter((member) => member.groupId === groupId)
+    .reduce((sum, member) => sum + stockOf(personalState, member.itemId), 0)
+}
+
+function rowFulfilled(
+  catalog: CatalogDocument,
+  row: CatalogRecipeIngredient,
+  quantity: number,
+  personalState: PlayerState,
+): boolean {
+  if (row.groupId) {
+    return groupStock(catalog, row.groupId, personalState) >= quantity
+  }
+  if (row.itemId) {
+    return stockOf(personalState, row.itemId) >= quantity
+  }
+  return false
+}
+
+function slotFulfilled(
+  catalog: CatalogDocument,
+  slot: IngredientSlot,
+  personalState: PlayerState,
+): boolean {
+  return slot.rows.some((row) => rowFulfilled(catalog, row, slot.quantity, personalState))
+}
+
+function slotView(
+  catalog: CatalogDocument,
+  slot: IngredientSlot,
+  language: AppLanguage,
+): RecipeIngredientView {
+  if (slot.rows.length > 1 || slot.rows[0]?.alternativeKey) {
+    const alternatives = slot.rows.map((row) => {
+      if (row.groupId) {
+        return namedRef(catalog, row.groupId, groupTermId(catalog, row.groupId), language)
+      }
+      const itemId = row.itemId ?? ''
+      return namedRef(catalog, itemId, itemTermId(catalog, itemId), language)
+    })
+    return {
+      kind: 'alternative',
+      quantity: slot.quantity,
+      displayName: combinedDisplayName(
+        alternatives.map((entry) => entry.displayName),
+        language,
+      ),
+      icon: alternatives[0]?.icon ?? { status: 'missing' },
+      alternatives,
+    }
+  }
+
+  const row = slot.rows[0]
+  if (row?.groupId) {
+    const named = namedRef(catalog, row.groupId, groupTermId(catalog, row.groupId), language)
+    return {
+      kind: 'group',
+      quantity: slot.quantity,
+      displayName: named.displayName,
+      icon: named.icon,
+    }
+  }
+
+  const itemId = row?.itemId ?? ''
+  const named = namedRef(catalog, itemId, itemTermId(catalog, itemId), language)
+  return {
+    kind: 'item',
+    quantity: slot.quantity,
+    displayName: named.displayName,
+    icon: named.icon,
+  }
+}
+
+function missingFromSlot(
+  catalog: CatalogDocument,
+  slot: IngredientSlot,
+  language: AppLanguage,
+): RecipeMissing {
+  const view = slotView(catalog, slot, language)
+  return {
+    kind: 'ingredient',
+    displayName: view.displayName,
+    icon: view.icon,
+  }
+}
+
+function recipeKind(recipe: CatalogRecipe): RecipeKind {
+  return recipe.kind === 'crafting' ? 'crafting' : 'cooking'
+}
+
+export function searchRecipes(input: {
+  catalog: CatalogDocument
+  query: string
+  language: AppLanguage
+}): RecipeSearchResult {
+  const query = normalize(input.query)
+  if (query.length < MIN_SEARCH_LENGTH) {
+    return { status: 'idle', hits: [] }
+  }
+
+  const termsById = new Map(input.catalog.terms.map((term) => [term.id, term]))
+  const hits: RecipeSearchHit[] = []
+
+  for (const recipe of input.catalog.recipes) {
+    const term = termsById.get(recipe.termId)
+    if (!term || !matchesQuery(term, query)) {
+      continue
+    }
+
+    hits.push({
+      id: recipe.id,
+      displayName: resolveDisplayName(term, input.language),
+      icon: resolveGameIcon(term.id, input.catalog.icons),
+    })
+  }
+
+  if (hits.length === 0) {
+    return { status: 'no-result', hits: [] }
+  }
+
+  return { status: 'results', hits }
+}
+
+export function getRecipe(input: {
+  catalog: CatalogDocument
+  recipeId: string
+  language: AppLanguage
+}): RecipeSheetResult {
+  const recipe = input.catalog.recipes.find((entry) => entry.id === input.recipeId)
+  if (!recipe) {
+    return { ok: false, error: { message: UNKNOWN_RECIPE_MESSAGE } }
+  }
+
+  const kind = recipeKind(recipe)
+  const utensil =
+    kind === 'cooking' && recipe.utensilId
+      ? {
+          utensilId: recipe.utensilId,
+          displayName: displayForTerm(
+            input.catalog,
+            utensilTermId(input.catalog, recipe.utensilId),
+            input.language,
+          ),
+          icon: resolveGameIcon(utensilTermId(input.catalog, recipe.utensilId), input.catalog.icons),
+        }
+      : null
+
+  return {
+    ok: true,
+    recipe: {
+      id: recipe.id,
+      displayName: displayForTerm(input.catalog, recipe.termId, input.language),
+      icon: resolveGameIcon(recipe.termId, input.catalog.icons),
+      kind,
+      outputQuantity: recipe.outputQuantity,
+      ingredients: slotsForRecipe(input.catalog, recipe.id).map((slot) =>
+        slotView(input.catalog, slot, input.language),
+      ),
+      utensil,
+    },
+  }
+}
+
+export function listRecipeReadiness(input: {
+  catalog: CatalogDocument
+  language: AppLanguage
+  personalState: PlayerState
+}): RecipeReadinessList {
+  const ready: RecipeReadinessEntry[] = []
+  const almost: RecipeReadinessEntry[] = []
+  const blocked: RecipeReadinessEntry[] = []
+  const owned = new Set(input.personalState.ownedUtensils)
+
+  for (const recipe of input.catalog.recipes) {
+    const slots = slotsForRecipe(input.catalog, recipe.id)
+    const missingIngredients = slots
+      .filter((slot) => !slotFulfilled(input.catalog, slot, input.personalState))
+      .map((slot) => missingFromSlot(input.catalog, slot, input.language))
+
+    const kind = recipeKind(recipe)
+    const utensilMissing =
+      kind === 'cooking' && Boolean(recipe.utensilId) && !owned.has(recipe.utensilId ?? '')
+
+    const missing: RecipeMissing[] = [...missingIngredients]
+    if (utensilMissing && recipe.utensilId) {
+      const termId = utensilTermId(input.catalog, recipe.utensilId)
+      missing.push({
+        kind: 'utensil',
+        displayName: displayForTerm(input.catalog, termId, input.language),
+        icon: resolveGameIcon(termId, input.catalog.icons),
+      })
+    }
+
+    const entry: RecipeReadinessEntry = {
+      id: recipe.id,
+      displayName: displayForTerm(input.catalog, recipe.termId, input.language),
+      icon: resolveGameIcon(recipe.termId, input.catalog.icons),
+      missing,
+    }
+
+    if (missingIngredients.length === 0 && !utensilMissing) {
+      ready.push(entry)
+      continue
+    }
+
+    if (missingIngredients.length >= ALMOST_MISSING_LIMIT + 1) {
+      blocked.push(entry)
+      continue
+    }
+
+    almost.push(entry)
+  }
+
+  return { ready, almost, blocked }
+}
