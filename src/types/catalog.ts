@@ -44,11 +44,37 @@ export type ResolvedGameIcon =
   | { status: 'informed'; path: string }
   | { status: 'missing' }
 
+export type CatalogItem = {
+  id: string
+  termId: string
+  sellable: boolean
+  hasQuality: boolean
+  museumDonatable: boolean
+}
+
 export type CatalogDocument = {
   manifest: CatalogManifest
   sources: KnowledgeSource[]
   terms: GameTerm[]
+  items: CatalogItem[]
   icons: GameIcon[]
+}
+
+export type ItemPreference = 'sell' | 'keep'
+
+export type ItemSearchHit = {
+  id: string
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+  preference: ItemPreference | null
+  museum: { donated: boolean } | null
+}
+
+export type ItemSearchStatus = 'idle' | 'no-result' | 'results'
+
+export type ItemSearchResult = {
+  status: ItemSearchStatus
+  hits: ItemSearchHit[]
 }
 
 export type CatalogLoadError = {
