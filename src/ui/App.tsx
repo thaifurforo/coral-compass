@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { getCalendarForm } from '../runtime/calendar.ts'
 import { publicAssetUrl } from '../runtime/public-assets.ts'
 import { startApp, type StartAppResult } from '../runtime/start-app.ts'
+import { CalendarScreen } from './CalendarScreen.tsx'
 import { copy } from './copy.ts'
 import { dateSummaryText, type UiLanguage } from './date-summary.ts'
 import { TAB_ORDER, tabLabel, type TabId } from './tabs.ts'
@@ -85,10 +87,11 @@ export function App() {
 
   const text = copy[language]
   const personalState = started?.ok ? started.personalState : null
+  const calendarForm = started?.ok ? getCalendarForm(language) : null
   const dateText = dateSummaryText(
     {
       day: personalState?.day ?? null,
-      season: personalState?.season ?? null,
+      season: calendarForm?.seasonSummary ?? personalState?.season ?? null,
       year: personalState?.year ?? null,
     },
     language,
@@ -205,10 +208,29 @@ export function App() {
             <p className="body-text">{text.inventoryHint}</p>
           </section>
         ) : (
-          <section className="placeholder-state">
-            <h1>{text.calendarTitle}</h1>
-            <p className="body-text">{text.calendarHint}</p>
-          </section>
+          <CalendarScreen
+            key={language}
+            language={language}
+            onCalendarSaved={(date) => {
+              setStarted((current) => {
+                if (!current?.ok) {
+                  return current
+                }
+                return {
+                  ...current,
+                  personalState: {
+                    ...current.personalState,
+                    day: date.day,
+                    season: date.season,
+                    year: date.year,
+                    townRank: date.townRank,
+                    greenhouseUnlocked: date.greenhouseUnlocked,
+                    oceanFarmUnlocked: date.oceanFarmUnlocked,
+                  },
+                }
+              })
+            }}
+          />
         )}
       </main>
     </div>

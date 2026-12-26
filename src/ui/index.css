@@ -115,6 +115,73 @@ input[type='text'] {
   color: var(--ink);
 }
 
+.calendar-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-section);
+  margin: 8px 0 16px;
+}
+
+.calendar-form .field {
+  min-width: 120px;
+}
+
+.check-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: var(--ink);
+}
+
+.planting-block {
+  margin-top: var(--space-section);
+  padding: var(--space-section);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-block);
+}
+
+.planting-viable {
+  background: var(--sky-soft);
+}
+
+.planting-unviable {
+  background: var(--rose-soft);
+}
+
+.planting-block h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.planting-row {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.planting-row h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.game-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex: none;
+}
+
+.planting-facts {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 .date-summary {
   min-height: 40px;
   display: inline-flex;

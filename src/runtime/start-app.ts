@@ -2,6 +2,7 @@ import { createBrowserCatalogReader } from '../repository/catalog-store.ts'
 import { loadCatalog } from '../service/catalog-load.ts'
 import type { AppLanguage, CatalogLoadError, CatalogReader } from '../types/catalog.ts'
 import type { PersonalStateError, PlayerState } from '../types/player-state.ts'
+import { clearCalendarSession, rememberCalendarSession } from './calendar.ts'
 import {
   emptyPersonalState,
   persistPersonalState,
@@ -35,12 +36,14 @@ export async function startApp(options: StartAppOptions = {}): Promise<StartAppR
   const loaded = await loadCatalog(reader)
 
   if (!loaded.ok) {
+    clearCalendarSession()
     return loaded
   }
 
   const restored = resolvePersonalStateRepository(options).read()
   const personalState = restored.ok && restored.document ? restored.document : emptyPersonalState()
   const persistenceError = restored.ok ? null : restored.error
+  rememberCalendarSession(loaded.catalog, personalState, options)
 
   return {
     ok: true,

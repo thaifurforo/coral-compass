@@ -1,5 +1,14 @@
 import { EXPECTED_CATALOG_VERSION } from '../config/app.ts'
-import type { CatalogDocument, CatalogLoadError, CatalogReader, GameIcon } from '../types/catalog.ts'
+import type {
+  CatalogDocument,
+  CatalogItem,
+  CatalogLoadError,
+  CatalogReader,
+  CropKind,
+  GameIcon,
+  ItemPrice,
+  PlantingFact,
+} from '../types/catalog.ts'
 
 export type CatalogLoadResult =
   | { ok: true; catalog: CatalogDocument }
@@ -10,12 +19,34 @@ const failure = (message: string): CatalogLoadResult => ({
   error: { message, items: [] },
 })
 
+const CROP_KINDS: CropKind[] = ['land', 'fruit-plant', 'fruit-tree', 'ocean']
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
 }
 
 function asString(value: unknown): string | null {
   return typeof value === 'string' && value.trim() !== '' ? value : null
+}
+
+function asNullableNumber(value: unknown): number | null | undefined {
+  if (value === null || value === undefined) {
+    return null
+  }
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return value
+  }
+  return undefined
+}
+
+function asNullableBoolean(value: unknown): boolean | null | undefined {
+  if (value === null || value === undefined) {
+    return null
+  }
+  if (typeof value === 'boolean') {
+    return value
+  }
+  return undefined
 }
 
 function readIcons(value: unknown): GameIcon[] | null {
@@ -41,6 +72,110 @@ function readIcons(value: unknown): GameIcon[] | null {
     })
   }
   return icons
+}
+
+function readItems(value: unknown): CatalogItem[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const items: CatalogItem[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const id = asString(entry.id)
+    const termId = asString(entry.termId)
+    if (
+      !id ||
+      !termId ||
+      typeof entry.sellable !== 'boolean' ||
+      typeof entry.hasQuality !== 'boolean' ||
+      typeof entry.museumDonatable !== 'boolean'
+    ) {
+      return null
+    }
+    items.push({
+      id,
+      termId,
+      sellable: entry.sellable,
+      hasQuality: entry.hasQuality,
+      museumDonatable: entry.museumDonatable,
+    })
+  }
+  return items
+}
+
+function readItemPrices(value: unknown): ItemPrice[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const prices: ItemPrice[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const itemId = asString(entry.itemId)
+    const quality = asString(entry.quality)
+    const amountStatus = asString(entry.amountStatus)
+    const amount = asNullableNumber(entry.amount)
+    if (!itemId || !quality || !amountStatus || amount === undefined) {
+      return null
+    }
+    prices.push({
+      itemId,
+      quality,
+      amount,
+      amountStatus,
+      sourceId: typeof entry.sourceId === 'string' ? entry.sourceId : undefined,
+    })
+  }
+  return prices
+}
+
+function readPlantingFacts(value: unknown): PlantingFact[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const facts: PlantingFact[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const itemId = asString(entry.itemId)
+    const cropKind = asString(entry.cropKind)
+    const growthDaysStatus = asString(entry.growthDaysStatus)
+    const sourceId = asString(entry.sourceId)
+    const growthDays = asNullableNumber(entry.growthDays)
+    const regrows = asNullableBoolean(entry.regrows)
+    const regrowIntervalDays = asNullableNumber(entry.regrowIntervalDays)
+    if (
+      !itemId ||
+      !cropKind ||
+      !CROP_KINDS.includes(cropKind as CropKind) ||
+      !growthDaysStatus ||
+      !sourceId ||
+      growthDays === undefined ||
+      regrows === undefined ||
+      regrowIntervalDays === undefined
+    ) {
+      return null
+    }
+    facts.push({
+      itemId,
+      cropKind,
+      growthDays,
+      growthDaysStatus,
+      regrows,
+      regrowIntervalDays,
+      seasons: typeof entry.seasons === 'string' ? entry.seasons : null,
+      townRankRequired: typeof entry.townRankRequired === 'string' ? entry.townRankRequired : null,
+      sourceId,
+    })
+  }
+  return facts
 }
 
 export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadResult> {
@@ -81,6 +216,13 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
     return failure('O catálogo está inválido. Os itens não foram inventados.')
   }
 
+  const items = readItems(parsed.items)
+  const itemPrices = readItemPrices(parsed.itemPrices)
+  const plantingFacts = readPlantingFacts(parsed.plantingFacts)
+  if (!items || !itemPrices || !plantingFacts) {
+    return failure('O catálogo está inválido. Os itens não foram inventados.')
+  }
+
   for (const icon of icons) {
     if (icon.iconStatus !== 'informed') {
       continue
@@ -101,6 +243,9 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       sources: parsed.sources as CatalogDocument['sources'],
       terms: parsed.terms as CatalogDocument['terms'],
       icons,
+      items,
+      itemPrices,
+      plantingFacts,
     },
   }
 }

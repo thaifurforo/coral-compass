@@ -44,11 +44,44 @@ export type ResolvedGameIcon =
   | { status: 'informed'; path: string }
   | { status: 'missing' }
 
+export type CatalogItem = {
+  id: string
+  termId: string
+  sellable: boolean
+  hasQuality: boolean
+  museumDonatable: boolean
+}
+
+export type ItemPrice = {
+  itemId: string
+  quality: string
+  amount: number | null
+  amountStatus: string
+  sourceId?: string
+}
+
+export type CropKind = 'land' | 'fruit-plant' | 'fruit-tree' | 'ocean'
+
+export type PlantingFact = {
+  itemId: string
+  cropKind: CropKind | string
+  growthDays: number | null
+  growthDaysStatus: string
+  regrows: boolean | null
+  regrowIntervalDays: number | null
+  seasons: string | null
+  townRankRequired: string | null
+  sourceId: string
+}
+
 export type CatalogDocument = {
   manifest: CatalogManifest
   sources: KnowledgeSource[]
   terms: GameTerm[]
   icons: GameIcon[]
+  items: CatalogItem[]
+  itemPrices: ItemPrice[]
+  plantingFacts: PlantingFact[]
 }
 
 export type CatalogLoadError = {
