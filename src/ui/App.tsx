@@ -319,7 +319,19 @@ export function App() {
             <p className="alert">{started.error.message}</p>
           </section>
         ) : tab === 'busca' ? (
-          <SearchScreen language={language} />
+          <SearchScreen
+            language={language}
+            started={started}
+            onStartedChange={(next) => {
+              rememberCalendarSession(next.catalog, next.personalState)
+              rememberAppSession({
+                catalog: next.catalog,
+                language: next.language,
+                personalState: next.personalState,
+              })
+              setStarted(next)
+            }}
+          />
         ) : tab === 'receitas' ? (
           <RecipesScreen
             key={`${language}:${JSON.stringify(started.personalState.inventory)}:${started.personalState.ownedUtensils.join(',')}`}

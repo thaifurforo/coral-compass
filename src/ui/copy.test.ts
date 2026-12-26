@@ -23,3 +23,11 @@ test('os estados de receita acompanham o idioma da interface', () => {
   expect(copy['pt-BR'].recipesNoResult).toBe('Nenhuma receita com esse nome. Tente outro trecho.')
   expect(copy.en.recipesNoneReady).toBe('No recipe is ready with the current inventory.')
 })
+
+test('os textos de museu, templo e preferência acompanham o idioma da interface', () => {
+  expect(copy['pt-BR'].museumCannotDonate).toBe('Este item não pode ser doado no museu.')
+  expect(copy['pt-BR'].markOffering).toBe('Marcar oferta')
+  expect(copy['pt-BR'].preferenceNone).toBe('Sem preferência')
+  expect(copy.en.museumCanDonate).toBe('This item can be donated to the museum.')
+  expect(copy.en.templeNone).toBe('This item is not used in a temple offering.')
+})

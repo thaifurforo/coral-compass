@@ -14,5 +14,6 @@ export function getItem(input: { itemId: string; language?: AppLanguage }): GetI
     catalog: session.catalog,
     itemId: input.itemId,
     language: input.language ?? session.language,
+    personalState: session.personalState,
   })
 }

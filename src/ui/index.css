@@ -650,6 +650,37 @@ h1 {
   border-bottom: 1px solid var(--line);
 }
 
+.preference-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.button[aria-pressed='true'] {
+  border-color: var(--sky-deep);
+  background: var(--sky-soft);
+}
+
+.offering-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.offering-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.offering-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
 @media (max-width: 640px) {
   .site-header {
     align-items: flex-start;
