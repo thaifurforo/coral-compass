@@ -1,5 +1,11 @@
 import { EXPECTED_CATALOG_VERSION } from '../config/app.ts'
-import type { CatalogDocument, CatalogLoadError, CatalogReader, GameIcon } from '../types/catalog.ts'
+import type {
+  CatalogDocument,
+  CatalogItem,
+  CatalogLoadError,
+  CatalogReader,
+  GameIcon,
+} from '../types/catalog.ts'
 
 export type CatalogLoadResult =
   | { ok: true; catalog: CatalogDocument }
@@ -43,6 +49,38 @@ function readIcons(value: unknown): GameIcon[] | null {
   return icons
 }
 
+function readItems(value: unknown): CatalogItem[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const items: CatalogItem[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const id = asString(entry.id)
+    const termId = asString(entry.termId)
+    if (
+      !id ||
+      !termId ||
+      typeof entry.sellable !== 'boolean' ||
+      typeof entry.hasQuality !== 'boolean' ||
+      typeof entry.museumDonatable !== 'boolean'
+    ) {
+      return null
+    }
+    items.push({
+      id,
+      termId,
+      sellable: entry.sellable,
+      hasQuality: entry.hasQuality,
+      museumDonatable: entry.museumDonatable,
+    })
+  }
+  return items
+}
+
 export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadResult> {
   let raw: string
   try {
@@ -81,6 +119,11 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
     return failure('O catálogo está inválido. Os itens não foram inventados.')
   }
 
+  const items = readItems(parsed.items)
+  if (!items) {
+    return failure('O catálogo está inválido. Os itens não foram inventados.')
+  }
+
   for (const icon of icons) {
     if (icon.iconStatus !== 'informed') {
       continue
@@ -100,6 +143,7 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       },
       sources: parsed.sources as CatalogDocument['sources'],
       terms: parsed.terms as CatalogDocument['terms'],
+      items,
       icons,
     },
   }

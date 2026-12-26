@@ -234,6 +234,63 @@ h1 {
   width: 100%;
 }
 
+.search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.search-result {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-block);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-result[aria-pressed='true'] {
+  background: var(--sky-soft);
+  border-color: var(--sky-deep);
+}
+
+.search-result-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.search-result-name {
+  font-weight: 700;
+}
+
+.search-result-meta {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.game-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex: none;
+  image-rendering: pixelated;
+}
+
+.game-icon-missing {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: var(--sky-soft);
+}
+
 .empty-state,
 .status-state,
 .placeholder-state {
