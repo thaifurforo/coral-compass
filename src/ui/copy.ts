@@ -30,7 +30,6 @@ export const copy = {
     personalNote: 'O arquivo fica só neste navegador. Nada é enviado.',
     back: 'Voltar',
     tabsNav: 'Seções da consulta',
-    ptBrUnconfirmed: 'Texto em pt-BR não confirmado. A tela mostra o nome em inglês.',
   },
   en: {
     subtitle: 'Coral Island lookup',
@@ -61,6 +60,5 @@ export const copy = {
     personalNote: 'The file stays only in this browser. Nothing is sent.',
     back: 'Back',
     tabsNav: 'Lookup sections',
-    ptBrUnconfirmed: 'The pt-BR game text is not confirmed. The screen shows the English name.',
   },
 } as const satisfies Record<UiLanguage, Record<string, string>>
