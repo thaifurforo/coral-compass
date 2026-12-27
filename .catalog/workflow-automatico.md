@@ -139,6 +139,16 @@ A suíte e2e ainda não existe neste repositório. A primeira entrega do ciclo i
 
 E2e não substitui teste unitário de Service, não lê save do jogo, não usa o smoke de `health.json` como jornada e não roda contra produção como gate de PR.
 
+## Validação que exige abrir a wiki
+
+Review, testes e QA conferem o critério contra o catálogo publicado, o diff e o build do pull request.
+
+Quando o critério pede conferir um fato na ficha de `coralisland.wiki` e o ambiente é a máquina virtual, a abertura ao vivo dessa página é pulada se o Cloudflare impedir a leitura. O parecer registra o bloqueio, o status HTTP quando houver e que o campo da ficha não ficou legível. Esse pulo não reprova o gate sozinho. Os demais critérios do mesmo gate continuam valendo.
+
+A ingestão local com Chrome e sessão real continua sendo o caminho quando alguém estiver na própria máquina, passar pela verificação do Cloudflare e ler a wiki nessa sessão. Fetch, navegador sem essa sessão e a própria VM não substituem essa leitura.
+
+A regra de fonte do catálogo publicado não muda. O dado publicado continua sendo o da wiki oficial, com a URL registrada. Quando o Cloudflare bloquear a VM, a captura desse dado acontece fora da VM. A Fandom só confere divergência e não troca a fonte publicada.
+
 ## GitHub Flow, issue, labels e release
 
 Cada issue nova nasce no Project `Coral Compass` e com um épico (milestone) vigente em [project-tracking.md](project-tracking.md). A lista de épicos não é fechada; recorte novo de produto ou épico perpétuo exige milestone no GitHub e atualização do tracking antes da issue.

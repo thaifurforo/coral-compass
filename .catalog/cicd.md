@@ -41,6 +41,8 @@ O workflow [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) dispara em 
 
 No pull request, o `dist` fica disponível como artefato após os sensores do job. O Pages de produção não é atualizado pelo pull request. O QA do workflow automático usa esse build. A publicação em `/preview/` continua manual e fora do gate automático. O detalhe está em [workflow-automatico.md](workflow-automatico.md).
 
+Os sensores do CI não abrem `coralisland.wiki`. Review, testes e QA que precisem conferir um fato nessa wiki seguem [workflow-automatico.md](workflow-automatico.md). Na máquina virtual, se o Cloudflare bloquear a leitura, essa etapa é pulada, o motivo fica registrado e o gate não reprova só por isso. O CI verde continua sendo o dos sensores e do rastreio.
+
 O workflow [`.github/workflows/pr-gate.yml`](../.github/workflows/pr-gate.yml) valida o rastreio de todo pull request:
 
 1. O corpo fecha pelo menos uma issue com `Closes`, `Fixes` ou `Resolves`

@@ -34,9 +34,11 @@ Os fatos do semente continuam no catálogo:
 
 Nenhum desses fatos divergiu de `coralisland.wiki` nesta leitura, salvo o Dehydrator, cuja página preferida continua esboço.
 
+A conferência ao vivo desses fatos, quando o gate pede abrir a ficha em `coralisland.wiki`, segue [.catalog/workflow-automatico.md](../.catalog/workflow-automatico.md). Na máquina virtual, se o Cloudflare bloquear a leitura, essa etapa é pulada, o motivo fica registrado e o gate não reprova só por isso. O dado publicado continua sendo o da wiki oficial, capturado fora da VM quando o bloqueio ocorrer. A ingestão local com Chrome e sessão real continua o caminho na máquina de quem captura.
+
 ## O que entrou
 
-O catálogo publicado tem 1097 itens, 15 tipos de item, 570 vínculos item–tipo pelo campo Type da ficha, 108 receitas do menu Criação e 310 receitas de processamento.
+O catálogo publicado tem 1097 itens, 14 tipos de item, 570 vínculos item–tipo pelo campo Type da ficha, 108 receitas do menu Criação e 310 receitas de processamento.
 
 Os tipos vêm do campo Type da ficha em `coralisland.wiki`. Item sem Type publicado fica sem tipo. Um item pode ter mais de um tipo quando a ficha publica mais de um valor. Os grupos de ingrediente publicados em `mvp-0.6.1` permanecem sem republicação nesta versão. Nome de tipo em pt-BR só entra confirmado quando a fonte for o texto do jogo; caso contrário, o catálogo guarda o inglês como `unconfirmed`.
 
@@ -114,5 +116,7 @@ Chaves especiais do jogo: Sprinkler I e Sprinkler II usam `SprinklerI` e `Sprink
 ```bash
 node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs
 ```
+
+Esses testes leem o catálogo publicado e não abrem a wiki. A conferência ao vivo de um fato na ficha de `coralisland.wiki` segue a regra da VM em [.catalog/workflow-automatico.md](../.catalog/workflow-automatico.md).
 
 A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-crafting.mjs`, fora da interface. A ingestão das receitas do menu Criação fica em `scripts/ingest-criacao.mjs`. A ingestão das receitas de processamento fica em `scripts/ingest-processamento.mjs`. A ingestão das conchas de praia fica em `scripts/ingest-beach-shells.mjs`. A ingestão dos tipos de item fica em `scripts/fetch-item-type-scrape.mjs` e `scripts/ingest-item-types.mjs`. O scrape da wiki oficial usa o Chrome real com sessão local e `connectOverCDP`, como está em [AGENTS.md](../AGENTS.md). A ingestão seguinte lê só `.ingest/`. O scrape grava em `.ingest/item-wiki-ficha.json` o wikitext e os campos da ficha oficial — Type, preço de venda, restore, unlock, growth time, season, How to obtain e Gifting — mesmo quando o catálogo publicado ainda não usa esses campos. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `scripts/apply-game-ptbr.mjs` aplica os nomes ao catálogo publicado. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.
