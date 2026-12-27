@@ -16,7 +16,7 @@ function restricted(patterns) {
 }
 
 export default defineConfig([
-  globalIgnores(['dist', 'fixtures', 'node_modules']),
+  globalIgnores(['dist', 'e2e', 'fixtures', 'node_modules', 'playwright.config.ts']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

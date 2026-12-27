@@ -28,12 +28,12 @@ Gates, nesta ordem:
 
 1. `npm run lint` — ESLint e bloqueio de import fora da ordem das camadas
 2. `npm run typecheck` — TypeScript strict
-3. `npm test` — Vitest, validação do catálogo semente e testes da automação de release
+3. `npm test` — Vitest, validação do catálogo semente, testes da automação de release e a suíte e2e (Playwright no build de produção servido com `vite preview`)
 4. `npm audit --audit-level=high`
 5. `npm run build` com `PAGES_BASE_PATH=/coral-compass/`
 6. `npm run check:dist` — `index.html`, `404.html`, `health.json`, `.nojekyll` e o catálogo
 
-No pull request, o `dist` fica disponível como artefato. O Pages de produção não é atualizado pelo pull request. O QA do workflow automático usa esse build. A publicação em `/preview/` continua manual e fora do gate automático. O detalhe está em [workflow-automatico.md](workflow-automatico.md).
+No pull request, o `dist` fica disponível como artefato após o build do job. A suíte e2e, dentro de `npm test`, reconstrói o `dist` pelo `webServer` do Playwright; o passo dedicado após `check:dist` pode ser acrescentado no workflow quando conveniente. O Pages de produção não é atualizado pelo pull request. O QA do workflow automático usa esse build. A publicação em `/preview/` continua manual e fora do gate automático. O detalhe está em [workflow-automatico.md](workflow-automatico.md).
 
 O workflow [`.github/workflows/pr-gate.yml`](../.github/workflows/pr-gate.yml) valida o rastreio de todo pull request:
 

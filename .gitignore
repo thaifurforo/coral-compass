@@ -23,6 +23,10 @@ preview-dist
 *.local
 *.tsbuildinfo
 .vitest/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
 
 # Logs
 logs
