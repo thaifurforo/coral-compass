@@ -56,12 +56,12 @@ export function validateSeed(catalog, catalogRoot) {
     if (!term.sourceId || !sources.has(term.sourceId)) {
       errors.push(`O termo ${term.id} precisa de fonte.`)
     }
-    if (term.ptBrStatus !== 'confirmed') {
+    if (term.ptBrStatus !== 'confirmed' && term.ptBrStatus !== 'game-shows-english') {
       continue
     }
     const source = sources.get(term.sourceId)
     if (!term.namePtBr || source?.kind !== 'game-text') {
-      errors.push(`Nome pt-BR confirmado de ${term.id} precisa apontar para fonte do jogo.`)
+      errors.push(`Nome pt-BR de ${term.id} precisa apontar para fonte do jogo.`)
     }
   }
 

@@ -597,16 +597,16 @@ test('a ficha de Turnip do semente mostra preço próprio e uso em Fish soup', a
     return
   }
 
-  expect(result.item.displayName.text).toBe('Turnip')
+  expect(result.item.displayName.text).toBe('Nabo')
   expect(result.item.prices.map((row) => row.amount)).toEqual([40, 46, 52, 60, 80])
-  expect(result.item.uses).toHaveLength(1)
-  expect(result.item.uses[0]?.recipeName.text).toBe('Fish soup')
-  expect(result.item.uses[0]?.groupName?.text).toBe('Any vegetable')
-  expect(result.item.uses[0]?.utensilName?.text).toBe('Pot')
-  expect(result.item.uses[0]?.recipeIcon.status).toBe('informed')
-  expect(result.item.uses[0]?.groupIcon?.status).toBe('informed')
-  expect(result.item.uses[0]?.utensilIcon?.status).toBe('informed')
-  expect(result.item.artisanInformed).toBe(false)
+  const fishSoup = result.item.uses.find((use) => use.recipeId === 'recipe-fish-soup')
+  expect(fishSoup?.recipeName.text).toBe('Sopa de peixe')
+  expect(fishSoup?.groupName?.text).toBe('Qualquer Vegetal')
+  expect(fishSoup?.utensilName?.text).toBe('Panela')
+  expect(fishSoup?.recipeIcon.status).toBe('informed')
+  expect(fishSoup?.groupIcon?.status).toBe('informed')
+  expect(fishSoup?.utensilIcon?.status).toBe('informed')
+  expect(result.item.artisanInformed).toBe(true)
 })
 
 test('a receita Fish soup do semente lista ingredientes, grupo e utensílio', async () => {

@@ -1,51 +1,73 @@
-# Catálogo semente
+# Catálogo do MVP
 
-Versão: `seed-0.1.1`
+Versão: `mvp-0.3.0`
 
-A ingestão leu `coralisland.wiki` em 2026-12-26, no Chrome real desta sessão. A wiki Fandom permanece como fonte pedida e como conferência. Os fatos do semente saíram das páginas de `coralisland.wiki` citadas no JSON. O ícone publicado é o arquivo do jogo servido por essa wiki, gravado em `catalog/icons/`.
+A ingestão leu `coralisland.wiki` em 2026-12-26, no Chrome real desta sessão. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. O ícone publicado é o arquivo do jogo servido por essa wiki, gravado em `catalog/icons/`. Item, receita ou termo sem arquivo local fica com `iconStatus` `missing`.
+
+Os nomes em pt-BR foram lidos no `Game.locres` da instalação local do jogo, nas pastas `en` e `pt-BR`. O cruzamento usa o inglês do catálogo e prefere `DT_InventoryItems` para item, receita, utensílio e máquina, e `SculptureQuality` para qualidade. Capitalização diferente da wiki casa com o texto do jogo. Quando a chave automática não era única, o nome publicado é o texto do jogo conferido na revisão. O dump da localização não entra no repositório.
 
 ## Validação na wiki
 
-Os números e as regras abaixo foram lidos em `coralisland.wiki` e conferidos com o semente:
+Os fatos do semente continuam no catálogo ampliado:
 
-- Turnip: preços 40 / 46 / 52 / 60 / 80, crescimento de 4 dias, primavera, Town Rank F, 1 unidade de qualquer qualidade no Spring Sesajen
-- Cauliflower: preços 175 / 201 / 228 / 263 / 350, crescimento de 10 dias, primavera, Town Rank F
-- Shrimp: preços 35 / 40 / 46 / 53 / 70, peixe de qualquer estação, membro de Any fish
-- Sake: preços 460 / 530 / 600 / 690 / 920
-- Fish soup: preços 260 / 299 / 325 / 390 / 520, receita com Sake, Any fish e Any vegetable, utensílio Pot, rendimento 2
+- Turnip: preços 40 / 46 / 52 / 60 / 80, crescimento de 4 dias, primavera, Town Rank F
+- Cauliflower: crescimento de 10 dias, primavera, Town Rank F
+- Shrimp: membro de Any fish
+- Fish soup: Sake, Any fish, Any vegetable, utensílio Pot, rendimento 2
 - Utensílios da página Cooking: Seasoning Set, Chef Knife, Ceramic Bowl, Grill, Blender, Pot, Skillet, Oven e Frying Pan
-- Crop: Turnip e Cauliflower batem com as fichas de plantio
-- Vegetable: Turnip e Cauliflower entram no grupo Any vegetable
-- Produce Quality: as cinco qualidades são Basic, Bronze, Silver, Gold e Osmium
+- Spring Sesajen: Turnip, Carrot, Daisy, Wasabi e Morel
 
-Nenhum preço, tempo de crescimento ou ingrediente do semente divergiu de `coralisland.wiki` nesta leitura.
+Nenhum desses fatos divergiu de `coralisland.wiki` nesta leitura.
 
 ## O que entrou
 
-- Utensílios de partida: Seasoning Set, Chef Knife, Ceramic Bowl, Grill, Blender, Pot, Skillet, Oven e Frying Pan
-- Turnip, com preço por qualidade, plantio de 4 dias na primavera, Town Rank F e uso no grupo Any vegetable
-- Cauliflower, cultura de 10 dias da mesma estação, para o exemplo do dia 20
-- Shrimp, peixe doável no museu e membro de Any fish
-- Sake, ingrediente de Fish soup
-- Fish soup, com Sake, Any fish, Any vegetable, Pot e rendimento 2
-- Oferta Spring Sesajen no Crop altar, com o requisito de 1 Turnip
-- Qualidades Basic, Bronze, Silver, Gold e Osmium, estação Spring e Town Rank F
+O catálogo publicado tem 886 itens, todos com pelo menos um dado de cobertura: preço de venda, uso em receita de cozinha, uso artesanal, doação de museu, oferta de templo ou plantio.
+
+- 9 utensílios de partida, sem Iron Skewer
+- 89 culturas com plantio: 55 de terra, 12 plantas frutíferas, 7 árvores frutíferas e 15 culturas oceânicas
+- Plantas frutíferas: Avocado, Banana, Lychee, Plum, Rambutan, Snake fruit, Dragonfruit, Jackfruit, Papaya, Cocoa bean, Lemon e Pear
+- Árvores frutíferas: Durian, Orange, Mango, Peach, Apple, Olive e Almond
+- Culturas oceânicas: Bluebell blossom, Bluecole, Goldglow, Helixpur blossom, Labu, Marinethorn blossom, Marinip, Petalia, Pink coralcap, Red reefbud, Sea spud, Soka, Spring sealeaf, Sproutfruit e Twinshade sealeaf
+- 340 itens doáveis no museu, lidos nas listas de Artifact, Fossil, Gem, Fish, Insect e Ocean Critters
+- 106 receitas de cozinha da página Cooking, com utensílio e rendimento informado
+- 19 grupos de ingrediente usados pelas receitas de cozinha, com 310 membros publicados
+- 228 usos artesanais das seções Aging barrel, Bee house, Cheese press, Keg, Loom, Mason jar, Mayonnaise machine, Oil press e Tap
+- 28 ofertas do Lake Temple, inclusive Master Slime, King Tan, Pandazen e Lady Lavanna, com 126 requisitos de item específico
+- 1011 ícones informados com arquivo local
+- Qualidades Basic, Bronze, Silver, Gold e Osmium, estações e Town Rank já usados pelas telas
+
+O semente permanece: Turnip, Cauliflower, Shrimp, Sake, Fish soup e os 9 utensílios. No texto do jogo, esses nomes em pt-BR são Nabo, Couve-flor, Camarão, Saquê, Sopa de peixe, Conjunto de Temperos, Faca de Chef, Tigela de Cerâmica, Grelha, Liquidificador, Panela, Frigideira de ferro, Forno e Frigideira.
 
 ## O que ficou de fora
 
-- Nome em pt-BR confirmado. Não houve leitura do texto do jogo nesta ingestão. Todo termo do semente está `unconfirmed`, sem tradução inventada.
-- Iron Skewer. A página Cooking de `coralisland.wiki` lista só os 9 utensílios de partida, e não existe página desse item nessa wiki.
-- Os outros requisitos de Spring Sesajen: Carrot, Daisy, Wasabi e Morel. A ficha do Turnip já registra a oferta. Os demais itens entram na ampliação.
+- Nome em pt-BR sem tradução no `Game.locres`. 1007 termos estão `confirmed`. 69 termos estão `game-shows-english`, porque a chave em inglês existe e a chave pt-BR falta; o jogo volta ao inglês, como em Banana e Wasabi. Nenhum termo publicado permanece `unconfirmed`. Ocean Scavengables usa o texto do jogo Espólios do Oceano. A receita Sauteed chard usa Acelga Refogada; o prato no inventário usa Acelga salteada. Seaweed usa Alga marinha no item base.
+- Iron Skewer. A página Cooking de `coralisland.wiki` lista só os 9 utensílios de partida.
+- 105 receitas de crafting da lista Crafting. A lista informa ingredientes, mas não informa o rendimento. Sem rendimento, a receita não foi publicada.
+- Produtos do Dehydrator. A página Artisan lida nesta ingestão não trouxe a seção de produtos dessa máquina.
+- Produtos da Yogurt machine. A página Artisan lida nesta ingestão não trouxe essa seção.
+- 13 requisitos genéricos de oferta, como Any mayonnaise, Any pickle, Any wine, Any Artifact e Any Dino Print. O contrato atual de `offeringRequirements` só guarda `item_id`. Publicar o grupo exigiria campo novo.
+- 3 requisitos de Master Slime sem quantidade na fonte: Plop backpack, Hoarder ring e Sturdy computer.
+- Membros de Any edible ingredient. A página do grupo em `coralisland.wiki` não lista membros. Stone soup continua no catálogo com esse grupo.
+- 18 ícones sem arquivo próprio na wiki: Pickled bluecole, Pickled labu, Pickled marinip, Pickled pink coralcap, Pickled pumpkin, Pickled red reefbud, Pickled spring sealeaf, Pickled sweet potato, Pickled twinshade sealeaf, Pickled wasabi, Maple tree, Oak tree, Pine tree, Poplar tree, Mahogany tree, Large buffalo milk, Large century ostrich egg e Large ostrich mayonnaise. Esses termos estão publicados com `iconStatus` `missing`. Arquivos de semente de árvore não foram usados como ícone da árvore.
+- Preço de venda ausente na fonte. 455 itens entram por outro dado de cobertura e ficam sem preço publicado. A ficha deve mostrar o dado como não informado, sem inventar valor.
 - Crop Price e Fish Price. O preço publicado é o preço base da wiki, sem o bônus de habilidade.
-- Cobertura completa de itens, receitas, museu, templo e plantio. Isso é T-15.
+- A marcação de museu, templo e preferência continua na interface já publicada; este catálogo só acrescenta os itens, as ofertas e os fatos.
+
+Item sem nenhum dado de cobertura não foi publicado.
 
 ## Divergências
 
-- A tabela de preço do item chama a primeira qualidade de Base. A página Produce Quality, o PRD e o domínio usam Basic. O semente guarda o id `basic` e registra o rótulo Base da ficha.
+- A tabela de preço do item chama a primeira qualidade de Base. A página Produce Quality, o PRD e o domínio usam Basic. O catálogo guarda o id `basic` e registra o rótulo Base da ficha.
 - A página Cooking da Fandom inclui Iron Skewer. `coralisland.wiki` e a lista de partida do PRD têm 9 utensílios. A validação manteve os 9.
+- A página Lake Temple de `coralisland.wiki` não lista altar de Guardian. As ofertas de Master Slime, King Tan, Pandazen e Lady Lavanna foram lidas nas páginas desses personagens. A Fandom descreve as mesmas quatro ofertas no Lake Temple.
+- A oferta Fruit Plant lista 8 itens possíveis e a coluna No of items diz 5. O catálogo guarda os 8 itens da lista.
+- A página Fruit plant rotula Cocoa e Snakefruit. A tabela de culturas, a receita e a oferta usam Cocoa bean e Snake fruit. O catálogo guarda Cocoa bean e Snake fruit.
+- Listas do museu reaproveitaram o ícone de outro artefato em Chipped helmet e Ruby hairpin. O catálogo usa o arquivo próprio de cada item, não o ícone reaproveitado da lista.
 
 ## Como validar
 
 ```bash
-node --test scripts/validate-seed.test.mjs
+node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs
 ```
+
+A ingestão do conjunto ampliado fica em `scripts/ingest-mvp-catalog.mjs`, fora da interface. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `scripts/apply-game-ptbr.mjs` aplica os nomes ao catálogo publicado. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.

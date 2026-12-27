@@ -30,7 +30,7 @@ test('o Runtime devolve a ficha de Turnip do semente', async () => {
   }
 
   expect(result.item.prices.map((row) => row.amount)).toEqual([40, 46, 52, 60, 80])
-  expect(result.item.uses[0]?.recipeId).toBe('recipe-fish-soup')
+  expect(result.item.uses.some((use) => use.recipeId === 'recipe-fish-soup')).toBe(true)
 })
 
 test('o Runtime abre a receita apontada pelo uso', async () => {
@@ -42,7 +42,8 @@ test('o Runtime abre a receita apontada pelo uso', async () => {
     return
   }
 
-  const recipe = getRecipe({ recipeId: item.item.uses[0]?.recipeId ?? '', language: 'en' })
+  const soupUse = item.item.uses.find((use) => use.recipeId === 'recipe-fish-soup')
+  const recipe = getRecipe({ recipeId: soupUse?.recipeId ?? '', language: 'en' })
   expect(recipe.ok).toBe(true)
   if (!recipe.ok) {
     return

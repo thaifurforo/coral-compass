@@ -37,3 +37,6 @@ __pycache__/
 
 # Skills e configuração local de agentes
 .agents/
+
+# Extração local da wiki, fora do catálogo publicado
+.ingest/

@@ -23,7 +23,7 @@ test('startApp carrega o semente e devolve idioma, estado e versão', async () =
   }
 
   expect(result.language).toBe('pt-BR')
-  expect(result.catalogVersion).toBe('seed-0.1.1')
+  expect(result.catalogVersion).toBe('mvp-0.3.0')
   expect(result.personalState.language).toBe('pt-BR')
   expect(result.personalState.inventory).toEqual({})
   expect(result.persistenceError).toBeNull()
@@ -61,7 +61,7 @@ test('startApp restaura o estado pessoal gravado', async () => {
 
   expect(result.language).toBe('en')
   expect(result.personalState).toEqual(saved)
-  expect(result.catalogVersion).toBe('seed-0.1.1')
+  expect(result.catalogVersion).toBe('mvp-0.3.0')
   expect(result.persistenceError).toBeNull()
 })
 
@@ -101,7 +101,7 @@ test('quota estourada devolve erro e o catálogo permanece consultável', async 
   if (!result.ok) {
     return
   }
-  expect(result.catalogVersion).toBe('seed-0.1.1')
+  expect(result.catalogVersion).toBe('mvp-0.3.0')
   expect(result.language).toBe('pt-BR')
 })
 

@@ -47,7 +47,7 @@ test('CA-21: a doação do museu continua depois de reabrir', async () => {
 
   const sheet = getItem({ itemId: 'shrimp', language: 'en' })
   expect(sheet.ok && sheet.item.museum.donated).toBe(true)
-  expect(searchItems({ query: 'Shrimp', language: 'en' }).hits[0]?.museum).toEqual({
+  expect(searchItems({ query: 'Shrimp', language: 'en' }).hits.find((hit) => hit.id === 'shrimp')?.museum).toEqual({
     donated: true,
   })
 })
@@ -104,7 +104,7 @@ test('CA-29: marcar oferta no semente não marca museu do Shrimp', async () => {
   expect(turnip.ok && turnip.item.museum.donated).toBe(false)
   expect(shrimp.ok && shrimp.item.museum.donated).toBe(true)
   expect(shrimp.ok && shrimp.item.offerings).toEqual([])
-  expect(searchItems({ query: 'Turnip', language: 'en' }).hits[0]?.museum).toBeNull()
+  expect(searchItems({ query: 'Turnip', language: 'en' }).hits.find((hit) => hit.id === 'turnip')?.museum).toBeNull()
 })
 
 test('CA-33 e CA-34: a preferência aparece na busca e continua depois de reabrir', async () => {
@@ -119,7 +119,9 @@ test('CA-33 e CA-34: a preferência aparece na busca e continua depois de reabri
   )
   expect(sold.ok).toBe(true)
 
-  expect(searchItems({ query: 'Turnip', language: 'pt-BR' }).hits[0]?.preference).toBe('sell')
+  expect(searchItems({ query: 'Turnip', language: 'pt-BR' }).hits.find((hit) => hit.id === 'turnip')?.preference).toBe(
+    'sell',
+  )
 
   const reloaded = await startApp({
     catalogReader: createFileCatalogReader(seedRoot),
@@ -129,7 +131,9 @@ test('CA-33 e CA-34: a preferência aparece na busca e continua depois de reabri
 
   const sheet = getItem({ itemId: 'turnip', language: 'pt-BR' })
   expect(sheet.ok && sheet.item.preference).toBe('sell')
-  expect(searchItems({ query: 'Turnip', language: 'pt-BR' }).hits[0]?.preference).toBe('sell')
+  expect(searchItems({ query: 'Turnip', language: 'pt-BR' }).hits.find((hit) => hit.id === 'turnip')?.preference).toBe(
+    'sell',
+  )
 })
 
 test('desmarcar doação também sobrevive ao recarregar', async () => {

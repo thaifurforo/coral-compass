@@ -15,33 +15,33 @@ test('a carga do semente devolve itens e os 9 utensílios do catálogo', async (
     return
   }
 
-  expect(loaded.catalog.items.map((item) => item.id)).toEqual([
-    'turnip',
-    'cauliflower',
-    'shrimp',
-    'sake',
-    'fish-soup',
-  ])
+  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.3.0')
+  expect(loaded.catalog.items.map((item) => item.id)).toEqual(
+    expect.arrayContaining(['turnip', 'cauliflower', 'shrimp', 'sake', 'fish-soup']),
+  )
+  expect(loaded.catalog.items.length).toBeGreaterThan(5)
   expect(loaded.catalog.utensils).toHaveLength(9)
   expect(loaded.catalog.utensils.map((utensil) => utensil.id)).toContain('pot')
-  expect(loaded.catalog.recipes.map((recipe) => recipe.id)).toEqual(['recipe-fish-soup'])
-  expect(loaded.catalog.recipeIngredients).toHaveLength(3)
-  expect(loaded.catalog.ingredientGroups.map((group) => group.id)).toEqual(['any-fish', 'any-vegetable'])
-  expect(loaded.catalog.ingredientGroupMembers.map((member) => member.itemId)).toEqual([
-    'shrimp',
-    'turnip',
-    'cauliflower',
-  ])
-  expect(loaded.catalog.artisanUses).toEqual([])
-  expect(loaded.catalog.templeOfferings).toEqual([
-    { id: 'spring-sesajen', termId: 'spring-sesajen', altarTermId: 'crop-altar' },
-  ])
-  expect(loaded.catalog.offeringRequirements).toEqual([
-    {
-      offeringId: 'spring-sesajen',
-      itemId: 'turnip',
-      quantity: 1,
-      requiredQuality: null,
-    },
-  ])
+  expect(loaded.catalog.recipes.map((recipe) => recipe.id)).toContain('recipe-fish-soup')
+  expect(loaded.catalog.recipeIngredients.filter((entry) => entry.recipeId === 'recipe-fish-soup')).toHaveLength(3)
+  expect(loaded.catalog.ingredientGroups.map((group) => group.id)).toEqual(
+    expect.arrayContaining(['any-fish', 'any-vegetable']),
+  )
+  expect(loaded.catalog.ingredientGroupMembers.map((member) => member.itemId)).toEqual(
+    expect.arrayContaining(['shrimp', 'turnip', 'cauliflower']),
+  )
+  expect(loaded.catalog.artisanUses.length).toBeGreaterThan(0)
+  expect(loaded.catalog.templeOfferings).toEqual(
+    expect.arrayContaining([{ id: 'spring-sesajen', termId: 'spring-sesajen', altarTermId: 'crop-altar' }]),
+  )
+  expect(loaded.catalog.offeringRequirements).toEqual(
+    expect.arrayContaining([
+      {
+        offeringId: 'spring-sesajen',
+        itemId: 'turnip',
+        quantity: 1,
+        requiredQuality: null,
+      },
+    ]),
+  )
 })

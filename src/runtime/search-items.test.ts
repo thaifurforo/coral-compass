@@ -33,10 +33,11 @@ test('o semente encontra Turnip pelo nome em inglês', async () => {
   const result = searchItems({ query: 'Turnip', language: 'pt-BR' })
 
   expect(result.status).toBe('results')
-  expect(result.hits.map((hit) => hit.id)).toEqual(['turnip'])
-  expect(result.hits[0]?.displayName.text).toBe('Turnip')
-  expect(result.hits[0]?.displayName.ptBrConfirmed).toBe(false)
-  expect(result.hits[0]?.icon).toEqual({
+  expect(result.hits.map((hit) => hit.id)).toContain('turnip')
+  const turnip = result.hits.find((hit) => hit.id === 'turnip')
+  expect(turnip?.displayName.text).toBe('Nabo')
+  expect(turnip?.displayName.ptBrConfirmed).toBe(true)
+  expect(turnip?.icon).toEqual({
     status: 'informed',
     path: '/catalog/icons/turnip.png',
   })
@@ -47,16 +48,17 @@ test('o semente encontra Turnip por trecho, sem diferenciar maiúsculas', async 
 
   const result = searchItems({ query: 'turn', language: 'en' })
 
-  expect(result.hits.map((hit) => hit.id)).toEqual(['turnip'])
+  expect(result.hits.map((hit) => hit.id)).toContain('turnip')
 })
 
-test('nome em pt-BR ainda não confirmado no semente não encontra Turnip', async () => {
+test('o semente encontra Turnip pelo nome em pt-BR confirmado', async () => {
   await startSeed()
 
   const result = searchItems({ query: 'Nabo', language: 'pt-BR' })
 
-  expect(result.status).toBe('no-result')
-  expect(result.hits).toEqual([])
+  expect(result.status).toBe('results')
+  expect(result.hits.map((hit) => hit.id)).toContain('turnip')
+  expect(result.hits.find((hit) => hit.id === 'turnip')?.displayName.text).toBe('Nabo')
 })
 
 test('busca sem resultado não devolve outro item do semente', async () => {
@@ -95,8 +97,9 @@ test('a preferência gravada aparece no resultado da busca', async () => {
   })
 
   const result = searchItems({ query: 'Turnip', language: 'pt-BR' })
+  const turnip = result.hits.find((hit) => hit.id === 'turnip')
 
-  expect(result.hits[0]?.preference).toBe('sell')
+  expect(turnip?.preference).toBe('sell')
 })
 
 test('a marca de museu do semente aparece no item doável', async () => {
@@ -117,8 +120,9 @@ test('a marca de museu do semente aparece no item doável', async () => {
   })
 
   const result = searchItems({ query: 'Shrimp', language: 'en' })
+  const shrimp = result.hits.find((hit) => hit.id === 'shrimp')
 
-  expect(result.hits[0]?.museum).toEqual({ donated: true })
+  expect(shrimp?.museum).toEqual({ donated: true })
 })
 
 test('sem catálogo carregado a busca não inventa item', async () => {
