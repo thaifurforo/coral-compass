@@ -8,7 +8,6 @@ import type {
   RecipeIngredientView,
   ResolvedGameIcon,
 } from '../types/catalog.ts'
-import type { PlayerState } from '../types/player-state.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 
@@ -34,25 +33,10 @@ function iconForTerm(catalog: CatalogDocument, termId: string): ResolvedGameIcon
   return resolveGameIcon(termId, catalog.icons)
 }
 
-function stockOf(personalState: PlayerState | undefined, itemId: string): number {
-  return personalState?.inventory[itemId] ?? 0
-}
-
-function groupStock(
-  catalog: CatalogDocument,
-  groupId: string,
-  personalState: PlayerState | undefined,
-): number {
-  return catalog.ingredientGroupMembers
-    .filter((member) => member.groupId === groupId)
-    .reduce((sum, member) => sum + stockOf(personalState, member.itemId), 0)
-}
-
 function ingredientView(
   catalog: CatalogDocument,
   ingredient: RecipeIngredient,
   language: AppLanguage,
-  personalState: PlayerState | undefined,
 ): RecipeIngredientView {
   if (ingredient.groupId) {
     const group = catalog.ingredientGroups.find((entry) => entry.id === ingredient.groupId)
@@ -63,8 +47,6 @@ function ingredientView(
       displayName: displayForTerm(catalog, termId, language),
       icon: iconForTerm(catalog, termId),
       kind: 'group',
-      itemId: null,
-      ownedQuantity: groupStock(catalog, ingredient.groupId, personalState),
     }
   }
 
@@ -77,8 +59,6 @@ function ingredientView(
       displayName: displayForTerm(catalog, termId, language),
       icon: iconForTerm(catalog, termId),
       kind: 'item',
-      itemId: ingredient.itemId,
-      ownedQuantity: stockOf(personalState, ingredient.itemId),
     }
   }
 
@@ -89,8 +69,6 @@ function ingredientView(
     displayName: { text: alternative, language, ptBrConfirmed: language === 'en' },
     icon: { status: 'missing' },
     kind: 'alternative',
-    itemId: null,
-    ownedQuantity: 0,
   }
 }
 
@@ -98,7 +76,6 @@ export function getRecipe(input: {
   catalog: CatalogDocument
   recipeId: string
   language: AppLanguage
-  personalState?: PlayerState
 }): GetRecipeResult {
   const recipe = input.catalog.recipes.find((entry) => entry.id === input.recipeId)
   if (!recipe) {
@@ -108,7 +85,7 @@ export function getRecipe(input: {
   const ingredients = input.catalog.recipeIngredients
     .filter((entry) => entry.recipeId === recipe.id)
     .sort((left, right) => left.position - right.position)
-    .map((entry) => ingredientView(input.catalog, entry, input.language, input.personalState))
+    .map((entry) => ingredientView(input.catalog, entry, input.language))
 
   const utensil = recipe.utensilId
     ? input.catalog.utensils.find((entry) => entry.id === recipe.utensilId)
@@ -147,8 +124,6 @@ export function getRecipe(input: {
       icon: iconForTerm(input.catalog, recipe.termId),
       kind: recipe.kind,
       outputQuantity: recipe.outputQuantity,
-      outputItemId: recipe.outputItemId,
-      ownedQuantity: stockOf(input.personalState, recipe.outputItemId),
       ingredients,
       utensilName: utensil ? displayForTerm(input.catalog, utensil.termId, input.language) : null,
       utensilIcon: utensil ? iconForTerm(input.catalog, utensil.termId) : null,

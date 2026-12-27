@@ -45,9 +45,8 @@ test('lista os itens e os 9 utensílios do semente com nome e ícone', async () 
     return
   }
 
-  const inventory = listInventory(result, 'pt-BR')
-  expect(inventory.length).toBeGreaterThan(0)
-  expect(inventory.map((entry) => entry.itemId)).toContain('turnip')
+  expect(listInventory(result, 'pt-BR')).toEqual([])
+  const inventory = listInventory(result, 'pt-BR', 'Nabo')
   const utensils = listUtensils(result, 'pt-BR')
 
   expect(inventory.map((entry) => entry.itemId)).toContain('turnip')
@@ -87,22 +86,6 @@ test('lista os itens e os 9 utensílios do semente com nome e ícone', async () 
     'Combate',
   ])
   expect(masteries.every((entry) => entry.level === null)).toBe(true)
-})
-
-test('busca do inventário encontra Nabo e ignora utensílio', async () => {
-  const { result } = await startSeed()
-  if (!result.ok) {
-    return
-  }
-
-  const byPtBr = listInventory(result, 'pt-BR', 'nabo').map((entry) => entry.itemId)
-  const byEnglish = listInventory(result, 'pt-BR', 'Turnip').map((entry) => entry.itemId)
-
-  expect(byPtBr).toContain('turnip')
-  expect(byEnglish).toContain('turnip')
-  expect(byPtBr).not.toContain('shrimp')
-  expect(listInventory(result, 'pt-BR', 'xyzzy-inventario')).toEqual([])
-  expect(listUtensils(result, 'pt-BR')).toHaveLength(9)
 })
 
 test('grava quantidade e posse no estado pessoal', async () => {

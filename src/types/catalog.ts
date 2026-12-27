@@ -243,7 +243,6 @@ export type ItemSheet = {
   museum: ItemMuseum
   offerings: ItemOffering[]
   preference: ItemPreference | null
-  quantity: number
 }
 
 export type RecipeIngredientView = {
@@ -252,8 +251,6 @@ export type RecipeIngredientView = {
   displayName: DisplayName
   icon: ResolvedGameIcon
   kind: 'item' | 'group' | 'alternative'
-  itemId: string | null
-  ownedQuantity: number
 }
 
 export type RecipeSheet = {
@@ -262,8 +259,6 @@ export type RecipeSheet = {
   icon: ResolvedGameIcon
   kind: RecipeKind | string
   outputQuantity: number
-  outputItemId: string
-  ownedQuantity: number
   ingredients: RecipeIngredientView[]
   utensilName: DisplayName | null
   utensilIcon: ResolvedGameIcon | null

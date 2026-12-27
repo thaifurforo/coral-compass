@@ -48,7 +48,6 @@ export function getRecipe(input: { recipeId: string; language?: AppLanguage }): 
     catalog: session.catalog,
     recipeId: input.recipeId,
     language: input.language ?? session.language,
-    personalState: session.personalState,
   })
 }
 

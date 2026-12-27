@@ -10,8 +10,7 @@ import type {
   RecipeSearchResult,
   ResolvedGameIcon,
 } from '../types/catalog.ts'
-import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
-import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
+import type { PlayerState } from '../types/player-state.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 
@@ -26,8 +25,6 @@ export type RecipeNamedRef = {
   id: string
   displayName: DisplayName
   icon: ResolvedGameIcon
-  itemId: string | null
-  ownedQuantity: number
 }
 
 export type RecipeIngredientView = {
@@ -35,8 +32,6 @@ export type RecipeIngredientView = {
   quantity: number
   displayName: DisplayName
   icon: ResolvedGameIcon
-  itemId: string | null
-  ownedQuantity: number
   alternatives?: RecipeNamedRef[]
 }
 
@@ -63,8 +58,6 @@ export type RecipeSheet = {
   icon: ResolvedGameIcon
   kind: RecipeKind
   outputQuantity: number
-  outputItemId: string
-  ownedQuantity: number
   ingredients: RecipeIngredientView[]
   utensil: RecipeUtensilView | null
   machine: RecipeMachineView | null
@@ -165,15 +158,11 @@ function namedRef(
   id: string,
   termId: string,
   language: AppLanguage,
-  itemId: string | null,
-  ownedQuantity: number,
 ): RecipeNamedRef {
   return {
     id,
     displayName: displayForTerm(catalog, termId, language),
     icon: resolveGameIcon(termId, catalog.icons),
-    itemId,
-    ownedQuantity,
   }
 }
 
@@ -222,26 +211,6 @@ function stockOf(personalState: PlayerState, itemId: string): number {
   return personalState.inventory[itemId] ?? 0
 }
 
-function emptyStock(): PlayerState {
-  return {
-    schemaVersion: PERSONAL_SCHEMA_VERSION,
-    language: 'pt-BR',
-    day: null,
-    season: null,
-    year: null,
-    townRank: null,
-    greenhouseUnlocked: false,
-    oceanFarmUnlocked: false,
-    inventory: {},
-    ownedUtensils: [],
-    ownedMachines: [],
-    masteryLevels: emptyMasteryLevels(),
-    museumMarks: {},
-    offeringMarks: {},
-    preferences: {},
-  }
-}
-
 function groupStock(catalog: CatalogDocument, groupId: string, personalState: PlayerState): number {
   return catalog.ingredientGroupMembers
     .filter((member) => member.groupId === groupId)
@@ -275,29 +244,14 @@ function slotView(
   catalog: CatalogDocument,
   slot: IngredientSlot,
   language: AppLanguage,
-  personalState: PlayerState,
 ): RecipeIngredientView {
   if (slot.rows.length > 1 || slot.rows[0]?.alternativeKey) {
     const alternatives = slot.rows.map((row) => {
       if (row.groupId) {
-        return namedRef(
-          catalog,
-          row.groupId,
-          groupTermId(catalog, row.groupId),
-          language,
-          null,
-          groupStock(catalog, row.groupId, personalState),
-        )
+        return namedRef(catalog, row.groupId, groupTermId(catalog, row.groupId), language)
       }
       const itemId = row.itemId ?? ''
-      return namedRef(
-        catalog,
-        itemId,
-        itemTermId(catalog, itemId),
-        language,
-        itemId || null,
-        stockOf(personalState, itemId),
-      )
+      return namedRef(catalog, itemId, itemTermId(catalog, itemId), language)
     })
     return {
       kind: 'alternative',
@@ -307,48 +261,28 @@ function slotView(
         language,
       ),
       icon: alternatives[0]?.icon ?? { status: 'missing' },
-      itemId: null,
-      ownedQuantity: alternatives.reduce((sum, entry) => sum + entry.ownedQuantity, 0),
       alternatives,
     }
   }
 
   const row = slot.rows[0]
   if (row?.groupId) {
-    const named = namedRef(
-      catalog,
-      row.groupId,
-      groupTermId(catalog, row.groupId),
-      language,
-      null,
-      groupStock(catalog, row.groupId, personalState),
-    )
+    const named = namedRef(catalog, row.groupId, groupTermId(catalog, row.groupId), language)
     return {
       kind: 'group',
       quantity: slot.quantity,
       displayName: named.displayName,
       icon: named.icon,
-      itemId: null,
-      ownedQuantity: named.ownedQuantity,
     }
   }
 
   const itemId = row?.itemId ?? ''
-  const named = namedRef(
-    catalog,
-    itemId,
-    itemTermId(catalog, itemId),
-    language,
-    itemId || null,
-    stockOf(personalState, itemId),
-  )
+  const named = namedRef(catalog, itemId, itemTermId(catalog, itemId), language)
   return {
     kind: 'item',
     quantity: slot.quantity,
     displayName: named.displayName,
     icon: named.icon,
-    itemId: named.itemId,
-    ownedQuantity: named.ownedQuantity,
   }
 }
 
@@ -356,9 +290,8 @@ function missingFromSlot(
   catalog: CatalogDocument,
   slot: IngredientSlot,
   language: AppLanguage,
-  personalState: PlayerState,
 ): RecipeMissing {
-  const view = slotView(catalog, slot, language, personalState)
+  const view = slotView(catalog, slot, language)
   return {
     kind: 'ingredient',
     displayName: view.displayName,
@@ -451,7 +384,6 @@ export function getRecipe(input: {
   catalog: CatalogDocument
   recipeId: string
   language: AppLanguage
-  personalState?: PlayerState
 }): RecipeSheetResult {
   const recipe = input.catalog.recipes.find((entry) => entry.id === input.recipeId)
   if (!recipe) {
@@ -499,10 +431,8 @@ export function getRecipe(input: {
       icon: resolveGameIcon(recipe.termId, input.catalog.icons),
       kind,
       outputQuantity: recipe.outputQuantity,
-      outputItemId: recipe.outputItemId,
-      ownedQuantity: stockOf(input.personalState ?? emptyStock(), recipe.outputItemId),
       ingredients: slotsForRecipe(input.catalog, recipe.id).map((slot) =>
-        slotView(input.catalog, slot, input.language, input.personalState ?? emptyStock()),
+        slotView(input.catalog, slot, input.language),
       ),
       utensil,
       machine,
@@ -529,7 +459,7 @@ export function listRecipeReadiness(input: {
     const slots = slotsForRecipe(input.catalog, recipe.id)
     const missingIngredients = slots
       .filter((slot) => !slotFulfilled(input.catalog, slot, input.personalState))
-      .map((slot) => missingFromSlot(input.catalog, slot, input.language, input.personalState))
+      .map((slot) => missingFromSlot(input.catalog, slot, input.language))
 
     const kind = recipeKind(recipe)
     const utensilMissing =
