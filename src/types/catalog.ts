@@ -79,15 +79,19 @@ export type PlantingFact = {
   sourceId: string
 }
 
-export type RecipeKind = 'cooking' | 'crafting'
+export type RecipeKind = 'cooking' | 'crafting' | 'processing'
 
 export type CatalogRecipe = {
   id: string
   termId: string
   kind: RecipeKind | string
   utensilId: string | null
+  machineId?: string | null
+  processingTime?: string | null
+  processingTimeStatus?: string | null
   outputItemId: string
   outputQuantity: number
+  outputGroupId?: string | null
 }
 
 export type RecipeIngredient = {

@@ -69,7 +69,7 @@ test('exportar, limpar e importar restaura marcações, inventário e idioma', a
   }
   expect(afterClear.language).toBe('pt-BR')
   expect(afterClear.personalState.inventory).toEqual({})
-  expect(afterClear.catalogVersion).toBe('mvp-0.5.0')
+  expect(afterClear.catalogVersion).toBe('mvp-0.6.0')
 
   const imported = importPlayerState(exported.file.contents, { personalStorage: storage })
   expect(imported.ok).toBe(true)
@@ -89,7 +89,7 @@ test('exportar, limpar e importar restaura marcações, inventário e idioma', a
   }
   expect(restored.personalState).toEqual(savedState)
   expect(restored.language).toBe('en')
-  expect(restored.catalogVersion).toBe('mvp-0.5.0')
+  expect(restored.catalogVersion).toBe('mvp-0.6.0')
 })
 
 test('arquivo inválido não grava e mantém o estado atual', async () => {
@@ -138,7 +138,7 @@ test('limpar o estado pessoal volta o idioma a pt-BR e o catálogo permanece', a
   if (!started.ok) {
     return
   }
-  expect(started.catalogVersion).toBe('mvp-0.5.0')
+  expect(started.catalogVersion).toBe('mvp-0.6.0')
   expect(started.language).toBe('pt-BR')
   expect(started.personalState.museumMarks).toEqual({})
 })

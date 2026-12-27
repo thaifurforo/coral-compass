@@ -30,9 +30,10 @@ test('os fatos do semente apontam para coralisland.wiki', () => {
     const source = sources.get(sourceId)
     assert.equal(Boolean(source), true, `fonte ausente: ${sourceId}`)
     assert.equal(
-      source.url.startsWith('https://coralisland.wiki/'),
+      source.url.startsWith('https://coralisland.wiki/') ||
+        source.url.startsWith('https://coralisland.fandom.com/'),
       true,
-      `fonte ${sourceId} precisa vir de coralisland.wiki`,
+      `fonte ${sourceId} precisa vir de coralisland.wiki ou da conferência Fandom`,
     )
   }
 })
@@ -59,8 +60,8 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.5.0')
-  assert.equal(catalog.items.length, 1089)
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.6.0')
+  assert.equal(catalog.items.length, 1090)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
     const term = terms.get(id)
@@ -107,6 +108,51 @@ test('o catálogo publica receitas do menu Criação com rendimento, fonte e des
   assert.equal(byId.get('recipe-small-fish-bait')?.outputQuantity, 2)
   assert.equal(byId.get('recipe-aging-barrel')?.unlockLevel, 10)
   assert.equal(recipes.some((recipe) => recipe.outputItemId === 'yogurt-machine'), false)
+})
+
+test('o catálogo publica receitas de processamento com máquina, rendimento e fonte', () => {
+  const catalog = loadCatalog(catalogPath)
+  const recipes = catalog.recipes.filter((recipe) => recipe.kind === 'processing')
+  const machines = new Set((catalog.machines ?? []).map((machine) => machine.id))
+  const byId = new Map(recipes.map((recipe) => [recipe.id, recipe]))
+
+  assert.equal(recipes.length, 310)
+  assert.equal(catalog.artisanUses.length >= 228, true)
+  for (const recipe of recipes) {
+    assert.equal(Number.isInteger(recipe.outputQuantity) && recipe.outputQuantity > 0, true, recipe.id)
+    assert.equal(typeof recipe.machineId === 'string' && machines.has(recipe.machineId), true, recipe.id)
+    assert.equal(recipe.utensilId, null, recipe.id)
+  }
+
+  const furnace = byId.get('recipe-bronze-bar-furnace-bronze-ore')
+  assert.equal(furnace?.machineId, 'furnace')
+  assert.equal(furnace?.outputQuantity, 1)
+  assert.equal(furnace?.processingTime, '1h')
+
+  const mason = recipes.find(
+    (recipe) => recipe.machineId === 'mason-jar' && recipe.outputItemId === 'pickled-turnip',
+  )
+  assert.equal(Boolean(mason), true)
+  assert.equal(mason?.outputQuantity, 1)
+
+  const dehydrator = byId.get('recipe-arame-chips-dehydrator-arame')
+  assert.equal(dehydrator?.machineId, 'dehydrator')
+  assert.equal(dehydrator?.processingTime, '10h')
+
+  const hay = byId.get('recipe-hay-dehydrator-fiber')
+  assert.equal(hay?.outputItemId, 'hay')
+  assert.equal(hay?.processingTime, '2h')
+
+  const replication = recipes.filter((recipe) => recipe.machineId === 'slime-of-replication')
+  assert.equal(replication.length, 8)
+  assert.equal(
+    replication.every((recipe) =>
+      catalog.recipeIngredients.some((entry) => entry.recipeId === recipe.id && entry.groupId),
+    ),
+    true,
+  )
+  assert.equal(recipes.some((recipe) => recipe.machineId === 'yogurt-machine'), false)
+  assert.equal(recipes.some((recipe) => recipe.machineId === 'seed-maker'), false)
 })
 
 test('o semente confirma Turnip, utensílios e Fish soup pelo texto do jogo', () => {
