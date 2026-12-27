@@ -1,0 +1,78 @@
+# Project Tracking — Coral Compass
+
+## Ferramenta atual
+
+**Ferramenta:** `github`
+
+**Release:** `github-auto-release`
+
+**Repositório:** `thaifurforo/coral-compass`
+
+**Project:** `Coral Compass` — <https://github.com/users/thaifurforo/projects/4>
+
+**Referência de padrão:** [fom-oracle](https://github.com/thaifurforo/fom-oracle) e o quadro [Fields of Mistria Oracle](https://github.com/users/thaifurforo/projects/2)
+
+O tracking permanente do projeto fica no GitHub:
+
+- **GitHub Issues:** fonte de verdade para user stories e tasks técnicas.
+- **GitHub Project v2:** quadro operacional do Coral Compass.
+- **GitHub Milestones:** agrupamento temático de roadmap, sem número de versão.
+- **GitHub Releases:** histórico versionado e changelog do aplicativo.
+
+## Estrutura
+
+### Issues
+
+- Cada user story usa uma issue `US-XX`.
+- Cada task técnica usa uma issue `T-XX`.
+- Entrega fora do breakdown do MVP também usa issue própria, como a release `1.0.0`.
+- O pull request fecha a issue da entrega com `Closes`, `Fixes` ou `Resolves`.
+
+### Project
+
+O Project `Coral Compass` acompanha as issues do repositório. O campo `Linked pull requests` mostra o vínculo entre issue e pull request.
+
+### Milestones de roadmap
+
+- MVP
+
+A milestone organiza o recorte de produto. Ela não representa número de versão.
+
+## Versionamento e releases
+
+Releases automáticas nascem do merge de pull request em `main`.
+
+- As labels `release:patch`, `release:minor` e `release:major` registram o impacto.
+- O prefixo da branch define o impacto esperado. Divergência bloqueia o merge.
+- Todo pull request para `main` fecha pelo menos uma issue.
+- A próxima versão sai da maior GitHub Release SemVer publicada. Sem release, a base é `v0.0.0`.
+- O cálculo segue SemVer: patch incrementa patch; minor incrementa minor e zera patch; major incrementa major e zera minor e patch.
+- A release `v1.0.0` é a primeira versão estável do Coral Compass.
+
+### Classificação do impacto
+
+- `release:patch`: correção, hotfix, documentação, refatoração e chore.
+- `release:minor`: capacidade funcional compatível em branch `feature`.
+- `release:major`: branch `release`, breaking change, ou fechamento incompatível de contrato.
+
+## Automação de release
+
+O caminho suportado para publicar release é o workflow automático depois do merge em `main`.
+
+- [`pr-gate.yml`](../.github/workflows/pr-gate.yml) valida o pull request antes do merge.
+- [`auto-release.yml`](../.github/workflows/auto-release.yml) publica a GitHub Release quando o pull request entra em `main`.
+- Release não nasce de workflow manual, fechamento de milestone ou fechamento avulso de issue.
+- Para bloquear merge, o ruleset de `main` exige os checks `Sensores do pull request` e `Validar rastreio do pull request`.
+
+## Labels
+
+- Tipo de branch: `feature`, `fix`, `hotfix`, `chore`, `refactor`, `docs`, `release`
+- Impacto: `release:patch`, `release:minor`, `release:major`
+- Rastreio: `user-story`, `task`, `tech-solution`, `prd`, `rf-01` a `rf-14`
+- Changelog: `bug`, `documentation`, `tests`, `infra`, `changelog`, `breaking-change`, `ignore-for-release`
+
+## Fontes ativas
+
+- Progresso: GitHub Issues + Project v2.
+- Roadmap: GitHub Milestones temáticas.
+- Changelog versionado: GitHub Releases.

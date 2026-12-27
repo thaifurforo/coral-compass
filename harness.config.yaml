@@ -14,7 +14,13 @@ project_tracking:
     project_url: https://github.com/users/thaifurforo/projects/4
 
 release_management:
-  strategy: none
+  strategy: github-auto-release
+  repository: thaifurforo/coral-compass
+  version_source: pr-label
+  labels:
+    patch: release:patch
+    minor: release:minor
+    major: release:major
 
 hierarchy:
   level1: epic

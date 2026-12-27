@@ -14,6 +14,8 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 - Tasks: [.catalog/mvp/mvp.md](.catalog/mvp/mvp.md)
 - Pós-MVP: [.catalog/post-mvp.md](.catalog/post-mvp.md)
 - CI/CD: [.catalog/cicd.md](.catalog/cicd.md)
+- Convenções: [.catalog/conventions.md](.catalog/conventions.md)
+- Tracking: [.catalog/project-tracking.md](.catalog/project-tracking.md)
 - Issues: [thaifurforo/coral-compass](https://github.com/thaifurforo/coral-compass/issues)
 - Milestone: [MVP](https://github.com/thaifurforo/coral-compass/milestone/1)
 - Quadro: [Coral Compass](https://github.com/users/thaifurforo/projects/4)
@@ -22,7 +24,7 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 
 A revisão da arquitetura para o ícone do jogo, a interface e as tasks foram aprovadas. A etapa atual do harness é `harness-implementation`. Cada task de implementação usa branch e pull request próprios. A primeira leva aprovada é T-01 e T-02. A US-07 amplia o MVP com itens de consulta e crafting, receitas do menu Criação, processamento em máquina, máquinas possuídas e nível de Domínio.
 
-O aplicativo será publicado no GitHub Pages em `https://thaifurforo.github.io/coral-compass/`. Cada pull request roda o CI de [.catalog/cicd.md](.catalog/cicd.md). O Pages de produção só atualiza depois do merge em `main`. O ambiente de teste fica em `https://thaifurforo.github.io/coral-compass/preview/` e publica à mão o pull request escolhido.
+Cada pull request fecha uma issue, usa branch `{tipo}/{numero}-{slug}` e, quando aponta para `main`, leva exatamente uma label `release:*` coerente com o prefixo. O merge em `main` publica o GitHub Pages de produção e a GitHub Release. A primeira versão formal é a estável `1.0.0`. O ambiente de teste fica em `https://thaifurforo.github.io/coral-compass/preview/` e publica à mão o pull request escolhido. O pipeline está em [.catalog/cicd.md](.catalog/cicd.md).
 
 ## Camadas
 

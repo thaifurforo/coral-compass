@@ -9,7 +9,7 @@
     "lint": "eslint . && node scripts/check-layer-lint.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
-    "test": "vitest run && node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs",
+    "test": "vitest run && node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs scripts/release-automation.test.mjs",
     "check:dist": "node scripts/check-dist.mjs",
     "assemble:pages": "node scripts/assemble-pages.mjs"
   },
