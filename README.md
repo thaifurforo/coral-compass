@@ -22,6 +22,20 @@ O lint bloqueia import fora da ordem Types → Config → Repository → Service
 
 `npm run dev` serve o aplicativo em `/`. `npm run build` e `npm run preview` usam a base `/coral-compass/` do GitHub Pages. No preview, abra `http://localhost:4173/coral-compass/`.
 
+### Testes e2e no navegador
+
+Na primeira vez, instale o Chromium do Playwright:
+
+```bash
+npx playwright install chromium
+```
+
+A suíte sobe o `vite preview` com base `/coral-compass/` e roda contra o build de produção:
+
+```bash
+npm run test:e2e
+```
+
 ## Repositório
 
 O repositório público é [thaifurforo/coral-compass](https://github.com/thaifurforo/coral-compass). Não versionar progresso pessoal do jogo, saves, tokens nem arquivos `.env`.

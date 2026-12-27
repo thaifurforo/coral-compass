@@ -9,15 +9,18 @@
     "lint": "eslint . && node scripts/check-layer-lint.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
-    "test": "vitest run && node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs scripts/release-automation.test.mjs",
+    "test": "vitest run && node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs scripts/release-automation.test.mjs && npm run test:e2e",
+    "test:unit": "vitest run && node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs scripts/release-automation.test.mjs",
     "check:dist": "node scripts/check-dist.mjs",
-    "assemble:pages": "node scripts/assemble-pages.mjs"
+    "assemble:pages": "node scripts/assemble-pages.mjs",
+    "test:e2e": "playwright install chromium && playwright test"
   },
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.58.2",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
