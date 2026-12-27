@@ -345,6 +345,26 @@ export type ItemSearchResult = {
   hits: ItemSearchHit[]
 }
 
+export type ItemListSort =
+  | 'name-asc'
+  | 'name-desc'
+  | 'quantity-asc'
+  | 'quantity-desc'
+  | 'sell-value-asc'
+  | 'sell-value-desc'
+
+/** `all` e `no-type` são sentinela do filtro; demais valores são id de tipo publicado. */
+export type ItemTypeFilterId = 'all' | 'no-type' | string
+
+/** `all` e `no-group` são sentinela do filtro; demais valores são id de grupo publicado. */
+export type IngredientGroupFilterId = 'all' | 'no-group' | string
+
+export type ItemListControls = {
+  typeFilter: ItemTypeFilterId
+  groupFilter: IngredientGroupFilterId
+  sort: ItemListSort
+}
+
 export type CatalogLoadError = {
   message: string
   items: []

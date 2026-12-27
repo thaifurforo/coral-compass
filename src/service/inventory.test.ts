@@ -186,7 +186,7 @@ test('campo vazio no inventário lista só o estoque', () => {
     listInventory(catalog, emptyState({ inventory: { turnip: 1, shrimp: 2 } }), 'pt-BR', '').map(
       (entry) => entry.itemId,
     ),
-  ).toEqual(['turnip', 'shrimp'])
+  ).toEqual(['shrimp', 'turnip'])
 })
 
 test('filtra o inventário pelo nome em inglês a partir da primeira letra, sem diferenciar maiúsculas', () => {

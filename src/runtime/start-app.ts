@@ -11,6 +11,7 @@ import {
   resolveTermDisplayName,
   setLanguage,
 } from './language.ts'
+import { resetItemListControls } from './item-list-controls.ts'
 import {
   clearPlayerState,
   emptyPersonalState,
@@ -66,6 +67,8 @@ export async function startApp(options: StartAppOptions = {}): Promise<StartAppR
     clearCalendarSession()
     return loaded
   }
+
+  resetItemListControls()
 
   const restored = resolvePersonalStateRepository(options).read()
   const personalState = restored.ok && restored.document ? restored.document : emptyPersonalState()

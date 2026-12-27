@@ -3,11 +3,20 @@ import type {
   CatalogDocument,
   DisplayName,
   GameTerm,
+  ItemListControls,
   ResolvedGameIcon,
 } from '../types/catalog.ts'
 import type { PlayerState } from '../types/player-state.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
+import {
+  applyDisplayNameCollisions,
+  buildItemListIndexes,
+  matchesIngredientGroupFilter,
+  matchesItemTypeFilter,
+  resolveListControls,
+  sortItemListRows,
+} from './item-list.ts'
 
 export const INVALID_QUANTITY_MESSAGE =
   'A quantidade precisa ser um inteiro maior ou igual a zero.'
@@ -101,65 +110,64 @@ export function isInventoryQuantity(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0
 }
 
-function withCollisionName(
-  entry: InventoryListEntry,
-  nameEn: string,
-  collisions: Set<string>,
-): InventoryListEntry {
-  if (!collisions.has(entry.displayName.text) || entry.displayName.text === nameEn) {
-    return entry
-  }
-  return {
-    ...entry,
-    displayName: {
-      ...entry.displayName,
-      text: `${entry.displayName.text} (${nameEn})`,
-    },
-  }
-}
-
 export function listInventory(
   catalog: CatalogDocument,
   playerState: PlayerState,
   language: AppLanguage,
   query = '',
+  listControls?: ItemListControls,
 ): InventoryListEntry[] {
   const normalized = normalizeName(query)
-  const listed = catalog.items.flatMap((item) => {
+  const controls = resolveListControls(listControls)
+  const indexes = buildItemListIndexes(catalog)
+  const listed: Array<InventoryListEntry & { nameEn: string }> = []
+
+  for (const item of catalog.items) {
     const quantity = playerState.inventory[item.id] ?? 0
     if (quantity <= 0) {
-      return []
+      continue
     }
     const term = termById(catalog, item.termId)
     if (!term) {
-      return []
+      continue
     }
     if (normalized.length > 0 && !matchesInventoryQuery(term, normalized)) {
-      return []
+      continue
     }
-    return [
-      {
-        itemId: item.id,
-        displayName: displayForTerm(catalog, item.termId, language),
-        icon: resolveGameIcon(item.termId, catalog.icons),
-        quantity,
-        nameEn: term.nameEn,
-      },
-    ]
-  })
-
-  const nameCounts = new Map<string, number>()
-  for (const entry of listed) {
-    nameCounts.set(entry.displayName.text, (nameCounts.get(entry.displayName.text) ?? 0) + 1)
+    if (!matchesItemTypeFilter(item.id, controls.typeFilter, indexes)) {
+      continue
+    }
+    if (!matchesIngredientGroupFilter(item.id, controls.groupFilter, indexes)) {
+      continue
+    }
+    listed.push({
+      itemId: item.id,
+      displayName: displayForTerm(catalog, item.termId, language),
+      icon: resolveGameIcon(item.termId, catalog.icons),
+      quantity,
+      nameEn: term.nameEn,
+    })
   }
-  const collisions = new Set(
-    [...nameCounts.entries()].filter(([, count]) => count > 1).map(([name]) => name),
-  )
 
-  return listed.map((entry) => {
-    const { nameEn, ...rest } = entry
-    return withCollisionName(rest, nameEn, collisions)
-  })
+  const entries: InventoryListEntry[] = listed.map((entry) => ({
+    itemId: entry.itemId,
+    displayName: entry.displayName,
+    icon: entry.icon,
+    quantity: entry.quantity,
+  }))
+  const nameEns = listed.map((entry) => entry.nameEn)
+  applyDisplayNameCollisions(entries, nameEns)
+
+  return sortItemListRows(
+    entries.map((entry) => ({
+      itemId: entry.itemId,
+      displayName: entry.displayName,
+      quantity: entry.quantity,
+      entry,
+    })),
+    controls.sort,
+    catalog,
+  ).map((row) => row.entry)
 }
 
 export function listUtensils(
