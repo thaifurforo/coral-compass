@@ -6,6 +6,12 @@
 - Tipos: `feat`, `fix`, `chore`, `test`, `docs`, `refactor`.
 - Commits devem mapear para a issue da entrega.
 
+## Issues
+
+Toda issue nova nasce no Project [Coral Compass](https://github.com/users/thaifurforo/projects/4) e com um milestone temático listado em [project-tracking.md](project-tracking.md).
+
+O pull request fecha a issue. O pull request não entra no Project e não recebe milestone.
+
 ## Branches
 
 O repositório usa GitHub Flow tipado. A branch de produção é `main`. Não há `develop`.
@@ -31,7 +37,7 @@ Pull request para `main` também leva exatamente uma label de impacto, coerente 
 - `fix/*`, `hotfix/*`, `chore/*`, `refactor/*` e `docs/*` sem `breaking-change` → `release:patch`
 - `release/*` ou qualquer branch com `breaking-change` → `release:major`
 
-O gate [`.github/workflows/pr-gate.yml`](../.github/workflows/pr-gate.yml) bloqueia o merge quando essas regras falham.
+O gate [`.github/workflows/pr-gate.yml`](../.github/workflows/pr-gate.yml) bloqueia o merge quando essas regras falham. O mesmo gate recusa issue fechada sem milestone. A presença da issue no Project `Coral Compass` é conferida pelo orquestrador, porque o token do gate não lê o Project privado.
 
 O workflow automático de implementação segue este GitHub Flow, o fechamento da issue, as labels de impacto e a release automática depois do merge em `main`. O detalhe está em [workflow-automatico.md](workflow-automatico.md).
 

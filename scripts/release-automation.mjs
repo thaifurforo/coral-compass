@@ -132,6 +132,32 @@ export function isStableRelease(version) {
   return convertToReleaseVersion(version).major >= 1
 }
 
+export function getIssueMilestoneTitle(issue) {
+  const milestone = issue?.milestone
+  if (typeof milestone === 'string') {
+    const title = milestone.trim()
+    return title.length > 0 ? title : null
+  }
+
+  const title = milestone?.title
+  if (typeof title !== 'string') {
+    return null
+  }
+
+  const trimmed = title.trim()
+  return trimmed.length > 0 ? trimmed : null
+}
+
+export function assertClosingIssuesHaveMilestone({ issues = [] } = {}) {
+  const missing = issues.filter((issue) => getIssueMilestoneTitle(issue) === null)
+  if (missing.length === 0) {
+    return
+  }
+
+  const formatted = missing.map((issue) => `#${issue.number}`).join(', ')
+  throw new Error(`A issue fechada precisa ter milestone: ${formatted}`)
+}
+
 function getTypeLabels(labelNames) {
   return labelNames.filter((name) => BRANCH_TYPES.includes(name))
 }
@@ -245,20 +271,27 @@ function getPullRequestFromGitHub(repository, pullRequestNumber) {
   ])
 }
 
-function issueExistsInRepository(repository, issueNumber) {
+function getIssueFromGitHub(repository, issueNumber) {
   const issue = runGh(['api', `repos/${repository}/issues/${issueNumber}`], { allowFailure: true })
-  return issue !== null && issue.pull_request === undefined
+  if (issue === null || issue.pull_request !== undefined) {
+    return null
+  }
+  return issue
 }
 
-function getExistingIssueNumbers(repository, issueNumbers) {
-  return issueNumbers.filter((issueNumber) => issueExistsInRepository(repository, issueNumber))
+function getClosingIssuesFromGitHub(repository, issueNumbers) {
+  return issueNumbers
+    .map((issueNumber) => getIssueFromGitHub(repository, issueNumber))
+    .filter((issue) => issue !== null)
 }
 
 function validatePullRequestOnGitHub(repository, pullRequestNumber) {
   const pullRequest = getPullRequestFromGitHub(repository, pullRequestNumber)
   const issueNumbers = getClosingIssueNumbers(pullRequest.body ?? '')
-  const existingIssueNumbers = getExistingIssueNumbers(repository, issueNumbers)
+  const closingIssues = getClosingIssuesFromGitHub(repository, issueNumbers)
+  const existingIssueNumbers = closingIssues.map((issue) => issue.number)
   const result = assertPullRequest({ pullRequest, existingIssueNumbers })
+  assertClosingIssuesHaveMilestone({ issues: closingIssues })
   const issues = result.issueNumbers.map((number) => `#${number}`).join(', ')
   const impact = result.impactLabel ? ` e impacto ${result.impactLabel}` : ''
   console.log(`Pull request #${pullRequestNumber} vinculado a ${issues}${impact}.`)
