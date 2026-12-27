@@ -134,6 +134,8 @@ const catalog: CatalogDocument = {
   recipeIngredients: [],
   ingredientGroups: [],
   ingredientGroupMembers: [],
+  itemTypes: [],
+  itemTypeMembers: [],
   artisanUses: [],
   templeOfferings: [],
   offeringRequirements: [],

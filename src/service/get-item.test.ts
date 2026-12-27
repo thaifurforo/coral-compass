@@ -249,6 +249,8 @@ function catalogFixture(overrides?: Partial<CatalogDocument>): CatalogDocument {
       { groupId: 'any-vegetable', itemId: 'turnip' },
       { groupId: 'any-vegetable', itemId: 'cauliflower' },
     ] satisfies IngredientGroupMember[],
+    itemTypes: [],
+    itemTypeMembers: [],
     artisanUses: [],
     templeOfferings: [
       { id: 'spring-sesajen', termId: 'spring-sesajen', altarTermId: 'crop-altar' },

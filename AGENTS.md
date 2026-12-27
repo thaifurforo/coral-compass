@@ -71,3 +71,25 @@ Segredo de verdade fica fora do git. Se um exemplo de ambiente for necessário, 
 Não publicar caminho local da máquina.
 
 O progresso do jogador fica no navegador e no arquivo de exportação local. Esse arquivo não entra no repositório.
+
+## Scrape da wiki oficial
+
+Leitura ao vivo de `coralisland.wiki` usa o Chrome real da máquina, com sessão já aberta. Fetch direto, Playwright com `launch()` e outro cliente HTTP sem essa sessão caem no Cloudflare e recebem 403.
+
+Só use esse fluxo quando a tarefa precisar ler a wiki. Ingestão a partir de `.ingest/`, teste, build e o aplicativo em tempo de uso não abrem o Chrome e não consultam a wiki.
+
+1. Inicie o Chrome real com porta de depuração e um perfil dedicado, fora do repositório e fora do perfil do dia a dia. No Windows, use o caminho completo do `chrome.exe` se ele não estiver no PATH:
+
+```text
+chrome.exe --remote-debugging-port=9222 --user-data-dir="<perfil-dedicado>"
+```
+
+2. Nessa janela, abra `https://coralisland.wiki`, passe pela verificação do Cloudflare e confirme que a página carregou.
+
+3. Conecte o Playwright com `chromium.connectOverCDP` em `http://127.0.0.1:9222`. Reuse o contexto e a aba já abertos. Não chame `launch()`.
+
+4. Leia a wiki a partir dessa aba, pela API `/w/api.php`. A API oficial não fica em `/api.php`.
+
+5. Grave o resultado em `.ingest/`. A ingestão seguinte lê esses arquivos locais.
+
+O script `scripts/fetch-item-type-scrape.mjs` segue esse fluxo. `scripts/ingest-item-types.mjs` só lê o scrape local. A conferência na Fandom pode usar fetch comum.
