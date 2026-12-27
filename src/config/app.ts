@@ -10,7 +10,9 @@ export const PUBLIC_BASE_URL = import.meta.env.BASE_URL
 
 export const CATALOG_PUBLIC_BASE = `${PUBLIC_BASE_URL}catalog`
 
-export const PERSONAL_SCHEMA_VERSION = 1
+export const PERSONAL_SCHEMA_VERSION = 2
+
+export const PERSONAL_SCHEMA_VERSION_1 = 1
 
 export const PERSONAL_EXPORT_FILE_NAME = 'coral-compass-export.json'
 

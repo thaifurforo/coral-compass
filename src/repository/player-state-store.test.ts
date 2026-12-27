@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { PERSONAL_SCHEMA_VERSION, PERSONAL_STORAGE_KEY } from '../config/app.ts'
-import type { PlayerState } from '../types/player-state.ts'
+import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { createMemoryPersonalStorage, createQuotaExceededStorage } from './memory-storage.ts'
 import { createPersonalStateRepository } from './player-state-store.ts'
 
@@ -15,6 +15,8 @@ const savedState: PlayerState = {
   oceanFarmUnlocked: true,
   inventory: { turnip: 4 },
   ownedUtensils: ['pot'],
+  ownedMachines: [],
+  masteryLevels: emptyMasteryLevels(),
   museumMarks: { turnip: true },
   offeringMarks: { 'spring-offering': true },
   preferences: { turnip: 'keep' },
@@ -42,6 +44,38 @@ test('sem estado salvo devolve documento nulo', () => {
   const restored = repository.read()
 
   expect(restored).toEqual({ ok: true, document: null })
+})
+
+test('estado do schema 1 gravado no navegador é lido com máquinas vazias e Domínio não informado', () => {
+  const schema1 = {
+    schemaVersion: 1,
+    language: savedState.language,
+    day: savedState.day,
+    season: savedState.season,
+    year: savedState.year,
+    townRank: savedState.townRank,
+    greenhouseUnlocked: savedState.greenhouseUnlocked,
+    oceanFarmUnlocked: savedState.oceanFarmUnlocked,
+    inventory: savedState.inventory,
+    ownedUtensils: savedState.ownedUtensils,
+    museumMarks: savedState.museumMarks,
+    offeringMarks: savedState.offeringMarks,
+    preferences: savedState.preferences,
+  }
+  const storage = createMemoryPersonalStorage({
+    [PERSONAL_STORAGE_KEY]: JSON.stringify(schema1),
+  })
+  const restored = createPersonalStateRepository(storage).read()
+
+  expect(restored.ok).toBe(true)
+  if (!restored.ok) {
+    return
+  }
+  expect(restored.document?.schemaVersion).toBe(PERSONAL_SCHEMA_VERSION)
+  expect(restored.document?.inventory).toEqual({ turnip: 4 })
+  expect(restored.document?.ownedUtensils).toEqual(['pot'])
+  expect(restored.document?.ownedMachines).toEqual([])
+  expect(restored.document?.masteryLevels).toEqual(emptyMasteryLevels())
 })
 
 test('quota estourada devolve erro explícito e preserva o documento anterior', () => {

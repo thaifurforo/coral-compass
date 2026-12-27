@@ -334,7 +334,7 @@ export function App() {
           />
         ) : tab === 'receitas' ? (
           <RecipesScreen
-            key={`${language}:${JSON.stringify(started.personalState.inventory)}:${started.personalState.ownedUtensils.join(',')}`}
+            key={`${language}:${JSON.stringify(started.personalState.inventory)}:${started.personalState.ownedUtensils.join(',')}:${started.personalState.ownedMachines.join(',')}:${JSON.stringify(started.personalState.masteryLevels)}`}
             language={language}
           />
         ) : tab === 'inventario' ? (

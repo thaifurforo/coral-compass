@@ -6,7 +6,7 @@ import { expect, test } from 'vitest'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
-import type { PlayerState } from '../types/player-state.ts'
+import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { persistPersonalState, startApp } from './start-app.ts'
 import { searchItems } from './search-items.ts'
 
@@ -91,6 +91,8 @@ test('a preferência gravada aparece no resultado da busca', async () => {
     oceanFarmUnlocked: false,
     inventory: {},
     ownedUtensils: [],
+    ownedMachines: [],
+    masteryLevels: emptyMasteryLevels(),
     museumMarks: {},
     offeringMarks: {},
     preferences: { turnip: 'sell' },
@@ -114,6 +116,8 @@ test('a marca de museu do semente aparece no item doável', async () => {
     oceanFarmUnlocked: false,
     inventory: {},
     ownedUtensils: [],
+    ownedMachines: [],
+    masteryLevels: emptyMasteryLevels(),
     museumMarks: { shrimp: true },
     offeringMarks: {},
     preferences: {},

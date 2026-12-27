@@ -112,6 +112,8 @@ function catalogFixture(overrides?: Partial<CatalogDocument>): CatalogDocument {
       item('relic', { sellable: false, hasQuality: false }),
     ],
     utensils: [{ id: 'pot', termId: 'pot' }],
+    machines: [],
+    masteries: [],
     icons: [
       icon('turnip'),
       icon('cauliflower'),

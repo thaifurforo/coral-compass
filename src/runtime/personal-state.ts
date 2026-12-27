@@ -1,4 +1,5 @@
 import { DEFAULT_LANGUAGE, PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
+import { emptyMasteryLevels } from '../types/player-state.ts'
 import { createPersonalExportFile } from '../repository/personal-export-file.ts'
 import { createBrowserPersonalStateRepository, createPersonalStateRepository } from '../repository/player-state-store.ts'
 import {
@@ -32,6 +33,8 @@ export function emptyPersonalState(): PlayerState {
     oceanFarmUnlocked: false,
     inventory: {},
     ownedUtensils: [],
+    ownedMachines: [],
+    masteryLevels: emptyMasteryLevels(),
     museumMarks: {},
     offeringMarks: {},
     preferences: {},

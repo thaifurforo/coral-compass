@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { CatalogDocument } from '../types/catalog.ts'
-import type { PlayerState } from '../types/player-state.ts'
+import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { applyCalendar, validateCalendarInput } from './calendar.ts'
 
 const catalog: CatalogDocument = {
@@ -19,6 +19,8 @@ const catalog: CatalogDocument = {
   icons: [],
   items: [],
   utensils: [],
+  machines: [],
+  masteries: [],
   itemPrices: [],
   recipes: [],
   recipeIngredients: [],
@@ -53,6 +55,8 @@ const emptyState: PlayerState = {
   oceanFarmUnlocked: false,
   inventory: {},
   ownedUtensils: [],
+  ownedMachines: [],
+  masteryLevels: emptyMasteryLevels(),
   museumMarks: {},
   offeringMarks: {},
   preferences: {},

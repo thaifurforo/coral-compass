@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { CatalogDocument, CatalogItem, GameIcon, GameTerm } from '../types/catalog.ts'
-import type { PlayerState } from '../types/player-state.ts'
+import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { searchItems } from './search-items.ts'
 
 const turnipTerm: GameTerm = {
@@ -89,6 +89,8 @@ function catalogFixture(overrides?: Partial<CatalogDocument>): CatalogDocument {
     terms: [turnipTerm, cauliflowerTerm, shrimpTerm, potTerm],
     items: [turnipItem, cauliflowerItem, shrimpItem],
     utensils: [],
+    machines: [],
+    masteries: [],
     icons,
     itemPrices: [],
     plantingFacts: [],
@@ -115,6 +117,8 @@ function emptyPersonalState(): PlayerState {
     oceanFarmUnlocked: false,
     inventory: {},
     ownedUtensils: [],
+    ownedMachines: [],
+    masteryLevels: emptyMasteryLevels(),
     museumMarks: {},
     offeringMarks: {},
     preferences: {},

@@ -10,7 +10,7 @@ import type {
   GameIcon,
   GameTerm,
 } from '../types/catalog.ts'
-import type { PlayerState } from '../types/player-state.ts'
+import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { getRecipe, listRecipeReadiness, searchRecipes } from './recipes.ts'
 
 function term(
@@ -253,6 +253,8 @@ const catalog: CatalogDocument = {
   terms,
   items,
   utensils,
+  machines: [],
+  masteries: [],
   icons: terms.map((entry) => icon(entry.id)),
   itemPrices: [],
   plantingFacts: [],
@@ -277,6 +279,8 @@ function emptyState(overrides: Partial<PlayerState> = {}): PlayerState {
     oceanFarmUnlocked: false,
     inventory: {},
     ownedUtensils: [],
+    ownedMachines: [],
+    masteryLevels: emptyMasteryLevels(),
     museumMarks: {},
     offeringMarks: {},
     preferences: {},

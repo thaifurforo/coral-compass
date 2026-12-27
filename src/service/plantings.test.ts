@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { CatalogDocument } from '../types/catalog.ts'
-import type { PlayerState } from '../types/player-state.ts'
+import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { listPlantings } from './plantings.ts'
 
 const catalog: CatalogDocument = {
@@ -62,6 +62,8 @@ const catalog: CatalogDocument = {
     { id: 'cauliflower', termId: 'cauliflower', sellable: true, hasQuality: true, museumDonatable: false },
   ],
   utensils: [],
+  machines: [],
+  masteries: [],
   itemPrices: [
     { itemId: 'turnip', quality: 'basic', amount: 40, amountStatus: 'informed', sourceId: 'wiki-turnip' },
     { itemId: 'turnip', quality: 'bronze', amount: 46, amountStatus: 'informed', sourceId: 'wiki-turnip' },
@@ -149,6 +151,8 @@ function state(overrides: Partial<PlayerState> = {}): PlayerState {
     oceanFarmUnlocked: false,
     inventory: {},
     ownedUtensils: [],
+    ownedMachines: [],
+    masteryLevels: emptyMasteryLevels(),
     museumMarks: {},
     offeringMarks: {},
     preferences: {},

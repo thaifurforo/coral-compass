@@ -1,9 +1,15 @@
 import {
   applyInventoryQuantity,
+  applyMachineOwned,
+  applyMasteryLevel,
   applyUtensilOwned,
   listInventory as listInventoryFromCatalog,
+  listMachines as listMachinesFromCatalog,
+  listMasteries as listMasteriesFromCatalog,
   listUtensils as listUtensilsFromCatalog,
   type InventoryListEntry,
+  type MachineListEntry,
+  type MasteryListEntry,
   type UtensilListEntry,
 } from '../service/inventory.ts'
 import type { AppLanguage } from '../types/catalog.ts'
@@ -11,7 +17,7 @@ import type { PersonalStateError } from '../types/player-state.ts'
 import { persistPersonalState, type PersonalStateRuntimeOptions } from './personal-state.ts'
 import type { StartedApp } from './start-app.ts'
 
-export type { InventoryListEntry, UtensilListEntry }
+export type { InventoryListEntry, MachineListEntry, MasteryListEntry, UtensilListEntry }
 
 export type InventoryRuntimeOptions = PersonalStateRuntimeOptions & {
   started: StartedApp
@@ -31,6 +37,14 @@ export function listInventory(started: StartedApp, language: AppLanguage): Inven
 
 export function listUtensils(started: StartedApp, language: AppLanguage): UtensilListEntry[] {
   return listUtensilsFromCatalog(started.catalog, started.personalState, language)
+}
+
+export function listMachines(started: StartedApp, language: AppLanguage): MachineListEntry[] {
+  return listMachinesFromCatalog(started.catalog, started.personalState, language)
+}
+
+export function listMasteries(started: StartedApp, language: AppLanguage): MasteryListEntry[] {
+  return listMasteriesFromCatalog(started.catalog, started.personalState, language)
 }
 
 function persistStartedState(
@@ -78,6 +92,40 @@ export function setUtensilOwned(
     options.started.personalState,
     input.utensilId,
     input.owned,
+  )
+  if (!applied.ok) {
+    return applied
+  }
+
+  return persistStartedState(options.started, applied.state, options)
+}
+
+export function setMachineOwned(
+  input: { machineId: string; owned: boolean },
+  options: InventoryRuntimeOptions,
+): InventoryWriteResult {
+  const applied = applyMachineOwned(
+    options.started.catalog,
+    options.started.personalState,
+    input.machineId,
+    input.owned,
+  )
+  if (!applied.ok) {
+    return applied
+  }
+
+  return persistStartedState(options.started, applied.state, options)
+}
+
+export function setMasteryLevel(
+  input: { masteryId: string; level: unknown },
+  options: InventoryRuntimeOptions,
+): InventoryWriteResult {
+  const applied = applyMasteryLevel(
+    options.started.catalog,
+    options.started.personalState,
+    input.masteryId,
+    input.level,
   )
   if (!applied.ok) {
     return applied

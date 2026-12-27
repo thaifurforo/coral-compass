@@ -5,8 +5,12 @@ import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
 import {
   listInventory,
+  listMachines,
+  listMasteries,
   listUtensils,
   setInventoryQuantity,
+  setMachineOwned,
+  setMasteryLevel,
   setUtensilOwned,
 } from './inventory.ts'
 import { startApp } from './start-app.ts'
@@ -55,6 +59,35 @@ test('lista os itens e os 9 utensílios do semente com nome e ícone', async () 
   expect(utensils).toHaveLength(9)
   expect(utensils.every((entry) => entry.displayName.text.length > 0)).toBe(true)
   expect(utensils.every((entry) => entry.icon.status === 'informed')).toBe(true)
+
+  const machines = listMachines(result, 'pt-BR')
+  const masteries = listMasteries(result, 'pt-BR')
+  expect(machines.map((entry) => entry.machineId)).toEqual(
+    expect.arrayContaining(['furnace', 'mason-jar', 'dehydrator']),
+  )
+  expect(machines.find((entry) => entry.machineId === 'furnace')?.displayName.text).toBe('Fornalha')
+  expect(machines.find((entry) => entry.machineId === 'dehydrator')?.displayName.text).toBe('Desidratador')
+  expect(masteries.map((entry) => entry.masteryId)).toEqual([
+    'farming',
+    'ranching',
+    'foraging',
+    'mining',
+    'diving',
+    'catching',
+    'fishing',
+    'combat',
+  ])
+  expect(masteries.map((entry) => entry.displayName.text)).toEqual([
+    'Agricultura',
+    'Pecuária',
+    'Coleta',
+    'Mineração',
+    'Mergulho',
+    'Captura',
+    'Pesca',
+    'Combate',
+  ])
+  expect(masteries.every((entry) => entry.level === null)).toBe(true)
 })
 
 test('grava quantidade e posse no estado pessoal', async () => {
@@ -83,6 +116,74 @@ test('grava quantidade e posse no estado pessoal', async () => {
 
   expect(listInventory(owned.started, 'pt-BR').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(2)
   expect(listUtensils(owned.started, 'pt-BR').find((entry) => entry.utensilId === 'pot')?.owned).toBe(true)
+})
+
+test('grava máquina e Domínio e o estado continua depois de recarregar', async () => {
+  const { result, storage } = await startSeed()
+  if (!result.ok) {
+    return
+  }
+
+  const owned = setMachineOwned({ machineId: 'furnace', owned: true }, {
+    started: result,
+    personalStorage: storage,
+  })
+  expect(owned.ok).toBe(true)
+  if (!owned.ok) {
+    return
+  }
+
+  const farming = setMasteryLevel({ masteryId: 'farming', level: 4 }, {
+    started: owned.started,
+    personalStorage: storage,
+  })
+  expect(farming.ok).toBe(true)
+  if (!farming.ok) {
+    return
+  }
+
+  expect(listMachines(farming.started, 'pt-BR').find((entry) => entry.machineId === 'furnace')?.owned).toBe(true)
+  expect(listMasteries(farming.started, 'pt-BR').find((entry) => entry.masteryId === 'farming')?.level).toBe(4)
+
+  const reloaded = await startApp({
+    catalogReader: createFileCatalogReader(seedRoot),
+    personalStorage: storage,
+  })
+  expect(reloaded.ok).toBe(true)
+  if (!reloaded.ok) {
+    return
+  }
+
+  expect(listMachines(reloaded, 'pt-BR').find((entry) => entry.machineId === 'furnace')?.owned).toBe(true)
+  expect(listMasteries(reloaded, 'pt-BR').find((entry) => entry.masteryId === 'farming')?.level).toBe(4)
+  expect(listMasteries(reloaded, 'pt-BR').find((entry) => entry.masteryId === 'mining')?.level).toBeNull()
+})
+
+test('nível de Domínio inválido é recusado e o último valor válido permanece', async () => {
+  const { result, storage } = await startSeed()
+  if (!result.ok) {
+    return
+  }
+
+  const saved = setMasteryLevel({ masteryId: 'mining', level: 7 }, {
+    started: result,
+    personalStorage: storage,
+  })
+  expect(saved.ok).toBe(true)
+  if (!saved.ok) {
+    return
+  }
+
+  const rejected = setMasteryLevel({ masteryId: 'mining', level: 11 }, {
+    started: saved.started,
+    personalStorage: storage,
+  })
+  expect(rejected.ok).toBe(false)
+  if (rejected.ok) {
+    return
+  }
+  expect(rejected.error.message.length).toBeGreaterThan(0)
+  expect(listMasteries(saved.started, 'pt-BR').find((entry) => entry.masteryId === 'mining')?.level).toBe(7)
 })
 
 test('quantidade inválida é recusada e o último valor válido permanece', async () => {
