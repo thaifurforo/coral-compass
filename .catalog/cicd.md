@@ -43,6 +43,9 @@ O workflow [`.github/workflows/pr-gate.yml`](../.github/workflows/pr-gate.yml) v
 3. A branch segue `{tipo}/{numero-da-issue}-{slug}` e o número coincide com uma issue fechada
 4. Há exatamente uma label de tipo igual ao prefixo
 5. Se a base for `main`, há exatamente uma label `release:patch`, `release:minor` ou `release:major` coerente com o prefixo
+6. Cada issue fechada pelo pull request tem milestone
+
+O `GITHUB_TOKEN` deste gate lê a issue e o milestone. Ele não consulta o Project privado `Coral Compass`. O orquestrador confere se a issue está nesse Project. Não se cria token extra para o gate.
 
 O ruleset de `main` exige os checks `Sensores do pull request` e `Validar rastreio do pull request`.
 
@@ -60,7 +63,7 @@ O smoke test depois do deploy confere a página, `health.json` e `catalog/catalo
 
 O workflow [`.github/workflows/auto-release.yml`](../.github/workflows/auto-release.yml) dispara quando um pull request é mesclado em `main`.
 
-1. Revalida issue, branch e labels
+1. Revalida issue, branch, labels e milestone
 2. Copia para a issue as labels de tipo e de impacto
 3. Calcula a próxima versão SemVer a partir da maior GitHub Release publicada
 4. Cria a tag `vMAJOR.MINOR.PATCH` e a GitHub Release

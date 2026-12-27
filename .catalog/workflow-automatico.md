@@ -41,7 +41,7 @@ Cada papel abaixo é uma sessão própria. Review, testes unitários, testes fun
 
 | Papel | Modelo | Faz | Não faz |
 |---|---|---|---|
-| Orquestrador | o ambiente do ciclo | Encadeia etapas, cria issues, dispara papéis, confere gates e mescla o PR depois dos gates | Escrever o código da feature, julgar a própria revisão, mudar critério de aceite |
+| Orquestrador | o ambiente do ciclo | Encadeia etapas, cria issues no Project `Coral Compass` e com milestone, dispara papéis, confere gates e mescla o PR depois dos gates | Escrever o código da feature, julgar a própria revisão, mudar critério de aceite |
 | Especificação | sessão própria, antes do ciclo | Confere se requisito e critério estão claros e registra pergunta aberta | Começar implementação com pergunta aberta |
 | Planejamento | sessão própria | Quebra em user story e tasks, com dependência e gate | Inventar comportamento que o critério não pede |
 | Implementador | Composer | Código da task, na branch da issue | Revisar, testar como juiz, fazer QA, mesclar |
@@ -81,7 +81,7 @@ usuária dá ok
         ↓
 primeira entrega do ciclo: suíte e2e, antes das features de produto
         ↓
-tasks + issues no GitHub
+tasks + issues no GitHub, cada issue no Project Coral Compass e com milestone
         ↓
 para cada task, em ordem de dependência:
   implementação em Composer
@@ -106,7 +106,7 @@ Um gate só passa com evidência registrada no pull request ou na issue.
 | Gate | Quem julga | Passa quando | Bloqueia |
 |---|---|---|---|
 | Recorte e ok | Usuária | Features escolhidas, requisitos e critérios revisados, conflito perguntado, ok dado | Qualquer código |
-| Tasks | Planejamento | Cada task tem issue, dependência e gate | Branch |
+| Tasks | Planejamento | Cada task tem issue no Project `Coral Compass`, milestone, dependência e gate | Branch |
 | Implementação | Orquestrador, por evidência | Diff cobre a task e respeita as camadas | Review |
 | Review | Grok, sessão nova | Nenhum Blocker ou Major aberto | Teste de gate e QA |
 | Unidade | Grok, sessão nova | Cada critério de regra tem caso feliz, falha e limite, e `npm test` passa | QA |
@@ -115,7 +115,8 @@ Um gate só passa com evidência registrada no pull request ou na issue.
 | E2E | Grok, sessão nova | Jornada no navegador passa no artefato do PR, depois que a suíte existir | Merge |
 | Docs | Documentação | `.catalog/` reflete contrato novo; a issue continua sendo o tracking | Merge |
 | CI | GitHub Actions | `Sensores do pull request` e `Validar rastreio do pull request` verdes | Merge |
-| Merge | Agente | Gates de review, testes, QA, e2e quando couber, docs e CI passaram no mesmo SHA | Release |
+| Projeto | Orquestrador | A issue fechada está no Project `Coral Compass`. O `GITHUB_TOKEN` do gate não lê esse Project privado, e não se inventa token para essa checagem | Merge |
+| Merge | Agente | Gates de review, testes, QA, e2e quando couber, docs, projeto e CI passaram no mesmo SHA | Release |
 | Publicação | CI depois do merge | Pages, smoke de arquivos e GitHub Release | Próxima task em `main` |
 
 Falha de review, teste, QA ou e2e volta ao implementador com o achado, sem o histórico da sessão que falhou. Nova rodada abre sessão nova.
@@ -140,12 +141,17 @@ E2e não substitui teste unitário de Service, não lê save do jogo, não usa o
 
 ## GitHub Flow, issue, labels e release
 
+Cada issue nova nasce no Project `Coral Compass` e com um épico (milestone) vigente em [project-tracking.md](project-tracking.md). A lista de épicos não é fechada; recorte novo de produto ou épico perpétuo exige milestone no GitHub e atualização do tracking antes da issue.
+
 Cada pull request:
 
 - Fecha a issue da entrega com `Closes #N`, `Fixes #N` ou `Resolves #N`
 - Usa branch `{tipo}/{numero}-{slug}`
 - Leva exatamente uma label de tipo igual ao prefixo
 - Quando a base é `main`, leva exatamente uma label `release:*` coerente com o prefixo
+- Não entra no Project e não recebe milestone
+
+O gate de rastreio recusa issue fechada sem milestone. Antes do merge, o orquestrador confere se essa issue está no Project `Coral Compass`.
 
 Documentação só, em `docs/*`, leva `release:patch`.
 
