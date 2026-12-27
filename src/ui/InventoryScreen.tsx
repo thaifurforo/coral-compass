@@ -59,7 +59,6 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
   const text = copy[language]
   const [query, setQuery] = useState('')
   const items = useMemo(() => listInventory(started, language, query), [started, language, query])
-  const inventorySearchStatus = query.trim().length < 2 ? 'idle' : items.length === 0 ? 'no-result' : 'results'
   const utensils = useMemo(() => listUtensils(started, language), [started, language])
   const machines = useMemo(() => listMachines(started, language), [started, language])
   const masteries = useMemo(() => listMasteries(started, language), [started, language])
@@ -196,8 +195,9 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
           onChange={(event) => setQuery(event.target.value)}
         />
       </div>
-      {inventorySearchStatus === 'idle' ? <p className="body-text">{text.inventorySearchEmpty}</p> : null}
-      {inventorySearchStatus === 'no-result' ? <p className="body-text">{text.inventorySearchNoResult}</p> : null}
+      {query.trim().length > 0 && items.length === 0 ? (
+        <p className="body-text">{text.inventorySearchNoResult}</p>
+      ) : null}
 
       <ul className="inventory-list">
         {items.map((item) => {
