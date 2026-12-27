@@ -29,6 +29,12 @@ Toda issue nova nasce no Project `Coral Compass` e com um épico (milestone) lis
 
 O workflow automático de implementação está em [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md). A usuária escolhe as features, revisa requisitos e critérios, e dá ok antes do ciclo. Pergunta e conflito sobem antes do workflow começar. Implementação usa Composer. Review, testes e QA usam Grok, em sessões separadas. Depois dos gates, o agente mescla. A proteção de `main` continua só com os checks de CI e de rastreio.
 
+## Validação de dado da wiki na VM
+
+Na máquina virtual do ciclo, a etapa de review, teste ou QA que exige abrir `https://coralisland.wiki` para validar dado é pulada quando o Cloudflare impede a leitura da página. O parecer registra o motivo, o status HTTP quando houver e que o campo da ficha não ficou legível. Esse pulo não reprova o gate sozinho. Os demais critérios do gate continuam valendo.
+
+A ingestão local com Chrome e sessão real continua sendo o caminho quando alguém estiver na própria máquina. O dado publicado continua sendo o da wiki oficial. Quando o Cloudflare bloquear a VM, a captura desse dado acontece fora da VM. A Fandom só confere divergência. O detalhe está em [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md).
+
 ## Camadas
 
 ```text

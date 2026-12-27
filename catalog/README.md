@@ -31,6 +31,8 @@ Os fatos do semente continuam no catálogo:
 
 Nenhum desses fatos divergiu de `coralisland.wiki` nesta leitura, salvo o Dehydrator, cuja página preferida continua esboço.
 
+A conferência ao vivo desses fatos, quando o gate pede abrir a ficha em `coralisland.wiki`, segue [.catalog/workflow-automatico.md](../.catalog/workflow-automatico.md). Na máquina virtual, se o Cloudflare bloquear a leitura, essa etapa é pulada, o motivo fica registrado e o gate não reprova só por isso. O dado publicado continua sendo o da wiki oficial, capturado fora da VM quando o bloqueio ocorrer. A ingestão local com Chrome e sessão real continua o caminho na máquina de quem captura.
+
 ## O que entrou
 
 O catálogo publicado tem 1097 itens, 108 receitas do menu Criação e 310 receitas de processamento.
@@ -108,5 +110,7 @@ Chaves especiais do jogo: Sprinkler I e Sprinkler II usam `SprinklerI` e `Sprink
 ```bash
 node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs
 ```
+
+Esses testes leem o catálogo publicado e não abrem a wiki. A conferência ao vivo de um fato na ficha de `coralisland.wiki` segue a regra da VM em [.catalog/workflow-automatico.md](../.catalog/workflow-automatico.md).
 
 A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-crafting.mjs`, fora da interface. A ingestão das receitas do menu Criação fica em `scripts/ingest-criacao.mjs`. A ingestão das receitas de processamento fica em `scripts/ingest-processamento.mjs`. A ingestão das conchas de praia fica em `scripts/ingest-beach-shells.mjs`. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `scripts/apply-game-ptbr.mjs` aplica os nomes ao catálogo publicado. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.
