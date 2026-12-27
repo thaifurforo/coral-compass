@@ -1,13 +1,14 @@
 import type { AppLanguage, DisplayName, GameTerm } from '../types/catalog.ts'
 
-function confirmedPtBrText(term: GameTerm): string | null {
-  if (term.ptBrStatus !== 'confirmed') {
-    return null
-  }
+function gamePtBrText(term: GameTerm): string | null {
   if (typeof term.namePtBr !== 'string' || term.namePtBr.trim() === '') {
     return null
   }
   return term.namePtBr
+}
+
+function hasKnownGameName(term: GameTerm): boolean {
+  return term.ptBrStatus === 'confirmed' || term.ptBrStatus === 'game-shows-english'
 }
 
 export function resolveDisplayName(term: GameTerm, language: AppLanguage): DisplayName {
@@ -15,14 +16,24 @@ export function resolveDisplayName(term: GameTerm, language: AppLanguage): Displ
     return {
       text: term.nameEn,
       language,
-      ptBrConfirmed: term.ptBrStatus === 'confirmed',
+      ptBrConfirmed: hasKnownGameName(term),
     }
   }
 
-  const confirmed = confirmedPtBrText(term)
-  if (confirmed) {
+  if (term.ptBrStatus === 'confirmed') {
+    const confirmed = gamePtBrText(term)
+    if (confirmed) {
+      return {
+        text: confirmed,
+        language,
+        ptBrConfirmed: true,
+      }
+    }
+  }
+
+  if (term.ptBrStatus === 'game-shows-english') {
     return {
-      text: confirmed,
+      text: gamePtBrText(term) ?? term.nameEn,
       language,
       ptBrConfirmed: true,
     }
