@@ -33,7 +33,7 @@ Gates, nesta ordem:
 5. `npm run build` com `PAGES_BASE_PATH=/coral-compass/`
 6. `npm run check:dist` — `index.html`, `404.html`, `health.json`, `.nojekyll` e o catálogo
 
-No pull request, o `dist` fica disponível como artefato. O Pages de produção não é atualizado pelo pull request.
+No pull request, o `dist` fica disponível como artefato. O Pages de produção não é atualizado pelo pull request. O QA do workflow automático usa esse build. A publicação em `/preview/` continua manual e fora do gate automático. O detalhe está em [workflow-automatico.md](workflow-automatico.md).
 
 O workflow [`.github/workflows/pr-gate.yml`](../.github/workflows/pr-gate.yml) valida o rastreio de todo pull request:
 
@@ -110,5 +110,5 @@ Não há `.env` de produção. Progresso pessoal continua só no navegador.
 ## Configuração única no GitHub
 
 1. Em Settings → Pages, escolher Source **GitHub Actions**.
-2. No ruleset **Proteger main**, exigir os checks `Sensores do pull request` e `Validar rastreio do pull request`.
+2. No ruleset **Proteger main**, exigir os checks `Sensores do pull request` e `Validar rastreio do pull request`. O merge pelo agente, depois dos gates do workflow automático, depende só desses checks. O ruleset não passa a exigir review humano.
 3. Opcional: proteger o environment `github-pages` para aceitar deploy só a partir dos workflows de publicação.
