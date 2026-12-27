@@ -1,0 +1,108 @@
+name: Épico fechado
+
+on:
+  milestone:
+    types: [closed, opened]
+  issues:
+    types: [milestoned, demilestoned]
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: epico-fechado-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  sincronizar-label:
+    name: Sincronizar label epico-fechado
+    runs-on: ubuntu-latest
+    steps:
+      - name: Aplicar ou remover a label conforme o milestone
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          MILESTONE_NUMBER: ${{ github.event.milestone.number }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_MILESTONE_NUMBER: ${{ github.event.issue.milestone.number }}
+          LABEL: epico-fechado
+        run: |
+          set -euo pipefail
+
+          apply_label() {
+            local number="$1"
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/issues/${number}/labels" \
+              -f "labels[]=${LABEL}" >/dev/null
+            echo "Aplicou ${LABEL} em #${number}"
+          }
+
+          remove_label() {
+            local number="$1"
+            local output
+            if output="$(gh api --method DELETE "repos/${GITHUB_REPOSITORY}/issues/${number}/labels/${LABEL}" 2>&1)"; then
+              echo "Removeu ${LABEL} de #${number}"
+              return 0
+            fi
+            if printf '%s\n' "${output}" | grep -Eq 'HTTP 404|Not Found'; then
+              echo "#${number} já estava sem ${LABEL}"
+              return 0
+            fi
+            printf '%s\n' "${output}" >&2
+            return 1
+          }
+
+          sync_issue() {
+            local number="$1"
+            local milestone_state="$2"
+            if [ "${milestone_state}" = "closed" ]; then
+              apply_label "${number}"
+            else
+              remove_label "${number}"
+            fi
+          }
+
+          list_issue_numbers() {
+            local milestone="$1"
+            gh api --paginate \
+              "repos/${GITHUB_REPOSITORY}/issues?milestone=${milestone}&state=all&per_page=100" \
+              --jq '.[] | select(.pull_request == null) | .number'
+          }
+
+          case "${EVENT_NAME}" in
+            milestone)
+              if [ -z "${MILESTONE_NUMBER}" ]; then
+                echo "Evento de milestone sem número." >&2
+                exit 1
+              fi
+              case "${EVENT_ACTION}" in
+                closed) milestone_state="closed" ;;
+                opened) milestone_state="open" ;;
+                *)
+                  echo "Ação de milestone ignorada: ${EVENT_ACTION}"
+                  exit 0
+                  ;;
+              esac
+              while IFS= read -r number; do
+                [ -z "${number}" ] && continue
+                sync_issue "${number}" "${milestone_state}"
+              done < <(list_issue_numbers "${MILESTONE_NUMBER}")
+              ;;
+            issues)
+              if [ -z "${ISSUE_NUMBER}" ]; then
+                echo "Evento de issue sem número." >&2
+                exit 1
+              fi
+              if [ "${EVENT_ACTION}" = "demilestoned" ] || [ -z "${ISSUE_MILESTONE_NUMBER}" ]; then
+                remove_label "${ISSUE_NUMBER}"
+                exit 0
+              fi
+              milestone_state="$(gh api "repos/${GITHUB_REPOSITORY}/milestones/${ISSUE_MILESTONE_NUMBER}" --jq '.state')"
+              sync_issue "${ISSUE_NUMBER}" "${milestone_state}"
+              ;;
+            *)
+              echo "Evento ignorado: ${EVENT_NAME}"
+              ;;
+          esac
