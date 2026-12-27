@@ -79,13 +79,49 @@ test('busca sem resultado não devolve outro item do semente', async () => {
   expect(result.hits).toEqual([])
 })
 
-test('a busca com uma letra permanece no estado vazio', async () => {
+test('consulta vazia lista o catálogo do semente', async () => {
+  await startSeed()
+
+  const result = searchItems({ query: '', language: 'pt-BR' })
+
+  expect(result.status).toBe('results')
+  expect(result.hits.length).toBeGreaterThan(0)
+  expect(result.hits.map((hit) => hit.id)).toContain('turnip')
+})
+
+test('uma letra já filtra o catálogo do semente', async () => {
   await startSeed()
 
   const result = searchItems({ query: 'T', language: 'pt-BR' })
 
-  expect(result.status).toBe('idle')
-  expect(result.hits).toEqual([])
+  expect(result.status).toBe('results')
+  expect(result.hits.map((hit) => hit.id)).toContain('turnip')
+})
+
+test('Turnip em estoque e Shrimp fora do estoque aparecem com quantidade no hit', async () => {
+  await startSeed({
+    schemaVersion: PERSONAL_SCHEMA_VERSION,
+    language: 'pt-BR',
+    day: null,
+    season: null,
+    year: null,
+    townRank: null,
+    greenhouseUnlocked: false,
+    oceanFarmUnlocked: false,
+    inventory: { turnip: 4 },
+    ownedUtensils: [],
+    ownedMachines: [],
+    masteryLevels: emptyMasteryLevels(),
+    museumMarks: {},
+    offeringMarks: {},
+    preferences: {},
+  })
+
+  const turnip = searchItems({ query: 'Turnip', language: 'pt-BR' }).hits.find((hit) => hit.id === 'turnip')
+  const shrimp = searchItems({ query: 'Shrimp', language: 'en' }).hits.find((hit) => hit.id === 'shrimp')
+
+  expect(turnip?.quantity).toBe(4)
+  expect(shrimp?.quantity).toBe(0)
 })
 
 test('a preferência gravada aparece no resultado da busca', async () => {

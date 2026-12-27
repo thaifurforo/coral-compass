@@ -307,6 +307,7 @@ export type ItemSearchHit = {
   id: string
   displayName: DisplayName
   icon: ResolvedGameIcon
+  quantity: number
   preference: ItemPreference | null
   museum: { donated: boolean } | null
 }

@@ -42,6 +42,21 @@ export async function searchItem(page: Page, query: string) {
   await page.locator('#item-name').fill(query)
 }
 
+/** Grava quantidade do Nabo pela ficha na Busca, quando o item ainda não está no inventário. */
+export async function setTurnipQuantityFromSearch(page: Page, value: string) {
+  await gotoTab(page, 'busca')
+  await searchItem(page, 'Turnip')
+  const hit = page
+    .locator('.search-result')
+    .filter({ has: page.locator('.search-result-name', { hasText: /^Nabo$/ }) })
+  await expect(hit).toBeVisible()
+  await hit.click()
+  await expect(page.getByRole('heading', { name: 'Nabo', level: 1 })).toBeVisible()
+  const input = page.locator('#sheet-quantity-turnip')
+  await input.fill(value)
+  await input.blur()
+}
+
 export function turnipQuantityInput(page: Page) {
   return page.locator('#quantity-turnip')
 }

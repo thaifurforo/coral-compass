@@ -10,8 +10,6 @@ import type { PlayerState } from '../types/player-state.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 
-const MIN_SEARCH_LENGTH = 2
-
 function normalize(value: string): string {
   return value.trim().toLocaleLowerCase()
 }
@@ -47,9 +45,6 @@ export function searchItems(input: {
   personalState: PlayerState
 }): ItemSearchResult {
   const query = normalize(input.query)
-  if (query.length < MIN_SEARCH_LENGTH) {
-    return { status: 'idle', hits: [] }
-  }
 
   const termsById = new Map(input.catalog.terms.map((term) => [term.id, term]))
   const hits: ItemSearchHit[] = []
@@ -57,7 +52,10 @@ export function searchItems(input: {
 
   for (const item of input.catalog.items) {
     const term = termsById.get(item.termId)
-    if (!term || !matchesQuery(term, query)) {
+    if (!term) {
+      continue
+    }
+    if (query.length > 0 && !matchesQuery(term, query)) {
       continue
     }
 
@@ -65,6 +63,7 @@ export function searchItems(input: {
       id: item.id,
       displayName: resolveDisplayName(term, input.language),
       icon: resolveGameIcon(term.id, input.catalog.icons),
+      quantity: input.personalState.inventory[item.id] ?? 0,
       preference: preferenceOf(input.personalState, item.id),
       museum: item.museumDonatable
         ? { donated: input.personalState.museumMarks[item.id] === true }

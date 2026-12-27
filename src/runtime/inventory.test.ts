@@ -39,21 +39,15 @@ async function startSeed(storage = createMemoryPersonalStorage()) {
   return { result, storage }
 }
 
-test('lista os itens e os 9 utensílios do semente com nome e ícone', async () => {
+test('inventário vazio não lista itens do catálogo e os utensílios continuam', async () => {
   const { result } = await startSeed()
   if (!result.ok) {
     return
   }
 
   const inventory = listInventory(result, 'pt-BR')
-  expect(inventory.length).toBeGreaterThan(0)
-  expect(inventory.map((entry) => entry.itemId)).toContain('turnip')
+  expect(inventory).toEqual([])
   const utensils = listUtensils(result, 'pt-BR')
-
-  expect(inventory.map((entry) => entry.itemId)).toContain('turnip')
-  const turnip = inventory.find((entry) => entry.itemId === 'turnip')
-  expect(turnip?.displayName.text).toBe('Nabo')
-  expect(turnip?.icon.status).toBe('informed')
   expect(utensils.map((entry) => entry.utensilId)).toEqual(STARTING_UTENSILS)
   expect(utensils).toHaveLength(9)
   expect(utensils.every((entry) => entry.displayName.text.length > 0)).toBe(true)
@@ -89,20 +83,33 @@ test('lista os itens e os 9 utensílios do semente com nome e ícone', async () 
   expect(masteries.every((entry) => entry.level === null)).toBe(true)
 })
 
-test('busca do inventário encontra Nabo e ignora utensílio', async () => {
-  const { result } = await startSeed()
+test('busca do inventário encontra Nabo em estoque e ignora utensílio', async () => {
+  const { result, storage } = await startSeed()
   if (!result.ok) {
     return
   }
 
-  const byPtBr = listInventory(result, 'pt-BR', 'nabo').map((entry) => entry.itemId)
-  const byEnglish = listInventory(result, 'pt-BR', 'Turnip').map((entry) => entry.itemId)
+  const stocked = setInventoryQuantity(
+    { itemId: 'turnip', quantity: 1 },
+    { started: result, personalStorage: storage },
+  )
+  expect(stocked.ok).toBe(true)
+  if (!stocked.ok) {
+    return
+  }
+
+  const byPtBr = listInventory(stocked.started, 'pt-BR', 'nabo').map((entry) => entry.itemId)
+  const byEnglish = listInventory(stocked.started, 'pt-BR', 'Turnip').map((entry) => entry.itemId)
 
   expect(byPtBr).toContain('turnip')
   expect(byEnglish).toContain('turnip')
   expect(byPtBr).not.toContain('shrimp')
-  expect(listInventory(result, 'pt-BR', 'xyzzy-inventario')).toEqual([])
-  expect(listUtensils(result, 'pt-BR')).toHaveLength(9)
+  expect(listInventory(stocked.started, 'pt-BR', 'xyzzy-inventario')).toEqual([])
+  expect(listUtensils(stocked.started, 'pt-BR')).toHaveLength(9)
+
+  const turnip = listInventory(stocked.started, 'pt-BR', 'nabo').find((entry) => entry.itemId === 'turnip')
+  expect(turnip?.displayName.text).toBe('Nabo')
+  expect(turnip?.icon.status).toBe('informed')
 })
 
 test('grava quantidade e posse no estado pessoal', async () => {
@@ -133,13 +140,22 @@ test('grava quantidade e posse no estado pessoal', async () => {
   expect(listUtensils(owned.started, 'pt-BR').find((entry) => entry.utensilId === 'pot')?.owned).toBe(true)
 })
 
-test('a busca do inventário encontra Kiln pelo nome Forno do jogo', async () => {
-  const { result } = await startSeed()
+test('a busca do inventário encontra Kiln pelo nome Forno do jogo quando há estoque', async () => {
+  const { result, storage } = await startSeed()
   if (!result.ok) {
     return
   }
 
-  const listed = listInventory(result, 'pt-BR', 'Forno')
+  const stocked = setInventoryQuantity(
+    { itemId: 'kiln', quantity: 1 },
+    { started: result, personalStorage: storage },
+  )
+  expect(stocked.ok).toBe(true)
+  if (!stocked.ok) {
+    return
+  }
+
+  const listed = listInventory(stocked.started, 'pt-BR', 'Forno')
   expect(listed.map((entry) => entry.itemId)).toContain('kiln')
   expect(listed.find((entry) => entry.itemId === 'kiln')?.displayName.text.startsWith('Forno')).toBe(true)
 })
@@ -272,7 +288,7 @@ test('quantidade 0 tira o item do estoque e o estado continua depois de recarreg
     return
   }
   expect(cleared.started.personalState.inventory.turnip).toBeUndefined()
-  expect(listInventory(cleared.started, 'pt-BR', 'turnip').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(0)
+  expect(listInventory(cleared.started, 'pt-BR', 'turnip')).toEqual([])
 
   const reloaded = await startApp({
     catalogReader: createFileCatalogReader(seedRoot),
@@ -284,6 +300,6 @@ test('quantidade 0 tira o item do estoque e o estado continua depois de recarreg
   }
 
   expect(reloaded.personalState.inventory.turnip).toBeUndefined()
-  expect(listInventory(reloaded, 'pt-BR', 'turnip').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(0)
+  expect(listInventory(reloaded, 'pt-BR', 'turnip')).toEqual([])
   expect(listUtensils(reloaded, 'pt-BR').find((entry) => entry.utensilId === 'oven')?.owned).toBe(true)
 })
