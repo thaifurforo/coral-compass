@@ -30,7 +30,7 @@ O MVP é um catálogo consultável com estado pessoal persistido. Ele não lê s
 
 ### In
 - Aplicativo web, usável em desktop e celular.
-- Busca de item por nome, inclusive busca parcial, no nome em inglês e no nome em pt-BR do jogo.
+- Busca de item por nome, inclusive busca parcial, no nome em inglês e no nome em pt-BR do jogo. Com o campo vazio, a aba Busca lista o catálogo completo e mostra caixa de quantidade por item.
 - Seleção de idioma do aplicativo, com padrão pt-BR. Todo nome que o jogo mostra segue o idioma escolhido, não só o nome do item: receita, utensílio de cozinha, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina, Domínio, local e demais termos do jogo. Em pt-BR, o texto é o do jogo. Em inglês, é o nome original. No jogo, o menu de fabricação aparece como Criação, e o progresso que libera craft aparece como Domínio.
 - Ficha do item com preço de venda em Basic, Bronze, Silver, Gold e Osmium, quando a qualidade se aplica, ou indicação de que o item não tem qualidade ou não pode ser vendido.
 - Usos do item em receitas de cozinha, do menu Criação e de processamento em máquina, com caminho até a receita.
@@ -39,7 +39,7 @@ O MVP é um catálogo consultável com estado pessoal persistido. Ele não lê s
 - Templo, o Lake Temple: informar em quais ofertas o item entra, a quantidade pedida e a exigência de qualidade quando houver, e permitir marcar ou desmarcar a oferta como concluída.
 - Preferência pessoal vender, manter ou sem preferência, editável a qualquer momento e visível na ficha e na busca.
 - Busca de receita de cozinha, do menu Criação ou de processamento, com ingredientes, quantidades, utensílio de cozinha quando for cozinha, máquina quando for processamento, rendimento, desbloqueio do menu Criação e tempo de processamento quando a fonte tiver.
-- Inventário manual com quantidade por item, sem separar qualidade, e busca pelo nome do item.
+- Inventário manual com quantidade por item, sem separar qualidade. A aba Inventário lista só itens com quantidade maior que zero e oferece busca pelo nome nessa lista.
 - Vínculo entre inventário, ficha do item e ficha da receita: o inventário abre a ficha do item, e as fichas mostram e permitem editar a quantidade em estoque.
 - Marcação de quais utensílios de cozinha a jogadora já possui.
 - Marcação de quais máquinas a jogadora já possui.
@@ -120,6 +120,7 @@ O sistema deve permitir buscar um item pelo nome, inclusive por trecho do nome, 
 - [ ] CA-83: a busca pelo nome completo em pt-BR do jogo retorna o mesmo item que a busca pelo nome em inglês.
 - [ ] CA-03: uma busca sem resultado mostra estado vazio e não abre ficha de outro item.
 - [ ] CA-04: selecionar um resultado abre a ficha do item escolhido.
+- [ ] CA-104: na aba Busca, com o campo de busca vazio, a lista mostra o catálogo completo. Com texto, filtra pelo nome em inglês ou pelo nome em pt-BR do jogo, sem diferenciar maiúsculas, a partir da primeira letra. Cada linha mostra a caixa de quantidade.
 - [ ] CA-100: a ficha do item mostra a quantidade em estoque e permite alterá-la, inclusive para zero.
 
 ### RF-02 — Mostrar preço de venda por qualidade
@@ -204,9 +205,8 @@ O sistema deve permitir registrar a quantidade em estoque de cada item, buscar o
 - [ ] CA-46: inventário, utensílios, máquinas e níveis de Domínio continuam depois de fechar e reabrir o aplicativo no mesmo navegador.
 - [ ] CA-94: a jogadora marca e desmarca cada máquina do catálogo como possuída. A lista de máquinas é a lista validada na ingestão, com o nome do idioma escolhido.
 - [ ] CA-95: a jogadora informa o nível de cada Domínio como inteiro de 0 a 10, ou deixa o nível como não informado. Os oito Domínios são Farming, Ranching, Foraging, Mining, Diving, Catching, Fishing e Combat.
-- [ ] CA-96: o inventário oferece busca pelo nome do item.
-- [ ] CA-104: com o campo de busca vazio, o inventário lista o catálogo. Com texto, filtra pelo nome em inglês ou pelo nome em pt-BR do jogo, sem diferenciar maiúsculas, a partir da primeira letra.
-- [ ] CA-105: busca de inventário sem resultado mostra estado vazio e não inventa item. Os utensílios, as máquinas e o Domínio continuam visíveis e não entram nesse filtro.
+- [ ] CA-96: na aba Inventário, com o campo de busca vazio, a lista mostra só os itens com quantidade maior que zero. Com texto, filtra essa lista pelo nome em inglês ou pelo nome em pt-BR do jogo, sem diferenciar maiúsculas, a partir da primeira letra.
+- [ ] CA-105: na Busca e no Inventário, busca sem resultado mostra estado vazio e não inventa item. No Inventário, os utensílios, as máquinas e o Domínio continuam visíveis e não entram no filtro de nome.
 - [ ] CA-106: no inventário, o item abre a ficha desse item. O voltar devolve a jogadora à aba de origem.
 
 ### RF-09 — Classificar receitas pelo que já existe
@@ -409,7 +409,7 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Nome em pt-BR: o texto do jogo, não tradução literal. A regra vale para todo nome do jogo, inclusive utensílio de cozinha, e não só para item.
 - Busca aceita o nome em pt-BR do jogo e o nome original em inglês.
 - Museu marcado por item. Templo marcado por oferta concluída.
-- Inventário do MVP com uma quantidade por item, sem qualidade, e com busca pelo nome.
+- Inventário do MVP com uma quantidade por item, sem qualidade. A aba Busca lista o catálogo completo; a aba Inventário lista só o estoque e filtra pelo nome dentro dele.
 - A ficha do item e a ficha da receita mostram e editam a quantidade em estoque.
 - Quase pronta: faltam no máximo 2 ingredientes distintos, ou falta só o utensílio, a máquina ou o Domínio.
 - Preço do MVP sem a habilidade Crop Price.
@@ -428,8 +428,7 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Acompanhamento do que cada máquina está processando.
 - Catálogo de roupa, móvel, recado e cosmético.
 - Nome de exibição na interface, se um dia for diferente de Coral Compass.
-- Filtro por tipo e ordenação do inventário. Detalhe em [post-mvp.md](./post-mvp.md).
-- Inventário listando só itens já marcados, com busca à parte para adicionar os demais. Detalhe em [post-mvp.md](./post-mvp.md).
+- Filtro por tipo e ordenação do inventário e da Busca. Detalhe em [post-mvp.md](./post-mvp.md).
 
 ### Regras de domínio registradas para a ingestão
 - Qualidade: Basic 1, Bronze 1,15, Silver 1,30, Gold 1,50, Osmium 2. Alguns itens têm preço próprio por qualidade.

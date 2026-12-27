@@ -87,11 +87,11 @@ flowchart TD
 
 | Tela | Objetivo | Entrada | Saída | Estados |
 |---|---|---|---|---|
-| Busca | Achar um item pelo nome | Texto com pelo menos duas letras | Lista com ícone, nome e preferência quando houver | Carregando catálogo, vazio inicial, sem resultado, erro de catálogo |
+| Busca | Achar um item pelo nome e informar quantidade | Texto opcional; filtro a partir da primeira letra | Lista com ícone, nome, preferência quando houver, marca de museu quando couber e caixa de quantidade | Carregando catálogo, catálogo completo com campo vazio, sem resultado, erro de catálogo |
 | Ficha do item | Ver preço, usos, museu, templo, preferência e estoque | Item escolhido | Marcações pessoais, quantidade e abertura da receita | Carregando, item inexistente, dado não informado, pt-BR não confirmado, ícone ausente, quantidade inválida |
 | Receitas | Buscar receita e ver prontidão | Texto de busca e inventário atual | Listas de prontas, quase prontas e bloqueadas | Vazio de busca, sem resultado, nenhuma receita pronta, carregando |
 | Ficha da receita | Ver ingredientes, utensílio, máquina, desbloqueio, tempo, rendimento e estoque | Receita escolhida | Fatos da receita, quantidade e abertura da ficha do item | Receita inexistente, pt-BR não confirmado, ícone ausente, quantidade inválida |
-| Inventário | Registrar quantidade, utensílios, máquinas e Domínio | Quantidade, marcação, nível e busca | Estado pessoal gravado e abertura da ficha | Lista do catálogo, lista filtrada, sem resultado, quantidade inválida, nível inválido |
+| Inventário | Ver estoque, registrar quantidade, utensílios, máquinas e Domínio | Quantidade, marcação, nível e busca | Estado pessoal gravado e abertura da ficha | Estoque vazio, lista do estoque, lista filtrada, sem resultado na busca, quantidade inválida, nível inválido |
 | Calendário | Informar data e ver plantios | Dia, estação, ano, rank e desbloqueios | Viáveis e inviáveis, com motivo | Data ausente, dia inválido, lista vazia de um dos blocos |
 | Estado pessoal | Exportar, importar e limpar | Arquivo local | Cópia baixada ou estado restaurado | Erro de importação, confirmação de limpeza |
 
@@ -103,11 +103,11 @@ Mockups: [assets/interface/mockup-busca.png](./assets/interface/mockup-busca.png
 
 Hierarquia: título “Buscar item”, texto de apoio, regra do ícone, campo “Nome do item”, resultado.
 
-A busca começa com duas letras e aceita nome em inglês e nome em pt-BR do jogo. O resultado mostra o ícone do jogo, o nome no idioma atual e a preferência quando ela não estiver vazia. Selecionar o resultado abre a ficha. A ficha mostra a quantidade em estoque e permite alterá-la.
+Com o campo vazio, a lista mostra o catálogo completo. A partir da primeira letra, filtra pelo nome em inglês e pelo nome em pt-BR do jogo, sem diferenciar maiúsculas. Cada linha mostra o ícone do jogo, o nome no idioma atual, a preferência e a marca de museu quando couber, e uma caixa de quantidade. Selecionar a linha abre a ficha. A ficha também mostra a quantidade em estoque e permite alterá-la.
 
 Estados:
 
-- Antes da busca: “Digite parte do nome para ver os itens.”
+- Catálogo carregando: informa que o catálogo ainda não apareceu.
 - Sem resultado: “Nenhum item com esse nome. Tente outro trecho.”
 - Catálogo indisponível: a tela explica a falha e não inventa itens.
 
@@ -145,11 +145,11 @@ A nota do mockup sobre conferir só Turnip e Pot é limite do protótipo. A pron
 
 Mockup: [assets/interface/mockup-inventario.png](./assets/interface/mockup-inventario.png).
 
-A tela tem busca pelo nome do item. Com o campo vazio, lista o catálogo. A partir da primeira letra, filtra pelo nome em inglês e pelo nome em pt-BR do jogo, sem diferenciar maiúsculas. Sem resultado: “Nenhum item com esse nome. Tente outro trecho.” Utensílios, máquinas e Domínio ficam abaixo e não entram nesse filtro.
+A tela tem busca pelo nome do item. Com o campo vazio, lista só os itens com quantidade maior que zero. A partir da primeira letra, filtra essa lista pelo nome em inglês e pelo nome em pt-BR do jogo, sem diferenciar maiúsculas. Estoque vazio: “Nenhum item no inventário. Informe a quantidade na Busca.” Busca sem resultado na lista em estoque: “Nenhum item com esse nome. Tente outro trecho.” Utensílios, máquinas e Domínio ficam abaixo e não entram nesse filtro.
 
 Cada item listado tem ícone, nome e campo de quantidade inteira maior ou igual a zero. Ícone e nome abrem a ficha do item. A quantidade não separa qualidade. Utensílios e máquinas aparecem como botões com ícone do jogo e nome no idioma atual. Os oito Domínios aparecem com o nome do jogo e um campo de nível de 0 a 10, ou vazio quando o nível ainda não foi informado. Em pt-BR, o nome do utensílio, da máquina e do Domínio é o texto do jogo.
 
-O mockup mostra só dois itens e três utensílios de exemplo. A tela real cobre o catálogo, os nove utensílios validados, as máquinas publicadas e os oito Domínios. Filtro por tipo, ordenação e lista só com itens já marcados ficam para o pós-MVP, em [post-mvp.md](./post-mvp.md).
+O mockup mostra só dois itens e três utensílios de exemplo. A tela real cobre o estoque atual, os nove utensílios validados, as máquinas publicadas e os oito Domínios. Filtro por tipo e ordenação ficam para o pós-MVP, em [post-mvp.md](./post-mvp.md).
 
 ### Calendário
 
@@ -181,7 +181,7 @@ Arquivo inválido: “Arquivo inválido. O estado atual foi mantido.” O botão
 |---|---|---|
 | Carregando catálogo | Abertura | A tela informa que o catálogo está carregando e não mostra lista inventada |
 | Catálogo ausente ou inválido | Abertura | A tela explica a falha |
-| Vazio inicial | Busca e receitas | Pede o nome antes de listar |
+| Vazio inicial | Receitas | Pede o nome antes de listar |
 | Sem resultado | Busca, receitas e inventário | Diz que não há resultado e não abre outra ficha |
 | Dado não informado | Ficha, receita, calendário | “não informado na fonte” |
 | pt-BR não confirmado | Qualquer nome do jogo | Mostra o inglês e o aviso |
@@ -227,7 +227,7 @@ O gate da US-08 altera contrato de consulta: busca no inventário e quantidade n
 - Conta, sincronização e leitura de save
 - Busca de ícone na wiki durante o uso
 - Tela fora do PRD
-- Filtro, ordenação e inventário só com itens marcados, descritos em [post-mvp.md](./post-mvp.md)
+- Filtro e ordenação, descritos em [post-mvp.md](./post-mvp.md)
 
 ## 11. Próximo passo
 
