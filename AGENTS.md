@@ -18,7 +18,7 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 - Milestone: [MVP](https://github.com/thaifurforo/coral-compass/milestone/1)
 - Quadro: [Coral Compass](https://github.com/users/thaifurforo/projects/4)
 - Configuração do harness: [harness.config.yaml](harness.config.yaml)
-- Skills do harness e demais skills do projeto: [.agents/skills](.agents/skills)
+- Skills do harness e demais skills do projeto: pasta local `.agents/skills`, fora do repositório
 
 A revisão da arquitetura para o ícone do jogo, a interface e as tasks foram aprovadas. A etapa atual do harness é `harness-implementation`. Cada task de implementação usa branch e pull request próprios. A primeira leva aprovada é T-01 e T-02. A US-07 amplia o MVP com itens de consulta e crafting, receitas do menu Criação, processamento em máquina, máquinas possuídas e nível de Domínio.
 
@@ -49,7 +49,7 @@ Não commitar, colar em issue, pull request, log ou documentação:
 - export de inventário, doações, preferências ou qualquer progresso pessoal;
 - dado pessoal que não seja necessário ao projeto.
 
-Nome e e-mail de autor de commit não são dados sensíveis.
+Nome e e-mail de autor de commit não são dados sensíveis. Para reduzir exposição nos próximos commits, preferir o e-mail `noreply` do GitHub.
 
 Dados do jogo vindos da wiki podem ser versionados, com a fonte registrada. Nome em pt-BR só entra no catálogo quando a fonte for o texto do jogo.
 
@@ -57,6 +57,6 @@ Antes de cada push, revisar o diff em busca de secret ou dado pessoal. Se algo s
 
 Segredo de verdade fica fora do git. Se um exemplo de ambiente for necessário, usar `.env.example` sem valores reais.
 
-Não publicar caminho local da máquina, salvo quando for instrução de setup. A pasta de trabalho local prevista é `F:\Users\thaif\Documents\programacao\coral-compass`.
+Não publicar caminho local da máquina.
 
 O progresso do jogador fica no navegador e no arquivo de exportação local. Esse arquivo não entra no repositório.

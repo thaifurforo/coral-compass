@@ -35,6 +35,12 @@ Thumbs.db
 __pycache__/
 *.pyc
 
+# Coverage e IDE
+coverage/
+.vscode/
+.idea/
+.cursor/
+
 # Skills e configuração local de agentes
 .agents/
 

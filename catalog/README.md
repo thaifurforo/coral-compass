@@ -4,6 +4,8 @@ Versão: `mvp-0.6.0`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. O ícone publicado é o arquivo do jogo servido por essa wiki, gravado em `catalog/icons/`. Item, receita ou termo sem arquivo local fica com `iconStatus` `missing`.
 
+Os ícones, os nomes e os demais conteúdos de Coral Island pertencem aos respectivos titulares. O catálogo registra a fonte de cada arquivo. Esta publicação é de um guia comunitário não oficial e não concede licença sobre a arte do jogo.
+
 Os nomes em pt-BR foram lidos no `Game.locres` da instalação local do jogo, nas pastas `en` e `pt-BR`. O cruzamento usa o inglês do catálogo e prefere `DT_InventoryItems` para item, receita, utensílio e máquina, e `SculptureQuality` para qualidade. Capitalização diferente da wiki casa com o texto do jogo. Quando a chave automática não era única, o nome publicado é o texto do jogo conferido na revisão. O dump da localização não entra no repositório.
 
 ## Critério de cobertura
