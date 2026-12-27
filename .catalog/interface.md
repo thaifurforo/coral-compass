@@ -74,9 +74,12 @@ flowchart TD
   casco --> calendario[Calendário]
   casco --> estado[Estado pessoal]
   busca --> ficha[Ficha do item]
+  inventario --> ficha
   ficha --> receita[Ficha da receita]
   receitas --> receita
+  receita --> ficha
   ficha --> busca
+  ficha --> inventario
   receita --> receitas
 ```
 
@@ -85,10 +88,10 @@ flowchart TD
 | Tela | Objetivo | Entrada | Saída | Estados |
 |---|---|---|---|---|
 | Busca | Achar um item pelo nome | Texto com pelo menos duas letras | Lista com ícone, nome e preferência quando houver | Carregando catálogo, vazio inicial, sem resultado, erro de catálogo |
-| Ficha do item | Ver preço, usos, museu, templo e preferência | Item escolhido | Marcações pessoais e abertura da receita | Carregando, item inexistente, dado não informado, pt-BR não confirmado, ícone ausente |
+| Ficha do item | Ver preço, usos, museu, templo, preferência e estoque | Item escolhido | Marcações pessoais, quantidade e abertura da receita | Carregando, item inexistente, dado não informado, pt-BR não confirmado, ícone ausente, quantidade inválida |
 | Receitas | Buscar receita e ver prontidão | Texto de busca e inventário atual | Listas de prontas, quase prontas e bloqueadas | Vazio de busca, sem resultado, nenhuma receita pronta, carregando |
-| Ficha da receita | Ver ingredientes, utensílio, máquina, desbloqueio, tempo e rendimento | Receita escolhida | Fatos da receita | Receita inexistente, pt-BR não confirmado, ícone ausente |
-| Inventário | Registrar quantidade, utensílios, máquinas e Domínio | Quantidade, marcação, nível e busca | Estado pessoal gravado | Lista filtrada, quantidade inválida, nível inválido |
+| Ficha da receita | Ver ingredientes, utensílio, máquina, desbloqueio, tempo, rendimento e estoque | Receita escolhida | Fatos da receita, quantidade e abertura da ficha do item | Receita inexistente, pt-BR não confirmado, ícone ausente, quantidade inválida |
+| Inventário | Registrar quantidade, utensílios, máquinas e Domínio | Quantidade, marcação, nível e busca | Estado pessoal gravado e abertura da ficha | Lista do catálogo, lista filtrada, sem resultado, quantidade inválida, nível inválido |
 | Calendário | Informar data e ver plantios | Dia, estação, ano, rank e desbloqueios | Viáveis e inviáveis, com motivo | Data ausente, dia inválido, lista vazia de um dos blocos |
 | Estado pessoal | Exportar, importar e limpar | Arquivo local | Cópia baixada ou estado restaurado | Erro de importação, confirmação de limpeza |
 
@@ -100,7 +103,7 @@ Mockups: [assets/interface/mockup-busca.png](./assets/interface/mockup-busca.png
 
 Hierarquia: título “Buscar item”, texto de apoio, regra do ícone, campo “Nome do item”, resultado.
 
-A busca começa com duas letras e aceita nome em inglês e nome em pt-BR do jogo. O resultado mostra o ícone do jogo, o nome no idioma atual e a preferência quando ela não estiver vazia. Selecionar o resultado abre a ficha.
+A busca começa com duas letras e aceita nome em inglês e nome em pt-BR do jogo. O resultado mostra o ícone do jogo, o nome no idioma atual e a preferência quando ela não estiver vazia. Selecionar o resultado abre a ficha. A ficha mostra a quantidade em estoque e permite alterá-la.
 
 Estados:
 
@@ -112,9 +115,9 @@ Estados:
 
 Mockup: [assets/interface/mockup-ficha.png](./assets/interface/mockup-ficha.png).
 
-Hierarquia: voltar à busca, ícone do jogo, nome, avisos, preço, usos, museu, templo e preferência.
+Hierarquia: voltar à origem, ícone do jogo, nome, avisos, estoque, preço, usos, museu, templo e preferência.
 
-A ficha mostra preço por qualidade quando o item tem qualidade, preço único quando não tem, e a condição de item que não pode ser vendido. Uso de receita mostra ícone e nome da receita, do grupo e do utensílio, e abre a receita. Museu e templo têm marcação independente. Preferência: vender, manter ou sem preferência.
+A ficha mostra preço por qualidade quando o item tem qualidade, preço único quando não tem, e a condição de item que não pode ser vendido. O bloco de inventário mostra a quantidade atual e o campo para alterá-la, inclusive para zero. Uso de receita mostra ícone e nome da receita, do grupo e do utensílio, e abre a receita. Museu e templo têm marcação independente. Preferência: vender, manter ou sem preferência. O voltar devolve a busca ou o inventário, conforme a origem.
 
 O mockup usa Turnip e Fish soup como exemplo do protótipo. A ficha real cobre o catálogo do MVP. Dado que a fonte não informa aparece como “não informado na fonte”.
 
@@ -134,15 +137,19 @@ Mockup: [assets/interface/mockup-receita.png](./assets/interface/mockup-receita.
 
 Mostra ícone do jogo, nome, tipo, rendimento, ingredientes com quantidade e, se for cozinha, o utensílio. Receita do menu Criação mostra o desbloqueio. Receita de processamento mostra a máquina e o tempo, quando a fonte tiver. Grupo genérico aparece como grupo. Alternativa explícita aparece como alternativa. O ícone da receita, de cada ingrediente, do utensílio e da máquina vem do catálogo.
 
+Cada ingrediente específico mostra a quantidade em estoque, permite alterá-la e abre a ficha desse item. Grupo genérico mostra o estoque somado dos membros e não edita um item único. O item produzido mostra a quantidade em estoque, permite alterá-la e abre a ficha desse item. Alternativa explícita trata cada opção como item.
+
 A nota do mockup sobre conferir só Turnip e Pot é limite do protótipo. A prontidão real usa o inventário, os utensílios, as máquinas e os níveis de Domínio gravados.
 
 ### Inventário
 
 Mockup: [assets/interface/mockup-inventario.png](./assets/interface/mockup-inventario.png).
 
-A tela tem busca ou filtro pelo nome do item. Cada item listado tem ícone, nome e campo de quantidade inteira maior ou igual a zero. A quantidade não separa qualidade. Utensílios e máquinas aparecem como botões com ícone do jogo e nome no idioma atual. Os oito Domínios aparecem com o nome do jogo e um campo de nível de 0 a 10, ou vazio quando o nível ainda não foi informado. Em pt-BR, o nome do utensílio, da máquina e do Domínio é o texto do jogo.
+A tela tem busca pelo nome do item. Com o campo vazio, lista o catálogo. A partir da primeira letra, filtra pelo nome em inglês e pelo nome em pt-BR do jogo, sem diferenciar maiúsculas. Sem resultado: “Nenhum item com esse nome. Tente outro trecho.” Utensílios, máquinas e Domínio ficam abaixo e não entram nesse filtro.
 
-O mockup mostra só dois itens e três utensílios de exemplo. A tela real cobre o catálogo, os nove utensílios validados, as máquinas publicadas e os oito Domínios.
+Cada item listado tem ícone, nome e campo de quantidade inteira maior ou igual a zero. Ícone e nome abrem a ficha do item. A quantidade não separa qualidade. Utensílios e máquinas aparecem como botões com ícone do jogo e nome no idioma atual. Os oito Domínios aparecem com o nome do jogo e um campo de nível de 0 a 10, ou vazio quando o nível ainda não foi informado. Em pt-BR, o nome do utensílio, da máquina e do Domínio é o texto do jogo.
+
+O mockup mostra só dois itens e três utensílios de exemplo. A tela real cobre o catálogo, os nove utensílios validados, as máquinas publicadas e os oito Domínios. Filtro por tipo, ordenação e lista só com itens já marcados ficam para o pós-MVP, em [post-mvp.md](./post-mvp.md).
 
 ### Calendário
 
@@ -175,7 +182,7 @@ Arquivo inválido: “Arquivo inválido. O estado atual foi mantido.” O botão
 | Carregando catálogo | Abertura | A tela informa que o catálogo está carregando e não mostra lista inventada |
 | Catálogo ausente ou inválido | Abertura | A tela explica a falha |
 | Vazio inicial | Busca e receitas | Pede o nome antes de listar |
-| Sem resultado | Busca e receitas | Diz que não há resultado e não abre outra ficha |
+| Sem resultado | Busca, receitas e inventário | Diz que não há resultado e não abre outra ficha |
 | Dado não informado | Ficha, receita, calendário | “não informado na fonte” |
 | pt-BR não confirmado | Qualquer nome do jogo | Mostra o inglês e o aviso |
 | Ícone ausente | Qualquer ícone do jogo | Mostra o nome e avisa que o ícone não está no catálogo |
@@ -205,14 +212,14 @@ Textos de botão, estado e mensagem acompanham o idioma. Nomes do jogo não são
 
 | Impacto | Sim ou não | Detalhe |
 |---|---|---|
-| Contratos de API ou payloads | Sim | A US-07 acrescenta `setMachineOwned`, `setMasteryLevel`, `listMachines`, `listMasteries` e busca no inventário. A UI continua chamando só o Runtime |
-| Rotas, deep links ou navegação | Não | As quatro abas e as fichas são navegação da UI estática. Não criam API nem boundary novo |
+| Contratos de API ou payloads | Sim | A US-07 acrescenta `setMachineOwned`, `setMasteryLevel`, `listMachines` e `listMasteries`. A US-08 fecha `listInventory` com `query` e faz `getItem` e `getRecipe` devolverem quantidade em estoque. A UI continua chamando só o Runtime |
+| Rotas, deep links ou navegação | Não | As quatro abas e as fichas são navegação da UI estática. O inventário passa a abrir a ficha do item, sem API nem boundary novo |
 | Estado cliente vs servidor | Não | Continua sem servidor. Estado pessoal no navegador. Catálogo versionado com o aplicativo |
 | Auth, permissões ou fluxo multi-step | Não | Sem conta |
 | Boundaries UI, Runtime, SSR ou CSR | Não | A UI continua chamando só o Runtime |
 | Novo módulo ou pacote de UI compartilhada | Não | O design system é documentação e componentes da própria UI |
 
-O gate está limpo. A revisão da arquitetura para o ícone já foi aprovada antes desta escrita. Tipografia, grade do celular, logo e paleta não mudam contrato.
+O gate da US-08 altera contrato de consulta: busca no inventário e quantidade nas fichas. A UI continua sem regra de domínio. Tipografia, grade do celular, logo e paleta não mudam.
 
 ## 10. Fora desta interface
 
@@ -220,6 +227,7 @@ O gate está limpo. A revisão da arquitetura para o ícone já foi aprovada ant
 - Conta, sincronização e leitura de save
 - Busca de ícone na wiki durante o uso
 - Tela fora do PRD
+- Filtro, ordenação e inventário só com itens marcados, descritos em [post-mvp.md](./post-mvp.md)
 
 ## 11. Próximo passo
 
