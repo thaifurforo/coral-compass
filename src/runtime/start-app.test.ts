@@ -105,6 +105,43 @@ test('quota estourada devolve erro e o catálogo permanece consultável', async 
   expect(result.language).toBe('pt-BR')
 })
 
+test('estado salvo no semente permanece depois de carregar o catálogo ampliado', async () => {
+  const storage = createMemoryPersonalStorage()
+  const saved: PlayerState = {
+    schemaVersion: PERSONAL_SCHEMA_VERSION,
+    language: 'pt-BR',
+    day: 20,
+    season: 'spring',
+    year: 1,
+    townRank: 'F',
+    greenhouseUnlocked: true,
+    oceanFarmUnlocked: false,
+    inventory: { turnip: 4, cauliflower: 1 },
+    ownedUtensils: ['pot', 'skillet'],
+    museumMarks: { turnip: true },
+    offeringMarks: { 'spring-sesajen': true },
+    preferences: { turnip: 'keep' },
+  }
+
+  expect(persistPersonalState(saved, { personalStorage: storage })).toEqual({ ok: true })
+
+  const result = await startApp({
+    catalogReader: createFileCatalogReader(seedRoot),
+    personalStorage: storage,
+  })
+
+  expect(result.ok).toBe(true)
+  if (!result.ok) {
+    return
+  }
+
+  expect(result.catalogVersion).toBe('mvp-0.6.0')
+  expect(result.personalState).toEqual(saved)
+  expect(result.catalog.items.map((item) => item.id)).toEqual(
+    expect.arrayContaining(['turnip', 'banana']),
+  )
+})
+
 test('catálogo inválido devolve erro e não inventa item', async () => {
   const catalogRoot = mkdtempSync(join(tmpdir(), 'coral-catalog-invalid-'))
   mkdirSync(join(catalogRoot, 'icons'))
@@ -138,7 +175,7 @@ test('catálogo ausente devolve erro e não inventa item', async () => {
   expect(result.error.items).toEqual([])
 })
 
-test('ícone informado sem arquivo devolve erro e não inventa item', async () => {
+test('a carga do catálogo não espera o arquivo de cada ícone', async () => {
   const catalogRoot = mkdtempSync(join(tmpdir(), 'coral-catalog-icon-'))
   mkdirSync(join(catalogRoot, 'icons'))
   cpSync(join(seedRoot, 'catalog.json'), join(catalogRoot, 'catalog.json'))
@@ -147,10 +184,10 @@ test('ícone informado sem arquivo devolve erro e não inventa item', async () =
     catalogReader: createFileCatalogReader(catalogRoot),
   })
 
-  expect(result.ok).toBe(false)
-  if (result.ok) {
+  expect(result.ok).toBe(true)
+  if (!result.ok) {
     return
   }
 
-  expect(result.error.items).toEqual([])
+  expect(result.catalog.items.map((item) => item.id)).toContain('banana')
 })

@@ -61,6 +61,12 @@ test('no dia 20 o semente lista Turnip viável e Cauliflower inviável, sem lucr
   expect(serialized).not.toContain('profit')
 })
 
+test('o calendário publicado lista Town Rank de F a B', async () => {
+  await startSeed()
+
+  expect(getCalendarForm('pt-BR')?.townRanks.map((rank) => rank.id)).toEqual(['F', 'E', 'D', 'C', 'B'])
+})
+
 test('data, rank e desbloqueios permanecem depois de gravar', async () => {
   const storage = await startSeed()
   expect(

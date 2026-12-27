@@ -59,7 +59,7 @@ O casco é fixo em todas as telas:
 
 No desktop, as quatro abas ficam em uma linha. No celular, a partir de 640px de largura para baixo, as abas ficam em grade de duas colunas: Busca e Receitas na primeira linha, Inventário e Calendário na segunda.
 
-O idioma padrão é pt-BR. O seletor troca para inglês e volta. Nome do jogo segue o idioma, com o texto do jogo em pt-BR. Se o texto em pt-BR não estiver confirmado, a tela mostra o nome em inglês e o aviso “Texto em pt-BR não confirmado. A tela mostra o nome em inglês.”
+O idioma padrão é pt-BR. O seletor troca para inglês e volta. Nome do jogo segue o idioma, com o texto do jogo em pt-BR. Se o status for `unconfirmed`, a tela mostra o nome em inglês e o aviso “Texto em pt-BR não confirmado. A tela mostra o nome em inglês.” Se o status for `game-shows-english`, a tela mostra o nome que o jogo exibe e não usa esse aviso.
 
 O resumo da data mostra dia, estação e ano já gravados. Sem data, o resumo diz que a data ainda não foi informada.
 

@@ -496,8 +496,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
     if (icon.iconStatus !== 'informed') {
       continue
     }
-    if (!icon.assetPath || !(await reader.iconFileExists(icon.assetPath))) {
-      return failure('O catálogo está inválido porque falta um arquivo de ícone. Os itens não foram inventados.')
+    if (!icon.assetPath) {
+      return failure('O catálogo está inválido. Os itens não foram inventados.')
     }
   }
 
