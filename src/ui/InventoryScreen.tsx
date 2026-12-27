@@ -4,7 +4,6 @@ import {
   listMachines,
   listMasteries,
   listUtensils,
-  setInventoryQuantity,
   setMachineOwned,
   setMasteryLevel,
   setUtensilOwned,
@@ -13,20 +12,13 @@ import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { ItemSheetScreen } from './item-sheet.tsx'
+import { QuantityField } from './QuantityField.tsx'
 import { RecipeSheetScreen } from './recipe-sheet.tsx'
 
 type InventoryScreenProps = {
   started: StartedApp
   language: UiLanguage
   onStartedChange: (started: StartedApp) => void
-}
-
-function quantityFromInput(raw: string): unknown {
-  const trimmed = raw.trim()
-  if (/^(0|[1-9]\d*)$/.test(trimmed)) {
-    return Number(trimmed)
-  }
-  return raw
 }
 
 function masteryLevelFromInput(raw: string): unknown {
@@ -67,9 +59,7 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
   const utensils = useMemo(() => listUtensils(started, language), [started, language])
   const machines = useMemo(() => listMachines(started, language), [started, language])
   const masteries = useMemo(() => listMasteries(started, language), [started, language])
-  const [drafts, setDrafts] = useState<Record<string, string>>({})
   const [masteryDrafts, setMasteryDrafts] = useState<Record<string, string>>({})
-  const [quantityError, setQuantityError] = useState<string | null>(null)
   const [masteryError, setMasteryError] = useState<string | null>(null)
   const [persistError, setPersistError] = useState<string | null>(null)
 
@@ -81,43 +71,11 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
   const unconfirmedMasteries =
     language === 'pt-BR' && masteries.some((mastery) => !mastery.displayName.ptBrConfirmed)
 
-  function draftValue(itemId: string, quantity: number): string {
-    return drafts[itemId] ?? String(quantity)
-  }
-
   function masteryDraftValue(masteryId: string, level: number | null): string {
     if (masteryDrafts[masteryId] !== undefined) {
       return masteryDrafts[masteryId]
     }
     return level === null ? '' : String(level)
-  }
-
-  function commitQuantity(itemId: string, quantity: number) {
-    const raw = draftValue(itemId, quantity)
-    const result = setInventoryQuantity(
-      { itemId, quantity: quantityFromInput(raw) },
-      { started },
-    )
-
-    if (!result.ok) {
-      if ('code' in result.error) {
-        setPersistError(result.error.message)
-      } else {
-        setQuantityError(text.invalidQuantity)
-        setPersistError(null)
-      }
-      setDrafts((current) => ({ ...current, [itemId]: String(quantity) }))
-      return
-    }
-
-    setQuantityError(null)
-    setPersistError(null)
-    setDrafts((current) => {
-      const next = { ...current }
-      delete next[itemId]
-      return next
-    })
-    onStartedChange(result.started)
   }
 
   function toggleUtensil(utensilId: string, owned: boolean) {
@@ -231,7 +189,6 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
       </div>
 
       {persistError ? <p className="alert">{persistError}</p> : null}
-      {quantityError ? <p className="alert">{quantityError}</p> : null}
       {masteryError ? <p className="alert">{masteryError}</p> : null}
       {unconfirmedItems ? <p className="alert">{text.unconfirmedPtBr}</p> : null}
 
@@ -267,27 +224,15 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
                 />
                 <span>{item.displayName.text}</span>
               </button>
-              <div className="field quantity-field">
-                <label htmlFor={inputId}>{text.quantity}</label>
-                <input
-                  id={inputId}
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="off"
-                  aria-label={`${text.quantity} ${item.displayName.text}`}
-                  value={draftValue(item.itemId, item.quantity)}
-                  onChange={(event) => {
-                    const value = event.target.value
-                    setDrafts((current) => ({ ...current, [item.itemId]: value }))
-                  }}
-                  onBlur={() => commitQuantity(item.itemId, item.quantity)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter') {
-                      event.currentTarget.blur()
-                    }
-                  }}
-                />
-              </div>
+              <QuantityField
+                itemId={item.itemId}
+                name={item.displayName.text}
+                quantity={item.quantity}
+                language={language}
+                started={started}
+                onStartedChange={onStartedChange}
+                inputId={inputId}
+              />
             </li>
           )
         })}
