@@ -1,6 +1,6 @@
 # Catálogo do MVP
 
-Versão: `mvp-0.4.0`
+Versão: `mvp-0.5.0`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. O ícone publicado é o arquivo do jogo servido por essa wiki, gravado em `catalog/icons/`. Item, receita ou termo sem arquivo local fica com `iconStatus` `missing`.
 
@@ -28,7 +28,7 @@ Nenhum desses fatos divergiu de `coralisland.wiki` nesta leitura.
 
 ## O que entrou
 
-O catálogo publicado tem 1086 itens.
+O catálogo publicado tem 1089 itens e 108 receitas do menu Criação.
 
 - 886 itens já publicados em `mvp-0.3.0`
 - recursos, minérios, barras, kelps e espólios que faltavam, inclusive Bronze ore, Coal, Scrap, Trash, Hardwood, Hay, Glass e Battery
@@ -37,6 +37,9 @@ O catálogo publicado tem 1086 itens.
 - produtos do Dehydrator lidos na Fandom, porque a página Artisan product e a página Dehydrator de `coralisland.wiki` não listam esses produtos
 - insumos do Dehydrator que ainda não estavam no catálogo, como Bay scallop, Arame e Sea grapes
 - 8 termos de Domínio: Farming, Ranching, Foraging, Mining, Diving, Catching, Fishing e Combat
+- sementes de árvore que a receita Candied tree seed pede: Poplar seeds, Mahogany seeds e Mushroom tree seeds
+- grupos Any flower, Any ore, Any tree seed, Any sea scavengeable e Any Dried Scavengeables
+- 108 receitas do menu Criação, com rendimento, ingredientes e desbloqueio
 - preço de venda só quando a página do item em `coralisland.wiki` informa o valor
 
 O semente permanece: Turnip, Cauliflower, Shrimp, Sake, Fish soup e os 9 utensílios. No texto do jogo, esses nomes em pt-BR são Nabo, Couve-flor, Camarão, Saquê, Sopa de peixe, Conjunto de Temperos, Faca de Chef, Tigela de Cerâmica, Grelha, Liquidificador, Panela, Frigideira de ferro, Forno e Frigideira.
@@ -46,7 +49,10 @@ Chaves especiais do jogo: Sprinkler I e Sprinkler II usam `SprinklerI` e `Sprink
 ## O que ficou de fora
 
 - Nome em pt-BR sem tradução no `Game.locres`. Os termos publicados desta versão estão `confirmed` ou `game-shows-english`. Nenhum termo publicado permanece `unconfirmed`.
-- Receitas do menu Criação e receitas de processamento. Esta versão publica os itens; as receitas entram nas tasks seguintes.
+- Receitas de processamento. Esta versão publica as receitas do menu Criação; o processamento entra na task seguinte.
+- Receita da Yogurt machine. A wiki preferida marca a máquina como removida; o item da máquina entra no catálogo.
+- Receitas que a Fandom lista e a página Crafting de `coralisland.wiki` omite, inclusive espantalhos extras, Auto harvest, Seed maker e baús de DLC.
+- Blue Point Oyster na lista de Ocean Forageable. O `Game.locres` não traz esse nome de inventário; o item não entra no grupo Any sea scavengeable.
 - Produtos da Yogurt machine além de Goat yogurt. A wiki preferida marca a máquina como removida; o item da máquina entra no catálogo.
 - Roupa, móvel, recado e cosmético que nenhuma receita publicada pede.
 - Os demais nomes de `DT_InventoryItems` fora do recorte de consulta e crafting.
@@ -63,6 +69,13 @@ Chaves especiais do jogo: Sprinkler I e Sprinkler II usam `SprinklerI` e `Sprink
 - A Fandom lista Green lipped mussel. O catálogo já tinha Green lip mussel e manteve esse nome.
 - A página Crafting de `coralisland.wiki` omite Aging barrel na primeira tabela de máquinas artesanais. A página Artisan product lista Aging barrel; o item entra no catálogo.
 - A página Dehydrator de `coralisland.wiki` é esboço e não lista produtos. A conferência na Fandom lista 42 produtos, inclusive Hay a partir de Fiber.
+- A tabela Crafting de `coralisland.wiki` lista Bee house em Foraging level 3. A ficha do item e a Fandom listam Catching level 3. O catálogo guarda Catching level 3, o texto da ficha do item.
+- A tabela Crafting omite Aging barrel. A ficha do item publica Hardwood × 25, Osmium bar × 2, Resin × 1 e Farming level 10.
+- A tabela Crafting publica Scrap chest só com Stone × 30. A Fandom acrescenta Scrap × 20. O catálogo guarda a wiki preferida.
+- A tabela Crafting publica Fertilizer III sem Osmium kelp. A Fandom inclui Osmium kelp × 1. O catálogo guarda a wiki preferida.
+- A Fandom pede Any tree seed × 3 em Candied tree seed. A wiki preferida pede × 1.
+- A tabela Crafting omite o rendimento quando ele é 1. Iscas e aromas mostram × 2. A Fandom confirma × 1 nos demais produtos da lista.
+- Makeshift scarecrow na wiki preferida pede Scrap × 10 e Wood × 15 e inicia com o jogador. A Fandom pede Wood × 15 e Trash × 10 e Farming level 1.
 
 ## Como validar
 
@@ -70,4 +83,4 @@ Chaves especiais do jogo: Sprinkler I e Sprinkler II usam `SprinklerI` e `Sprink
 node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs
 ```
 
-A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-crafting.mjs`, fora da interface. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `scripts/apply-game-ptbr.mjs` aplica os nomes ao catálogo publicado. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.
+A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-crafting.mjs`, fora da interface. A ingestão das receitas do menu Criação fica em `scripts/ingest-criacao.mjs`. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `scripts/apply-game-ptbr.mjs` aplica os nomes ao catálogo publicado. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.

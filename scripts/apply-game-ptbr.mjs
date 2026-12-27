@@ -8,7 +8,7 @@ const root = join(here, '..')
 const catalogPath = join(root, 'catalog', 'catalog.json')
 const entriesPath = join(root, '.ingest', 'game-locres', 'entries.json')
 const capturedAt = '2026-12-26'
-const catalogVersion = 'mvp-0.4.0'
+const catalogVersion = 'mvp-0.5.0'
 
 const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
 const entries = JSON.parse(readFileSync(entriesPath, 'utf8'))

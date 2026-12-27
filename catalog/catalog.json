@@ -1,8 +1,8 @@
 {
   "manifest": {
-    "catalogVersion": "mvp-0.4.0",
+    "catalogVersion": "mvp-0.5.0",
     "generatedAt": "2026-12-26",
-    "notes": "Catálogo com itens de consulta e crafting. Nomes em pt-BR confirmados pelo Game.locres da instalação local do jogo."
+    "notes": "Catálogo com itens de consulta e crafting e receitas do menu Criação. Nomes em pt-BR confirmados pelo Game.locres da instalação local do jogo."
   },
   "sources": [
     {
@@ -7024,6 +7024,20 @@
       "name": "Yogurt machine",
       "kind": "wiki",
       "url": "https://coralisland.wiki/wiki/Yogurt_machine",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "wiki-flower",
+      "name": "Flower",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Flower",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "wiki-forageable",
+      "name": "Forageable",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Forageable",
       "capturedAt": "2026-12-26"
     },
     {
@@ -17233,6 +17247,934 @@
       "namePtBr": "Combate",
       "ptBrStatus": "confirmed",
       "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-bee-house",
+      "kind": "recipe",
+      "nameEn": "Bee house",
+      "namePtBr": "Apiário",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-cheese-press",
+      "kind": "recipe",
+      "nameEn": "Cheese press",
+      "namePtBr": "Prensa de queijo",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-dehydrator",
+      "kind": "recipe",
+      "nameEn": "Dehydrator",
+      "namePtBr": "Desidratador",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-keg",
+      "kind": "recipe",
+      "nameEn": "Keg",
+      "namePtBr": "Barril",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-loom",
+      "kind": "recipe",
+      "nameEn": "Loom",
+      "namePtBr": "Tear",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-mason-jar",
+      "kind": "recipe",
+      "nameEn": "Mason jar",
+      "namePtBr": "Frasco de conserva",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-mayonnaise-machine",
+      "kind": "recipe",
+      "nameEn": "Mayonnaise machine",
+      "namePtBr": "Máquina de maionese",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-oil-press",
+      "kind": "recipe",
+      "nameEn": "Oil press",
+      "namePtBr": "Prensa de óleo",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-slime-of-transmutation",
+      "kind": "recipe",
+      "nameEn": "Slime of transmutation",
+      "namePtBr": "Gosma de transmutação",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-tap",
+      "kind": "recipe",
+      "nameEn": "Tap",
+      "namePtBr": "Extrator de seiva",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-compost-bin",
+      "kind": "recipe",
+      "nameEn": "Compost bin",
+      "namePtBr": "Caixa de compostagem",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-extractor",
+      "kind": "recipe",
+      "nameEn": "Extractor",
+      "namePtBr": "Extrator",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-furnace",
+      "kind": "recipe",
+      "nameEn": "Furnace",
+      "namePtBr": "Fornalha",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-kiln",
+      "kind": "recipe",
+      "nameEn": "Kiln",
+      "namePtBr": "Forno",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-recycling-machine",
+      "kind": "recipe",
+      "nameEn": "Recycling machine",
+      "namePtBr": "Máquina de reciclagem",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-mushroom-log",
+      "kind": "recipe",
+      "nameEn": "Mushroom log",
+      "namePtBr": "Tronco de cogumelos",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-slime-of-replication",
+      "kind": "recipe",
+      "nameEn": "Slime of replication",
+      "namePtBr": "Gosma de Replicação",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-solar-panel",
+      "kind": "recipe",
+      "nameEn": "Solar panel",
+      "namePtBr": "Painel solar",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-hay-arch",
+      "kind": "recipe",
+      "nameEn": "Hay arch",
+      "namePtBr": "Arco de feno",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-hay-fence",
+      "kind": "recipe",
+      "nameEn": "Hay fence",
+      "namePtBr": "Cerca de feno",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-hay-floor-tile",
+      "kind": "recipe",
+      "nameEn": "Hay floor tile",
+      "namePtBr": "Ladrilho de feno",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-hay-gate",
+      "kind": "recipe",
+      "nameEn": "Hay gate",
+      "namePtBr": "Portão de feno",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-hay-sign",
+      "kind": "recipe",
+      "nameEn": "Hay sign",
+      "namePtBr": "Placa de feno",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-hedge-fence",
+      "kind": "recipe",
+      "nameEn": "Hedge fence",
+      "namePtBr": "Cerca viva",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-hedge-gate",
+      "kind": "recipe",
+      "nameEn": "Hedge gate",
+      "namePtBr": "Portão de cerca viva",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-makeshift-arch",
+      "kind": "recipe",
+      "nameEn": "Makeshift arch",
+      "namePtBr": "Arco improvisado",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-makeshift-fence",
+      "kind": "recipe",
+      "nameEn": "Makeshift fence",
+      "namePtBr": "Cerca improvisada",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-makeshift-floor-tile",
+      "kind": "recipe",
+      "nameEn": "Makeshift floor tile",
+      "namePtBr": "Ladrilho improvisado",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-makeshift-gate",
+      "kind": "recipe",
+      "nameEn": "Makeshift gate",
+      "namePtBr": "Portão improvisado",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-makeshift-path",
+      "kind": "recipe",
+      "nameEn": "Makeshift path",
+      "namePtBr": "Caminho improvisado",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-makeshift-sign",
+      "kind": "recipe",
+      "nameEn": "Makeshift sign",
+      "namePtBr": "Placa improvisada",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-scrap-arch",
+      "kind": "recipe",
+      "nameEn": "Scrap arch",
+      "namePtBr": "Arco de sucata",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-scrap-fence",
+      "kind": "recipe",
+      "nameEn": "Scrap fence",
+      "namePtBr": "Cerca de sucata",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-scrap-floor-tile",
+      "kind": "recipe",
+      "nameEn": "Scrap floor tile",
+      "namePtBr": "Ladrilho de sucata",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-scrap-gate",
+      "kind": "recipe",
+      "nameEn": "Scrap gate",
+      "namePtBr": "Portão de sucata",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-scrap-sign",
+      "kind": "recipe",
+      "nameEn": "Scrap sign",
+      "namePtBr": "Placa de sucata",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-stone-arch",
+      "kind": "recipe",
+      "nameEn": "Stone arch",
+      "namePtBr": "Arco de pedra",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-stone-fence",
+      "kind": "recipe",
+      "nameEn": "Stone fence",
+      "namePtBr": "Cerca de pedra",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-stone-floor-tile",
+      "kind": "recipe",
+      "nameEn": "Stone floor tile",
+      "namePtBr": "Ladrilho de pedra",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-stone-gate",
+      "kind": "recipe",
+      "nameEn": "Stone gate",
+      "namePtBr": "Portão de pedra",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-stone-path",
+      "kind": "recipe",
+      "nameEn": "Stone path",
+      "namePtBr": "Caminho de pedras",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-stone-sign",
+      "kind": "recipe",
+      "nameEn": "Stone sign",
+      "namePtBr": "Placa de pedra",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-wood-floor-tile",
+      "kind": "recipe",
+      "nameEn": "Wood floor tile",
+      "namePtBr": "Ladrilho de madeira",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-wood-path",
+      "kind": "recipe",
+      "nameEn": "Wood path",
+      "namePtBr": "Caminho de madeira",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-wood-sign",
+      "kind": "recipe",
+      "nameEn": "Wood sign",
+      "namePtBr": "Placa de madeira",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-wooden-arch",
+      "kind": "recipe",
+      "nameEn": "Wooden arch",
+      "namePtBr": "Arco de madeira",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-wooden-fence",
+      "kind": "recipe",
+      "nameEn": "Wooden fence",
+      "namePtBr": "Cerca de madeira",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-wooden-gate",
+      "kind": "recipe",
+      "nameEn": "Wooden gate",
+      "namePtBr": "Portão de madeira",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-hay-chest",
+      "kind": "recipe",
+      "nameEn": "Hay chest",
+      "namePtBr": "Baú de feno",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-makeshift-chest",
+      "kind": "recipe",
+      "nameEn": "Makeshift chest",
+      "namePtBr": "Baú improvisado",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-scrap-chest",
+      "kind": "recipe",
+      "nameEn": "Scrap chest",
+      "namePtBr": "Baú de sucata",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-stone-chest",
+      "kind": "recipe",
+      "nameEn": "Stone chest",
+      "namePtBr": "Baú de pedra",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-wooden-chest",
+      "kind": "recipe",
+      "nameEn": "Wooden chest",
+      "namePtBr": "Baú de madeira",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-fertilizer-i",
+      "kind": "recipe",
+      "nameEn": "Fertilizer I",
+      "namePtBr": "Fertilizante I",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-fertilizer-ii",
+      "kind": "recipe",
+      "nameEn": "Fertilizer II",
+      "namePtBr": "Fertilizante II",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-fertilizer-iii",
+      "kind": "recipe",
+      "nameEn": "Fertilizer III",
+      "namePtBr": "Fertilizante III",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "any-sea-scavengeable",
+      "kind": "ingredient-group",
+      "nameEn": "Any sea scavengeable",
+      "namePtBr": "Qualquer item de catação marinho",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-flash-i",
+      "kind": "recipe",
+      "nameEn": "Flash I",
+      "namePtBr": "Rapidão I",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-flash-ii",
+      "kind": "recipe",
+      "nameEn": "Flash II",
+      "namePtBr": "Rapidão II",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-flash-iii",
+      "kind": "recipe",
+      "nameEn": "Flash III",
+      "namePtBr": "Rapidão III",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-hydro-i",
+      "kind": "recipe",
+      "nameEn": "Hydro I",
+      "namePtBr": "Hidro I",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-hydro-ii",
+      "kind": "recipe",
+      "nameEn": "Hydro II",
+      "namePtBr": "Hidro II",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-hydro-iii",
+      "kind": "recipe",
+      "nameEn": "Hydro III",
+      "namePtBr": "Hidro III",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-auto-fertilizer",
+      "kind": "recipe",
+      "nameEn": "Auto fertilizer",
+      "namePtBr": "Fertilizador automático",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-auto-sfh",
+      "kind": "recipe",
+      "nameEn": "Auto SFH",
+      "namePtBr": "PFC Automático",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-auto-seed",
+      "kind": "recipe",
+      "nameEn": "Auto seed",
+      "namePtBr": "Semeador automático",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-makeshift-scarecrow",
+      "kind": "recipe",
+      "nameEn": "Makeshift scarecrow",
+      "namePtBr": "Espantalho improvisado",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-ordinary-scarecrow",
+      "kind": "recipe",
+      "nameEn": "Ordinary scarecrow",
+      "namePtBr": "Espantalho comum",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-sprinkler-i",
+      "kind": "recipe",
+      "nameEn": "Sprinkler I",
+      "namePtBr": "Aspersor I",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-sprinkler-ii",
+      "kind": "recipe",
+      "nameEn": "Sprinkler II",
+      "namePtBr": "Aspersor II",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-sprinkler-iii",
+      "kind": "recipe",
+      "nameEn": "Sprinkler III",
+      "namePtBr": "Aspersor III",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-lumina-sprinkler-i",
+      "kind": "recipe",
+      "nameEn": "Lumina sprinkler I",
+      "namePtBr": "Aspersor de Lumina I",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-lumina-sprinkler-ii",
+      "kind": "recipe",
+      "nameEn": "Lumina sprinkler II",
+      "namePtBr": "Aspersor de Lumina II",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-lumina-sprinkler-iii",
+      "kind": "recipe",
+      "nameEn": "Lumina sprinkler III",
+      "namePtBr": "Aspersor de Lumina III",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-anemone-auto-fertilizer",
+      "kind": "recipe",
+      "nameEn": "Anemone auto fertilizer",
+      "namePtBr": "Fertilizador automático de anêmona",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-anemone-auto-seed",
+      "kind": "recipe",
+      "nameEn": "Anemone auto seed",
+      "namePtBr": "Semeador automático de anêmona",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-anemone-auto-harvest",
+      "kind": "recipe",
+      "nameEn": "Anemone auto harvest",
+      "namePtBr": "Colhedor automático de anêmona",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-anemone-auto-sfh",
+      "kind": "recipe",
+      "nameEn": "Anemone auto SFH",
+      "namePtBr": "SFC automático de anêmona",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-ball-of-goop",
+      "kind": "recipe",
+      "nameEn": "Ball of goop",
+      "namePtBr": "Bola melequenta",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "any-tree-seed",
+      "kind": "ingredient-group",
+      "nameEn": "Any tree seed",
+      "namePtBr": "Qualquer Semente de árvore",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "poplar-seeds",
+      "kind": "item",
+      "nameEn": "Poplar seeds",
+      "namePtBr": "Sementes de álamo",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "mahogany-seeds",
+      "kind": "item",
+      "nameEn": "Mahogany seeds",
+      "namePtBr": "Sementes de mogno",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "mushroom-tree-seeds",
+      "kind": "item",
+      "nameEn": "Mushroom tree seeds",
+      "namePtBr": "Sementes de árvore de cogumelo",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-candied-tree-seed",
+      "kind": "recipe",
+      "nameEn": "Candied tree seed",
+      "namePtBr": "Semente de árvore cristalizada",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-scuba-snack",
+      "kind": "recipe",
+      "nameEn": "Scuba snack",
+      "namePtBr": "Lanche de mergulho",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "any-flower",
+      "kind": "ingredient-group",
+      "nameEn": "Any flower",
+      "namePtBr": "Qualquer Flor",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-crawling-critter-scent",
+      "kind": "recipe",
+      "nameEn": "Crawling critter scent",
+      "namePtBr": "Aroma para criaturas rastejantes",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-floating-critter-scent",
+      "kind": "recipe",
+      "nameEn": "Floating critter scent",
+      "namePtBr": "Aroma para criaturas flutuantes",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-flying-insect-scent",
+      "kind": "recipe",
+      "nameEn": "Flying insect scent",
+      "namePtBr": "Aroma para insetos voadores",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-ground-insect-scent",
+      "kind": "recipe",
+      "nameEn": "Ground insect scent",
+      "namePtBr": "Aroma para insetos terrestres",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-small-fish-bait",
+      "kind": "recipe",
+      "nameEn": "Small fish bait",
+      "namePtBr": "Isca de peixe pequena",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-medium-fish-bait",
+      "kind": "recipe",
+      "nameEn": "Medium fish bait",
+      "namePtBr": "Isca de peixe média",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-large-fish-bait",
+      "kind": "recipe",
+      "nameEn": "Large fish bait",
+      "namePtBr": "Isca de peixe grande",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-ground-insect-trap",
+      "kind": "recipe",
+      "nameEn": "Ground insect trap",
+      "namePtBr": "Armadilha de chão para insetos",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-crawler-trap",
+      "kind": "recipe",
+      "nameEn": "Crawler trap",
+      "namePtBr": "Armadilha para rastejantes",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-flying-insect-trap",
+      "kind": "recipe",
+      "nameEn": "Flying insect trap",
+      "namePtBr": "Armadilha para insetos voadores",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "any-dried-scavengeable",
+      "kind": "ingredient-group",
+      "nameEn": "Any Dried Scavengeables",
+      "namePtBr": "Quaisquer itens de catação secos",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-float-trap",
+      "kind": "recipe",
+      "nameEn": "Float trap",
+      "namePtBr": "Armadilha flutuante",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-explosive-i",
+      "kind": "recipe",
+      "nameEn": "Explosive I",
+      "namePtBr": "Explosivo I",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-explosive-ii",
+      "kind": "recipe",
+      "nameEn": "Explosive II",
+      "namePtBr": "Explosivo II",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-explosive-iii",
+      "kind": "recipe",
+      "nameEn": "Explosive III",
+      "namePtBr": "Explosivo III",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-vortexanator-i",
+      "kind": "recipe",
+      "nameEn": "Vortexanator I",
+      "namePtBr": "Vorticeficador I",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-vortexanator-ii",
+      "kind": "recipe",
+      "nameEn": "Vortexanator II",
+      "namePtBr": "Vorticeficador II",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-vortexanator-iii",
+      "kind": "recipe",
+      "nameEn": "Vortexanator III",
+      "namePtBr": "Vorticeficador III",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "any-ore",
+      "kind": "ingredient-group",
+      "nameEn": "Any ore",
+      "namePtBr": "Qualquer Minério",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-slime-trap",
+      "kind": "recipe",
+      "nameEn": "Slime trap",
+      "namePtBr": "Armadilha de gosma",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-decoy",
+      "kind": "recipe",
+      "nameEn": "Decoy",
+      "namePtBr": "Engodo",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-spring-trap",
+      "kind": "recipe",
+      "nameEn": "Spring trap",
+      "namePtBr": "Armadilha de mola",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-glue-trap",
+      "kind": "recipe",
+      "nameEn": "Glue trap",
+      "namePtBr": "Armadilha de cola",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-shock-trap",
+      "kind": "recipe",
+      "nameEn": "Shock trap",
+      "namePtBr": "Armadilha de choque",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-spikes",
+      "kind": "recipe",
+      "nameEn": "Spikes",
+      "namePtBr": "Espinhos",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-rope",
+      "kind": "recipe",
+      "nameEn": "Rope",
+      "namePtBr": "Corda",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-flower-bouquet",
+      "kind": "recipe",
+      "nameEn": "Flower bouquet",
+      "namePtBr": "Buquê de flores",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-solar-core",
+      "kind": "recipe",
+      "nameEn": "Solar core",
+      "namePtBr": "Núcleo solar",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-weather-conch",
+      "kind": "recipe",
+      "nameEn": "Weather conch",
+      "namePtBr": "Concha do Clima",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "recipe-aging-barrel",
+      "kind": "recipe",
+      "nameEn": "Aging barrel",
+      "namePtBr": "Barril de envelhecimento",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     }
   ],
   "items": [
@@ -21143,6 +22085,13 @@
       "museumDonatable": true
     },
     {
+      "id": "mahogany-seeds",
+      "termId": "mahogany-seeds",
+      "sellable": false,
+      "hasQuality": false,
+      "museumDonatable": false
+    },
+    {
       "id": "mahogany-tree",
       "termId": "mahogany-tree",
       "sellable": false,
@@ -21586,6 +22535,13 @@
     {
       "id": "mushroom-log",
       "termId": "mushroom-log",
+      "sellable": false,
+      "hasQuality": false,
+      "museumDonatable": false
+    },
+    {
+      "id": "mushroom-tree-seeds",
+      "termId": "mushroom-tree-seeds",
       "sellable": false,
       "hasQuality": false,
       "museumDonatable": false
@@ -22468,6 +23424,13 @@
     {
       "id": "popiah",
       "termId": "popiah",
+      "sellable": false,
+      "hasQuality": false,
+      "museumDonatable": false
+    },
+    {
+      "id": "poplar-seeds",
+      "termId": "poplar-seeds",
       "sellable": false,
       "hasQuality": false,
       "museumDonatable": false
@@ -35413,6 +36376,26 @@
     {
       "id": "any-edible-ingredient",
       "termId": "any-edible-ingredient"
+    },
+    {
+      "id": "any-sea-scavengeable",
+      "termId": "any-sea-scavengeable"
+    },
+    {
+      "id": "any-tree-seed",
+      "termId": "any-tree-seed"
+    },
+    {
+      "id": "any-flower",
+      "termId": "any-flower"
+    },
+    {
+      "id": "any-dried-scavengeable",
+      "termId": "any-dried-scavengeable"
+    },
+    {
+      "id": "any-ore",
+      "termId": "any-ore"
     }
   ],
   "ingredientGroupMembers": [
@@ -36655,6 +37638,462 @@
     {
       "groupId": "any-mussel",
       "itemId": "duck-mussel"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "steamer-clam"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "blood-clam"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "jackknife-clam"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "pacific-oyster"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "mediterranean-scallop"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "arame"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "cherrystone-clam"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "gooseneck-barnacle"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "zebra-mussel"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "blue-mussel"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "eastern-oyster"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "belon-oyster"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "calico-scallop"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "purple-urchin"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "razor-clam"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "green-lip-mussel"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "kumamoto-oyster"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "bay-scallop"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "patagonian-scallop"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "kombu"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "sea-lettuce"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "green-sea-urchin"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "quahog"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "geoduck"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "horse-mussel"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "olympia-oyster"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "queen-scallop"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "king-scallop"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "sea-grapes"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "red-sea-urchin"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "heart-urchin"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "sea-salt"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "sea-mushroom"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "amber-pen-shell"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "duck-mussel"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "black-sea-urchin"
+    },
+    {
+      "groupId": "any-sea-scavengeable",
+      "itemId": "seaweed"
+    },
+    {
+      "groupId": "any-tree-seed",
+      "itemId": "maple-seeds"
+    },
+    {
+      "groupId": "any-tree-seed",
+      "itemId": "oak-seeds"
+    },
+    {
+      "groupId": "any-tree-seed",
+      "itemId": "poplar-seeds"
+    },
+    {
+      "groupId": "any-tree-seed",
+      "itemId": "mahogany-seeds"
+    },
+    {
+      "groupId": "any-tree-seed",
+      "itemId": "mushroom-tree-seeds"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "blue-dahlia"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "bluebell-blossom"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "cactus"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "cotton"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "daisy"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "fairy-rose"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "gardenia"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "helixpur-blossom"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "iris"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "lily"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "marinethorn-blossom"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "orchid"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "peony"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "petalia"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "poppy"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "rose"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "snowdrop"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "sunflower"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "canola"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "cosmo"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "daffodil"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "hibiscus"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "jepun"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "larkspur"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "lotus"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "pansy"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "rafflesia"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "titan-arum"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "tulip"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "violet"
+    },
+    {
+      "groupId": "any-flower",
+      "itemId": "white-hibiscus"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-amber-pen-shell"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-bay-scallop"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-belon-oyster"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-black-sea-urchin"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-blood-clam"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-blue-mussel"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-blue-oyster"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-calico-scallop"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-cherrystone-clam"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-duck-mussel"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-eastern-oyster"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-geoduck"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-gooseneck-barnacle"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-green-lip-mussel"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-green-sea-urchin"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-heart-urchin"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-horse-mussel"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-jackknife-clam"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-king-scallop"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-kumamoto-oyster"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-mediterranean-scallop"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-olympia-oyster"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-pacific-oyster"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-patagonian-scallop"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-purple-urchin"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-quahog"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-queen-scallop"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-razor-clam"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-red-sea-urchin"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-steamer-clam"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "dried-zebra-mussel"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "sea-mushroom-chips"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "arame-chips"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "kombu-chips"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "sea-grapes-chips"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "sea-lettuce-chips"
+    },
+    {
+      "groupId": "any-dried-scavengeable",
+      "itemId": "seaweed-chips"
+    },
+    {
+      "groupId": "any-ore",
+      "itemId": "bronze-ore"
+    },
+    {
+      "groupId": "any-ore",
+      "itemId": "silver-ore"
+    },
+    {
+      "groupId": "any-ore",
+      "itemId": "gold-ore"
+    },
+    {
+      "groupId": "any-ore",
+      "itemId": "osmium-ore"
     }
   ],
   "recipes": [
@@ -37505,6 +38944,1302 @@
       "utensilId": "skillet",
       "outputItemId": "vegan-taco",
       "outputQuantity": 2
+    },
+    {
+      "id": "recipe-bee-house",
+      "termId": "recipe-bee-house",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "bee-house",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "catching",
+      "unlockLevel": 3,
+      "unlockText": "Catching level 3"
+    },
+    {
+      "id": "recipe-cheese-press",
+      "termId": "recipe-cheese-press",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "cheese-press",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "ranching",
+      "unlockLevel": 4,
+      "unlockText": "Ranching level 4"
+    },
+    {
+      "id": "recipe-dehydrator",
+      "termId": "recipe-dehydrator",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "dehydrator",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "diving",
+      "unlockLevel": 4,
+      "unlockText": "Diving level 4"
+    },
+    {
+      "id": "recipe-keg",
+      "termId": "recipe-keg",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "keg",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 6,
+      "unlockText": "Farming level 6"
+    },
+    {
+      "id": "recipe-loom",
+      "termId": "recipe-loom",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "loom",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "ranching",
+      "unlockLevel": 6,
+      "unlockText": "Ranching level 6"
+    },
+    {
+      "id": "recipe-mason-jar",
+      "termId": "recipe-mason-jar",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "mason-jar",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 3,
+      "unlockText": "Farming level 3"
+    },
+    {
+      "id": "recipe-mayonnaise-machine",
+      "termId": "recipe-mayonnaise-machine",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "mayonnaise-machine",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "ranching",
+      "unlockLevel": 2,
+      "unlockText": "Ranching level 2"
+    },
+    {
+      "id": "recipe-oil-press",
+      "termId": "recipe-oil-press",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "oil-press",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "foraging",
+      "unlockLevel": 8,
+      "unlockText": "Foraging level 8"
+    },
+    {
+      "id": "recipe-slime-of-transmutation",
+      "termId": "recipe-slime-of-transmutation",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "slime-of-transmutation",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "combat",
+      "unlockLevel": 8,
+      "unlockText": "Combat level 8"
+    },
+    {
+      "id": "recipe-tap",
+      "termId": "recipe-tap",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "tap",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "foraging",
+      "unlockLevel": 4,
+      "unlockText": "Foraging level 4"
+    },
+    {
+      "id": "recipe-compost-bin",
+      "termId": "recipe-compost-bin",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "compost-bin",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 2,
+      "unlockText": "Farming level 2"
+    },
+    {
+      "id": "recipe-extractor",
+      "termId": "recipe-extractor",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "extractor",
+      "outputQuantity": 1,
+      "unlockKind": "harvest",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "harvest a Bronze kelp"
+    },
+    {
+      "id": "recipe-furnace",
+      "termId": "recipe-furnace",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "furnace",
+      "outputQuantity": 1,
+      "unlockKind": "mine",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "mine a Bronze ore"
+    },
+    {
+      "id": "recipe-kiln",
+      "termId": "recipe-kiln",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "kiln",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "foraging",
+      "unlockLevel": 2,
+      "unlockText": "Foraging level 2"
+    },
+    {
+      "id": "recipe-recycling-machine",
+      "termId": "recipe-recycling-machine",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "recycling-machine",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "diving",
+      "unlockLevel": 2,
+      "unlockText": "Diving level 2"
+    },
+    {
+      "id": "recipe-mushroom-log",
+      "termId": "recipe-mushroom-log",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "mushroom-log",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "foraging",
+      "unlockLevel": 6,
+      "unlockText": "Foraging level 6"
+    },
+    {
+      "id": "recipe-slime-of-replication",
+      "termId": "recipe-slime-of-replication",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "slime-of-replication",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "combat",
+      "unlockLevel": 10,
+      "unlockText": "Combat level 10"
+    },
+    {
+      "id": "recipe-solar-panel",
+      "termId": "recipe-solar-panel",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "solar-panel",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "diving",
+      "unlockLevel": 7,
+      "unlockText": "Diving level 7"
+    },
+    {
+      "id": "recipe-hay-arch",
+      "termId": "recipe-hay-arch",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "hay-arch",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "ranching",
+      "unlockLevel": 5,
+      "unlockText": "Ranching level 5"
+    },
+    {
+      "id": "recipe-hay-fence",
+      "termId": "recipe-hay-fence",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "hay-fence",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "ranching",
+      "unlockLevel": 3,
+      "unlockText": "Ranching level 3"
+    },
+    {
+      "id": "recipe-hay-floor-tile",
+      "termId": "recipe-hay-floor-tile",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "hay-floor-tile",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "ranching",
+      "unlockLevel": 3,
+      "unlockText": "Ranching level 3"
+    },
+    {
+      "id": "recipe-hay-gate",
+      "termId": "recipe-hay-gate",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "hay-gate",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "ranching",
+      "unlockLevel": 3,
+      "unlockText": "Ranching level 3"
+    },
+    {
+      "id": "recipe-hay-sign",
+      "termId": "recipe-hay-sign",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "hay-sign",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "ranching",
+      "unlockLevel": 4,
+      "unlockText": "Ranching level 4"
+    },
+    {
+      "id": "recipe-hedge-fence",
+      "termId": "recipe-hedge-fence",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "hedge-fence",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "foraging",
+      "unlockLevel": 7,
+      "unlockText": "Foraging level 7"
+    },
+    {
+      "id": "recipe-hedge-gate",
+      "termId": "recipe-hedge-gate",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "hedge-gate",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "foraging",
+      "unlockLevel": 7,
+      "unlockText": "Foraging level 7"
+    },
+    {
+      "id": "recipe-makeshift-arch",
+      "termId": "recipe-makeshift-arch",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "makeshift-arch",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 3,
+      "unlockText": "Farming level 3"
+    },
+    {
+      "id": "recipe-makeshift-fence",
+      "termId": "recipe-makeshift-fence",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "makeshift-fence",
+      "outputQuantity": 1,
+      "unlockKind": "initially",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Started with"
+    },
+    {
+      "id": "recipe-makeshift-floor-tile",
+      "termId": "recipe-makeshift-floor-tile",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "makeshift-floor-tile",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 3,
+      "unlockText": "Farming level 3"
+    },
+    {
+      "id": "recipe-makeshift-gate",
+      "termId": "recipe-makeshift-gate",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "makeshift-gate",
+      "outputQuantity": 1,
+      "unlockKind": "initially",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Started with"
+    },
+    {
+      "id": "recipe-makeshift-path",
+      "termId": "recipe-makeshift-path",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "makeshift-path",
+      "outputQuantity": 1,
+      "unlockKind": "initially",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Started with"
+    },
+    {
+      "id": "recipe-makeshift-sign",
+      "termId": "recipe-makeshift-sign",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "makeshift-sign",
+      "outputQuantity": 1,
+      "unlockKind": "initially",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Started with"
+    },
+    {
+      "id": "recipe-scrap-arch",
+      "termId": "recipe-scrap-arch",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "scrap-arch",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "diving",
+      "unlockLevel": 5,
+      "unlockText": "Diving level 5"
+    },
+    {
+      "id": "recipe-scrap-fence",
+      "termId": "recipe-scrap-fence",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "scrap-fence",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "diving",
+      "unlockLevel": 3,
+      "unlockText": "Diving level 3"
+    },
+    {
+      "id": "recipe-scrap-floor-tile",
+      "termId": "recipe-scrap-floor-tile",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "scrap-floor-tile",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "diving",
+      "unlockLevel": 3,
+      "unlockText": "Diving level 3"
+    },
+    {
+      "id": "recipe-scrap-gate",
+      "termId": "recipe-scrap-gate",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "scrap-gate",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "diving",
+      "unlockLevel": 3,
+      "unlockText": "Diving level 3"
+    },
+    {
+      "id": "recipe-scrap-sign",
+      "termId": "recipe-scrap-sign",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "scrap-sign",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "diving",
+      "unlockLevel": 4,
+      "unlockText": "Diving level 4"
+    },
+    {
+      "id": "recipe-stone-arch",
+      "termId": "recipe-stone-arch",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "stone-arch",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "mining",
+      "unlockLevel": 5,
+      "unlockText": "Mining level 5"
+    },
+    {
+      "id": "recipe-stone-fence",
+      "termId": "recipe-stone-fence",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "stone-fence",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "mining",
+      "unlockLevel": 3,
+      "unlockText": "Mining level 3"
+    },
+    {
+      "id": "recipe-stone-floor-tile",
+      "termId": "recipe-stone-floor-tile",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "stone-floor-tile",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "mining",
+      "unlockLevel": 3,
+      "unlockText": "Mining level 3"
+    },
+    {
+      "id": "recipe-stone-gate",
+      "termId": "recipe-stone-gate",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "stone-gate",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "mining",
+      "unlockLevel": 3,
+      "unlockText": "Mining level 3"
+    },
+    {
+      "id": "recipe-stone-path",
+      "termId": "recipe-stone-path",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "stone-path",
+      "outputQuantity": 1,
+      "unlockKind": "initially",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Started with"
+    },
+    {
+      "id": "recipe-stone-sign",
+      "termId": "recipe-stone-sign",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "stone-sign",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "mining",
+      "unlockLevel": 2,
+      "unlockText": "Mining level 2"
+    },
+    {
+      "id": "recipe-wood-floor-tile",
+      "termId": "recipe-wood-floor-tile",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "wood-floor-tile",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "foraging",
+      "unlockLevel": 3,
+      "unlockText": "Foraging level 3"
+    },
+    {
+      "id": "recipe-wood-path",
+      "termId": "recipe-wood-path",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "wood-path",
+      "outputQuantity": 1,
+      "unlockKind": "initially",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Started with"
+    },
+    {
+      "id": "recipe-wood-sign",
+      "termId": "recipe-wood-sign",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "wood-sign",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "foraging",
+      "unlockLevel": 4,
+      "unlockText": "Foraging level 4"
+    },
+    {
+      "id": "recipe-wooden-arch",
+      "termId": "recipe-wooden-arch",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "wooden-arch",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "foraging",
+      "unlockLevel": 5,
+      "unlockText": "Foraging level 5"
+    },
+    {
+      "id": "recipe-wooden-fence",
+      "termId": "recipe-wooden-fence",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "wooden-fence",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "foraging",
+      "unlockLevel": 3,
+      "unlockText": "Foraging level 3"
+    },
+    {
+      "id": "recipe-wooden-gate",
+      "termId": "recipe-wooden-gate",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "wooden-gate",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "foraging",
+      "unlockLevel": 3,
+      "unlockText": "Foraging level 3"
+    },
+    {
+      "id": "recipe-hay-chest",
+      "termId": "recipe-hay-chest",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "hay-chest",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "ranching",
+      "unlockLevel": 5,
+      "unlockText": "Ranching level 5"
+    },
+    {
+      "id": "recipe-makeshift-chest",
+      "termId": "recipe-makeshift-chest",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "makeshift-chest",
+      "outputQuantity": 1,
+      "unlockKind": "initially",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Started with"
+    },
+    {
+      "id": "recipe-scrap-chest",
+      "termId": "recipe-scrap-chest",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "scrap-chest",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "diving",
+      "unlockLevel": 5,
+      "unlockText": "Diving level 5"
+    },
+    {
+      "id": "recipe-stone-chest",
+      "termId": "recipe-stone-chest",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "stone-chest",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "mining",
+      "unlockLevel": 5,
+      "unlockText": "Mining level 5"
+    },
+    {
+      "id": "recipe-wooden-chest",
+      "termId": "recipe-wooden-chest",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "wooden-chest",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "foraging",
+      "unlockLevel": 5,
+      "unlockText": "Foraging level 5"
+    },
+    {
+      "id": "recipe-fertilizer-i",
+      "termId": "recipe-fertilizer-i",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "fertilizer-i",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 1,
+      "unlockText": "Farming level 1"
+    },
+    {
+      "id": "recipe-fertilizer-ii",
+      "termId": "recipe-fertilizer-ii",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "fertilizer-ii",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 5,
+      "unlockText": "Farming level 5"
+    },
+    {
+      "id": "recipe-fertilizer-iii",
+      "termId": "recipe-fertilizer-iii",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "fertilizer-iii",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 8,
+      "unlockText": "Farming level 8"
+    },
+    {
+      "id": "recipe-flash-i",
+      "termId": "recipe-flash-i",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "flash-i",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 2,
+      "unlockText": "Farming level 2"
+    },
+    {
+      "id": "recipe-flash-ii",
+      "termId": "recipe-flash-ii",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "flash-ii",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 7,
+      "unlockText": "Farming level 7"
+    },
+    {
+      "id": "recipe-flash-iii",
+      "termId": "recipe-flash-iii",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "flash-iii",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 9,
+      "unlockText": "Farming level 9"
+    },
+    {
+      "id": "recipe-hydro-i",
+      "termId": "recipe-hydro-i",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "hydro-i",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 3,
+      "unlockText": "Farming level 3"
+    },
+    {
+      "id": "recipe-hydro-ii",
+      "termId": "recipe-hydro-ii",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "hydro-ii",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 4,
+      "unlockText": "Farming level 4"
+    },
+    {
+      "id": "recipe-hydro-iii",
+      "termId": "recipe-hydro-iii",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "hydro-iii",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 8,
+      "unlockText": "Farming level 8"
+    },
+    {
+      "id": "recipe-auto-fertilizer",
+      "termId": "recipe-auto-fertilizer",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "auto-fertilizer",
+      "outputQuantity": 1,
+      "unlockKind": "lab",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Lings Lab"
+    },
+    {
+      "id": "recipe-auto-sfh",
+      "termId": "recipe-auto-sfh",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "auto-sfh",
+      "outputQuantity": 1,
+      "unlockKind": "lab",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Lings Lab"
+    },
+    {
+      "id": "recipe-auto-seed",
+      "termId": "recipe-auto-seed",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "auto-seed",
+      "outputQuantity": 1,
+      "unlockKind": "lab",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Lings Lab"
+    },
+    {
+      "id": "recipe-makeshift-scarecrow",
+      "termId": "recipe-makeshift-scarecrow",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "makeshift-scarecrow",
+      "outputQuantity": 1,
+      "unlockKind": "initially",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Started with"
+    },
+    {
+      "id": "recipe-ordinary-scarecrow",
+      "termId": "recipe-ordinary-scarecrow",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "ordinary-scarecrow",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 4,
+      "unlockText": "Farming level 4"
+    },
+    {
+      "id": "recipe-sprinkler-i",
+      "termId": "recipe-sprinkler-i",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "sprinkler-i",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 2,
+      "unlockText": "Farming level 2"
+    },
+    {
+      "id": "recipe-sprinkler-ii",
+      "termId": "recipe-sprinkler-ii",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "sprinkler-ii",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 6,
+      "unlockText": "Farming level 6"
+    },
+    {
+      "id": "recipe-sprinkler-iii",
+      "termId": "recipe-sprinkler-iii",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "sprinkler-iii",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 9,
+      "unlockText": "Farming level 9"
+    },
+    {
+      "id": "recipe-lumina-sprinkler-i",
+      "termId": "recipe-lumina-sprinkler-i",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "lumina-sprinkler-i",
+      "outputQuantity": 1,
+      "unlockKind": "ocean-farm",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming."
+    },
+    {
+      "id": "recipe-lumina-sprinkler-ii",
+      "termId": "recipe-lumina-sprinkler-ii",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "lumina-sprinkler-ii",
+      "outputQuantity": 1,
+      "unlockKind": "ocean-farm",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming."
+    },
+    {
+      "id": "recipe-lumina-sprinkler-iii",
+      "termId": "recipe-lumina-sprinkler-iii",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "lumina-sprinkler-iii",
+      "outputQuantity": 1,
+      "unlockKind": "ocean-farm",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming."
+    },
+    {
+      "id": "recipe-anemone-auto-fertilizer",
+      "termId": "recipe-anemone-auto-fertilizer",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "anemone-auto-fertilizer",
+      "outputQuantity": 1,
+      "unlockKind": "ocean-farm",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming."
+    },
+    {
+      "id": "recipe-anemone-auto-seed",
+      "termId": "recipe-anemone-auto-seed",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "anemone-auto-seed",
+      "outputQuantity": 1,
+      "unlockKind": "ocean-farm",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming."
+    },
+    {
+      "id": "recipe-anemone-auto-harvest",
+      "termId": "recipe-anemone-auto-harvest",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "anemone-auto-harvest",
+      "outputQuantity": 1,
+      "unlockKind": "ocean-farm",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming."
+    },
+    {
+      "id": "recipe-anemone-auto-sfh",
+      "termId": "recipe-anemone-auto-sfh",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "anemone-auto-sfh",
+      "outputQuantity": 1,
+      "unlockKind": "ocean-farm",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming."
+    },
+    {
+      "id": "recipe-ball-of-goop",
+      "termId": "recipe-ball-of-goop",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "ball-of-goop",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "combat",
+      "unlockLevel": 1,
+      "unlockText": "Combat level 1"
+    },
+    {
+      "id": "recipe-candied-tree-seed",
+      "termId": "recipe-candied-tree-seed",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "candied-tree-seed",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "foraging",
+      "unlockLevel": 1,
+      "unlockText": "Foraging level 1"
+    },
+    {
+      "id": "recipe-scuba-snack",
+      "termId": "recipe-scuba-snack",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "scuba-snack",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "diving",
+      "unlockLevel": 1,
+      "unlockText": "Diving level 1"
+    },
+    {
+      "id": "recipe-crawling-critter-scent",
+      "termId": "recipe-crawling-critter-scent",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "crawling-critter-scent",
+      "outputQuantity": 2,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "catching",
+      "unlockLevel": 4,
+      "unlockText": "Catching level 4"
+    },
+    {
+      "id": "recipe-floating-critter-scent",
+      "termId": "recipe-floating-critter-scent",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "floating-critter-scent",
+      "outputQuantity": 2,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "catching",
+      "unlockLevel": 9,
+      "unlockText": "Catching level 9"
+    },
+    {
+      "id": "recipe-flying-insect-scent",
+      "termId": "recipe-flying-insect-scent",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "flying-insect-scent",
+      "outputQuantity": 2,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "catching",
+      "unlockLevel": 7,
+      "unlockText": "Catching level 7"
+    },
+    {
+      "id": "recipe-ground-insect-scent",
+      "termId": "recipe-ground-insect-scent",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "ground-insect-scent",
+      "outputQuantity": 2,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "catching",
+      "unlockLevel": 1,
+      "unlockText": "Catching level 1"
+    },
+    {
+      "id": "recipe-small-fish-bait",
+      "termId": "recipe-small-fish-bait",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "small-fish-bait",
+      "outputQuantity": 2,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "fishing",
+      "unlockLevel": 1,
+      "unlockText": "Fishing level 1"
+    },
+    {
+      "id": "recipe-medium-fish-bait",
+      "termId": "recipe-medium-fish-bait",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "medium-fish-bait",
+      "outputQuantity": 2,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "fishing",
+      "unlockLevel": 4,
+      "unlockText": "Fishing level 4"
+    },
+    {
+      "id": "recipe-large-fish-bait",
+      "termId": "recipe-large-fish-bait",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "large-fish-bait",
+      "outputQuantity": 2,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "fishing",
+      "unlockLevel": 8,
+      "unlockText": "Fishing level 8"
+    },
+    {
+      "id": "recipe-ground-insect-trap",
+      "termId": "recipe-ground-insect-trap",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "ground-insect-trap",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "catching",
+      "unlockLevel": 3,
+      "unlockText": "Catching level 3"
+    },
+    {
+      "id": "recipe-crawler-trap",
+      "termId": "recipe-crawler-trap",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "crawler-trap",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "catching",
+      "unlockLevel": 5,
+      "unlockText": "Catching level 5"
+    },
+    {
+      "id": "recipe-flying-insect-trap",
+      "termId": "recipe-flying-insect-trap",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "flying-insect-trap",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "catching",
+      "unlockLevel": 6,
+      "unlockText": "Catching level 6"
+    },
+    {
+      "id": "recipe-float-trap",
+      "termId": "recipe-float-trap",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "float-trap",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "catching",
+      "unlockLevel": 8,
+      "unlockText": "Catching level 8"
+    },
+    {
+      "id": "recipe-explosive-i",
+      "termId": "recipe-explosive-i",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "explosive-i",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "mining",
+      "unlockLevel": 1,
+      "unlockText": "Mining Level 1"
+    },
+    {
+      "id": "recipe-explosive-ii",
+      "termId": "recipe-explosive-ii",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "explosive-ii",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "mining",
+      "unlockLevel": 6,
+      "unlockText": "Mining Level 6"
+    },
+    {
+      "id": "recipe-explosive-iii",
+      "termId": "recipe-explosive-iii",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "explosive-iii",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "mining",
+      "unlockLevel": 9,
+      "unlockText": "Mining Level 9"
+    },
+    {
+      "id": "recipe-vortexanator-i",
+      "termId": "recipe-vortexanator-i",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "vortexanator-i",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "diving",
+      "unlockLevel": 1,
+      "unlockText": "Diving level 1"
+    },
+    {
+      "id": "recipe-vortexanator-ii",
+      "termId": "recipe-vortexanator-ii",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "vortexanator-ii",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "diving",
+      "unlockLevel": 6,
+      "unlockText": "Diving level 6"
+    },
+    {
+      "id": "recipe-vortexanator-iii",
+      "termId": "recipe-vortexanator-iii",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "vortexanator-iii",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "diving",
+      "unlockLevel": 9,
+      "unlockText": "Diving level 9"
+    },
+    {
+      "id": "recipe-slime-trap",
+      "termId": "recipe-slime-trap",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "slime-trap",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "combat",
+      "unlockLevel": 1,
+      "unlockText": "Combat level 1"
+    },
+    {
+      "id": "recipe-decoy",
+      "termId": "recipe-decoy",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "decoy",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "combat",
+      "unlockLevel": 2,
+      "unlockText": "Combat level 2"
+    },
+    {
+      "id": "recipe-spring-trap",
+      "termId": "recipe-spring-trap",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "spring-trap",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "combat",
+      "unlockLevel": 4,
+      "unlockText": "Combat level 4"
+    },
+    {
+      "id": "recipe-glue-trap",
+      "termId": "recipe-glue-trap",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "glue-trap",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "combat",
+      "unlockLevel": 4,
+      "unlockText": "Combat level 4"
+    },
+    {
+      "id": "recipe-shock-trap",
+      "termId": "recipe-shock-trap",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "shock-trap",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "combat",
+      "unlockLevel": 6,
+      "unlockText": "Combat level 6"
+    },
+    {
+      "id": "recipe-spikes",
+      "termId": "recipe-spikes",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "spikes",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "combat",
+      "unlockLevel": 7,
+      "unlockText": "Combat level 7"
+    },
+    {
+      "id": "recipe-rope",
+      "termId": "recipe-rope",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "rope",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "mining",
+      "unlockLevel": 2,
+      "unlockText": "Mining Level 2"
+    },
+    {
+      "id": "recipe-flower-bouquet",
+      "termId": "recipe-flower-bouquet",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "flower-bouquet",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "foraging",
+      "unlockLevel": 2,
+      "unlockText": "Foraging Level 2"
+    },
+    {
+      "id": "recipe-solar-core",
+      "termId": "recipe-solar-core",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "solar-core",
+      "outputQuantity": 1,
+      "unlockKind": "ocean-farm",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Unlock underwater farm"
+    },
+    {
+      "id": "recipe-weather-conch",
+      "termId": "recipe-weather-conch",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "weather-conch",
+      "outputQuantity": 1,
+      "unlockKind": "quest",
+      "unlockMasteryId": null,
+      "unlockLevel": null,
+      "unlockText": "Complete Song of the Sea quest"
+    },
+    {
+      "id": "recipe-aging-barrel",
+      "termId": "recipe-aging-barrel",
+      "kind": "crafting",
+      "utensilId": null,
+      "outputItemId": "aging-barrel",
+      "outputQuantity": 1,
+      "unlockKind": "mastery",
+      "unlockMasteryId": "farming",
+      "unlockLevel": 10,
+      "unlockText": "Farming level 10"
     }
   ],
   "recipeIngredients": [
@@ -39722,6 +42457,1894 @@
       "quantity": 1,
       "itemId": null,
       "groupId": "any-vegetable",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-bee-house",
+      "position": 1,
+      "quantity": 50,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-bee-house",
+      "position": 2,
+      "quantity": 15,
+      "itemId": "bronze-ore",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-cheese-press",
+      "position": 1,
+      "quantity": 30,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-cheese-press",
+      "position": 2,
+      "quantity": 2,
+      "itemId": "bronze-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-cheese-press",
+      "position": 3,
+      "quantity": 2,
+      "itemId": "silver-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-cheese-press",
+      "position": 4,
+      "quantity": 30,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-dehydrator",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "bronze-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-dehydrator",
+      "position": 2,
+      "quantity": 30,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-dehydrator",
+      "position": 3,
+      "quantity": 2,
+      "itemId": "silver-kelp-essence",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-dehydrator",
+      "position": 4,
+      "quantity": 5,
+      "itemId": "sea-salt",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-keg",
+      "position": 1,
+      "quantity": 30,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-keg",
+      "position": 2,
+      "quantity": 2,
+      "itemId": "bronze-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-keg",
+      "position": 3,
+      "quantity": 1,
+      "itemId": "silver-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-keg",
+      "position": 4,
+      "quantity": 20,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-loom",
+      "position": 1,
+      "quantity": 30,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-loom",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "gold-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-loom",
+      "position": 3,
+      "quantity": 25,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-mason-jar",
+      "position": 1,
+      "quantity": 30,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-mason-jar",
+      "position": 2,
+      "quantity": 12,
+      "itemId": "glass",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-mayonnaise-machine",
+      "position": 1,
+      "quantity": 50,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-mayonnaise-machine",
+      "position": 2,
+      "quantity": 3,
+      "itemId": "bronze-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-mayonnaise-machine",
+      "position": 3,
+      "quantity": 20,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-oil-press",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "hardwood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-oil-press",
+      "position": 2,
+      "quantity": 3,
+      "itemId": "silver-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-oil-press",
+      "position": 3,
+      "quantity": 30,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-oil-press",
+      "position": 4,
+      "quantity": 25,
+      "itemId": "glass",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-slime-of-transmutation",
+      "position": 1,
+      "quantity": 5,
+      "itemId": "gold-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-slime-of-transmutation",
+      "position": 2,
+      "quantity": 30,
+      "itemId": "glass",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-slime-of-transmutation",
+      "position": 3,
+      "quantity": 2,
+      "itemId": "osmium-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-slime-of-transmutation",
+      "position": 4,
+      "quantity": 20,
+      "itemId": "slime-goop",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-tap",
+      "position": 1,
+      "quantity": 50,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-tap",
+      "position": 2,
+      "quantity": 3,
+      "itemId": "bronze-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-compost-bin",
+      "position": 1,
+      "quantity": 20,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-compost-bin",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "sap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-compost-bin",
+      "position": 3,
+      "quantity": 5,
+      "itemId": "trash",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-extractor",
+      "position": 1,
+      "quantity": 40,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-extractor",
+      "position": 2,
+      "quantity": 20,
+      "itemId": "bronze-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-extractor",
+      "position": 3,
+      "quantity": 20,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-furnace",
+      "position": 1,
+      "quantity": 40,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-furnace",
+      "position": 2,
+      "quantity": 20,
+      "itemId": "bronze-ore",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-kiln",
+      "position": 1,
+      "quantity": 25,
+      "itemId": "stone",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-kiln",
+      "position": 2,
+      "quantity": 20,
+      "itemId": "bronze-ore",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-recycling-machine",
+      "position": 1,
+      "quantity": 30,
+      "itemId": "stone",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-recycling-machine",
+      "position": 2,
+      "quantity": 20,
+      "itemId": "trash",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-recycling-machine",
+      "position": 3,
+      "quantity": 15,
+      "itemId": "bronze-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-mushroom-log",
+      "position": 1,
+      "quantity": 15,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-mushroom-log",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "compost",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-slime-of-replication",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "osmium-kelp-essence",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-slime-of-replication",
+      "position": 2,
+      "quantity": 30,
+      "itemId": "glass",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-slime-of-replication",
+      "position": 3,
+      "quantity": 5,
+      "itemId": "gold-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-slime-of-replication",
+      "position": 4,
+      "quantity": 20,
+      "itemId": "slime-goop",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-solar-panel",
+      "position": 1,
+      "quantity": 20,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-solar-panel",
+      "position": 2,
+      "quantity": 20,
+      "itemId": "glass",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-solar-panel",
+      "position": 3,
+      "quantity": 3,
+      "itemId": "gold-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hay-arch",
+      "position": 1,
+      "quantity": 10,
+      "itemId": "hay",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hay-fence",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "hay",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hay-floor-tile",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "hay",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hay-gate",
+      "position": 1,
+      "quantity": 5,
+      "itemId": "hay",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hay-sign",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hay-sign",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "hay",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hedge-fence",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "fiber",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hedge-gate",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "compost",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hedge-gate",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "fiber",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-arch",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-arch",
+      "position": 2,
+      "quantity": 10,
+      "itemId": "trash",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-fence",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-fence",
+      "position": 2,
+      "quantity": 1,
+      "itemId": "trash",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-floor-tile",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-floor-tile",
+      "position": 2,
+      "quantity": 2,
+      "itemId": "trash",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-gate",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-gate",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "trash",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-path",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "trash",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-sign",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-sign",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "trash",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-scrap-arch",
+      "position": 1,
+      "quantity": 10,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-scrap-fence",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-scrap-floor-tile",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-scrap-gate",
+      "position": 1,
+      "quantity": 5,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-scrap-sign",
+      "position": 1,
+      "quantity": 5,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-stone-arch",
+      "position": 1,
+      "quantity": 10,
+      "itemId": "stone",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-stone-fence",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "stone",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-stone-floor-tile",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "stone",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-stone-gate",
+      "position": 1,
+      "quantity": 5,
+      "itemId": "stone",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-stone-path",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "stone",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-stone-sign",
+      "position": 1,
+      "quantity": 5,
+      "itemId": "stone",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-wood-floor-tile",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-wood-path",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-wood-sign",
+      "position": 1,
+      "quantity": 5,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-wooden-arch",
+      "position": 1,
+      "quantity": 10,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-wooden-fence",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-wooden-gate",
+      "position": 1,
+      "quantity": 5,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hay-chest",
+      "position": 1,
+      "quantity": 30,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hay-chest",
+      "position": 2,
+      "quantity": 20,
+      "itemId": "hay",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-chest",
+      "position": 1,
+      "quantity": 25,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-chest",
+      "position": 2,
+      "quantity": 10,
+      "itemId": "trash",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-scrap-chest",
+      "position": 1,
+      "quantity": 30,
+      "itemId": "stone",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-stone-chest",
+      "position": 1,
+      "quantity": 50,
+      "itemId": "stone",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-wooden-chest",
+      "position": 1,
+      "quantity": 50,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-fertilizer-i",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "compost",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-fertilizer-i",
+      "position": 2,
+      "quantity": 1,
+      "itemId": "sap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-fertilizer-ii",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "compost",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-fertilizer-ii",
+      "position": 2,
+      "quantity": 1,
+      "itemId": "sap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-fertilizer-ii",
+      "position": 3,
+      "quantity": 1,
+      "itemId": "silver-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-fertilizer-iii",
+      "position": 1,
+      "quantity": 3,
+      "itemId": "compost",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-fertilizer-iii",
+      "position": 2,
+      "quantity": 1,
+      "itemId": "sap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-flash-i",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "compost",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-flash-i",
+      "position": 2,
+      "quantity": 1,
+      "itemId": null,
+      "groupId": "any-sea-scavengeable",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-flash-ii",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "compost",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-flash-ii",
+      "position": 2,
+      "quantity": 1,
+      "itemId": "silver-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-flash-ii",
+      "position": 3,
+      "quantity": 1,
+      "itemId": null,
+      "groupId": "any-sea-scavengeable",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-flash-iii",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "compost",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-flash-iii",
+      "position": 2,
+      "quantity": 1,
+      "itemId": null,
+      "groupId": "any-sea-scavengeable",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-flash-iii",
+      "position": 3,
+      "quantity": 1,
+      "itemId": "gold-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hydro-i",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "stone",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hydro-ii",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "stone",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hydro-ii",
+      "position": 2,
+      "quantity": 2,
+      "itemId": "compost",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hydro-iii",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "stone",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hydro-iii",
+      "position": 2,
+      "quantity": 2,
+      "itemId": "compost",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-hydro-iii",
+      "position": 3,
+      "quantity": 1,
+      "itemId": "slime-goop",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-auto-fertilizer",
+      "position": 1,
+      "quantity": 20,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-auto-fertilizer",
+      "position": 2,
+      "quantity": 1,
+      "itemId": "battery",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-auto-fertilizer",
+      "position": 3,
+      "quantity": 1,
+      "itemId": "gold-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-auto-fertilizer",
+      "position": 4,
+      "quantity": 1,
+      "itemId": "silver-kelp-essence",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-auto-sfh",
+      "position": 1,
+      "quantity": 10,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-auto-sfh",
+      "position": 2,
+      "quantity": 10,
+      "itemId": "gold-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-auto-sfh",
+      "position": 3,
+      "quantity": 10,
+      "itemId": "osmium-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-auto-sfh",
+      "position": 4,
+      "quantity": 1,
+      "itemId": "battery",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-auto-seed",
+      "position": 1,
+      "quantity": 10,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-auto-seed",
+      "position": 2,
+      "quantity": 10,
+      "itemId": "gold-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-auto-seed",
+      "position": 3,
+      "quantity": 10,
+      "itemId": "osmium-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-auto-seed",
+      "position": 4,
+      "quantity": 1,
+      "itemId": "battery",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-scarecrow",
+      "position": 1,
+      "quantity": 10,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-makeshift-scarecrow",
+      "position": 2,
+      "quantity": 15,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-ordinary-scarecrow",
+      "position": 1,
+      "quantity": 20,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-ordinary-scarecrow",
+      "position": 2,
+      "quantity": 10,
+      "itemId": "fiber",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-ordinary-scarecrow",
+      "position": 3,
+      "quantity": 10,
+      "itemId": "sap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-sprinkler-i",
+      "position": 1,
+      "quantity": 10,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-sprinkler-i",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "bronze-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-sprinkler-i",
+      "position": 3,
+      "quantity": 5,
+      "itemId": "silver-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-sprinkler-ii",
+      "position": 1,
+      "quantity": 10,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-sprinkler-ii",
+      "position": 2,
+      "quantity": 7,
+      "itemId": "silver-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-sprinkler-ii",
+      "position": 3,
+      "quantity": 7,
+      "itemId": "gold-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-sprinkler-iii",
+      "position": 1,
+      "quantity": 10,
+      "itemId": "scrap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-sprinkler-iii",
+      "position": 2,
+      "quantity": 10,
+      "itemId": "gold-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-sprinkler-iii",
+      "position": 3,
+      "quantity": 10,
+      "itemId": "osmium-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-sprinkler-iii",
+      "position": 4,
+      "quantity": 1,
+      "itemId": "battery",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-lumina-sprinkler-i",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "bronze-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-lumina-sprinkler-i",
+      "position": 2,
+      "quantity": 10,
+      "itemId": "silver-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-lumina-sprinkler-i",
+      "position": 3,
+      "quantity": 1,
+      "itemId": "solar-core",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-lumina-sprinkler-ii",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "silver-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-lumina-sprinkler-ii",
+      "position": 2,
+      "quantity": 10,
+      "itemId": "gold-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-lumina-sprinkler-ii",
+      "position": 3,
+      "quantity": 3,
+      "itemId": "solar-core",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-lumina-sprinkler-iii",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "gold-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-lumina-sprinkler-iii",
+      "position": 2,
+      "quantity": 10,
+      "itemId": "osmium-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-lumina-sprinkler-iii",
+      "position": 3,
+      "quantity": 5,
+      "itemId": "solar-core",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-fertilizer",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "solar-core",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-fertilizer",
+      "position": 2,
+      "quantity": 3,
+      "itemId": "bronze-kelp-essence",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-fertilizer",
+      "position": 3,
+      "quantity": 5,
+      "itemId": null,
+      "groupId": "any-sea-scavengeable",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-fertilizer",
+      "position": 4,
+      "quantity": 2,
+      "itemId": "slime-goop",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-seed",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "solar-core",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-seed",
+      "position": 2,
+      "quantity": 3,
+      "itemId": "silver-kelp-essence",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-seed",
+      "position": 3,
+      "quantity": 5,
+      "itemId": null,
+      "groupId": "any-sea-scavengeable",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-seed",
+      "position": 4,
+      "quantity": 2,
+      "itemId": "slime-goop",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-harvest",
+      "position": 1,
+      "quantity": 3,
+      "itemId": "solar-core",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-harvest",
+      "position": 2,
+      "quantity": 3,
+      "itemId": "gold-kelp-essence",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-harvest",
+      "position": 3,
+      "quantity": 5,
+      "itemId": null,
+      "groupId": "any-sea-scavengeable",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-harvest",
+      "position": 4,
+      "quantity": 2,
+      "itemId": "slime-goop",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-sfh",
+      "position": 1,
+      "quantity": 5,
+      "itemId": "solar-core",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-sfh",
+      "position": 2,
+      "quantity": 3,
+      "itemId": "osmium-kelp-essence",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-sfh",
+      "position": 3,
+      "quantity": 5,
+      "itemId": null,
+      "groupId": "any-sea-scavengeable",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-anemone-auto-sfh",
+      "position": 4,
+      "quantity": 2,
+      "itemId": "slime-goop",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-ball-of-goop",
+      "position": 1,
+      "quantity": 3,
+      "itemId": "slime-goop",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-candied-tree-seed",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "sap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-candied-tree-seed",
+      "position": 2,
+      "quantity": 1,
+      "itemId": null,
+      "groupId": "any-tree-seed",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-scuba-snack",
+      "position": 1,
+      "quantity": 10,
+      "itemId": "seaweed",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-crawling-critter-scent",
+      "position": 1,
+      "quantity": 1,
+      "itemId": null,
+      "groupId": "any-flower",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-crawling-critter-scent",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "seaweed",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-floating-critter-scent",
+      "position": 1,
+      "quantity": 1,
+      "itemId": null,
+      "groupId": "any-flower",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-floating-critter-scent",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "sea-salt",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-flying-insect-scent",
+      "position": 1,
+      "quantity": 1,
+      "itemId": null,
+      "groupId": "any-flower",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-flying-insect-scent",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "fiber",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-ground-insect-scent",
+      "position": 1,
+      "quantity": 1,
+      "itemId": null,
+      "groupId": "any-flower",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-ground-insect-scent",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "sap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-small-fish-bait",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "bronze-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-small-fish-bait",
+      "position": 2,
+      "quantity": 2,
+      "itemId": "seaweed",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-medium-fish-bait",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "seaweed",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-medium-fish-bait",
+      "position": 2,
+      "quantity": 1,
+      "itemId": null,
+      "groupId": "any-insect",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-large-fish-bait",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "seaweed",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-large-fish-bait",
+      "position": 2,
+      "quantity": 1,
+      "itemId": null,
+      "groupId": "any-fish",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-ground-insect-trap",
+      "position": 1,
+      "quantity": 5,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-ground-insect-trap",
+      "position": 2,
+      "quantity": 1,
+      "itemId": "silver-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-ground-insect-trap",
+      "position": 3,
+      "quantity": 5,
+      "itemId": "fiber",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-crawler-trap",
+      "position": 1,
+      "quantity": 5,
+      "itemId": "seaweed",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-crawler-trap",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-crawler-trap",
+      "position": 3,
+      "quantity": 1,
+      "itemId": "silver-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-flying-insect-trap",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "glass",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-flying-insect-trap",
+      "position": 2,
+      "quantity": 1,
+      "itemId": "gold-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-flying-insect-trap",
+      "position": 3,
+      "quantity": 1,
+      "itemId": null,
+      "groupId": "any-honey",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-float-trap",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "gold-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-float-trap",
+      "position": 2,
+      "quantity": 1,
+      "itemId": null,
+      "groupId": "any-dried-scavengeable",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-float-trap",
+      "position": 3,
+      "quantity": 1,
+      "itemId": "glass",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-explosive-i",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "bronze-ore",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-explosive-i",
+      "position": 2,
+      "quantity": 1,
+      "itemId": "coal",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-explosive-ii",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "coal",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-explosive-ii",
+      "position": 2,
+      "quantity": 3,
+      "itemId": "silver-ore",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-explosive-iii",
+      "position": 1,
+      "quantity": 3,
+      "itemId": "coal",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-explosive-iii",
+      "position": 2,
+      "quantity": 4,
+      "itemId": "osmium-ore",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-vortexanator-i",
+      "position": 1,
+      "quantity": 1,
+      "itemId": "glass",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-vortexanator-i",
+      "position": 2,
+      "quantity": 2,
+      "itemId": "bronze-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-vortexanator-ii",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "glass",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-vortexanator-ii",
+      "position": 2,
+      "quantity": 3,
+      "itemId": "silver-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-vortexanator-iii",
+      "position": 1,
+      "quantity": 2,
+      "itemId": "glass",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-vortexanator-iii",
+      "position": 2,
+      "quantity": 3,
+      "itemId": "gold-kelp",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-slime-trap",
+      "position": 1,
+      "quantity": 2,
+      "itemId": null,
+      "groupId": "any-ore",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-slime-trap",
+      "position": 2,
+      "quantity": 2,
+      "itemId": "slime-goop",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-decoy",
+      "position": 1,
+      "quantity": 2,
+      "itemId": null,
+      "groupId": "any-ore",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-decoy",
+      "position": 2,
+      "quantity": 1,
+      "itemId": "tough-meat",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-decoy",
+      "position": 3,
+      "quantity": 1,
+      "itemId": "silky-fur",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-spring-trap",
+      "position": 1,
+      "quantity": 2,
+      "itemId": null,
+      "groupId": "any-ore",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-spring-trap",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "wood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-glue-trap",
+      "position": 1,
+      "quantity": 2,
+      "itemId": null,
+      "groupId": "any-ore",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-glue-trap",
+      "position": 2,
+      "quantity": 5,
+      "itemId": "sap",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-glue-trap",
+      "position": 3,
+      "quantity": 1,
+      "itemId": "dark-essence",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-shock-trap",
+      "position": 1,
+      "quantity": 2,
+      "itemId": null,
+      "groupId": "any-ore",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-shock-trap",
+      "position": 2,
+      "quantity": 1,
+      "itemId": "battery",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-spikes",
+      "position": 1,
+      "quantity": 10,
+      "itemId": null,
+      "groupId": "any-ore",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-rope",
+      "position": 1,
+      "quantity": 199,
+      "itemId": "stone",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-flower-bouquet",
+      "position": 1,
+      "quantity": 5,
+      "itemId": null,
+      "groupId": "any-flower",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-solar-core",
+      "position": 1,
+      "quantity": 10,
+      "itemId": "solar-fragment",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-weather-conch",
+      "position": 1,
+      "quantity": 2,
+      "itemId": null,
+      "groupId": "any-sea-scavengeable",
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-weather-conch",
+      "position": 2,
+      "quantity": 1,
+      "itemId": "solar-core",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-weather-conch",
+      "position": 3,
+      "quantity": 1,
+      "itemId": "wind-essence",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-weather-conch",
+      "position": 4,
+      "quantity": 1,
+      "itemId": "water-essence",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-aging-barrel",
+      "position": 1,
+      "quantity": 25,
+      "itemId": "hardwood",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-aging-barrel",
+      "position": 2,
+      "quantity": 2,
+      "itemId": "osmium-bar",
+      "groupId": null,
+      "alternativeKey": null
+    },
+    {
+      "recipeId": "recipe-aging-barrel",
+      "position": 3,
+      "quantity": 1,
+      "itemId": "resin",
+      "groupId": null,
       "alternativeKey": null
     }
   ],
@@ -50229,6 +54852,689 @@
       "assetPath": "icons/yogurt-machine.png",
       "iconStatus": "informed",
       "sourceId": "wiki-yogurt-machine"
+    },
+    {
+      "termId": "recipe-bee-house",
+      "assetPath": "icons/bee-house.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-artisan"
+    },
+    {
+      "termId": "recipe-cheese-press",
+      "assetPath": "icons/cheese-press.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-artisan"
+    },
+    {
+      "termId": "recipe-dehydrator",
+      "assetPath": "icons/dehydrator.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-dehydrator"
+    },
+    {
+      "termId": "recipe-keg",
+      "assetPath": "icons/keg.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-artisan"
+    },
+    {
+      "termId": "recipe-loom",
+      "assetPath": "icons/loom.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-artisan"
+    },
+    {
+      "termId": "recipe-mason-jar",
+      "assetPath": "icons/mason-jar.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-artisan"
+    },
+    {
+      "termId": "recipe-mayonnaise-machine",
+      "assetPath": "icons/mayonnaise-machine.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-artisan"
+    },
+    {
+      "termId": "recipe-oil-press",
+      "assetPath": "icons/oil-press.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-artisan"
+    },
+    {
+      "termId": "recipe-slime-of-transmutation",
+      "assetPath": "icons/slime-of-transmutation.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-tap",
+      "assetPath": "icons/tap.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-artisan"
+    },
+    {
+      "termId": "recipe-compost-bin",
+      "assetPath": "icons/compost-bin.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-compost-bin"
+    },
+    {
+      "termId": "recipe-extractor",
+      "assetPath": "icons/extractor.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-extractor"
+    },
+    {
+      "termId": "recipe-furnace",
+      "assetPath": "icons/furnace.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-furnace"
+    },
+    {
+      "termId": "recipe-kiln",
+      "assetPath": "icons/kiln.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-kiln"
+    },
+    {
+      "termId": "recipe-recycling-machine",
+      "assetPath": "icons/recycling-machine.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-recycling-machine"
+    },
+    {
+      "termId": "recipe-mushroom-log",
+      "assetPath": "icons/mushroom-log.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-slime-of-replication",
+      "assetPath": "icons/slime-of-replication.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-solar-panel",
+      "assetPath": "icons/solar-panel.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-hay-arch",
+      "assetPath": "icons/hay-arch.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-hay-fence",
+      "assetPath": "icons/hay-fence.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-hay-floor-tile",
+      "assetPath": "icons/hay-floor-tile.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-hay-gate",
+      "assetPath": "icons/hay-gate.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-hay-sign",
+      "assetPath": "icons/hay-sign.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-hedge-fence",
+      "assetPath": "icons/hedge-fence.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-hedge-gate",
+      "assetPath": "icons/hedge-gate.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-makeshift-arch",
+      "assetPath": "icons/makeshift-arch.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-makeshift-fence",
+      "assetPath": "icons/makeshift-fence.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-makeshift-floor-tile",
+      "assetPath": "icons/makeshift-floor-tile.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-makeshift-gate",
+      "assetPath": "icons/makeshift-gate.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-makeshift-path",
+      "assetPath": "icons/makeshift-path.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-makeshift-sign",
+      "assetPath": "icons/makeshift-sign.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-scrap-arch",
+      "assetPath": "icons/scrap-arch.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-scrap-arch"
+    },
+    {
+      "termId": "recipe-scrap-fence",
+      "assetPath": "icons/scrap-fence.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-scrap-fence"
+    },
+    {
+      "termId": "recipe-scrap-floor-tile",
+      "assetPath": "icons/scrap-floor-tile.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-scrap-gate",
+      "assetPath": "icons/scrap-gate.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-scrap-sign",
+      "assetPath": "icons/scrap-sign.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-stone-arch",
+      "assetPath": "icons/stone-arch.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-stone-fence",
+      "assetPath": "icons/stone-fence.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-stone-floor-tile",
+      "assetPath": "icons/stone-floor-tile.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-stone-gate",
+      "assetPath": "icons/stone-gate.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-stone-path",
+      "assetPath": "icons/stone-path.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-stone-sign",
+      "assetPath": "icons/stone-sign.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-wood-floor-tile",
+      "assetPath": "icons/wood-floor-tile.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-wood-path",
+      "assetPath": "icons/wood-path.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-wood-sign",
+      "assetPath": "icons/wood-sign.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-wood-sign"
+    },
+    {
+      "termId": "recipe-wooden-arch",
+      "assetPath": "icons/wooden-arch.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-wooden-arch"
+    },
+    {
+      "termId": "recipe-wooden-fence",
+      "assetPath": "icons/wooden-fence.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-wooden-fence"
+    },
+    {
+      "termId": "recipe-wooden-gate",
+      "assetPath": "icons/wooden-gate.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-wooden-gate"
+    },
+    {
+      "termId": "recipe-hay-chest",
+      "assetPath": "icons/hay-chest.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-makeshift-chest",
+      "assetPath": "icons/makeshift-chest.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-scrap-chest",
+      "assetPath": "icons/scrap-chest.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-scrap-chest"
+    },
+    {
+      "termId": "recipe-stone-chest",
+      "assetPath": "icons/stone-chest.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-wooden-chest",
+      "assetPath": "icons/wooden-chest.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-wooden-chest"
+    },
+    {
+      "termId": "recipe-fertilizer-i",
+      "assetPath": "icons/fertilizer-i.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-fertilizer-ii",
+      "assetPath": "icons/fertilizer-ii.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-fertilizer-iii",
+      "assetPath": "icons/fertilizer-iii.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "any-sea-scavengeable",
+      "iconStatus": "missing",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-flash-i",
+      "assetPath": "icons/flash-i.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-flash-ii",
+      "assetPath": "icons/flash-ii.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-flash-iii",
+      "assetPath": "icons/flash-iii.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-hydro-i",
+      "assetPath": "icons/hydro-i.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-hydro-ii",
+      "assetPath": "icons/hydro-ii.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-hydro-iii",
+      "assetPath": "icons/hydro-iii.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-auto-fertilizer",
+      "assetPath": "icons/auto-fertilizer.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-auto-sfh",
+      "assetPath": "icons/auto-sfh.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-auto-seed",
+      "assetPath": "icons/auto-seed.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-makeshift-scarecrow",
+      "assetPath": "icons/makeshift-scarecrow.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-ordinary-scarecrow",
+      "assetPath": "icons/ordinary-scarecrow.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-sprinkler-i",
+      "assetPath": "icons/sprinkler-i.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-sprinkler-ii",
+      "assetPath": "icons/sprinkler-ii.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-sprinkler-iii",
+      "assetPath": "icons/sprinkler-iii.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-lumina-sprinkler-i",
+      "assetPath": "icons/lumina-sprinkler-i.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-lumina-sprinkler-i"
+    },
+    {
+      "termId": "recipe-lumina-sprinkler-ii",
+      "assetPath": "icons/lumina-sprinkler-ii.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-lumina-sprinkler-iii",
+      "assetPath": "icons/lumina-sprinkler-iii.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-anemone-auto-fertilizer",
+      "assetPath": "icons/anemone-auto-fertilizer.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-anemone-auto-seed",
+      "assetPath": "icons/anemone-auto-seed.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-anemone-auto-harvest",
+      "assetPath": "icons/anemone-auto-harvest.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-anemone-auto-sfh",
+      "assetPath": "icons/anemone-auto-sfh.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-ball-of-goop",
+      "assetPath": "icons/ball-of-goop.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-ball-of-goop"
+    },
+    {
+      "termId": "any-tree-seed",
+      "iconStatus": "missing",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "poplar-seeds",
+      "iconStatus": "missing",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "mahogany-seeds",
+      "iconStatus": "missing",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "mushroom-tree-seeds",
+      "iconStatus": "missing",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-candied-tree-seed",
+      "assetPath": "icons/candied-tree-seed.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-scuba-snack",
+      "assetPath": "icons/scuba-snack.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "any-flower",
+      "iconStatus": "missing",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-crawling-critter-scent",
+      "assetPath": "icons/crawling-critter-scent.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-floating-critter-scent",
+      "assetPath": "icons/floating-critter-scent.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-flying-insect-scent",
+      "assetPath": "icons/flying-insect-scent.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-ground-insect-scent",
+      "assetPath": "icons/ground-insect-scent.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-small-fish-bait",
+      "assetPath": "icons/small-fish-bait.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-medium-fish-bait",
+      "assetPath": "icons/medium-fish-bait.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-large-fish-bait",
+      "assetPath": "icons/large-fish-bait.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-ground-insect-trap",
+      "assetPath": "icons/ground-insect-trap.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-crawler-trap",
+      "assetPath": "icons/crawler-trap.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-flying-insect-trap",
+      "assetPath": "icons/flying-insect-trap.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "any-dried-scavengeable",
+      "iconStatus": "missing",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-float-trap",
+      "assetPath": "icons/float-trap.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-explosive-i",
+      "assetPath": "icons/explosive-i.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-explosive-i"
+    },
+    {
+      "termId": "recipe-explosive-ii",
+      "assetPath": "icons/explosive-ii.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-explosive-ii"
+    },
+    {
+      "termId": "recipe-explosive-iii",
+      "assetPath": "icons/explosive-iii.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-explosive-iii"
+    },
+    {
+      "termId": "recipe-vortexanator-i",
+      "assetPath": "icons/vortexanator-i.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-vortexanator-i"
+    },
+    {
+      "termId": "recipe-vortexanator-ii",
+      "assetPath": "icons/vortexanator-ii.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-vortexanator-ii"
+    },
+    {
+      "termId": "recipe-vortexanator-iii",
+      "assetPath": "icons/vortexanator-iii.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-vortexanator-iii"
+    },
+    {
+      "termId": "any-ore",
+      "iconStatus": "missing",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-slime-trap",
+      "iconStatus": "missing",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-decoy",
+      "iconStatus": "missing",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-spring-trap",
+      "iconStatus": "missing",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-glue-trap",
+      "iconStatus": "missing",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-shock-trap",
+      "iconStatus": "missing",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-spikes",
+      "assetPath": "icons/spikes.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-rope",
+      "assetPath": "icons/rope.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-rope"
+    },
+    {
+      "termId": "recipe-flower-bouquet",
+      "assetPath": "icons/flower-bouquet.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "termId": "recipe-solar-core",
+      "assetPath": "icons/solar-core.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-solar-core"
+    },
+    {
+      "termId": "recipe-weather-conch",
+      "assetPath": "icons/weather-conch.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-weather-conch"
+    },
+    {
+      "termId": "recipe-aging-barrel",
+      "assetPath": "icons/aging-barrel.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-artisan"
     }
   ],
   "fieldTraces": [
@@ -57341,6 +62647,1320 @@
       "entityId": "yogurt-machine",
       "fieldName": "nameEn",
       "sourceId": "wiki-yogurt-machine"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-bee-house",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-bee-house",
+      "fieldName": "unlock",
+      "sourceId": "wiki-bee-house"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-cheese-press",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-cheese-press",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-dehydrator",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-dehydrator",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-keg",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-keg",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-loom",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-loom",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-mason-jar",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-mason-jar",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-mayonnaise-machine",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-mayonnaise-machine",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-oil-press",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-oil-press",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-slime-of-transmutation",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-slime-of-transmutation",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-tap",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-tap",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-compost-bin",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-compost-bin",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-extractor",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-extractor",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-furnace",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-furnace",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-kiln",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-kiln",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-recycling-machine",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-recycling-machine",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-mushroom-log",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-mushroom-log",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-slime-of-replication",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-slime-of-replication",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-solar-panel",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-solar-panel",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hay-arch",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hay-arch",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hay-fence",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hay-fence",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hay-floor-tile",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hay-floor-tile",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hay-gate",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hay-gate",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hay-sign",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hay-sign",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hedge-fence",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hedge-fence",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hedge-gate",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hedge-gate",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-arch",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-arch",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-fence",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-fence",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-floor-tile",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-floor-tile",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-gate",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-gate",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-path",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-path",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-sign",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-sign",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-scrap-arch",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-scrap-arch",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-scrap-fence",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-scrap-fence",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-scrap-floor-tile",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-scrap-floor-tile",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-scrap-gate",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-scrap-gate",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-scrap-sign",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-scrap-sign",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-stone-arch",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-stone-arch",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-stone-fence",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-stone-fence",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-stone-floor-tile",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-stone-floor-tile",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-stone-gate",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-stone-gate",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-stone-path",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-stone-path",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-stone-sign",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-stone-sign",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-wood-floor-tile",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-wood-floor-tile",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-wood-path",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-wood-path",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-wood-sign",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-wood-sign",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-wooden-arch",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-wooden-arch",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-wooden-fence",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-wooden-fence",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-wooden-gate",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-wooden-gate",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hay-chest",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hay-chest",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-chest",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-chest",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-scrap-chest",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-scrap-chest",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-stone-chest",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-stone-chest",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-wooden-chest",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-wooden-chest",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-fertilizer-i",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-fertilizer-i",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-fertilizer-ii",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-fertilizer-ii",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-fertilizer-iii",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-fertilizer-iii",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-flash-i",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-flash-i",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-flash-ii",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-flash-ii",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-flash-iii",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-flash-iii",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hydro-i",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hydro-i",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hydro-ii",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hydro-ii",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hydro-iii",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-hydro-iii",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-auto-fertilizer",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-auto-fertilizer",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-auto-sfh",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-auto-sfh",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-auto-seed",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-auto-seed",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-scarecrow",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-makeshift-scarecrow",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-ordinary-scarecrow",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-ordinary-scarecrow",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-sprinkler-i",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-sprinkler-i",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-sprinkler-ii",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-sprinkler-ii",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-sprinkler-iii",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-sprinkler-iii",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-lumina-sprinkler-i",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-lumina-sprinkler-i",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-lumina-sprinkler-ii",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-lumina-sprinkler-ii",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-lumina-sprinkler-iii",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-lumina-sprinkler-iii",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-anemone-auto-fertilizer",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-anemone-auto-fertilizer",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-anemone-auto-seed",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-anemone-auto-seed",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-anemone-auto-harvest",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-anemone-auto-harvest",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-anemone-auto-sfh",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-anemone-auto-sfh",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-ball-of-goop",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-ball-of-goop",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "poplar-seeds",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mahogany-seeds",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mushroom-tree-seeds",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-candied-tree-seed",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-candied-tree-seed",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-scuba-snack",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-scuba-snack",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-crawling-critter-scent",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-crawling-critter-scent",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-floating-critter-scent",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-floating-critter-scent",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-flying-insect-scent",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-flying-insect-scent",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-ground-insect-scent",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-ground-insect-scent",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-small-fish-bait",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-small-fish-bait",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-medium-fish-bait",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-medium-fish-bait",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-large-fish-bait",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-large-fish-bait",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-ground-insect-trap",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-ground-insect-trap",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-crawler-trap",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-crawler-trap",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-flying-insect-trap",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-flying-insect-trap",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-float-trap",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-float-trap",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-explosive-i",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-explosive-i",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-explosive-ii",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-explosive-ii",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-explosive-iii",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-explosive-iii",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-vortexanator-i",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-vortexanator-i",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-vortexanator-ii",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-vortexanator-ii",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-vortexanator-iii",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-vortexanator-iii",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-slime-trap",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-slime-trap",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-decoy",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-decoy",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-spring-trap",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-spring-trap",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-glue-trap",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-glue-trap",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-shock-trap",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-shock-trap",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-spikes",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-spikes",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-rope",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-rope",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-flower-bouquet",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-flower-bouquet",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-solar-core",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-solar-core",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-weather-conch",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-weather-conch",
+      "fieldName": "unlock",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-aging-barrel",
+      "fieldName": "ingredients",
+      "sourceId": "wiki-aging-barrel"
+    },
+    {
+      "entityKind": "recipe",
+      "entityId": "recipe-aging-barrel",
+      "fieldName": "unlock",
+      "sourceId": "wiki-aging-barrel"
     },
     {
       "entityKind": "term",
@@ -64989,6 +71609,702 @@
     {
       "entityKind": "term",
       "entityId": "combat",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-bee-house",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-cheese-press",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-dehydrator",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-keg",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-loom",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-mason-jar",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-mayonnaise-machine",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-oil-press",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-slime-of-transmutation",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-tap",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-compost-bin",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-extractor",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-furnace",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-kiln",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-recycling-machine",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-mushroom-log",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-slime-of-replication",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-solar-panel",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-hay-arch",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-hay-fence",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-hay-floor-tile",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-hay-gate",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-hay-sign",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-hedge-fence",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-hedge-gate",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-makeshift-arch",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-makeshift-fence",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-makeshift-floor-tile",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-makeshift-gate",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-makeshift-path",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-makeshift-sign",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-scrap-arch",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-scrap-fence",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-scrap-floor-tile",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-scrap-gate",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-scrap-sign",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-stone-arch",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-stone-fence",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-stone-floor-tile",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-stone-gate",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-stone-path",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-stone-sign",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-wood-floor-tile",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-wood-path",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-wood-sign",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-wooden-arch",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-wooden-fence",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-wooden-gate",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-hay-chest",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-makeshift-chest",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-scrap-chest",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-stone-chest",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-wooden-chest",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-fertilizer-i",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-fertilizer-ii",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-fertilizer-iii",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "any-sea-scavengeable",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-flash-i",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-flash-ii",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-flash-iii",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-hydro-i",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-hydro-ii",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-hydro-iii",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-auto-fertilizer",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-auto-sfh",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-auto-seed",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-makeshift-scarecrow",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-ordinary-scarecrow",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-sprinkler-i",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-sprinkler-ii",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-sprinkler-iii",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-lumina-sprinkler-i",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-lumina-sprinkler-ii",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-lumina-sprinkler-iii",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-anemone-auto-fertilizer",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-anemone-auto-seed",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-anemone-auto-harvest",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-anemone-auto-sfh",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-ball-of-goop",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "any-tree-seed",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "poplar-seeds",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "mahogany-seeds",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "mushroom-tree-seeds",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-candied-tree-seed",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-scuba-snack",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "any-flower",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-crawling-critter-scent",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-floating-critter-scent",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-flying-insect-scent",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-ground-insect-scent",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-small-fish-bait",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-medium-fish-bait",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-large-fish-bait",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-ground-insect-trap",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-crawler-trap",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-flying-insect-trap",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "any-dried-scavengeable",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-float-trap",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-explosive-i",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-explosive-ii",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-explosive-iii",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-vortexanator-i",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-vortexanator-ii",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-vortexanator-iii",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "any-ore",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-slime-trap",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-decoy",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-spring-trap",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-glue-trap",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-shock-trap",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-spikes",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-rope",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-flower-bouquet",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-solar-core",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-weather-conch",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-aging-barrel",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     }

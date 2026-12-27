@@ -59,8 +59,8 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.4.0')
-  assert.equal(catalog.items.length, 1086)
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.5.0')
+  assert.equal(catalog.items.length, 1089)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
     const term = terms.get(id)
@@ -77,6 +77,36 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
   assert.equal(terms.get('oven')?.namePtBr, 'Forno')
   assert.equal(terms.get('farming')?.namePtBr, 'Agricultura')
   assert.equal(catalog.items.length < 2000, true)
+})
+
+test('o catálogo publica receitas do menu Criação com rendimento, fonte e desbloqueio', () => {
+  const catalog = loadCatalog(catalogPath)
+  const recipes = catalog.recipes.filter((recipe) => recipe.kind === 'crafting')
+  const sources = new Map(catalog.sources.map((source) => [source.id, source]))
+  const byId = new Map(recipes.map((recipe) => [recipe.id, recipe]))
+
+  assert.equal(recipes.length, 108)
+  for (const recipe of recipes) {
+    assert.equal(Number.isInteger(recipe.outputQuantity) && recipe.outputQuantity > 0, true, recipe.id)
+    assert.equal(typeof recipe.unlockKind, 'string', recipe.id)
+    assert.equal(typeof recipe.unlockText === 'string' && recipe.unlockText.trim() !== '', true, recipe.id)
+    const traces = catalog.fieldTraces.filter(
+      (trace) => trace.entityId === recipe.id && (trace.fieldName === 'ingredients' || trace.fieldName === 'unlock'),
+    )
+    assert.equal(traces.length > 0, true, recipe.id)
+    for (const trace of traces) {
+      assert.equal(sources.get(trace.sourceId)?.url?.startsWith('https://coralisland.wiki/'), true, recipe.id)
+    }
+  }
+
+  assert.equal(byId.get('recipe-makeshift-fence')?.unlockKind, 'initially')
+  assert.equal(byId.get('recipe-bee-house')?.unlockMasteryId, 'catching')
+  assert.equal(byId.get('recipe-bee-house')?.unlockLevel, 3)
+  assert.equal(byId.get('recipe-auto-fertilizer')?.unlockKind, 'lab')
+  assert.equal(byId.get('recipe-lumina-sprinkler-i')?.unlockKind, 'ocean-farm')
+  assert.equal(byId.get('recipe-small-fish-bait')?.outputQuantity, 2)
+  assert.equal(byId.get('recipe-aging-barrel')?.unlockLevel, 10)
+  assert.equal(recipes.some((recipe) => recipe.outputItemId === 'yogurt-machine'), false)
 })
 
 test('o semente confirma Turnip, utensílios e Fish soup pelo texto do jogo', () => {
