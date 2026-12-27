@@ -80,8 +80,12 @@ for (const row of scrape.entries) {
 
   const types = Array.isArray(row.officialTypes) ? row.officialTypes : row.types ?? []
   const fandomTypes = Array.isArray(row.fandomTypes) ? row.fandomTypes : []
-  if (types.length > 0 && fandomTypes.length > 0 && !typesMatch(types, fandomTypes)) {
-    const conferenceSourceId = ensureSource(catalog, {
+  const fandomCaptured = Boolean(row.fandomCaptured)
+  let conferenceSourceId = null
+  const valueMismatch = types.length > 0 && fandomTypes.length > 0 && !typesMatch(types, fandomTypes)
+  const fandomMissingType = types.length > 0 && fandomCaptured && fandomTypes.length === 0
+  if (valueMismatch || fandomMissingType) {
+    conferenceSourceId = ensureSource(catalog, {
       id: `fandom-type-${slug(wikiTitle.replace(/_/g, ' '))}`,
       name: `${wikiTitle.replace(/_/g, ' ')} (conferência Type Fandom)`,
       kind: 'wiki',
@@ -92,7 +96,7 @@ for (const row of scrape.entries) {
       itemId: row.itemId,
       fieldName: 'itemType',
       preferredValues: types,
-      conferenceValues: fandomTypes,
+      conferenceValues: valueMismatch ? fandomTypes : [],
       preferredSourceId: wikiSourceId,
       conferenceSourceId,
       officialSnapshot: row.officialSnapshot ?? null,

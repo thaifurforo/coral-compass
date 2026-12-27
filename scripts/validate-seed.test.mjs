@@ -187,6 +187,10 @@ test('o catálogo publica tipos de item com fonte e preserva grupos de ingredien
     members.filter((member) => member.itemId === 'hay').map((member) => member.typeId),
     ['ranch'],
   )
+  assert.deepEqual(
+    members.filter((member) => member.itemId === 'lily').map((member) => member.typeId),
+    ['flower'],
+  )
   const hayDivergence = (catalog.wikiDivergences ?? []).find(
     (entry) => entry.itemId === 'hay' && entry.fieldName === 'itemType',
   )

@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { extractOfficialFicha, fallbackTypesFromWikitext } from './wiki-item-ficha-utils.mjs'
 import { connectOfficialWiki } from './wiki-chrome-session.mjs'
+import { resolveWikiTitleForItem } from './item-wiki-title-overrides.mjs'
 import {
   fold,
   parseTypesFromWikitext,
@@ -43,15 +44,8 @@ function wikiTitleForApi(title) {
 
 function resolveWikiTitle(item) {
   const term = termsById.get(item.termId)
-  if (!term) {
-    return wikiTitleFromName(item.id)
-  }
-  const source = sources.get(term.sourceId)
-  const fromUrl = wikiTitleFromOfficialUrl(source?.url)
-  if (fromUrl) {
-    return fromUrl
-  }
-  return wikiTitleFromName(term.nameEn)
+  const source = term ? sources.get(term.sourceId) : null
+  return resolveWikiTitleForItem(item.id, term?.nameEn, source?.url)
 }
 
 function readWikitext(page) {

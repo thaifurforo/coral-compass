@@ -49,11 +49,14 @@ for (const entry of scrape.entries) {
   const fandom = await fetchFandomTypes(entry.wikiTitle)
   entry.fandomTypes = fandom.types
   entry.fandomCaptured = fandom.captured
+  updated += 1
+}
+
+for (const entry of scrape.entries) {
   entry.diverges =
     entry.officialTypes.length > 0 &&
-    fandom.types.length > 0 &&
-    !typesMatch(entry.officialTypes, fandom.types)
-  updated += 1
+    entry.fandomCaptured &&
+    (entry.fandomTypes.length === 0 || !typesMatch(entry.officialTypes, entry.fandomTypes))
 }
 
 scrape.summary.fandomMiss = scrape.entries.filter((entry) => !entry.fandomCaptured).length

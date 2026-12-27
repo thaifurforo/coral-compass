@@ -1,4 +1,4 @@
-import { fold, normalizeTypeLabel, parseTypesFromHtml, parseTypesFromWikitext, usesInfoboxFood } from './wiki-item-type-utils.mjs'
+import { fold, normalizeTypeLabel, parseTypesFromHtml, parseTypesFromWikitext } from './wiki-item-type-utils.mjs'
 
 const QUALITY_KEYS = [
   ['basic', 'sell'],
@@ -200,13 +200,7 @@ export function extractOfficialFicha({ wikitext = '', html = '' } = {}) {
   const renderedTypes = parseTypesFromHtml(html)
   const wikitextTypes = parseTypesFromWikitext(wikitext)
   const types =
-    renderedTypes.length > 0
-      ? renderedTypes
-      : wikitextTypes.length > 0
-        ? wikitextTypes
-        : usesInfoboxFood(wikitext)
-          ? ['Consumable']
-          : []
+    renderedTypes.length > 0 ? renderedTypes : wikitextTypes.length > 0 ? wikitextTypes : []
   const howToObtainWiki = wikiSection(wikitext, 'How to obtain')
   const unlockRendered = renderedValue(renderedInfobox, ['Unlock requirements', 'Unlock require­ments'])
   return {
@@ -242,14 +236,7 @@ export function extractOfficialFicha({ wikitext = '', html = '' } = {}) {
 }
 
 export function fallbackTypesFromWikitext(wikitext) {
-  const parsed = parseTypesFromWikitext(wikitext)
-  if (parsed.length > 0) {
-    return parsed
-  }
-  if (usesInfoboxFood(wikitext)) {
-    return ['Consumable']
-  }
-  return []
+  return parseTypesFromWikitext(wikitext)
 }
 
 export { normalizeTypeLabel }

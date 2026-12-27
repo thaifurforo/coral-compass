@@ -16,6 +16,7 @@ import type {
   ItemType,
   ItemTypeMember,
   ItemPrice,
+  WikiFieldDivergence,
   OfferingRequirement,
   PlantingFact,
   RecipeIngredient,
@@ -495,6 +496,65 @@ function readOfferingRequirements(value: unknown): OfferingRequirement[] | null 
   return requirements
 }
 
+function readWikiDivergences(
+  value: unknown,
+  itemIds: Set<string>,
+  sourceIds: Set<string>,
+): WikiFieldDivergence[] | null | undefined {
+  if (value === undefined || value === null) {
+    return undefined
+  }
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const divergences: WikiFieldDivergence[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const itemId = asString(entry.itemId)
+    const fieldName = asString(entry.fieldName)
+    const preferredSourceId = asString(entry.preferredSourceId)
+    const conferenceSourceId = asString(entry.conferenceSourceId)
+    if (
+      !itemId ||
+      fieldName !== 'itemType' ||
+      !preferredSourceId ||
+      !conferenceSourceId ||
+      !itemIds.has(itemId) ||
+      !sourceIds.has(preferredSourceId) ||
+      !sourceIds.has(conferenceSourceId)
+    ) {
+      return null
+    }
+    if (!Array.isArray(entry.preferredValues) || entry.preferredValues.some((value) => typeof value !== 'string')) {
+      return null
+    }
+    if (!Array.isArray(entry.conferenceValues) || entry.conferenceValues.some((value) => typeof value !== 'string')) {
+      return null
+    }
+    if (entry.preferredValues.length === 0) {
+      return null
+    }
+    const officialSnapshot =
+      entry.officialSnapshot === undefined || entry.officialSnapshot === null
+        ? null
+        : asString(entry.officialSnapshot)
+
+    divergences.push({
+      itemId,
+      fieldName,
+      preferredValues: entry.preferredValues as string[],
+      conferenceValues: entry.conferenceValues as string[],
+      preferredSourceId,
+      conferenceSourceId,
+      officialSnapshot: officialSnapshot ?? undefined,
+    })
+  }
+  return divergences
+}
+
 function readPlantingFacts(value: unknown): PlantingFact[] | null {
   if (!Array.isArray(value)) {
     return null
@@ -625,6 +685,11 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   const termsById = new Map(terms.map((term) => [term.id, term]))
   const itemIds = new Set(items.map((item) => item.id))
   const typeIds = new Set(itemTypes.map((type) => type.id))
+  const sourceIds = new Set((parsed.sources as Array<{ id: string }>).map((source) => source.id))
+  const wikiDivergences = readWikiDivergences(parsed.wikiDivergences, itemIds, sourceIds)
+  if (wikiDivergences === null) {
+    return failure('O catálogo está inválido. Os itens não foram inventados.')
+  }
 
   for (const itemType of itemTypes) {
     const term = termsById.get(itemType.termId)
@@ -649,9 +714,7 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       },
       sources: parsed.sources as CatalogDocument['sources'],
       terms,
-      wikiDivergences: Array.isArray(parsed.wikiDivergences)
-        ? (parsed.wikiDivergences as CatalogDocument['wikiDivergences'])
-        : undefined,
+      wikiDivergences,
       items,
       utensils,
       machines,

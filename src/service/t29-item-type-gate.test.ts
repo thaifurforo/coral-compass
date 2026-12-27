@@ -71,6 +71,7 @@ const officialSample: Array<{ itemId: string; typeLabel: string | null; snapshot
   { itemId: 'rice', typeLabel: 'Grain', snapshot: '20260218150737' },
   { itemId: 'ball-of-goop', typeLabel: 'Consumable', snapshot: '20260122173851' },
   { itemId: 'hay', typeLabel: 'Ranch', snapshot: '20251206131013' },
+  { itemId: 'lily', typeLabel: 'Flower', snapshot: '20260108163314' },
   { itemId: 'fish-soup', typeLabel: 'Consumable', snapshot: '20260216013230' },
   { itemId: 'shrimp', typeLabel: 'Fish', snapshot: '20260210093850' },
   { itemId: 'sake', typeLabel: 'Artisan product', snapshot: '20260218083703' },

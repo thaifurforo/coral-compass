@@ -86,11 +86,11 @@ test('lê preço mesmo com comentário HTML no parâmetro', () => {
   assert.equal(ficha.restore.health.osmium, 65)
 })
 
-test('usa Consumable quando a ficha de comida não informa type no wikitext', () => {
+test('não inventa Type quando a ficha de comida não informa type', () => {
   const ficha = extractOfficialFicha({
     wikitext: '{{Infobox food\n|sell = 260\n|health = 270\n|energy = 285\n}}\n==How to obtain==\nCook it.\n',
     html: '',
   })
-  assert.deepEqual(ficha.types, ['Consumable'])
+  assert.deepEqual(ficha.types, [])
   assert.equal(ficha.sellPrices.basic, 260)
 })

@@ -11371,6 +11371,27 @@
       "kind": "wiki",
       "url": "https://coralisland.fandom.com/wiki/Yogurt",
       "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "fandom-type-large-starlet-egg",
+      "name": "Large starlet egg (conferência Type Fandom)",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Large_starlet_egg",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "fandom-type-pea-kimchi",
+      "name": "Pea kimchi (conferência Type Fandom)",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Pea_kimchi",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "fandom-type-small-starlet-egg",
+      "name": "Small starlet egg (conferência Type Fandom)",
+      "kind": "wiki",
+      "url": "https://coralisland.fandom.com/wiki/Small_starlet_egg",
+      "capturedAt": "2026-12-27"
     }
   ],
   "terms": [
@@ -25213,14 +25234,6 @@
       "namePtBr": null,
       "ptBrStatus": "unconfirmed",
       "sourceId": "wiki-hay"
-    },
-    {
-      "id": "human",
-      "kind": "item-type",
-      "nameEn": "Human",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-lily"
     },
     {
       "id": "herb",
@@ -101199,7 +101212,7 @@
       "entityKind": "item",
       "entityId": "lily",
       "fieldName": "itemType",
-      "sourceId": "wiki-lily"
+      "sourceId": "wiki-lily-flower"
     },
     {
       "entityKind": "item",
@@ -103048,10 +103061,6 @@
       "termId": "herb"
     },
     {
-      "id": "human",
-      "termId": "human"
-    },
-    {
       "id": "ranch",
       "termId": "ranch"
     },
@@ -104267,7 +104276,7 @@
     },
     {
       "itemId": "lily",
-      "typeId": "human"
+      "typeId": "flower"
     },
     {
       "itemId": "llama-wool",
@@ -105369,6 +105378,248 @@
       "officialSnapshot": "live"
     },
     {
+      "itemId": "almond-flour",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-almond-flour",
+      "conferenceSourceId": "fandom-type-almond-flour",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "almond-oil",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-almond-oil",
+      "conferenceSourceId": "fandom-type-almond-oil",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "amaranth-flour",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-amaranth-flour",
+      "conferenceSourceId": "fandom-type-amaranth-flour",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "amber-pen-shell",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-amber-pen-shell",
+      "conferenceSourceId": "fandom-type-amber-pen-shell",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "angelfish",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-angelfish",
+      "conferenceSourceId": "fandom-type-angelfish",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "apple-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-apple-jam",
+      "conferenceSourceId": "fandom-type-apple-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "apple-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-apple-juice",
+      "conferenceSourceId": "fandom-type-apple-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "apple-pie",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-apple-pie",
+      "conferenceSourceId": "fandom-type-apple-pie",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "arapaima",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-arapaima",
+      "conferenceSourceId": "fandom-type-arapaima",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "archer",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-archer",
+      "conferenceSourceId": "fandom-type-archer",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "artichoke-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-artichoke-juice",
+      "conferenceSourceId": "fandom-type-artichoke-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "artichoke-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-artichoke-kimchi",
+      "conferenceSourceId": "fandom-type-artichoke-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "assorted-grilled-platter",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-assorted-grilled-platter",
+      "conferenceSourceId": "fandom-type-assorted-grilled-platter",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "avocado-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-avocado-jam",
+      "conferenceSourceId": "fandom-type-avocado-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "avocado-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-avocado-juice",
+      "conferenceSourceId": "fandom-type-avocado-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "bamboo-shoot-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-bamboo-shoot-kimchi",
+      "conferenceSourceId": "fandom-type-bamboo-shoot-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "banana-fritter",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-banana-fritter",
+      "conferenceSourceId": "fandom-type-banana-fritter",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "banana-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-banana-jam",
+      "conferenceSourceId": "fandom-type-banana-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "banana-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-banana-juice",
+      "conferenceSourceId": "fandom-type-banana-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "barley-beer",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-barley-beer",
+      "conferenceSourceId": "fandom-type-barley-beer",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "barramundi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-barramundi",
+      "conferenceSourceId": "fandom-type-barramundi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "basil-pesto-pasta",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-basil-pesto-pasta",
+      "conferenceSourceId": "fandom-type-basil-pesto-pasta",
+      "officialSnapshot": "live"
+    },
+    {
       "itemId": "bee-house",
       "fieldName": "itemType",
       "preferredValues": [
@@ -105379,6 +105630,512 @@
       ],
       "preferredSourceId": "wiki-bee-house",
       "conferenceSourceId": "fandom-type-bee-house",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "beer",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-beer",
+      "conferenceSourceId": "fandom-type-beer",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "beet-chips",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-beet-chips",
+      "conferenceSourceId": "fandom-type-beet-chips",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "beet-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-beet-kimchi",
+      "conferenceSourceId": "fandom-type-beet-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "bell-pepper-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-bell-pepper-kimchi",
+      "conferenceSourceId": "fandom-type-bell-pepper-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "black-beauty-eggplant",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-black-beauty-eggplant",
+      "conferenceSourceId": "fandom-type-black-beauty-eggplant",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "black-beauty-eggplant-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-black-beauty-eggplant-kimchi",
+      "conferenceSourceId": "fandom-type-black-beauty-eggplant-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "black-phantom-ghost-fish",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-black-phantom-ghost-fish",
+      "conferenceSourceId": "fandom-type-black-phantom-ghost-fish",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "black-truffle",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-black-truffle",
+      "conferenceSourceId": "fandom-type-black-truffle",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "black-truffle-oil",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-black-truffle-oil",
+      "conferenceSourceId": "fandom-type-black-truffle-oil",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "black-trumpet",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-black-trumpet",
+      "conferenceSourceId": "fandom-type-black-trumpet",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "blackberry-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-blackberry-jam",
+      "conferenceSourceId": "fandom-type-blackberry-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "blackberry-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-blackberry-juice",
+      "conferenceSourceId": "fandom-type-blackberry-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "blood-clam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-blood-clam",
+      "conferenceSourceId": "fandom-type-blood-clam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "blue-dahlia-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-blue-dahlia-honey",
+      "conferenceSourceId": "fandom-type-blue-dahlia-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "blue-dahlia-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-blue-dahlia-mead",
+      "conferenceSourceId": "fandom-type-blue-dahlia-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "blue-mussel",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-blue-mussel",
+      "conferenceSourceId": "fandom-type-blue-mussel",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "bluebell-blossom-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-bluebell-blossom-honey",
+      "conferenceSourceId": "fandom-type-bluebell-blossom-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "blueberry-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-blueberry-jam",
+      "conferenceSourceId": "fandom-type-blueberry-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "blueberry-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-blueberry-juice",
+      "conferenceSourceId": "fandom-type-blueberry-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "bluecole-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-bluecole-kimchi",
+      "conferenceSourceId": "fandom-type-bluecole-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "bluegill",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-bluegill",
+      "conferenceSourceId": "fandom-type-bluegill",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "bok-choy-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-bok-choy-kimchi",
+      "conferenceSourceId": "fandom-type-bok-choy-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "bread",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-bread",
+      "conferenceSourceId": "fandom-type-bread",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "brown-trout",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-brown-trout",
+      "conferenceSourceId": "fandom-type-brown-trout",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "brussel-sprouts",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-brussel-sprouts",
+      "conferenceSourceId": "fandom-type-brussel-sprouts",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "brussel-sprouts-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-brussel-sprouts-kimchi",
+      "conferenceSourceId": "fandom-type-brussel-sprouts-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "bug-jerky",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-bug-jerky",
+      "conferenceSourceId": "fandom-type-bug-jerky",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "burrito",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-burrito",
+      "conferenceSourceId": "fandom-type-burrito",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "butter",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-butter",
+      "conferenceSourceId": "fandom-type-butter",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "butter-croissant",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-butter-croissant",
+      "conferenceSourceId": "fandom-type-butter-croissant",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cacao-fruit-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cacao-fruit-juice",
+      "conferenceSourceId": "fandom-type-cacao-fruit-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cactus-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cactus-honey",
+      "conferenceSourceId": "fandom-type-cactus-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cactus-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cactus-mead",
+      "conferenceSourceId": "fandom-type-cactus-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cane-nectar",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cane-nectar",
+      "conferenceSourceId": "fandom-type-cane-nectar",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "canola-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-canola-honey",
+      "conferenceSourceId": "fandom-type-canola-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "canola-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-canola-mead",
+      "conferenceSourceId": "fandom-type-canola-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "canola-oil",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-canola-oil",
+      "conferenceSourceId": "fandom-type-canola-oil",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "carrot-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-carrot-kimchi",
+      "conferenceSourceId": "fandom-type-carrot-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "catfish",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-catfish",
+      "conferenceSourceId": "fandom-type-catfish",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cauliflower-casserole",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cauliflower-casserole",
+      "conferenceSourceId": "fandom-type-cauliflower-casserole",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cauliflower-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cauliflower-kimchi",
+      "conferenceSourceId": "fandom-type-cauliflower-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "celery",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-celery",
+      "conferenceSourceId": "fandom-type-celery",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "celery-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-celery-kimchi",
+      "conferenceSourceId": "fandom-type-celery-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cenil",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cenil",
+      "conferenceSourceId": "fandom-type-cenil",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "chard-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-chard-kimchi",
+      "conferenceSourceId": "fandom-type-chard-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cheese",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cheese",
+      "conferenceSourceId": "fandom-type-cheese",
       "officialSnapshot": "live"
     },
     {
@@ -105395,6 +106152,116 @@
       "officialSnapshot": "live"
     },
     {
+      "itemId": "cheese-wheel",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cheese-wheel",
+      "conferenceSourceId": "fandom-type-cheese-wheel",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cherry",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cherry",
+      "conferenceSourceId": "fandom-type-cherry",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cherry-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cherry-jam",
+      "conferenceSourceId": "fandom-type-cherry-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cherrystone-clam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cherrystone-clam",
+      "conferenceSourceId": "fandom-type-cherrystone-clam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "chestnut",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-chestnut",
+      "conferenceSourceId": "fandom-type-chestnut",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "chocolate-chip-muffins",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-chocolate-chip-muffins",
+      "conferenceSourceId": "fandom-type-chocolate-chip-muffins",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "chub",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-chub",
+      "conferenceSourceId": "fandom-type-chub",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "clam-chowder",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-clam-chowder",
+      "conferenceSourceId": "fandom-type-clam-chowder",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "clam-shell",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-clam-shell",
+      "conferenceSourceId": "fandom-type-clam-shell",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cockle",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cockle",
+      "conferenceSourceId": "fandom-type-cockle",
+      "officialSnapshot": "live"
+    },
+    {
       "itemId": "cocoa-bean",
       "fieldName": "itemType",
       "preferredValues": [
@@ -105405,6 +106272,28 @@
       ],
       "preferredSourceId": "wiki-cocoa-bean",
       "conferenceSourceId": "fandom-type-cocoa-bean",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "coconut-de-mer",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-coconut-de-mer",
+      "conferenceSourceId": "fandom-type-coconut-de-mer",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "coffee",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-coffee",
+      "conferenceSourceId": "fandom-type-coffee",
       "officialSnapshot": "live"
     },
     {
@@ -105421,6 +106310,226 @@
       "officialSnapshot": "live"
     },
     {
+      "itemId": "cookies",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cookies",
+      "conferenceSourceId": "fandom-type-cookies",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "coral-tall-coconut",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-coral-tall-coconut",
+      "conferenceSourceId": "fandom-type-coral-tall-coconut",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "coral-tall-kaya-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-coral-tall-kaya-jam",
+      "conferenceSourceId": "fandom-type-coral-tall-kaya-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "corn-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-corn-kimchi",
+      "conferenceSourceId": "fandom-type-corn-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "corn-on-the-cob",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-corn-on-the-cob",
+      "conferenceSourceId": "fandom-type-corn-on-the-cob",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cosmo",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cosmo",
+      "conferenceSourceId": "fandom-type-cosmo",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cosmo-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cosmo-honey",
+      "conferenceSourceId": "fandom-type-cosmo-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cosmo-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cosmo-mead",
+      "conferenceSourceId": "fandom-type-cosmo-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cotton-cloth",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cotton-cloth",
+      "conferenceSourceId": "fandom-type-cotton-cloth",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "crab",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-crab",
+      "conferenceSourceId": "fandom-type-crab",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cranberry-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cranberry-jam",
+      "conferenceSourceId": "fandom-type-cranberry-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cranberry-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cranberry-juice",
+      "conferenceSourceId": "fandom-type-cranberry-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "crayfish",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-crayfish",
+      "conferenceSourceId": "fandom-type-crayfish",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cucumber-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-cucumber-kimchi",
+      "conferenceSourceId": "fandom-type-cucumber-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "daffodil",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-daffodil",
+      "conferenceSourceId": "fandom-type-daffodil",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "daffodil-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-daffodil-honey",
+      "conferenceSourceId": "fandom-type-daffodil-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "daffodil-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-daffodil-mead",
+      "conferenceSourceId": "fandom-type-daffodil-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "daisy-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-daisy-honey",
+      "conferenceSourceId": "fandom-type-daisy-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "daisy-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-daisy-mead",
+      "conferenceSourceId": "fandom-type-daisy-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "de-mer-kaya-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-de-mer-kaya-jam",
+      "conferenceSourceId": "fandom-type-de-mer-kaya-jam",
+      "officialSnapshot": "live"
+    },
+    {
       "itemId": "dehydrator",
       "fieldName": "itemType",
       "preferredValues": [
@@ -105431,6 +106540,160 @@
       ],
       "preferredSourceId": "wiki-dehydrator",
       "conferenceSourceId": "fandom-type-dehydrator",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "donut",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-donut",
+      "conferenceSourceId": "fandom-type-donut",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "dragon-fruit-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-dragon-fruit-juice",
+      "conferenceSourceId": "fandom-type-dragon-fruit-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "dragonfruit-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-dragonfruit-jam",
+      "conferenceSourceId": "fandom-type-dragonfruit-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "duck-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-duck-egg",
+      "conferenceSourceId": "fandom-type-duck-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "duck-mayonnaise",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-duck-mayonnaise",
+      "conferenceSourceId": "fandom-type-duck-mayonnaise",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "durian-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-durian-jam",
+      "conferenceSourceId": "fandom-type-durian-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "durian-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-durian-juice",
+      "conferenceSourceId": "fandom-type-durian-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "edamame",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-edamame",
+      "conferenceSourceId": "fandom-type-edamame",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-egg",
+      "conferenceSourceId": "fandom-type-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "egg-custard",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-egg-custard",
+      "conferenceSourceId": "fandom-type-egg-custard",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "eggplant-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-eggplant-kimchi",
+      "conferenceSourceId": "fandom-type-eggplant-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "eggplant-lasagna",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-eggplant-lasagna",
+      "conferenceSourceId": "fandom-type-eggplant-lasagna",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "es-cendol",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-es-cendol",
+      "conferenceSourceId": "fandom-type-es-cendol",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "es-doger",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-es-doger",
+      "conferenceSourceId": "fandom-type-es-doger",
       "officialSnapshot": "live"
     },
     {
@@ -105447,6 +106710,171 @@
       "officialSnapshot": "live"
     },
     {
+      "itemId": "fairy-rose-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-fairy-rose-honey",
+      "conferenceSourceId": "fandom-type-fairy-rose-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "fairy-rose-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-fairy-rose-mead",
+      "conferenceSourceId": "fandom-type-fairy-rose-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "falafel",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-falafel",
+      "conferenceSourceId": "fandom-type-falafel",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "fig",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-fig",
+      "conferenceSourceId": "fandom-type-fig",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "fig-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-fig-jam",
+      "conferenceSourceId": "fandom-type-fig-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "fish-sandwich",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-fish-sandwich",
+      "conferenceSourceId": "fandom-type-fish-sandwich",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "fish-soup",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-fish-soup",
+      "conferenceSourceId": "fandom-type-fish-soup",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "fish-taco",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-fish-taco",
+      "conferenceSourceId": "fandom-type-fish-taco",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "flame-scallop",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-flame-scallop",
+      "conferenceSourceId": "fandom-type-flame-scallop",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "flowerhorn",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-flowerhorn",
+      "conferenceSourceId": "fandom-type-flowerhorn",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "fresh-salad",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-fresh-salad",
+      "conferenceSourceId": "fandom-type-fresh-salad",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "freshwater-eel",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-freshwater-eel",
+      "conferenceSourceId": "fandom-type-freshwater-eel",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "fried-rice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-fried-rice",
+      "conferenceSourceId": "fandom-type-fried-rice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "fried-tempeh",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-fried-tempeh",
+      "conferenceSourceId": "fandom-type-fried-tempeh",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "fruit-tart",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-fruit-tart",
+      "conferenceSourceId": "fandom-type-fruit-tart",
+      "officialSnapshot": "live"
+    },
+    {
       "itemId": "furnace",
       "fieldName": "itemType",
       "preferredValues": [
@@ -105457,6 +106885,215 @@
       ],
       "preferredSourceId": "wiki-furnace",
       "conferenceSourceId": "fandom-type-furnace",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "gardenia-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-gardenia-honey",
+      "conferenceSourceId": "fandom-type-gardenia-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "gardenia-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-gardenia-mead",
+      "conferenceSourceId": "fandom-type-gardenia-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "garlic-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-garlic-kimchi",
+      "conferenceSourceId": "fandom-type-garlic-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "gator-gar",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-gator-gar",
+      "conferenceSourceId": "fandom-type-gator-gar",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "giant-mudskipper",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-giant-mudskipper",
+      "conferenceSourceId": "fandom-type-giant-mudskipper",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "giant-sea-bass",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-giant-sea-bass",
+      "conferenceSourceId": "fandom-type-giant-sea-bass",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "giant-snakehead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-giant-snakehead",
+      "conferenceSourceId": "fandom-type-giant-snakehead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "giant-stingray",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-giant-stingray",
+      "conferenceSourceId": "fandom-type-giant-stingray",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "ginger-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-ginger-kimchi",
+      "conferenceSourceId": "fandom-type-ginger-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "ginseng-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-ginseng-kimchi",
+      "conferenceSourceId": "fandom-type-ginseng-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "gnocchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-gnocchi",
+      "conferenceSourceId": "fandom-type-gnocchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "goat-butter",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-goat-butter",
+      "conferenceSourceId": "fandom-type-goat-butter",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "goat-cheese",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-goat-cheese",
+      "conferenceSourceId": "fandom-type-goat-cheese",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "goat-cheese-wheel",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-goat-cheese-wheel",
+      "conferenceSourceId": "fandom-type-goat-cheese-wheel",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "goat-milk",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-goat-milk",
+      "conferenceSourceId": "fandom-type-goat-milk",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "golden-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-golden-egg",
+      "conferenceSourceId": "fandom-type-golden-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "golden-gar",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-golden-gar",
+      "conferenceSourceId": "fandom-type-golden-gar",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "golden-milk",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-golden-milk",
+      "conferenceSourceId": "fandom-type-golden-milk",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "goldfish",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-goldfish",
+      "conferenceSourceId": "fandom-type-goldfish",
       "officialSnapshot": "live"
     },
     {
@@ -105473,6 +107110,171 @@
       "officialSnapshot": "live"
     },
     {
+      "itemId": "goldglow-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-goldglow-jam",
+      "conferenceSourceId": "fandom-type-goldglow-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "gooseneck-barnacle",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-gooseneck-barnacle",
+      "conferenceSourceId": "fandom-type-gooseneck-barnacle",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "gourmet-salt",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-gourmet-salt",
+      "conferenceSourceId": "fandom-type-gourmet-salt",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "grape-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-grape-jam",
+      "conferenceSourceId": "fandom-type-grape-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "grape-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-grape-juice",
+      "conferenceSourceId": "fandom-type-grape-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "green-curry",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-green-curry",
+      "conferenceSourceId": "fandom-type-green-curry",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "green-smoothie",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-green-smoothie",
+      "conferenceSourceId": "fandom-type-green-smoothie",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "green-tea",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-green-tea",
+      "conferenceSourceId": "fandom-type-green-tea",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "grilled-fish",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-grilled-fish",
+      "conferenceSourceId": "fandom-type-grilled-fish",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "guacamole",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-guacamole",
+      "conferenceSourceId": "fandom-type-guacamole",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "hard-boiled-duck-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-hard-boiled-duck-egg",
+      "conferenceSourceId": "fandom-type-hard-boiled-duck-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "hard-boiled-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-hard-boiled-egg",
+      "conferenceSourceId": "fandom-type-hard-boiled-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "hard-boiled-quail-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-hard-boiled-quail-egg",
+      "conferenceSourceId": "fandom-type-hard-boiled-quail-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "hash-browns",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-hash-browns",
+      "conferenceSourceId": "fandom-type-hash-browns",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "hawaiian-pizza",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-hawaiian-pizza",
+      "conferenceSourceId": "fandom-type-hawaiian-pizza",
+      "officialSnapshot": "live"
+    },
+    {
       "itemId": "hay",
       "fieldName": "itemType",
       "preferredValues": [
@@ -105483,6 +107285,248 @@
       ],
       "preferredSourceId": "wiki-hay",
       "conferenceSourceId": "fandom-type-hay",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "helixpur-blossom-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-helixpur-blossom-honey",
+      "conferenceSourceId": "fandom-type-helixpur-blossom-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "herbed-tempeh",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-herbed-tempeh",
+      "conferenceSourceId": "fandom-type-herbed-tempeh",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "hibiscus",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-hibiscus",
+      "conferenceSourceId": "fandom-type-hibiscus",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "hibiscus-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-hibiscus-honey",
+      "conferenceSourceId": "fandom-type-hibiscus-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "hibiscus-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-hibiscus-mead",
+      "conferenceSourceId": "fandom-type-hibiscus-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "hot-cocoa",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-hot-cocoa",
+      "conferenceSourceId": "fandom-type-hot-cocoa",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "hummus",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-hummus",
+      "conferenceSourceId": "fandom-type-hummus",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "ice-cream",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-ice-cream",
+      "conferenceSourceId": "fandom-type-ice-cream",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "iris-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-iris-honey",
+      "conferenceSourceId": "fandom-type-iris-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "iris-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-iris-mead",
+      "conferenceSourceId": "fandom-type-iris-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "jackfruit-casserole",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-jackfruit-casserole",
+      "conferenceSourceId": "fandom-type-jackfruit-casserole",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "jackfruit-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-jackfruit-jam",
+      "conferenceSourceId": "fandom-type-jackfruit-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "jackfruit-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-jackfruit-juice",
+      "conferenceSourceId": "fandom-type-jackfruit-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "jackknife-clam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-jackknife-clam",
+      "conferenceSourceId": "fandom-type-jackknife-clam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "jepun",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-jepun",
+      "conferenceSourceId": "fandom-type-jepun",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "jepun-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-jepun-honey",
+      "conferenceSourceId": "fandom-type-jepun-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "jepun-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-jepun-mead",
+      "conferenceSourceId": "fandom-type-jepun-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "junonia-shell",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-junonia-shell",
+      "conferenceSourceId": "fandom-type-junonia-shell",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "kale",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-kale",
+      "conferenceSourceId": "fandom-type-kale",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "kale-chips",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-kale-chips",
+      "conferenceSourceId": "fandom-type-kale-chips",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "kale-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-kale-kimchi",
+      "conferenceSourceId": "fandom-type-kale-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "kaya-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-kaya-jam",
+      "conferenceSourceId": "fandom-type-kaya-jam",
       "officialSnapshot": "live"
     },
     {
@@ -105499,6 +107543,17 @@
       "officialSnapshot": "live"
     },
     {
+      "itemId": "ketchup",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-ketchup",
+      "conferenceSourceId": "fandom-type-ketchup",
+      "officialSnapshot": "live"
+    },
+    {
       "itemId": "kiln",
       "fieldName": "itemType",
       "preferredValues": [
@@ -105512,16 +107567,443 @@
       "officialSnapshot": "live"
     },
     {
-      "itemId": "lily",
+      "itemId": "kiracha-sauce",
       "fieldName": "itemType",
       "preferredValues": [
-        "Human"
+        "Artisan product"
       ],
-      "conferenceValues": [
-        "Townie"
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-kiracha-sauce",
+      "conferenceSourceId": "fandom-type-kiracha-sauce",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "klepon",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
       ],
-      "preferredSourceId": "wiki-lily",
-      "conferenceSourceId": "fandom-type-lily",
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-klepon",
+      "conferenceSourceId": "fandom-type-klepon",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "koi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-koi",
+      "conferenceSourceId": "fandom-type-koi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "kue-kancing",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-kue-kancing",
+      "conferenceSourceId": "fandom-type-kue-kancing",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "kue-lapis",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-kue-lapis",
+      "conferenceSourceId": "fandom-type-kue-lapis",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "labu-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-labu-kimchi",
+      "conferenceSourceId": "fandom-type-labu-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-butter",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-butter",
+      "conferenceSourceId": "fandom-type-large-butter",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-duck-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-duck-egg",
+      "conferenceSourceId": "fandom-type-large-duck-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-duck-mayonnaise",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-duck-mayonnaise",
+      "conferenceSourceId": "fandom-type-large-duck-mayonnaise",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-egg",
+      "conferenceSourceId": "fandom-type-large-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-feather",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-feather",
+      "conferenceSourceId": "fandom-type-large-feather",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-gesha-coffee",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-gesha-coffee",
+      "conferenceSourceId": "fandom-type-large-gesha-coffee",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-gesha-coffee-bean",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-gesha-coffee-bean",
+      "conferenceSourceId": "fandom-type-large-gesha-coffee-bean",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-goat-butter",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-goat-butter",
+      "conferenceSourceId": "fandom-type-large-goat-butter",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-goat-milk",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-goat-milk",
+      "conferenceSourceId": "fandom-type-large-goat-milk",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-golden-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-golden-egg",
+      "conferenceSourceId": "fandom-type-large-golden-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-golden-milk",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-golden-milk",
+      "conferenceSourceId": "fandom-type-large-golden-milk",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-llama-wool",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-llama-wool",
+      "conferenceSourceId": "fandom-type-large-llama-wool",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-llama-yarn",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-llama-yarn",
+      "conferenceSourceId": "fandom-type-large-llama-yarn",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-mayonnaise",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-mayonnaise",
+      "conferenceSourceId": "fandom-type-large-mayonnaise",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-milk",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-milk",
+      "conferenceSourceId": "fandom-type-large-milk",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-quail-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-quail-egg",
+      "conferenceSourceId": "fandom-type-large-quail-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-quail-mayonnaise",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-quail-mayonnaise",
+      "conferenceSourceId": "fandom-type-large-quail-mayonnaise",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-salted-duck-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-salted-duck-egg",
+      "conferenceSourceId": "fandom-type-large-salted-duck-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-salted-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-salted-egg",
+      "conferenceSourceId": "fandom-type-large-salted-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-salted-quail-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-salted-quail-egg",
+      "conferenceSourceId": "fandom-type-large-salted-quail-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-starlet-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-starlet-egg",
+      "conferenceSourceId": "fandom-type-large-starlet-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "large-wool",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-large-wool",
+      "conferenceSourceId": "fandom-type-large-wool",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "larkspur",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-larkspur",
+      "conferenceSourceId": "fandom-type-larkspur",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "larkspur-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-larkspur-honey",
+      "conferenceSourceId": "fandom-type-larkspur-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "larkspur-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-larkspur-mead",
+      "conferenceSourceId": "fandom-type-larkspur-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "lemon-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-lemon-jam",
+      "conferenceSourceId": "fandom-type-lemon-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "lemon-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-lemon-juice",
+      "conferenceSourceId": "fandom-type-lemon-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "lettuce-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-lettuce-kimchi",
+      "conferenceSourceId": "fandom-type-lettuce-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "lettuce-wrap",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-lettuce-wrap",
+      "conferenceSourceId": "fandom-type-lettuce-wrap",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "lily-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-lily-honey",
+      "conferenceSourceId": "fandom-type-lily-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "lily-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-lily-mead",
+      "conferenceSourceId": "fandom-type-lily-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "llama-wool",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-llama-wool",
+      "conferenceSourceId": "fandom-type-llama-wool",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "llama-yarn",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-llama-yarn",
+      "conferenceSourceId": "fandom-type-llama-yarn",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "lodeh",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-lodeh",
+      "conferenceSourceId": "fandom-type-lodeh",
       "officialSnapshot": "live"
     },
     {
@@ -105538,6 +108020,138 @@
       "officialSnapshot": "live"
     },
     {
+      "itemId": "lotus",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-lotus",
+      "conferenceSourceId": "fandom-type-lotus",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "lotus-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-lotus-honey",
+      "conferenceSourceId": "fandom-type-lotus-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "lotus-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-lotus-mead",
+      "conferenceSourceId": "fandom-type-lotus-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "lychee-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-lychee-jam",
+      "conferenceSourceId": "fandom-type-lychee-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "lychee-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-lychee-juice",
+      "conferenceSourceId": "fandom-type-lychee-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "macapuno-coconut",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-macapuno-coconut",
+      "conferenceSourceId": "fandom-type-macapuno-coconut",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "macapuno-kaya-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-macapuno-kaya-jam",
+      "conferenceSourceId": "fandom-type-macapuno-kaya-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "mango-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-mango-jam",
+      "conferenceSourceId": "fandom-type-mango-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "mangosteen-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-mangosteen-jam",
+      "conferenceSourceId": "fandom-type-mangosteen-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "maple-syrup",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-maple-syrup",
+      "conferenceSourceId": "fandom-type-maple-syrup",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "marinethorn-blossom-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-marinethorn-blossom-honey",
+      "conferenceSourceId": "fandom-type-marinethorn-blossom-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "marinip-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-marinip-kimchi",
+      "conferenceSourceId": "fandom-type-marinip-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
       "itemId": "mason-jar",
       "fieldName": "itemType",
       "preferredValues": [
@@ -105548,6 +108162,28 @@
       ],
       "preferredSourceId": "wiki-mason-jar",
       "conferenceSourceId": "fandom-type-mason-jar",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "matsutake",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-matsutake",
+      "conferenceSourceId": "fandom-type-matsutake",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "mayonnaise",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-mayonnaise",
+      "conferenceSourceId": "fandom-type-mayonnaise",
       "officialSnapshot": "live"
     },
     {
@@ -105564,6 +108200,105 @@
       "officialSnapshot": "live"
     },
     {
+      "itemId": "melon-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-melon-jam",
+      "conferenceSourceId": "fandom-type-melon-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "melon-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-melon-juice",
+      "conferenceSourceId": "fandom-type-melon-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "milk",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-milk",
+      "conferenceSourceId": "fandom-type-milk",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "minced-jackfruit-pie",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-minced-jackfruit-pie",
+      "conferenceSourceId": "fandom-type-minced-jackfruit-pie",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "mooncake",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-mooncake",
+      "conferenceSourceId": "fandom-type-mooncake",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "morel",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-morel",
+      "conferenceSourceId": "fandom-type-morel",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "murex",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-murex",
+      "conferenceSourceId": "fandom-type-murex",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "mushroom-jerky",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-mushroom-jerky",
+      "conferenceSourceId": "fandom-type-mushroom-jerky",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "nutty-sap",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-nutty-sap",
+      "conferenceSourceId": "fandom-type-nutty-sap",
+      "officialSnapshot": "live"
+    },
+    {
       "itemId": "oil-press",
       "fieldName": "itemType",
       "preferredValues": [
@@ -105574,6 +108309,644 @@
       ],
       "preferredSourceId": "wiki-oil-press",
       "conferenceSourceId": "fandom-type-oil-press",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "okra-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-okra-kimchi",
+      "conferenceSourceId": "fandom-type-okra-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "olive-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-olive-jam",
+      "conferenceSourceId": "fandom-type-olive-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "olive-oil",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-olive-oil",
+      "conferenceSourceId": "fandom-type-olive-oil",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "omurice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-omurice",
+      "conferenceSourceId": "fandom-type-omurice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "onigiri",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-onigiri",
+      "conferenceSourceId": "fandom-type-onigiri",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "orange-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-orange-jam",
+      "conferenceSourceId": "fandom-type-orange-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "orange-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-orange-juice",
+      "conferenceSourceId": "fandom-type-orange-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "orchid-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-orchid-honey",
+      "conferenceSourceId": "fandom-type-orchid-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "orchid-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-orchid-mead",
+      "conferenceSourceId": "fandom-type-orchid-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "oven-baked-risotto",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-oven-baked-risotto",
+      "conferenceSourceId": "fandom-type-oven-baked-risotto",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pad-thai",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pad-thai",
+      "conferenceSourceId": "fandom-type-pad-thai",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pancakes",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pancakes",
+      "conferenceSourceId": "fandom-type-pancakes",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pansy",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pansy",
+      "conferenceSourceId": "fandom-type-pansy",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pansy-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pansy-honey",
+      "conferenceSourceId": "fandom-type-pansy-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pansy-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pansy-mead",
+      "conferenceSourceId": "fandom-type-pansy-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "papaya-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-papaya-jam",
+      "conferenceSourceId": "fandom-type-papaya-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "papaya-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-papaya-juice",
+      "conferenceSourceId": "fandom-type-papaya-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pea-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pea-kimchi",
+      "conferenceSourceId": "fandom-type-pea-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "peach-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-peach-jam",
+      "conferenceSourceId": "fandom-type-peach-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "peach-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-peach-juice",
+      "conferenceSourceId": "fandom-type-peach-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "peanut-butter",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-peanut-butter",
+      "conferenceSourceId": "fandom-type-peanut-butter",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pear-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pear-jam",
+      "conferenceSourceId": "fandom-type-pear-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pear-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pear-juice",
+      "conferenceSourceId": "fandom-type-pear-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "peony-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-peony-honey",
+      "conferenceSourceId": "fandom-type-peony-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "peony-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-peony-mead",
+      "conferenceSourceId": "fandom-type-peony-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pepper-and-mushroom-flatbread",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pepper-and-mushroom-flatbread",
+      "conferenceSourceId": "fandom-type-pepper-and-mushroom-flatbread",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "petalia-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-petalia-honey",
+      "conferenceSourceId": "fandom-type-petalia-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "peyek",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-peyek",
+      "conferenceSourceId": "fandom-type-peyek",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-artichokes",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-artichokes",
+      "conferenceSourceId": "fandom-type-pickled-artichokes",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-bamboo-shoot",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-bamboo-shoot",
+      "conferenceSourceId": "fandom-type-pickled-bamboo-shoot",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-beets",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-beets",
+      "conferenceSourceId": "fandom-type-pickled-beets",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-bell-peppers",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-bell-peppers",
+      "conferenceSourceId": "fandom-type-pickled-bell-peppers",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-black-beauty-eggplant",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-black-beauty-eggplant",
+      "conferenceSourceId": "fandom-type-pickled-black-beauty-eggplant",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-bok-choy",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-bok-choy",
+      "conferenceSourceId": "fandom-type-pickled-bok-choy",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-brussel-sprouts",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-brussel-sprouts",
+      "conferenceSourceId": "fandom-type-pickled-brussel-sprouts",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-carrots",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-carrots",
+      "conferenceSourceId": "fandom-type-pickled-carrots",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-cauliflower",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-cauliflower",
+      "conferenceSourceId": "fandom-type-pickled-cauliflower",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-celery",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-celery",
+      "conferenceSourceId": "fandom-type-pickled-celery",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-chard",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-chard",
+      "conferenceSourceId": "fandom-type-pickled-chard",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-corn",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-corn",
+      "conferenceSourceId": "fandom-type-pickled-corn",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-cucumber",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-cucumber",
+      "conferenceSourceId": "fandom-type-pickled-cucumber",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-eggplant",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-eggplant",
+      "conferenceSourceId": "fandom-type-pickled-eggplant",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-garlic",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-garlic",
+      "conferenceSourceId": "fandom-type-pickled-garlic",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-ginger",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-ginger",
+      "conferenceSourceId": "fandom-type-pickled-ginger",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-ginseng",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-ginseng",
+      "conferenceSourceId": "fandom-type-pickled-ginseng",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-kale",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-kale",
+      "conferenceSourceId": "fandom-type-pickled-kale",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-lettuce",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-lettuce",
+      "conferenceSourceId": "fandom-type-pickled-lettuce",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-okra",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-okra",
+      "conferenceSourceId": "fandom-type-pickled-okra",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-peas",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-peas",
+      "conferenceSourceId": "fandom-type-pickled-peas",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-potatoes",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-potatoes",
+      "conferenceSourceId": "fandom-type-pickled-potatoes",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-radishes",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-radishes",
+      "conferenceSourceId": "fandom-type-pickled-radishes",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-red-cabbage",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-red-cabbage",
+      "conferenceSourceId": "fandom-type-pickled-red-cabbage",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-shallot",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-shallot",
+      "conferenceSourceId": "fandom-type-pickled-shallot",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-taro-root",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-taro-root",
+      "conferenceSourceId": "fandom-type-pickled-taro-root",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-turnip",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-turnip",
+      "conferenceSourceId": "fandom-type-pickled-turnip",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pickled-watercress",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pickled-watercress",
+      "conferenceSourceId": "fandom-type-pickled-watercress",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pineapple-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pineapple-jam",
+      "conferenceSourceId": "fandom-type-pineapple-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pineapple-upside-down-cake",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pineapple-upside-down-cake",
+      "conferenceSourceId": "fandom-type-pineapple-upside-down-cake",
       "officialSnapshot": "live"
     },
     {
@@ -105590,6 +108963,248 @@
       "officialSnapshot": "live"
     },
     {
+      "itemId": "pink-coralcap-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pink-coralcap-kimchi",
+      "conferenceSourceId": "fandom-type-pink-coralcap-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pizza",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pizza",
+      "conferenceSourceId": "fandom-type-pizza",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "plum-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-plum-jam",
+      "conferenceSourceId": "fandom-type-plum-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "popiah",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-popiah",
+      "conferenceSourceId": "fandom-type-popiah",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "poppy-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-poppy-honey",
+      "conferenceSourceId": "fandom-type-poppy-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "poppy-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-poppy-mead",
+      "conferenceSourceId": "fandom-type-poppy-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "potato-chips",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-potato-chips",
+      "conferenceSourceId": "fandom-type-potato-chips",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "potato-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-potato-kimchi",
+      "conferenceSourceId": "fandom-type-potato-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pumpkin-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pumpkin-kimchi",
+      "conferenceSourceId": "fandom-type-pumpkin-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pumpkin-pie",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-pumpkin-pie",
+      "conferenceSourceId": "fandom-type-pumpkin-pie",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "puree",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-puree",
+      "conferenceSourceId": "fandom-type-puree",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "purple-cowry-shell",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-purple-cowry-shell",
+      "conferenceSourceId": "fandom-type-purple-cowry-shell",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "quail-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-quail-egg",
+      "conferenceSourceId": "fandom-type-quail-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "quail-mayonnaise",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-quail-mayonnaise",
+      "conferenceSourceId": "fandom-type-quail-mayonnaise",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "radish-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-radish-kimchi",
+      "conferenceSourceId": "fandom-type-radish-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "rafflesia",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-rafflesia",
+      "conferenceSourceId": "fandom-type-rafflesia",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "rafflesia-black-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-rafflesia-black-honey",
+      "conferenceSourceId": "fandom-type-rafflesia-black-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "rainbow-fish",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-rainbow-fish",
+      "conferenceSourceId": "fandom-type-rainbow-fish",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "rainbow-sandwich",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-rainbow-sandwich",
+      "conferenceSourceId": "fandom-type-rainbow-sandwich",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "raisins",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-raisins",
+      "conferenceSourceId": "fandom-type-raisins",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "rambutan-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-rambutan-jam",
+      "conferenceSourceId": "fandom-type-rambutan-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "ratatouille",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-ratatouille",
+      "conferenceSourceId": "fandom-type-ratatouille",
+      "officialSnapshot": "live"
+    },
+    {
       "itemId": "recycling-machine",
       "fieldName": "itemType",
       "preferredValues": [
@@ -105600,6 +109215,248 @@
       ],
       "preferredSourceId": "wiki-recycling-machine",
       "conferenceSourceId": "fandom-type-recycling-machine",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "red-cabbage-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-red-cabbage-kimchi",
+      "conferenceSourceId": "fandom-type-red-cabbage-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "red-curry",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-red-curry",
+      "conferenceSourceId": "fandom-type-red-curry",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "red-reefbud-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-red-reefbud-kimchi",
+      "conferenceSourceId": "fandom-type-red-reefbud-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "red-snapper",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-red-snapper",
+      "conferenceSourceId": "fandom-type-red-snapper",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "red-velvet-cake",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-red-velvet-cake",
+      "conferenceSourceId": "fandom-type-red-velvet-cake",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "resin",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-resin",
+      "conferenceSourceId": "fandom-type-resin",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "rice-flour",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-rice-flour",
+      "conferenceSourceId": "fandom-type-rice-flour",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "roasted-almonds",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-roasted-almonds",
+      "conferenceSourceId": "fandom-type-roasted-almonds",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "roasted-chestnuts",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-roasted-chestnuts",
+      "conferenceSourceId": "fandom-type-roasted-chestnuts",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "roasted-mushroom",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-roasted-mushroom",
+      "conferenceSourceId": "fandom-type-roasted-mushroom",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "rose-hip",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-rose-hip",
+      "conferenceSourceId": "fandom-type-rose-hip",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "rose-hip-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-rose-hip-jam",
+      "conferenceSourceId": "fandom-type-rose-hip-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "rose-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-rose-honey",
+      "conferenceSourceId": "fandom-type-rose-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "rose-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-rose-mead",
+      "conferenceSourceId": "fandom-type-rose-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "sake",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-sake",
+      "conferenceSourceId": "fandom-type-sake",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "salmon",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-salmon",
+      "conferenceSourceId": "fandom-type-salmon",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "salted-duck-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-salted-duck-egg",
+      "conferenceSourceId": "fandom-type-salted-duck-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "salted-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-salted-egg",
+      "conferenceSourceId": "fandom-type-salted-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "salted-quail-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-salted-quail-egg",
+      "conferenceSourceId": "fandom-type-salted-quail-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "sashimi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-sashimi",
+      "conferenceSourceId": "fandom-type-sashimi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "sauteed-chard",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-sauteed-chard",
+      "conferenceSourceId": "fandom-type-sauteed-chard",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "scrambled-eggs",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-scrambled-eggs",
+      "conferenceSourceId": "fandom-type-scrambled-eggs",
       "officialSnapshot": "live"
     },
     {
@@ -105616,6 +109473,171 @@
       "officialSnapshot": "live"
     },
     {
+      "itemId": "sea-spud-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-sea-spud-jam",
+      "conferenceSourceId": "fandom-type-sea-spud-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "seafood-ramen",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-seafood-ramen",
+      "conferenceSourceId": "fandom-type-seafood-ramen",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "serabi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-serabi",
+      "conferenceSourceId": "fandom-type-serabi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "shallot",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-shallot",
+      "conferenceSourceId": "fandom-type-shallot",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "shallot-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-shallot-kimchi",
+      "conferenceSourceId": "fandom-type-shallot-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "shiitake",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-shiitake",
+      "conferenceSourceId": "fandom-type-shiitake",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "shrimp",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-shrimp",
+      "conferenceSourceId": "fandom-type-shrimp",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "slimy-okra",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-slimy-okra",
+      "conferenceSourceId": "fandom-type-slimy-okra",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "small-starlet-egg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-small-starlet-egg",
+      "conferenceSourceId": "fandom-type-small-starlet-egg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "smoked-fish",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-smoked-fish",
+      "conferenceSourceId": "fandom-type-smoked-fish",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "smoked-salmon",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-smoked-salmon",
+      "conferenceSourceId": "fandom-type-smoked-salmon",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "smoothie",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-smoothie",
+      "conferenceSourceId": "fandom-type-smoothie",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "snake-fruit-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-snake-fruit-jam",
+      "conferenceSourceId": "fandom-type-snake-fruit-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "snowdrop-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-snowdrop-honey",
+      "conferenceSourceId": "fandom-type-snowdrop-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "snowdrop-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-snowdrop-mead",
+      "conferenceSourceId": "fandom-type-snowdrop-mead",
+      "officialSnapshot": "live"
+    },
+    {
       "itemId": "soka",
       "fieldName": "itemType",
       "preferredValues": [
@@ -105626,6 +109648,61 @@
       ],
       "preferredSourceId": "wiki-soka",
       "conferenceSourceId": "fandom-type-soka",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "soka-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-soka-jam",
+      "conferenceSourceId": "fandom-type-soka-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "spicy-sauerkraut",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-spicy-sauerkraut",
+      "conferenceSourceId": "fandom-type-spicy-sauerkraut",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "spider-tempura",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-spider-tempura",
+      "conferenceSourceId": "fandom-type-spider-tempura",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "spring-frittata",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-spring-frittata",
+      "conferenceSourceId": "fandom-type-spring-frittata",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "spring-sealeaf-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-spring-sealeaf-kimchi",
+      "conferenceSourceId": "fandom-type-spring-sealeaf-kimchi",
       "officialSnapshot": "live"
     },
     {
@@ -105642,6 +109719,182 @@
       "officialSnapshot": "live"
     },
     {
+      "itemId": "sproutfruit-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-sproutfruit-jam",
+      "conferenceSourceId": "fandom-type-sproutfruit-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "star-fruit-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-star-fruit-jam",
+      "conferenceSourceId": "fandom-type-star-fruit-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "steamer-clam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-steamer-clam",
+      "conferenceSourceId": "fandom-type-steamer-clam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "stew",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-stew",
+      "conferenceSourceId": "fandom-type-stew",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "stone-soup",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-stone-soup",
+      "conferenceSourceId": "fandom-type-stone-soup",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "strawberry-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-strawberry-jam",
+      "conferenceSourceId": "fandom-type-strawberry-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "sugar",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-sugar",
+      "conferenceSourceId": "fandom-type-sugar",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "summer-burger",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-summer-burger",
+      "conferenceSourceId": "fandom-type-summer-burger",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "sunflower-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-sunflower-honey",
+      "conferenceSourceId": "fandom-type-sunflower-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "sunflower-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-sunflower-mead",
+      "conferenceSourceId": "fandom-type-sunflower-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "sunny-side-up-eggs",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-sunny-side-up-eggs",
+      "conferenceSourceId": "fandom-type-sunny-side-up-eggs",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "sunray-venus-shell",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-sunray-venus-shell",
+      "conferenceSourceId": "fandom-type-sunray-venus-shell",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "sushi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-sushi",
+      "conferenceSourceId": "fandom-type-sushi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "sweet-potato-chips",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-sweet-potato-chips",
+      "conferenceSourceId": "fandom-type-sweet-potato-chips",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "sweet-potato-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-sweet-potato-kimchi",
+      "conferenceSourceId": "fandom-type-sweet-potato-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "sweet-potato-poutine",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-sweet-potato-poutine",
+      "conferenceSourceId": "fandom-type-sweet-potato-poutine",
+      "officialSnapshot": "live"
+    },
+    {
       "itemId": "tap",
       "fieldName": "itemType",
       "preferredValues": [
@@ -105655,6 +109908,50 @@
       "officialSnapshot": "live"
     },
     {
+      "itemId": "taro-root-juice",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-taro-root-juice",
+      "conferenceSourceId": "fandom-type-taro-root-juice",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "taro-root-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-taro-root-kimchi",
+      "conferenceSourceId": "fandom-type-taro-root-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "tea-berry",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-tea-berry",
+      "conferenceSourceId": "fandom-type-tea-berry",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "tea-berry-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-tea-berry-jam",
+      "conferenceSourceId": "fandom-type-tea-berry-jam",
+      "officialSnapshot": "live"
+    },
+    {
       "itemId": "tea-leaf",
       "fieldName": "itemType",
       "preferredValues": [
@@ -105665,6 +109962,391 @@
       ],
       "preferredSourceId": "wiki-tea-leaf",
       "conferenceSourceId": "fandom-type-tea-leaf",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "tempeh",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-tempeh",
+      "conferenceSourceId": "fandom-type-tempeh",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "tilapia",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Fish"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-tilapia",
+      "conferenceSourceId": "fandom-type-tilapia",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "titan-arum",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-titan-arum",
+      "conferenceSourceId": "fandom-type-titan-arum",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "titan-arum-black-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-titan-arum-black-honey",
+      "conferenceSourceId": "fandom-type-titan-arum-black-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "tomato-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-tomato-jam",
+      "conferenceSourceId": "fandom-type-tomato-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "tomato-soup",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-tomato-soup",
+      "conferenceSourceId": "fandom-type-tomato-soup",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "tortilla",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-tortilla",
+      "conferenceSourceId": "fandom-type-tortilla",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "tulip",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-tulip",
+      "conferenceSourceId": "fandom-type-tulip",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "tulip-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-tulip-honey",
+      "conferenceSourceId": "fandom-type-tulip-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "tulip-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-tulip-mead",
+      "conferenceSourceId": "fandom-type-tulip-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "turnip-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-turnip-kimchi",
+      "conferenceSourceId": "fandom-type-turnip-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "twinshade-sealeaf-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-twinshade-sealeaf-kimchi",
+      "conferenceSourceId": "fandom-type-twinshade-sealeaf-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "vegan-taco",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-vegan-taco",
+      "conferenceSourceId": "fandom-type-vegan-taco",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "vegetable-jerky",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-vegetable-jerky",
+      "conferenceSourceId": "fandom-type-vegetable-jerky",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "veggie-ramen",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-veggie-ramen",
+      "conferenceSourceId": "fandom-type-veggie-ramen",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "violet",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-violet",
+      "conferenceSourceId": "fandom-type-violet",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "violet-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-violet-honey",
+      "conferenceSourceId": "fandom-type-violet-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "violet-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-violet-mead",
+      "conferenceSourceId": "fandom-type-violet-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "wakame",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-wakame",
+      "conferenceSourceId": "fandom-type-wakame",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "wasabi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-wasabi",
+      "conferenceSourceId": "fandom-type-wasabi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "wasabi-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-wasabi-kimchi",
+      "conferenceSourceId": "fandom-type-wasabi-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "wasabi-paste",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-wasabi-paste",
+      "conferenceSourceId": "fandom-type-wasabi-paste",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "watercress",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-watercress",
+      "conferenceSourceId": "fandom-type-watercress",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "watercress-kimchi",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-watercress-kimchi",
+      "conferenceSourceId": "fandom-type-watercress-kimchi",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "watermelon-jam",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-watermelon-jam",
+      "conferenceSourceId": "fandom-type-watermelon-jam",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "wheat-flour",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-wheat-flour",
+      "conferenceSourceId": "fandom-type-wheat-flour",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "white-hibiscus",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Scavengeable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-white-hibiscus",
+      "conferenceSourceId": "fandom-type-white-hibiscus",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "white-hibiscus-honey",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-white-hibiscus-honey",
+      "conferenceSourceId": "fandom-type-white-hibiscus-honey",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "white-hibiscus-mead",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-white-hibiscus-mead",
+      "conferenceSourceId": "fandom-type-white-hibiscus-mead",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "white-truffle",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-white-truffle",
+      "conferenceSourceId": "fandom-type-white-truffle",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "white-truffle-oil",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-white-truffle-oil",
+      "conferenceSourceId": "fandom-type-white-truffle-oil",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "whole-coconut-drink",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-whole-coconut-drink",
+      "conferenceSourceId": "fandom-type-whole-coconut-drink",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "wild-mushroom-polenta",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-wild-mushroom-polenta",
+      "conferenceSourceId": "fandom-type-wild-mushroom-polenta",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "wool",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Animal product"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-wool",
+      "conferenceSourceId": "fandom-type-wool",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "yogurt",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Consumable"
+      ],
+      "conferenceValues": [],
+      "preferredSourceId": "wiki-yogurt",
+      "conferenceSourceId": "fandom-type-yogurt",
       "officialSnapshot": "live"
     }
   ]
