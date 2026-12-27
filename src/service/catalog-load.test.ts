@@ -67,3 +67,15 @@ test('a carga do semente devolve itens e os 9 utensílios do catálogo', async (
     ]),
   )
 })
+
+test('a carga do catálogo ampliado não confere cada arquivo de ícone', async () => {
+  const loaded = await loadCatalog(createFileCatalogReader(seedRoot))
+
+  expect(loaded.ok).toBe(true)
+  if (!loaded.ok) {
+    return
+  }
+
+  expect(loaded.catalog.items.map((item) => item.id)).toContain('banana')
+  expect(loaded.catalog.items.length).toBeGreaterThan(5)
+})

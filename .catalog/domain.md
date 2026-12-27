@@ -257,7 +257,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 ## Regras de domínio
 
 - Busca compara o texto digitado com `name_en` e com `name_pt_br` confirmado, sem diferenciar maiúsculas. O idioma da tela não restringe a busca.
-- Nome exibido: em `en`, `name_en`. Em `pt-BR`, `name_pt_br` quando `pt_br_status` for `confirmed`. Se o status for `game-shows-english` ou `unconfirmed`, mostra `name_en` e sinaliza que o pt-BR não foi confirmado.
+- Nome exibido: em `en`, `name_en`. Em `pt-BR`, `name_pt_br` quando `pt_br_status` for `confirmed`. Se o status for `game-shows-english`, mostra o nome que o jogo exibe em pt-BR e não sinaliza falta de confirmação. Se o status for `unconfirmed`, mostra `name_en` e sinaliza que o pt-BR não foi confirmado.
 - `name_pt_br` só entra como confirmado quando a fonte for o texto do jogo.
 - Preço calculado: Bronze `basic * 1.15`, Silver `basic * 1.30`, Gold `basic * 1.50`, Osmium `basic * 2`. Arredonda para o inteiro mais próximo. Metade arredonda para cima. Preço próprio da fonte vence o multiplicador.
 - Crop Price não entra no preço.

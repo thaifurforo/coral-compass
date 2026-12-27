@@ -61,6 +61,15 @@ test('o semente encontra Turnip pelo nome em pt-BR confirmado', async () => {
   expect(result.hits.find((hit) => hit.id === 'turnip')?.displayName.text).toBe('Nabo')
 })
 
+test('o catálogo ampliado encontra Banana pelo nome do jogo', async () => {
+  await startSeed()
+
+  const result = searchItems({ query: 'Banana', language: 'pt-BR' })
+
+  expect(result.status).toBe('results')
+  expect(result.hits.map((hit) => hit.id)).toContain('banana')
+})
+
 test('busca sem resultado não devolve outro item do semente', async () => {
   await startSeed()
 

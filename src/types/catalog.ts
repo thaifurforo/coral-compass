@@ -320,5 +320,4 @@ export type CatalogLoadError = {
 
 export type CatalogReader = {
   readCatalogText: () => Promise<string>
-  iconFileExists: (assetPath: string) => Promise<boolean>
 }
