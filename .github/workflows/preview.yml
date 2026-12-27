@@ -114,6 +114,15 @@ jobs:
           GITHUB_PAGES: 'true'
           PAGES_BASE_PATH: /coral-compass/
 
+      - name: Rebuild do preview para publicação
+        working-directory: preview-src
+        run: |
+          npm run build
+          DIST_DIR=dist PAGES_BASE_PATH=/coral-compass/preview/ npm run check:dist
+        env:
+          GITHUB_PAGES: 'true'
+          PAGES_BASE_PATH: /coral-compass/preview/
+
       - name: Montar produção e preview
         run: |
           if [ -f preview-src/scripts/assemble-pages.mjs ]; then

@@ -33,7 +33,7 @@ Em [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), [`.github/workflow
 7. `npx playwright install --with-deps chromium`
 8. `npm run test:e2e` — Playwright no build servido com `vite preview`, com `CI=true`, `GITHUB_PAGES=true` e `PAGES_BASE_PATH=/coral-compass/` (sempre a base de produção, mesmo quando o build do pull request usa `/coral-compass/preview/`)
 
-O `webServer` do Playwright reconstrói o `dist` para o preview local. Nos workflows que repetem sensores, o passo 7 roda uma vez por checkout onde couber (`preview.yml` instala antes do primeiro e2e e reutiliza o Chromium no segundo).
+O `webServer` do Playwright reconstrói o `dist` para o preview local com a base de produção. Nos workflows que repetem sensores, o passo 7 roda uma vez por checkout onde couber (`preview.yml` instala antes do primeiro e2e e reutiliza o Chromium no segundo). No checkout do pull request em `preview.yml`, depois do e2e o workflow gera de novo o `dist` com `/coral-compass/preview/` e roda `check:dist` nessa base antes de montar e publicar o preview.
 
 ## Sensores por pull request
 
