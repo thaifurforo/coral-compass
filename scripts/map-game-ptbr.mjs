@@ -8,6 +8,62 @@ const PREFERRED_NAMESPACES = {
 
 export const GAME_TEXT_SOURCE_ID = 'game-text-coral-island'
 
+export const REVIEWED_PTBR = {
+  'any-egg': 'Qualquer Ovo',
+  'any-edible-ingredient': 'Qualquer Ingrediente Comestível',
+  'rainbow-fish': 'Arco-íris Boesemani',
+  snakehead: 'Cabeça-de-cobra',
+  monkfish: 'Peixe pescador',
+  yellowtail: 'Olhete',
+  damselfish: 'Castanheta',
+  mandarin: 'Peixe-mandarim',
+  'yellowfin-tuna': 'Albacora',
+  'giant-sea-bass': 'Robalo-gigante',
+  'great-white-shark': 'Grande Tubarão Branco',
+  'raja-ampat-shark': 'Tubarão epaulette',
+  'little-wood-satyr-butterfly': 'Borboleta satirinho-do-bosque',
+  'crowned-hairstreak-butterfly': 'Borboleta crowned hairstreak',
+  'assam-silk-moth': 'Mariposa-da-seda-de-assam',
+  'janetta-forester-butterfly': 'Borboleta janetta forester',
+  tarantula: 'Caranguejeira',
+  'spicebush-swallowtail-butterfly': 'Borboleta rabo-de-andorinha spicebush',
+  'birdwing-butterfly': 'Borboleta-asa-de-pássaro',
+  'magnolia-green-jumper': 'Papa-Moscas Verde',
+  'banded-wollybear': 'Lagarta da Traça-tigre Isabella',
+  'eastern-black-swallowtail': 'Lagarta de borboleta rabo-de-andorinha preto',
+  saddleback: 'Costas-de-sela',
+  'striped-garden-caterpillar': 'Lagarta de mariposa listrada de jardim',
+  'olivewing-butterfly': 'Obrina-de-asa-oliva',
+  'bloodbelly-comb-jellyfish': 'Água-viva-de-pente bloodbelly',
+  'unfinished-clay-statue': 'Estátua de barro incompleta',
+  'stingray-jewel-plate': 'Prato de arraia com joias',
+  'cassete-player': 'Toca-fitas',
+  'ci-jo': 'Comando em Função',
+  seaweed: 'Alga marinha',
+  donut: 'Rosquinha',
+  'sauteed-chard': 'Acelga salteada',
+  'brussel-sprouts-kimchi': 'Kimchi de couve-de-bruxelas',
+  'pickled-brussel-sprouts': 'Couve-de-bruxelas em conserva',
+  larkspur: 'Esporinha dobrada',
+  'lily-flower': 'Lírio',
+  'large-goat-milk': 'Leite grande de cabra',
+  'large-llama-wool': 'Lã grande de lhama',
+  'poplar-tree': 'Álamo',
+  'mahogany-tree': 'Mogno',
+  'gold-kelp-essence': 'Essência de alga dourada',
+  'silver-kelp-essence': 'Essência de alga prateada',
+  'large-ostrich-mayonnaise': 'Maionese grande de avestruz',
+  'green-lip-mussel': 'Mexilhão de lábios verdes',
+  'recipe-donut': 'Rosquinha',
+  'recipe-sauteed-chard': 'Acelga Refogada',
+  'ocean-scavengables': 'Espólios do Oceano',
+  'fresh-water-fish': 'Peixes de Água Doce',
+  'salt-water-fish': 'Peixes de Água Salgada',
+  'monster-drop': 'Espólios de Monstro',
+  'master-slime-offering': 'Oferenda ao Mestre das Gosmas',
+  'pandazen-offering': 'Oferenda de Pandazen',
+}
+
 function fold(value) {
   return value.trim().replace(/[’']/g, "'").toLocaleLowerCase('en')
 }
@@ -99,7 +155,10 @@ export function applyGamePtBr(catalog, entries, capturedAt) {
   )
 
   const terms = catalog.terms.map((term) => {
-    const mapped = mapTermFromGameText(term, entries)
+    const reviewed = REVIEWED_PTBR[term.id]
+    const mapped = reviewed
+      ? { namePtBr: reviewed, ptBrStatus: 'confirmed' }
+      : mapTermFromGameText(term, entries)
     if (!mapped) {
       return {
         ...term,

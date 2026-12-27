@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { applyGamePtBr, mapTermFromGameText } from './map-game-ptbr.mjs'
+import { applyGamePtBr, mapTermFromGameText, REVIEWED_PTBR } from './map-game-ptbr.mjs'
 
 const entries = [
   { ns: 'DT_InventoryItems', key: 'item_21005_name', en: 'Turnip', pt: 'Nabo' },
@@ -100,4 +100,50 @@ test('aplica a fonte do jogo só nos termos resolvidos e preserva o inglês publ
   assert.equal(snowdrop.ptBrStatus, 'unconfirmed')
   assert.equal(snowdrop.sourceId, 'wiki-snowdrop')
   assert.equal(catalog.sources.some((source) => source.kind === 'game-text'), true)
+})
+
+test('aplica o nome revisado quando a chave automática não é única', () => {
+  assert.equal(Object.keys(REVIEWED_PTBR).length, 53)
+  assert.equal(REVIEWED_PTBR['ocean-scavengables'], 'Espólios do Oceano')
+  assert.equal(REVIEWED_PTBR['any-egg'], 'Qualquer Ovo')
+  assert.equal(REVIEWED_PTBR['recipe-sauteed-chard'], 'Acelga Refogada')
+  assert.equal(REVIEWED_PTBR['sauteed-chard'], 'Acelga salteada')
+
+  const catalog = applyGamePtBr(
+    {
+      sources: [{ id: 'wiki-lake-temple', name: 'Lake Temple', kind: 'wiki', url: 'https://coralisland.wiki/wiki/Lake_Temple' }],
+      terms: [
+        {
+          id: 'ocean-scavengables',
+          kind: 'offering',
+          nameEn: 'Ocean Scavengables',
+          namePtBr: null,
+          ptBrStatus: 'unconfirmed',
+          sourceId: 'wiki-lake-temple',
+        },
+        {
+          id: 'any-egg',
+          kind: 'ingredient-group',
+          nameEn: 'Any egg',
+          namePtBr: null,
+          ptBrStatus: 'unconfirmed',
+          sourceId: 'wiki-any-egg',
+        },
+      ],
+      fieldTraces: [],
+    },
+    [
+      { ns: '', key: 'any-egg-a', en: 'Any Egg', pt: 'Qualquer Ovo' },
+      { ns: '', key: 'any-egg-b', en: 'Any Egg', pt: 'Quaisquer Ovos' },
+    ],
+    '2026-12-26',
+  )
+
+  const ocean = catalog.terms.find((term) => term.id === 'ocean-scavengables')
+  const egg = catalog.terms.find((term) => term.id === 'any-egg')
+  assert.equal(ocean.namePtBr, 'Espólios do Oceano')
+  assert.equal(ocean.ptBrStatus, 'confirmed')
+  assert.equal(ocean.sourceId, 'game-text-coral-island')
+  assert.equal(egg.namePtBr, 'Qualquer Ovo')
+  assert.equal(egg.ptBrStatus, 'confirmed')
 })

@@ -18,7 +18,7 @@ next.manifest = {
   catalogVersion,
   generatedAt: capturedAt,
   notes:
-    'Catálogo ampliado do MVP. Nomes em pt-BR confirmados pelo Game.locres da instalação local do jogo. Termo sem chave única permanece unconfirmed ou game-shows-english.',
+    'Catálogo ampliado do MVP. Nomes em pt-BR confirmados pelo Game.locres da instalação local do jogo, inclusive os termos revisados à mão quando a chave automática não era única.',
 }
 
 writeFileSync(catalogPath, `${JSON.stringify(next, null, 2)}\n`)

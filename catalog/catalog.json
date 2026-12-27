@@ -2,7 +2,7 @@
   "manifest": {
     "catalogVersion": "mvp-0.3.0",
     "generatedAt": "2026-12-26",
-    "notes": "Catálogo ampliado do MVP. Nomes em pt-BR confirmados pelo Game.locres da instalação local do jogo. Termo sem chave única permanece unconfirmed ou game-shows-english."
+    "notes": "Catálogo ampliado do MVP. Nomes em pt-BR confirmados pelo Game.locres da instalação local do jogo, inclusive os termos revisados à mão quando a chave automática não era única."
   },
   "sources": [
     {
@@ -6846,9 +6846,9 @@
       "id": "any-egg",
       "kind": "ingredient-group",
       "nameEn": "Any egg",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-any-egg"
+      "namePtBr": "Qualquer Ovo",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "any-mayonnaise",
@@ -6934,9 +6934,9 @@
       "id": "any-edible-ingredient",
       "kind": "ingredient-group",
       "nameEn": "Any edible ingredient",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-any-edible-ingredient"
+      "namePtBr": "Qualquer Ingrediente Comestível",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "avocado",
@@ -7734,9 +7734,9 @@
       "id": "rainbow-fish",
       "kind": "item",
       "nameEn": "Rainbow fish",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-rainbow-fish"
+      "namePtBr": "Arco-íris Boesemani",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "tiger-barb",
@@ -7774,9 +7774,9 @@
       "id": "snakehead",
       "kind": "item",
       "nameEn": "Snakehead",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-snakehead"
+      "namePtBr": "Cabeça-de-cobra",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "bluegill",
@@ -7846,17 +7846,17 @@
       "id": "monkfish",
       "kind": "item",
       "nameEn": "Monkfish",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-monkfish"
+      "namePtBr": "Peixe pescador",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "yellowtail",
       "kind": "item",
       "nameEn": "Yellowtail",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-yellowtail"
+      "namePtBr": "Olhete",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "tuna",
@@ -7990,17 +7990,17 @@
       "id": "damselfish",
       "kind": "item",
       "nameEn": "Damselfish",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-damselfish"
+      "namePtBr": "Castanheta",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "mandarin",
       "kind": "item",
       "nameEn": "Mandarin",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-mandarin"
+      "namePtBr": "Peixe-mandarim",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "archer",
@@ -8070,9 +8070,9 @@
       "id": "yellowfin-tuna",
       "kind": "item",
       "nameEn": "Yellowfin tuna",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-yellowfin-tuna"
+      "namePtBr": "Albacora",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "crab",
@@ -8110,9 +8110,9 @@
       "id": "giant-sea-bass",
       "kind": "item",
       "nameEn": "Giant sea bass",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-giant-sea-bass"
+      "namePtBr": "Robalo-gigante",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "sardine",
@@ -8182,9 +8182,9 @@
       "id": "great-white-shark",
       "kind": "item",
       "nameEn": "Great white shark",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-great-white-shark"
+      "namePtBr": "Grande Tubarão Branco",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "hammerhead",
@@ -8198,9 +8198,9 @@
       "id": "raja-ampat-shark",
       "kind": "item",
       "nameEn": "Raja Ampat shark",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-raja-ampat-shark"
+      "namePtBr": "Tubarão epaulette",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "maple-leafcutter-moth",
@@ -8294,9 +8294,9 @@
       "id": "little-wood-satyr-butterfly",
       "kind": "item",
       "nameEn": "Little Wood Satyr Butterfly",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-little-wood-satyr-butterfly"
+      "namePtBr": "Borboleta satirinho-do-bosque",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "wolf-spider",
@@ -8390,9 +8390,9 @@
       "id": "crowned-hairstreak-butterfly",
       "kind": "item",
       "nameEn": "Crowned Hairstreak Butterfly",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-crowned-hairstreak-butterfly"
+      "namePtBr": "Borboleta crowned hairstreak",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "widow-spider",
@@ -8406,9 +8406,9 @@
       "id": "assam-silk-moth",
       "kind": "item",
       "nameEn": "Assam Silk Moth",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-assam-silk-moth"
+      "namePtBr": "Mariposa-da-seda-de-assam",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "dragonfly",
@@ -8454,17 +8454,17 @@
       "id": "janetta-forester-butterfly",
       "kind": "item",
       "nameEn": "Janetta Forester Butterfly",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-janetta-forester-butterfly"
+      "namePtBr": "Borboleta janetta forester",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "tarantula",
       "kind": "item",
       "nameEn": "Tarantula",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-tarantula"
+      "namePtBr": "Caranguejeira",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "atlas-moth",
@@ -8510,17 +8510,17 @@
       "id": "spicebush-swallowtail-butterfly",
       "kind": "item",
       "nameEn": "Spicebush Swallowtail Butterfly",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-spicebush-swallowtail-butterfly"
+      "namePtBr": "Borboleta rabo-de-andorinha spicebush",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "birdwing-butterfly",
       "kind": "item",
       "nameEn": "Birdwing Butterfly",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-birdwing-butterfly"
+      "namePtBr": "Borboleta-asa-de-pássaro",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "moth",
@@ -8534,25 +8534,25 @@
       "id": "magnolia-green-jumper",
       "kind": "item",
       "nameEn": "Magnolia Green Jumper",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-magnolia-green-jumper"
+      "namePtBr": "Papa-Moscas Verde",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "banded-wollybear",
       "kind": "item",
       "nameEn": "Banded Wollybear",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-banded-wollybear"
+      "namePtBr": "Lagarta da Traça-tigre Isabella",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "eastern-black-swallowtail",
       "kind": "item",
       "nameEn": "Eastern Black Swallowtail",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-eastern-black-swallowtail"
+      "namePtBr": "Lagarta de borboleta rabo-de-andorinha preto",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "gulf-fritillary",
@@ -8590,9 +8590,9 @@
       "id": "saddleback",
       "kind": "item",
       "nameEn": "Saddleback",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-saddleback"
+      "namePtBr": "Costas-de-sela",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "western-tiger-swallowtail",
@@ -8606,17 +8606,17 @@
       "id": "striped-garden-caterpillar",
       "kind": "item",
       "nameEn": "Striped Garden Caterpillar",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-striped-garden-caterpillar"
+      "namePtBr": "Lagarta de mariposa listrada de jardim",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "olivewing-butterfly",
       "kind": "item",
       "nameEn": "Olivewing Butterfly",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-olivewing-butterfly"
+      "namePtBr": "Obrina-de-asa-oliva",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "red-admiral",
@@ -8894,9 +8894,9 @@
       "id": "bloodbelly-comb-jellyfish",
       "kind": "item",
       "nameEn": "Bloodbelly Comb Jellyfish",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-bloodbelly-comb-jellyfish"
+      "namePtBr": "Água-viva-de-pente bloodbelly",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "blue-starfish",
@@ -9014,9 +9014,9 @@
       "id": "unfinished-clay-statue",
       "kind": "item",
       "nameEn": "Unfinished clay statue",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-unfinished-clay-statue"
+      "namePtBr": "Estátua de barro incompleta",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "gardonite-ring",
@@ -9278,9 +9278,9 @@
       "id": "stingray-jewel-plate",
       "kind": "item",
       "nameEn": "Stingray jewel plate",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-stingray-jewel-plate"
+      "namePtBr": "Prato de arraia com joias",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "broken-blade",
@@ -9342,9 +9342,9 @@
       "id": "cassete-player",
       "kind": "item",
       "nameEn": "Cassete player",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-cassete-player"
+      "namePtBr": "Toca-fitas",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "dumbphone",
@@ -9590,9 +9590,9 @@
       "id": "ci-jo",
       "kind": "item",
       "nameEn": "CI JO",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-ci-jo"
+      "namePtBr": "Comando em Função",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "water-bottle",
@@ -10790,9 +10790,9 @@
       "id": "seaweed",
       "kind": "item",
       "nameEn": "Seaweed",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-seaweed"
+      "namePtBr": "Alga marinha",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "yogurt",
@@ -10878,9 +10878,9 @@
       "id": "donut",
       "kind": "item",
       "nameEn": "Donut",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-donut"
+      "namePtBr": "Rosquinha",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "canola-oil",
@@ -11534,9 +11534,9 @@
       "id": "sauteed-chard",
       "kind": "item",
       "nameEn": "Sauteed chard",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-sauteed-chard"
+      "namePtBr": "Acelga salteada",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "scrambled-eggs",
@@ -11718,17 +11718,17 @@
       "id": "brussel-sprouts-kimchi",
       "kind": "item",
       "nameEn": "Brussel sprouts kimchi",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-brussel-sprouts-kimchi"
+      "namePtBr": "Kimchi de couve-de-bruxelas",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "pickled-brussel-sprouts",
       "kind": "item",
       "nameEn": "Pickled brussel sprouts",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-pickled-brussel-sprouts"
+      "namePtBr": "Couve-de-bruxelas em conserva",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "cactus-mead",
@@ -12638,17 +12638,17 @@
       "id": "larkspur",
       "kind": "item",
       "nameEn": "Larkspur",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-larkspur"
+      "namePtBr": "Esporinha dobrada",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "lily-flower",
       "kind": "item",
       "nameEn": "Lily (flower)",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-lily-flower"
+      "namePtBr": "Lírio",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "marinethorn-blossom-honey",
@@ -12790,9 +12790,9 @@
       "id": "large-goat-milk",
       "kind": "item",
       "nameEn": "Large goat milk",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-large-goat-milk"
+      "namePtBr": "Leite grande de cabra",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "apple-juice",
@@ -13030,9 +13030,9 @@
       "id": "large-llama-wool",
       "kind": "item",
       "nameEn": "Large llama wool",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-large-llama-wool"
+      "namePtBr": "Lã grande de lhama",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "llama-yarn",
@@ -13598,17 +13598,17 @@
       "id": "poplar-tree",
       "kind": "item",
       "nameEn": "Poplar tree",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-poplar-tree"
+      "namePtBr": "Álamo",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "mahogany-tree",
       "kind": "item",
       "nameEn": "Mahogany tree",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-mahogany-tree"
+      "namePtBr": "Mogno",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "fiber",
@@ -13806,17 +13806,17 @@
       "id": "gold-kelp-essence",
       "kind": "item",
       "nameEn": "Gold kelp essence",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-gold-kelp-essence"
+      "namePtBr": "Essência de alga dourada",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "silver-kelp-essence",
       "kind": "item",
       "nameEn": "Silver kelp essence",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-silver-kelp-essence"
+      "namePtBr": "Essência de alga prateada",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "bronze-kelp-essence",
@@ -13854,9 +13854,9 @@
       "id": "large-ostrich-mayonnaise",
       "kind": "item",
       "nameEn": "Large ostrich mayonnaise",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-large-ostrich-mayonnaise"
+      "namePtBr": "Maionese grande de avestruz",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "large-starlet-egg",
@@ -14006,9 +14006,9 @@
       "id": "green-lip-mussel",
       "kind": "item",
       "nameEn": "Green lip mussel",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-green-lip-mussel"
+      "namePtBr": "Mexilhão de lábios verdes",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "horse-mussel",
@@ -14278,9 +14278,9 @@
       "id": "recipe-donut",
       "kind": "recipe",
       "nameEn": "Donut",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-donut"
+      "namePtBr": "Rosquinha",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "recipe-falafel",
@@ -14822,9 +14822,9 @@
       "id": "recipe-sauteed-chard",
       "kind": "recipe",
       "nameEn": "Sauteed chard",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-sauteed-chard"
+      "namePtBr": "Acelga Refogada",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "recipe-scrambled-eggs",
@@ -15030,25 +15030,25 @@
       "id": "ocean-scavengables",
       "kind": "offering",
       "nameEn": "Ocean Scavengables",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-lake-temple"
+      "namePtBr": "Espólios do Oceano",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "fresh-water-fish",
       "kind": "offering",
       "nameEn": "Fresh Water Fish",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-lake-temple"
+      "namePtBr": "Peixes de Água Doce",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "salt-water-fish",
       "kind": "offering",
       "nameEn": "Salt Water Fish",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-lake-temple"
+      "namePtBr": "Peixes de Água Salgada",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "rare-fish",
@@ -15126,9 +15126,9 @@
       "id": "monster-drop",
       "kind": "offering",
       "nameEn": "Monster Drop",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-lake-temple"
+      "namePtBr": "Espólios de Monstro",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "rare-crops",
@@ -15182,9 +15182,9 @@
       "id": "master-slime-offering",
       "kind": "offering",
       "nameEn": "Master Slime offering",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-master-slime-offering"
+      "namePtBr": "Oferenda ao Mestre das Gosmas",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "king-tan-offering",
@@ -15198,9 +15198,9 @@
       "id": "pandazen-offering",
       "kind": "offering",
       "nameEn": "Pandazen offering",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-pandazen-offering"
+      "namePtBr": "Oferenda de Pandazen",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     },
     {
       "id": "lady-lavanna-offering",
@@ -51494,6 +51494,12 @@
     },
     {
       "entityKind": "term",
+      "entityId": "any-egg",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "any-mayonnaise",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -51549,6 +51555,12 @@
     {
       "entityKind": "term",
       "entityId": "any-mussel",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "any-edible-ingredient",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -52148,6 +52160,12 @@
     },
     {
       "entityKind": "term",
+      "entityId": "rainbow-fish",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "tiger-barb",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -52167,6 +52185,12 @@
     {
       "entityKind": "term",
       "entityId": "goldfish",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "snakehead",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -52215,6 +52239,18 @@
     {
       "entityKind": "term",
       "entityId": "frogfish",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "monkfish",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "yellowtail",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -52316,6 +52352,18 @@
     },
     {
       "entityKind": "term",
+      "entityId": "damselfish",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "mandarin",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "archer",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -52364,6 +52412,12 @@
     },
     {
       "entityKind": "term",
+      "entityId": "yellowfin-tuna",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "crab",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -52383,6 +52437,12 @@
     {
       "entityKind": "term",
       "entityId": "barracuda",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "giant-sea-bass",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -52436,7 +52496,19 @@
     },
     {
       "entityKind": "term",
+      "entityId": "great-white-shark",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "hammerhead",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "raja-ampat-shark",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -52508,6 +52580,12 @@
     },
     {
       "entityKind": "term",
+      "entityId": "little-wood-satyr-butterfly",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "wolf-spider",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -52574,7 +52652,19 @@
     },
     {
       "entityKind": "term",
+      "entityId": "crowned-hairstreak-butterfly",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "widow-spider",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "assam-silk-moth",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -52610,6 +52700,18 @@
     },
     {
       "entityKind": "term",
+      "entityId": "janetta-forester-butterfly",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "tarantula",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "atlas-moth",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -52640,7 +52742,37 @@
     },
     {
       "entityKind": "term",
+      "entityId": "spicebush-swallowtail-butterfly",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "birdwing-butterfly",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "moth",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "magnolia-green-jumper",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "banded-wollybear",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "eastern-black-swallowtail",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -52670,7 +52802,25 @@
     },
     {
       "entityKind": "term",
+      "entityId": "saddleback",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "western-tiger-swallowtail",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "striped-garden-caterpillar",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "olivewing-butterfly",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -52880,6 +53030,12 @@
     },
     {
       "entityKind": "term",
+      "entityId": "bloodbelly-comb-jellyfish",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "blue-starfish",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -52959,6 +53115,12 @@
     {
       "entityKind": "term",
       "entityId": "shadow-puppet",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unfinished-clay-statue",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -53156,6 +53318,12 @@
     },
     {
       "entityKind": "term",
+      "entityId": "stingray-jewel-plate",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "broken-blade",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -53193,6 +53361,12 @@
     {
       "entityKind": "term",
       "entityId": "glass-star",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "cassete-player",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -53373,6 +53547,12 @@
     {
       "entityKind": "term",
       "entityId": "underwater-tablet",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "ci-jo",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -54272,6 +54452,12 @@
     },
     {
       "entityKind": "term",
+      "entityId": "seaweed",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "yogurt",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -54327,6 +54513,12 @@
     {
       "entityKind": "term",
       "entityId": "beet-chips",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "donut",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -54818,6 +55010,12 @@
     },
     {
       "entityKind": "term",
+      "entityId": "sauteed-chard",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "scrambled-eggs",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -54945,6 +55143,18 @@
     {
       "entityKind": "term",
       "entityId": "pickled-bok-choy",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "brussel-sprouts-kimchi",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "pickled-brussel-sprouts",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -55628,6 +55838,18 @@
     },
     {
       "entityKind": "term",
+      "entityId": "larkspur",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "lily-flower",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "marinethorn-blossom-honey",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -55725,6 +55947,12 @@
     {
       "entityKind": "term",
       "entityId": "goat-cheese-wheel",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "large-goat-milk",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -55899,6 +56127,12 @@
     {
       "entityKind": "term",
       "entityId": "large-llama-yarn",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "large-llama-wool",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -56324,6 +56558,18 @@
     },
     {
       "entityKind": "term",
+      "entityId": "poplar-tree",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "mahogany-tree",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "fiber",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -56468,6 +56714,18 @@
     },
     {
       "entityKind": "term",
+      "entityId": "gold-kelp-essence",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "silver-kelp-essence",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "bronze-kelp-essence",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -56487,6 +56745,12 @@
     {
       "entityKind": "term",
       "entityId": "large-century-ostrich-egg",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "large-ostrich-mayonnaise",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -56595,6 +56859,12 @@
     {
       "entityKind": "term",
       "entityId": "zebra-mussel",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "green-lip-mussel",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -56793,6 +57063,12 @@
     {
       "entityKind": "term",
       "entityId": "recipe-beet-chips",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-donut",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -57200,6 +57476,12 @@
     },
     {
       "entityKind": "term",
+      "entityId": "recipe-sauteed-chard",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "recipe-scrambled-eggs",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -57350,6 +57632,24 @@
     },
     {
       "entityKind": "term",
+      "entityId": "ocean-scavengables",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "fresh-water-fish",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "salt-water-fish",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "rare-fish",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -57404,6 +57704,12 @@
     },
     {
       "entityKind": "term",
+      "entityId": "monster-drop",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "rare-crops",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -57440,7 +57746,19 @@
     },
     {
       "entityKind": "term",
+      "entityId": "master-slime-offering",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
       "entityId": "king-tan-offering",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "pandazen-offering",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },

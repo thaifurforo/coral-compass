@@ -66,6 +66,19 @@ test('o semente confirma Turnip, utensílios e Fish soup pelo texto do jogo', ()
   const banana = terms.get('banana')
   assert.equal(banana?.ptBrStatus, 'game-shows-english')
   assert.equal(sources.get(banana.sourceId)?.kind, 'game-text')
+
+  const reviewed = {
+    'any-egg': 'Qualquer Ovo',
+    seaweed: 'Alga marinha',
+    'recipe-sauteed-chard': 'Acelga Refogada',
+    'ocean-scavengables': 'Espólios do Oceano',
+  }
+  for (const [id, namePtBr] of Object.entries(reviewed)) {
+    const term = terms.get(id)
+    assert.equal(term?.namePtBr, namePtBr, id)
+    assert.equal(term?.ptBrStatus, 'confirmed', id)
+    assert.equal(sources.get(term.sourceId)?.kind, 'game-text', id)
+  }
 })
 
 test('falha quando o manifesto não tem versão', () => {

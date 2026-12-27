@@ -4,7 +4,7 @@ Versão: `mvp-0.3.0`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26, no Chrome real desta sessão. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. O ícone publicado é o arquivo do jogo servido por essa wiki, gravado em `catalog/icons/`. Item, receita ou termo sem arquivo local fica com `iconStatus` `missing`.
 
-Os nomes em pt-BR foram lidos no `Game.locres` da instalação local do jogo, nas pastas `en` e `pt-BR`. O cruzamento usa o inglês do catálogo e prefere `DT_InventoryItems` para item, receita, utensílio e máquina, e `SculptureQuality` para qualidade. Capitalização diferente da wiki casa com o texto do jogo. O dump da localização não entra no repositório.
+Os nomes em pt-BR foram lidos no `Game.locres` da instalação local do jogo, nas pastas `en` e `pt-BR`. O cruzamento usa o inglês do catálogo e prefere `DT_InventoryItems` para item, receita, utensílio e máquina, e `SculptureQuality` para qualidade. Capitalização diferente da wiki casa com o texto do jogo. Quando a chave automática não era única, o nome publicado é o texto do jogo conferido na revisão. O dump da localização não entra no repositório.
 
 ## Validação na wiki
 
@@ -40,7 +40,7 @@ O semente permanece: Turnip, Cauliflower, Shrimp, Sake, Fish soup e os 9 utensí
 
 ## O que ficou de fora
 
-- Nome em pt-BR sem chave única no `Game.locres`. 954 termos estão `confirmed`. 69 termos estão `game-shows-english`, porque a chave em inglês existe e a chave pt-BR falta; o jogo volta ao inglês, como em Banana e Wasabi. 53 termos permanecem `unconfirmed`: Any egg, Any edible ingredient, Rainbow fish, Snakehead, Monkfish, Yellowtail, Damselfish, Mandarin, Yellowfin tuna, Giant sea bass, Great white shark, Raja Ampat shark, Little Wood Satyr Butterfly, Crowned Hairstreak Butterfly, Assam Silk Moth, Janetta Forester Butterfly, Tarantula, Spicebush Swallowtail Butterfly, Birdwing Butterfly, Magnolia Green Jumper, Banded Wollybear, Eastern Black Swallowtail, Saddleback, Striped Garden Caterpillar, Olivewing Butterfly, Bloodbelly Comb Jellyfish, Unfinished clay statue, Stingray jewel plate, Cassete player, CI JO, Seaweed, Donut, Sauteed chard, Brussel sprouts kimchi, Pickled brussel sprouts, Larkspur, Lily (flower), Large goat milk, Large llama wool, Poplar tree, Mahogany tree, Gold kelp essence, Silver kelp essence, Large ostrich mayonnaise, Green lip mussel, receita Donut, receita Sauteed chard, Ocean Scavengables, Fresh Water Fish, Salt Water Fish, Monster Drop, Master Slime offering e Pandazen offering.
+- Nome em pt-BR sem tradução no `Game.locres`. 1007 termos estão `confirmed`. 69 termos estão `game-shows-english`, porque a chave em inglês existe e a chave pt-BR falta; o jogo volta ao inglês, como em Banana e Wasabi. Nenhum termo publicado permanece `unconfirmed`. Ocean Scavengables usa o texto do jogo Espólios do Oceano. A receita Sauteed chard usa Acelga Refogada; o prato no inventário usa Acelga salteada. Seaweed usa Alga marinha no item base.
 - Iron Skewer. A página Cooking de `coralisland.wiki` lista só os 9 utensílios de partida.
 - 105 receitas de crafting da lista Crafting. A lista informa ingredientes, mas não informa o rendimento. Sem rendimento, a receita não foi publicada.
 - Produtos do Dehydrator. A página Artisan lida nesta ingestão não trouxe a seção de produtos dessa máquina.
