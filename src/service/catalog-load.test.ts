@@ -58,7 +58,12 @@ test('a carga do semente devolve itens e os 9 utensílios do catálogo', async (
       (member) => member.itemId === 'turnip' && member.typeId === 'vegetable',
     ),
   ).toBe(true)
-  expect(loaded.catalog.itemTypeMembers.some((member) => member.itemId === 'fish-soup')).toBe(false)
+  expect(
+    loaded.catalog.itemTypeMembers.some(
+      (member) => member.itemId === 'fish-soup' && member.typeId === 'consumable',
+    ),
+  ).toBe(true)
+  expect(loaded.catalog.itemTypeMembers.some((member) => member.itemId === 'explosive-i')).toBe(false)
   expect(loaded.catalog.artisanUses.length).toBeGreaterThan(0)
   expect(loaded.catalog.templeOfferings).toEqual(
     expect.arrayContaining([{ id: 'spring-sesajen', termId: 'spring-sesajen', altarTermId: 'crop-altar' }]),

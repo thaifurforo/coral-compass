@@ -2,7 +2,7 @@
 
 Versão: `mvp-0.7.0`
 
-A ingestão leu `coralisland.wiki` em 2026-12-26. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. O ícone publicado é o arquivo do jogo servido por essa wiki, gravado em `catalog/icons/`. Item, receita ou termo sem arquivo local fica com `iconStatus` `missing`.
+A ingestão leu `coralisland.wiki` em 2026-12-26. Os tipos de item foram relidos nessa wiki em 2026-12-27. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. O ícone publicado é o arquivo do jogo servido por essa wiki, gravado em `catalog/icons/`. Item, receita ou termo sem arquivo local fica com `iconStatus` `missing`.
 
 Os ícones, os nomes e os demais conteúdos de Coral Island pertencem aos respectivos titulares. O catálogo registra a fonte de cada arquivo. Esta publicação é de um guia comunitário não oficial e não concede licença sobre a arte do jogo.
 
@@ -19,7 +19,9 @@ O recorte não publica os cerca de 4,7 mil nomes do inventário do jogo.
 Os fatos do semente continuam no catálogo:
 
 - Turnip: Type Vegetable, preços 40 / 46 / 52 / 60 / 80, crescimento de 4 dias, primavera, Town Rank F
-- Fish soup: sem Type na ficha; fica sem tipo publicado
+- Fish soup: Type Consumable na ficha de `coralisland.wiki`
+- Explosive I: ficha oficial sem Type; fica sem tipo publicado
+- Sake: Type Artisan product na ficha de `coralisland.wiki`
 - Cauliflower: crescimento de 10 dias, primavera, Town Rank F
 - Shrimp: membro de Any fish
 - Fish soup: Sake, Any fish, Any vegetable, utensílio Pot, rendimento 2
@@ -34,7 +36,7 @@ Nenhum desses fatos divergiu de `coralisland.wiki` nesta leitura, salvo o Dehydr
 
 ## O que entrou
 
-O catálogo publicado tem 1097 itens, 28 tipos de item, 461 vínculos item–tipo pelo campo Type da ficha, 108 receitas do menu Criação e 310 receitas de processamento.
+O catálogo publicado tem 1097 itens, 15 tipos de item, 570 vínculos item–tipo pelo campo Type da ficha, 108 receitas do menu Criação e 310 receitas de processamento.
 
 Os tipos vêm do campo Type da ficha em `coralisland.wiki`. Item sem Type publicado fica sem tipo. Um item pode ter mais de um tipo quando a ficha publica mais de um valor. Os grupos de ingrediente publicados em `mvp-0.6.1` permanecem sem republicação nesta versão. Nome de tipo em pt-BR só entra confirmado quando a fonte for o texto do jogo; caso contrário, o catálogo guarda o inglês como `unconfirmed`.
 
@@ -82,7 +84,7 @@ Chaves especiais do jogo: Sprinkler I e Sprinkler II usam `SprinklerI` e `Sprink
 
 ## Divergências
 
-- A leitura automática desta versão não alcançou a API de `coralisland.wiki` por bloqueio de rede. O scrape em `.ingest/item-type-wiki.json` usou a Fandom como conferência e publicou o Type quando a ficha da Fandom informa o campo. Reingestão local com `node scripts/fetch-item-type-scrape.mjs` e `node scripts/ingest-item-types.mjs` deve preferir a wiki oficial quando acessível. Nenhuma divergência de Type entre as duas fontes foi detectada nas fichas lidas pela Fandom.
+- A leitura local de `coralisland.wiki` passou pela sessão autenticada do Chrome e leu o campo Type da ficha renderizada na API `/w/api.php`. Item sem Type nessa ficha fica sem tipo, mesmo quando a Fandom informa um Type. A Fandom permanece só como conferência. Nesta leitura, 454 fichas divergiram entre as duas wikis. Sake publica Artisan product na wiki preferida e não publica Type na Fandom. Fish soup publica Consumable na ficha oficial. Explosive I tem página oficial sem Type. Amber não tem ficha em `coralisland.wiki`; o item fica sem tipo.
 - A tabela de preço do item chama a primeira qualidade de Base. A página Produce Quality, o PRD e o domínio usam Basic. O catálogo guarda o id `basic` e registra o rótulo Base da ficha.
 - A página Cooking da Fandom inclui Iron Skewer. `coralisland.wiki` e a lista de partida do PRD têm 9 utensílios. A validação manteve os 9.
 - Kiln e Oven aparecem os dois como Forno no texto do jogo. O catálogo guarda o texto do jogo e registra a colisão; a busca precisa desempatar.
@@ -113,4 +115,4 @@ Chaves especiais do jogo: Sprinkler I e Sprinkler II usam `SprinklerI` e `Sprink
 node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs
 ```
 
-A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-crafting.mjs`, fora da interface. A ingestão das receitas do menu Criação fica em `scripts/ingest-criacao.mjs`. A ingestão das receitas de processamento fica em `scripts/ingest-processamento.mjs`. A ingestão das conchas de praia fica em `scripts/ingest-beach-shells.mjs`. A ingestão dos tipos de item fica em `scripts/fetch-item-type-scrape.mjs` e `scripts/ingest-item-types.mjs`. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `scripts/apply-game-ptbr.mjs` aplica os nomes ao catálogo publicado. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.
+A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-crafting.mjs`, fora da interface. A ingestão das receitas do menu Criação fica em `scripts/ingest-criacao.mjs`. A ingestão das receitas de processamento fica em `scripts/ingest-processamento.mjs`. A ingestão das conchas de praia fica em `scripts/ingest-beach-shells.mjs`. A ingestão dos tipos de item fica em `scripts/fetch-item-type-scrape.mjs` e `scripts/ingest-item-types.mjs`. O scrape da wiki oficial usa o Chrome real com sessão local e `connectOverCDP`, como está em [AGENTS.md](../AGENTS.md). A ingestão seguinte lê só `.ingest/`. O scrape grava em `.ingest/item-wiki-ficha.json` o wikitext e os campos da ficha oficial — Type, preço de venda, restore, unlock, growth time, season, How to obtain e Gifting — mesmo quando o catálogo publicado ainda não usa esses campos. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `scripts/apply-game-ptbr.mjs` aplica os nomes ao catálogo publicado. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.

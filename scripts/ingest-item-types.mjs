@@ -36,7 +36,7 @@ function hasTrace(traces, entityKind, entityId, fieldName) {
 
 if (!existsSync(scrapePath)) {
   throw new Error(
-    'Falta .ingest/item-type-wiki.json. Rode node scripts/fetch-item-type-scrape.mjs antes da ingestão.',
+    'Falta .ingest/item-type-wiki.json. Rode node scripts/fetch-item-type-scrape.mjs na sessão do Chrome local antes da ingestão.',
   )
 }
 
@@ -54,6 +54,8 @@ const itemTypeMembers = []
 if (!Array.isArray(catalog.fieldTraces)) {
   catalog.fieldTraces = []
 }
+
+catalog.fieldTraces = catalog.fieldTraces.filter((trace) => trace.fieldName !== 'itemType')
 
 for (const row of scrape.entries) {
   if (!itemIds.has(row.itemId)) {
@@ -126,6 +128,13 @@ itemTypeMembers.sort((left, right) =>
 
 catalog.itemTypes = itemTypes
 catalog.itemTypeMembers = itemTypeMembers
+
+const keptTypeIds = new Set(itemTypes.map((entry) => entry.id))
+catalog.terms = catalog.terms.filter((term) => term.kind !== 'item-type' || keptTypeIds.has(term.id))
+const keptTermIds = new Set(catalog.terms.map((term) => term.id))
+catalog.fieldTraces = catalog.fieldTraces.filter(
+  (trace) => trace.entityKind !== 'term' || keptTermIds.has(trace.entityId),
+)
 
 if (JSON.stringify(catalog.ingredientGroupMembers) !== groupMembersBefore) {
   throw new Error('A ingestão de tipo alterou ingredientGroupMembers.')

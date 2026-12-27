@@ -45,13 +45,11 @@ export function normalizeTypeLabel(raw) {
   return value.replace(/\s+/g, ' ')
 }
 
-export function parseTypesFromWikitext(wikitext) {
-  const text = String(wikitext || '')
-  const matches = [...text.matchAll(/\|type\s*=\s*([^\n|]+)/gi)]
+function collectTypes(values) {
   const types = []
   const seen = new Set()
-  for (const match of matches) {
-    const label = normalizeTypeLabel(match[1])
+  for (const value of values) {
+    const label = normalizeTypeLabel(value)
     if (!label) {
       continue
     }
@@ -63,6 +61,24 @@ export function parseTypesFromWikitext(wikitext) {
     types.push(label)
   }
   return types
+}
+
+export function parseTypesFromWikitext(wikitext) {
+  const text = String(wikitext || '')
+  const matches = [...text.matchAll(/\|\s*type\s*=\s*([^\n|]+)/gi)]
+  return collectTypes(matches.map((match) => match[1]))
+}
+
+export function parseTypesFromHtml(html) {
+  const text = String(html || '')
+  const matches = [
+    ...text.matchAll(/data-source="type2?"[\s\S]*?<div class="pi-data-value[^"]*">([\s\S]*?)<\/div>/gi),
+  ]
+  return collectTypes(matches.map((match) => match[1].replace(/<[^>]+>/g, ' ')))
+}
+
+export function usesInfoboxFood(wikitext) {
+  return /\{\{\s*Infobox food\b/i.test(String(wikitext || ''))
 }
 
 export function typeIdFromLabel(label) {

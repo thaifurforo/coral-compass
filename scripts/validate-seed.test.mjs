@@ -170,8 +170,15 @@ test('o catálogo publica tipos de item com fonte e preserva grupos de ingredien
     members.filter((member) => member.itemId === 'turnip').map((member) => member.typeId),
     ['vegetable'],
   )
-  assert.equal(members.some((member) => member.itemId === 'fish-soup'), false)
-  assert.equal(members.some((member) => member.itemId === 'sake'), false)
+  assert.deepEqual(
+    members.filter((member) => member.itemId === 'fish-soup').map((member) => member.typeId),
+    ['consumable'],
+  )
+  assert.equal(members.some((member) => member.itemId === 'explosive-i'), false)
+  assert.deepEqual(
+    members.filter((member) => member.itemId === 'sake').map((member) => member.typeId),
+    ['artisan-product'],
+  )
 
   for (const member of members) {
     const traces = catalog.fieldTraces.filter(

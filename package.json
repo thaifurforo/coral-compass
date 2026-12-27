@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
     "test": "npm run test:unit",
-    "test:unit": "vitest run && node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs scripts/release-automation.test.mjs scripts/wiki-item-type-utils.test.mjs",
+    "test:unit": "vitest run && node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs scripts/release-automation.test.mjs scripts/wiki-item-type-utils.test.mjs scripts/wiki-item-ficha-utils.test.mjs",
     "check:dist": "node scripts/check-dist.mjs",
     "assemble:pages": "node scripts/assemble-pages.mjs",
     "test:e2e": "playwright install chromium && playwright test"
