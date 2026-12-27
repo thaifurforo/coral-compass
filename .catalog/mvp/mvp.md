@@ -37,6 +37,13 @@ As issues abaixo são o registro das stories e das tasks. Elas estão no milesto
 | T-13 | [#23](https://github.com/thaifurforo/coral-compass/issues/23) |
 | T-14 | [#24](https://github.com/thaifurforo/coral-compass/issues/24) |
 | T-15 | [#25](https://github.com/thaifurforo/coral-compass/issues/25) |
+| US-07 | [#46](https://github.com/thaifurforo/coral-compass/issues/46) |
+| T-16 | [#47](https://github.com/thaifurforo/coral-compass/issues/47) |
+| T-17 | [#48](https://github.com/thaifurforo/coral-compass/issues/48) |
+| T-18 | [#49](https://github.com/thaifurforo/coral-compass/issues/49) |
+| T-19 | [#50](https://github.com/thaifurforo/coral-compass/issues/50) |
+| T-20 | [#51](https://github.com/thaifurforo/coral-compass/issues/51) |
+| T-21 | [#52](https://github.com/thaifurforo/coral-compass/issues/52) |
 
 ## Decisões deste breakdown
 
@@ -69,6 +76,7 @@ Nome em pt-BR só entra como confirmado quando a fonte for o texto do jogo. Íco
 - [ ] US-04: Calendário de plantio (T-11)
 - [ ] US-05: Idioma e estado pessoal (T-12, T-13, T-14)
 - [ ] US-06: Catálogo semente e ampliação (T-02, T-15)
+- [ ] US-07: Itens de consulta e crafting, Criação e processamento (T-16, T-17, T-18, T-19, T-20, T-21)
 
 ## Rastreio RF → story
 
@@ -79,6 +87,7 @@ Nome em pt-BR só entra como confirmado quando a fonte for o texto do jogo. Íco
 | RF-10, RF-11 | US-04 |
 | RF-12, RF-13, RF-14 | US-05 |
 | Cobertura do catálogo, RNF-03, RNF-09 | US-06 |
+| Consulta e crafting, RF-03, RF-07, RF-08, RF-09, RF-12, RF-13 | US-07 |
 | Casco, RNF-01, RNF-04, RNF-07 | US-01 |
 
 RF-14 começa no casco, com padrão pt-BR, e fecha na US-05. RF-12 atravessa as telas que gravam estado e fecha na US-05.
@@ -102,6 +111,12 @@ RF-14 começa no casco, com padrão pt-BR, e fecha na US-05. RF-12 atravessa as 
 | T-13 | US-05 | Exportar, importar e limpar | T-12 | não |
 | T-14 | US-05 | Troca de idioma nas telas | T-04, T-12 | não |
 | T-15 | US-06 | Ampliar o catálogo do MVP | T-02, T-07, T-10, T-11 | não |
+| T-16 | US-07 | Revisar contrato do catálogo, da Criação e do processamento | T-15 | não |
+| T-17 | US-07 | Ingerir itens de consulta e crafting | T-16 | não |
+| T-18 | US-07 | Ingerir receitas do menu Criação | T-17 | sim, com T-19, depois de T-17 |
+| T-19 | US-07 | Ingerir receitas de processamento | T-17 | sim, com T-18, depois de T-17 |
+| T-20 | US-07 | Gravar máquinas possuídas e níveis de Domínio | T-16, T-17 | não |
+| T-21 | US-07 | Prontidão, ficha e inventário com o catálogo ampliado | T-18, T-19, T-20 | não |
 
 T-12 pode começar depois de T-03, em paralelo com as telas, desde que a branch parta da dependência correta. T-09 e T-11 precisam de T-12 para gravar quantidade, utensílio e data.
 
@@ -134,6 +149,15 @@ graph TD
   T07 --> T15
   T10 --> T15
   T11 --> T15
+  T15 --> T16[T-16 contrato]
+  T16 --> T17[T-17 itens]
+  T17 --> T18[T-18 Criação]
+  T17 --> T19[T-19 processamento]
+  T16 --> T20[T-20 máquinas e Domínio]
+  T17 --> T20
+  T18 --> T21[T-21 prontidão]
+  T19 --> T21
+  T20 --> T21
 ```
 
 ## Ordem de execução
@@ -145,9 +169,13 @@ graph TD
 5. Paralelo depois de T-12 e T-05: T-09 e T-11. T-10 depois de T-09
 6. T-13 e T-14
 7. T-15, depois da validação do semente nas telas
+8. T-16, depois do merge de T-15
+9. T-17
+10. Paralelo: T-18 e T-19. T-20 depois de T-16 e T-17
+11. T-21
 
 Uma task por vez na implementação, salvo quando duas tasks paralelas tiverem branches separadas.
 
 ## Fora deste MVP
 
-Lucro, ranking de plantio, save, conta, wiki durante o uso e tradução inventada de nome do jogo.
+Lucro, ranking de plantio, save, conta, wiki durante o uso, tradução inventada de nome do jogo, o que cada máquina está processando e catálogo de roupa, móvel, recado e cosmético.

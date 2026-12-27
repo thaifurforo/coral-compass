@@ -21,7 +21,7 @@ CREATE TABLE knowledge_source (
 
 CREATE TABLE game_term (
   id TEXT PRIMARY KEY,
-  kind TEXT NOT NULL, -- item | recipe | utensil | offering | altar | ingredient-group | quality | season | town-rank | machine | place
+  kind TEXT NOT NULL, -- item | recipe | utensil | offering | altar | ingredient-group | quality | season | town-rank | machine | mastery | place
   name_en TEXT NOT NULL,
   name_pt_br TEXT,
   pt_br_status TEXT NOT NULL, -- confirmed | unconfirmed | game-shows-english
@@ -66,11 +66,30 @@ CREATE TABLE ingredient_group_member (
   PRIMARY KEY (group_id, item_id)
 );
 
+CREATE TABLE machine (
+  id TEXT PRIMARY KEY,
+  term_id TEXT NOT NULL,
+  FOREIGN KEY (term_id) REFERENCES game_term(id)
+);
+
+CREATE TABLE mastery (
+  id TEXT PRIMARY KEY, -- farming | ranching | foraging | mining | diving | catching | fishing | combat
+  term_id TEXT NOT NULL,
+  FOREIGN KEY (term_id) REFERENCES game_term(id)
+);
+
 CREATE TABLE recipe (
   id TEXT PRIMARY KEY,
   term_id TEXT NOT NULL,
-  kind TEXT NOT NULL, -- cooking | crafting
+  kind TEXT NOT NULL, -- cooking | crafting | processing
   utensil_id TEXT,
+  machine_id TEXT,
+  unlock_kind TEXT, -- mastery | initially | lab | oracle | quest | harvest | mine | ocean-farm | other
+  unlock_mastery_id TEXT,
+  unlock_level INTEGER,
+  unlock_text TEXT,
+  processing_time TEXT,
+  processing_time_status TEXT, -- informed | missing
   output_item_id TEXT NOT NULL,
   output_quantity INTEGER NOT NULL,
   FOREIGN KEY (term_id) REFERENCES game_term(id)
@@ -162,6 +181,15 @@ CREATE TABLE owned_utensil (
   utensil_id TEXT PRIMARY KEY
 );
 
+CREATE TABLE owned_machine (
+  machine_id TEXT PRIMARY KEY
+);
+
+CREATE TABLE mastery_level (
+  mastery_id TEXT PRIMARY KEY,
+  level INTEGER -- 0 a 10; ausência significa não informado
+);
+
 CREATE TABLE museum_mark (
   item_id TEXT PRIMARY KEY,
   donated INTEGER NOT NULL
@@ -191,8 +219,8 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Responsabilidade: ficha de consulta, preço, museu, uso artesanal e plantio.
 
 ### Receita
-- `Recipe`, `RecipeIngredient`, `IngredientGroup`, `Utensil`
-- Responsabilidade: ingredientes, grupo genérico, alternativa e utensílio de cozinha.
+- `Recipe`, `RecipeIngredient`, `IngredientGroup`, `Utensil`, `Machine`, `Mastery`
+- Responsabilidade: ingredientes, grupo genérico, alternativa, utensílio de cozinha, máquina de processamento, rendimento, tempo e requisito de desbloqueio do menu Criação.
 
 ### Templo
 - `TempleOffering`, `OfferingRequirement`
@@ -217,11 +245,11 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 
 ## Relacionamentos
 
-- Um `GameTerm` nomeia um item, receita, utensílio, oferta, altar, grupo, qualidade, estação, rank, máquina ou local.
-- Um `GameIcon` pertence ao termo de item, receita, grupo de ingrediente ou utensílio. O caminho só existe quando `icon_status` for `informed`.
+- Um `GameTerm` nomeia um item, receita, utensílio, oferta, altar, grupo, qualidade, estação, rank, máquina, Domínio ou local.
+- Um `GameIcon` pertence ao termo de item, receita, grupo de ingrediente, utensílio ou máquina. O caminho só existe quando `icon_status` for `informed`.
 - Um item pode ter preços por qualidade, usos artesanais, fato de plantio, marca de museu e preferência.
 - Uma receita tem ingredientes. O ingrediente aponta para um item ou para um grupo. Alternativas compartilham `alternative_key`.
-- Receita de cozinha aponta para um utensílio. Crafting não aponta.
+- Receita de cozinha aponta para um utensílio. Receita do menu Criação não aponta para utensílio nem para máquina, e guarda o requisito de desbloqueio. Receita de processamento aponta para uma máquina.
 - Um grupo tem muitos itens.
 - Uma oferta tem altar e vários requisitos.
 - O estado pessoal referencia ids do catálogo e não copia nome, preço nem regra.
@@ -235,10 +263,13 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Crop Price não entra no preço.
 - Grupo genérico é cumprido por qualquer membro em estoque, somando quantidades até a pedida.
 - Alternativa explícita aceita qualquer um dos itens da alternativa.
-- Receita pronta: ingredientes nas quantidades e, se for cozinha, utensílio possuído.
-- Quase pronta: faltam no máximo 2 ingredientes distintos, ou falta só o utensílio. Faltar o utensílio e 1 ou 2 ingredientes continua quase pronta. Faltar 3 ou mais ingredientes distintos é bloqueada.
+- Receita pronta: ingredientes nas quantidades; se for cozinha, utensílio possuído; se for processamento, máquina possuída; se for do menu Criação, craft liberado.
+- Quase pronta: faltam no máximo 2 ingredientes distintos, ou falta só o utensílio, a máquina ou o Domínio. Faltar um desses requisitos e 1 ou 2 ingredientes continua quase pronta. Faltar 3 ou mais ingredientes distintos é bloqueada.
 - Falta de quantidade conta como falta daquele ingrediente.
-- Crafting não exige utensílio.
+- Receita do menu Criação e receita de processamento não exigem utensílio de cozinha.
+- Craft do menu Criação com requisito de Domínio só libera quando o nível informado for maior ou igual ao pedido. Nível não informado não libera.
+- Craft com desbloqueio inicial conta como liberado. Fazenda submarina já registrada no MVP cobre o requisito de fazenda submarina. Laboratório, missão, DLC e amizade aparecem na ficha e não entram como prontos enquanto o MVP não registrar esse desbloqueio.
+- Sem rendimento informado na fonte, a receita não entra no catálogo.
 - Dia de colheita: plantio no dia `D` com `N` dias de crescimento colhe no dia `D+N`. Cultura de uma estação é viável quando `D+N <= 28`.
 - Cultura de duas estações segue viável na segunda estação. Estufa impede tratar cultura de terra como morta na virada. Árvore frutífera amadurece em 28 dias, não morre fora de estação e só frutifica na estação dela. Cultura oceânica só entra com a fazenda submarina liberada.
 - Town Rank abaixo do exigido marca a semente como bloqueada e não a remove da lista.

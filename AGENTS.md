@@ -19,7 +19,7 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 - Configuração do harness: [harness.config.yaml](harness.config.yaml)
 - Skills do harness e demais skills do projeto: [.agents/skills](.agents/skills)
 
-A revisão da arquitetura para o ícone do jogo, a interface e as tasks foram aprovadas. A etapa atual do harness é `harness-implementation`. Cada task de implementação usa branch e pull request próprios. A primeira leva aprovada é T-01 e T-02.
+A revisão da arquitetura para o ícone do jogo, a interface e as tasks foram aprovadas. A etapa atual do harness é `harness-implementation`. Cada task de implementação usa branch e pull request próprios. A primeira leva aprovada é T-01 e T-02. A US-07 amplia o MVP com itens de consulta e crafting, receitas do menu Criação, processamento em máquina, máquinas possuídas e nível de Domínio.
 
 O aplicativo será publicado no GitHub Pages em `https://thaifurforo.github.io/coral-compass/`. Cada pull request roda o CI de [.catalog/cicd.md](.catalog/cicd.md). O Pages de produção só atualiza depois do merge em `main`. O ambiente de teste fica em `https://thaifurforo.github.io/coral-compass/preview/` e publica à mão o pull request escolhido.
 

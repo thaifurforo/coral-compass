@@ -87,8 +87,8 @@ flowchart TD
 | Busca | Achar um item pelo nome | Texto com pelo menos duas letras | Lista com ícone, nome e preferência quando houver | Carregando catálogo, vazio inicial, sem resultado, erro de catálogo |
 | Ficha do item | Ver preço, usos, museu, templo e preferência | Item escolhido | Marcações pessoais e abertura da receita | Carregando, item inexistente, dado não informado, pt-BR não confirmado, ícone ausente |
 | Receitas | Buscar receita e ver prontidão | Texto de busca e inventário atual | Listas de prontas, quase prontas e bloqueadas | Vazio de busca, sem resultado, nenhuma receita pronta, carregando |
-| Ficha da receita | Ver ingredientes, utensílio e rendimento | Receita escolhida | Fatos da receita | Receita inexistente, pt-BR não confirmado, ícone ausente |
-| Inventário | Registrar quantidade e utensílios | Quantidade e marcação | Estado pessoal gravado | Lista do catálogo, quantidade inválida |
+| Ficha da receita | Ver ingredientes, utensílio, máquina, desbloqueio, tempo e rendimento | Receita escolhida | Fatos da receita | Receita inexistente, pt-BR não confirmado, ícone ausente |
+| Inventário | Registrar quantidade, utensílios, máquinas e Domínio | Quantidade, marcação, nível e busca | Estado pessoal gravado | Lista filtrada, quantidade inválida, nível inválido |
 | Calendário | Informar data e ver plantios | Dia, estação, ano, rank e desbloqueios | Viáveis e inviáveis, com motivo | Data ausente, dia inválido, lista vazia de um dos blocos |
 | Estado pessoal | Exportar, importar e limpar | Arquivo local | Cópia baixada ou estado restaurado | Erro de importação, confirmação de limpeza |
 
@@ -132,17 +132,17 @@ O mockup da lista é um recorte do protótipo e pode mostrar só o bloco com exe
 
 Mockup: [assets/interface/mockup-receita.png](./assets/interface/mockup-receita.png).
 
-Mostra ícone do jogo, nome, tipo, rendimento, ingredientes com quantidade e, se for cozinha, o utensílio. Grupo genérico aparece como grupo. Alternativa explícita aparece como alternativa. O ícone da receita, de cada ingrediente e do utensílio vem do catálogo.
+Mostra ícone do jogo, nome, tipo, rendimento, ingredientes com quantidade e, se for cozinha, o utensílio. Receita do menu Criação mostra o desbloqueio. Receita de processamento mostra a máquina e o tempo, quando a fonte tiver. Grupo genérico aparece como grupo. Alternativa explícita aparece como alternativa. O ícone da receita, de cada ingrediente, do utensílio e da máquina vem do catálogo.
 
-A nota do mockup sobre conferir só Turnip e Pot é limite do protótipo. A prontidão real usa o inventário e os utensílios gravados.
+A nota do mockup sobre conferir só Turnip e Pot é limite do protótipo. A prontidão real usa o inventário, os utensílios, as máquinas e os níveis de Domínio gravados.
 
 ### Inventário
 
 Mockup: [assets/interface/mockup-inventario.png](./assets/interface/mockup-inventario.png).
 
-Cada item do catálogo tem ícone, nome e campo de quantidade inteira maior ou igual a zero. A quantidade não separa qualidade. Utensílios aparecem como botões com ícone do jogo e nome no idioma atual. Em pt-BR, o nome do utensílio é o texto do jogo.
+A tela tem busca ou filtro pelo nome do item. Cada item listado tem ícone, nome e campo de quantidade inteira maior ou igual a zero. A quantidade não separa qualidade. Utensílios e máquinas aparecem como botões com ícone do jogo e nome no idioma atual. Os oito Domínios aparecem com o nome do jogo e um campo de nível de 0 a 10, ou vazio quando o nível ainda não foi informado. Em pt-BR, o nome do utensílio, da máquina e do Domínio é o texto do jogo.
 
-O mockup mostra só dois itens e três utensílios de exemplo. A tela real lista o catálogo e os nove utensílios validados.
+O mockup mostra só dois itens e três utensílios de exemplo. A tela real cobre o catálogo, os nove utensílios validados, as máquinas publicadas e os oito Domínios.
 
 ### Calendário
 
@@ -205,7 +205,7 @@ Textos de botão, estado e mensagem acompanham o idioma. Nomes do jogo não são
 
 | Impacto | Sim ou não | Detalhe |
 |---|---|---|
-| Contratos de API ou payloads | Não | As telas usam as operações já aprovadas, inclusive referência de ícone, `listInventory` e `listUtensils` |
+| Contratos de API ou payloads | Sim | A US-07 acrescenta `setMachineOwned`, `setMasteryLevel`, `listMachines`, `listMasteries` e busca no inventário. A UI continua chamando só o Runtime |
 | Rotas, deep links ou navegação | Não | As quatro abas e as fichas são navegação da UI estática. Não criam API nem boundary novo |
 | Estado cliente vs servidor | Não | Continua sem servidor. Estado pessoal no navegador. Catálogo versionado com o aplicativo |
 | Auth, permissões ou fluxo multi-step | Não | Sem conta |

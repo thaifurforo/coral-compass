@@ -123,7 +123,7 @@ Erro: item inexistente.
 ### `searchRecipes` e `getRecipe`
 Entrada de busca: `{ query: string }`
 Saída da busca: id, nome de exibição, aviso de pt-BR não confirmado e referência do ícone da receita.
-Saída da receita: ingredientes, quantidades, utensílio quando for cozinha, quantidade produzida, nomes já resolvidos no idioma atual e referência do ícone da receita, de cada ingrediente e do utensílio.
+Saída da receita: ingredientes, quantidades, utensílio quando for cozinha, máquina quando for processamento, quantidade produzida, desbloqueio quando for do menu Criação, tempo quando a fonte tiver, nomes já resolvidos no idioma atual e referência do ícone da receita, de cada ingrediente, do utensílio e da máquina.
 
 ### `setInventoryQuantity`
 Entrada: `{ itemId: string, quantity: number }`
@@ -132,9 +132,19 @@ Erro: quantidade que não seja inteiro maior ou igual a zero.
 ### `setUtensilOwned`
 Entrada: `{ utensilId: string, owned: boolean }`
 
-### `listInventory` e `listUtensils`
-Saída do inventário: cada item com quantidade gravada, nome de exibição e referência do ícone.
+### `setMachineOwned`
+Entrada: `{ machineId: string, owned: boolean }`
+
+### `setMasteryLevel`
+Entrada: `{ masteryId: string, level: number | null }`
+Erro: nível que não seja inteiro de 0 a 10, salvo `null` para não informado.
+
+### `listInventory`, `listUtensils`, `listMachines` e `listMasteries`
+Entrada do inventário: `{ query?: string }`. Sem texto, a operação pode devolver o catálogo. Com texto, devolve só os itens cujo nome em inglês ou pt-BR contém o trecho.
+Saída do inventário: cada item listado com quantidade gravada, nome de exibição e referência do ícone.
 Saída dos utensílios: cada utensílio do catálogo, se está marcado e a referência do ícone.
+Saída das máquinas: cada máquina do catálogo, se está marcada e a referência do ícone.
+Saída dos Domínios: cada Domínio do catálogo, o nível gravado ou não informado, e o nome de exibição.
 
 ### `listRecipeReadiness`
 Saída: receitas prontas, quase prontas e bloqueadas, com o que falta, o nome de exibição e a referência do ícone da receita.
@@ -151,12 +161,13 @@ Entrada: id e o novo estado.
 Marcar museu não conclui oferta. Concluir oferta não marca museu.
 
 ### `exportPlayerState`
-Saída: arquivo JSON com `schemaVersion`, idioma, data, desbloqueios, inventário, utensílios, museu, ofertas e preferências.
+Saída: arquivo JSON com `schemaVersion` 2, idioma, data, desbloqueios, inventário, utensílios, máquinas, níveis de Domínio, museu, ofertas e preferências.
 O catálogo e os arquivos de ícone não entram no arquivo.
 
 ### `importPlayerState`
 Entrada: arquivo escolhido pela jogadora.
 Erro: arquivo inválido. O estado atual permanece.
+Arquivo com `schemaVersion` 1 importa o estado antigo e completa máquinas vazias e Domínios não informados.
 
 ### `clearPlayerState`
 Saída: estado pessoal vazio, idioma de volta ao padrão `pt-BR`.
@@ -333,6 +344,13 @@ Alternativas: segundo repositório Pages; uma URL por pull request; esperar o pr
 Consequências: o build de teste usa a base `/coral-compass/preview/`. Cada deploy monta produção e preview no mesmo artefato. O último preview publicado substitui o anterior. A chave do `localStorage` de teste é `coral-compass.preview.player-state`.
 RF/RNF atendido: RNF-01, RNF-04, RNF-08.
 
+### ADR-11
+Decisão: o catálogo distingue receita de cozinha, receita do menu Criação e receita de processamento. O estado pessoal grava máquinas possuídas e o nível de cada Domínio, com `schemaVersion` 2.
+Contexto: T-15 publicou usos artesanais como fato, sem classificar processamento. O menu Criação libera craft por Domínio e por outros requisitos. A jogadora pediu o mesmo tipo de marcação da cozinha para máquina, e o nível de Domínio para saber se o craft já foi liberado.
+Alternativas: manter processamento só como fato na ficha; tratar máquina como utensílio de cozinha; ler o save para saber máquina e Domínio.
+Consequências: a carga do catálogo aceita `processing` com `machineId` e `crafting` com requisito de desbloqueio. A prontidão lê máquinas e Domínio. Arquivo de schema 1 continua importável. O aplicativo continua sem ler save e sem acompanhar o que está processando.
+RF/RNF atendido: RF-03, RF-07, RF-08, RF-09, RF-12, RF-13, RNF-06, RNF-09.
+
 ## 9. Riscos Técnicos
 
 | Risco | Severidade | Mitigação |
@@ -341,7 +359,7 @@ RF/RNF atendido: RNF-01, RNF-04, RNF-08.
 | Wiki divergente em preço, utensílio ou oferta | Alto | Fonte por campo e validação de um conjunto pequeno antes de ampliar o catálogo |
 | UI passar a calcular preço, receita ou calendário | Médio | Camadas com lint e testes de Service |
 | `localStorage` limpo ou quota estourada | Médio | Exportação e importação; erro explícito; catálogo fora do estado pessoal |
-| Catálogo grande deixar a busca lenta | Médio | Índice em memória com os dois nomes, montado na carga |
+| Catálogo grande deixar a busca lenta | Médio | Índice em memória com os dois nomes, montado na carga; inventário com busca pelo nome |
 | Importação aceitar arquivo de outra versão e corromper marcações | Médio | `schemaVersion` obrigatória; arquivo inválido não grava |
 | Texto do jogo em pt-BR incompleto | Alto | `unconfirmed` ou `game-shows-english`; o app não completa a tradução |
 | Ícone ausente, trocado ou buscado pela UI | Alto | Arquivo e fonte gravados na ingestão; consulta devolve a referência ou `missing`; a UI não monta o caminho |
