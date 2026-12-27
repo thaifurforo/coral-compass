@@ -21,6 +21,15 @@ const unconfirmedTurnip: GameTerm = {
 }
 
 const gameShowsEnglish: GameTerm = {
+  id: 'banana',
+  kind: 'item',
+  nameEn: 'Banana',
+  namePtBr: 'Banana',
+  ptBrStatus: 'game-shows-english',
+  sourceId: 'game-text-fixture',
+}
+
+const gameShowsEnglishWithoutPtBr: GameTerm = {
   id: 'pot',
   kind: 'utensil',
   nameEn: 'Pot',
@@ -45,11 +54,19 @@ test('em pt-BR, nome sem confirmação devolve o inglês e o aviso', () => {
   expect(resolved.ptBrConfirmed).toBe(false)
 })
 
-test('em pt-BR, game-shows-english devolve o inglês e o aviso', () => {
+test('em pt-BR, game-shows-english devolve o nome do jogo e não pede aviso', () => {
   const resolved = resolveDisplayName(gameShowsEnglish, 'pt-BR')
 
+  expect(resolved.text).toBe('Banana')
+  expect(resolved.language).toBe('pt-BR')
+  expect(resolved.ptBrConfirmed).toBe(true)
+})
+
+test('em pt-BR, game-shows-english sem namePtBr usa o nome em inglês e não pede aviso', () => {
+  const resolved = resolveDisplayName(gameShowsEnglishWithoutPtBr, 'pt-BR')
+
   expect(resolved.text).toBe('Pot')
-  expect(resolved.ptBrConfirmed).toBe(false)
+  expect(resolved.ptBrConfirmed).toBe(true)
 })
 
 test('em inglês, o nome exibido é o nome original', () => {
