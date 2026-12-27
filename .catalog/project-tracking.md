@@ -40,14 +40,16 @@ O `GITHUB_TOKEN` do gate de rastreio lê a issue e o milestone. Esse token não 
 
 No Coral Compass, **cada milestone do GitHub é um épico**. O `harness.config.yaml` mapeia o nível `epic` da hierarquia para o milestone. Milestones não representam número de versão; a versão do aplicativo continua nas GitHub Releases.
 
-**Épicos de produto** agrupam entregas de capacidade visível ao jogador ou infraestrutura que prepara o ciclo de produto vigente:
+**A lista de épicos não é fechada.** Os milestones abaixo são os vigentes no repositório, não um catálogo completo. Uma feature nova, ou um conjunto de features aprovado que mereça recorte próprio no roadmap, pode virar **épico de produto novo**: crie o milestone no GitHub, registre-o neste documento e abra as issues já no Project `Coral Compass` e nesse épico. O mesmo vale para novo épico perpétuo quando o trabalho não couber nos perpétuos existentes nem no épico de produto atual.
+
+**Épicos de produto** agrupam entregas de capacidade visível ao jogador ou infraestrutura que prepara um ciclo de produto:
 
 | Épico | Milestone |
 | --- | --- |
 | MVP concluído e entregas de release ligadas ao primeiro pacote | [MVP](https://github.com/thaifurforo/coral-compass/milestone/1) |
 | Consulta ao catálogo e progresso do jogador aprovados neste ciclo, mais a suíte e2e que prepara o ciclo | [Consulta e progresso](https://github.com/thaifurforo/coral-compass/milestone/2) |
 
-**Épicos perpétuos** recebem trabalho que não é feature de produto do ciclo atual: documentação, tracking, convenções, correções, CI e chores técnicos. Eles permanecem abertos. Crie outro épico perpétuo só quando uma issue aberta não couber em `Melhorias de Documentação`, `Ajustes e fixes`, `Consulta e progresso` nem `MVP`.
+**Épicos perpétuos** recebem trabalho que não é feature de produto do ciclo vigente: documentação, tracking, convenções, correções, CI e chores técnicos. Eles permanecem abertos. Os dois abaixo são os perpétuos atuais; crie outro milestone perpétuo quando uma issue não couber neles nem no épico de produto onde o trabalho deveria estar.
 
 | Épico perpétuo | Milestone |
 | --- | --- |
@@ -56,9 +58,10 @@ No Coral Compass, **cada milestone do GitHub é um épico**. O `harness.config.y
 
 **Como escolher o épico ao criar a issue**
 
-- Feature de produto ou suíte e2e que prepara o ciclo → `Consulta e progresso` (ou `MVP` enquanto o trabalho ainda pertencer ao pacote inicial).
+- Feature de produto ou suíte e2e que prepara o ciclo → o épico de produto vigente (`Consulta e progresso` hoje, ou `MVP` enquanto o trabalho ainda pertencer ao pacote inicial). Se o recorte for outro conjunto aprovado de features, use ou crie o épico de produto correspondente.
 - Documentação, convenções, tracking e texto → `Melhorias de Documentação`.
 - Fix, hotfix, CI e chore técnico sem entrega de produto → `Ajustes e fixes`.
+- Nenhum épico existente serve → crie milestone no GitHub, atualize esta seção e só então abra a issue.
 
 O gate [`Validar rastreio do pull request`](../.github/workflows/pr-gate.yml) recusa pull request cuja issue fechada esteja sem milestone.
 
