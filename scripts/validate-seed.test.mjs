@@ -60,8 +60,8 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.6.0')
-  assert.equal(catalog.items.length, 1090)
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.6.1')
+  assert.equal(catalog.items.length, 1097)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
     const term = terms.get(id)
@@ -77,6 +77,11 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
   assert.equal(terms.get('kiln')?.namePtBr, 'Forno')
   assert.equal(terms.get('oven')?.namePtBr, 'Forno')
   assert.equal(terms.get('farming')?.namePtBr, 'Agricultura')
+  assert.equal(items.has('cockle'), true)
+  assert.equal(terms.get('cockle')?.namePtBr, 'Berbigão')
+  assert.equal(terms.get('cockle')?.ptBrStatus, 'confirmed')
+  assert.equal(terms.get('ground-beetle')?.namePtBr, 'Carabídeo')
+  assert.equal(terms.get('ground-beetle')?.ptBrStatus, 'confirmed')
   assert.equal(catalog.items.length < 2000, true)
 })
 
