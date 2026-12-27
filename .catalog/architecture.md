@@ -111,9 +111,9 @@ Saída: idioma gravado.
 A troca não altera ids, marcações nem quantidades.
 
 ### `searchItems`
-Entrada: `{ query: string }`
-Saída: lista com id, nome de exibição, aviso de pt-BR não confirmado, referência do ícone, preferência e marca de museu quando couber.
-Busca vazia não lista o catálogo inteiro como se fosse resultado. Busca sem resultado devolve lista vazia.
+Entrada: `{ query: string, language?: AppLanguage }`
+Saída: `{ status: 'idle' | 'no-result' | 'results', hits: ItemSearchHit[] }`. Cada hit traz id, nome de exibição, aviso de pt-BR não confirmado, referência do ícone, quantidade em estoque, preferência e marca de museu quando couber.
+Sem sessão iniciada, `status` é `idle` e `hits` fica vazio. Sem texto na query, devolve todos os itens do catálogo com `status` `results`. Com texto, devolve só os itens cujo nome em inglês ou pt-BR confirmado contém o trecho, sem diferenciar maiúsculas, a partir da primeira letra. Nenhum hit: `status` `no-result` e `hits` vazio.
 
 ### `getItem`
 Entrada: `{ itemId: string }`
@@ -140,9 +140,9 @@ Entrada: `{ masteryId: string, level: number | null }`
 Erro: nível que não seja inteiro de 0 a 10, salvo `null` para não informado.
 
 ### `listInventory`, `listUtensils`, `listMachines` e `listMasteries`
-Entrada do inventário: `{ query?: string }`. Sem texto, devolve o catálogo. Com texto, devolve só os itens cujo nome em inglês ou pt-BR confirmado contém o trecho, sem diferenciar maiúsculas, a partir da primeira letra.
+Entrada do inventário: `{ query?: string }`. Sem texto, devolve só os itens com quantidade maior que zero. Com texto, filtra essa lista pelos itens cujo nome em inglês ou pt-BR confirmado contém o trecho, sem diferenciar maiúsculas, a partir da primeira letra.
 Saída do inventário: cada item listado com quantidade gravada, nome de exibição e referência do ícone.
-Saída dos utensílios: cada utensílio do catálogo, se está marcado e a referência do ícone. Utensílio não entra no filtro de nome do inventário.
+Saída dos utensílios: cada utensílio do catálogo, se está marcado e a referência do ícone. Utensílio, máquina e Domínio não entram no filtro de nome do inventário.
 Saída das máquinas: cada máquina do catálogo, se está marcada e a referência do ícone.
 Saída dos Domínios: cada Domínio do catálogo, o nível gravado ou não informado, e o nome de exibição.
 
