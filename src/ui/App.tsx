@@ -334,8 +334,18 @@ export function App() {
           />
         ) : tab === 'receitas' ? (
           <RecipesScreen
-            key={`${language}:${JSON.stringify(started.personalState.inventory)}:${started.personalState.ownedUtensils.join(',')}:${started.personalState.ownedMachines.join(',')}:${JSON.stringify(started.personalState.masteryLevels)}`}
+            key={language}
             language={language}
+            started={started}
+            onStartedChange={(next) => {
+              rememberCalendarSession(next.catalog, next.personalState)
+              rememberAppSession({
+                catalog: next.catalog,
+                language: next.language,
+                personalState: next.personalState,
+              })
+              setStarted(next)
+            }}
           />
         ) : tab === 'inventario' ? (
           <InventoryScreen

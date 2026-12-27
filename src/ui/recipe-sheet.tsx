@@ -1,6 +1,8 @@
-import { getRecipe, type RecipeSheet } from '../runtime/get-recipe.ts'
+import { getRecipe, type RecipeSheet } from '../runtime/recipes.ts'
+import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
+import { QuantityField } from './QuantityField.tsx'
 
 function CatalogIcon({
   icon,
@@ -20,14 +22,89 @@ function CatalogIcon({
   return <span className="game-icon game-icon-missing" aria-hidden="true" />
 }
 
+function ItemNameLink({
+  itemId,
+  name,
+  language,
+  onOpenItem,
+}: {
+  itemId: string | null
+  name: string
+  language: UiLanguage
+  onOpenItem?: (itemId: string) => void
+}) {
+  const text = copy[language]
+  if (!itemId || !onOpenItem) {
+    return <span>{name}</span>
+  }
+
+  return (
+    <button
+      className="sheet-link"
+      type="button"
+      onClick={() => onOpenItem(itemId)}
+      aria-label={`${name}. ${text.openItemSheet}`}
+    >
+      {name}
+    </button>
+  )
+}
+
+function IngredientStock({
+  itemId,
+  name,
+  ownedQuantity,
+  language,
+  started,
+  onStartedChange,
+  inputId,
+}: {
+  itemId: string | null
+  name: string
+  ownedQuantity: number
+  language: UiLanguage
+  started: StartedApp
+  onStartedChange: (started: StartedApp) => void
+  inputId: string
+}) {
+  const text = copy[language]
+
+  return (
+    <div className="sheet-stock">
+      <p className="body-text">
+        {text.inStock}: {ownedQuantity}
+      </p>
+      {itemId ? (
+        <QuantityField
+          itemId={itemId}
+          name={name}
+          quantity={ownedQuantity}
+          language={language}
+          started={started}
+          onStartedChange={onStartedChange}
+          inputId={inputId}
+        />
+      ) : null}
+    </div>
+  )
+}
+
 export function RecipeSheetScreen({
   recipeId,
   language,
+  started,
+  onStartedChange,
   onBack,
+  onOpenItem,
+  backLabel,
 }: {
   recipeId: string
   language: UiLanguage
+  started: StartedApp
+  onStartedChange: (started: StartedApp) => void
   onBack: () => void
+  onOpenItem?: (itemId: string) => void
+  backLabel?: string
 }) {
   const text = copy[language]
   const result = getRecipe({ recipeId, language })
@@ -36,7 +113,7 @@ export function RecipeSheetScreen({
     return (
       <section>
         <button className="button" type="button" onClick={onBack}>
-          {text.backToItem}
+          {backLabel ?? text.backToItem}
         </button>
         <p className="alert">{text.recipeMissing}</p>
       </section>
@@ -54,12 +131,19 @@ export function RecipeSheetScreen({
   return (
     <section className="recipe-sheet">
       <button className="button" type="button" onClick={onBack}>
-        {text.backToItem}
+        {backLabel ?? text.backToItem}
       </button>
       <div className="sheet-heading">
         <CatalogIcon icon={recipe.icon} name={recipe.displayName.text} language={language} />
         <div>
-          <h1>{recipe.displayName.text}</h1>
+          <h1>
+            <ItemNameLink
+              itemId={recipe.outputItemId}
+              name={recipe.displayName.text}
+              language={language}
+              onOpenItem={onOpenItem}
+            />
+          </h1>
           {language === 'pt-BR' && !recipe.displayName.ptBrConfirmed ? (
             <p className="alert">{text.ptBrUnconfirmed}</p>
           ) : null}
@@ -69,58 +153,114 @@ export function RecipeSheetScreen({
       <p className="body-text">
         {kindLabel} · {text.recipeYield} {recipe.outputQuantity}
       </p>
+      <IngredientStock
+        itemId={recipe.outputItemId}
+        name={recipe.displayName.text}
+        ownedQuantity={recipe.ownedQuantity}
+        language={language}
+        started={started}
+        onStartedChange={onStartedChange}
+        inputId={`recipe-output-${recipe.outputItemId}`}
+      />
       <h2>{text.ingredientsTitle}</h2>
       <ul className="ingredient-list">
-        {recipe.ingredients.map((ingredient) => (
-          <li key={ingredient.position} className="ingredient-row">
+        {recipe.ingredients.map((ingredient, index) => (
+          <li key={`${ingredient.kind}-${ingredient.displayName.text}-${index}`} className="ingredient-row">
             <CatalogIcon
               icon={ingredient.icon}
               name={ingredient.displayName.text}
               language={language}
             />
-            <span>
-              {ingredient.displayName.text} · {ingredient.quantity}
-            </span>
-            {language === 'pt-BR' && !ingredient.displayName.ptBrConfirmed ? (
-              <span className="alert">{text.ptBrUnconfirmed}</span>
-            ) : null}
-            {ingredient.icon.status === 'missing' ? (
-              <span className="alert">{text.iconMissing}</span>
-            ) : null}
+            <div className="ingredient-body">
+              <span className="ingredient-label">
+                <ItemNameLink
+                  itemId={ingredient.itemId}
+                  name={ingredient.displayName.text}
+                  language={language}
+                  onOpenItem={onOpenItem}
+                />
+                <span>· {ingredient.quantity}</span>
+              </span>
+              {language === 'pt-BR' && !ingredient.displayName.ptBrConfirmed ? (
+                <span className="alert">{text.ptBrUnconfirmed}</span>
+              ) : null}
+              {ingredient.icon.status === 'missing' ? (
+                <span className="alert">{text.iconMissing}</span>
+              ) : null}
+              {ingredient.kind === 'alternative' && ingredient.alternatives ? (
+                <ul className="ingredient-list">
+                  {ingredient.alternatives.map((alternative) => (
+                    <li key={alternative.id} className="ingredient-row">
+                      <CatalogIcon
+                        icon={alternative.icon}
+                        name={alternative.displayName.text}
+                        language={language}
+                      />
+                      <div className="ingredient-body">
+                        <ItemNameLink
+                          itemId={alternative.itemId}
+                          name={alternative.displayName.text}
+                          language={language}
+                          onOpenItem={onOpenItem}
+                        />
+                        {language === 'pt-BR' && !alternative.displayName.ptBrConfirmed ? (
+                          <span className="alert">{text.ptBrUnconfirmed}</span>
+                        ) : null}
+                        <IngredientStock
+                          itemId={alternative.itemId}
+                          name={alternative.displayName.text}
+                          ownedQuantity={alternative.ownedQuantity}
+                          language={language}
+                          started={started}
+                          onStartedChange={onStartedChange}
+                          inputId={`recipe-alternative-${recipe.id}-${index}-${alternative.id}`}
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <IngredientStock
+                  itemId={ingredient.itemId}
+                  name={ingredient.displayName.text}
+                  ownedQuantity={ingredient.ownedQuantity}
+                  language={language}
+                  started={started}
+                  onStartedChange={onStartedChange}
+                  inputId={`recipe-ingredient-${recipe.id}-${index}`}
+                />
+              )}
+            </div>
           </li>
         ))}
       </ul>
-      {recipe.utensilName ? (
+      {recipe.utensil ? (
         <>
           <h2>{text.utensilTitle}</h2>
           <p className="ingredient-row">
-            {recipe.utensilIcon ? (
-              <CatalogIcon
-                icon={recipe.utensilIcon}
-                name={recipe.utensilName.text}
-                language={language}
-              />
-            ) : null}
-            <span>{recipe.utensilName.text}</span>
-            {language === 'pt-BR' && !recipe.utensilName.ptBrConfirmed ? (
+            <CatalogIcon
+              icon={recipe.utensil.icon}
+              name={recipe.utensil.displayName.text}
+              language={language}
+            />
+            <span>{recipe.utensil.displayName.text}</span>
+            {language === 'pt-BR' && !recipe.utensil.displayName.ptBrConfirmed ? (
               <span className="alert">{text.ptBrUnconfirmed}</span>
             ) : null}
           </p>
         </>
       ) : null}
-      {recipe.machineName ? (
+      {recipe.machine ? (
         <>
           <h2>{text.machineTitle}</h2>
           <p className="ingredient-row">
-            {recipe.machineIcon ? (
-              <CatalogIcon
-                icon={recipe.machineIcon}
-                name={recipe.machineName.text}
-                language={language}
-              />
-            ) : null}
-            <span>{recipe.machineName.text}</span>
-            {language === 'pt-BR' && !recipe.machineName.ptBrConfirmed ? (
+            <CatalogIcon
+              icon={recipe.machine.icon}
+              name={recipe.machine.displayName.text}
+              language={language}
+            />
+            <span>{recipe.machine.displayName.text}</span>
+            {language === 'pt-BR' && !recipe.machine.displayName.ptBrConfirmed ? (
               <span className="alert">{text.ptBrUnconfirmed}</span>
             ) : null}
           </p>
@@ -136,11 +276,11 @@ export function RecipeSheetScreen({
           </p>
         </>
       ) : null}
-      {recipe.unlockName ? (
+      {recipe.unlock ? (
         <>
           <h2>{text.unlockTitle}</h2>
-          <p className="body-text">{recipe.unlockName.text}</p>
-          {language === 'pt-BR' && !recipe.unlockName.ptBrConfirmed ? (
+          <p className="body-text">{recipe.unlock.displayName.text}</p>
+          {language === 'pt-BR' && !recipe.unlock.displayName.ptBrConfirmed ? (
             <p className="alert">{text.ptBrUnconfirmed}</p>
           ) : null}
         </>

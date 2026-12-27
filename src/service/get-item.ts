@@ -320,6 +320,7 @@ export function getItem(input: {
       museum: museumFor(item, personalState),
       offerings: offeringsFor(input.catalog, item, input.language, personalState),
       preference: preferenceFor(personalState, item.id),
+      quantity: personalState.inventory[item.id] ?? 0,
     },
   }
 }
