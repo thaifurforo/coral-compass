@@ -22,12 +22,12 @@ O lint bloqueia import fora da ordem Types → Config → Repository → Service
 
 `npm run dev` serve o aplicativo em `/`. `npm run build` e `npm run preview` usam a base `/coral-compass/` do GitHub Pages. No preview, abra `http://localhost:4173/coral-compass/`.
 
-## Pasta local
-
-A cópia de trabalho prevista fica em `F:\Users\thaif\Documents\programacao\coral-compass`.
-
 ## Repositório
 
 O repositório público é [thaifurforo/coral-compass](https://github.com/thaifurforo/coral-compass). Não versionar progresso pessoal do jogo, saves, tokens nem arquivos `.env`.
 
 Para publicar, o GitHub Pages precisa usar **GitHub Actions** como fonte. A pipe manual de teste é o workflow **Publicar preview**, disparado a partir da branch `main`.
+
+## Atribuição
+
+Coral Compass é um guia comunitário não oficial. Coral Island, os nomes, os ícones e os demais conteúdos do jogo pertencem aos respectivos titulares. Os ícones publicados em `catalog/icons/` são o arquivo do jogo servido pela wiki, com a fonte registrada no catálogo. O repositório não concede licença sobre essa arte.

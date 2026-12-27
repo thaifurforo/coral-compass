@@ -33,7 +33,6 @@ skills:
 repository:
   intended_github: thaifurforo/coral-compass
   visibility: public
-  local_path: 'F:\Users\thaif\Documents\programacao\coral-compass'
 
 publication:
   host: github-pages
