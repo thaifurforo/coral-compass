@@ -92,25 +92,35 @@ function hitsForName(entries, nameEn) {
   return entries.filter((entry) => fold(entry.en) === folded)
 }
 
-function preferredHits(term, hits) {
+function preferredHits(term, hits, entries) {
   const namespaces = PREFERRED_NAMESPACES[term.kind]
   if (!namespaces) {
     return hits
   }
   const preferred = hits.filter((entry) => namespaces.includes(entry.ns))
-  return preferred.length > 0 ? preferred : hits
+  if (preferred.length > 0) {
+    return preferred
+  }
+
+  // O inglês do catálogo pode casar só com outro namespace quando a capitalização
+  // da wiki difere do inventário. Nesse caso, o texto de DT_InventoryItems prevalece.
+  const folded = fold(term.nameEn)
+  const foldedPreferred = entries.filter(
+    (entry) => namespaces.includes(entry.ns) && fold(entry.en) === folded,
+  )
+  return foldedPreferred.length > 0 ? foldedPreferred : hits
 }
 
 function displayedValues(hits) {
   return hits.map((entry) => (typeof entry.pt === 'string' && entry.pt.trim() !== '' ? entry.pt : entry.en))
 }
 
-function resolveHits(term, hits) {
+function resolveHits(term, hits, entries) {
   if (hits.length === 0) {
     return null
   }
 
-  const scoped = preferredHits(term, hits)
+  const scoped = preferredHits(term, hits, entries)
   const translated = scoped.filter((entry) => typeof entry.pt === 'string' && entry.pt.trim() !== '')
   const pool = translated.length > 0 ? translated : scoped
   const values = uniqueNormalized(displayedValues(pool))
@@ -138,7 +148,7 @@ export function mapTermFromGameText(term, entries) {
   if (hits.length === 0 && term.kind === 'altar' && !/altar$/i.test(term.nameEn.trim())) {
     hits = hitsForName(entries, `${term.nameEn.trim()} Altar`)
   }
-  return resolveHits(term, hits)
+  return resolveHits(term, hits, entries)
 }
 
 export function applyGamePtBr(catalog, entries, capturedAt) {

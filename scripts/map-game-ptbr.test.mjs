@@ -44,6 +44,14 @@ test('casa o inglês do jogo mesmo com capitalização diferente da wiki', () =>
   assert.deepEqual(mapped, { namePtBr: 'Qualquer Peixe', ptBrStatus: 'confirmed' })
 })
 
+test('prefere DT_InventoryItems quando outro namespace casa o inglês com a capitalização da wiki', () => {
+  const mapped = mapTermFromGameText({ kind: 'item', nameEn: 'Ground Beetle' }, [
+    { ns: '', key: 'ground-beetle-other', en: 'Ground Beetle', pt: 'Besouro-do-solo' },
+    { ns: 'DT_InventoryItems', key: 'item_134003_name', en: 'Ground beetle', pt: 'Carabídeo' },
+  ])
+  assert.deepEqual(mapped, { namePtBr: 'Carabídeo', ptBrStatus: 'confirmed' })
+})
+
 test('completa o altar pelo texto do jogo quando o catálogo omite Altar', () => {
   const crop = mapTermFromGameText({ kind: 'altar', nameEn: 'Crop altar' }, entries)
   const guardian = mapTermFromGameText({ kind: 'altar', nameEn: 'Guardian' }, entries)

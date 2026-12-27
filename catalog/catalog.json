@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "catalogVersion": "mvp-0.6.0",
+    "catalogVersion": "mvp-0.6.1",
     "generatedAt": "2026-12-26",
     "notes": "Catálogo com itens de consulta e crafting, receitas do menu Criação e receitas de processamento. Nomes em pt-BR confirmados pelo Game.locres da instalação local do jogo."
   },
@@ -7083,6 +7083,55 @@
       "capturedAt": "2026-12-26"
     },
     {
+      "id": "wiki-cockle",
+      "name": "Cockle",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Cockle",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "wiki-clam-shell",
+      "name": "Clam shell",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Clam_shell",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "wiki-flame-scallop",
+      "name": "Flame scallop",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Flame_scallop",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "wiki-junonia-shell",
+      "name": "Junonia shell",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Junonia_shell",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "wiki-murex",
+      "name": "Murex",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Murex",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "wiki-purple-cowry-shell",
+      "name": "Purple cowry shell",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Purple_cowry_shell",
+      "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "wiki-sunray-venus-shell",
+      "name": "Sunray venus shell",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Sunray_venus_shell",
+      "capturedAt": "2026-12-26"
+    },
+    {
       "id": "game-text-coral-island",
       "name": "Coral Island Game.locres",
       "kind": "game-text",
@@ -8934,7 +8983,7 @@
       "id": "ground-beetle",
       "kind": "item",
       "nameEn": "Ground Beetle",
-      "namePtBr": "Besouro-do-solo",
+      "namePtBr": "Carabídeo",
       "ptBrStatus": "confirmed",
       "sourceId": "game-text-coral-island"
     },
@@ -20769,6 +20818,62 @@
       "namePtBr": "Shiitake",
       "ptBrStatus": "game-shows-english",
       "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "cockle",
+      "kind": "item",
+      "nameEn": "Cockle",
+      "namePtBr": "Berbigão",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "clam-shell",
+      "kind": "item",
+      "nameEn": "Clam shell",
+      "namePtBr": "Concha de marisco",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "flame-scallop",
+      "kind": "item",
+      "nameEn": "Flame scallop",
+      "namePtBr": "Vieira de fogo",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "junonia-shell",
+      "kind": "item",
+      "nameEn": "Junonia shell",
+      "namePtBr": "Concha de Junonia",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "murex",
+      "kind": "item",
+      "nameEn": "Murex",
+      "namePtBr": "Múrex",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "purple-cowry-shell",
+      "kind": "item",
+      "nameEn": "Purple cowry shell",
+      "namePtBr": "Concha de búzio roxa",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "sunray-venus-shell",
+      "kind": "item",
+      "nameEn": "Sunray venus shell",
+      "namePtBr": "Concha de vênus nimbosa",
+      "ptBrStatus": "confirmed",
+      "sourceId": "game-text-coral-island"
     }
   ],
   "items": [
@@ -22040,6 +22145,13 @@
       "museumDonatable": false
     },
     {
+      "id": "clam-shell",
+      "termId": "clam-shell",
+      "sellable": true,
+      "hasQuality": true,
+      "museumDonatable": false
+    },
+    {
       "id": "clay-vessel",
       "termId": "clay-vessel",
       "sellable": true,
@@ -22066,6 +22178,13 @@
       "sellable": true,
       "hasQuality": true,
       "museumDonatable": true
+    },
+    {
+      "id": "cockle",
+      "termId": "cockle",
+      "sellable": true,
+      "hasQuality": true,
+      "museumDonatable": false
     },
     {
       "id": "cocoa-bean",
@@ -22982,6 +23101,13 @@
       "termId": "flame-essence",
       "sellable": false,
       "hasQuality": false,
+      "museumDonatable": false
+    },
+    {
+      "id": "flame-scallop",
+      "termId": "flame-scallop",
+      "sellable": true,
+      "hasQuality": true,
       "museumDonatable": false
     },
     {
@@ -24091,6 +24217,13 @@
       "museumDonatable": false
     },
     {
+      "id": "junonia-shell",
+      "termId": "junonia-shell",
+      "sellable": true,
+      "hasQuality": true,
+      "museumDonatable": false
+    },
+    {
       "id": "kale",
       "termId": "kale",
       "sellable": false,
@@ -25125,6 +25258,13 @@
       "sellable": true,
       "hasQuality": true,
       "museumDonatable": true
+    },
+    {
+      "id": "murex",
+      "termId": "murex",
+      "sellable": true,
+      "hasQuality": true,
+      "museumDonatable": false
     },
     {
       "id": "mushroom-jerky",
@@ -26174,6 +26314,13 @@
       "termId": "puree",
       "sellable": false,
       "hasQuality": false,
+      "museumDonatable": false
+    },
+    {
+      "id": "purple-cowry-shell",
+      "termId": "purple-cowry-shell",
+      "sellable": true,
+      "hasQuality": true,
       "museumDonatable": false
     },
     {
@@ -27539,6 +27686,13 @@
       "termId": "sunny-side-up-eggs",
       "sellable": false,
       "hasQuality": false,
+      "museumDonatable": false
+    },
+    {
+      "id": "sunray-venus-shell",
+      "termId": "sunray-venus-shell",
+      "sellable": true,
+      "hasQuality": true,
       "museumDonatable": false
     },
     {
@@ -38861,6 +39015,251 @@
       "amount": 2000,
       "amountStatus": "informed",
       "sourceId": "wiki-weather-conch"
+    },
+    {
+      "itemId": "cockle",
+      "quality": "basic",
+      "amount": 35,
+      "amountStatus": "informed",
+      "sourceId": "wiki-cockle"
+    },
+    {
+      "itemId": "cockle",
+      "quality": "bronze",
+      "amount": 40,
+      "amountStatus": "informed",
+      "sourceId": "wiki-cockle"
+    },
+    {
+      "itemId": "cockle",
+      "quality": "silver",
+      "amount": 46,
+      "amountStatus": "informed",
+      "sourceId": "wiki-cockle"
+    },
+    {
+      "itemId": "cockle",
+      "quality": "gold",
+      "amount": 53,
+      "amountStatus": "informed",
+      "sourceId": "wiki-cockle"
+    },
+    {
+      "itemId": "cockle",
+      "quality": "osmium",
+      "amount": 70,
+      "amountStatus": "informed",
+      "sourceId": "wiki-cockle"
+    },
+    {
+      "itemId": "clam-shell",
+      "quality": "basic",
+      "amount": 20,
+      "amountStatus": "informed",
+      "sourceId": "wiki-clam-shell"
+    },
+    {
+      "itemId": "clam-shell",
+      "quality": "bronze",
+      "amount": 23,
+      "amountStatus": "informed",
+      "sourceId": "wiki-clam-shell"
+    },
+    {
+      "itemId": "clam-shell",
+      "quality": "silver",
+      "amount": 26,
+      "amountStatus": "informed",
+      "sourceId": "wiki-clam-shell"
+    },
+    {
+      "itemId": "clam-shell",
+      "quality": "gold",
+      "amount": 30,
+      "amountStatus": "informed",
+      "sourceId": "wiki-clam-shell"
+    },
+    {
+      "itemId": "clam-shell",
+      "quality": "osmium",
+      "amount": 40,
+      "amountStatus": "informed",
+      "sourceId": "wiki-clam-shell"
+    },
+    {
+      "itemId": "flame-scallop",
+      "quality": "basic",
+      "amount": 20,
+      "amountStatus": "informed",
+      "sourceId": "wiki-flame-scallop"
+    },
+    {
+      "itemId": "flame-scallop",
+      "quality": "bronze",
+      "amount": 23,
+      "amountStatus": "informed",
+      "sourceId": "wiki-flame-scallop"
+    },
+    {
+      "itemId": "flame-scallop",
+      "quality": "silver",
+      "amount": 26,
+      "amountStatus": "informed",
+      "sourceId": "wiki-flame-scallop"
+    },
+    {
+      "itemId": "flame-scallop",
+      "quality": "gold",
+      "amount": 30,
+      "amountStatus": "informed",
+      "sourceId": "wiki-flame-scallop"
+    },
+    {
+      "itemId": "flame-scallop",
+      "quality": "osmium",
+      "amount": 40,
+      "amountStatus": "informed",
+      "sourceId": "wiki-flame-scallop"
+    },
+    {
+      "itemId": "junonia-shell",
+      "quality": "basic",
+      "amount": 25,
+      "amountStatus": "informed",
+      "sourceId": "wiki-junonia-shell"
+    },
+    {
+      "itemId": "junonia-shell",
+      "quality": "bronze",
+      "amount": 29,
+      "amountStatus": "informed",
+      "sourceId": "wiki-junonia-shell"
+    },
+    {
+      "itemId": "junonia-shell",
+      "quality": "silver",
+      "amount": 33,
+      "amountStatus": "informed",
+      "sourceId": "wiki-junonia-shell"
+    },
+    {
+      "itemId": "junonia-shell",
+      "quality": "gold",
+      "amount": 38,
+      "amountStatus": "informed",
+      "sourceId": "wiki-junonia-shell"
+    },
+    {
+      "itemId": "junonia-shell",
+      "quality": "osmium",
+      "amount": 50,
+      "amountStatus": "informed",
+      "sourceId": "wiki-junonia-shell"
+    },
+    {
+      "itemId": "murex",
+      "quality": "basic",
+      "amount": 20,
+      "amountStatus": "informed",
+      "sourceId": "wiki-murex"
+    },
+    {
+      "itemId": "murex",
+      "quality": "bronze",
+      "amount": 23,
+      "amountStatus": "informed",
+      "sourceId": "wiki-murex"
+    },
+    {
+      "itemId": "murex",
+      "quality": "silver",
+      "amount": 26,
+      "amountStatus": "informed",
+      "sourceId": "wiki-murex"
+    },
+    {
+      "itemId": "murex",
+      "quality": "gold",
+      "amount": 30,
+      "amountStatus": "informed",
+      "sourceId": "wiki-murex"
+    },
+    {
+      "itemId": "murex",
+      "quality": "osmium",
+      "amount": 40,
+      "amountStatus": "informed",
+      "sourceId": "wiki-murex"
+    },
+    {
+      "itemId": "purple-cowry-shell",
+      "quality": "basic",
+      "amount": 30,
+      "amountStatus": "informed",
+      "sourceId": "wiki-purple-cowry-shell"
+    },
+    {
+      "itemId": "purple-cowry-shell",
+      "quality": "bronze",
+      "amount": 35,
+      "amountStatus": "informed",
+      "sourceId": "wiki-purple-cowry-shell"
+    },
+    {
+      "itemId": "purple-cowry-shell",
+      "quality": "silver",
+      "amount": 39,
+      "amountStatus": "informed",
+      "sourceId": "wiki-purple-cowry-shell"
+    },
+    {
+      "itemId": "purple-cowry-shell",
+      "quality": "gold",
+      "amount": 45,
+      "amountStatus": "informed",
+      "sourceId": "wiki-purple-cowry-shell"
+    },
+    {
+      "itemId": "purple-cowry-shell",
+      "quality": "osmium",
+      "amount": 60,
+      "amountStatus": "informed",
+      "sourceId": "wiki-purple-cowry-shell"
+    },
+    {
+      "itemId": "sunray-venus-shell",
+      "quality": "basic",
+      "amount": 25,
+      "amountStatus": "informed",
+      "sourceId": "wiki-sunray-venus-shell"
+    },
+    {
+      "itemId": "sunray-venus-shell",
+      "quality": "bronze",
+      "amount": 29,
+      "amountStatus": "informed",
+      "sourceId": "wiki-sunray-venus-shell"
+    },
+    {
+      "itemId": "sunray-venus-shell",
+      "quality": "silver",
+      "amount": 33,
+      "amountStatus": "informed",
+      "sourceId": "wiki-sunray-venus-shell"
+    },
+    {
+      "itemId": "sunray-venus-shell",
+      "quality": "gold",
+      "amount": 38,
+      "amountStatus": "informed",
+      "sourceId": "wiki-sunray-venus-shell"
+    },
+    {
+      "itemId": "sunray-venus-shell",
+      "quality": "osmium",
+      "amount": 50,
+      "amountStatus": "informed",
+      "sourceId": "wiki-sunray-venus-shell"
     }
   ],
   "utensils": [
@@ -72126,6 +72525,48 @@
       "assetPath": "icons/shiitake.png",
       "iconStatus": "informed",
       "sourceId": "wiki-shiitake"
+    },
+    {
+      "termId": "cockle",
+      "assetPath": "icons/cockle.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-cockle"
+    },
+    {
+      "termId": "clam-shell",
+      "assetPath": "icons/clam-shell.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-clam-shell"
+    },
+    {
+      "termId": "flame-scallop",
+      "assetPath": "icons/flame-scallop.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-flame-scallop"
+    },
+    {
+      "termId": "junonia-shell",
+      "assetPath": "icons/junonia-shell.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-junonia-shell"
+    },
+    {
+      "termId": "murex",
+      "assetPath": "icons/murex.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-murex"
+    },
+    {
+      "termId": "purple-cowry-shell",
+      "assetPath": "icons/purple-cowry-shell.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-purple-cowry-shell"
+    },
+    {
+      "termId": "sunray-venus-shell",
+      "assetPath": "icons/sunray-venus-shell.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-sunray-venus-shell"
     }
   ],
   "fieldTraces": [
@@ -94452,6 +94893,90 @@
     {
       "entityKind": "term",
       "entityId": "recipe-shiitake-mushroom-log-shiitake",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "cockle",
+      "fieldName": "sellPrice",
+      "sourceId": "wiki-cockle"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "cockle",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "clam-shell",
+      "fieldName": "sellPrice",
+      "sourceId": "wiki-clam-shell"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "clam-shell",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "flame-scallop",
+      "fieldName": "sellPrice",
+      "sourceId": "wiki-flame-scallop"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "flame-scallop",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "junonia-shell",
+      "fieldName": "sellPrice",
+      "sourceId": "wiki-junonia-shell"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "junonia-shell",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "murex",
+      "fieldName": "sellPrice",
+      "sourceId": "wiki-murex"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "murex",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "purple-cowry-shell",
+      "fieldName": "sellPrice",
+      "sourceId": "wiki-purple-cowry-shell"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "purple-cowry-shell",
+      "fieldName": "namePtBr",
+      "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "sunray-venus-shell",
+      "fieldName": "sellPrice",
+      "sourceId": "wiki-sunray-venus-shell"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "sunray-venus-shell",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     }

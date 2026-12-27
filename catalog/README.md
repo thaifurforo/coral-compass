@@ -1,6 +1,6 @@
 # Catálogo do MVP
 
-Versão: `mvp-0.6.0`
+Versão: `mvp-0.6.1`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. O ícone publicado é o arquivo do jogo servido por essa wiki, gravado em `catalog/icons/`. Item, receita ou termo sem arquivo local fica com `iconStatus` `missing`.
 
@@ -33,7 +33,7 @@ Nenhum desses fatos divergiu de `coralisland.wiki` nesta leitura, salvo o Dehydr
 
 ## O que entrou
 
-O catálogo publicado tem 1090 itens, 108 receitas do menu Criação e 310 receitas de processamento.
+O catálogo publicado tem 1097 itens, 108 receitas do menu Criação e 310 receitas de processamento.
 
 - 886 itens já publicados em `mvp-0.3.0`
 - recursos, minérios, barras, kelps e espólios que faltavam, inclusive Bronze ore, Coal, Scrap, Trash, Hardwood, Hay, Glass e Battery
@@ -53,6 +53,8 @@ O catálogo publicado tem 1090 itens, 108 receitas do menu Criação e 310 recei
 - Slime of replication publicado por grupo, com rendimento 2 e tempo ausente, porque a tabela da Fandom varia o tempo por item
 - uso artesanal na ficha do item, agora derivado da mesma fonte das receitas de processamento
 - preço de venda só quando a página do item em `coralisland.wiki` informa o valor
+- 7 conchas de praia com preço de venda: Cockle, Clam shell, Flame scallop, Junonia shell, Murex, Purple cowry shell e Sunray venus shell
+- o nome de Ground beetle no inventário do jogo: Carabídeo
 
 O semente permanece: Turnip, Cauliflower, Shrimp, Sake, Fish soup e os 9 utensílios. No texto do jogo, esses nomes em pt-BR são Nabo, Couve-flor, Camarão, Saquê, Sopa de peixe, Conjunto de Temperos, Faca de Chef, Tigela de Cerâmica, Grelha, Liquidificador, Panela, Frigideira de ferro, Forno e Frigideira.
 
@@ -95,6 +97,11 @@ Chaves especiais do jogo: Sprinkler I e Sprinkler II usam `SprinklerI` e `Sprink
 - Makeshift scarecrow na wiki preferida pede Scrap × 10 e Wood × 15 e inicia com o jogador. A Fandom pede Wood × 15 e Trash × 10 e Farming level 1.
 - Bee house publica Petalia honey em 2d; a tabela escreve `2d 00:00h`.
 - C.I. Jo na lista de artefatos da Fandom casa com o item CI JO já publicado.
+- Cockle na Fandom informa prata 52. `coralisland.wiki` informa 46. O catálogo guarda a wiki preferida.
+- Purple cowry shell na Fandom informa ouro 51. `coralisland.wiki` informa 45. O catálogo guarda a wiki preferida.
+- Ground beetle no inventário do jogo é Carabídeo. Outro namespace do `Game.locres` ainda traz Besouro-do-solo. O catálogo publica o texto de `DT_InventoryItems`.
+- Murex não tem `_name` em `DT_InventoryItems`. O catálogo publica Múrex, o texto do jogo em outro namespace.
+- Flame scallop e Junonia shell têm outro texto fora de `DT_InventoryItems`. O catálogo publica Vieira de fogo e Concha de Junonia, o texto do inventário.
 
 ## Como validar
 
@@ -102,4 +109,4 @@ Chaves especiais do jogo: Sprinkler I e Sprinkler II usam `SprinklerI` e `Sprink
 node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs
 ```
 
-A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-crafting.mjs`, fora da interface. A ingestão das receitas do menu Criação fica em `scripts/ingest-criacao.mjs`. A ingestão das receitas de processamento fica em `scripts/ingest-processamento.mjs`. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `scripts/apply-game-ptbr.mjs` aplica os nomes ao catálogo publicado. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.
+A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-crafting.mjs`, fora da interface. A ingestão das receitas do menu Criação fica em `scripts/ingest-criacao.mjs`. A ingestão das receitas de processamento fica em `scripts/ingest-processamento.mjs`. A ingestão das conchas de praia fica em `scripts/ingest-beach-shells.mjs`. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `scripts/apply-game-ptbr.mjs` aplica os nomes ao catálogo publicado. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.
