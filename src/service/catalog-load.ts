@@ -29,7 +29,7 @@ const failure = (message: string): CatalogLoadResult => ({
 })
 
 const CROP_KINDS: CropKind[] = ['land', 'fruit-plant', 'fruit-tree', 'ocean']
-const RECIPE_KINDS: RecipeKind[] = ['cooking', 'crafting']
+const RECIPE_KINDS: RecipeKind[] = ['cooking', 'crafting', 'processing']
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -194,6 +194,10 @@ function readRecipes(value: unknown): CatalogRecipe[] | null {
     const outputItemId = asString(entry.outputItemId)
     const outputQuantity = asPositiveInteger(entry.outputQuantity)
     const utensilId = asNullableString(entry.utensilId)
+    const machineId = asNullableString(entry.machineId)
+    const processingTime = asNullableString(entry.processingTime)
+    const processingTimeStatus = asNullableString(entry.processingTimeStatus)
+    const outputGroupId = asNullableString(entry.outputGroupId)
     if (
       !id ||
       !termId ||
@@ -211,13 +215,20 @@ function readRecipes(value: unknown): CatalogRecipe[] | null {
     if (kind === 'crafting' && utensilId) {
       return null
     }
+    if (kind === 'processing' && (!machineId || utensilId)) {
+      return null
+    }
     recipes.push({
       id,
       termId,
       kind,
       utensilId,
+      machineId: machineId ?? null,
+      processingTime: processingTime ?? null,
+      processingTimeStatus: processingTimeStatus ?? (processingTime ? 'informed' : 'missing'),
       outputItemId,
       outputQuantity,
+      outputGroupId: outputGroupId ?? null,
     })
   }
   return recipes

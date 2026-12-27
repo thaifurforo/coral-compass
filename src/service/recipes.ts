@@ -277,7 +277,10 @@ function missingFromSlot(
 }
 
 function recipeKind(recipe: CatalogRecipe): RecipeKind {
-  return recipe.kind === 'crafting' ? 'crafting' : 'cooking'
+  if (recipe.kind === 'crafting' || recipe.kind === 'processing') {
+    return recipe.kind
+  }
+  return 'cooking'
 }
 
 export function searchRecipes(input: {
