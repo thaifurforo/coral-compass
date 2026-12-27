@@ -7,8 +7,8 @@ test.describe('busca e ficha do item', () => {
     await openApp(page)
   })
 
-  test('busca a partir de duas letras, abre a ficha e volta à busca', async ({ page }) => {
-    await searchItem(page, 'na')
+  test('busca a partir de uma letra, abre a ficha e volta à busca', async ({ page }) => {
+    await searchItem(page, 'n')
     const hit = page.getByRole('button', { name: /Nabo/i }).first()
     await expect(hit).toBeVisible()
     await hit.click()
@@ -18,6 +18,6 @@ test.describe('busca e ficha do item', () => {
 
     await page.getByRole('button', { name: 'Voltar à busca' }).click()
     await expect(page.getByRole('heading', { name: 'Buscar item', level: 1 })).toBeVisible()
-    await expect(page.getByLabel('Nome do item')).toHaveValue('na')
+    await expect(page.getByLabel('Nome do item')).toHaveValue('n')
   })
 })

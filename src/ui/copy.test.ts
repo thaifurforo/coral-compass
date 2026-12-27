@@ -13,9 +13,16 @@ test('arquivo inválido usa a mensagem de estado mantido', () => {
 })
 
 test('os estados da busca acompanham o idioma da interface', () => {
-  expect(copy['pt-BR'].searchEmpty).toBe('Digite parte do nome para ver os itens.')
+  expect(copy['pt-BR'].searchHint).toContain('primeira letra')
+  expect(copy.en.searchHint).toContain('first letter')
   expect(copy['pt-BR'].searchNoResult).toBe('Nenhum item com esse nome. Tente outro trecho.')
   expect(copy.en.searchNoResult).toBe('No item with that name. Try another snippet.')
+})
+
+test('o inventário vazio acompanha o idioma da interface', () => {
+  expect(copy['pt-BR'].inventoryEmpty).toBe('Nenhum item no inventário. Informe a quantidade na Busca.')
+  expect(copy.en.inventoryEmpty).toBe('No item in the inventory. Enter the quantity in Search.')
+  expect(copy['pt-BR'].inventoryHint).toContain('estoque')
 })
 
 test('a busca do inventário acompanha o idioma da interface', () => {
