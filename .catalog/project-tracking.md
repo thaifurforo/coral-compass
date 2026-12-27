@@ -26,17 +26,27 @@ O tracking permanente do projeto fica no GitHub:
 - Cada user story usa uma issue `US-XX`.
 - Cada task técnica usa uma issue `T-XX`.
 - Entrega fora do breakdown do MVP também usa issue própria, como a release `1.0.0`.
+- Toda issue nova nasce no Project `Coral Compass` e com um milestone temático.
 - O pull request fecha a issue da entrega com `Closes`, `Fixes` ou `Resolves`.
+- O pull request não entra no Project e não recebe milestone.
 
 ### Project
 
 O Project `Coral Compass` acompanha as issues do repositório. O campo `Linked pull requests` mostra o vínculo entre issue e pull request.
 
+O `GITHUB_TOKEN` do gate de rastreio lê a issue e o milestone. Esse token não consulta o Project privado da usuária. O orquestrador confere se a issue está no Project `Coral Compass` antes de abrir a branch e de novo antes do merge. Não se cria token extra para essa checagem.
+
 ### Milestones de roadmap
 
-- MVP
+- [MVP](https://github.com/thaifurforo/coral-compass/milestone/1)
+- [Ciclo atual](https://github.com/thaifurforo/coral-compass/milestone/2)
 
 A milestone organiza o recorte de produto. Ela não representa número de versão.
+
+- **MVP:** catálogo, busca, receitas, calendário e estado pessoal.
+- **Ciclo atual:** workflow automático, suíte e2e, correção da ordem do e2e no CI e as features de produto já aprovadas deste ciclo.
+
+O gate [`Validar rastreio do pull request`](../.github/workflows/pr-gate.yml) recusa pull request cuja issue fechada esteja sem milestone.
 
 ## Versionamento e releases
 

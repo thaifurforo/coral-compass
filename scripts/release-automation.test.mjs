@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
+  assertClosingIssuesHaveMilestone,
   assertPullRequest,
   getClosingIssueNumbers,
   getLatestSemVerReleaseTag,
@@ -249,4 +250,32 @@ test('escolhe a maior tag SemVer publicada e ignora rascunho', () => {
   ])
 
   assert.equal(latest, 'v1.2.0')
+})
+
+test('falha quando a issue fechada não tem milestone', () => {
+  assert.throws(
+    () =>
+      assertClosingIssuesHaveMilestone({
+        issues: [{ number: 79, milestone: null }],
+      }),
+    /milestone/,
+  )
+})
+
+test('falha quando o milestone da issue fechada está vazio', () => {
+  assert.throws(
+    () =>
+      assertClosingIssuesHaveMilestone({
+        issues: [{ number: 79, milestone: { title: '   ' } }],
+      }),
+    /#79/,
+  )
+})
+
+test('aceita issue fechada com milestone temático', () => {
+  assert.doesNotThrow(() =>
+    assertClosingIssuesHaveMilestone({
+      issues: [{ number: 79, milestone: { title: 'Ciclo atual' } }],
+    }),
+  )
 })
