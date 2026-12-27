@@ -634,6 +634,34 @@ test('a receita Fish soup do semente lista ingredientes, grupo e utensílio', as
   expect(result.recipe.icon.status).toBe('informed')
 })
 
+test('a receita Bee house do semente mostra desbloqueio de Domínio', async () => {
+  const catalog = await seedCatalog()
+  const result = getRecipe({ catalog, recipeId: 'recipe-bee-house', language: 'pt-BR' })
+
+  expect(result.ok).toBe(true)
+  if (!result.ok) {
+    return
+  }
+
+  expect(result.recipe.kind).toBe('crafting')
+  expect(result.recipe.unlockName?.text).toBe('Captura 3')
+  expect(result.recipe.utensilName).toBeNull()
+})
+
+test('a receita Bronze bar do semente mostra máquina e tempo', async () => {
+  const catalog = await seedCatalog()
+  const result = getRecipe({ catalog, recipeId: 'recipe-bronze-bar-furnace-bronze-ore', language: 'pt-BR' })
+
+  expect(result.ok).toBe(true)
+  if (!result.ok) {
+    return
+  }
+
+  expect(result.recipe.kind).toBe('processing')
+  expect(result.recipe.machineName?.text).toBe('Fornalha')
+  expect(result.recipe.processingTime).toBe('1h')
+})
+
 test('receita inexistente é erro', () => {
   const result = getRecipe({ catalog: catalogFixture(), recipeId: 'missing-recipe', language: 'en' })
 

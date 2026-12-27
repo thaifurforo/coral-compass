@@ -19,6 +19,7 @@ import type {
   RecipeIngredient,
   RecipeKind,
   TempleOffering,
+  UnlockKind,
 } from '../types/catalog.ts'
 
 export type CatalogLoadResult =
@@ -32,6 +33,17 @@ const failure = (message: string): CatalogLoadResult => ({
 
 const CROP_KINDS: CropKind[] = ['land', 'fruit-plant', 'fruit-tree', 'ocean']
 const RECIPE_KINDS: RecipeKind[] = ['cooking', 'crafting', 'processing']
+const UNLOCK_KINDS: UnlockKind[] = [
+  'mastery',
+  'initially',
+  'lab',
+  'oracle',
+  'quest',
+  'harvest',
+  'mine',
+  'ocean-farm',
+  'other',
+]
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -240,6 +252,10 @@ function readRecipes(value: unknown): CatalogRecipe[] | null {
     const processingTime = asNullableString(entry.processingTime)
     const processingTimeStatus = asNullableString(entry.processingTimeStatus)
     const outputGroupId = asNullableString(entry.outputGroupId)
+    const unlockKind = asNullableString(entry.unlockKind)
+    const unlockMasteryId = asNullableString(entry.unlockMasteryId)
+    const unlockLevel = asNullableNumber(entry.unlockLevel)
+    const unlockText = asNullableString(entry.unlockText)
     if (
       !id ||
       !termId ||
@@ -260,6 +276,14 @@ function readRecipes(value: unknown): CatalogRecipe[] | null {
     if (kind === 'processing' && (!machineId || utensilId)) {
       return null
     }
+    if (kind === 'crafting') {
+      if (!unlockKind || !UNLOCK_KINDS.includes(unlockKind as UnlockKind)) {
+        return null
+      }
+      if (unlockKind === 'mastery' && (!unlockMasteryId || unlockLevel === null || unlockLevel === undefined)) {
+        return null
+      }
+    }
     recipes.push({
       id,
       termId,
@@ -271,6 +295,10 @@ function readRecipes(value: unknown): CatalogRecipe[] | null {
       outputItemId,
       outputQuantity,
       outputGroupId: outputGroupId ?? null,
+      unlockKind: unlockKind ?? null,
+      unlockMasteryId: unlockMasteryId ?? null,
+      unlockLevel: unlockLevel ?? null,
+      unlockText: unlockText ?? null,
     })
   }
   return recipes

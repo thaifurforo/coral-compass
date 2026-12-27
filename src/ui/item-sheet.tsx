@@ -46,6 +46,9 @@ function recipeUseLabel(use: ItemSheet['uses'][number]): string {
   if (use.utensilName) {
     parts.push(use.utensilName.text)
   }
+  if (use.machineName) {
+    parts.push(use.machineName.text)
+  }
   return parts.join(' · ')
 }
 
@@ -169,15 +172,23 @@ export function ItemSheetScreen({
                         language={language}
                       />
                     ) : null}
+                    {use.machineIcon ? (
+                      <CatalogIcon
+                        icon={use.machineIcon}
+                        name={use.machineName?.text ?? ''}
+                        language={language}
+                      />
+                    ) : null}
                     <span className="use-button-body">
                       <span className="search-result-name">{recipeUseLabel(use)}</span>
                       {language === 'pt-BR' &&
                       (!use.recipeName.ptBrConfirmed ||
                         (use.groupName && !use.groupName.ptBrConfirmed) ||
-                        (use.utensilName && !use.utensilName.ptBrConfirmed)) ? (
+                        (use.utensilName && !use.utensilName.ptBrConfirmed) ||
+                        (use.machineName && !use.machineName.ptBrConfirmed)) ? (
                         <span className="alert">{text.ptBrUnconfirmed}</span>
                       ) : null}
-                      {[use.recipeIcon, use.groupIcon, use.utensilIcon].some(
+                      {[use.recipeIcon, use.groupIcon, use.utensilIcon, use.machineIcon].some(
                         (icon) => icon?.status === 'missing',
                       ) ? (
                         <span className="alert">{text.iconMissing}</span>

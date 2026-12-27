@@ -91,6 +91,17 @@ export type PlantingFact = {
 
 export type RecipeKind = 'cooking' | 'crafting' | 'processing'
 
+export type UnlockKind =
+  | 'mastery'
+  | 'initially'
+  | 'lab'
+  | 'oracle'
+  | 'quest'
+  | 'harvest'
+  | 'mine'
+  | 'ocean-farm'
+  | 'other'
+
 export type CatalogRecipe = {
   id: string
   termId: string
@@ -102,6 +113,10 @@ export type CatalogRecipe = {
   outputItemId: string
   outputQuantity: number
   outputGroupId?: string | null
+  unlockKind?: UnlockKind | string | null
+  unlockMasteryId?: string | null
+  unlockLevel?: number | null
+  unlockText?: string | null
 }
 
 export type RecipeIngredient = {
@@ -190,6 +205,8 @@ export type ItemRecipeUse = {
   groupIcon: ResolvedGameIcon | null
   utensilName: DisplayName | null
   utensilIcon: ResolvedGameIcon | null
+  machineName: DisplayName | null
+  machineIcon: ResolvedGameIcon | null
 }
 
 export type ItemArtisanUse = {
@@ -245,6 +262,11 @@ export type RecipeSheet = {
   ingredients: RecipeIngredientView[]
   utensilName: DisplayName | null
   utensilIcon: ResolvedGameIcon | null
+  machineName: DisplayName | null
+  machineIcon: ResolvedGameIcon | null
+  processingTime: string | null
+  processingTimeStatus: string | null
+  unlockName: DisplayName | null
 }
 
 export type ItemLookupError = {

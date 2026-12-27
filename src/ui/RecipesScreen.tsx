@@ -146,7 +146,12 @@ function RecipeSheetView({
   onBack: () => void
 }) {
   const text = copy[language]
-  const kindLabel = sheet.kind === 'crafting' ? text.recipeCrafting : text.recipeCooking
+  const kindLabel =
+    sheet.kind === 'crafting'
+      ? text.recipeCrafting
+      : sheet.kind === 'processing'
+        ? text.recipeProcessing
+        : text.recipeCooking
 
   return (
     <section>
@@ -202,6 +207,38 @@ function RecipeSheetView({
             />
             <GameName name={sheet.utensil.displayName} language={language} />
           </div>
+        </>
+      ) : null}
+      {sheet.machine ? (
+        <>
+          <h2>{text.recipeMachine}</h2>
+          <div className="recipe-ingredient">
+            <RecipeIcon
+              path={sheet.machine.icon.status === 'informed' ? sheet.machine.icon.path : null}
+              name={sheet.machine.displayName.text}
+              language={language}
+              missingText={text.iconMissing}
+            />
+            <GameName name={sheet.machine.displayName} language={language} />
+          </div>
+        </>
+      ) : null}
+      {sheet.kind === 'processing' ? (
+        <>
+          <h2>{text.recipeProcessingTime}</h2>
+          <p className="body-text">
+            {sheet.processingTimeStatus === 'informed' && sheet.processingTime
+              ? sheet.processingTime
+              : text.missingFact}
+          </p>
+        </>
+      ) : null}
+      {sheet.unlock ? (
+        <>
+          <h2>{text.recipeUnlock}</h2>
+          <p className="body-text">
+            <GameName name={sheet.unlock.displayName} language={language} />
+          </p>
         </>
       ) : null}
       <p className="support">{text.recipeSheetIconHint}</p>

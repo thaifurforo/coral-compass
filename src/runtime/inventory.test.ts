@@ -45,13 +45,11 @@ test('lista os itens e os 9 utensílios do semente com nome e ícone', async () 
     return
   }
 
-  const inventory = listInventory(result, 'pt-BR')
+  expect(listInventory(result, 'pt-BR')).toEqual([])
+  const inventory = listInventory(result, 'pt-BR', 'Nabo')
   const utensils = listUtensils(result, 'pt-BR')
 
-  expect(inventory.map((entry) => entry.itemId)).toEqual(
-    expect.arrayContaining(['turnip', 'cauliflower', 'shrimp', 'sake', 'fish-soup']),
-  )
-  expect(inventory.length).toBeGreaterThan(5)
+  expect(inventory.map((entry) => entry.itemId)).toContain('turnip')
   const turnip = inventory.find((entry) => entry.itemId === 'turnip')
   expect(turnip?.displayName.text).toBe('Nabo')
   expect(turnip?.icon.status).toBe('informed')
@@ -114,8 +112,19 @@ test('grava quantidade e posse no estado pessoal', async () => {
     return
   }
 
-  expect(listInventory(owned.started, 'pt-BR').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(2)
+  expect(listInventory(owned.started, 'pt-BR', 'turnip').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(2)
   expect(listUtensils(owned.started, 'pt-BR').find((entry) => entry.utensilId === 'pot')?.owned).toBe(true)
+})
+
+test('a busca do inventário encontra Kiln pelo nome Forno do jogo', async () => {
+  const { result } = await startSeed()
+  if (!result.ok) {
+    return
+  }
+
+  const listed = listInventory(result, 'pt-BR', 'Forno')
+  expect(listed.map((entry) => entry.itemId)).toContain('kiln')
+  expect(listed.find((entry) => entry.itemId === 'kiln')?.displayName.text.startsWith('Forno')).toBe(true)
 })
 
 test('grava máquina e Domínio e o estado continua depois de recarregar', async () => {
@@ -210,7 +219,7 @@ test('quantidade inválida é recusada e o último valor válido permanece', asy
     return
   }
   expect(rejected.error.message.length).toBeGreaterThan(0)
-  expect(listInventory(saved.started, 'pt-BR').find((entry) => entry.itemId === 'shrimp')?.quantity).toBe(5)
+  expect(listInventory(saved.started, 'pt-BR', 'shrimp').find((entry) => entry.itemId === 'shrimp')?.quantity).toBe(5)
 })
 
 test('quantidade 0 tira o item do estoque e o estado continua depois de recarregar', async () => {
@@ -246,7 +255,7 @@ test('quantidade 0 tira o item do estoque e o estado continua depois de recarreg
     return
   }
   expect(cleared.started.personalState.inventory.turnip).toBeUndefined()
-  expect(listInventory(cleared.started, 'pt-BR').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(0)
+  expect(listInventory(cleared.started, 'pt-BR', 'turnip').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(0)
 
   const reloaded = await startApp({
     catalogReader: createFileCatalogReader(seedRoot),
@@ -258,6 +267,6 @@ test('quantidade 0 tira o item do estoque e o estado continua depois de recarreg
   }
 
   expect(reloaded.personalState.inventory.turnip).toBeUndefined()
-  expect(listInventory(reloaded, 'pt-BR').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(0)
+  expect(listInventory(reloaded, 'pt-BR', 'turnip').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(0)
   expect(listUtensils(reloaded, 'pt-BR').find((entry) => entry.utensilId === 'oven')?.owned).toBe(true)
 })

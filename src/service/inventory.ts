@@ -78,17 +78,82 @@ export function isInventoryQuantity(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0
 }
 
+const MIN_INVENTORY_SEARCH_LENGTH = 2
+
+function normalizeName(value: string): string {
+  return value.trim().toLocaleLowerCase()
+}
+
+function confirmedPtBrName(term: GameTerm): string | null {
+  if (term.ptBrStatus !== 'confirmed') {
+    return null
+  }
+  if (typeof term.namePtBr !== 'string' || term.namePtBr.trim() === '') {
+    return null
+  }
+  return term.namePtBr
+}
+
+function matchesInventoryQuery(term: GameTerm, query: string): boolean {
+  if (normalizeName(term.nameEn).includes(query)) {
+    return true
+  }
+  const ptBrName = confirmedPtBrName(term)
+  return ptBrName !== null && normalizeName(ptBrName).includes(query)
+}
+
+function withCollisionName(entry: InventoryListEntry, nameEn: string, collisions: Set<string>): InventoryListEntry {
+  if (!collisions.has(entry.displayName.text) || entry.displayName.text === nameEn) {
+    return entry
+  }
+  return {
+    ...entry,
+    displayName: {
+      ...entry.displayName,
+      text: `${entry.displayName.text} (${nameEn})`,
+    },
+  }
+}
+
 export function listInventory(
   catalog: CatalogDocument,
   playerState: PlayerState,
   language: AppLanguage,
+  query = '',
 ): InventoryListEntry[] {
-  return catalog.items.map((item) => ({
-    itemId: item.id,
-    displayName: displayForTerm(catalog, item.termId, language),
-    icon: resolveGameIcon(item.termId, catalog.icons),
-    quantity: playerState.inventory[item.id] ?? 0,
-  }))
+  const normalized = normalizeName(query)
+  if (normalized.length < MIN_INVENTORY_SEARCH_LENGTH) {
+    return []
+  }
+
+  const listed = catalog.items.flatMap((item) => {
+    const term = termById(catalog, item.termId)
+    if (!term || !matchesInventoryQuery(term, normalized)) {
+      return []
+    }
+    return [
+      {
+        itemId: item.id,
+        displayName: displayForTerm(catalog, item.termId, language),
+        icon: resolveGameIcon(item.termId, catalog.icons),
+        quantity: playerState.inventory[item.id] ?? 0,
+        nameEn: term.nameEn,
+      },
+    ]
+  })
+
+  const nameCounts = new Map<string, number>()
+  for (const entry of listed) {
+    nameCounts.set(entry.displayName.text, (nameCounts.get(entry.displayName.text) ?? 0) + 1)
+  }
+  const collisions = new Set(
+    [...nameCounts.entries()].filter(([, count]) => count > 1).map(([name]) => name),
+  )
+
+  return listed.map((entry) => {
+    const { nameEn, ...rest } = entry
+    return withCollisionName(rest, nameEn, collisions)
+  })
 }
 
 export function listUtensils(
