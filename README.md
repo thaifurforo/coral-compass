@@ -10,7 +10,7 @@ O aplicativo publicado fica em [https://thaifurforo.github.io/coral-compass/](ht
 
 ```bash
 npm install
-npm test
+npm test          # unitários (Vitest e scripts Node)
 npm run typecheck
 npm run lint
 npm run build

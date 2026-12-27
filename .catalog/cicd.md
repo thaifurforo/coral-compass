@@ -20,20 +20,26 @@ custo de correção:
   local < CI do pull request < preview manual < merge em main < site publicado
 ```
 
-## Sensores por pull request
+## Ordem dos sensores
 
-O workflow [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) dispara em todo `pull_request`, em push para `main` e sob demanda.
-
-Gates, nesta ordem:
+Em [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), [`.github/workflows/gc.yml`](../.github/workflows/gc.yml) e na fase de sensores de [`.github/workflows/preview.yml`](../.github/workflows/preview.yml), a sequência é:
 
 1. `npm run lint` — ESLint e bloqueio de import fora da ordem das camadas
 2. `npm run typecheck` — TypeScript strict
-3. `npm test` — Vitest, validação do catálogo semente, testes da automação de release e a suíte e2e (Playwright no build de produção servido com `vite preview`)
+3. `npm test` — Vitest, validação do catálogo semente e testes da automação de release (sem e2e)
 4. `npm audit --audit-level=high`
-5. `npm run build` com `PAGES_BASE_PATH=/coral-compass/`
-6. `npm run check:dist` — `index.html`, `404.html`, `health.json`, `.nojekyll` e o catálogo
+5. `npm run build` — com `GITHUB_PAGES=true` e `PAGES_BASE_PATH` igual à base pública do artefato (`/coral-compass/` na produção; `/coral-compass/preview/` no checkout do pull request dentro de `preview.yml`)
+6. `npm run check:dist` — mesma base do passo anterior
+7. `npx playwright install --with-deps chromium`
+8. `npm run test:e2e` — Playwright no build servido com `vite preview`, com `CI=true`, `GITHUB_PAGES=true` e `PAGES_BASE_PATH=/coral-compass/` (sempre a base de produção, mesmo quando o build do pull request usa `/coral-compass/preview/`)
 
-No pull request, o `dist` fica disponível como artefato após o build do job. A suíte e2e, dentro de `npm test`, reconstrói o `dist` pelo `webServer` do Playwright; o passo dedicado após `check:dist` pode ser acrescentado no workflow quando conveniente. O Pages de produção não é atualizado pelo pull request. O QA do workflow automático usa esse build. A publicação em `/preview/` continua manual e fora do gate automático. O detalhe está em [workflow-automatico.md](workflow-automatico.md).
+O `webServer` do Playwright reconstrói o `dist` para o preview local com a base de produção. Nos workflows que repetem sensores, o passo 7 roda uma vez por checkout onde couber (`preview.yml` instala antes do primeiro e2e e reutiliza o Chromium no segundo). No checkout do pull request em `preview.yml`, depois do e2e o workflow gera de novo o `dist` com `/coral-compass/preview/` e roda `check:dist` nessa base antes de montar e publicar o preview.
+
+## Sensores por pull request
+
+O workflow [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) dispara em todo `pull_request`, em push para `main` e sob demanda. Segue a [ordem dos sensores](#ordem-dos-sensores) acima, com base `/coral-compass/`.
+
+No pull request, o `dist` fica disponível como artefato após os sensores do job. O Pages de produção não é atualizado pelo pull request. O QA do workflow automático usa esse build. A publicação em `/preview/` continua manual e fora do gate automático. O detalhe está em [workflow-automatico.md](workflow-automatico.md).
 
 O workflow [`.github/workflows/pr-gate.yml`](../.github/workflows/pr-gate.yml) valida o rastreio de todo pull request:
 
@@ -81,7 +87,7 @@ A pipe manual é o workflow [`.github/workflows/preview.yml`](../.github/workflo
 4. Informar o número do pull request.
 5. Rodar o workflow.
 
-O workflow lê a `main` e o head do pull request aberto, repete os sensores, gera a produção com base `/coral-compass/`, gera o preview com base `/coral-compass/preview/` e publica os dois no mesmo site.
+O workflow lê a `main` e o head do pull request aberto. Em cada checkout (`production-src` e `preview-src`), repete a [ordem dos sensores](#ordem-dos-sensores): produção com base `/coral-compass/`; pull request com build e `check:dist` em `/coral-compass/preview/` e e2e ainda com `PAGES_BASE_PATH=/coral-compass/`. Depois monta os dois `dist` e publica no mesmo site.
 
 O pull request precisa incluir o suporte a `PAGES_BASE_PATH`. Pull request antigo, sem essa base, não deve ir para o ambiente de teste.
 
@@ -89,7 +95,7 @@ O `localStorage` de produção e o de teste compartilham a origem `https://thaif
 
 ## Saúde contínua
 
-O workflow [`.github/workflows/gc.yml`](../.github/workflows/gc.yml) repete os sensores às segundas-feiras, 9h no horário de Brasília.
+O workflow [`.github/workflows/gc.yml`](../.github/workflows/gc.yml) repete a [ordem dos sensores](#ordem-dos-sensores) às segundas-feiras, 9h no horário de Brasília, com base `/coral-compass/`.
 
 ## O que esta stack não usa
 
