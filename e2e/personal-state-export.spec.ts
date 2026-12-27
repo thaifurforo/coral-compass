@@ -7,6 +7,7 @@ import {
   openPersonalState,
   PLAYER_STATE_STORAGE_KEY,
   resetPlayerState,
+  setTurnipQuantityFromSearch,
   turnipQuantityInput,
 } from './support.ts'
 
@@ -18,12 +19,10 @@ test.describe('estado pessoal no navegador', () => {
   })
 
   test('exportar, limpar e importar restaura o inventário na mesma sessão', async ({ page }) => {
+    await setTurnipQuantityFromSearch(page, '4')
     await gotoTab(page, 'inventario')
     await filterInventoryByName(page, 'nabo')
-    const quantity = turnipQuantityInput(page)
-    await quantity.fill('4')
-    await quantity.blur()
-    await expect(quantity).toHaveValue('4')
+    await expect(turnipQuantityInput(page)).toHaveValue('4')
 
     await openPersonalState(page)
 
@@ -49,7 +48,7 @@ test.describe('estado pessoal no navegador', () => {
 
     await gotoTab(page, 'inventario')
     await filterInventoryByName(page, 'nabo')
-    await expect(turnipQuantityInput(page)).toHaveValue('0')
+    await expect(turnipQuantityInput(page)).toHaveCount(0)
 
     await openPersonalState(page)
     await page.locator('#personal-import').setInputFiles({

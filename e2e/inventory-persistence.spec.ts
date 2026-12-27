@@ -5,6 +5,7 @@ import {
   openApp,
   PLAYER_STATE_STORAGE_KEY,
   resetPlayerState,
+  setTurnipQuantityFromSearch,
   turnipQuantityInput,
 } from './support.ts'
 
@@ -16,10 +17,10 @@ test.describe('inventário', () => {
   })
 
   test('quantidade persiste após recarregar a página', async ({ page }) => {
+    await setTurnipQuantityFromSearch(page, '7')
+    await gotoTab(page, 'inventario')
     await filterInventoryByName(page, 'nabo')
     const quantity = turnipQuantityInput(page)
-    await quantity.fill('7')
-    await quantity.blur()
     await expect(quantity).toHaveValue('7')
     await expect
       .poll(async () =>

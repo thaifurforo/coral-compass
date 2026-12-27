@@ -173,7 +173,19 @@ test('um trecho do nome em pt-BR confirmado também encontra o item', () => {
   expect(result.hits.map((hit) => hit.id)).toEqual(['turnip'])
 })
 
-test('com menos de duas letras a busca fica vazia e não lista o catálogo', () => {
+test('com consulta vazia a busca devolve o catálogo inteiro', () => {
+  const result = searchItems({
+    catalog: catalogFixture(),
+    query: '',
+    language: 'pt-BR',
+    personalState: emptyPersonalState(),
+  })
+
+  expect(result.status).toBe('results')
+  expect(result.hits.map((hit) => hit.id).sort()).toEqual(['cauliflower', 'shrimp', 'turnip'])
+})
+
+test('uma letra já filtra o catálogo', () => {
   const result = searchItems({
     catalog: catalogFixture(),
     query: 'T',
@@ -181,8 +193,31 @@ test('com menos de duas letras a busca fica vazia e não lista o catálogo', () 
     personalState: emptyPersonalState(),
   })
 
-  expect(result.status).toBe('idle')
-  expect(result.hits).toEqual([])
+  expect(result.status).toBe('results')
+  expect(result.hits.map((hit) => hit.id)).toEqual(['turnip'])
+})
+
+test('o hit da busca traz a quantidade gravada, inclusive zero fora do estoque', () => {
+  const personalState = emptyPersonalState()
+  personalState.inventory.turnip = 3
+
+  const result = searchItems({
+    catalog: catalogFixture(),
+    query: 'Turnip',
+    language: 'pt-BR',
+    personalState,
+  })
+
+  expect(result.hits[0]?.quantity).toBe(3)
+
+  const shrimpOnly = searchItems({
+    catalog: catalogFixture(),
+    query: 'Shrimp',
+    language: 'en',
+    personalState: emptyPersonalState(),
+  })
+
+  expect(shrimpOnly.hits[0]?.quantity).toBe(0)
 })
 
 test('busca sem resultado devolve lista vazia e nenhum outro item', () => {

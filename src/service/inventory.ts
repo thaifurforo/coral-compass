@@ -126,6 +126,10 @@ export function listInventory(
 ): InventoryListEntry[] {
   const normalized = normalizeName(query)
   const listed = catalog.items.flatMap((item) => {
+    const quantity = playerState.inventory[item.id] ?? 0
+    if (quantity <= 0) {
+      return []
+    }
     const term = termById(catalog, item.termId)
     if (!term) {
       return []
@@ -138,7 +142,7 @@ export function listInventory(
         itemId: item.id,
         displayName: displayForTerm(catalog, item.termId, language),
         icon: resolveGameIcon(item.termId, catalog.icons),
-        quantity: playerState.inventory[item.id] ?? 0,
+        quantity,
         nameEn: term.nameEn,
       },
     ]

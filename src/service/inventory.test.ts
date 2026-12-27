@@ -156,39 +156,39 @@ function emptyState(overrides: Partial<PlayerState> = {}): PlayerState {
   }
 }
 
-test('a busca do inventário lista o item com nome, ícone e quantidade zero quando ausente', () => {
-  const listed = listInventory(catalog, emptyState(), 'pt-BR', 'turnip')
+test('inventário sem estoque devolve lista vazia na busca por nome', () => {
+  expect(listInventory(catalog, emptyState(), 'pt-BR', 'turnip')).toEqual([])
+})
+
+test('inventário lista item com nome, ícone e quantidade quando há estoque', () => {
+  const listed = listInventory(catalog, emptyState({ inventory: { turnip: 2 } }), 'pt-BR', 'turnip')
 
   expect(listed.map((entry) => entry.itemId)).toEqual(['turnip'])
   expect(listed[0]?.displayName.text).toBe('Turnip')
-  expect(listed[0]?.quantity).toBe(0)
+  expect(listed[0]?.quantity).toBe(2)
   expect(listed[0]?.icon).toEqual({ status: 'informed', path: '/catalog/icons/turnip.png' })
 })
 
 test('a busca do inventário desempata nomes iguais em pt-BR com o nome em inglês', () => {
-  const listed = listInventory(catalog, emptyState(), 'pt-BR', 'Forno')
+  const withStock = emptyState({ inventory: { kiln: 1, 'oven-item': 1 } })
+  const listed = listInventory(catalog, withStock, 'pt-BR', 'Forno')
 
   expect(listed.map((entry) => entry.itemId).sort()).toEqual(['kiln', 'oven-item'])
   expect(listed.map((entry) => entry.displayName.text).sort()).toEqual(['Forno (Kiln)', 'Forno (Oven)'])
 })
 
-test('campo vazio no inventário continua listando o catálogo', () => {
-  expect(listInventory(catalog, emptyState(), 'pt-BR', '').map((entry) => entry.itemId)).toEqual([
-    'turnip',
-    'shrimp',
-    'kiln',
-    'oven-item',
-  ])
-  expect(listInventory(catalog, emptyState(), 'pt-BR', '   ').map((entry) => entry.itemId)).toEqual([
-    'turnip',
-    'shrimp',
-    'kiln',
-    'oven-item',
-  ])
+test('campo vazio no inventário lista só o estoque', () => {
+  expect(listInventory(catalog, emptyState(), 'pt-BR', '').map((entry) => entry.itemId)).toEqual([])
+  expect(listInventory(catalog, emptyState(), 'pt-BR', '   ').map((entry) => entry.itemId)).toEqual([])
+  expect(
+    listInventory(catalog, emptyState({ inventory: { turnip: 1, shrimp: 2 } }), 'pt-BR', '').map(
+      (entry) => entry.itemId,
+    ),
+  ).toEqual(['turnip', 'shrimp'])
 })
 
 test('filtra o inventário pelo nome em inglês a partir da primeira letra, sem diferenciar maiúsculas', () => {
-  const listed = listInventory(catalog, emptyState(), 'en', 'T')
+  const listed = listInventory(catalog, emptyState({ inventory: { turnip: 1 } }), 'en', 'T')
 
   expect(listed.map((entry) => entry.itemId)).toEqual(['turnip'])
 })
@@ -201,12 +201,9 @@ test('filtra o inventário pelo nome em pt-BR confirmado', () => {
     ),
   }
 
-  expect(listInventory(withPtBr, emptyState(), 'pt-BR', 'nab').map((entry) => entry.itemId)).toEqual([
-    'turnip',
-  ])
-  expect(listInventory(withPtBr, emptyState(), 'en', 'nabo').map((entry) => entry.itemId)).toEqual([
-    'turnip',
-  ])
+  const stocked = emptyState({ inventory: { turnip: 1 } })
+  expect(listInventory(withPtBr, stocked, 'pt-BR', 'nab').map((entry) => entry.itemId)).toEqual(['turnip'])
+  expect(listInventory(withPtBr, stocked, 'en', 'nabo').map((entry) => entry.itemId)).toEqual(['turnip'])
 })
 
 test('busca de inventário sem resultado devolve lista vazia e não inventa item', () => {
@@ -243,7 +240,7 @@ test('quantidade zero tira o item do estoque', () => {
     return
   }
   expect(result.state.inventory).toEqual({ shrimp: 1 })
-  expect(listInventory(catalog, result.state, 'pt-BR', 'turnip').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(0)
+  expect(listInventory(catalog, result.state, 'pt-BR', 'turnip')).toEqual([])
 })
 
 test('recusa quantidade que não seja inteiro maior ou igual a zero e mantém o estoque', () => {
