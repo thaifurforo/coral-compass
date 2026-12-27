@@ -80,6 +80,18 @@ jobs:
           GITHUB_PAGES: 'true'
           PAGES_BASE_PATH: /coral-compass/
 
+      - name: Instalar Chromium para e2e
+        working-directory: production-src
+        run: npx playwright install --with-deps chromium
+
+      - name: Testes e2e da produção
+        working-directory: production-src
+        run: npm run test:e2e
+        env:
+          CI: 'true'
+          GITHUB_PAGES: 'true'
+          PAGES_BASE_PATH: /coral-compass/
+
       - name: Sensores e build do pull request
         working-directory: preview-src
         run: |
@@ -93,6 +105,14 @@ jobs:
         env:
           GITHUB_PAGES: 'true'
           PAGES_BASE_PATH: /coral-compass/preview/
+
+      - name: Testes e2e do pull request
+        working-directory: preview-src
+        run: npm run test:e2e
+        env:
+          CI: 'true'
+          GITHUB_PAGES: 'true'
+          PAGES_BASE_PATH: /coral-compass/
 
       - name: Montar produção e preview
         run: |

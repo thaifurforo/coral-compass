@@ -31,7 +31,7 @@ jobs:
       - name: Type-check
         run: npm run typecheck
 
-      - name: Testes
+      - name: Testes unitários
         run: npm test
 
       - name: Auditoria de dependências
@@ -46,4 +46,14 @@ jobs:
       - name: Conferir artefato publicado
         run: npm run check:dist
         env:
+          PAGES_BASE_PATH: /coral-compass/
+
+      - name: Instalar Chromium para e2e
+        run: npx playwright install --with-deps chromium
+
+      - name: Testes e2e no navegador
+        run: npm run test:e2e
+        env:
+          CI: 'true'
+          GITHUB_PAGES: 'true'
           PAGES_BASE_PATH: /coral-compass/
