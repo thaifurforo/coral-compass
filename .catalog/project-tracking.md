@@ -36,6 +36,16 @@ O Project `Coral Compass` acompanha as issues do repositório. O campo `Linked p
 
 O `GITHUB_TOKEN` do gate de rastreio lê a issue e o milestone. Esse token não consulta o Project privado da usuária. O orquestrador confere se a issue está no Project `Coral Compass` antes de abrir a branch e de novo antes do merge. Não se cria token extra para essa checagem.
 
+A label `epico-fechado` marca issue de milestone fechado. A view **Épicos abertos** filtra `-label:epico-fechado`. A criação e o salvamento dessa view ficam com a usuária.
+
+O workflow [`epico-fechado.yml`](../.github/workflows/epico-fechado.yml) mantém a label:
+
+- milestone `closed`: aplica `epico-fechado` em todas as issues daquele milestone;
+- milestone `opened`: remove a label dessas issues;
+- issue `milestoned` ou `demilestoned`: aplica se o milestone de destino estiver fechado; remove se estiver aberto ou se a issue ficar sem milestone.
+
+O `GITHUB_TOKEN` desse workflow usa `issues: write` e `contents: read`. Não arquiva o item no fechamento do milestone.
+
 ### Milestones como épicos
 
 No Coral Compass, **cada milestone do GitHub é um épico**. O `harness.config.yaml` mapeia o nível `epic` da hierarquia para o milestone. Milestones não representam número de versão; a versão do aplicativo continua nas GitHub Releases.
@@ -98,6 +108,7 @@ O caminho suportado para publicar release é o workflow automático depois do me
 - Impacto: `release:patch`, `release:minor`, `release:major`
 - Rastreio: `user-story`, `task`, `tech-solution`, `prd`, `rf-01` a `rf-14`
 - Changelog: `bug`, `documentation`, `tests`, `infra`, `changelog`, `breaking-change`, `ignore-for-release`
+- Épico fechado: `epico-fechado` marca issue de milestone fechado. A view **Épicos abertos** filtra `-label:epico-fechado`.
 
 ## Fontes ativas
 
