@@ -18,14 +18,14 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 - Tracking: [.catalog/project-tracking.md](.catalog/project-tracking.md)
 - Workflow automático: [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md)
 - Issues: [thaifurforo/coral-compass](https://github.com/thaifurforo/coral-compass/issues)
-- Milestones: [MVP](https://github.com/thaifurforo/coral-compass/milestone/1) e [Ciclo atual](https://github.com/thaifurforo/coral-compass/milestone/2)
+- Épicos (milestones): [MVP](https://github.com/thaifurforo/coral-compass/milestone/1), [Consulta e progresso](https://github.com/thaifurforo/coral-compass/milestone/2), [Melhorias de Documentação](https://github.com/thaifurforo/coral-compass/milestone/3) e [Ajustes e fixes](https://github.com/thaifurforo/coral-compass/milestone/4) — ver [.catalog/project-tracking.md](.catalog/project-tracking.md)
 - Quadro: [Coral Compass](https://github.com/users/thaifurforo/projects/4)
 - Configuração do harness: [harness.config.yaml](harness.config.yaml)
 - Skills do harness e demais skills do projeto: pasta local `.agents/skills`, fora do repositório
 
 A revisão da arquitetura para o ícone do jogo, a interface e as tasks foram aprovadas. A etapa atual do harness é `harness-implementation`. Cada task de implementação usa branch e pull request próprios. A primeira leva aprovada é T-01 e T-02. A US-07 amplia o MVP com itens de consulta e crafting, receitas do menu Criação, processamento em máquina, máquinas possuídas e nível de Domínio.
 
-Toda issue nova nasce no Project `Coral Compass` e com um milestone. Cada pull request fecha uma issue, usa branch `{tipo}/{numero}-{slug}` e, quando aponta para `main`, leva exatamente uma label `release:*` coerente com o prefixo. O pull request não entra no Project e não recebe milestone. O merge em `main` publica o GitHub Pages de produção e a GitHub Release. A primeira versão formal é a estável `1.0.0`. O ambiente de teste fica em `https://thaifurforo.github.io/coral-compass/preview/` e publica à mão o pull request escolhido. O pipeline está em [.catalog/cicd.md](.catalog/cicd.md).
+Toda issue nova nasce no Project `Coral Compass` e com um épico (milestone) listado em [.catalog/project-tracking.md](.catalog/project-tracking.md). Cada pull request fecha uma issue, usa branch `{tipo}/{numero}-{slug}` e, quando aponta para `main`, leva exatamente uma label `release:*` coerente com o prefixo. O pull request não entra no Project e não recebe milestone. O merge em `main` publica o GitHub Pages de produção e a GitHub Release. A primeira versão formal é a estável `1.0.0`. O ambiente de teste fica em `https://thaifurforo.github.io/coral-compass/preview/` e publica à mão o pull request escolhido. O pipeline está em [.catalog/cicd.md](.catalog/cicd.md).
 
 O workflow automático de implementação está em [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md). A usuária escolhe as features, revisa requisitos e critérios, e dá ok antes do ciclo. Pergunta e conflito sobem antes do workflow começar. Implementação usa Composer. Review, testes e QA usam Grok, em sessões separadas. Depois dos gates, o agente mescla. A proteção de `main` continua só com os checks de CI e de rastreio.
 

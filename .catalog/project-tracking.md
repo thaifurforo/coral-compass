@@ -16,7 +16,7 @@ O tracking permanente do projeto fica no GitHub:
 
 - **GitHub Issues:** fonte de verdade para user stories e tasks técnicas.
 - **GitHub Project v2:** quadro operacional do Coral Compass.
-- **GitHub Milestones:** agrupamento temático de roadmap, sem número de versão.
+- **GitHub Milestones:** épicos do roadmap, sem número de versão.
 - **GitHub Releases:** histórico versionado e changelog do aplicativo.
 
 ## Estrutura
@@ -26,7 +26,7 @@ O tracking permanente do projeto fica no GitHub:
 - Cada user story usa uma issue `US-XX`.
 - Cada task técnica usa uma issue `T-XX`.
 - Entrega fora do breakdown do MVP também usa issue própria, como a release `1.0.0`.
-- Toda issue nova nasce no Project `Coral Compass` e com um milestone temático.
+- Toda issue nova nasce no Project `Coral Compass` e com um épico (milestone) listado abaixo.
 - O pull request fecha a issue da entrega com `Closes`, `Fixes` ou `Resolves`.
 - O pull request não entra no Project e não recebe milestone.
 
@@ -36,15 +36,29 @@ O Project `Coral Compass` acompanha as issues do repositório. O campo `Linked p
 
 O `GITHUB_TOKEN` do gate de rastreio lê a issue e o milestone. Esse token não consulta o Project privado da usuária. O orquestrador confere se a issue está no Project `Coral Compass` antes de abrir a branch e de novo antes do merge. Não se cria token extra para essa checagem.
 
-### Milestones de roadmap
+### Milestones como épicos
 
-- [MVP](https://github.com/thaifurforo/coral-compass/milestone/1)
-- [Ciclo atual](https://github.com/thaifurforo/coral-compass/milestone/2)
+No Coral Compass, **cada milestone do GitHub é um épico**. O `harness.config.yaml` mapeia o nível `epic` da hierarquia para o milestone. Milestones não representam número de versão; a versão do aplicativo continua nas GitHub Releases.
 
-A milestone organiza o recorte de produto. Ela não representa número de versão.
+**Épicos de produto** agrupam entregas de capacidade visível ao jogador ou infraestrutura que prepara o ciclo de produto vigente:
 
-- **MVP:** catálogo, busca, receitas, calendário e estado pessoal.
-- **Ciclo atual:** workflow automático, suíte e2e, correção da ordem do e2e no CI e as features de produto já aprovadas deste ciclo.
+| Épico | Milestone |
+| --- | --- |
+| MVP concluído e entregas de release ligadas ao primeiro pacote | [MVP](https://github.com/thaifurforo/coral-compass/milestone/1) |
+| Consulta ao catálogo e progresso do jogador aprovados neste ciclo, mais a suíte e2e que prepara o ciclo | [Consulta e progresso](https://github.com/thaifurforo/coral-compass/milestone/2) |
+
+**Épicos perpétuos** recebem trabalho que não é feature de produto do ciclo atual: documentação, tracking, convenções, correções, CI e chores técnicos. Eles permanecem abertos. Crie outro épico perpétuo só quando uma issue aberta não couber em `Melhorias de Documentação`, `Ajustes e fixes`, `Consulta e progresso` nem `MVP`.
+
+| Épico perpétuo | Milestone |
+| --- | --- |
+| Documentação do repositório, tracking e melhorias de texto | [Melhorias de Documentação](https://github.com/thaifurforo/coral-compass/milestone/3) |
+| Correções de defeito, ajustes de CI, hotfixes e fixes | [Ajustes e fixes](https://github.com/thaifurforo/coral-compass/milestone/4) |
+
+**Como escolher o épico ao criar a issue**
+
+- Feature de produto ou suíte e2e que prepara o ciclo → `Consulta e progresso` (ou `MVP` enquanto o trabalho ainda pertencer ao pacote inicial).
+- Documentação, convenções, tracking e texto → `Melhorias de Documentação`.
+- Fix, hotfix, CI e chore técnico sem entrega de produto → `Ajustes e fixes`.
 
 O gate [`Validar rastreio do pull request`](../.github/workflows/pr-gate.yml) recusa pull request cuja issue fechada esteja sem milestone.
 
@@ -85,5 +99,5 @@ O caminho suportado para publicar release é o workflow automático depois do me
 ## Fontes ativas
 
 - Progresso: GitHub Issues + Project v2.
-- Roadmap: GitHub Milestones temáticas.
+- Roadmap: GitHub Milestones (épicos).
 - Changelog versionado: GitHub Releases.

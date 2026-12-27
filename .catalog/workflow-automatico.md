@@ -141,7 +141,7 @@ E2e não substitui teste unitário de Service, não lê save do jogo, não usa o
 
 ## GitHub Flow, issue, labels e release
 
-Cada issue nova nasce no Project `Coral Compass` e com um milestone temático.
+Cada issue nova nasce no Project `Coral Compass` e com um épico (milestone) listado em [project-tracking.md](project-tracking.md).
 
 Cada pull request:
 

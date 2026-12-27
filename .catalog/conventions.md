@@ -8,7 +8,7 @@
 
 ## Issues
 
-Toda issue nova nasce no Project [Coral Compass](https://github.com/users/thaifurforo/projects/4) e com um milestone temático listado em [project-tracking.md](project-tracking.md).
+Toda issue nova nasce no Project [Coral Compass](https://github.com/users/thaifurforo/projects/4) e com um épico (milestone) listado em [project-tracking.md](project-tracking.md).
 
 O pull request fecha a issue. O pull request não entra no Project e não recebe milestone.
 
