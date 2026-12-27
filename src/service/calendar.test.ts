@@ -1,7 +1,14 @@
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
+import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import type { CatalogDocument } from '../types/catalog.ts'
 import type { PlayerState } from '../types/player-state.ts'
-import { applyCalendar, validateCalendarInput } from './calendar.ts'
+import { applyCalendar, catalogTownRanks, validateCalendarInput } from './calendar.ts'
+import { loadCatalog } from './catalog-load.ts'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const catalogRoot = join(here, '..', '..', 'catalog')
 
 const catalog: CatalogDocument = {
   manifest: { catalogVersion: 'seed-0.1.1', generatedAt: '2026-12-26' },
@@ -105,4 +112,15 @@ test('estação, rank e desbloqueios válidos são aceitos', () => {
   expect(result.calendar.season).toBe('spring')
   expect(result.calendar.greenhouseUnlocked).toBe(true)
   expect(result.calendar.oceanFarmUnlocked).toBe(true)
+})
+
+test('o catálogo publicado oferece Town Rank de F a B', async () => {
+  const loaded = await loadCatalog(createFileCatalogReader(catalogRoot))
+
+  expect(loaded.ok).toBe(true)
+  if (!loaded.ok) {
+    return
+  }
+
+  expect(catalogTownRanks(loaded.catalog)).toEqual(['F', 'E', 'D', 'C', 'B'])
 })
