@@ -37,6 +37,48 @@ test('os fatos do semente apontam para coralisland.wiki', () => {
   }
 })
 
+test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto do jogo', () => {
+  const catalog = loadCatalog(catalogPath)
+  const items = new Set(catalog.items.map((item) => item.id))
+  const terms = new Map(catalog.terms.map((term) => [term.id, term]))
+  const sources = new Map(catalog.sources.map((source) => [source.id, source]))
+  const required = [
+    'bronze-ore',
+    'coal',
+    'scrap',
+    'trash',
+    'hardwood',
+    'hay',
+    'glass',
+    'battery',
+    'furnace',
+    'kiln',
+    'dehydrator',
+    'sprinkler-i',
+    'bee-house',
+    'aging-barrel',
+  ]
+
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.4.0')
+  assert.equal(catalog.items.length, 1086)
+  for (const id of required) {
+    assert.equal(items.has(id), true, id)
+    const term = terms.get(id)
+    assert.equal(Boolean(term), true, id)
+    assert.equal(term.ptBrStatus === 'confirmed' || term.ptBrStatus === 'game-shows-english', true, id)
+    assert.equal(sources.get(term.sourceId)?.kind, 'game-text', id)
+  }
+
+  assert.equal(terms.get('bronze-ore')?.namePtBr, 'Minério de bronze')
+  assert.equal(terms.get('furnace')?.namePtBr, 'Fornalha')
+  assert.equal(terms.get('dehydrator')?.namePtBr, 'Desidratador')
+  assert.equal(terms.get('sprinkler-i')?.namePtBr, 'Aspersor I')
+  assert.equal(terms.get('kiln')?.namePtBr, 'Forno')
+  assert.equal(terms.get('oven')?.namePtBr, 'Forno')
+  assert.equal(terms.get('farming')?.namePtBr, 'Agricultura')
+  assert.equal(catalog.items.length < 2000, true)
+})
+
 test('o semente confirma Turnip, utensílios e Fish soup pelo texto do jogo', () => {
   const catalog = loadCatalog(catalogPath)
   const sources = new Map(catalog.sources.map((source) => [source.id, source]))

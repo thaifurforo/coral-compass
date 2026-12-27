@@ -107,7 +107,7 @@ test('quota estourada ao gravar o idioma devolve erro e o catálogo permanece co
   if (!result.ok) {
     return
   }
-  expect(result.catalogVersion).toBe('mvp-0.3.0')
+  expect(result.catalogVersion).toBe('mvp-0.4.0')
 })
 
 test('em pt-BR, nome confirmado resolve para o texto do jogo', () => {

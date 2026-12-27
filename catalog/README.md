@@ -1,14 +1,20 @@
 # Catálogo do MVP
 
-Versão: `mvp-0.3.0`
+Versão: `mvp-0.4.0`
 
-A ingestão leu `coralisland.wiki` em 2026-12-26, no Chrome real desta sessão. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. O ícone publicado é o arquivo do jogo servido por essa wiki, gravado em `catalog/icons/`. Item, receita ou termo sem arquivo local fica com `iconStatus` `missing`.
+A ingestão leu `coralisland.wiki` em 2026-12-26. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. O ícone publicado é o arquivo do jogo servido por essa wiki, gravado em `catalog/icons/`. Item, receita ou termo sem arquivo local fica com `iconStatus` `missing`.
 
 Os nomes em pt-BR foram lidos no `Game.locres` da instalação local do jogo, nas pastas `en` e `pt-BR`. O cruzamento usa o inglês do catálogo e prefere `DT_InventoryItems` para item, receita, utensílio e máquina, e `SculptureQuality` para qualidade. Capitalização diferente da wiki casa com o texto do jogo. Quando a chave automática não era única, o nome publicado é o texto do jogo conferido na revisão. O dump da localização não entra no repositório.
 
+## Critério de cobertura
+
+Entram itens de consulta e crafting: recurso, minério, barra, kelp, espólio de consulta, máquina, produto de máquina e o que as receitas do menu Criação ou do processamento pedem. Artefato, fóssil, gema, peixe, inseto e criatura oceânica do museu publicados em `mvp-0.3.0` permanecem. Roupa, móvel, recado e cosmético ficam de fora, salvo quando uma receita publicada os pedir. Os produtos de decoração e armazenamento do menu Criação entram porque são produto dessa receita.
+
+O recorte não publica os cerca de 4,7 mil nomes do inventário do jogo.
+
 ## Validação na wiki
 
-Os fatos do semente continuam no catálogo ampliado:
+Os fatos do semente continuam no catálogo:
 
 - Turnip: preços 40 / 46 / 52 / 60 / 80, crescimento de 4 dias, primavera, Town Rank F
 - Cauliflower: crescimento de 10 dias, primavera, Town Rank F
@@ -16,53 +22,47 @@ Os fatos do semente continuam no catálogo ampliado:
 - Fish soup: Sake, Any fish, Any vegetable, utensílio Pot, rendimento 2
 - Utensílios da página Cooking: Seasoning Set, Chef Knife, Ceramic Bowl, Grill, Blender, Pot, Skillet, Oven e Frying Pan
 - Spring Sesajen: Turnip, Carrot, Daisy, Wasabi e Morel
+- Bronze ore: preço base 5 na página do item
 
 Nenhum desses fatos divergiu de `coralisland.wiki` nesta leitura.
 
 ## O que entrou
 
-O catálogo publicado tem 886 itens, todos com pelo menos um dado de cobertura: preço de venda, uso em receita de cozinha, uso artesanal, doação de museu, oferta de templo ou plantio.
+O catálogo publicado tem 1086 itens.
 
-- 9 utensílios de partida, sem Iron Skewer
-- 89 culturas com plantio: 55 de terra, 12 plantas frutíferas, 7 árvores frutíferas e 15 culturas oceânicas
-- Plantas frutíferas: Avocado, Banana, Lychee, Plum, Rambutan, Snake fruit, Dragonfruit, Jackfruit, Papaya, Cocoa bean, Lemon e Pear
-- Árvores frutíferas: Durian, Orange, Mango, Peach, Apple, Olive e Almond
-- Culturas oceânicas: Bluebell blossom, Bluecole, Goldglow, Helixpur blossom, Labu, Marinethorn blossom, Marinip, Petalia, Pink coralcap, Red reefbud, Sea spud, Soka, Spring sealeaf, Sproutfruit e Twinshade sealeaf
-- 340 itens doáveis no museu, lidos nas listas de Artifact, Fossil, Gem, Fish, Insect e Ocean Critters
-- 106 receitas de cozinha da página Cooking, com utensílio e rendimento informado
-- 19 grupos de ingrediente usados pelas receitas de cozinha, com 310 membros publicados
-- 228 usos artesanais das seções Aging barrel, Bee house, Cheese press, Keg, Loom, Mason jar, Mayonnaise machine, Oil press e Tap
-- 28 ofertas do Lake Temple, inclusive Master Slime, King Tan, Pandazen e Lady Lavanna, com 126 requisitos de item específico
-- 1011 ícones informados com arquivo local
-- Qualidades Basic, Bronze, Silver, Gold e Osmium, estações e Town Rank já usados pelas telas
+- 886 itens já publicados em `mvp-0.3.0`
+- recursos, minérios, barras, kelps e espólios que faltavam, inclusive Bronze ore, Coal, Scrap, Trash, Hardwood, Hay, Glass e Battery
+- máquinas como item de inventário: as 9 artesanais já nomeadas, mais Dehydrator, Furnace, Kiln, Extractor, Recycling machine, Compost bin, Slime of replication, Slime of transmutation, Solar panel, Mushroom log, Seed maker e Yogurt machine
+- produtos e ingredientes da lista Crafting de `coralisland.wiki`, inclusive cerca, baú, aspersor, fertilizante e armadilha
+- produtos do Dehydrator lidos na Fandom, porque a página Artisan product e a página Dehydrator de `coralisland.wiki` não listam esses produtos
+- insumos do Dehydrator que ainda não estavam no catálogo, como Bay scallop, Arame e Sea grapes
+- 8 termos de Domínio: Farming, Ranching, Foraging, Mining, Diving, Catching, Fishing e Combat
+- preço de venda só quando a página do item em `coralisland.wiki` informa o valor
 
 O semente permanece: Turnip, Cauliflower, Shrimp, Sake, Fish soup e os 9 utensílios. No texto do jogo, esses nomes em pt-BR são Nabo, Couve-flor, Camarão, Saquê, Sopa de peixe, Conjunto de Temperos, Faca de Chef, Tigela de Cerâmica, Grelha, Liquidificador, Panela, Frigideira de ferro, Forno e Frigideira.
 
+Chaves especiais do jogo: Sprinkler I e Sprinkler II usam `SprinklerI` e `SprinklerII`. Dehydrator não tem `_name` em `DT_InventoryItems`; o texto Desidratador veio de outro namespace, inclusive `CookingUtensils`. Hydro I, Hydro III e Vortexanator I, II e III também casaram pelo inglês do inventário.
+
 ## O que ficou de fora
 
-- Nome em pt-BR sem tradução no `Game.locres`. 1007 termos estão `confirmed`. 69 termos estão `game-shows-english`, porque a chave em inglês existe e a chave pt-BR falta; o jogo volta ao inglês, como em Banana e Wasabi. Nenhum termo publicado permanece `unconfirmed`. Ocean Scavengables usa o texto do jogo Espólios do Oceano. A receita Sauteed chard usa Acelga Refogada; o prato no inventário usa Acelga salteada. Seaweed usa Alga marinha no item base.
-- Iron Skewer. A página Cooking de `coralisland.wiki` lista só os 9 utensílios de partida.
-- 105 receitas de crafting da lista Crafting. A lista informa ingredientes, mas não informa o rendimento. Sem rendimento, a receita não foi publicada.
-- Produtos do Dehydrator. A página Artisan lida nesta ingestão não trouxe a seção de produtos dessa máquina.
-- Produtos da Yogurt machine. A página Artisan lida nesta ingestão não trouxe essa seção.
-- 13 requisitos genéricos de oferta, como Any mayonnaise, Any pickle, Any wine, Any Artifact e Any Dino Print. O contrato atual de `offeringRequirements` só guarda `item_id`. Publicar o grupo exigiria campo novo.
-- 3 requisitos de Master Slime sem quantidade na fonte: Plop backpack, Hoarder ring e Sturdy computer.
-- Membros de Any edible ingredient. A página do grupo em `coralisland.wiki` não lista membros. Stone soup continua no catálogo com esse grupo.
-- 18 ícones sem arquivo próprio na wiki: Pickled bluecole, Pickled labu, Pickled marinip, Pickled pink coralcap, Pickled pumpkin, Pickled red reefbud, Pickled spring sealeaf, Pickled sweet potato, Pickled twinshade sealeaf, Pickled wasabi, Maple tree, Oak tree, Pine tree, Poplar tree, Mahogany tree, Large buffalo milk, Large century ostrich egg e Large ostrich mayonnaise. Esses termos estão publicados com `iconStatus` `missing`. Arquivos de semente de árvore não foram usados como ícone da árvore.
-- Preço de venda ausente na fonte. 455 itens entram por outro dado de cobertura e ficam sem preço publicado. A ficha deve mostrar o dado como não informado, sem inventar valor.
+- Nome em pt-BR sem tradução no `Game.locres`. Os termos publicados desta versão estão `confirmed` ou `game-shows-english`. Nenhum termo publicado permanece `unconfirmed`.
+- Receitas do menu Criação e receitas de processamento. Esta versão publica os itens; as receitas entram nas tasks seguintes.
+- Produtos da Yogurt machine além de Goat yogurt. A wiki preferida marca a máquina como removida; o item da máquina entra no catálogo.
+- Roupa, móvel, recado e cosmético que nenhuma receita publicada pede.
+- Os demais nomes de `DT_InventoryItems` fora do recorte de consulta e crafting.
+- Ícone sem arquivo próprio na wiki. Continuam `missing` os 18 ícones já ausentes em `mvp-0.3.0`, mais os produtos secos e chips do Dehydrator, Black sea urchin, Goat yogurt, Decoy, Glue trap, Shock trap, Slime trap e Spring trap. A Fandom reaproveita `Seafood_jerky.png` em vários produtos secos; esse arquivo não foi usado.
+- Preço de venda ausente na fonte. Item sem preço na página da wiki fica sem preço publicado.
 - Crop Price e Fish Price. O preço publicado é o preço base da wiki, sem o bônus de habilidade.
-- A marcação de museu, templo e preferência continua na interface já publicada; este catálogo só acrescenta os itens, as ofertas e os fatos.
-
-Item sem nenhum dado de cobertura não foi publicado.
 
 ## Divergências
 
 - A tabela de preço do item chama a primeira qualidade de Base. A página Produce Quality, o PRD e o domínio usam Basic. O catálogo guarda o id `basic` e registra o rótulo Base da ficha.
 - A página Cooking da Fandom inclui Iron Skewer. `coralisland.wiki` e a lista de partida do PRD têm 9 utensílios. A validação manteve os 9.
-- A página Lake Temple de `coralisland.wiki` não lista altar de Guardian. As ofertas de Master Slime, King Tan, Pandazen e Lady Lavanna foram lidas nas páginas desses personagens. A Fandom descreve as mesmas quatro ofertas no Lake Temple.
-- A oferta Fruit Plant lista 8 itens possíveis e a coluna No of items diz 5. O catálogo guarda os 8 itens da lista.
-- A página Fruit plant rotula Cocoa e Snakefruit. A tabela de culturas, a receita e a oferta usam Cocoa bean e Snake fruit. O catálogo guarda Cocoa bean e Snake fruit.
-- Listas do museu reaproveitaram o ícone de outro artefato em Chipped helmet e Ruby hairpin. O catálogo usa o arquivo próprio de cada item, não o ícone reaproveitado da lista.
+- Kiln e Oven aparecem os dois como Forno no texto do jogo. O catálogo guarda o texto do jogo e registra a colisão; a busca precisa desempatar.
+- A Fandom chama o produto do Dehydrator de Sea mushroom de Dried sea mushroom. O inventário do jogo mostra Sea mushroom chips. O catálogo publica Sea mushroom chips.
+- A Fandom lista Green lipped mussel. O catálogo já tinha Green lip mussel e manteve esse nome.
+- A página Crafting de `coralisland.wiki` omite Aging barrel na primeira tabela de máquinas artesanais. A página Artisan product lista Aging barrel; o item entra no catálogo.
+- A página Dehydrator de `coralisland.wiki` é esboço e não lista produtos. A conferência na Fandom lista 42 produtos, inclusive Hay a partir de Fiber.
 
 ## Como validar
 
@@ -70,4 +70,4 @@ Item sem nenhum dado de cobertura não foi publicado.
 node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs
 ```
 
-A ingestão do conjunto ampliado fica em `scripts/ingest-mvp-catalog.mjs`, fora da interface. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `scripts/apply-game-ptbr.mjs` aplica os nomes ao catálogo publicado. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.
+A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-crafting.mjs`, fora da interface. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `scripts/apply-game-ptbr.mjs` aplica os nomes ao catálogo publicado. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.
