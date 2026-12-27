@@ -170,6 +170,9 @@ function usesFor(
     const utensil = recipe.utensilId
       ? catalog.utensils.find((entry) => entry.id === recipe.utensilId)
       : undefined
+    const machine = recipe.machineId
+      ? catalog.machines.find((entry) => entry.id === recipe.machineId)
+      : undefined
 
     uses.push({
       recipeId: recipe.id,
@@ -181,6 +184,8 @@ function usesFor(
       groupIcon: group ? iconForTerm(catalog, group.termId) : null,
       utensilName: utensil ? displayForTerm(catalog, utensil.termId, language) : null,
       utensilIcon: utensil ? iconForTerm(catalog, utensil.termId) : null,
+      machineName: machine ? displayForTerm(catalog, machine.termId, language) : null,
+      machineIcon: machine ? iconForTerm(catalog, machine.termId) : null,
     })
   }
 

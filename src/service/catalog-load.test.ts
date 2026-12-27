@@ -25,6 +25,15 @@ test('a carga do semente devolve itens e os 9 utensílios do catálogo', async (
   expect(loaded.catalog.machines.map((machine) => machine.id)).toEqual(
     expect.arrayContaining(['furnace', 'mason-jar', 'dehydrator', 'bee-house']),
   )
+  const beeHouse = loaded.catalog.recipes.find((recipe) => recipe.id === 'recipe-bee-house')
+  expect(beeHouse?.kind).toBe('crafting')
+  expect(beeHouse?.unlockKind).toBe('mastery')
+  expect(beeHouse?.unlockMasteryId).toBe('catching')
+  expect(beeHouse?.unlockLevel).toBe(3)
+  const bronzeBar = loaded.catalog.recipes.find((recipe) => recipe.id === 'recipe-bronze-bar-furnace-bronze-ore')
+  expect(bronzeBar?.kind).toBe('processing')
+  expect(bronzeBar?.machineId).toBe('furnace')
+  expect(bronzeBar?.processingTime).toBe('1h')
   expect(loaded.catalog.masteries.map((mastery) => mastery.id)).toEqual([
     'farming',
     'ranching',

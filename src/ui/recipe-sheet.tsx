@@ -44,7 +44,12 @@ export function RecipeSheetScreen({
   }
 
   const recipe = result.recipe
-  const kindLabel = recipe.kind === 'crafting' ? text.craftingKind : text.cookingKind
+  const kindLabel =
+    recipe.kind === 'crafting'
+      ? text.craftingKind
+      : recipe.kind === 'processing'
+        ? text.processingKind
+        : text.cookingKind
 
   return (
     <section className="recipe-sheet">
@@ -101,6 +106,43 @@ export function RecipeSheetScreen({
               <span className="alert">{text.ptBrUnconfirmed}</span>
             ) : null}
           </p>
+        </>
+      ) : null}
+      {recipe.machineName ? (
+        <>
+          <h2>{text.machineTitle}</h2>
+          <p className="ingredient-row">
+            {recipe.machineIcon ? (
+              <CatalogIcon
+                icon={recipe.machineIcon}
+                name={recipe.machineName.text}
+                language={language}
+              />
+            ) : null}
+            <span>{recipe.machineName.text}</span>
+            {language === 'pt-BR' && !recipe.machineName.ptBrConfirmed ? (
+              <span className="alert">{text.ptBrUnconfirmed}</span>
+            ) : null}
+          </p>
+        </>
+      ) : null}
+      {recipe.kind === 'processing' ? (
+        <>
+          <h2>{text.processingTimeTitle}</h2>
+          <p className="body-text">
+            {recipe.processingTimeStatus === 'informed' && recipe.processingTime
+              ? recipe.processingTime
+              : text.missingFact}
+          </p>
+        </>
+      ) : null}
+      {recipe.unlockName ? (
+        <>
+          <h2>{text.unlockTitle}</h2>
+          <p className="body-text">{recipe.unlockName.text}</p>
+          {language === 'pt-BR' && !recipe.unlockName.ptBrConfirmed ? (
+            <p className="alert">{text.ptBrUnconfirmed}</p>
+          ) : null}
         </>
       ) : null}
       <p className="support">{text.recipeIconHint}</p>

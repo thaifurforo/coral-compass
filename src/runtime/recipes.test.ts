@@ -4,7 +4,7 @@ import { expect, test } from 'vitest'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
 import { rememberAppSession } from './app-session.ts'
-import { setInventoryQuantity, setUtensilOwned } from './inventory.ts'
+import { setInventoryQuantity, setMachineOwned, setMasteryLevel, setUtensilOwned } from './inventory.ts'
 import { getRecipe, listRecipeReadiness, searchRecipes } from './recipes.ts'
 import { startApp } from './start-app.ts'
 
@@ -164,6 +164,88 @@ test('mudar o inventário muda a classificação da receita no semente', async (
   const almostSoup = almost.almost.find((entry) => entry.id === 'recipe-fish-soup')
   expect(almostSoup).toBeDefined()
   expect(almostSoup?.missing.map((entry) => entry.displayName.text)).toEqual(['Pot'])
+})
+
+test('a ficha do semente mostra Bee house com Captura 3', async () => {
+  await startSeed()
+
+  const sheet = getRecipe({ recipeId: 'recipe-bee-house', language: 'pt-BR' })
+  expect(sheet.ok).toBe(true)
+  if (!sheet.ok) {
+    return
+  }
+
+  expect(sheet.recipe.kind).toBe('crafting')
+  expect(sheet.recipe.unlock?.displayName.text).toBe('Captura 3')
+  expect(sheet.recipe.utensil).toBeNull()
+})
+
+test('a ficha do semente mostra Bronze bar com Fornalha e 1h', async () => {
+  await startSeed()
+
+  const sheet = getRecipe({ recipeId: 'recipe-bronze-bar-furnace-bronze-ore', language: 'pt-BR' })
+  expect(sheet.ok).toBe(true)
+  if (!sheet.ok) {
+    return
+  }
+
+  expect(sheet.recipe.kind).toBe('processing')
+  expect(sheet.recipe.machine?.displayName.text).toBe('Fornalha')
+  expect(sheet.recipe.processingTime).toBe('1h')
+  expect(sheet.recipe.ingredients.map((entry) => entry.quantity)).toEqual([5, 1])
+})
+
+test('Bee house e Bronze bar classificam com Domínio e máquina no semente', async () => {
+  const { started, storage } = await startSeed()
+  if (!started.ok) {
+    return
+  }
+
+  let current = started
+  for (const [itemId, quantity] of [
+    ['wood', 50],
+    ['bronze-ore', 20],
+    ['coal', 1],
+  ] as const) {
+    const written = setInventoryQuantity({ itemId, quantity }, { started: current, personalStorage: storage })
+    expect(written.ok).toBe(true)
+    if (!written.ok) {
+      return
+    }
+    current = written.started
+  }
+
+  rememberAppSession({
+    catalog: current.catalog,
+    language: current.language,
+    personalState: current.personalState,
+  })
+  const blockedUnlock = listRecipeReadiness({ language: 'en' })
+  expect(blockedUnlock.ready.map((entry) => entry.id)).not.toContain('recipe-bee-house')
+  expect(blockedUnlock.almost.map((entry) => entry.id)).toContain('recipe-bee-house')
+  expect(blockedUnlock.almost.map((entry) => entry.id)).toContain('recipe-bronze-bar-furnace-bronze-ore')
+
+  const catching = setMasteryLevel({ masteryId: 'catching', level: 3 }, { started: current, personalStorage: storage })
+  expect(catching.ok).toBe(true)
+  if (!catching.ok) {
+    return
+  }
+  current = catching.started
+
+  const furnace = setMachineOwned({ machineId: 'furnace', owned: true }, { started: current, personalStorage: storage })
+  expect(furnace.ok).toBe(true)
+  if (!furnace.ok) {
+    return
+  }
+
+  rememberAppSession({
+    catalog: furnace.started.catalog,
+    language: furnace.started.language,
+    personalState: furnace.started.personalState,
+  })
+  const ready = listRecipeReadiness({ language: 'en' })
+  expect(ready.ready.map((entry) => entry.id)).toContain('recipe-bee-house')
+  expect(ready.ready.map((entry) => entry.id)).toContain('recipe-bronze-bar-furnace-bronze-ore')
 })
 
 test('sem catálogo carregado a busca de receita não inventa resultado', async () => {

@@ -51,6 +51,9 @@ const terms: GameTerm[] = [
     sourceId: 'game-text-fixture',
   }),
   term('recipe-craft', 'recipe', 'Wood plank'),
+  term('recipe-mastery-craft', 'recipe', 'Bee house'),
+  term('recipe-lab-craft', 'recipe', 'Auto fertilizer'),
+  term('recipe-bronze-bar', 'recipe', 'Bronze bar'),
   term('recipe-alt', 'recipe', 'Seafood plate'),
   term('recipe-qty', 'recipe', 'Hearty soup'),
   term('recipe-blocked', 'recipe', 'Banquet'),
@@ -68,6 +71,11 @@ const terms: GameTerm[] = [
   term('any-fish', 'ingredient-group', 'Any fish'),
   term('any-vegetable', 'ingredient-group', 'Any vegetable'),
   term('pot', 'utensil', 'Pot'),
+  term('furnace', 'machine', 'Furnace'),
+  term('catching', 'mastery', 'Catching'),
+  term('bronze-ore', 'item', 'Bronze ore'),
+  term('coal', 'item', 'Coal'),
+  term('bronze-bar', 'item', 'Bronze bar'),
 ]
 
 const items: CatalogItem[] = [
@@ -82,6 +90,9 @@ const items: CatalogItem[] = [
   item('egg'),
   item('milk'),
   item('butter'),
+  item('bronze-ore'),
+  item('coal'),
+  item('bronze-bar'),
 ]
 
 const utensils: CatalogUtensil[] = [{ id: 'pot', termId: 'pot' }]
@@ -109,6 +120,41 @@ const recipes: CatalogRecipe[] = [
     kind: 'crafting',
     utensilId: null,
     outputItemId: 'wood',
+    outputQuantity: 1,
+    unlockKind: 'initially',
+    unlockText: 'Started with',
+  },
+  {
+    id: 'recipe-mastery-craft',
+    termId: 'recipe-mastery-craft',
+    kind: 'crafting',
+    utensilId: null,
+    outputItemId: 'wood',
+    outputQuantity: 1,
+    unlockKind: 'mastery',
+    unlockMasteryId: 'catching',
+    unlockLevel: 3,
+    unlockText: 'Catching level 3',
+  },
+  {
+    id: 'recipe-lab-craft',
+    termId: 'recipe-lab-craft',
+    kind: 'crafting',
+    utensilId: null,
+    outputItemId: 'wood',
+    outputQuantity: 1,
+    unlockKind: 'lab',
+    unlockText: 'Lab',
+  },
+  {
+    id: 'recipe-bronze-bar',
+    termId: 'recipe-bronze-bar',
+    kind: 'processing',
+    utensilId: null,
+    machineId: 'furnace',
+    processingTime: '1h',
+    processingTimeStatus: 'informed',
+    outputItemId: 'bronze-bar',
     outputQuantity: 1,
   },
   {
@@ -175,6 +221,38 @@ const recipeIngredients: CatalogRecipeIngredient[] = [
     position: 1,
     quantity: 2,
     itemId: 'wood',
+    groupId: null,
+    alternativeKey: null,
+  },
+  {
+    recipeId: 'recipe-mastery-craft',
+    position: 1,
+    quantity: 2,
+    itemId: 'wood',
+    groupId: null,
+    alternativeKey: null,
+  },
+  {
+    recipeId: 'recipe-lab-craft',
+    position: 1,
+    quantity: 2,
+    itemId: 'wood',
+    groupId: null,
+    alternativeKey: null,
+  },
+  {
+    recipeId: 'recipe-bronze-bar',
+    position: 1,
+    quantity: 5,
+    itemId: 'bronze-ore',
+    groupId: null,
+    alternativeKey: null,
+  },
+  {
+    recipeId: 'recipe-bronze-bar',
+    position: 2,
+    quantity: 1,
+    itemId: 'coal',
     groupId: null,
     alternativeKey: null,
   },
@@ -253,8 +331,8 @@ const catalog: CatalogDocument = {
   terms,
   items,
   utensils,
-  machines: [],
-  masteries: [],
+  machines: [{ id: 'furnace', termId: 'furnace' }],
+  masteries: [{ id: 'catching', termId: 'catching' }],
   icons: terms.map((entry) => icon(entry.id)),
   itemPrices: [],
   plantingFacts: [],
@@ -453,6 +531,42 @@ test('receita de crafting mostra ingredientes, quantidades e rendimento, sem ute
     }),
   ])
   expect(sheet.recipe.utensil).toBeNull()
+  expect(sheet.recipe.unlock?.displayName.text).toBe('Started with')
+})
+
+test('receita de processamento mostra máquina, tempo e rendimento', () => {
+  const sheet = getRecipe({
+    catalog,
+    recipeId: 'recipe-bronze-bar',
+    language: 'en',
+  })
+
+  expect(sheet.ok).toBe(true)
+  if (!sheet.ok) {
+    return
+  }
+
+  expect(sheet.recipe.kind).toBe('processing')
+  expect(sheet.recipe.machine?.displayName.text).toBe('Furnace')
+  expect(sheet.recipe.processingTime).toBe('1h')
+  expect(sheet.recipe.outputQuantity).toBe(1)
+  expect(sheet.recipe.utensil).toBeNull()
+})
+
+test('receita do menu Criação mostra o Domínio e o nível de desbloqueio', () => {
+  const sheet = getRecipe({
+    catalog,
+    recipeId: 'recipe-mastery-craft',
+    language: 'en',
+  })
+
+  expect(sheet.ok).toBe(true)
+  if (!sheet.ok) {
+    return
+  }
+
+  expect(sheet.recipe.unlock?.kind).toBe('mastery')
+  expect(sheet.recipe.unlock?.displayName.text).toBe('Catching 3')
 })
 
 test('receita inexistente não devolve ficha', () => {
@@ -598,6 +712,64 @@ test('crafting fica pronto sem utensílio de cozinha', () => {
   })
 
   expect(listed.ready.map((entry) => entry.id)).toContain('recipe-craft')
+})
+
+test('craft de Domínio só fica pronto com o nível informado suficiente', () => {
+  const unset = listRecipeReadiness({
+    catalog,
+    language: 'en',
+    personalState: emptyState({ inventory: { wood: 2 } }),
+  })
+  expect(unset.ready.map((entry) => entry.id)).not.toContain('recipe-mastery-craft')
+  expect(unset.almost.find((entry) => entry.id === 'recipe-mastery-craft')?.missing.map((entry) => entry.displayName.text)).toEqual([
+    'Catching 3',
+  ])
+
+  const ready = listRecipeReadiness({
+    catalog,
+    language: 'en',
+    personalState: emptyState({
+      inventory: { wood: 2 },
+      masteryLevels: { ...emptyMasteryLevels(), catching: 3 },
+    }),
+  })
+  expect(ready.ready.map((entry) => entry.id)).toContain('recipe-mastery-craft')
+})
+
+test('craft de laboratório mostra o requisito e não entra como pronto', () => {
+  const listed = listRecipeReadiness({
+    catalog,
+    language: 'en',
+    personalState: emptyState({ inventory: { wood: 2 } }),
+  })
+
+  expect(listed.ready.map((entry) => entry.id)).not.toContain('recipe-lab-craft')
+  expect(listed.almost.find((entry) => entry.id === 'recipe-lab-craft')?.missing.map((entry) => entry.displayName.text)).toEqual([
+    'Lab',
+  ])
+})
+
+test('processamento fica pronto com ingredientes e máquina possuída', () => {
+  const missingMachine = listRecipeReadiness({
+    catalog,
+    language: 'en',
+    personalState: emptyState({
+      inventory: { 'bronze-ore': 5, coal: 1 },
+    }),
+  })
+  expect(missingMachine.almost.find((entry) => entry.id === 'recipe-bronze-bar')?.missing.map((entry) => entry.displayName.text)).toEqual([
+    'Furnace',
+  ])
+
+  const ready = listRecipeReadiness({
+    catalog,
+    language: 'en',
+    personalState: emptyState({
+      inventory: { 'bronze-ore': 5, coal: 1 },
+      ownedMachines: ['furnace'],
+    }),
+  })
+  expect(ready.ready.map((entry) => entry.id)).toContain('recipe-bronze-bar')
 })
 
 test('a classificação muda quando o inventário ou os utensílios mudam', () => {

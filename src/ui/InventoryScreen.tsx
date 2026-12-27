@@ -57,7 +57,9 @@ function GameIcon({
 
 export function InventoryScreen({ started, language, onStartedChange }: InventoryScreenProps) {
   const text = copy[language]
-  const items = useMemo(() => listInventory(started, language), [started, language])
+  const [query, setQuery] = useState('')
+  const items = useMemo(() => listInventory(started, language, query), [started, language, query])
+  const inventorySearchStatus = query.trim().length < 2 ? 'idle' : items.length === 0 ? 'no-result' : 'results'
   const utensils = useMemo(() => listUtensils(started, language), [started, language])
   const machines = useMemo(() => listMachines(started, language), [started, language])
   const masteries = useMemo(() => listMasteries(started, language), [started, language])
@@ -183,6 +185,19 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
       {quantityError ? <p className="alert">{quantityError}</p> : null}
       {masteryError ? <p className="alert">{masteryError}</p> : null}
       {unconfirmedItems ? <p className="alert">{text.unconfirmedPtBr}</p> : null}
+
+      <div className="field search-field">
+        <label htmlFor="inventory-item-name">{text.inventorySearch}</label>
+        <input
+          id="inventory-item-name"
+          type="text"
+          autoComplete="off"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </div>
+      {inventorySearchStatus === 'idle' ? <p className="body-text">{text.inventorySearchEmpty}</p> : null}
+      {inventorySearchStatus === 'no-result' ? <p className="body-text">{text.inventorySearchNoResult}</p> : null}
 
       <ul className="inventory-list">
         {items.map((item) => {

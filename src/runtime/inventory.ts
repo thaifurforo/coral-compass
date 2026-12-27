@@ -31,8 +31,12 @@ export type InventoryWriteResult =
   | { ok: true; started: StartedApp }
   | { ok: false; error: InventoryWriteError | PersonalStateError }
 
-export function listInventory(started: StartedApp, language: AppLanguage): InventoryListEntry[] {
-  return listInventoryFromCatalog(started.catalog, started.personalState, language)
+export function listInventory(
+  started: StartedApp,
+  language: AppLanguage,
+  query = '',
+): InventoryListEntry[] {
+  return listInventoryFromCatalog(started.catalog, started.personalState, language, query)
 }
 
 export function listUtensils(started: StartedApp, language: AppLanguage): UtensilListEntry[] {

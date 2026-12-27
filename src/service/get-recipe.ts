@@ -90,6 +90,31 @@ export function getRecipe(input: {
   const utensil = recipe.utensilId
     ? input.catalog.utensils.find((entry) => entry.id === recipe.utensilId)
     : undefined
+  const machine = recipe.machineId
+    ? input.catalog.machines.find((entry) => entry.id === recipe.machineId)
+    : undefined
+  let unlockName = null
+  if (recipe.kind === 'crafting') {
+    if (recipe.unlockKind === 'mastery' && recipe.unlockMasteryId) {
+      const mastery = input.catalog.masteries.find((entry) => entry.id === recipe.unlockMasteryId)
+      const masteryName = displayForTerm(
+        input.catalog,
+        mastery?.termId ?? recipe.unlockMasteryId,
+        input.language,
+      )
+      unlockName = {
+        text: `${masteryName.text} ${recipe.unlockLevel ?? ''}`.trim(),
+        language: input.language,
+        ptBrConfirmed: masteryName.ptBrConfirmed,
+      }
+    } else {
+      unlockName = {
+        text: recipe.unlockText?.trim() || recipe.unlockKind || '',
+        language: input.language,
+        ptBrConfirmed: input.language === 'en',
+      }
+    }
+  }
 
   return {
     ok: true,
@@ -102,6 +127,14 @@ export function getRecipe(input: {
       ingredients,
       utensilName: utensil ? displayForTerm(input.catalog, utensil.termId, input.language) : null,
       utensilIcon: utensil ? iconForTerm(input.catalog, utensil.termId) : null,
+      machineName: machine ? displayForTerm(input.catalog, machine.termId, input.language) : null,
+      machineIcon: machine ? iconForTerm(input.catalog, machine.termId) : null,
+      processingTime: recipe.kind === 'processing' ? (recipe.processingTime ?? null) : null,
+      processingTimeStatus:
+        recipe.kind === 'processing'
+          ? (recipe.processingTimeStatus ?? (recipe.processingTime ? 'informed' : 'missing'))
+          : null,
+      unlockName,
     },
   }
 }

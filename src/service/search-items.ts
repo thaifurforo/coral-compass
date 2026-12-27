@@ -53,6 +53,7 @@ export function searchItems(input: {
 
   const termsById = new Map(input.catalog.terms.map((term) => [term.id, term]))
   const hits: ItemSearchHit[] = []
+  const nameEns: string[] = []
 
   for (const item of input.catalog.items) {
     const term = termsById.get(item.termId)
@@ -69,6 +70,28 @@ export function searchItems(input: {
         ? { donated: input.personalState.museumMarks[item.id] === true }
         : null,
     })
+    nameEns.push(term.nameEn)
+  }
+
+  const nameCounts = new Map<string, number>()
+  for (const hit of hits) {
+    nameCounts.set(hit.displayName.text, (nameCounts.get(hit.displayName.text) ?? 0) + 1)
+  }
+  for (let index = 0; index < hits.length; index += 1) {
+    const hit = hits[index]
+    const nameEn = nameEns[index]
+    if (!hit || !nameEn) {
+      continue
+    }
+    if ((nameCounts.get(hit.displayName.text) ?? 0) > 1 && hit.displayName.text !== nameEn) {
+      hits[index] = {
+        ...hit,
+        displayName: {
+          ...hit.displayName,
+          text: `${hit.displayName.text} (${nameEn})`,
+        },
+      }
+    }
   }
 
   if (hits.length === 0) {

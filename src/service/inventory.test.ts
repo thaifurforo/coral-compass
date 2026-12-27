@@ -81,10 +81,28 @@ const catalog: CatalogDocument = {
       ptBrStatus: 'confirmed',
       sourceId: 'game-mining',
     },
+    {
+      id: 'kiln',
+      kind: 'item',
+      nameEn: 'Kiln',
+      namePtBr: 'Forno',
+      ptBrStatus: 'confirmed',
+      sourceId: 'game-kiln',
+    },
+    {
+      id: 'oven-item',
+      kind: 'item',
+      nameEn: 'Oven',
+      namePtBr: 'Forno',
+      ptBrStatus: 'confirmed',
+      sourceId: 'game-oven',
+    },
   ],
   items: [
     { id: 'turnip', termId: 'turnip', sellable: true, hasQuality: true, museumDonatable: false },
     { id: 'shrimp', termId: 'shrimp', sellable: true, hasQuality: true, museumDonatable: true },
+    { id: 'kiln', termId: 'kiln', sellable: true, hasQuality: false, museumDonatable: false },
+    { id: 'oven-item', termId: 'oven-item', sellable: true, hasQuality: false, museumDonatable: false },
   ],
   utensils: [
     { id: 'pot', termId: 'pot' },
@@ -138,13 +156,25 @@ function emptyState(overrides: Partial<PlayerState> = {}): PlayerState {
   }
 }
 
-test('lista cada item do catálogo com nome, ícone e quantidade zero quando ausente', () => {
-  const listed = listInventory(catalog, emptyState(), 'pt-BR')
+test('a busca do inventário lista o item com nome, ícone e quantidade zero quando ausente', () => {
+  const listed = listInventory(catalog, emptyState(), 'pt-BR', 'turnip')
 
-  expect(listed.map((entry) => entry.itemId)).toEqual(['turnip', 'shrimp'])
+  expect(listed.map((entry) => entry.itemId)).toEqual(['turnip'])
   expect(listed[0]?.displayName.text).toBe('Turnip')
   expect(listed[0]?.quantity).toBe(0)
   expect(listed[0]?.icon).toEqual({ status: 'informed', path: '/catalog/icons/turnip.png' })
+})
+
+test('a busca do inventário desempata nomes iguais em pt-BR com o nome em inglês', () => {
+  const listed = listInventory(catalog, emptyState(), 'pt-BR', 'Forno')
+
+  expect(listed.map((entry) => entry.itemId).sort()).toEqual(['kiln', 'oven-item'])
+  expect(listed.map((entry) => entry.displayName.text).sort()).toEqual(['Forno (Kiln)', 'Forno (Oven)'])
+})
+
+test('sem busca o inventário não despeja o catálogo inteiro', () => {
+  expect(listInventory(catalog, emptyState(), 'pt-BR')).toEqual([])
+  expect(listInventory(catalog, emptyState(), 'pt-BR', 't')).toEqual([])
 })
 
 test('lista cada utensílio do catálogo com nome, ícone e posse', () => {
@@ -177,7 +207,7 @@ test('quantidade zero tira o item do estoque', () => {
     return
   }
   expect(result.state.inventory).toEqual({ shrimp: 1 })
-  expect(listInventory(catalog, result.state, 'pt-BR').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(0)
+  expect(listInventory(catalog, result.state, 'pt-BR', 'turnip').find((entry) => entry.itemId === 'turnip')?.quantity).toBe(0)
 })
 
 test('recusa quantidade que não seja inteiro maior ou igual a zero e mantém o estoque', () => {
