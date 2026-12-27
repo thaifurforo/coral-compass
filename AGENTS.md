@@ -29,6 +29,12 @@ Toda issue nova nasce no Project `Coral Compass` e com um épico (milestone) lis
 
 O workflow automático de implementação está em [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md). A usuária escolhe as features, revisa requisitos e critérios, e dá ok antes do ciclo. Pergunta e conflito sobem antes do workflow começar. Implementação usa Composer. Review, testes e QA usam Grok, em sessões separadas. Depois dos gates, o agente mescla. A proteção de `main` continua só com os checks de CI e de rastreio.
 
+## Gates de agentes
+
+Quando os commits alteram apenas documentação, os agentes não fazem novos testes, QA e E2E. Os sensores do CI continuam em cada pull request.
+
+Depois dos primeiros testes, QA e E2E, uma modificação pontual refaz esses gates só no que foi alterado ou no que a alteração pode impactar. Não é necessário refazer a suíte inteira nem a jornada completa. O detalhe está em [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md).
+
 ## Validação de dado da wiki na VM
 
 Na máquina virtual do ciclo, a etapa de review, teste ou QA que exige abrir `https://coralisland.wiki` para validar dado é pulada quando o Cloudflare impede a leitura da página. O parecer registra o motivo, o status HTTP quando houver e que o campo da ficha não ficou legível. Esse pulo não reprova o gate sozinho. Os demais critérios do gate continuam valendo.

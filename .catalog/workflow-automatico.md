@@ -123,7 +123,17 @@ Falha de review, teste, QA ou e2e volta ao implementador com o achado, sem o his
 
 O mesmo Blocker admite três rodadas de correção. Na terceira falha, o ciclo para e pergunta à usuária.
 
-Correção de CI feita pelo implementador reabre review, testes, QA e e2e no SHA novo. Veredito antigo não vale para diff novo.
+Correção de CI feita pelo implementador reabre review, testes, QA e e2e no SHA novo, no recorte da seção [Gates pontuais e mudança só de documentação](#gates-pontuais-e-mudança-só-de-documentação). Veredito antigo não vale para diff novo.
+
+## Gates pontuais e mudança só de documentação
+
+Quando os commits do pull request alteram apenas documentação, os agentes não fazem novos testes, QA e E2E. O parecer registra que o diff é só documentação. Review do texto, o gate Docs quando couber, os sensores do CI e o rastreio continuam.
+
+Depois dos primeiros testes, QA e E2E da entrega, uma modificação pontual refaz esses gates só no que foi alterado ou no que a alteração pode impactar. Os agentes não precisam refazer a suíte inteira, o QA completo nem a jornada e2e completa. O parecer registra o recorte refeito e o que ficou coberto pelo veredito anterior no SHA da primeira rodada.
+
+A primeira rodada de testes, QA e E2E da entrega continua completa, salvo a dispensa de mudança só de documentação. Se a correção pontual alterar contrato, tela compartilhada ou regra que outras jornadas usam, o recorte inclui o que essa alteração pode impactar.
+
+Os sensores do CI continuam rodando por inteiro em cada pull request, na ordem de [cicd.md](cicd.md). Essa dispensa e esse recorte valem para os gates feitos pelos agentes.
 
 ## Testes, QA, e2e e preview
 
@@ -135,7 +145,7 @@ QA de agente abre o build do pull request, de preferência o `dist` do CI servid
 
 A pipe **Publicar preview** continua manual e fora do gate automático. O QA não espera essa pipe. Se a usuária quiser o preview publicado, isso fica como passo extra.
 
-A suíte e2e ainda não existe neste repositório. A primeira entrega do ciclo introduz essa suíte, antes das features de produto. Até essa entrega, o QA de tela permanece com agente sobre o build do PR. Mudança só de documentação, sem efeito de tela, dispensa jornada nova no navegador.
+A suíte e2e ainda não existe neste repositório. A primeira entrega do ciclo introduz essa suíte, antes das features de produto. Até essa entrega, o QA de tela permanece com agente sobre o build do PR. Mudança só de documentação, sem efeito de tela, dispensa novos testes, QA e E2E pelos agentes. Depois da primeira rodada, uma modificação pontual refaz testes, QA e E2E só no que foi alterado ou no que a alteração pode impactar. Ver [Gates pontuais e mudança só de documentação](#gates-pontuais-e-mudança-só-de-documentação).
 
 E2e não substitui teste unitário de Service, não lê save do jogo, não usa o smoke de `health.json` como jornada e não roda contra produção como gate de PR.
 
