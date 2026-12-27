@@ -43,6 +43,8 @@ No pull request, o `dist` fica disponível como artefato após os sensores do jo
 
 Os sensores do CI não abrem `coralisland.wiki`. Review, testes e QA que precisem conferir um fato nessa wiki seguem [workflow-automatico.md](workflow-automatico.md). Na máquina virtual, se o Cloudflare bloquear a leitura, essa etapa é pulada, o motivo fica registrado e o gate não reprova só por isso. O CI verde continua sendo o dos sensores e do rastreio.
 
+Os sensores do CI rodam por inteiro em cada pull request, inclusive quando o diff altera só documentação. Os gates de agentes seguem [workflow-automatico.md](workflow-automatico.md): commit que altera apenas documentação dispensa novos testes, QA e E2E pelos agentes; depois da primeira rodada, uma modificação pontual refaz esses gates só no que foi alterado ou no que a alteração pode impactar.
+
 O workflow [`.github/workflows/pr-gate.yml`](../.github/workflows/pr-gate.yml) valida o rastreio de todo pull request:
 
 1. O corpo fecha pelo menos uma issue com `Closes`, `Fixes` ou `Resolves`
