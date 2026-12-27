@@ -4,6 +4,8 @@ import type {
   CatalogDocument,
   CatalogItem,
   CatalogLoadError,
+  CatalogMachine,
+  CatalogMastery,
   CatalogReader,
   CatalogRecipe,
   CatalogUtensil,
@@ -148,6 +150,46 @@ function readUtensils(value: unknown): CatalogUtensil[] | null {
     utensils.push({ id, termId })
   }
   return utensils
+}
+
+function readMachines(value: unknown): CatalogMachine[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const machines: CatalogMachine[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const id = asString(entry.id)
+    const termId = asString(entry.termId)
+    if (!id || !termId) {
+      return null
+    }
+    machines.push({ id, termId })
+  }
+  return machines
+}
+
+function readMasteries(value: unknown): CatalogMastery[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const masteries: CatalogMastery[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const id = asString(entry.id)
+    const termId = asString(entry.termId)
+    if (!id || !termId) {
+      return null
+    }
+    masteries.push({ id, termId })
+  }
+  return masteries
 }
 
 function readItemPrices(value: unknown): ItemPrice[] | null {
@@ -467,6 +509,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
 
   const items = readItems(parsed.items)
   const utensils = readUtensils(parsed.utensils)
+  const machines = readMachines(parsed.machines)
+  const masteries = readMasteries(parsed.masteries)
   const itemPrices = readItemPrices(parsed.itemPrices)
   const plantingFacts = readPlantingFacts(parsed.plantingFacts)
   const recipes = readRecipes(parsed.recipes)
@@ -479,6 +523,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   if (
     !items ||
     !utensils ||
+    !machines ||
+    !masteries ||
     !itemPrices ||
     !plantingFacts ||
     !recipes ||
@@ -513,6 +559,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       terms: parsed.terms as CatalogDocument['terms'],
       items,
       utensils,
+      machines,
+      masteries,
       icons,
       itemPrices,
       plantingFacts,

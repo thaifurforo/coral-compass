@@ -1,8 +1,12 @@
 import { useMemo, useState } from 'react'
 import {
   listInventory,
+  listMachines,
+  listMasteries,
   listUtensils,
   setInventoryQuantity,
+  setMachineOwned,
+  setMasteryLevel,
   setUtensilOwned,
 } from '../runtime/inventory.ts'
 import type { StartedApp } from '../runtime/start-app.ts'
@@ -17,6 +21,17 @@ type InventoryScreenProps = {
 
 function quantityFromInput(raw: string): unknown {
   const trimmed = raw.trim()
+  if (/^(0|[1-9]\d*)$/.test(trimmed)) {
+    return Number(trimmed)
+  }
+  return raw
+}
+
+function masteryLevelFromInput(raw: string): unknown {
+  const trimmed = raw.trim()
+  if (trimmed === '') {
+    return null
+  }
   if (/^(0|[1-9]\d*)$/.test(trimmed)) {
     return Number(trimmed)
   }
@@ -44,16 +59,31 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
   const text = copy[language]
   const items = useMemo(() => listInventory(started, language), [started, language])
   const utensils = useMemo(() => listUtensils(started, language), [started, language])
+  const machines = useMemo(() => listMachines(started, language), [started, language])
+  const masteries = useMemo(() => listMasteries(started, language), [started, language])
   const [drafts, setDrafts] = useState<Record<string, string>>({})
+  const [masteryDrafts, setMasteryDrafts] = useState<Record<string, string>>({})
   const [quantityError, setQuantityError] = useState<string | null>(null)
+  const [masteryError, setMasteryError] = useState<string | null>(null)
   const [persistError, setPersistError] = useState<string | null>(null)
 
   const unconfirmedItems = language === 'pt-BR' && items.some((item) => !item.displayName.ptBrConfirmed)
   const unconfirmedUtensils =
     language === 'pt-BR' && utensils.some((utensil) => !utensil.displayName.ptBrConfirmed)
+  const unconfirmedMachines =
+    language === 'pt-BR' && machines.some((machine) => !machine.displayName.ptBrConfirmed)
+  const unconfirmedMasteries =
+    language === 'pt-BR' && masteries.some((mastery) => !mastery.displayName.ptBrConfirmed)
 
   function draftValue(itemId: string, quantity: number): string {
     return drafts[itemId] ?? String(quantity)
+  }
+
+  function masteryDraftValue(masteryId: string, level: number | null): string {
+    if (masteryDrafts[masteryId] !== undefined) {
+      return masteryDrafts[masteryId]
+    }
+    return level === null ? '' : String(level)
   }
 
   function commitQuantity(itemId: string, quantity: number) {
@@ -94,6 +124,47 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
     onStartedChange(result.started)
   }
 
+  function toggleMachine(machineId: string, owned: boolean) {
+    const result = setMachineOwned({ machineId, owned: !owned }, { started })
+    if (!result.ok) {
+      setPersistError(result.error.message)
+      return
+    }
+    setPersistError(null)
+    onStartedChange(result.started)
+  }
+
+  function commitMastery(masteryId: string, level: number | null) {
+    const raw = masteryDraftValue(masteryId, level)
+    const result = setMasteryLevel(
+      { masteryId, level: masteryLevelFromInput(raw) },
+      { started },
+    )
+
+    if (!result.ok) {
+      if ('code' in result.error) {
+        setPersistError(result.error.message)
+      } else {
+        setMasteryError(text.invalidMasteryLevel)
+        setPersistError(null)
+      }
+      setMasteryDrafts((current) => ({
+        ...current,
+        [masteryId]: level === null ? '' : String(level),
+      }))
+      return
+    }
+
+    setMasteryError(null)
+    setPersistError(null)
+    setMasteryDrafts((current) => {
+      const next = { ...current }
+      delete next[masteryId]
+      return next
+    })
+    onStartedChange(result.started)
+  }
+
   return (
     <section>
       <div className="screen-heading">
@@ -110,6 +181,7 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
 
       {persistError ? <p className="alert">{persistError}</p> : null}
       {quantityError ? <p className="alert">{quantityError}</p> : null}
+      {masteryError ? <p className="alert">{masteryError}</p> : null}
       {unconfirmedItems ? <p className="alert">{text.unconfirmedPtBr}</p> : null}
 
       <ul className="inventory-list">
@@ -174,6 +246,65 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
         ))}
       </div>
       {unconfirmedUtensils ? <p className="alert">{text.unconfirmedUtensils}</p> : null}
+
+      <h2>{text.machinesTitle}</h2>
+      <div className="utensil-list">
+        {machines.map((machine) => (
+          <button
+            key={machine.machineId}
+            className="utensil-button"
+            type="button"
+            aria-pressed={machine.owned}
+            aria-label={`${machine.displayName.text}, ${machine.owned ? text.ownedMachine : text.missingMachine}`}
+            onClick={() => toggleMachine(machine.machineId, machine.owned)}
+          >
+            <GameIcon
+              path={machine.icon.status === 'informed' ? machine.icon.path : null}
+              name={machine.displayName.text}
+              altPrefix={text.gameIconAlt}
+              missingText={text.missingIcon}
+            />
+            {machine.displayName.text}
+          </button>
+        ))}
+      </div>
+      {unconfirmedMachines ? <p className="alert">{text.unconfirmedMachines}</p> : null}
+
+      <h2>{text.masteriesTitle}</h2>
+      <ul className="inventory-list">
+        {masteries.map((mastery) => {
+          const inputId = `mastery-${mastery.masteryId}`
+          return (
+            <li key={mastery.masteryId} className="inventory-row">
+              <div className="inventory-item">
+                <span>{mastery.displayName.text}</span>
+              </div>
+              <div className="field quantity-field">
+                <label htmlFor={inputId}>{text.masteryLevel}</label>
+                <input
+                  id={inputId}
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  aria-label={`${text.masteryLevel} ${mastery.displayName.text}`}
+                  value={masteryDraftValue(mastery.masteryId, mastery.level)}
+                  onChange={(event) => {
+                    const value = event.target.value
+                    setMasteryDrafts((current) => ({ ...current, [mastery.masteryId]: value }))
+                  }}
+                  onBlur={() => commitMastery(mastery.masteryId, mastery.level)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') {
+                      event.currentTarget.blur()
+                    }
+                  }}
+                />
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      {unconfirmedMasteries ? <p className="alert">{text.unconfirmedMasteries}</p> : null}
     </section>
   )
 }

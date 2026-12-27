@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import type { CatalogDocument } from '../types/catalog.ts'
-import type { PlayerState } from '../types/player-state.ts'
+import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { applyCalendar, catalogTownRanks, validateCalendarInput } from './calendar.ts'
 import { loadCatalog } from './catalog-load.ts'
 
@@ -26,6 +26,8 @@ const catalog: CatalogDocument = {
   icons: [],
   items: [],
   utensils: [],
+  machines: [],
+  masteries: [],
   itemPrices: [],
   recipes: [],
   recipeIngredients: [],
@@ -60,6 +62,8 @@ const emptyState: PlayerState = {
   oceanFarmUnlocked: false,
   inventory: {},
   ownedUtensils: [],
+  ownedMachines: [],
+  masteryLevels: emptyMasteryLevels(),
   museumMarks: {},
   offeringMarks: {},
   preferences: {},

@@ -6,7 +6,7 @@ import { expect, test } from 'vitest'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { createMemoryPersonalStorage, createQuotaExceededStorage } from '../repository/memory-storage.ts'
-import type { PlayerState } from '../types/player-state.ts'
+import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { persistPersonalState, startApp } from './start-app.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -26,6 +26,8 @@ test('startApp carrega o semente e devolve idioma, estado e versão', async () =
   expect(result.catalogVersion).toBe('mvp-0.6.0')
   expect(result.personalState.language).toBe('pt-BR')
   expect(result.personalState.inventory).toEqual({})
+  expect(result.personalState.ownedMachines).toEqual([])
+  expect(result.personalState.masteryLevels.farming).toBeNull()
   expect(result.persistenceError).toBeNull()
 })
 
@@ -42,6 +44,8 @@ test('startApp restaura o estado pessoal gravado', async () => {
     oceanFarmUnlocked: false,
     inventory: { turnip: 3 },
     ownedUtensils: ['pot'],
+    ownedMachines: [],
+    masteryLevels: emptyMasteryLevels(),
     museumMarks: { turnip: true },
     offeringMarks: { 'spring-offering': false },
     preferences: { turnip: 'sell' },
@@ -78,6 +82,8 @@ test('quota estourada devolve erro e o catálogo permanece consultável', async 
       oceanFarmUnlocked: false,
       inventory: {},
       ownedUtensils: [],
+      ownedMachines: [],
+      masteryLevels: emptyMasteryLevels(),
       museumMarks: {},
       offeringMarks: {},
       preferences: {},
@@ -118,6 +124,8 @@ test('estado salvo no semente permanece depois de carregar o catálogo ampliado'
     oceanFarmUnlocked: false,
     inventory: { turnip: 4, cauliflower: 1 },
     ownedUtensils: ['pot', 'skillet'],
+    ownedMachines: [],
+    masteryLevels: emptyMasteryLevels(),
     museumMarks: { turnip: true },
     offeringMarks: { 'spring-sesajen': true },
     preferences: { turnip: 'keep' },

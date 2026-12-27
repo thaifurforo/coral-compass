@@ -29,6 +29,8 @@ export function setLanguage(
     language: input.language,
     inventory: { ...current.inventory },
     ownedUtensils: [...current.ownedUtensils],
+    ownedMachines: [...current.ownedMachines],
+    masteryLevels: { ...current.masteryLevels },
     museumMarks: { ...current.museumMarks },
     offeringMarks: { ...current.offeringMarks },
     preferences: { ...current.preferences },

@@ -57,6 +57,16 @@ export type CatalogUtensil = {
   termId: string
 }
 
+export type CatalogMachine = {
+  id: string
+  termId: string
+}
+
+export type CatalogMastery = {
+  id: string
+  termId: string
+}
+
 export type ItemPrice = {
   itemId: string
   quality: string
@@ -143,6 +153,8 @@ export type CatalogDocument = {
   terms: GameTerm[]
   items: CatalogItem[]
   utensils: CatalogUtensil[]
+  machines: CatalogMachine[]
+  masteries: CatalogMastery[]
   icons: GameIcon[]
   itemPrices: ItemPrice[]
   plantingFacts: PlantingFact[]

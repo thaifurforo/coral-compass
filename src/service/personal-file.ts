@@ -20,6 +20,8 @@ function exportDocument(state: PlayerState): PlayerState {
     oceanFarmUnlocked: state.oceanFarmUnlocked,
     inventory: { ...state.inventory },
     ownedUtensils: [...state.ownedUtensils],
+    ownedMachines: [...state.ownedMachines],
+    masteryLevels: { ...state.masteryLevels },
     museumMarks: { ...state.museumMarks },
     offeringMarks: { ...state.offeringMarks },
     preferences: { ...state.preferences },

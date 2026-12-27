@@ -16,7 +16,7 @@ import type {
   ResolvedGameIcon,
 } from '../types/catalog.ts'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
-import type { PlayerState } from '../types/player-state.ts'
+import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 
@@ -224,6 +224,8 @@ function emptyPersonalMarks(): PlayerState {
     oceanFarmUnlocked: false,
     inventory: {},
     ownedUtensils: [],
+    ownedMachines: [],
+    masteryLevels: emptyMasteryLevels(),
     museumMarks: {},
     offeringMarks: {},
     preferences: {},

@@ -1,10 +1,18 @@
-import { PERSONAL_SCHEMA_VERSION, PERSONAL_STORAGE_KEY } from '../config/app.ts'
+import {
+  PERSONAL_SCHEMA_VERSION,
+  PERSONAL_SCHEMA_VERSION_1,
+  PERSONAL_STORAGE_KEY,
+} from '../config/app.ts'
 import type { AppLanguage } from '../types/catalog.ts'
-import type {
-  PersonalStateError,
-  PersonalStateRepository,
-  PersonalStorage,
-  PlayerState,
+import {
+  emptyMasteryLevels,
+  MASTERY_IDS,
+  type MasteryId,
+  type MasteryLevels,
+  type PersonalStateError,
+  type PersonalStateRepository,
+  type PersonalStorage,
+  type PlayerState,
 } from '../types/player-state.ts'
 
 const QUOTA_MESSAGE =
@@ -88,21 +96,36 @@ function readStringList(value: unknown): string[] | null {
   return [...value]
 }
 
-export function parsePlayerStateDocument(raw: string): PlayerState | null {
-  let parsed: unknown
-  try {
-    parsed = JSON.parse(raw)
-  } catch {
+function isMasteryId(value: string): value is MasteryId {
+  return (MASTERY_IDS as readonly string[]).includes(value)
+}
+
+function readMasteryLevels(value: unknown): MasteryLevels | null {
+  if (!isRecord(value)) {
     return null
   }
 
-  if (!isRecord(parsed)) {
-    return null
+  const levels = emptyMasteryLevels()
+  for (const [key, entry] of Object.entries(value)) {
+    if (!isMasteryId(key)) {
+      return null
+    }
+    if (entry === null) {
+      levels[key] = null
+      continue
+    }
+    if (typeof entry !== 'number' || !Number.isInteger(entry) || entry < 0 || entry > 10) {
+      return null
+    }
+    levels[key] = entry
   }
+  return levels
+}
 
-  if (parsed.schemaVersion !== PERSONAL_SCHEMA_VERSION) {
-    return null
-  }
+function readSharedPlayerFields(parsed: Record<string, unknown>): Omit<
+  PlayerState,
+  'schemaVersion' | 'ownedMachines' | 'masteryLevels'
+> | null {
   if (!isAppLanguage(parsed.language)) {
     return null
   }
@@ -127,7 +150,6 @@ export function parsePlayerStateDocument(raw: string): PlayerState | null {
   }
 
   return {
-    schemaVersion: PERSONAL_SCHEMA_VERSION,
     language: parsed.language,
     day: parsed.day,
     season: parsed.season,
@@ -140,6 +162,50 @@ export function parsePlayerStateDocument(raw: string): PlayerState | null {
     museumMarks,
     offeringMarks,
     preferences,
+  }
+}
+
+export function parsePlayerStateDocument(raw: string): PlayerState | null {
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(raw)
+  } catch {
+    return null
+  }
+
+  if (!isRecord(parsed)) {
+    return null
+  }
+
+  const shared = readSharedPlayerFields(parsed)
+  if (!shared) {
+    return null
+  }
+
+  if (parsed.schemaVersion === PERSONAL_SCHEMA_VERSION_1) {
+    return {
+      schemaVersion: PERSONAL_SCHEMA_VERSION,
+      ...shared,
+      ownedMachines: [],
+      masteryLevels: emptyMasteryLevels(),
+    }
+  }
+
+  if (parsed.schemaVersion !== PERSONAL_SCHEMA_VERSION) {
+    return null
+  }
+
+  const ownedMachines = readStringList(parsed.ownedMachines)
+  const masteryLevels = readMasteryLevels(parsed.masteryLevels)
+  if (!ownedMachines || !masteryLevels) {
+    return null
+  }
+
+  return {
+    schemaVersion: PERSONAL_SCHEMA_VERSION,
+    ...shared,
+    ownedMachines,
+    masteryLevels,
   }
 }
 
@@ -196,6 +262,8 @@ export function createPersonalStateRepository(storage: PersonalStorage): Persona
       const document: PlayerState = {
         ...state,
         schemaVersion: PERSONAL_SCHEMA_VERSION,
+        masteryLevels: { ...state.masteryLevels },
+        ownedMachines: [...state.ownedMachines],
       }
 
       try {

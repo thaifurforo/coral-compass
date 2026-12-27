@@ -5,7 +5,7 @@ import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { createMemoryPersonalStorage, createQuotaExceededStorage } from '../repository/memory-storage.ts'
 import type { GameTerm } from '../types/catalog.ts'
-import type { PlayerState } from '../types/player-state.ts'
+import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import {
   displayNameWarningVisible,
   resolveCatalogDisplayNames,
@@ -56,6 +56,8 @@ const savedState: PlayerState = {
   oceanFarmUnlocked: false,
   inventory: { turnip: 3 },
   ownedUtensils: ['pot'],
+  ownedMachines: [],
+  masteryLevels: emptyMasteryLevels(),
   museumMarks: { turnip: true },
   offeringMarks: { 'spring-offering': false },
   preferences: { turnip: 'sell' },

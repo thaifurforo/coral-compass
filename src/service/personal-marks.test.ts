@@ -4,7 +4,7 @@ import { expect, test } from 'vitest'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import type { CatalogDocument, GameTerm } from '../types/catalog.ts'
-import type { PlayerState } from '../types/player-state.ts'
+import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { loadCatalog } from './catalog-load.ts'
 import { getItem } from './get-item.ts'
 import {
@@ -56,6 +56,8 @@ function catalogFixture(overrides?: Partial<CatalogDocument>): CatalogDocument {
       },
     ],
     utensils: [],
+    machines: [],
+    masteries: [],
     icons: [],
     itemPrices: [],
     plantingFacts: [],
@@ -91,6 +93,8 @@ function emptyState(overrides: Partial<PlayerState> = {}): PlayerState {
     oceanFarmUnlocked: false,
     inventory: {},
     ownedUtensils: [],
+    ownedMachines: [],
+    masteryLevels: emptyMasteryLevels(),
     museumMarks: {},
     offeringMarks: {},
     preferences: {},

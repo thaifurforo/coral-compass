@@ -1,11 +1,15 @@
 import { expect, test } from 'vitest'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
 import type { CatalogDocument } from '../types/catalog.ts'
-import type { PlayerState } from '../types/player-state.ts'
+import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import {
   applyInventoryQuantity,
+  applyMachineOwned,
+  applyMasteryLevel,
   applyUtensilOwned,
   listInventory,
+  listMachines,
+  listMasteries,
   listUtensils,
 } from './inventory.ts'
 
@@ -45,6 +49,38 @@ const catalog: CatalogDocument = {
       ptBrStatus: 'unconfirmed',
       sourceId: 'wiki-skillet',
     },
+    {
+      id: 'furnace',
+      kind: 'machine',
+      nameEn: 'Furnace',
+      namePtBr: 'Fornalha',
+      ptBrStatus: 'confirmed',
+      sourceId: 'game-furnace',
+    },
+    {
+      id: 'mason-jar',
+      kind: 'machine',
+      nameEn: 'Mason jar',
+      namePtBr: 'Pote de conserva',
+      ptBrStatus: 'confirmed',
+      sourceId: 'game-mason-jar',
+    },
+    {
+      id: 'farming',
+      kind: 'mastery',
+      nameEn: 'Farming',
+      namePtBr: 'Agricultura',
+      ptBrStatus: 'confirmed',
+      sourceId: 'game-farming',
+    },
+    {
+      id: 'mining',
+      kind: 'mastery',
+      nameEn: 'Mining',
+      namePtBr: 'Mineração',
+      ptBrStatus: 'confirmed',
+      sourceId: 'game-mining',
+    },
   ],
   items: [
     { id: 'turnip', termId: 'turnip', sellable: true, hasQuality: true, museumDonatable: false },
@@ -54,11 +90,21 @@ const catalog: CatalogDocument = {
     { id: 'pot', termId: 'pot' },
     { id: 'skillet', termId: 'skillet' },
   ],
+  machines: [
+    { id: 'furnace', termId: 'furnace' },
+    { id: 'mason-jar', termId: 'mason-jar' },
+  ],
+  masteries: [
+    { id: 'farming', termId: 'farming' },
+    { id: 'mining', termId: 'mining' },
+  ],
   icons: [
     { termId: 'turnip', assetPath: 'icons/turnip.png', iconStatus: 'informed', sourceId: 'wiki-turnip' },
     { termId: 'shrimp', assetPath: 'icons/shrimp.png', iconStatus: 'informed', sourceId: 'wiki-shrimp' },
     { termId: 'pot', assetPath: 'icons/pot.png', iconStatus: 'informed', sourceId: 'wiki-pot' },
     { termId: 'skillet', iconStatus: 'missing' },
+    { termId: 'furnace', assetPath: 'icons/furnace.png', iconStatus: 'informed', sourceId: 'wiki-furnace' },
+    { termId: 'mason-jar', assetPath: 'icons/mason-jar.png', iconStatus: 'informed', sourceId: 'wiki-mason-jar' },
   ],
   itemPrices: [],
   plantingFacts: [],
@@ -83,6 +129,8 @@ function emptyState(overrides: Partial<PlayerState> = {}): PlayerState {
     oceanFarmUnlocked: false,
     inventory: {},
     ownedUtensils: [],
+    ownedMachines: [],
+    masteryLevels: emptyMasteryLevels(),
     museumMarks: {},
     offeringMarks: {},
     preferences: {},
@@ -143,6 +191,64 @@ test('recusa quantidade que não seja inteiro maior ou igual a zero e mantém o 
     }
     expect(result.error.message.length).toBeGreaterThan(0)
     expect(current.inventory).toEqual({ turnip: 2 })
+  }
+})
+
+test('lista cada máquina do catálogo com nome, ícone e posse', () => {
+  const listed = listMachines(catalog, emptyState({ ownedMachines: ['furnace'] }), 'pt-BR')
+
+  expect(listed.map((entry) => entry.machineId)).toEqual(['furnace', 'mason-jar'])
+  expect(listed[0]?.displayName.text).toBe('Fornalha')
+  expect(listed[0]?.owned).toBe(true)
+  expect(listed[1]?.owned).toBe(false)
+})
+
+test('lista cada Domínio do catálogo com nome e nível não informado', () => {
+  const listed = listMasteries(catalog, emptyState(), 'pt-BR')
+
+  expect(listed.map((entry) => entry.masteryId)).toEqual(['farming', 'mining'])
+  expect(listed[0]?.displayName.text).toBe('Agricultura')
+  expect(listed[0]?.level).toBeNull()
+})
+
+test('marca e desmarca máquina possuída', () => {
+  const marked = applyMachineOwned(catalog, emptyState(), 'furnace', true)
+  expect(marked.ok).toBe(true)
+  if (!marked.ok) {
+    return
+  }
+  expect(marked.state.ownedMachines).toEqual(['furnace'])
+
+  const unmarked = applyMachineOwned(catalog, marked.state, 'furnace', false)
+  expect(unmarked.ok).toBe(true)
+  if (!unmarked.ok) {
+    return
+  }
+  expect(unmarked.state.ownedMachines).toEqual([])
+})
+
+test('grava nível de Domínio de 0 a 10 ou deixa não informado', () => {
+  const informed = applyMasteryLevel(catalog, emptyState(), 'farming', 4)
+  expect(informed.ok).toBe(true)
+  if (!informed.ok) {
+    return
+  }
+  expect(informed.state.masteryLevels.farming).toBe(4)
+
+  const cleared = applyMasteryLevel(catalog, informed.state, 'farming', null)
+  expect(cleared.ok).toBe(true)
+  if (!cleared.ok) {
+    return
+  }
+  expect(cleared.state.masteryLevels.farming).toBeNull()
+
+  for (const level of [-1, 11, 1.5, '3', '']) {
+    const rejected = applyMasteryLevel(catalog, informed.state, 'farming', level)
+    expect(rejected.ok).toBe(false)
+    if (rejected.ok) {
+      return
+    }
+    expect(informed.state.masteryLevels.farming).toBe(4)
   }
 })
 

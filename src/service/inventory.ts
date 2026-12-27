@@ -16,6 +16,13 @@ export const UNKNOWN_ITEM_MESSAGE = 'O item não está no catálogo.'
 
 export const UNKNOWN_UTENSIL_MESSAGE = 'O utensílio não está no catálogo.'
 
+export const UNKNOWN_MACHINE_MESSAGE = 'A máquina não está no catálogo.'
+
+export const UNKNOWN_MASTERY_MESSAGE = 'O Domínio não está no catálogo.'
+
+export const INVALID_MASTERY_LEVEL_MESSAGE =
+  'O nível de Domínio precisa ser um inteiro de 0 a 10, ou ficar vazio quando ainda não foi informado.'
+
 export type InventoryListEntry = {
   itemId: string
   displayName: DisplayName
@@ -28,6 +35,19 @@ export type UtensilListEntry = {
   displayName: DisplayName
   icon: ResolvedGameIcon
   owned: boolean
+}
+
+export type MachineListEntry = {
+  machineId: string
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+  owned: boolean
+}
+
+export type MasteryListEntry = {
+  masteryId: string
+  displayName: DisplayName
+  level: number | null
 }
 
 export type InventoryMutationError = {
@@ -85,6 +105,46 @@ export function listUtensils(
   }))
 }
 
+export function listMachines(
+  catalog: CatalogDocument,
+  playerState: PlayerState,
+  language: AppLanguage,
+): MachineListEntry[] {
+  const owned = new Set(playerState.ownedMachines)
+  return catalog.machines.map((machine) => ({
+    machineId: machine.id,
+    displayName: displayForTerm(catalog, machine.termId, language),
+    icon: resolveGameIcon(machine.termId, catalog.icons),
+    owned: owned.has(machine.id),
+  }))
+}
+
+export function listMasteries(
+  catalog: CatalogDocument,
+  playerState: PlayerState,
+  language: AppLanguage,
+): MasteryListEntry[] {
+  return catalog.masteries.map((mastery) => ({
+    masteryId: mastery.id,
+    displayName: displayForTerm(catalog, mastery.termId, language),
+    level: masteryLevelOf(playerState, mastery.id),
+  }))
+}
+
+function masteryLevelOf(playerState: PlayerState, masteryId: string): number | null {
+  if (!(masteryId in playerState.masteryLevels)) {
+    return null
+  }
+  return playerState.masteryLevels[masteryId as keyof PlayerState['masteryLevels']] ?? null
+}
+
+export function isMasteryLevel(value: unknown): value is number | null {
+  if (value === null) {
+    return true
+  }
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 10
+}
+
 export function applyInventoryQuantity(
   catalog: CatalogDocument,
   playerState: PlayerState,
@@ -133,6 +193,57 @@ export function applyUtensilOwned(
     state: {
       ...playerState,
       ownedUtensils: owned ? [...current, utensilId] : current,
+    },
+  }
+}
+
+export function applyMachineOwned(
+  catalog: CatalogDocument,
+  playerState: PlayerState,
+  machineId: string,
+  owned: unknown,
+): InventoryMutationResult {
+  if (!catalog.machines.some((machine) => machine.id === machineId)) {
+    return { ok: false, error: { message: UNKNOWN_MACHINE_MESSAGE } }
+  }
+  if (typeof owned !== 'boolean') {
+    return { ok: false, error: { message: UNKNOWN_MACHINE_MESSAGE } }
+  }
+
+  const current = playerState.ownedMachines.filter((id) => id !== machineId)
+  return {
+    ok: true,
+    state: {
+      ...playerState,
+      ownedMachines: owned ? [...current, machineId] : current,
+    },
+  }
+}
+
+export function applyMasteryLevel(
+  catalog: CatalogDocument,
+  playerState: PlayerState,
+  masteryId: string,
+  level: unknown,
+): InventoryMutationResult {
+  if (!catalog.masteries.some((mastery) => mastery.id === masteryId)) {
+    return { ok: false, error: { message: UNKNOWN_MASTERY_MESSAGE } }
+  }
+  if (!isMasteryLevel(level)) {
+    return { ok: false, error: { message: INVALID_MASTERY_LEVEL_MESSAGE } }
+  }
+  if (!(masteryId in playerState.masteryLevels)) {
+    return { ok: false, error: { message: UNKNOWN_MASTERY_MESSAGE } }
+  }
+
+  return {
+    ok: true,
+    state: {
+      ...playerState,
+      masteryLevels: {
+        ...playerState.masteryLevels,
+        [masteryId]: level,
+      },
     },
   }
 }

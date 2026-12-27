@@ -1,5 +1,35 @@
 import type { AppLanguage } from './catalog.ts'
 
+export const MASTERY_IDS = [
+  'farming',
+  'ranching',
+  'foraging',
+  'mining',
+  'diving',
+  'catching',
+  'fishing',
+  'combat',
+] as const
+
+export type MasteryId = (typeof MASTERY_IDS)[number]
+
+export type MasteryLevel = number | null
+
+export type MasteryLevels = Record<MasteryId, MasteryLevel>
+
+export function emptyMasteryLevels(): MasteryLevels {
+  return {
+    farming: null,
+    ranching: null,
+    foraging: null,
+    mining: null,
+    diving: null,
+    catching: null,
+    fishing: null,
+    combat: null,
+  }
+}
+
 export type PlayerState = {
   schemaVersion: number
   language: AppLanguage
@@ -11,6 +41,8 @@ export type PlayerState = {
   oceanFarmUnlocked: boolean
   inventory: Record<string, number>
   ownedUtensils: string[]
+  ownedMachines: string[]
+  masteryLevels: MasteryLevels
   museumMarks: Record<string, boolean>
   offeringMarks: Record<string, boolean>
   preferences: Record<string, 'sell' | 'keep'>

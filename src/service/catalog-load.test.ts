@@ -22,6 +22,19 @@ test('a carga do semente devolve itens e os 9 utensílios do catálogo', async (
   expect(loaded.catalog.items.length).toBeGreaterThan(5)
   expect(loaded.catalog.utensils).toHaveLength(9)
   expect(loaded.catalog.utensils.map((utensil) => utensil.id)).toContain('pot')
+  expect(loaded.catalog.machines.map((machine) => machine.id)).toEqual(
+    expect.arrayContaining(['furnace', 'mason-jar', 'dehydrator', 'bee-house']),
+  )
+  expect(loaded.catalog.masteries.map((mastery) => mastery.id)).toEqual([
+    'farming',
+    'ranching',
+    'foraging',
+    'mining',
+    'diving',
+    'catching',
+    'fishing',
+    'combat',
+  ])
   expect(loaded.catalog.recipes.map((recipe) => recipe.id)).toContain('recipe-fish-soup')
   expect(loaded.catalog.recipeIngredients.filter((entry) => entry.recipeId === 'recipe-fish-soup')).toHaveLength(3)
   expect(loaded.catalog.ingredientGroups.map((group) => group.id)).toEqual(

@@ -4,7 +4,7 @@ import { expect, test } from 'vitest'
 import { PERSONAL_SCHEMA_VERSION, PERSONAL_STORAGE_KEY } from '../config/app.ts'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
-import type { PlayerState } from '../types/player-state.ts'
+import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import {
   clearPlayerState,
   exportPlayerState,
@@ -27,6 +27,8 @@ const savedState: PlayerState = {
   oceanFarmUnlocked: true,
   inventory: { turnip: 4 },
   ownedUtensils: ['pot'],
+  ownedMachines: [],
+  masteryLevels: emptyMasteryLevels(),
   museumMarks: { turnip: true },
   offeringMarks: { 'spring-offering': true },
   preferences: { turnip: 'keep' },
@@ -78,6 +80,8 @@ test('exportar, limpar e importar restaura marcações, inventário e idioma', a
   }
   expect(imported.personalState).toEqual(savedState)
   expect(imported.personalState.language).toBe('en')
+  expect(imported.personalState.ownedMachines).toEqual([])
+  expect(imported.personalState.masteryLevels.farming).toBeNull()
 
   const restored = await startApp({
     catalogReader: createFileCatalogReader(seedRoot),
@@ -90,6 +94,47 @@ test('exportar, limpar e importar restaura marcações, inventário e idioma', a
   expect(restored.personalState).toEqual(savedState)
   expect(restored.language).toBe('en')
   expect(restored.catalogVersion).toBe('mvp-0.6.0')
+})
+
+test('arquivo do schema 1 importa sem apagar inventário e marcações', async () => {
+  const storage = createMemoryPersonalStorage()
+  const schema1 = {
+    schemaVersion: 1,
+    language: 'en',
+    day: 12,
+    season: 'spring',
+    year: 2,
+    townRank: 'C',
+    greenhouseUnlocked: true,
+    oceanFarmUnlocked: true,
+    inventory: { turnip: 4 },
+    ownedUtensils: ['pot'],
+    museumMarks: { turnip: true },
+    offeringMarks: { 'spring-offering': true },
+    preferences: { turnip: 'keep' },
+  }
+
+  const imported = importPlayerState(JSON.stringify(schema1), { personalStorage: storage })
+  expect(imported.ok).toBe(true)
+  if (!imported.ok) {
+    return
+  }
+  expect(imported.personalState.schemaVersion).toBe(PERSONAL_SCHEMA_VERSION)
+  expect(imported.personalState.inventory).toEqual({ turnip: 4 })
+  expect(imported.personalState.ownedUtensils).toEqual(['pot'])
+  expect(imported.personalState.museumMarks).toEqual({ turnip: true })
+  expect(imported.personalState.ownedMachines).toEqual([])
+  expect(imported.personalState.masteryLevels).toEqual(emptyMasteryLevels())
+
+  const exported = exportPlayerState({ personalStorage: storage })
+  expect(exported.ok).toBe(true)
+  if (!exported.ok) {
+    return
+  }
+  const payload = JSON.parse(exported.file.contents) as Record<string, unknown>
+  expect(payload.schemaVersion).toBe(PERSONAL_SCHEMA_VERSION)
+  expect(payload.ownedMachines).toEqual([])
+  expect(payload.masteryLevels).toEqual(emptyMasteryLevels())
 })
 
 test('arquivo inválido não grava e mantém o estado atual', async () => {
