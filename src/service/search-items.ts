@@ -2,6 +2,7 @@ import type {
   AppLanguage,
   CatalogDocument,
   GameTerm,
+  ItemListControls,
   ItemPreference,
   ItemSearchHit,
   ItemSearchResult,
@@ -9,6 +10,14 @@ import type {
 import type { PlayerState } from '../types/player-state.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
+import {
+  applyDisplayNameCollisions,
+  buildItemListIndexes,
+  matchesIngredientGroupFilter,
+  matchesItemTypeFilter,
+  resolveListControls,
+  sortItemListRows,
+} from './item-list.ts'
 
 function normalize(value: string): string {
   return value.trim().toLocaleLowerCase()
@@ -43,8 +52,11 @@ export function searchItems(input: {
   query: string
   language: AppLanguage
   personalState: PlayerState
+  listControls?: ItemListControls
 }): ItemSearchResult {
   const query = normalize(input.query)
+  const controls = resolveListControls(input.listControls)
+  const indexes = buildItemListIndexes(input.catalog)
 
   const termsById = new Map(input.catalog.terms.map((term) => [term.id, term]))
   const hits: ItemSearchHit[] = []
@@ -56,6 +68,12 @@ export function searchItems(input: {
       continue
     }
     if (query.length > 0 && !matchesQuery(term, query)) {
+      continue
+    }
+    if (!matchesItemTypeFilter(item.id, controls.typeFilter, indexes)) {
+      continue
+    }
+    if (!matchesIngredientGroupFilter(item.id, controls.groupFilter, indexes)) {
       continue
     }
 
@@ -72,30 +90,24 @@ export function searchItems(input: {
     nameEns.push(term.nameEn)
   }
 
-  const nameCounts = new Map<string, number>()
-  for (const hit of hits) {
-    nameCounts.set(hit.displayName.text, (nameCounts.get(hit.displayName.text) ?? 0) + 1)
-  }
-  for (let index = 0; index < hits.length; index += 1) {
-    const hit = hits[index]
-    const nameEn = nameEns[index]
-    if (!hit || !nameEn) {
-      continue
-    }
-    if ((nameCounts.get(hit.displayName.text) ?? 0) > 1 && hit.displayName.text !== nameEn) {
-      hits[index] = {
-        ...hit,
-        displayName: {
-          ...hit.displayName,
-          text: `${hit.displayName.text} (${nameEn})`,
-        },
-      }
-    }
-  }
+  applyDisplayNameCollisions(hits, nameEns)
 
-  if (hits.length === 0) {
+  const sorted = sortItemListRows(
+    hits.map((hit) => ({
+      itemId: hit.id,
+      displayName: hit.displayName,
+      quantity: hit.quantity,
+      hit,
+    })),
+    controls.sort,
+    input.catalog,
+  )
+
+  const orderedHits = sorted.map((row) => row.hit)
+
+  if (orderedHits.length === 0) {
     return { status: 'no-result', hits: [] }
   }
 
-  return { status: 'results', hits }
+  return { status: 'results', hits: orderedHits }
 }

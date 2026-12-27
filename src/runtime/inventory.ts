@@ -12,7 +12,8 @@ import {
   type MasteryListEntry,
   type UtensilListEntry,
 } from '../service/inventory.ts'
-import type { AppLanguage } from '../types/catalog.ts'
+import type { AppLanguage, ItemListControls } from '../types/catalog.ts'
+import { getItemListControls } from './item-list-controls.ts'
 import type { PersonalStateError } from '../types/player-state.ts'
 import { persistPersonalState, type PersonalStateRuntimeOptions } from './personal-state.ts'
 import type { StartedApp } from './start-app.ts'
@@ -35,8 +36,15 @@ export function listInventory(
   started: StartedApp,
   language: AppLanguage,
   query = '',
+  listControls?: ItemListControls,
 ): InventoryListEntry[] {
-  return listInventoryFromCatalog(started.catalog, started.personalState, language, query)
+  return listInventoryFromCatalog(
+    started.catalog,
+    started.personalState,
+    language,
+    query,
+    listControls ?? getItemListControls(),
+  )
 }
 
 export function listUtensils(started: StartedApp, language: AppLanguage): UtensilListEntry[] {
