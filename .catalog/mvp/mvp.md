@@ -8,7 +8,7 @@ Arquitetura: [.catalog/architecture.md](../architecture.md)
 Interface: [.catalog/interface.md](../interface.md)
 Solução técnica: [.catalog/tech-solution.md](../tech-solution.md)
 
-Tracking: `project_tracking.tool: github`, repositório `thaifurforo/coral-compass`. Release: `none`. Não há changelog de release nesta etapa.
+Tracking: `project_tracking.tool: github`, repositório `thaifurforo/coral-compass`. Release: `github-auto-release`.
 
 As issues abaixo são o registro das stories e das tasks. Elas estão no milestone [MVP](https://github.com/thaifurforo/coral-compass/milestone/1) e no quadro [Coral Compass](https://github.com/users/thaifurforo/projects/4). As stories são sub-issues do PRD, e cada task é sub-issue da sua story. O markdown continua como texto de especificação.
 
@@ -54,8 +54,8 @@ As issues abaixo são o registro das stories e das tasks. Elas estão no milesto
 - Catálogo: primeiro um conjunto semente validado, com fonte e ícone. A ampliação para a cobertura do MVP vem depois dessa validação.
 - Stories: agrupadas por tela. Fundação e catálogo ficam em stories próprias, porque não são telas.
 - Implementação: uma branch e um pull request por task. A base é `main`, ou a branch da task da qual ela depende, enquanto essa dependência não estiver em `main`.
-- Cada pull request roda o CI descrito em [cicd.md](../cicd.md). O merge em `main` publica o GitHub Pages de produção só se esses sensores passarem. O ambiente de teste publica à mão o pull request escolhido.
-- Nome da branch: `cursor/t-XX-descricao-dba7`, em minúsculas.
+- Cada pull request fecha a issue da task, usa branch `{tipo}/{numero-da-issue}-{slug}` e roda o CI e o gate descritos em [cicd.md](../cicd.md). O merge em `main` publica o GitHub Pages de produção e a GitHub Release só se esses sensores passarem. O ambiente de teste publica à mão o pull request escolhido.
+- Nome da branch: `{tipo}/{numero-da-issue}-{slug}`, em minúsculas. Tipos: `feature`, `fix`, `hotfix`, `chore`, `refactor`, `docs` e `release`.
 - Estimativa: o tamanho relativo fica em P, M ou G, sem prazo em dias.
 
 ## Catálogo semente

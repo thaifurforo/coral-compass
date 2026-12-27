@@ -1,0 +1,33 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+  categories:
+    - title: Adicionado
+      labels:
+        - feature
+        - enhancement
+    - title: Alterado
+      labels:
+        - breaking-change
+        - release
+        - refactor
+    - title: Corrigido
+      labels:
+        - bug
+        - fix
+        - hotfix
+    - title: Documentação
+      labels:
+        - documentation
+        - docs
+        - changelog
+    - title: Interno
+      labels:
+        - infra
+        - tests
+        - task
+        - chore
+    - title: Outras alterações
+      labels:
+        - "*"

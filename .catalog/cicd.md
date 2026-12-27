@@ -13,7 +13,7 @@ A base da produção é `/coral-compass/`. A base do teste é `/coral-compass/pr
 
 ## Princípio
 
-Os sensores rodam em cada pull request, durante a implementação. A publicação em produção acontece só depois do merge em `main`, e só se os sensores tiverem passado. O ambiente de teste só muda quando alguém dispara a pipe manual.
+Os sensores rodam em cada pull request, durante a implementação. A publicação em produção acontece só depois do merge em `main`, e só se os sensores tiverem passado. O ambiente de teste só muda quando alguém dispara a pipe manual. O merge em `main` também publica a GitHub Release.
 
 ```text
 custo de correção:
@@ -28,12 +28,22 @@ Gates, nesta ordem:
 
 1. `npm run lint` — ESLint e bloqueio de import fora da ordem das camadas
 2. `npm run typecheck` — TypeScript strict
-3. `npm test` — Vitest e validação do catálogo semente
+3. `npm test` — Vitest, validação do catálogo semente e testes da automação de release
 4. `npm audit --audit-level=high`
 5. `npm run build` com `PAGES_BASE_PATH=/coral-compass/`
 6. `npm run check:dist` — `index.html`, `404.html`, `health.json`, `.nojekyll` e o catálogo
 
 No pull request, o `dist` fica disponível como artefato. O Pages de produção não é atualizado pelo pull request.
+
+O workflow [`.github/workflows/pr-gate.yml`](../.github/workflows/pr-gate.yml) valida o rastreio de todo pull request:
+
+1. O corpo fecha pelo menos uma issue com `Closes`, `Fixes` ou `Resolves`
+2. A issue existe neste repositório
+3. A branch segue `{tipo}/{numero-da-issue}-{slug}` e o número coincide com uma issue fechada
+4. Há exatamente uma label de tipo igual ao prefixo
+5. Se a base for `main`, há exatamente uma label `release:patch`, `release:minor` ou `release:major` coerente com o prefixo
+
+O ruleset de `main` exige os checks `Sensores do pull request` e `Validar rastreio do pull request`.
 
 ## Publicação de produção
 
@@ -44,6 +54,19 @@ Se já existir um preview publicado, o deploy de produção recoloca a pasta `pr
 A fonte do GitHub Pages precisa estar em **GitHub Actions**. Sem essa configuração, o job de deploy falha.
 
 O smoke test depois do deploy confere a página, `health.json` e `catalog/catalog.json`. Se o preview estiver no artefato, o teste também confere `/preview/`.
+
+## Release automática
+
+O workflow [`.github/workflows/auto-release.yml`](../.github/workflows/auto-release.yml) dispara quando um pull request é mesclado em `main`.
+
+1. Revalida issue, branch e labels
+2. Copia para a issue as labels de tipo e de impacto
+3. Calcula a próxima versão SemVer a partir da maior GitHub Release publicada
+4. Cria a tag `vMAJOR.MINOR.PATCH` e a GitHub Release
+
+Sem release anterior, a base é `v0.0.0`. A primeira versão formal deste repositório é a estável `v1.0.0`. `v1.0.0` em diante é latest. `catalogVersion` do jogo continua independente da versão do aplicativo.
+
+As notas seguem [`.github/release.yml`](../.github/release.yml), no formato Keep a Changelog.
 
 ## Publicação de teste
 
@@ -80,11 +103,12 @@ O workflow [`.github/workflows/gc.yml`](../.github/workflows/gc.yml) repete os s
 |---|---|---|
 | `GITHUB_PAGES` | CI | Marca o build para GitHub Pages |
 | `PAGES_BASE_PATH` | CI e preview | Base pública: `/coral-compass/` ou `/coral-compass/preview/` |
-| `GITHUB_TOKEN` | GitHub Actions | Publicação no Pages |
+| `GITHUB_TOKEN` | GitHub Actions | Publicação no Pages, leitura de issues e publicação de release |
 
 Não há `.env` de produção. Progresso pessoal continua só no navegador.
 
 ## Configuração única no GitHub
 
 1. Em Settings → Pages, escolher Source **GitHub Actions**.
-2. Opcional: proteger o environment `github-pages` para aceitar deploy só a partir dos workflows de publicação.
+2. No ruleset **Proteger main**, exigir os checks `Sensores do pull request` e `Validar rastreio do pull request`.
+3. Opcional: proteger o environment `github-pages` para aceitar deploy só a partir dos workflows de publicação.

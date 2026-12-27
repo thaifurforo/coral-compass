@@ -12,12 +12,14 @@ Tracking: `project_tracking.tool: github`. A solução técnica vive neste arqui
 - Design system: [design-system.md](./design-system.md)
 - Tasks: [mvp/mvp.md](./mvp/mvp.md)
 - CI/CD: [cicd.md](./cicd.md)
+- Convenções: [conventions.md](./conventions.md)
+- Tracking: [project-tracking.md](./project-tracking.md)
 
 ## Solução
 
 O MVP é um aplicativo web estático. React e TypeScript mostram as telas. O catálogo do jogo fica em JSON versionado, com fonte por campo, nome em inglês e em pt-BR, e o ícone do jogo já ingerido. As regras de preço, busca, receita, calendário, idioma e referência de ícone ficam fora da UI. O progresso pessoal fica no navegador e pode ser exportado e importado em arquivo local.
 
-A publicação de produção é o GitHub Pages em `https://thaifurforo.github.io/coral-compass/`. Cada pull request roda lint, type-check, testes, auditoria e o build com a base `/coral-compass/`. O site de produção só atualiza depois do merge em `main`. O ambiente de teste fica em `https://thaifurforo.github.io/coral-compass/preview/` e só publica quando a pipe manual recebe o número do pull request.
+A publicação de produção é o GitHub Pages em `https://thaifurforo.github.io/coral-compass/`. Cada pull request fecha uma issue, usa branch tipada e roda lint, type-check, testes, auditoria, o build com a base `/coral-compass/` e o gate de rastreio. O site de produção e a GitHub Release só atualizam depois do merge em `main`. A primeira versão formal do aplicativo é a estável `1.0.0`. O ambiente de teste fica em `https://thaifurforo.github.io/coral-compass/preview/` e só publica quando a pipe manual recebe o número do pull request.
 
 Não há conta, API, leitura de save nem consulta à wiki durante o uso.
 

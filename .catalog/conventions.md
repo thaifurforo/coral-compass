@@ -1,0 +1,52 @@
+# Coral Compass — Convenções
+
+## Commits
+
+- Formato: `tipo(escopo): descrição` (Conventional Commits).
+- Tipos: `feat`, `fix`, `chore`, `test`, `docs`, `refactor`.
+- Commits devem mapear para a issue da entrega.
+
+## Branches
+
+O repositório usa GitHub Flow tipado. A branch de produção é `main`. Não há `develop`.
+
+Nome obrigatório: `{tipo}/{numero-da-issue}-{slug}`, em minúsculas.
+
+- Tipos: `feature`, `fix`, `hotfix`, `chore`, `refactor`, `docs`, `release`
+- Exemplo: `fix/71-conchas-praia`
+- O número no nome da branch precisa ser uma das issues fechadas pelo pull request
+- Pull request empilhado continua permitido: a base pode ser a branch da dependência, com o mesmo padrão de nome e o mesmo vínculo de issue
+
+## Pull requests
+
+Todo pull request, inclusive o que não aponta para `main`:
+
+- Fecha pelo menos uma issue com `Closes #N`, `Fixes #N` ou `Resolves #N`
+- Usa branch no padrão acima
+- Leva exatamente uma label de tipo igual ao prefixo: `feature`, `fix`, `hotfix`, `chore`, `refactor`, `docs` ou `release`
+
+Pull request para `main` também leva exatamente uma label de impacto, coerente com a branch:
+
+- `feature/*` sem `breaking-change` → `release:minor`
+- `fix/*`, `hotfix/*`, `chore/*`, `refactor/*` e `docs/*` sem `breaking-change` → `release:patch`
+- `release/*` ou qualquer branch com `breaking-change` → `release:major`
+
+O gate [`.github/workflows/pr-gate.yml`](../.github/workflows/pr-gate.yml) bloqueia o merge quando essas regras falham.
+
+## Versionamento
+
+- Tags e GitHub Releases usam `vMAJOR.MINOR.PATCH`
+- A primeira versão formal do aplicativo é a estável `v1.0.0`
+- `v1.0.0` em diante é estável e latest
+- `catalogVersion` do jogo permanece independente da versão do aplicativo
+- Depois do merge em `main`, o workflow copia para a issue as labels de tipo e de impacto
+
+## Idioma
+
+Toda a documentação do repositório, descrições de pull request, issues, comentários e release notes devem ser escritas em português brasileiro, com acentuação correta.
+
+## Camadas
+
+```text
+Types → Config → Repository → Service → Runtime → UI
+```
