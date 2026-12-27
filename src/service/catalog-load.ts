@@ -13,6 +13,8 @@ import type {
   GameIcon,
   IngredientGroup,
   IngredientGroupMember,
+  ItemType,
+  ItemTypeMember,
   ItemPrice,
   OfferingRequirement,
   PlantingFact,
@@ -365,6 +367,46 @@ function readIngredientGroups(value: unknown): IngredientGroup[] | null {
   return groups
 }
 
+function readItemTypes(value: unknown): ItemType[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const itemTypes: ItemType[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const id = asString(entry.id)
+    const termId = asString(entry.termId)
+    if (!id || !termId) {
+      return null
+    }
+    itemTypes.push({ id, termId })
+  }
+  return itemTypes
+}
+
+function readItemTypeMembers(value: unknown): ItemTypeMember[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const members: ItemTypeMember[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const itemId = asString(entry.itemId)
+    const typeId = asString(entry.typeId)
+    if (!itemId || !typeId) {
+      return null
+    }
+    members.push({ itemId, typeId })
+  }
+  return members
+}
+
 function readIngredientGroupMembers(value: unknown): IngredientGroupMember[] | null {
   if (!Array.isArray(value)) {
     return null
@@ -545,6 +587,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   const recipeIngredients = readRecipeIngredients(parsed.recipeIngredients)
   const ingredientGroups = readIngredientGroups(parsed.ingredientGroups)
   const ingredientGroupMembers = readIngredientGroupMembers(parsed.ingredientGroupMembers)
+  const itemTypes = readItemTypes(parsed.itemTypes)
+  const itemTypeMembers = readItemTypeMembers(parsed.itemTypeMembers)
   const artisanUses = readArtisanUses(parsed.artisanUses)
   const templeOfferings = readTempleOfferings(parsed.templeOfferings)
   const offeringRequirements = readOfferingRequirements(parsed.offeringRequirements)
@@ -559,6 +603,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
     !recipeIngredients ||
     !ingredientGroups ||
     !ingredientGroupMembers ||
+    !itemTypes ||
+    !itemTypeMembers ||
     !artisanUses ||
     !templeOfferings ||
     !offeringRequirements
@@ -596,6 +642,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       recipeIngredients,
       ingredientGroups,
       ingredientGroupMembers,
+      itemTypes,
+      itemTypeMembers,
       artisanUses,
       templeOfferings,
       offeringRequirements,

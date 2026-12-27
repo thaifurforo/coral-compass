@@ -15,7 +15,7 @@ test('a carga do semente devolve itens e os 9 utensílios do catálogo', async (
     return
   }
 
-  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.6.1')
+  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.7.0')
   expect(loaded.catalog.items.map((item) => item.id)).toEqual(
     expect.arrayContaining(['turnip', 'cauliflower', 'shrimp', 'sake', 'fish-soup']),
   )
@@ -52,6 +52,13 @@ test('a carga do semente devolve itens e os 9 utensílios do catálogo', async (
   expect(loaded.catalog.ingredientGroupMembers.map((member) => member.itemId)).toEqual(
     expect.arrayContaining(['shrimp', 'turnip', 'cauliflower']),
   )
+  expect(loaded.catalog.itemTypes.map((type) => type.id)).toContain('vegetable')
+  expect(
+    loaded.catalog.itemTypeMembers.some(
+      (member) => member.itemId === 'turnip' && member.typeId === 'vegetable',
+    ),
+  ).toBe(true)
+  expect(loaded.catalog.itemTypeMembers.some((member) => member.itemId === 'fish-soup')).toBe(false)
   expect(loaded.catalog.artisanUses.length).toBeGreaterThan(0)
   expect(loaded.catalog.templeOfferings).toEqual(
     expect.arrayContaining([{ id: 'spring-sesajen', termId: 'spring-sesajen', altarTermId: 'crop-altar' }]),

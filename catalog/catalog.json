@@ -1,8 +1,8 @@
 {
   "manifest": {
-    "catalogVersion": "mvp-0.6.1",
-    "generatedAt": "2026-12-26",
-    "notes": "Catálogo com itens de consulta e crafting, receitas do menu Criação e receitas de processamento. Nomes em pt-BR confirmados pelo Game.locres da instalação local do jogo."
+    "catalogVersion": "mvp-0.7.0",
+    "generatedAt": "2026-12-27",
+    "notes": "Catálogo com tipos de item pelo campo Type da ficha em coralisland.wiki, itens de consulta e crafting, receitas do menu Criação e receitas de processamento. Grupos de ingrediente de mvp-0.6.1 preservados. Nomes em pt-BR confirmados pelo Game.locres quando disponível."
   },
   "sources": [
     {
@@ -7136,6 +7136,1049 @@
       "name": "Coral Island Game.locres",
       "kind": "game-text",
       "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "wiki-anemone-auto-fertilizer",
+      "name": "Anemone auto fertilizer",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Anemone_auto_fertilizer",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-anemone-auto-harvest",
+      "name": "Anemone auto harvest",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Anemone_auto_harvest",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-anemone-auto-seed",
+      "name": "Anemone auto seed",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Anemone_auto_seed",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-anemone-auto-sfh",
+      "name": "Anemone auto SFH",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Anemone_auto_SFH",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-arame",
+      "name": "Arame",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Arame",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-arame-chips",
+      "name": "Arame chips",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Arame_chips",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-auto-fertilizer",
+      "name": "Auto fertilizer",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Auto_fertilizer",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-auto-seed",
+      "name": "Auto seed",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Auto_seed",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-auto-sfh",
+      "name": "Auto SFH",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Auto_SFH",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-bait-meat",
+      "name": "Bait meat",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Bait_meat",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-bay-scallop",
+      "name": "Bay scallop",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Bay_scallop",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-belon-oyster",
+      "name": "Belon oyster",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Belon_oyster",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-black-sea-urchin",
+      "name": "Black sea urchin",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Black_sea_urchin",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-black-trumpet-chips",
+      "name": "Black trumpet chips",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Black_trumpet_chips",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-blue-oyster",
+      "name": "Blue oyster",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Blue_oyster",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-bone",
+      "name": "Bone",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Bone",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-calico-scallop",
+      "name": "Calico scallop",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Calico_scallop",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-candied-tree-seed",
+      "name": "Candied tree seed",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Candied_tree_seed",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-coral-cap-chips",
+      "name": "Coral cap chips",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Coral_cap_chips",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-crawler-trap",
+      "name": "Crawler trap",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Crawler_trap",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-crawling-critter-scent",
+      "name": "Crawling critter scent",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Crawling_critter_scent",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-cursed-fragment",
+      "name": "Cursed fragment",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Cursed_fragment",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dark-essence",
+      "name": "Dark essence",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dark_essence",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-decoy",
+      "name": "Decoy",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Decoy",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-amber-pen-shell",
+      "name": "Dried amber pen shell",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_amber_pen_shell",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-bay-scallop",
+      "name": "Dried bay scallop",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_bay_scallop",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-belon-oyster",
+      "name": "Dried belon oyster",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_belon_oyster",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-black-sea-urchin",
+      "name": "Dried black sea urchin",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_black_sea_urchin",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-blood-clam",
+      "name": "Dried blood clam",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_blood_clam",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-blue-mussel",
+      "name": "Dried blue mussel",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_blue_mussel",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-blue-oyster",
+      "name": "Dried blue oyster",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_blue_oyster",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-calico-scallop",
+      "name": "Dried calico scallop",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_calico_scallop",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-cherrystone-clam",
+      "name": "Dried cherrystone clam",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_cherrystone_clam",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-duck-mussel",
+      "name": "Dried duck mussel",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_duck_mussel",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-eastern-oyster",
+      "name": "Dried eastern oyster",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_eastern_oyster",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-geoduck",
+      "name": "Dried geoduck",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_geoduck",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-gooseneck-barnacle",
+      "name": "Dried gooseneck barnacle",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_gooseneck_barnacle",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-green-lip-mussel",
+      "name": "Dried green lip mussel",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_green_lip_mussel",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-green-sea-urchin",
+      "name": "Dried green sea urchin",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_green_sea_urchin",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-heart-urchin",
+      "name": "Dried heart urchin",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_heart_urchin",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-horse-mussel",
+      "name": "Dried horse mussel",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_horse_mussel",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-jackknife-clam",
+      "name": "Dried jackknife clam",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_jackknife_clam",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-king-scallop",
+      "name": "Dried king scallop",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_king_scallop",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-kumamoto-oyster",
+      "name": "Dried kumamoto oyster",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_kumamoto_oyster",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-mediterranean-scallop",
+      "name": "Dried mediterranean scallop",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_mediterranean_scallop",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-olympia-oyster",
+      "name": "Dried olympia oyster",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_olympia_oyster",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-pacific-oyster",
+      "name": "Dried pacific oyster",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_pacific_oyster",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-patagonian-scallop",
+      "name": "Dried patagonian scallop",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_patagonian_scallop",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-purple-urchin",
+      "name": "Dried purple urchin",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_purple_urchin",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-quahog",
+      "name": "Dried quahog",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_quahog",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-queen-scallop",
+      "name": "Dried queen scallop",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_queen_scallop",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-razor-clam",
+      "name": "Dried razor clam",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_razor_clam",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-red-sea-urchin",
+      "name": "Dried red sea urchin",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_red_sea_urchin",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-steamer-clam",
+      "name": "Dried steamer clam",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_steamer_clam",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-dried-zebra-mussel",
+      "name": "Dried zebra mussel",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Dried_zebra_mussel",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-earth-essence",
+      "name": "Earth essence",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Earth_essence",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-fertilizer-i",
+      "name": "Fertilizer I",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Fertilizer_I",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-fertilizer-ii",
+      "name": "Fertilizer II",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Fertilizer_II",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-fertilizer-iii",
+      "name": "Fertilizer III",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Fertilizer_III",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-flame-essence",
+      "name": "Flame essence",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Flame_essence",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-flash-i",
+      "name": "Flash I",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Flash_I",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-flash-ii",
+      "name": "Flash II",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Flash_II",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-flash-iii",
+      "name": "Flash III",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Flash_III",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-float-trap",
+      "name": "Float trap",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Float_trap",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-floating-critter-scent",
+      "name": "Floating critter scent",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Floating_critter_scent",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-flower-bouquet",
+      "name": "Flower bouquet",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Flower_bouquet",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-flyer",
+      "name": "Flyer",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Flyer",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-flying-insect-scent",
+      "name": "Flying insect scent",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Flying_insect_scent",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-flying-insect-trap",
+      "name": "Flying insect trap",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Flying_insect_trap",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-glue-trap",
+      "name": "Glue trap",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Glue_trap",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-goat-yogurt",
+      "name": "Goat yogurt",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Goat_yogurt",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-ground-insect-scent",
+      "name": "Ground insect scent",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Ground_insect_scent",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-ground-insect-trap",
+      "name": "Ground insect trap",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Ground_insect_trap",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-hay-arch",
+      "name": "Hay arch",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Hay_arch",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-hay-chest",
+      "name": "Hay chest",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Hay_chest",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-hay-fence",
+      "name": "Hay fence",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Hay_fence",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-hay-floor-tile",
+      "name": "Hay floor tile",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Hay_floor_tile",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-hay-gate",
+      "name": "Hay gate",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Hay_gate",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-hay-sign",
+      "name": "Hay sign",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Hay_sign",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-heart-urchin",
+      "name": "Heart urchin",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Heart_urchin",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-hedge-fence",
+      "name": "Hedge fence",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Hedge_fence",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-hedge-gate",
+      "name": "Hedge gate",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Hedge_gate",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-hydro-i",
+      "name": "Hydro I",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Hydro_I",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-hydro-ii",
+      "name": "Hydro II",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Hydro_II",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-hydro-iii",
+      "name": "Hydro III",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Hydro_III",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-kombu-chips",
+      "name": "Kombu chips",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Kombu_chips",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-kumamoto-oyster",
+      "name": "Kumamoto oyster",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Kumamoto_oyster",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-large-fish-bait",
+      "name": "Large fish bait",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Large_fish_bait",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-lumina-sprinkler-ii",
+      "name": "Lumina sprinkler II",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Lumina_sprinkler_II",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-lumina-sprinkler-iii",
+      "name": "Lumina sprinkler III",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Lumina_sprinkler_III",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-mahogany-seeds",
+      "name": "Mahogany seeds",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Mahogany_seeds",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-makeshift-arch",
+      "name": "Makeshift arch",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Makeshift_arch",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-makeshift-chest",
+      "name": "Makeshift chest",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Makeshift_chest",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-makeshift-fence",
+      "name": "Makeshift fence",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Makeshift_fence",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-makeshift-floor-tile",
+      "name": "Makeshift floor tile",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Makeshift_floor_tile",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-makeshift-gate",
+      "name": "Makeshift gate",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Makeshift_gate",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-makeshift-path",
+      "name": "Makeshift path",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Makeshift_path",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-makeshift-scarecrow",
+      "name": "Makeshift scarecrow",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Makeshift_scarecrow",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-makeshift-sign",
+      "name": "Makeshift sign",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Makeshift_sign",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-matsutake-chips",
+      "name": "Matsutake chips",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Matsutake_chips",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-mediterranean-scallop",
+      "name": "Mediterranean scallop",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Mediterranean_scallop",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-medium-fish-bait",
+      "name": "Medium fish bait",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Medium_fish_bait",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-morel-chips",
+      "name": "Morel chips",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Morel_chips",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-mushroom-log",
+      "name": "Mushroom log",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Mushroom_log",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-mushroom-tree-seeds",
+      "name": "Mushroom tree seeds",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Mushroom_tree_seeds",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-olympia-oyster",
+      "name": "Olympia oyster",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Olympia_oyster",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-ordinary-scarecrow",
+      "name": "Ordinary scarecrow",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Ordinary_scarecrow",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-pacific-oyster",
+      "name": "Pacific oyster",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Pacific_oyster",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-patagonian-scallop",
+      "name": "Patagonian scallop",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Patagonian_scallop",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-poison-sac",
+      "name": "Poison sac",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Poison_sac",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-poplar-seeds",
+      "name": "Poplar seeds",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Poplar_seeds",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-purple-urchin",
+      "name": "Purple urchin",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Purple_urchin",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-queen-scallop",
+      "name": "Queen scallop",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Queen_scallop",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-scrap-floor-tile",
+      "name": "Scrap floor tile",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Scrap_floor_tile",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-scrap-gate",
+      "name": "Scrap gate",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Scrap_gate",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-scrap-sign",
+      "name": "Scrap sign",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Scrap_sign",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-scuba-snack",
+      "name": "Scuba snack",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Scuba_snack",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-sea-grapes",
+      "name": "Sea grapes",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Sea_grapes",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-sea-grapes-chips",
+      "name": "Sea grapes chips",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Sea_grapes_chips",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-sea-lettuce",
+      "name": "Sea lettuce",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Sea_lettuce",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-sea-lettuce-chips",
+      "name": "Sea lettuce chips",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Sea_lettuce_chips",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-sea-mushroom-chips",
+      "name": "Sea mushroom chips",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Sea_mushroom_chips",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-seaweed-chips",
+      "name": "Seaweed chips",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Seaweed_chips",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-seed-maker",
+      "name": "Seed maker",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Seed_maker",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-shiitake-chips",
+      "name": "Shiitake chips",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Shiitake_chips",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-shock-trap",
+      "name": "Shock trap",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Shock_trap",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-slime-of-replication",
+      "name": "Slime of replication",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Slime_of_replication",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-slime-of-transmutation",
+      "name": "Slime of transmutation",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Slime_of_transmutation",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-slime-trap",
+      "name": "Slime trap",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Slime_trap",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-small-fish-bait",
+      "name": "Small fish bait",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Small_fish_bait",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-solar-fragment",
+      "name": "Solar fragment",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Solar_fragment",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-solar-panel",
+      "name": "Solar panel",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Solar_panel",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-spikes",
+      "name": "Spikes",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Spikes",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-spring-trap",
+      "name": "Spring trap",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Spring_trap",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-sprinkler-i",
+      "name": "Sprinkler I",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Sprinkler_I",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-sprinkler-ii",
+      "name": "Sprinkler II",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Sprinkler_II",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-sprinkler-iii",
+      "name": "Sprinkler III",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Sprinkler_III",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-stinger",
+      "name": "Stinger",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Stinger",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-stone-arch",
+      "name": "Stone arch",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Stone_arch",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-stone-chest",
+      "name": "Stone chest",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Stone_chest",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-stone-fence",
+      "name": "Stone fence",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Stone_fence",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-stone-floor-tile",
+      "name": "Stone floor tile",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Stone_floor_tile",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-stone-gate",
+      "name": "Stone gate",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Stone_gate",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-stone-path",
+      "name": "Stone path",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Stone_path",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-stone-sign",
+      "name": "Stone sign",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Stone_sign",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-water-essence",
+      "name": "Water essence",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Water_essence",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-wind-essence",
+      "name": "Wind essence",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Wind_essence",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-wood-floor-tile",
+      "name": "Wood floor tile",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Wood_floor_tile",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "wiki-wood-path",
+      "name": "Wood path",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/Wood_path",
+      "capturedAt": "2026-12-27"
     }
   ],
   "terms": [
@@ -20874,6 +21917,214 @@
       "namePtBr": "Concha de vênus nimbosa",
       "ptBrStatus": "confirmed",
       "sourceId": "game-text-coral-island"
+    },
+    {
+      "id": "artisan",
+      "kind": "item-type",
+      "nameEn": "artisan",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-aging-barrel"
+    },
+    {
+      "id": "fruit",
+      "kind": "item-type",
+      "nameEn": "Fruit",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-almond"
+    },
+    {
+      "id": "grain",
+      "kind": "item-type",
+      "nameEn": "Grain",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-amaranth"
+    },
+    {
+      "id": "gem",
+      "kind": "item-type",
+      "nameEn": "Gem",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-amber"
+    },
+    {
+      "id": "artifact",
+      "kind": "item-type",
+      "nameEn": "Artifact",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-ancient-battery"
+    },
+    {
+      "id": "sprinkler",
+      "kind": "item-type",
+      "nameEn": "Sprinkler",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-anemone-auto-fertilizer"
+    },
+    {
+      "id": "scavengeable",
+      "kind": "item-type",
+      "nameEn": "Scavengeable",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-arame"
+    },
+    {
+      "id": "vegetable",
+      "kind": "item-type",
+      "nameEn": "Vegetable",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-artichoke"
+    },
+    {
+      "id": "loot",
+      "kind": "item-type",
+      "nameEn": "Loot",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-bait-meat"
+    },
+    {
+      "id": "consumable",
+      "kind": "item-type",
+      "nameEn": "Consumable",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-ball-of-goop"
+    },
+    {
+      "id": "resource",
+      "kind": "item-type",
+      "nameEn": "Resource",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-battery"
+    },
+    {
+      "id": "flower",
+      "kind": "item-type",
+      "nameEn": "Flower",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-blue-dahlia"
+    },
+    {
+      "id": "fossil",
+      "kind": "item-type",
+      "nameEn": "Fossil",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-brontosaurus-hip"
+    },
+    {
+      "id": "insect",
+      "kind": "item-type",
+      "nameEn": "Insect",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-cecropia-caterpillar"
+    },
+    {
+      "id": "trap",
+      "kind": "item-type",
+      "nameEn": "Trap",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-crawler-trap"
+    },
+    {
+      "id": "bombs",
+      "kind": "item-type",
+      "nameEn": "Bombs",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-explosive-i"
+    },
+    {
+      "id": "fertilizer",
+      "kind": "item-type",
+      "nameEn": "fertilizer",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-fertilizer-i"
+    },
+    {
+      "id": "others",
+      "kind": "item-type",
+      "nameEn": "Others",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-flower-bouquet"
+    },
+    {
+      "id": "misc",
+      "kind": "item-type",
+      "nameEn": "Misc",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-flyer"
+    },
+    {
+      "id": "critter",
+      "kind": "item-type",
+      "nameEn": "Critter",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-fuchsia-flatworm"
+    },
+    {
+      "id": "decor",
+      "kind": "item-type",
+      "nameEn": "Decor",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-hay-arch"
+    },
+    {
+      "id": "baits",
+      "kind": "item-type",
+      "nameEn": "Baits",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-large-fish-bait"
+    },
+    {
+      "id": "townie",
+      "kind": "item-type",
+      "nameEn": "Townie",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-lily"
+    },
+    {
+      "id": "scarecrow",
+      "kind": "item-type",
+      "nameEn": "Scarecrow",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-makeshift-scarecrow"
+    },
+    {
+      "id": "producer",
+      "kind": "item-type",
+      "nameEn": "Producer",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-mushroom-log"
+    },
+    {
+      "id": "mushroom",
+      "kind": "item-type",
+      "nameEn": "Mushroom",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-pink-coralcap"
     }
   ],
   "items": [
@@ -94979,6 +96230,2928 @@
       "entityId": "sunray-venus-shell",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "artisan",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-aging-barrel"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "aging-barrel",
+      "fieldName": "itemType",
+      "sourceId": "wiki-aging-barrel"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "fruit",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-almond"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "almond",
+      "fieldName": "itemType",
+      "sourceId": "wiki-almond"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "grain",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-amaranth"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "amaranth",
+      "fieldName": "itemType",
+      "sourceId": "wiki-amaranth"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "gem",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-amber"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "amber",
+      "fieldName": "itemType",
+      "sourceId": "wiki-amber"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "amethyst",
+      "fieldName": "itemType",
+      "sourceId": "wiki-amethyst"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "artifact",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-ancient-battery"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "ancient-battery",
+      "fieldName": "itemType",
+      "sourceId": "wiki-ancient-battery"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "ancient-compass",
+      "fieldName": "itemType",
+      "sourceId": "wiki-ancient-compass"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "ancient-map",
+      "fieldName": "itemType",
+      "sourceId": "wiki-ancient-map"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "ancient-rainbow-armband",
+      "fieldName": "itemType",
+      "sourceId": "wiki-ancient-rainbow-armband"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "sprinkler",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-anemone-auto-fertilizer"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "anemone-auto-fertilizer",
+      "fieldName": "itemType",
+      "sourceId": "wiki-anemone-auto-fertilizer"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "anemone-auto-harvest",
+      "fieldName": "itemType",
+      "sourceId": "wiki-anemone-auto-harvest"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "anemone-auto-seed",
+      "fieldName": "itemType",
+      "sourceId": "wiki-anemone-auto-seed"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "anemone-auto-sfh",
+      "fieldName": "itemType",
+      "sourceId": "wiki-anemone-auto-sfh"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "apple",
+      "fieldName": "itemType",
+      "sourceId": "wiki-apple"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "aquamarine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-aquamarine"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "scavengeable",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-arame"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "arame",
+      "fieldName": "itemType",
+      "sourceId": "wiki-arame"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "vegetable",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-artichoke"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "artichoke",
+      "fieldName": "itemType",
+      "sourceId": "wiki-artichoke"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "auto-fertilizer",
+      "fieldName": "itemType",
+      "sourceId": "wiki-auto-fertilizer"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "auto-seed",
+      "fieldName": "itemType",
+      "sourceId": "wiki-auto-seed"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "auto-sfh",
+      "fieldName": "itemType",
+      "sourceId": "wiki-auto-sfh"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "avocado",
+      "fieldName": "itemType",
+      "sourceId": "wiki-avocado"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "azurite",
+      "fieldName": "itemType",
+      "sourceId": "wiki-azurite"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "loot",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-bait-meat"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bait-meat",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bait-meat"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "consumable",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-ball-of-goop"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "ball-of-goop",
+      "fieldName": "itemType",
+      "sourceId": "wiki-ball-of-goop"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bamboo-shoot",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bamboo-shoot"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "banana",
+      "fieldName": "itemType",
+      "sourceId": "wiki-banana"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "barley",
+      "fieldName": "itemType",
+      "sourceId": "wiki-barley"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "basil",
+      "fieldName": "itemType",
+      "sourceId": "wiki-basil"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bat-wing",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bat-wing"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "batik-shawl",
+      "fieldName": "itemType",
+      "sourceId": "wiki-batik-shawl"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "resource",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-battery"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "battery",
+      "fieldName": "itemType",
+      "sourceId": "wiki-battery"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bay-scallop",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bay-scallop"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "beach-snow-globe",
+      "fieldName": "itemType",
+      "sourceId": "wiki-beach-snow-globe"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "beaded-necklace",
+      "fieldName": "itemType",
+      "sourceId": "wiki-beaded-necklace"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bee-house",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bee-house"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "beet",
+      "fieldName": "itemType",
+      "sourceId": "wiki-beet"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bell-pepper",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bell-pepper"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "beryl",
+      "fieldName": "itemType",
+      "sourceId": "wiki-beryl"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "black-opal",
+      "fieldName": "itemType",
+      "sourceId": "wiki-black-opal"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "blackberry",
+      "fieldName": "itemType",
+      "sourceId": "wiki-blackberry"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "flower",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-blue-dahlia"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "blue-dahlia",
+      "fieldName": "itemType",
+      "sourceId": "wiki-blue-dahlia"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "blue-mask",
+      "fieldName": "itemType",
+      "sourceId": "wiki-blue-mask"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "blue-oyster",
+      "fieldName": "itemType",
+      "sourceId": "wiki-blue-oyster"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "blue-quartz",
+      "fieldName": "itemType",
+      "sourceId": "wiki-blue-quartz"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bluebell-blossom",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bluebell-blossom"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "blueberry",
+      "fieldName": "itemType",
+      "sourceId": "wiki-blueberry"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bluecole",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bluecole"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bok-choy",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bok-choy"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bone",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bone"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "broken-blade",
+      "fieldName": "itemType",
+      "sourceId": "wiki-broken-blade"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "broken-sundial",
+      "fieldName": "itemType",
+      "sourceId": "wiki-broken-sundial"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "fossil",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-brontosaurus-hip"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "brontosaurus-hip",
+      "fieldName": "itemType",
+      "sourceId": "wiki-brontosaurus-hip"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "brontosaurus-leg",
+      "fieldName": "itemType",
+      "sourceId": "wiki-brontosaurus-leg"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "brontosaurus-skull",
+      "fieldName": "itemType",
+      "sourceId": "wiki-brontosaurus-skull"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "brontosaurus-spine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-brontosaurus-spine"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "brontosaurus-tail",
+      "fieldName": "itemType",
+      "sourceId": "wiki-brontosaurus-tail"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "brontosaurus-torso",
+      "fieldName": "itemType",
+      "sourceId": "wiki-brontosaurus-torso"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bronze-bar",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bronze-bar"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bronze-hammer",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bronze-hammer"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bronze-kelp",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bronze-kelp"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bronze-kelp-essence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bronze-kelp-essence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bronze-ore",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bronze-ore"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "bronze-statue",
+      "fieldName": "itemType",
+      "sourceId": "wiki-bronze-statue"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "cactus",
+      "fieldName": "itemType",
+      "sourceId": "wiki-cactus"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "candied-tree-seed",
+      "fieldName": "itemType",
+      "sourceId": "wiki-candied-tree-seed"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "canola",
+      "fieldName": "itemType",
+      "sourceId": "wiki-canola"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "carrot",
+      "fieldName": "itemType",
+      "sourceId": "wiki-carrot"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "carved-ring-holder",
+      "fieldName": "itemType",
+      "sourceId": "wiki-carved-ring-holder"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "cassete-player",
+      "fieldName": "itemType",
+      "sourceId": "wiki-cassete-player"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "cauliflower",
+      "fieldName": "itemType",
+      "sourceId": "wiki-cauliflower"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "insect",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-cecropia-caterpillar"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "cecropia-caterpillar",
+      "fieldName": "itemType",
+      "sourceId": "wiki-cecropia-caterpillar"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "centipede",
+      "fieldName": "itemType",
+      "sourceId": "wiki-centipede"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "ceramic-vase",
+      "fieldName": "itemType",
+      "sourceId": "wiki-ceramic-vase"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "chard",
+      "fieldName": "itemType",
+      "sourceId": "wiki-chard"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "cheese-press",
+      "fieldName": "itemType",
+      "sourceId": "wiki-cheese-press"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "chipped-helmet",
+      "fieldName": "itemType",
+      "sourceId": "wiki-chipped-helmet"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "chipped-pottery-jug",
+      "fieldName": "itemType",
+      "sourceId": "wiki-chipped-pottery-jug"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "clay-vessel",
+      "fieldName": "itemType",
+      "sourceId": "wiki-clay-vessel"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "coal",
+      "fieldName": "itemType",
+      "sourceId": "wiki-coal"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "cocoa-bean",
+      "fieldName": "itemType",
+      "sourceId": "wiki-cocoa-bean"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "coconut",
+      "fieldName": "itemType",
+      "sourceId": "wiki-coconut"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "coffee-bean",
+      "fieldName": "itemType",
+      "sourceId": "wiki-coffee-bean"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "compost",
+      "fieldName": "itemType",
+      "sourceId": "wiki-compost"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "compost-bin",
+      "fieldName": "itemType",
+      "sourceId": "wiki-compost-bin"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "corn",
+      "fieldName": "itemType",
+      "sourceId": "wiki-corn"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "cotton",
+      "fieldName": "itemType",
+      "sourceId": "wiki-cotton"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "cranberry",
+      "fieldName": "itemType",
+      "sourceId": "wiki-cranberry"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "trap",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-crawler-trap"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "crawler-trap",
+      "fieldName": "itemType",
+      "sourceId": "wiki-crawler-trap"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "crawling-critter-scent",
+      "fieldName": "itemType",
+      "sourceId": "wiki-crawling-critter-scent"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "cricket",
+      "fieldName": "itemType",
+      "sourceId": "wiki-cricket"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "crystal",
+      "fieldName": "itemType",
+      "sourceId": "wiki-crystal"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "crystal-ball",
+      "fieldName": "itemType",
+      "sourceId": "wiki-crystal-ball"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "cucumber",
+      "fieldName": "itemType",
+      "sourceId": "wiki-cucumber"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "cursed-fragment",
+      "fieldName": "itemType",
+      "sourceId": "wiki-cursed-fragment"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "daisy",
+      "fieldName": "itemType",
+      "sourceId": "wiki-daisy"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "dark-essence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-dark-essence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "decoy",
+      "fieldName": "itemType",
+      "sourceId": "wiki-decoy"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "dehydrator",
+      "fieldName": "itemType",
+      "sourceId": "wiki-dehydrator"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "diamond",
+      "fieldName": "itemType",
+      "sourceId": "wiki-diamond"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "diorite",
+      "fieldName": "itemType",
+      "sourceId": "wiki-diorite"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "dragonfly",
+      "fieldName": "itemType",
+      "sourceId": "wiki-dragonfly"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "dragonfruit",
+      "fieldName": "itemType",
+      "sourceId": "wiki-dragonfruit"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "dumbphone",
+      "fieldName": "itemType",
+      "sourceId": "wiki-dumbphone"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "durian",
+      "fieldName": "itemType",
+      "sourceId": "wiki-durian"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "earth-essence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-earth-essence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "eggplant",
+      "fieldName": "itemType",
+      "sourceId": "wiki-eggplant"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "emerald",
+      "fieldName": "itemType",
+      "sourceId": "wiki-emerald"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "bombs",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-explosive-i"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "explosive-i",
+      "fieldName": "itemType",
+      "sourceId": "wiki-explosive-i"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "explosive-ii",
+      "fieldName": "itemType",
+      "sourceId": "wiki-explosive-ii"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "explosive-iii",
+      "fieldName": "itemType",
+      "sourceId": "wiki-explosive-iii"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "extractor",
+      "fieldName": "itemType",
+      "sourceId": "wiki-extractor"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "fairy-rose",
+      "fieldName": "itemType",
+      "sourceId": "wiki-fairy-rose"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "fertilizer",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-fertilizer-i"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "fertilizer-i",
+      "fieldName": "itemType",
+      "sourceId": "wiki-fertilizer-i"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "fertilizer-ii",
+      "fieldName": "itemType",
+      "sourceId": "wiki-fertilizer-ii"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "fertilizer-iii",
+      "fieldName": "itemType",
+      "sourceId": "wiki-fertilizer-iii"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "fiber",
+      "fieldName": "itemType",
+      "sourceId": "wiki-fiber"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "fire-agate",
+      "fieldName": "itemType",
+      "sourceId": "wiki-fire-agate"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "firefly",
+      "fieldName": "itemType",
+      "sourceId": "wiki-firefly"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "flame-essence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-flame-essence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "flash-i",
+      "fieldName": "itemType",
+      "sourceId": "wiki-flash-i"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "flash-ii",
+      "fieldName": "itemType",
+      "sourceId": "wiki-flash-ii"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "flash-iii",
+      "fieldName": "itemType",
+      "sourceId": "wiki-flash-iii"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "float-trap",
+      "fieldName": "itemType",
+      "sourceId": "wiki-float-trap"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "floating-critter-scent",
+      "fieldName": "itemType",
+      "sourceId": "wiki-floating-critter-scent"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "others",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-flower-bouquet"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "flower-bouquet",
+      "fieldName": "itemType",
+      "sourceId": "wiki-flower-bouquet"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "fly",
+      "fieldName": "itemType",
+      "sourceId": "wiki-fly"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "misc",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-flyer"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "flyer",
+      "fieldName": "itemType",
+      "sourceId": "wiki-flyer"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "flying-dragon-teapot",
+      "fieldName": "itemType",
+      "sourceId": "wiki-flying-dragon-teapot"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "flying-insect-scent",
+      "fieldName": "itemType",
+      "sourceId": "wiki-flying-insect-scent"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "flying-insect-trap",
+      "fieldName": "itemType",
+      "sourceId": "wiki-flying-insect-trap"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "critter",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-fuchsia-flatworm"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "fuchsia-flatworm",
+      "fieldName": "itemType",
+      "sourceId": "wiki-fuchsia-flatworm"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "furnace",
+      "fieldName": "itemType",
+      "sourceId": "wiki-furnace"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gallimimus-claw",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gallimimus-claw"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gallimimus-pelvis",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gallimimus-pelvis"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gallimimus-skull",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gallimimus-skull"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gallimimus-spine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gallimimus-spine"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gallimimus-tail",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gallimimus-tail"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gallimimus-torso",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gallimimus-torso"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gardenia",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gardenia"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gardonite-ring",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gardonite-ring"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "garlic",
+      "fieldName": "itemType",
+      "sourceId": "wiki-garlic"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "garnet",
+      "fieldName": "itemType",
+      "sourceId": "wiki-garnet"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gemstone-beads",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gemstone-beads"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gemstone-bonsai",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gemstone-bonsai"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gemstone-candlestick",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gemstone-candlestick"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gemstone-hourglass",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gemstone-hourglass"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "geoduck",
+      "fieldName": "itemType",
+      "sourceId": "wiki-geoduck"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "giant-clam",
+      "fieldName": "itemType",
+      "sourceId": "wiki-giant-clam"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "giant-isopod",
+      "fieldName": "itemType",
+      "sourceId": "wiki-giant-isopod"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "ginger",
+      "fieldName": "itemType",
+      "sourceId": "wiki-ginger"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "ginseng",
+      "fieldName": "itemType",
+      "sourceId": "wiki-ginseng"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "giraffe-seahorse",
+      "fieldName": "itemType",
+      "sourceId": "wiki-giraffe-seahorse"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "glass",
+      "fieldName": "itemType",
+      "sourceId": "wiki-glass"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "glass-bowl",
+      "fieldName": "itemType",
+      "sourceId": "wiki-glass-bowl"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "glass-star",
+      "fieldName": "itemType",
+      "sourceId": "wiki-glass-star"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "glue-trap",
+      "fieldName": "itemType",
+      "sourceId": "wiki-glue-trap"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gold-bar",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gold-bar"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gold-earring",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gold-earring"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gold-fish",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gold-fish"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gold-kelp",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gold-kelp"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gold-kelp-essence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gold-kelp-essence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gold-ore",
+      "fieldName": "itemType",
+      "sourceId": "wiki-gold-ore"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "golden-bell",
+      "fieldName": "itemType",
+      "sourceId": "wiki-golden-bell"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "golden-keris",
+      "fieldName": "itemType",
+      "sourceId": "wiki-golden-keris"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "goldglow",
+      "fieldName": "itemType",
+      "sourceId": "wiki-goldglow"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "granite",
+      "fieldName": "itemType",
+      "sourceId": "wiki-granite"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "grape",
+      "fieldName": "itemType",
+      "sourceId": "wiki-grape"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "grasshopper",
+      "fieldName": "itemType",
+      "sourceId": "wiki-grasshopper"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "green-mask",
+      "fieldName": "itemType",
+      "sourceId": "wiki-green-mask"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "green-sea-urchin",
+      "fieldName": "itemType",
+      "sourceId": "wiki-green-sea-urchin"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "ground-insect-scent",
+      "fieldName": "itemType",
+      "sourceId": "wiki-ground-insect-scent"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "ground-insect-trap",
+      "fieldName": "itemType",
+      "sourceId": "wiki-ground-insect-trap"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hammerstone",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hammerstone"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hardwood",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hardwood"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "harpoon",
+      "fieldName": "itemType",
+      "sourceId": "wiki-harpoon"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hay",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hay"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "decor",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-hay-arch"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hay-arch",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hay-arch"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hay-chest",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hay-chest"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hay-fence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hay-fence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hay-floor-tile",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hay-floor-tile"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hay-gate",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hay-gate"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hay-sign",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hay-sign"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "heart-urchin",
+      "fieldName": "itemType",
+      "sourceId": "wiki-heart-urchin"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hedge-fence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hedge-fence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hedge-gate",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hedge-gate"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hedgehog-seahorse",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hedgehog-seahorse"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "helixpur-blossom",
+      "fieldName": "itemType",
+      "sourceId": "wiki-helixpur-blossom"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "horse-mussel",
+      "fieldName": "itemType",
+      "sourceId": "wiki-horse-mussel"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hot-pepper",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hot-pepper"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hydro-i",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hydro-i"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hydro-ii",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hydro-ii"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "hydro-iii",
+      "fieldName": "itemType",
+      "sourceId": "wiki-hydro-iii"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "iris",
+      "fieldName": "itemType",
+      "sourceId": "wiki-iris"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "jackfruit",
+      "fieldName": "itemType",
+      "sourceId": "wiki-jackfruit"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "jade",
+      "fieldName": "itemType",
+      "sourceId": "wiki-jade"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "jade-hair-stick",
+      "fieldName": "itemType",
+      "sourceId": "wiki-jade-hair-stick"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "jade-locket",
+      "fieldName": "itemType",
+      "sourceId": "wiki-jade-locket"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "jamu",
+      "fieldName": "itemType",
+      "sourceId": "wiki-jamu"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "jasmine-crown",
+      "fieldName": "itemType",
+      "sourceId": "wiki-jasmine-crown"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "jasper",
+      "fieldName": "itemType",
+      "sourceId": "wiki-jasper"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "keg",
+      "fieldName": "itemType",
+      "sourceId": "wiki-keg"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "kiln",
+      "fieldName": "itemType",
+      "sourceId": "wiki-kiln"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "king-scallop",
+      "fieldName": "itemType",
+      "sourceId": "wiki-king-scallop"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "kumamoto-oyster",
+      "fieldName": "itemType",
+      "sourceId": "wiki-kumamoto-oyster"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "labradorite",
+      "fieldName": "itemType",
+      "sourceId": "wiki-labradorite"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "labu",
+      "fieldName": "itemType",
+      "sourceId": "wiki-labu"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "baits",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-large-fish-bait"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "large-fish-bait",
+      "fieldName": "itemType",
+      "sourceId": "wiki-large-fish-bait"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "leather-parchment",
+      "fieldName": "itemType",
+      "sourceId": "wiki-leather-parchment"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "lemon",
+      "fieldName": "itemType",
+      "sourceId": "wiki-lemon"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "lepidolite",
+      "fieldName": "itemType",
+      "sourceId": "wiki-lepidolite"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "lettuce",
+      "fieldName": "itemType",
+      "sourceId": "wiki-lettuce"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "townie",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-lily"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "lily",
+      "fieldName": "itemType",
+      "sourceId": "wiki-lily"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "lily-flower",
+      "fieldName": "itemType",
+      "sourceId": "wiki-lily-flower"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "loom",
+      "fieldName": "itemType",
+      "sourceId": "wiki-loom"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "lumina-sprinkler-i",
+      "fieldName": "itemType",
+      "sourceId": "wiki-lumina-sprinkler-i"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "lumina-sprinkler-ii",
+      "fieldName": "itemType",
+      "sourceId": "wiki-lumina-sprinkler-ii"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "lumina-sprinkler-iii",
+      "fieldName": "itemType",
+      "sourceId": "wiki-lumina-sprinkler-iii"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "lychee",
+      "fieldName": "itemType",
+      "sourceId": "wiki-lychee"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "magic-lamp",
+      "fieldName": "itemType",
+      "sourceId": "wiki-magic-lamp"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mahogany-tree",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mahogany-tree"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "makeshift-arch",
+      "fieldName": "itemType",
+      "sourceId": "wiki-makeshift-arch"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "makeshift-chest",
+      "fieldName": "itemType",
+      "sourceId": "wiki-makeshift-chest"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "makeshift-fence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-makeshift-fence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "makeshift-floor-tile",
+      "fieldName": "itemType",
+      "sourceId": "wiki-makeshift-floor-tile"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "makeshift-gate",
+      "fieldName": "itemType",
+      "sourceId": "wiki-makeshift-gate"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "makeshift-path",
+      "fieldName": "itemType",
+      "sourceId": "wiki-makeshift-path"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "scarecrow",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-makeshift-scarecrow"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "makeshift-scarecrow",
+      "fieldName": "itemType",
+      "sourceId": "wiki-makeshift-scarecrow"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "makeshift-sign",
+      "fieldName": "itemType",
+      "sourceId": "wiki-makeshift-sign"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mammoth-claw",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mammoth-claw"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mammoth-leg",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mammoth-leg"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mammoth-skull",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mammoth-skull"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mammoth-spine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mammoth-spine"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mammoth-tail",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mammoth-tail"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mammoth-torso",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mammoth-torso"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mango",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mango"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mangosteen",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mangosteen"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "maple-tree",
+      "fieldName": "itemType",
+      "sourceId": "wiki-maple-tree"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "marble",
+      "fieldName": "itemType",
+      "sourceId": "wiki-marble"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "marinethorn-blossom",
+      "fieldName": "itemType",
+      "sourceId": "wiki-marinethorn-blossom"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "marinip",
+      "fieldName": "itemType",
+      "sourceId": "wiki-marinip"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mason-jar",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mason-jar"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "masquerade-mask",
+      "fieldName": "itemType",
+      "sourceId": "wiki-masquerade-mask"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mauve-stinger-jellyfish",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mauve-stinger-jellyfish"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mayonnaise-machine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mayonnaise-machine"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "medium-fish-bait",
+      "fieldName": "itemType",
+      "sourceId": "wiki-medium-fish-bait"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "melon",
+      "fieldName": "itemType",
+      "sourceId": "wiki-melon"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "metal-boot",
+      "fieldName": "itemType",
+      "sourceId": "wiki-metal-boot"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "monster-essence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-monster-essence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "moonlight-earrings",
+      "fieldName": "itemType",
+      "sourceId": "wiki-moonlight-earrings"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "moonstone",
+      "fieldName": "itemType",
+      "sourceId": "wiki-moonstone"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "morganite",
+      "fieldName": "itemType",
+      "sourceId": "wiki-morganite"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mosasaurus-arm",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mosasaurus-arm"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mosasaurus-leg",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mosasaurus-leg"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mosasaurus-skull",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mosasaurus-skull"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mosasaurus-spine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mosasaurus-spine"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mosasaurus-tail",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mosasaurus-tail"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mosasaurus-torso",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mosasaurus-torso"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "moth",
+      "fieldName": "itemType",
+      "sourceId": "wiki-moth"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "producer",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-mushroom-log"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "mushroom-log",
+      "fieldName": "itemType",
+      "sourceId": "wiki-mushroom-log"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "oak-tree",
+      "fieldName": "itemType",
+      "sourceId": "wiki-oak-tree"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "oil-press",
+      "fieldName": "itemType",
+      "sourceId": "wiki-oil-press"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "okra",
+      "fieldName": "itemType",
+      "sourceId": "wiki-okra"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "olive",
+      "fieldName": "itemType",
+      "sourceId": "wiki-olive"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "olympia-oyster",
+      "fieldName": "itemType",
+      "sourceId": "wiki-olympia-oyster"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "onyx",
+      "fieldName": "itemType",
+      "sourceId": "wiki-onyx"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "opal",
+      "fieldName": "itemType",
+      "sourceId": "wiki-opal"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "optical-glass-prism",
+      "fieldName": "itemType",
+      "sourceId": "wiki-optical-glass-prism"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "orange",
+      "fieldName": "itemType",
+      "sourceId": "wiki-orange"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "orchid",
+      "fieldName": "itemType",
+      "sourceId": "wiki-orchid"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "ordinary-scarecrow",
+      "fieldName": "itemType",
+      "sourceId": "wiki-ordinary-scarecrow"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "osmium-bar",
+      "fieldName": "itemType",
+      "sourceId": "wiki-osmium-bar"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "osmium-kelp",
+      "fieldName": "itemType",
+      "sourceId": "wiki-osmium-kelp"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "osmium-kelp-essence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-osmium-kelp-essence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "osmium-ore",
+      "fieldName": "itemType",
+      "sourceId": "wiki-osmium-ore"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "oversized-spoon",
+      "fieldName": "itemType",
+      "sourceId": "wiki-oversized-spoon"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "papaya",
+      "fieldName": "itemType",
+      "sourceId": "wiki-papaya"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "patagonian-scallop",
+      "fieldName": "itemType",
+      "sourceId": "wiki-patagonian-scallop"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "peach",
+      "fieldName": "itemType",
+      "sourceId": "wiki-peach"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "pear",
+      "fieldName": "itemType",
+      "sourceId": "wiki-pear"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "pearl-brooch",
+      "fieldName": "itemType",
+      "sourceId": "wiki-pearl-brooch"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "pearl-chain",
+      "fieldName": "itemType",
+      "sourceId": "wiki-pearl-chain"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "peas",
+      "fieldName": "itemType",
+      "sourceId": "wiki-peas"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "peony",
+      "fieldName": "itemType",
+      "sourceId": "wiki-peony"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "peridot",
+      "fieldName": "itemType",
+      "sourceId": "wiki-peridot"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "petalia",
+      "fieldName": "itemType",
+      "sourceId": "wiki-petalia"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "pine-tree",
+      "fieldName": "itemType",
+      "sourceId": "wiki-pine-tree"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "pineapple",
+      "fieldName": "itemType",
+      "sourceId": "wiki-pineapple"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "mushroom",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-pink-coralcap"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "pink-coralcap",
+      "fieldName": "itemType",
+      "sourceId": "wiki-pink-coralcap"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "pink-crystal",
+      "fieldName": "itemType",
+      "sourceId": "wiki-pink-crystal"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "plesiosaurus-leg",
+      "fieldName": "itemType",
+      "sourceId": "wiki-plesiosaurus-leg"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "plesiosaurus-pelvis",
+      "fieldName": "itemType",
+      "sourceId": "wiki-plesiosaurus-pelvis"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "plesiosaurus-skull",
+      "fieldName": "itemType",
+      "sourceId": "wiki-plesiosaurus-skull"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "plesiosaurus-spine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-plesiosaurus-spine"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "plesiosaurus-tail",
+      "fieldName": "itemType",
+      "sourceId": "wiki-plesiosaurus-tail"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "plesiosaurus-torso",
+      "fieldName": "itemType",
+      "sourceId": "wiki-plesiosaurus-torso"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "plum",
+      "fieldName": "itemType",
+      "sourceId": "wiki-plum"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "poison-sac",
+      "fieldName": "itemType",
+      "sourceId": "wiki-poison-sac"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "poplar-tree",
+      "fieldName": "itemType",
+      "sourceId": "wiki-poplar-tree"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "poppy",
+      "fieldName": "itemType",
+      "sourceId": "wiki-poppy"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "potato",
+      "fieldName": "itemType",
+      "sourceId": "wiki-potato"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "prehistoric-bowl",
+      "fieldName": "itemType",
+      "sourceId": "wiki-prehistoric-bowl"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "pterodactyl-arm",
+      "fieldName": "itemType",
+      "sourceId": "wiki-pterodactyl-arm"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "pterodactyl-leg",
+      "fieldName": "itemType",
+      "sourceId": "wiki-pterodactyl-leg"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "pterodactyl-skull",
+      "fieldName": "itemType",
+      "sourceId": "wiki-pterodactyl-skull"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "pterodactyl-spine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-pterodactyl-spine"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "pterodactyl-tail",
+      "fieldName": "itemType",
+      "sourceId": "wiki-pterodactyl-tail"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "pterodactyl-torso",
+      "fieldName": "itemType",
+      "sourceId": "wiki-pterodactyl-torso"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "pumpkin",
+      "fieldName": "itemType",
+      "sourceId": "wiki-pumpkin"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "purple-crystal",
+      "fieldName": "itemType",
+      "sourceId": "wiki-purple-crystal"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "quahog",
+      "fieldName": "itemType",
+      "sourceId": "wiki-quahog"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "quartz",
+      "fieldName": "itemType",
+      "sourceId": "wiki-quartz"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "queen-scallop",
+      "fieldName": "itemType",
+      "sourceId": "wiki-queen-scallop"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "radish",
+      "fieldName": "itemType",
+      "sourceId": "wiki-radish"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "rambutan",
+      "fieldName": "itemType",
+      "sourceId": "wiki-rambutan"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "razor-clam",
+      "fieldName": "itemType",
+      "sourceId": "wiki-razor-clam"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "recycling-machine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-recycling-machine"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "red-beryl",
+      "fieldName": "itemType",
+      "sourceId": "wiki-red-beryl"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "red-cabbage",
+      "fieldName": "itemType",
+      "sourceId": "wiki-red-cabbage"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "red-mask",
+      "fieldName": "itemType",
+      "sourceId": "wiki-red-mask"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "red-reefbud",
+      "fieldName": "itemType",
+      "sourceId": "wiki-red-reefbud"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "red-sea-urchin",
+      "fieldName": "itemType",
+      "sourceId": "wiki-red-sea-urchin"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "rhodonite",
+      "fieldName": "itemType",
+      "sourceId": "wiki-rhodonite"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "rice",
+      "fieldName": "itemType",
+      "sourceId": "wiki-rice"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "rope",
+      "fieldName": "itemType",
+      "sourceId": "wiki-rope"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "rose",
+      "fieldName": "itemType",
+      "sourceId": "wiki-rose"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "rose-quartz",
+      "fieldName": "itemType",
+      "sourceId": "wiki-rose-quartz"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "royal-bowl",
+      "fieldName": "itemType",
+      "sourceId": "wiki-royal-bowl"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "ruby",
+      "fieldName": "itemType",
+      "sourceId": "wiki-ruby"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "ruby-hairpin",
+      "fieldName": "itemType",
+      "sourceId": "wiki-ruby-hairpin"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "rusty-anchor",
+      "fieldName": "itemType",
+      "sourceId": "wiki-rusty-anchor"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "rusty-spear",
+      "fieldName": "itemType",
+      "sourceId": "wiki-rusty-spear"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "saddleback",
+      "fieldName": "itemType",
+      "sourceId": "wiki-saddleback"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "salt-lamp",
+      "fieldName": "itemType",
+      "sourceId": "wiki-salt-lamp"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "sap",
+      "fieldName": "itemType",
+      "sourceId": "wiki-sap"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "scrap",
+      "fieldName": "itemType",
+      "sourceId": "wiki-scrap"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "scrap-arch",
+      "fieldName": "itemType",
+      "sourceId": "wiki-scrap-arch"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "scrap-chest",
+      "fieldName": "itemType",
+      "sourceId": "wiki-scrap-chest"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "scrap-fence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-scrap-fence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "scrap-floor-tile",
+      "fieldName": "itemType",
+      "sourceId": "wiki-scrap-floor-tile"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "scrap-gate",
+      "fieldName": "itemType",
+      "sourceId": "wiki-scrap-gate"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "scrap-sign",
+      "fieldName": "itemType",
+      "sourceId": "wiki-scrap-sign"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "scuba-snack",
+      "fieldName": "itemType",
+      "sourceId": "wiki-scuba-snack"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "sea-grapes",
+      "fieldName": "itemType",
+      "sourceId": "wiki-sea-grapes"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "sea-lettuce",
+      "fieldName": "itemType",
+      "sourceId": "wiki-sea-lettuce"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "sea-spud",
+      "fieldName": "itemType",
+      "sourceId": "wiki-sea-spud"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "seed-maker",
+      "fieldName": "itemType",
+      "sourceId": "wiki-seed-maker"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "serpentine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-serpentine"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "shadow-puppet",
+      "fieldName": "itemType",
+      "sourceId": "wiki-shadow-puppet"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "shell-anklet",
+      "fieldName": "itemType",
+      "sourceId": "wiki-shell-anklet"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "shihos-seahorse",
+      "fieldName": "itemType",
+      "sourceId": "wiki-shihos-seahorse"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "ships-wheel",
+      "fieldName": "itemType",
+      "sourceId": "wiki-ships-wheel"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "shock-trap",
+      "fieldName": "itemType",
+      "sourceId": "wiki-shock-trap"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "silky-fur",
+      "fieldName": "itemType",
+      "sourceId": "wiki-silky-fur"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "silver-bar",
+      "fieldName": "itemType",
+      "sourceId": "wiki-silver-bar"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "silver-fork",
+      "fieldName": "itemType",
+      "sourceId": "wiki-silver-fork"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "silver-kelp",
+      "fieldName": "itemType",
+      "sourceId": "wiki-silver-kelp"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "silver-kelp-essence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-silver-kelp-essence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "silver-ore",
+      "fieldName": "itemType",
+      "sourceId": "wiki-silver-ore"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "silver-sandal",
+      "fieldName": "itemType",
+      "sourceId": "wiki-silver-sandal"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "silver-spoon",
+      "fieldName": "itemType",
+      "sourceId": "wiki-silver-spoon"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "sky-disk",
+      "fieldName": "itemType",
+      "sourceId": "wiki-sky-disk"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "slime-goop",
+      "fieldName": "itemType",
+      "sourceId": "wiki-slime-goop"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "slime-of-replication",
+      "fieldName": "itemType",
+      "sourceId": "wiki-slime-of-replication"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "slime-of-transmutation",
+      "fieldName": "itemType",
+      "sourceId": "wiki-slime-of-transmutation"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "slime-trap",
+      "fieldName": "itemType",
+      "sourceId": "wiki-slime-trap"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "small-figurine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-small-figurine"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "small-fish-bait",
+      "fieldName": "itemType",
+      "sourceId": "wiki-small-fish-bait"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "snail",
+      "fieldName": "itemType",
+      "sourceId": "wiki-snail"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "snake-fruit",
+      "fieldName": "itemType",
+      "sourceId": "wiki-snake-fruit"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "snow-globe",
+      "fieldName": "itemType",
+      "sourceId": "wiki-snow-globe"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "snowdrop",
+      "fieldName": "itemType",
+      "sourceId": "wiki-snowdrop"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "soka",
+      "fieldName": "itemType",
+      "sourceId": "wiki-soka"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "solar-core",
+      "fieldName": "itemType",
+      "sourceId": "wiki-solar-core"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "solar-fragment",
+      "fieldName": "itemType",
+      "sourceId": "wiki-solar-fragment"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "solar-panel",
+      "fieldName": "itemType",
+      "sourceId": "wiki-solar-panel"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "soybean",
+      "fieldName": "itemType",
+      "sourceId": "wiki-soybean"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "spikes",
+      "fieldName": "itemType",
+      "sourceId": "wiki-spikes"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "spring-sealeaf",
+      "fieldName": "itemType",
+      "sourceId": "wiki-spring-sealeaf"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "spring-trap",
+      "fieldName": "itemType",
+      "sourceId": "wiki-spring-trap"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "sprinkler-i",
+      "fieldName": "itemType",
+      "sourceId": "wiki-sprinkler-i"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "sprinkler-ii",
+      "fieldName": "itemType",
+      "sourceId": "wiki-sprinkler-ii"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "sprinkler-iii",
+      "fieldName": "itemType",
+      "sourceId": "wiki-sprinkler-iii"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "sproutfruit",
+      "fieldName": "itemType",
+      "sourceId": "wiki-sproutfruit"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "starfruit",
+      "fieldName": "itemType",
+      "sourceId": "wiki-starfruit"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stegosaurus-claw",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stegosaurus-claw"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stegosaurus-leg",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stegosaurus-leg"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stegosaurus-skull",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stegosaurus-skull"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stegosaurus-spine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stegosaurus-spine"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stegosaurus-tail",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stegosaurus-tail"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stegosaurus-torso",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stegosaurus-torso"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stinger",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stinger"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stingray-jewel-plate",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stingray-jewel-plate"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stone",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stone"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stone-arch",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stone-arch"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stone-chest",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stone-chest"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stone-fence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stone-fence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stone-floor-tile",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stone-floor-tile"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stone-gate",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stone-gate"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stone-hand-axe",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stone-hand-axe"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stone-path",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stone-path"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stone-portrait",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stone-portrait"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "stone-sign",
+      "fieldName": "itemType",
+      "sourceId": "wiki-stone-sign"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "strawberry",
+      "fieldName": "itemType",
+      "sourceId": "wiki-strawberry"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "sugarcane",
+      "fieldName": "itemType",
+      "sourceId": "wiki-sugarcane"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "sunflower",
+      "fieldName": "itemType",
+      "sourceId": "wiki-sunflower"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "sweet-potato",
+      "fieldName": "itemType",
+      "sourceId": "wiki-sweet-potato"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "tap",
+      "fieldName": "itemType",
+      "sourceId": "wiki-tap"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "tarantula",
+      "fieldName": "itemType",
+      "sourceId": "wiki-tarantula"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "taro-root",
+      "fieldName": "itemType",
+      "sourceId": "wiki-taro-root"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "tea-leaf",
+      "fieldName": "itemType",
+      "sourceId": "wiki-tea-leaf"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "terracotta-soldier",
+      "fieldName": "itemType",
+      "sourceId": "wiki-terracotta-soldier"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "terrarium-pendant",
+      "fieldName": "itemType",
+      "sourceId": "wiki-terrarium-pendant"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "tomato",
+      "fieldName": "itemType",
+      "sourceId": "wiki-tomato"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "topaz",
+      "fieldName": "itemType",
+      "sourceId": "wiki-topaz"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "tough-meat",
+      "fieldName": "itemType",
+      "sourceId": "wiki-tough-meat"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "trash",
+      "fieldName": "itemType",
+      "sourceId": "wiki-trash"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "triceratops-arm",
+      "fieldName": "itemType",
+      "sourceId": "wiki-triceratops-arm"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "triceratops-leg",
+      "fieldName": "itemType",
+      "sourceId": "wiki-triceratops-leg"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "triceratops-pelvis",
+      "fieldName": "itemType",
+      "sourceId": "wiki-triceratops-pelvis"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "triceratops-skull",
+      "fieldName": "itemType",
+      "sourceId": "wiki-triceratops-skull"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "triceratops-tail",
+      "fieldName": "itemType",
+      "sourceId": "wiki-triceratops-tail"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "triceratops-torso",
+      "fieldName": "itemType",
+      "sourceId": "wiki-triceratops-torso"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "turnip",
+      "fieldName": "itemType",
+      "sourceId": "wiki-turnip"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "twinshade-sealeaf",
+      "fieldName": "itemType",
+      "sourceId": "wiki-twinshade-sealeaf"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "tyrannosaurus-arm",
+      "fieldName": "itemType",
+      "sourceId": "wiki-tyrannosaurus-arm"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "tyrannosaurus-claw",
+      "fieldName": "itemType",
+      "sourceId": "wiki-tyrannosaurus-claw"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "tyrannosaurus-leg",
+      "fieldName": "itemType",
+      "sourceId": "wiki-tyrannosaurus-leg"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "tyrannosaurus-skull",
+      "fieldName": "itemType",
+      "sourceId": "wiki-tyrannosaurus-skull"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "tyrannosaurus-spine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-tyrannosaurus-spine"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "tyrannosaurus-torso",
+      "fieldName": "itemType",
+      "sourceId": "wiki-tyrannosaurus-torso"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "unfinished-clay-statue",
+      "fieldName": "itemType",
+      "sourceId": "wiki-unfinished-clay-statue"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "variscite",
+      "fieldName": "itemType",
+      "sourceId": "wiki-variscite"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "velociraptor-claw",
+      "fieldName": "itemType",
+      "sourceId": "wiki-velociraptor-claw"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "velociraptor-leg",
+      "fieldName": "itemType",
+      "sourceId": "wiki-velociraptor-leg"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "velociraptor-skull",
+      "fieldName": "itemType",
+      "sourceId": "wiki-velociraptor-skull"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "velociraptor-spine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-velociraptor-spine"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "velociraptor-tail",
+      "fieldName": "itemType",
+      "sourceId": "wiki-velociraptor-tail"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "velociraptor-torso",
+      "fieldName": "itemType",
+      "sourceId": "wiki-velociraptor-torso"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "vinyl-record",
+      "fieldName": "itemType",
+      "sourceId": "wiki-vinyl-record"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "vortexanator-i",
+      "fieldName": "itemType",
+      "sourceId": "wiki-vortexanator-i"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "vortexanator-ii",
+      "fieldName": "itemType",
+      "sourceId": "wiki-vortexanator-ii"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "vortexanator-iii",
+      "fieldName": "itemType",
+      "sourceId": "wiki-vortexanator-iii"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "wasp",
+      "fieldName": "itemType",
+      "sourceId": "wiki-wasp"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "water-bottle",
+      "fieldName": "itemType",
+      "sourceId": "wiki-water-bottle"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "water-essence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-water-essence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "watermelon",
+      "fieldName": "itemType",
+      "sourceId": "wiki-watermelon"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "weather-conch",
+      "fieldName": "itemType",
+      "sourceId": "wiki-weather-conch"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "wheat",
+      "fieldName": "itemType",
+      "sourceId": "wiki-wheat"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "whelk",
+      "fieldName": "itemType",
+      "sourceId": "wiki-whelk"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "wind-essence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-wind-essence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "wood",
+      "fieldName": "itemType",
+      "sourceId": "wiki-wood"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "wood-carving",
+      "fieldName": "itemType",
+      "sourceId": "wiki-wood-carving"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "wood-floor-tile",
+      "fieldName": "itemType",
+      "sourceId": "wiki-wood-floor-tile"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "wood-path",
+      "fieldName": "itemType",
+      "sourceId": "wiki-wood-path"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "wood-sign",
+      "fieldName": "itemType",
+      "sourceId": "wiki-wood-sign"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "wooden-arch",
+      "fieldName": "itemType",
+      "sourceId": "wiki-wooden-arch"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "wooden-chest",
+      "fieldName": "itemType",
+      "sourceId": "wiki-wooden-chest"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "wooden-fence",
+      "fieldName": "itemType",
+      "sourceId": "wiki-wooden-fence"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "wooden-gate",
+      "fieldName": "itemType",
+      "sourceId": "wiki-wooden-gate"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "wooden-hand-fan",
+      "fieldName": "itemType",
+      "sourceId": "wiki-wooden-hand-fan"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "yogurt-machine",
+      "fieldName": "itemType",
+      "sourceId": "wiki-yogurt-machine"
     }
   ],
   "divergences": [
@@ -95143,6 +99316,1966 @@
     {
       "id": "combat",
       "termId": "combat"
+    }
+  ],
+  "itemTypes": [
+    {
+      "id": "artifact",
+      "termId": "artifact"
+    },
+    {
+      "id": "artisan",
+      "termId": "artisan"
+    },
+    {
+      "id": "baits",
+      "termId": "baits"
+    },
+    {
+      "id": "bombs",
+      "termId": "bombs"
+    },
+    {
+      "id": "consumable",
+      "termId": "consumable"
+    },
+    {
+      "id": "critter",
+      "termId": "critter"
+    },
+    {
+      "id": "decor",
+      "termId": "decor"
+    },
+    {
+      "id": "decoy",
+      "termId": "decoy"
+    },
+    {
+      "id": "farming",
+      "termId": "farming"
+    },
+    {
+      "id": "fertilizer",
+      "termId": "fertilizer"
+    },
+    {
+      "id": "flower",
+      "termId": "flower"
+    },
+    {
+      "id": "fossil",
+      "termId": "fossil"
+    },
+    {
+      "id": "fruit",
+      "termId": "fruit"
+    },
+    {
+      "id": "gem",
+      "termId": "gem"
+    },
+    {
+      "id": "grain",
+      "termId": "grain"
+    },
+    {
+      "id": "insect",
+      "termId": "insect"
+    },
+    {
+      "id": "loot",
+      "termId": "loot"
+    },
+    {
+      "id": "misc",
+      "termId": "misc"
+    },
+    {
+      "id": "mushroom",
+      "termId": "mushroom"
+    },
+    {
+      "id": "others",
+      "termId": "others"
+    },
+    {
+      "id": "producer",
+      "termId": "producer"
+    },
+    {
+      "id": "resource",
+      "termId": "resource"
+    },
+    {
+      "id": "scarecrow",
+      "termId": "scarecrow"
+    },
+    {
+      "id": "scavengeable",
+      "termId": "scavengeable"
+    },
+    {
+      "id": "sprinkler",
+      "termId": "sprinkler"
+    },
+    {
+      "id": "townie",
+      "termId": "townie"
+    },
+    {
+      "id": "trap",
+      "termId": "trap"
+    },
+    {
+      "id": "vegetable",
+      "termId": "vegetable"
+    }
+  ],
+  "itemTypeMembers": [
+    {
+      "itemId": "aging-barrel",
+      "typeId": "artisan"
+    },
+    {
+      "itemId": "almond",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "amaranth",
+      "typeId": "grain"
+    },
+    {
+      "itemId": "amber",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "amethyst",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "ancient-battery",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "ancient-compass",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "ancient-map",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "ancient-rainbow-armband",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "anemone-auto-fertilizer",
+      "typeId": "sprinkler"
+    },
+    {
+      "itemId": "anemone-auto-harvest",
+      "typeId": "sprinkler"
+    },
+    {
+      "itemId": "anemone-auto-seed",
+      "typeId": "sprinkler"
+    },
+    {
+      "itemId": "anemone-auto-sfh",
+      "typeId": "sprinkler"
+    },
+    {
+      "itemId": "apple",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "aquamarine",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "arame",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "artichoke",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "auto-fertilizer",
+      "typeId": "sprinkler"
+    },
+    {
+      "itemId": "auto-seed",
+      "typeId": "sprinkler"
+    },
+    {
+      "itemId": "auto-sfh",
+      "typeId": "sprinkler"
+    },
+    {
+      "itemId": "avocado",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "azurite",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "bait-meat",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "ball-of-goop",
+      "typeId": "consumable"
+    },
+    {
+      "itemId": "bamboo-shoot",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "banana",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "barley",
+      "typeId": "grain"
+    },
+    {
+      "itemId": "basil",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "bat-wing",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "batik-shawl",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "battery",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "bay-scallop",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "beach-snow-globe",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "beaded-necklace",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "bee-house",
+      "typeId": "artisan"
+    },
+    {
+      "itemId": "beet",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "bell-pepper",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "beryl",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "black-opal",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "blackberry",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "blue-dahlia",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "blue-mask",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "blue-oyster",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "blue-quartz",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "bluebell-blossom",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "blueberry",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "bluecole",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "bok-choy",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "bone",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "broken-blade",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "broken-sundial",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "brontosaurus-hip",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "brontosaurus-leg",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "brontosaurus-skull",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "brontosaurus-spine",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "brontosaurus-tail",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "brontosaurus-torso",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "bronze-bar",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "bronze-hammer",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "bronze-kelp-essence",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "bronze-kelp",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "bronze-ore",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "bronze-statue",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "cactus",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "candied-tree-seed",
+      "typeId": "consumable"
+    },
+    {
+      "itemId": "canola",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "carrot",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "carved-ring-holder",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "cassete-player",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "cauliflower",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "cecropia-caterpillar",
+      "typeId": "insect"
+    },
+    {
+      "itemId": "centipede",
+      "typeId": "insect"
+    },
+    {
+      "itemId": "ceramic-vase",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "chard",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "cheese-press",
+      "typeId": "artisan"
+    },
+    {
+      "itemId": "chipped-helmet",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "chipped-pottery-jug",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "clay-vessel",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "coal",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "cocoa-bean",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "coconut",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "coffee-bean",
+      "typeId": "grain"
+    },
+    {
+      "itemId": "compost-bin",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "compost",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "corn",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "cotton",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "cranberry",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "crawler-trap",
+      "typeId": "trap"
+    },
+    {
+      "itemId": "crawling-critter-scent",
+      "typeId": "consumable"
+    },
+    {
+      "itemId": "cricket",
+      "typeId": "insect"
+    },
+    {
+      "itemId": "crystal-ball",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "crystal",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "cucumber",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "cursed-fragment",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "daisy",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "dark-essence",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "decoy",
+      "typeId": "decoy"
+    },
+    {
+      "itemId": "dehydrator",
+      "typeId": "artisan"
+    },
+    {
+      "itemId": "diamond",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "diorite",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "dragonfly",
+      "typeId": "insect"
+    },
+    {
+      "itemId": "dragonfruit",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "dumbphone",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "durian",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "earth-essence",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "eggplant",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "emerald",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "explosive-i",
+      "typeId": "bombs"
+    },
+    {
+      "itemId": "explosive-ii",
+      "typeId": "bombs"
+    },
+    {
+      "itemId": "explosive-iii",
+      "typeId": "bombs"
+    },
+    {
+      "itemId": "extractor",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "fairy-rose",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "fertilizer-i",
+      "typeId": "fertilizer"
+    },
+    {
+      "itemId": "fertilizer-ii",
+      "typeId": "fertilizer"
+    },
+    {
+      "itemId": "fertilizer-iii",
+      "typeId": "fertilizer"
+    },
+    {
+      "itemId": "fiber",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "fire-agate",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "firefly",
+      "typeId": "insect"
+    },
+    {
+      "itemId": "flame-essence",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "flash-i",
+      "typeId": "fertilizer"
+    },
+    {
+      "itemId": "flash-ii",
+      "typeId": "fertilizer"
+    },
+    {
+      "itemId": "flash-iii",
+      "typeId": "fertilizer"
+    },
+    {
+      "itemId": "float-trap",
+      "typeId": "trap"
+    },
+    {
+      "itemId": "floating-critter-scent",
+      "typeId": "consumable"
+    },
+    {
+      "itemId": "flower-bouquet",
+      "typeId": "others"
+    },
+    {
+      "itemId": "fly",
+      "typeId": "insect"
+    },
+    {
+      "itemId": "flyer",
+      "typeId": "misc"
+    },
+    {
+      "itemId": "flying-dragon-teapot",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "flying-insect-scent",
+      "typeId": "consumable"
+    },
+    {
+      "itemId": "flying-insect-trap",
+      "typeId": "trap"
+    },
+    {
+      "itemId": "fuchsia-flatworm",
+      "typeId": "critter"
+    },
+    {
+      "itemId": "furnace",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "gallimimus-claw",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "gallimimus-pelvis",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "gallimimus-skull",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "gallimimus-spine",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "gallimimus-tail",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "gallimimus-torso",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "gardenia",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "gardonite-ring",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "garlic",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "garnet",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "gemstone-beads",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "gemstone-bonsai",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "gemstone-candlestick",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "gemstone-hourglass",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "geoduck",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "giant-clam",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "giant-isopod",
+      "typeId": "critter"
+    },
+    {
+      "itemId": "ginger",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "ginseng",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "giraffe-seahorse",
+      "typeId": "critter"
+    },
+    {
+      "itemId": "glass-bowl",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "glass-star",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "glass",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "glue-trap",
+      "typeId": "trap"
+    },
+    {
+      "itemId": "gold-bar",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "gold-earring",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "gold-fish",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "gold-kelp-essence",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "gold-kelp",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "gold-ore",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "golden-bell",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "golden-keris",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "goldglow",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "granite",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "grape",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "grasshopper",
+      "typeId": "insect"
+    },
+    {
+      "itemId": "green-mask",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "green-sea-urchin",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "ground-insect-scent",
+      "typeId": "consumable"
+    },
+    {
+      "itemId": "ground-insect-trap",
+      "typeId": "trap"
+    },
+    {
+      "itemId": "hammerstone",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "hardwood",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "harpoon",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "hay-arch",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "hay-chest",
+      "typeId": "farming"
+    },
+    {
+      "itemId": "hay-fence",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "hay-floor-tile",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "hay-gate",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "hay-sign",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "hay",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "heart-urchin",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "hedge-fence",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "hedge-gate",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "hedgehog-seahorse",
+      "typeId": "critter"
+    },
+    {
+      "itemId": "helixpur-blossom",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "horse-mussel",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "hot-pepper",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "hydro-i",
+      "typeId": "fertilizer"
+    },
+    {
+      "itemId": "hydro-ii",
+      "typeId": "fertilizer"
+    },
+    {
+      "itemId": "hydro-iii",
+      "typeId": "fertilizer"
+    },
+    {
+      "itemId": "iris",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "jackfruit",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "jade-hair-stick",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "jade-locket",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "jade",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "jamu",
+      "typeId": "consumable"
+    },
+    {
+      "itemId": "jasmine-crown",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "jasper",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "keg",
+      "typeId": "artisan"
+    },
+    {
+      "itemId": "kiln",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "king-scallop",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "kumamoto-oyster",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "labradorite",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "labu",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "large-fish-bait",
+      "typeId": "baits"
+    },
+    {
+      "itemId": "leather-parchment",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "lemon",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "lepidolite",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "lettuce",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "lily-flower",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "lily",
+      "typeId": "townie"
+    },
+    {
+      "itemId": "loom",
+      "typeId": "artisan"
+    },
+    {
+      "itemId": "lumina-sprinkler-i",
+      "typeId": "sprinkler"
+    },
+    {
+      "itemId": "lumina-sprinkler-ii",
+      "typeId": "sprinkler"
+    },
+    {
+      "itemId": "lumina-sprinkler-iii",
+      "typeId": "sprinkler"
+    },
+    {
+      "itemId": "lychee",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "magic-lamp",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "mahogany-tree",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "makeshift-arch",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "makeshift-chest",
+      "typeId": "farming"
+    },
+    {
+      "itemId": "makeshift-fence",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "makeshift-floor-tile",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "makeshift-gate",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "makeshift-path",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "makeshift-scarecrow",
+      "typeId": "scarecrow"
+    },
+    {
+      "itemId": "makeshift-sign",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "mammoth-claw",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "mammoth-leg",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "mammoth-skull",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "mammoth-spine",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "mammoth-tail",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "mammoth-torso",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "mango",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "mangosteen",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "maple-tree",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "marble",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "marinethorn-blossom",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "marinip",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "mason-jar",
+      "typeId": "artisan"
+    },
+    {
+      "itemId": "masquerade-mask",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "mauve-stinger-jellyfish",
+      "typeId": "critter"
+    },
+    {
+      "itemId": "mayonnaise-machine",
+      "typeId": "artisan"
+    },
+    {
+      "itemId": "medium-fish-bait",
+      "typeId": "baits"
+    },
+    {
+      "itemId": "melon",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "metal-boot",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "monster-essence",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "moonlight-earrings",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "moonstone",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "morganite",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "mosasaurus-arm",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "mosasaurus-leg",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "mosasaurus-skull",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "mosasaurus-spine",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "mosasaurus-tail",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "mosasaurus-torso",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "moth",
+      "typeId": "insect"
+    },
+    {
+      "itemId": "mushroom-log",
+      "typeId": "producer"
+    },
+    {
+      "itemId": "oak-tree",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "oil-press",
+      "typeId": "artisan"
+    },
+    {
+      "itemId": "okra",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "olive",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "olympia-oyster",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "onyx",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "opal",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "optical-glass-prism",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "orange",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "orchid",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "ordinary-scarecrow",
+      "typeId": "scarecrow"
+    },
+    {
+      "itemId": "osmium-bar",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "osmium-kelp-essence",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "osmium-kelp",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "osmium-ore",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "oversized-spoon",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "papaya",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "patagonian-scallop",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "peach",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "pear",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "pearl-brooch",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "pearl-chain",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "peas",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "peony",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "peridot",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "petalia",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "pine-tree",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "pineapple",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "pink-coralcap",
+      "typeId": "mushroom"
+    },
+    {
+      "itemId": "pink-crystal",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "plesiosaurus-leg",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "plesiosaurus-pelvis",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "plesiosaurus-skull",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "plesiosaurus-spine",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "plesiosaurus-tail",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "plesiosaurus-torso",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "plum",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "poison-sac",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "poplar-tree",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "poppy",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "potato",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "prehistoric-bowl",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "pterodactyl-arm",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "pterodactyl-leg",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "pterodactyl-skull",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "pterodactyl-spine",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "pterodactyl-tail",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "pterodactyl-torso",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "pumpkin",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "purple-crystal",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "quahog",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "quartz",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "queen-scallop",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "radish",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "rambutan",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "razor-clam",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "recycling-machine",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "red-beryl",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "red-cabbage",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "red-mask",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "red-reefbud",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "red-sea-urchin",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "rhodonite",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "rice",
+      "typeId": "grain"
+    },
+    {
+      "itemId": "rope",
+      "typeId": "misc"
+    },
+    {
+      "itemId": "rose-quartz",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "rose",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "royal-bowl",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "ruby-hairpin",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "ruby",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "rusty-anchor",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "rusty-spear",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "saddleback",
+      "typeId": "insect"
+    },
+    {
+      "itemId": "salt-lamp",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "sap",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "scrap-arch",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "scrap-chest",
+      "typeId": "farming"
+    },
+    {
+      "itemId": "scrap-fence",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "scrap-floor-tile",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "scrap-gate",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "scrap-sign",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "scrap",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "scuba-snack",
+      "typeId": "consumable"
+    },
+    {
+      "itemId": "sea-grapes",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "sea-lettuce",
+      "typeId": "scavengeable"
+    },
+    {
+      "itemId": "sea-spud",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "seed-maker",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "serpentine",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "shadow-puppet",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "shell-anklet",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "shihos-seahorse",
+      "typeId": "critter"
+    },
+    {
+      "itemId": "ships-wheel",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "shock-trap",
+      "typeId": "trap"
+    },
+    {
+      "itemId": "silky-fur",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "silver-bar",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "silver-fork",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "silver-kelp-essence",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "silver-kelp",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "silver-ore",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "silver-sandal",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "silver-spoon",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "sky-disk",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "slime-goop",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "slime-of-replication",
+      "typeId": "producer"
+    },
+    {
+      "itemId": "slime-of-transmutation",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "slime-trap",
+      "typeId": "trap"
+    },
+    {
+      "itemId": "small-figurine",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "small-fish-bait",
+      "typeId": "baits"
+    },
+    {
+      "itemId": "snail",
+      "typeId": "insect"
+    },
+    {
+      "itemId": "snake-fruit",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "snow-globe",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "snowdrop",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "soka",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "solar-core",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "solar-fragment",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "solar-panel",
+      "typeId": "producer"
+    },
+    {
+      "itemId": "soybean",
+      "typeId": "grain"
+    },
+    {
+      "itemId": "spikes",
+      "typeId": "trap"
+    },
+    {
+      "itemId": "spring-sealeaf",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "spring-trap",
+      "typeId": "trap"
+    },
+    {
+      "itemId": "sprinkler-i",
+      "typeId": "sprinkler"
+    },
+    {
+      "itemId": "sprinkler-ii",
+      "typeId": "sprinkler"
+    },
+    {
+      "itemId": "sprinkler-iii",
+      "typeId": "sprinkler"
+    },
+    {
+      "itemId": "sproutfruit",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "starfruit",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "stegosaurus-claw",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "stegosaurus-leg",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "stegosaurus-skull",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "stegosaurus-spine",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "stegosaurus-tail",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "stegosaurus-torso",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "stinger",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "stingray-jewel-plate",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "stone-arch",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "stone-chest",
+      "typeId": "farming"
+    },
+    {
+      "itemId": "stone-fence",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "stone-floor-tile",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "stone-gate",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "stone-hand-axe",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "stone-path",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "stone-portrait",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "stone-sign",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "stone",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "strawberry",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "sugarcane",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "sunflower",
+      "typeId": "flower"
+    },
+    {
+      "itemId": "sweet-potato",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "tap",
+      "typeId": "artisan"
+    },
+    {
+      "itemId": "tarantula",
+      "typeId": "insect"
+    },
+    {
+      "itemId": "taro-root",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "tea-leaf",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "terracotta-soldier",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "terrarium-pendant",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "tomato",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "topaz",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "tough-meat",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "trash",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "triceratops-arm",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "triceratops-leg",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "triceratops-pelvis",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "triceratops-skull",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "triceratops-tail",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "triceratops-torso",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "turnip",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "twinshade-sealeaf",
+      "typeId": "vegetable"
+    },
+    {
+      "itemId": "tyrannosaurus-arm",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "tyrannosaurus-claw",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "tyrannosaurus-leg",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "tyrannosaurus-skull",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "tyrannosaurus-spine",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "tyrannosaurus-torso",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "unfinished-clay-statue",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "variscite",
+      "typeId": "gem"
+    },
+    {
+      "itemId": "velociraptor-claw",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "velociraptor-leg",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "velociraptor-skull",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "velociraptor-spine",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "velociraptor-tail",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "velociraptor-torso",
+      "typeId": "fossil"
+    },
+    {
+      "itemId": "vinyl-record",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "vortexanator-i",
+      "typeId": "bombs"
+    },
+    {
+      "itemId": "vortexanator-ii",
+      "typeId": "bombs"
+    },
+    {
+      "itemId": "vortexanator-iii",
+      "typeId": "bombs"
+    },
+    {
+      "itemId": "wasp",
+      "typeId": "insect"
+    },
+    {
+      "itemId": "water-bottle",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "water-essence",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "watermelon",
+      "typeId": "fruit"
+    },
+    {
+      "itemId": "weather-conch",
+      "typeId": "others"
+    },
+    {
+      "itemId": "wheat",
+      "typeId": "grain"
+    },
+    {
+      "itemId": "whelk",
+      "typeId": "critter"
+    },
+    {
+      "itemId": "wind-essence",
+      "typeId": "loot"
+    },
+    {
+      "itemId": "wood-carving",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "wood-floor-tile",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "wood-path",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "wood-sign",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "wood",
+      "typeId": "resource"
+    },
+    {
+      "itemId": "wooden-arch",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "wooden-chest",
+      "typeId": "farming"
+    },
+    {
+      "itemId": "wooden-fence",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "wooden-gate",
+      "typeId": "decor"
+    },
+    {
+      "itemId": "wooden-hand-fan",
+      "typeId": "artifact"
+    },
+    {
+      "itemId": "yogurt-machine",
+      "typeId": "artisan"
     }
   ]
 }

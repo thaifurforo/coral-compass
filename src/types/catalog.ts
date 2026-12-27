@@ -138,6 +138,19 @@ export type IngredientGroupMember = {
   itemId: string
 }
 
+export type ItemType = {
+  id: string
+  termId: string
+}
+
+export type ItemTypeMember = {
+  itemId: string
+  typeId: string
+}
+
+export type CatalogItemType = ItemType
+export type CatalogItemTypeMember = ItemTypeMember
+
 export type CatalogRecipeIngredient = RecipeIngredient
 export type CatalogIngredientGroup = IngredientGroup
 export type CatalogIngredientGroupMember = IngredientGroupMember
@@ -177,6 +190,8 @@ export type CatalogDocument = {
   recipeIngredients: RecipeIngredient[]
   ingredientGroups: IngredientGroup[]
   ingredientGroupMembers: IngredientGroupMember[]
+  itemTypes: ItemType[]
+  itemTypeMembers: ItemTypeMember[]
   artisanUses: ArtisanUse[]
   templeOfferings: TempleOffering[]
   offeringRequirements: OfferingRequirement[]

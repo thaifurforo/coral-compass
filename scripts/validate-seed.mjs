@@ -71,6 +71,22 @@ export function validateSeed(catalog, catalogRoot) {
     }
   }
 
+  const itemIds = new Set((catalog.items ?? []).map((item) => item.id))
+  const typeIds = new Set((catalog.itemTypes ?? []).map((type) => type.id))
+  for (const entry of catalog.itemTypes ?? []) {
+    if (!terms.has(entry.termId)) {
+      errors.push(`O tipo ${entry.id} precisa de termo.`)
+    }
+  }
+  for (const member of catalog.itemTypeMembers ?? []) {
+    if (!itemIds.has(member.itemId)) {
+      errors.push(`Membro de tipo desconhecido: item ${member.itemId}.`)
+    }
+    if (!typeIds.has(member.typeId)) {
+      errors.push(`Membro de tipo desconhecido: type ${member.typeId}.`)
+    }
+  }
+
   return errors
 }
 
