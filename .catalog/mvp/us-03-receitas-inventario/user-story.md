@@ -20,7 +20,7 @@ para saber o que falta sem conferir ingrediente por ingrediente.
 
 ## Fora do escopo
 
-Planejador de máquina artesanal e inventário por qualidade.
+Planejador de máquina artesanal e inventário por qualidade. Máquina possuída, Domínio e prontidão de Criação e processamento entram na US-07.
 
 ## Referências
 

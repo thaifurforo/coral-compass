@@ -6,10 +6,10 @@
 Coral Compass
 
 ### Objetivo principal
-Criar um aplicativo web de consulta para Coral Island. O MVP é uma base de dados de itens: a jogadora busca um item e vê preço de venda por qualidade, usos em cozinha e crafting, se o item pode ser doado no museu, se entra em oferta do templo, a preferência pessoal de vender ou manter e o que já foi marcado. O mesmo aplicativo consulta receitas, cruza receitas com inventário e utensílios, e usa dia, estação e ano para listar o que ainda pode ser plantado, com fatos de crescimento e preço.
+Criar um aplicativo web de consulta para Coral Island. O MVP é uma base de dados de itens: a jogadora busca um item e vê preço de venda por qualidade, usos em cozinha, no menu Criação e no processamento em máquina, se o item pode ser doado no museu, se entra em oferta do templo, a preferência pessoal de vender ou manter e o que já foi marcado. O mesmo aplicativo consulta receitas, cruza receitas com inventário, utensílios, máquinas possuídas e nível de Domínio, e usa dia, estação e ano para listar o que ainda pode ser plantado, com fatos de crescimento e preço.
 
 ### Problema
-Consultar um item em Coral Island exige abrir várias páginas da wiki. Preço por qualidade, receitas, museu e templo ficam espalhados. A wiki também não guarda o que já foi doado, o inventário, os utensílios nem a preferência pessoal de vender ou manter. Quem joga em pt-BR ainda precisa ligar o nome da wiki em inglês ao nome que o jogo mostra.
+Consultar um item em Coral Island exige abrir várias páginas da wiki. Preço por qualidade, receitas, museu e templo ficam espalhados. A wiki também não guarda o que já foi doado, o inventário, os utensílios, as máquinas, o nível de Domínio nem a preferência pessoal de vender ou manter. Quem joga em pt-BR ainda precisa ligar o nome da wiki em inglês ao nome que o jogo mostra.
 
 ### Por que resolver agora
 - A jogadora já usa wiki e memória durante a partida e perde tempo repetindo a mesma consulta.
@@ -19,9 +19,9 @@ Consultar um item em Coral Island exige abrir várias páginas da wiki. Preço p
 ### Quem perde sem isso
 - Quem precisa decidir, no meio da partida, se vende, guarda, cozinha, doa ou oferece um item.
 - Quem está completando museu e templo e não quer doar de novo o que já entregou.
-- Quem quer saber se uma receita já pode ser feita, ou se falta pouco.
+- Quem quer saber se uma receita já pode ser feita, ou se falta pouco, inclusive craft do menu Criação ainda bloqueado pelo Domínio e processamento que pede máquina.
 - Quem planta no fim da estação e corre o risco de a cultura morrer antes da primeira colheita.
-- Quem joga em pt-BR e precisa achar o que o jogo mostra pelo nome do jogo, inclusive item e utensílio, e não pelo nome da wiki em inglês.
+- Quem joga em pt-BR e precisa achar o que o jogo mostra pelo nome do jogo, inclusive item, utensílio, máquina e Domínio, e não pelo nome da wiki em inglês.
 
 ### Posicionamento do produto
 O MVP é um catálogo consultável com estado pessoal persistido. Ele não lê save, não recomenda a ação do dia e não escolhe a cultura mais lucrativa. Essa camada de decisão fica para a fase 2.
@@ -31,27 +31,30 @@ O MVP é um catálogo consultável com estado pessoal persistido. Ele não lê s
 ### In
 - Aplicativo web, usável em desktop e celular.
 - Busca de item por nome, inclusive busca parcial, no nome em inglês e no nome em pt-BR do jogo.
-- Seleção de idioma do aplicativo, com padrão pt-BR. Todo nome que o jogo mostra segue o idioma escolhido, não só o nome do item: receita, utensílio de cozinha, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina artesanal, local e demais termos do jogo. Em pt-BR, o texto é o do jogo. Em inglês, é o nome original.
+- Seleção de idioma do aplicativo, com padrão pt-BR. Todo nome que o jogo mostra segue o idioma escolhido, não só o nome do item: receita, utensílio de cozinha, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina, Domínio, local e demais termos do jogo. Em pt-BR, o texto é o do jogo. Em inglês, é o nome original. No jogo, o menu de fabricação aparece como Criação, e o progresso que libera craft aparece como Domínio.
 - Ficha do item com preço de venda em Basic, Bronze, Silver, Gold e Osmium, quando a qualidade se aplica, ou indicação de que o item não tem qualidade ou não pode ser vendido.
-- Usos do item em receitas de cozinha e de crafting, com caminho até a receita.
-- Usos artesanais como fato na ficha, por exemplo Turnip virar picles no Mason jar, sem planejador de máquinas.
+- Usos do item em receitas de cozinha, do menu Criação e de processamento em máquina, com caminho até a receita.
+- Usos artesanais como fato na ficha, por exemplo Turnip virar picles no Mason jar, derivados da mesma fonte da receita de processamento, sem planejador de máquinas.
 - Museu: informar se o item pode ser doado e permitir marcar ou desmarcar “já doei”.
 - Templo, o Lake Temple: informar em quais ofertas o item entra, a quantidade pedida e a exigência de qualidade quando houver, e permitir marcar ou desmarcar a oferta como concluída.
 - Preferência pessoal vender, manter ou sem preferência, editável a qualquer momento e visível na ficha e na busca.
-- Busca de receita de cozinha ou crafting, com ingredientes, quantidades, utensílio de cozinha e quantidade produzida.
-- Inventário manual com quantidade por item, sem separar qualidade.
+- Busca de receita de cozinha, do menu Criação ou de processamento, com ingredientes, quantidades, utensílio de cozinha quando for cozinha, máquina quando for processamento, rendimento, desbloqueio do menu Criação e tempo de processamento quando a fonte tiver.
+- Inventário manual com quantidade por item, sem separar qualidade, e busca ou filtro sobre o catálogo.
 - Marcação de quais utensílios de cozinha a jogadora já possui.
+- Marcação de quais máquinas a jogadora já possui.
+- Registro do nível de cada Domínio: Farming, Ranching, Foraging, Mining, Diving, Catching, Fishing e Combat. Em pt-BR, o jogo mostra Agricultura, Pecuária, Coleta, Mineração, Mergulho, Captura, Pesca e Combate.
 - Listas de receitas prontas, quase prontas e bloqueadas.
 - Registro de dia, estação, ano, Town Rank, estufa liberada e fazenda submarina liberada.
 - Calendário de plantio com fatos: dias de crescimento, rebrota, estações, preço base e preço por qualidade, e se a primeira colheita ainda cabe na janela.
-- Persistência no navegador, entre sessões, de doações, ofertas, preferências, inventário, utensílios, data, desbloqueios informados e idioma escolhido.
+- Persistência no navegador, entre sessões, de doações, ofertas, preferências, inventário, utensílios, máquinas, níveis de Domínio, data, desbloqueios informados e idioma escolhido.
 - Exportação e importação desse estado em arquivo local.
 
 ### Out
 - Leitura ou alteração de save.
 - Ranking de lucro, lucro por dia, escolha da melhor cultura, fertilizante, corvos e cultura gigante.
 - Presentes de NPC, missões, animais e combate como sistemas próprios.
-- Rastrear máquinas artesanais possuídas e o que está processando.
+- Rastrear o que cada máquina está processando agora.
+- Catálogo de roupa, móvel, recado e cosmético, salvo quando a receita publicada pedir esse item como ingrediente ou produto.
 - Conta online, sincronização entre aparelhos e leitura automática da wiki durante o uso.
 - Preço com a habilidade Crop Price. O MVP mostra o preço sem essa habilidade.
 - Inventário separado por qualidade.
@@ -60,11 +63,11 @@ O MVP é um catálogo consultável com estado pessoal persistido. Ele não lê s
 - Planilha como forma do produto.
 
 ### Cobertura do catálogo no MVP
-Entram no catálogo os itens que tenham pelo menos um destes dados: preço de venda, uso em receita de cozinha, uso em receita de crafting, uso artesanal, doação de museu, oferta de templo ou plantio. Item sem nenhum desses dados pode ficar de fora, e a ausência deve ser explícita na documentação do catálogo.
+Entram no catálogo os itens de consulta e crafting: os que tenham pelo menos um destes dados: preço de venda, uso em receita de cozinha, uso em receita do menu Criação, uso em receita de processamento, uso artesanal, doação de museu, oferta de templo ou plantio. Também entram recurso, minério, barra, espólio, kelp, máquina e produto de máquina usados nessa consulta, mesmo quando o preço ainda não estiver na fonte. Item sem nenhum desses dados pode ficar de fora, e a ausência deve ser explícita na documentação do catálogo. Roupa, móvel, recado e cosmético ficam de fora, salvo quando uma receita publicada os pedir como ingrediente ou produto.
 
 O catálogo cobre culturas de terra, plantas frutíferas, árvores frutíferas, culturas oceânicas, itens doáveis no museu e itens pedidos pelas ofertas do Lake Temple, inclusive ofertas de Guardian.
 
-Todo termo que o jogo nomeia e que o aplicativo mostra guarda o nome original em inglês e o nome em pt-BR como aparece no jogo. Isso inclui item, receita, utensílio de cozinha, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina artesanal e local do jogo. Guia comunitário, wiki em português e tradução literal não substituem o texto do jogo.
+Todo termo que o jogo nomeia e que o aplicativo mostra guarda o nome original em inglês e o nome em pt-BR como aparece no jogo. Isso inclui item, receita, utensílio de cozinha, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina, Domínio e local do jogo. Guia comunitário, wiki em português e tradução literal não substituem o texto do jogo.
 
 ## 3. Personas
 
@@ -129,15 +132,15 @@ O sistema deve mostrar o preço de venda do item em cada qualidade aplicável.
 - [ ] CA-10: a ficha não aplica o bônus da habilidade Crop Price.
 
 ### RF-03 — Listar usos do item em receitas
-O sistema deve listar as receitas de cozinha e de crafting que usam o item, inclusive quando a receita pede um grupo genérico ao qual o item pertence.
+O sistema deve listar as receitas de cozinha, do menu Criação e de processamento que usam o item, inclusive quando a receita pede um grupo genérico ao qual o item pertence.
 
 **Critérios de aceite**
 - [ ] CA-11: a ficha lista cada receita de cozinha que pede o item pelo nome.
-- [ ] CA-12: a ficha lista cada receita de crafting que pede o item pelo nome.
+- [ ] CA-12: a ficha lista cada receita do menu Criação e cada receita de processamento que pede o item pelo nome.
 - [ ] CA-13: se a receita pede um grupo, como Any fish ou Any vegetable, a ficha de um item desse grupo mostra essa receita. O nome do grupo e da receita segue o idioma escolhido.
 - [ ] CA-14: cada uso leva à receita correspondente.
-- [ ] CA-15: item sem uso em cozinha ou crafting informa que não entra nessas receitas.
-- [ ] CA-16: a ficha também mostra uso artesanal conhecido, com o produto e a máquina, quando a fonte tiver esse dado. O nome do produto e da máquina segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
+- [ ] CA-15: item sem uso em cozinha, no menu Criação ou em processamento informa que não entra nessas receitas.
+- [ ] CA-16: a ficha também mostra uso artesanal conhecido, com o produto e a máquina, quando a fonte tiver esse dado. Esse fato vem da mesma fonte da receita de processamento. O nome do produto e da máquina segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
 
 ### RF-04 — Informar e marcar doação no museu
 O sistema deve informar se o item pode ser doado no museu e permitir marcar ou desmarcar essa doação.
@@ -173,18 +176,19 @@ O sistema deve permitir definir, alterar e limpar a preferência pessoal de vend
 - [ ] CA-34: a preferência continua depois de fechar e reabrir o aplicativo no mesmo navegador.
 
 ### RF-07 — Buscar receita
-O sistema deve permitir buscar uma receita de cozinha ou de crafting e mostrar ingredientes, quantidades, utensílio quando for cozinha, e quantidade produzida.
+O sistema deve permitir buscar uma receita de cozinha, do menu Criação ou de processamento e mostrar ingredientes, quantidades, utensílio quando for cozinha, máquina quando for processamento, quantidade produzida, desbloqueio do menu Criação e tempo quando a fonte tiver.
 
 **Critérios de aceite**
 - [ ] CA-35: a busca por nome completo ou parcial, em inglês ou no nome em pt-BR do jogo, encontra a receita.
 - [ ] CA-36: a receita de cozinha mostra cada ingrediente, a quantidade, o utensílio e a quantidade produzida. Ingrediente e utensílio usam o nome do idioma escolhido.
 - [ ] CA-37: ingrediente genérico aparece como grupo, por exemplo Any vegetable, e não como um item inventado. O nome do grupo segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
 - [ ] CA-38: alternativa explícita da fonte, como Shrimp ou Crab, aparece como alternativa.
-- [ ] CA-39: a receita de crafting mostra ingredientes, quantidades e quantidade produzida.
+- [ ] CA-39: a receita do menu Criação mostra ingredientes, quantidades, quantidade produzida e o requisito de desbloqueio. Quando o desbloqueio for nível de Domínio, a ficha mostra o Domínio e o nível. O nome do Domínio segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
 - [ ] CA-40: busca de receita sem resultado mostra estado vazio.
+- [ ] CA-93: a receita de processamento mostra ingredientes, quantidades, a máquina, a quantidade produzida e o tempo, quando a fonte informar o tempo. Máquina e tempo ausente na fonte aparecem como não informado, sem valor inventado.
 
-### RF-08 — Registrar inventário e utensílios
-O sistema deve permitir registrar a quantidade em estoque de cada item e quais utensílios de cozinha a jogadora já possui.
+### RF-08 — Registrar inventário, utensílios, máquinas e Domínio
+O sistema deve permitir registrar a quantidade em estoque de cada item, quais utensílios de cozinha e quais máquinas a jogadora já possui, e o nível de cada Domínio.
 
 **Critérios de aceite**
 - [ ] CA-41: a jogadora informa uma quantidade inteira maior ou igual a zero para um item do catálogo.
@@ -192,20 +196,25 @@ O sistema deve permitir registrar a quantidade em estoque de cada item e quais u
 - [ ] CA-43: o inventário do MVP guarda uma quantidade por item, sem separar qualidade.
 - [ ] CA-44: a jogadora marca e desmarca cada utensílio de cozinha como possuído.
 - [ ] CA-45: a lista de utensílios do MVP é a lista validada na ingestão do catálogo. A lista de partida tem 9 utensílios, identificados em inglês por Seasoning Set, Chef Knife, Ceramic Bowl, Grill, Blender, Pot, Skillet, Oven e Frying Pan. Com pt-BR selecionado, cada utensílio aparece com o nome do jogo, não com tradução literal e não com o nome em inglês, salvo quando o próprio jogo ainda mostrar o inglês. Iron Skewer, citado em fonte antiga, só entra se a validação confirmar que ainda existe no jogo.
-- [ ] CA-46: inventário e utensílios continuam depois de fechar e reabrir o aplicativo no mesmo navegador.
+- [ ] CA-46: inventário, utensílios, máquinas e níveis de Domínio continuam depois de fechar e reabrir o aplicativo no mesmo navegador.
+- [ ] CA-94: a jogadora marca e desmarca cada máquina do catálogo como possuída. A lista de máquinas é a lista validada na ingestão, com o nome do idioma escolhido.
+- [ ] CA-95: a jogadora informa o nível de cada Domínio como inteiro de 0 a 10, ou deixa o nível como não informado. Os oito Domínios são Farming, Ranching, Foraging, Mining, Diving, Catching, Fishing e Combat.
+- [ ] CA-96: o inventário oferece busca ou filtro pelo nome do item. A tela não precisa despejar o catálogo inteiro de uma vez para a jogadora achar um item.
 
 ### RF-09 — Classificar receitas pelo que já existe
-O sistema deve classificar receitas de cozinha e de crafting em prontas, quase prontas e bloqueadas, e mostrar o que falta.
+O sistema deve classificar receitas de cozinha, do menu Criação e de processamento em prontas, quase prontas e bloqueadas, e mostrar o que falta.
 
 **Critérios de aceite**
-- [ ] CA-47: receita pronta tem todos os ingredientes, nas quantidades pedidas, e, se for cozinha, o utensílio marcado como possuído.
+- [ ] CA-47: receita pronta tem todos os ingredientes, nas quantidades pedidas; se for cozinha, o utensílio marcado como possuído; se for processamento, a máquina marcada como possuída; se for do menu Criação, o craft liberado pelo requisito publicado.
 - [ ] CA-48: para ingrediente genérico, qualquer item do grupo em estoque pode cumprir a quantidade pedida.
-- [ ] CA-49: receita quase pronta falta no máximo 2 ingredientes distintos, ou falta somente o utensílio e os ingredientes estão completos.
+- [ ] CA-49: receita quase pronta falta no máximo 2 ingredientes distintos, ou falta somente o utensílio, a máquina ou o Domínio, com os ingredientes completos.
 - [ ] CA-50: falta de quantidade conta como falta daquele ingrediente. Ter 8 de um item que a receita pede 10 deixa esse ingrediente faltando.
-- [ ] CA-51: receita quase pronta mostra quais ingredientes ou qual utensílio faltam.
-- [ ] CA-52: receita aparece como bloqueada quando faltam 3 ou mais ingredientes distintos. Faltar só o utensílio, com ingredientes completos, continua sendo quase pronta. Faltar o utensílio e também 1 ou 2 ingredientes continua sendo quase pronta, porque a falta de ingredientes ainda está no limite.
-- [ ] CA-53: a classificação muda quando o inventário ou os utensílios mudam.
-- [ ] CA-54: crafting não exige utensílio de cozinha.
+- [ ] CA-51: receita quase pronta mostra quais ingredientes faltam e, quando couber, qual utensílio, qual máquina ou qual requisito de desbloqueio falta.
+- [ ] CA-52: receita aparece como bloqueada quando faltam 3 ou mais ingredientes distintos. Faltar só o utensílio, a máquina ou o Domínio, com ingredientes completos, continua sendo quase pronta. Faltar um desses requisitos e também 1 ou 2 ingredientes continua sendo quase pronta, porque a falta de ingredientes ainda está no limite.
+- [ ] CA-53: a classificação muda quando o inventário, os utensílios, as máquinas ou os níveis de Domínio mudam.
+- [ ] CA-54: receita do menu Criação e receita de processamento não exigem utensílio de cozinha.
+- [ ] CA-97: craft do menu Criação cujo desbloqueio pede nível de Domínio só conta como liberado quando o nível informado for maior ou igual ao pedido. Nível não informado não libera esse craft.
+- [ ] CA-98: craft com desbloqueio inicial conta como liberado. Craft cujo requisito já está no MVP, como fazenda submarina liberada, usa essa marcação. Outro requisito, como laboratório, missão, DLC ou amizade, aparece na ficha e não entra como pronto enquanto o MVP não registrar esse desbloqueio.
 
 ### RF-10 — Registrar data e desbloqueios
 O sistema deve permitir informar dia, estação, ano, Town Rank, se a estufa está liberada e se a fazenda submarina está liberada.
@@ -239,10 +248,10 @@ O sistema deve listar o que pode ser plantado na data informada e separar o que 
 - [ ] CA-75: exemplo de aceite: no dia 20 de uma estação, cultura de 10 dias que só cresce naquela estação aparece como inviável, porque 20+10 passa de 28. Cultura de 4 dias da mesma estação aparece como viável, porque 20+4 é 24.
 
 ### RF-12 — Persistir o estado pessoal
-O sistema deve persistir, no mesmo navegador, marcações de museu, ofertas do templo, preferências, inventário, utensílios, data, Town Rank, desbloqueios e idioma escolhido.
+O sistema deve persistir, no mesmo navegador, marcações de museu, ofertas do templo, preferências, inventário, utensílios, máquinas, níveis de Domínio, data, Town Rank, desbloqueios e idioma escolhido.
 
 **Critérios de aceite**
-- [ ] CA-76: depois de recarregar a página, doações, ofertas, preferências, inventário, utensílios, data, rank, estufa, fazenda submarina e idioma permanecem.
+- [ ] CA-76: depois de recarregar a página, doações, ofertas, preferências, inventário, utensílios, máquinas, níveis de Domínio, data, rank, estufa, fazenda submarina e idioma permanecem.
 - [ ] CA-77: o catálogo do jogo não depende desse estado pessoal para ser consultado.
 - [ ] CA-78: limpar o estado pessoal não apaga o catálogo.
 
@@ -250,18 +259,19 @@ O sistema deve persistir, no mesmo navegador, marcações de museu, ofertas do t
 O sistema deve exportar e importar o estado pessoal em arquivo, para reduzir a perda se o navegador limpar os dados.
 
 **Critérios de aceite**
-- [ ] CA-79: a exportação gera um arquivo com doações, ofertas, preferências, inventário, utensílios, data, rank, desbloqueios e idioma.
+- [ ] CA-79: a exportação gera um arquivo com doações, ofertas, preferências, inventário, utensílios, máquinas, níveis de Domínio, data, rank, desbloqueios e idioma.
 - [ ] CA-80: a importação de um arquivo exportado pelo próprio aplicativo restaura esse estado.
 - [ ] CA-81: arquivo inválido é recusado, com mensagem, e o estado atual não é apagado.
 - [ ] CA-82: o arquivo exportado não é enviado para o repositório nem para um servidor do produto.
+- [ ] CA-99: a importação de um arquivo do schema anterior, sem máquinas nem Domínio, restaura o restante e deixa máquinas vazias e Domínios não informados.
 
 ### RF-14 — Selecionar o idioma
-O sistema deve permitir escolher o idioma do aplicativo entre pt-BR e inglês. O padrão é pt-BR. Todo nome do jogo mostrado pelo aplicativo deve aparecer no idioma escolhido. Isso vale para item, receita, utensílio de cozinha, ingrediente, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina artesanal, local do jogo e qualquer outro termo que o jogo nomeia. O texto em pt-BR deve ser o do jogo, não uma tradução literal do inglês. Texto próprio da interface, como botão e mensagem, também acompanha o idioma, mas não é nome do jogo.
+O sistema deve permitir escolher o idioma do aplicativo entre pt-BR e inglês. O padrão é pt-BR. Todo nome do jogo mostrado pelo aplicativo deve aparecer no idioma escolhido. Isso vale para item, receita, utensílio de cozinha, ingrediente, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina, Domínio, local do jogo e qualquer outro termo que o jogo nomeia. O texto em pt-BR deve ser o do jogo, não uma tradução literal do inglês. Texto próprio da interface, como botão e mensagem, também acompanha o idioma, mas não é nome do jogo.
 
 **Critérios de aceite**
 - [ ] CA-84: na primeira abertura, sem idioma salvo, o aplicativo usa pt-BR.
 - [ ] CA-85: a jogadora consegue trocar o idioma para inglês e voltar para pt-BR.
-- [ ] CA-86: com pt-BR selecionado, a ficha, a busca, o inventário, as receitas, os utensílios, o museu, o templo e o calendário mostram cada nome do jogo com o texto do jogo em pt-BR.
+- [ ] CA-86: com pt-BR selecionado, a ficha, a busca, o inventário, as receitas, os utensílios, as máquinas, os Domínios, o museu, o templo e o calendário mostram cada nome do jogo com o texto do jogo em pt-BR.
 - [ ] CA-87: com inglês selecionado, as mesmas telas mostram o nome original em inglês.
 - [ ] CA-88: os textos da interface, como botões, estados vazios e mensagens, acompanham o idioma escolhido.
 - [ ] CA-89: o idioma escolhido continua depois de fechar e reabrir o aplicativo no mesmo navegador.
@@ -281,7 +291,7 @@ A busca de item e de receita deve responder durante a digitação, com o catálo
 O catálogo deve ficar separado da interface, com versão, fonte e data de cada conjunto de dados.
 
 ### RNF-04 — Idioma e telas
-O aplicativo deve oferecer pt-BR e inglês, com padrão pt-BR. No pt-BR, todo nome do jogo deve ser o texto do jogo, inclusive utensílio de cozinha, qualidade, estação, oferta e local. No inglês, deve ser o nome original. A interface deve ser utilizável em desktop e celular.
+O aplicativo deve oferecer pt-BR e inglês, com padrão pt-BR. No pt-BR, todo nome do jogo deve ser o texto do jogo, inclusive utensílio de cozinha, máquina, Domínio, qualidade, estação, oferta e local. No inglês, deve ser o nome original. A interface deve ser utilizável em desktop e celular.
 
 ### RNF-05 — Estado recuperável
 O estado pessoal deve poder ser recuperado pelo arquivo de exportação.
@@ -306,7 +316,7 @@ Cada preço, receita, doação, oferta, regra de plantio e texto do jogo em pt-B
 4. Busca um item pelo nome em pt-BR do jogo ou pelo nome em inglês e abre a ficha.
 5. Lê preço por qualidade, usos em receita, museu, templo e preferência.
 6. Marca doação de museu, conclui oferta do templo ou altera a preferência vender ou manter.
-7. Atualiza quantidades do inventário e marca os utensílios que já possui.
+7. Atualiza quantidades do inventário, marca os utensílios e as máquinas que já possui e informa o nível de cada Domínio.
 8. Busca uma receita ou abre a lista do que está pronto, quase pronto ou bloqueado.
 9. Abre o calendário e vê o que ainda pode ser plantado, com os fatos de cada cultura, e o que não amadurece a tempo.
 10. Fecha e reabre o aplicativo. Marcações, inventário, data e idioma continuam no mesmo navegador.
@@ -329,7 +339,7 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 
 ### KPI-02 — Persistência depois de recarregar
 - Baseline atual: wiki e memória não guardam o progresso pessoal.
-- Meta: depois de recarregar a página, doação, oferta, preferência, inventário, utensílio, data e idioma permanecem.
+- Meta: depois de recarregar a página, doação, oferta, preferência, inventário, utensílio, máquina, Domínio, data e idioma permanecem.
 
 ### KPI-03 — Receita com ingrediente genérico
 - Baseline atual: a jogadora confere na mão se “Any fish” aceita o peixe que tem.
@@ -352,7 +362,7 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 ### Dependências externas
 - Coral Island Wiki no Fandom: https://coralisland.fandom.com/wiki/Coral_Island_Wiki
 - Wiki comunitária mais atual: https://coralisland.wiki
-- Páginas de referência já usadas neste PRD: Crop, Produce Quality, Museum, Museum Donation, Lake Temple, Cooking, Crafting, utensílios, Fruit plant, Fruit tree, Greenhouse, Season e Ocean crops.
+- Páginas de referência já usadas neste PRD: Crop, Produce Quality, Museum, Museum Donation, Lake Temple, Cooking, Crafting, utensílios, máquinas, Fruit plant, Fruit tree, Greenhouse, Season e Ocean crops.
 - Textos do jogo em pt-BR: o que o jogo mostra para cada nome, inclusive utensílio. Wiki em inglês, guia comunitário e tradução literal não são fonte desse texto.
 
 ### Riscos de dados
@@ -392,7 +402,7 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Busca aceita o nome em pt-BR do jogo e o nome original em inglês.
 - Museu marcado por item. Templo marcado por oferta concluída.
 - Inventário do MVP com uma quantidade por item, sem qualidade.
-- Quase pronta: faltam no máximo 2 ingredientes distintos, ou falta só o utensílio.
+- Quase pronta: faltam no máximo 2 ingredientes distintos, ou falta só o utensílio, a máquina ou o Domínio.
 - Preço do MVP sem a habilidade Crop Price.
 - Progresso pessoal fora do repositório.
 - Documentação em português brasileiro.
@@ -406,6 +416,8 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Inventário separado por qualidade.
 - Atualização automática do catálogo quando a wiki mudar.
 - Planejador de máquinas artesanais.
+- Acompanhamento do que cada máquina está processando.
+- Catálogo de roupa, móvel, recado e cosmético.
 - Nome de exibição na interface, se um dia for diferente de Coral Compass.
 
 ### Regras de domínio registradas para a ingestão
@@ -416,6 +428,9 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Museu aceita artefato, fóssil, gema, inseto, peixe e criatura oceânica. Cada item doável entra uma vez.
 - Lake Temple tem os altares Crop, Catch, Advanced e Rare, mais ofertas de Guardian. Uma oferta pede vários itens e quantidades.
 - Cozinha exige utensílio. Ingrediente pode ser específico ou genérico.
+- Receita do menu Criação não exige utensílio de cozinha nem máquina. A liberação segue o requisito publicado, em especial o nível de Domínio.
+- Receita de processamento exige a máquina correspondente, no mesmo espírito do utensílio da cozinha. O tempo de processamento é fato da ficha, sem acompanhar o que está na máquina agora.
+- Os oito Domínios do menu Criação são Farming, Ranching, Foraging, Mining, Diving, Catching, Fishing e Combat. Crop Price continua fora do preço e não é um desses Domínios.
 - O jogo tem localização oficial em português brasileiro. Todo nome do jogo no catálogo deve copiar o texto do jogo, inclusive utensílio de cozinha. Quando o jogo ainda mostra o nome em inglês, o catálogo registra essa ausência e não completa com tradução própria.
 
 ### Referências
