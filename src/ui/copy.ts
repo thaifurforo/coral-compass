@@ -9,7 +9,8 @@ export const copy = {
     export: 'Exportar',
     catalogLoading: 'O catálogo está carregando. Os itens ainda não aparecem.',
     searchTitle: 'Buscar item',
-    searchHint: 'Digite o nome em português ou em inglês. A busca começa com duas letras.',
+    searchHint:
+      'Com o campo vazio, a lista mostra o catálogo. Digite o nome em português ou em inglês. A busca começa na primeira letra.',
     iconHint: 'O ícone de cada item é o ícone do jogo, o mesmo disponível nas wikis.',
     itemName: 'Nome do item',
     searchEmpty: 'Digite parte do nome para ver os itens.',
@@ -88,7 +89,9 @@ export const copy = {
     recipeSheetIconHint:
       'O ícone da receita, dos ingredientes e do utensílio é o ícone do jogo, disponível nas wikis.',
     inventoryTitle: 'Inventário',
-    inventoryHint: 'Busque o item pelo nome e informe a quantidade, sem separar qualidade.',
+    inventoryHint:
+      'Com o campo vazio, a lista mostra só o que está no estoque. Busque pelo nome e informe a quantidade, sem separar qualidade.',
+    inventoryEmpty: 'Nenhum item no inventário. Informe a quantidade na Busca.',
     inventorySearch: 'Nome do item',
     inventorySearchEmpty: 'Digite parte do nome para ver os itens do inventário.',
     inventorySearchNoResult: 'Nenhum item com esse nome. Tente outro trecho.',
@@ -152,7 +155,8 @@ export const copy = {
     export: 'Export',
     catalogLoading: 'The catalog is loading. Items are not shown yet.',
     searchTitle: 'Search item',
-    searchHint: 'Type the name in Portuguese or in English. Search starts at two letters.',
+    searchHint:
+      'With the field empty, the list shows the catalog. Type the name in Portuguese or in English. Search starts at the first letter.',
     iconHint: 'Each item icon is the game icon, the same one available on the wikis.',
     itemName: 'Item name',
     searchEmpty: 'Type part of the name to see the items.',
@@ -231,7 +235,9 @@ export const copy = {
     recipeSheetIconHint:
       'The recipe, ingredient and utensil icons are the game icons available on the wikis.',
     inventoryTitle: 'Inventory',
-    inventoryHint: 'Search the item by name and enter the quantity, without separating quality.',
+    inventoryHint:
+      'With the field empty, the list shows only what is in stock. Search by name and enter the quantity, without separating quality.',
+    inventoryEmpty: 'No item in the inventory. Enter the quantity in Search.',
     inventorySearch: 'Item name',
     inventorySearchEmpty: 'Type part of the name to see inventory items.',
     inventorySearchNoResult: 'No item with that name. Try another snippet.',

@@ -205,6 +205,9 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
       {query.trim().length > 0 && items.length === 0 ? (
         <p className="body-text">{text.inventorySearchNoResult}</p>
       ) : null}
+      {query.trim().length === 0 && items.length === 0 ? (
+        <p className="body-text">{text.inventoryEmpty}</p>
+      ) : null}
 
       <ul className="inventory-list">
         {items.map((item) => {

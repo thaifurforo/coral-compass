@@ -186,10 +186,7 @@ export function SearchScreen({
         />
       </div>
       {result.status === 'idle' ? (
-        <div className="empty-state">
-          <EmptyIllustration />
-          <p className="body-text">{text.searchEmpty}</p>
-        </div>
+        <p className="body-text">{text.catalogLoading}</p>
       ) : result.status === 'no-result' ? (
         <div className="empty-state">
           <EmptyIllustration />

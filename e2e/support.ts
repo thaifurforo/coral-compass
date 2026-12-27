@@ -42,6 +42,20 @@ export async function searchItem(page: Page, query: string) {
   await page.locator('#item-name').fill(query)
 }
 
+export async function setItemQuantityInSearch(
+  page: Page,
+  itemName: string | RegExp,
+  value: string,
+) {
+  const row = page.locator('.search-hit-row').filter({
+    has: page.locator('.search-result-name', { hasText: itemName }),
+  })
+  const input = row.locator('input[id^="search-quantity-"]')
+  await expect(input).toBeVisible()
+  await input.fill(value)
+  await input.blur()
+}
+
 /** Grava quantidade do Nabo pela ficha na Busca, quando o item ainda não está no inventário. */
 export async function setTurnipQuantityFromSearch(page: Page, value: string) {
   await gotoTab(page, 'busca')
