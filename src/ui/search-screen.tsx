@@ -4,6 +4,7 @@ import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { ItemSheetScreen } from './item-sheet.tsx'
+import { QuantityField } from './QuantityField.tsx'
 import { RecipeSheetScreen } from './recipe-sheet.tsx'
 
 function EmptyIllustration() {
@@ -41,22 +42,27 @@ function preferenceLabel(
   return null
 }
 
-function SearchHitButton({
+function SearchHitRow({
   hit,
   language,
   selected,
   onSelect,
+  started,
+  onStartedChange,
 }: {
   hit: ItemSearchHit
   language: UiLanguage
   selected: boolean
   onSelect: (itemId: string) => void
+  started: StartedApp
+  onStartedChange: (started: StartedApp) => void
 }) {
   const text = copy[language]
   const preference = preferenceLabel(hit.preference, language)
+  const inputId = `search-quantity-${hit.id}`
 
   return (
-    <li>
+    <li className="search-hit-row">
       <button
         className="search-result"
         type="button"
@@ -86,6 +92,15 @@ function SearchHitButton({
           ) : null}
         </span>
       </button>
+      <QuantityField
+        itemId={hit.id}
+        name={hit.displayName.text}
+        quantity={hit.quantity}
+        language={language}
+        started={started}
+        onStartedChange={onStartedChange}
+        inputId={inputId}
+      />
     </li>
   )
 }
@@ -183,12 +198,14 @@ export function SearchScreen({
       ) : (
         <ul className="search-results">
           {result.hits.map((hit) => (
-            <SearchHitButton
+            <SearchHitRow
               key={hit.id}
               hit={hit}
               language={language}
               selected={false}
               onSelect={setSelectedItemId}
+              started={started}
+              onStartedChange={onStartedChange}
             />
           ))}
         </ul>

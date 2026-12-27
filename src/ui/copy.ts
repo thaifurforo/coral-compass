@@ -95,6 +95,8 @@ export const copy = {
     inventoryIconHint:
       'O ícone de cada item, utensílio e máquina é o ícone do jogo, o mesmo disponível nas wikis.',
     quantity: 'Quantidade',
+    increaseQuantity: 'Aumentar quantidade',
+    decreaseQuantity: 'Diminuir quantidade',
     utensilsTitle: 'Utensílios',
     machinesTitle: 'Máquinas',
     masteriesTitle: 'Domínio',
@@ -236,6 +238,8 @@ export const copy = {
     inventoryIconHint:
       'Each item, utensil and machine icon is the game icon, the same one available on the wikis.',
     quantity: 'Quantity',
+    increaseQuantity: 'Increase quantity',
+    decreaseQuantity: 'Decrease quantity',
     utensilsTitle: 'Utensils',
     machinesTitle: 'Machines',
     masteriesTitle: 'Mastery',

@@ -201,8 +201,49 @@ h1 .sheet-link {
   width: min(220px, 100%);
 }
 
-.quantity-field input {
-  width: 100%;
+.quantity-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.quantity-controls input {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.quantity-step {
+  min-width: 40px;
+  min-height: 40px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.quantity-step:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.search-hit-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-section);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.search-hit-row .search-result {
+  flex: 1;
+  min-width: 0;
 }
 
 .utensil-list {
@@ -753,6 +794,11 @@ h1 {
 
   .quantity-field {
     width: 100%;
+  }
+
+  .search-hit-row {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .sheet-grid {
