@@ -36,6 +36,15 @@ const unconfirmedTurnip: GameTerm = {
   sourceId: 'wiki-turnip',
 }
 
+const gameShowsEnglishBanana: GameTerm = {
+  id: 'banana',
+  kind: 'item',
+  nameEn: 'Banana',
+  namePtBr: 'Banana',
+  ptBrStatus: 'game-shows-english',
+  sourceId: 'game-text-fixture',
+}
+
 const savedState: PlayerState = {
   schemaVersion: PERSONAL_SCHEMA_VERSION,
   language: 'pt-BR',
@@ -140,6 +149,17 @@ test('o aviso de pt-BR não confirmado só aparece quando o idioma pedido é pt-
   const inEnglish = resolveTermDisplayName(unconfirmedTurnip, 'en')
 
   expect(displayNameWarningVisible(inPortuguese)).toBe(true)
+  expect(displayNameWarningVisible(inEnglish)).toBe(false)
+})
+
+test('game-shows-english em pt-BR mostra o nome do jogo e não exibe o aviso', () => {
+  const inPortuguese = resolveTermDisplayName(gameShowsEnglishBanana, 'pt-BR')
+  const inEnglish = resolveTermDisplayName(gameShowsEnglishBanana, 'en')
+
+  expect(inPortuguese.text).toBe('Banana')
+  expect(inPortuguese.ptBrConfirmed).toBe(true)
+  expect(displayNameWarningVisible(inPortuguese)).toBe(false)
+  expect(inEnglish.text).toBe('Banana')
   expect(displayNameWarningVisible(inEnglish)).toBe(false)
 })
 
