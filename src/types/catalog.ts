@@ -138,6 +138,19 @@ export type IngredientGroupMember = {
   itemId: string
 }
 
+export type ItemType = {
+  id: string
+  termId: string
+}
+
+export type ItemTypeMember = {
+  itemId: string
+  typeId: string
+}
+
+export type CatalogItemType = ItemType
+export type CatalogItemTypeMember = ItemTypeMember
+
 export type CatalogRecipeIngredient = RecipeIngredient
 export type CatalogIngredientGroup = IngredientGroup
 export type CatalogIngredientGroupMember = IngredientGroupMember
@@ -162,10 +175,21 @@ export type OfferingRequirement = {
   requiredQuality: string | null
 }
 
+export type WikiFieldDivergence = {
+  itemId: string
+  fieldName: string
+  preferredValues: string[]
+  conferenceValues: string[]
+  preferredSourceId: string
+  conferenceSourceId: string
+  officialSnapshot?: string | null
+}
+
 export type CatalogDocument = {
   manifest: CatalogManifest
   sources: KnowledgeSource[]
   terms: GameTerm[]
+  wikiDivergences?: WikiFieldDivergence[]
   items: CatalogItem[]
   utensils: CatalogUtensil[]
   machines: CatalogMachine[]
@@ -177,6 +201,8 @@ export type CatalogDocument = {
   recipeIngredients: RecipeIngredient[]
   ingredientGroups: IngredientGroup[]
   ingredientGroupMembers: IngredientGroupMember[]
+  itemTypes: ItemType[]
+  itemTypeMembers: ItemTypeMember[]
   artisanUses: ArtisanUse[]
   templeOfferings: TempleOffering[]
   offeringRequirements: OfferingRequirement[]

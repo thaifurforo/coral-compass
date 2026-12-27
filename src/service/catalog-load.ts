@@ -13,7 +13,10 @@ import type {
   GameIcon,
   IngredientGroup,
   IngredientGroupMember,
+  ItemType,
+  ItemTypeMember,
   ItemPrice,
+  WikiFieldDivergence,
   OfferingRequirement,
   PlantingFact,
   RecipeIngredient,
@@ -365,6 +368,46 @@ function readIngredientGroups(value: unknown): IngredientGroup[] | null {
   return groups
 }
 
+function readItemTypes(value: unknown): ItemType[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const itemTypes: ItemType[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const id = asString(entry.id)
+    const termId = asString(entry.termId)
+    if (!id || !termId) {
+      return null
+    }
+    itemTypes.push({ id, termId })
+  }
+  return itemTypes
+}
+
+function readItemTypeMembers(value: unknown): ItemTypeMember[] | null {
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const members: ItemTypeMember[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const itemId = asString(entry.itemId)
+    const typeId = asString(entry.typeId)
+    if (!itemId || !typeId) {
+      return null
+    }
+    members.push({ itemId, typeId })
+  }
+  return members
+}
+
 function readIngredientGroupMembers(value: unknown): IngredientGroupMember[] | null {
   if (!Array.isArray(value)) {
     return null
@@ -451,6 +494,65 @@ function readOfferingRequirements(value: unknown): OfferingRequirement[] | null 
     requirements.push({ offeringId, itemId, quantity, requiredQuality })
   }
   return requirements
+}
+
+function readWikiDivergences(
+  value: unknown,
+  itemIds: Set<string>,
+  sourceIds: Set<string>,
+): WikiFieldDivergence[] | null | undefined {
+  if (value === undefined || value === null) {
+    return undefined
+  }
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const divergences: WikiFieldDivergence[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const itemId = asString(entry.itemId)
+    const fieldName = asString(entry.fieldName)
+    const preferredSourceId = asString(entry.preferredSourceId)
+    const conferenceSourceId = asString(entry.conferenceSourceId)
+    if (
+      !itemId ||
+      fieldName !== 'itemType' ||
+      !preferredSourceId ||
+      !conferenceSourceId ||
+      !itemIds.has(itemId) ||
+      !sourceIds.has(preferredSourceId) ||
+      !sourceIds.has(conferenceSourceId)
+    ) {
+      return null
+    }
+    if (!Array.isArray(entry.preferredValues) || entry.preferredValues.some((value) => typeof value !== 'string')) {
+      return null
+    }
+    if (!Array.isArray(entry.conferenceValues) || entry.conferenceValues.some((value) => typeof value !== 'string')) {
+      return null
+    }
+    if (entry.preferredValues.length === 0) {
+      return null
+    }
+    const officialSnapshot =
+      entry.officialSnapshot === undefined || entry.officialSnapshot === null
+        ? null
+        : asString(entry.officialSnapshot)
+
+    divergences.push({
+      itemId,
+      fieldName,
+      preferredValues: entry.preferredValues as string[],
+      conferenceValues: entry.conferenceValues as string[],
+      preferredSourceId,
+      conferenceSourceId,
+      officialSnapshot: officialSnapshot ?? undefined,
+    })
+  }
+  return divergences
 }
 
 function readPlantingFacts(value: unknown): PlantingFact[] | null {
@@ -545,6 +647,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   const recipeIngredients = readRecipeIngredients(parsed.recipeIngredients)
   const ingredientGroups = readIngredientGroups(parsed.ingredientGroups)
   const ingredientGroupMembers = readIngredientGroupMembers(parsed.ingredientGroupMembers)
+  const itemTypes = readItemTypes(parsed.itemTypes)
+  const itemTypeMembers = readItemTypeMembers(parsed.itemTypeMembers)
   const artisanUses = readArtisanUses(parsed.artisanUses)
   const templeOfferings = readTempleOfferings(parsed.templeOfferings)
   const offeringRequirements = readOfferingRequirements(parsed.offeringRequirements)
@@ -559,6 +663,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
     !recipeIngredients ||
     !ingredientGroups ||
     !ingredientGroupMembers ||
+    !itemTypes ||
+    !itemTypeMembers ||
     !artisanUses ||
     !templeOfferings ||
     !offeringRequirements
@@ -575,6 +681,29 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
     }
   }
 
+  const terms = parsed.terms as CatalogDocument['terms']
+  const termsById = new Map(terms.map((term) => [term.id, term]))
+  const itemIds = new Set(items.map((item) => item.id))
+  const typeIds = new Set(itemTypes.map((type) => type.id))
+  const sourceIds = new Set((parsed.sources as Array<{ id: string }>).map((source) => source.id))
+  const wikiDivergences = readWikiDivergences(parsed.wikiDivergences, itemIds, sourceIds)
+  if (wikiDivergences === null) {
+    return failure('O catálogo está inválido. Os itens não foram inventados.')
+  }
+
+  for (const itemType of itemTypes) {
+    const term = termsById.get(itemType.termId)
+    if (!term || term.kind !== 'item-type') {
+      return failure('O catálogo está inválido. Os itens não foram inventados.')
+    }
+  }
+
+  for (const member of itemTypeMembers) {
+    if (!itemIds.has(member.itemId) || !typeIds.has(member.typeId)) {
+      return failure('O catálogo está inválido. Os itens não foram inventados.')
+    }
+  }
+
   return {
     ok: true,
     catalog: {
@@ -584,7 +713,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
         notes: typeof parsed.manifest.notes === 'string' ? parsed.manifest.notes : undefined,
       },
       sources: parsed.sources as CatalogDocument['sources'],
-      terms: parsed.terms as CatalogDocument['terms'],
+      terms,
+      wikiDivergences,
       items,
       utensils,
       machines,
@@ -596,6 +726,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       recipeIngredients,
       ingredientGroups,
       ingredientGroupMembers,
+      itemTypes,
+      itemTypeMembers,
       artisanUses,
       templeOfferings,
       offeringRequirements,

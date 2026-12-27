@@ -60,7 +60,7 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.6.1')
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.7.0')
   assert.equal(catalog.items.length, 1097)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
@@ -158,6 +158,66 @@ test('o catálogo publica receitas de processamento com máquina, rendimento e f
   )
   assert.equal(recipes.some((recipe) => recipe.machineId === 'yogurt-machine'), false)
   assert.equal(recipes.some((recipe) => recipe.machineId === 'seed-maker'), false)
+})
+
+test('o catálogo publica tipos de item com fonte e preserva grupos de ingrediente do semente', () => {
+  const catalog = loadCatalog(catalogPath)
+  const itemTypes = new Map((catalog.itemTypes ?? []).map((entry) => [entry.id, entry]))
+  const members = catalog.itemTypeMembers ?? []
+
+  assert.equal(itemTypes.has('vegetable'), true)
+  assert.deepEqual(
+    members.filter((member) => member.itemId === 'turnip').map((member) => member.typeId),
+    ['vegetable'],
+  )
+  assert.deepEqual(
+    members.filter((member) => member.itemId === 'fish-soup').map((member) => member.typeId),
+    ['consumable'],
+  )
+  assert.equal(members.some((member) => member.itemId === 'explosive-i'), false)
+  assert.deepEqual(
+    members.filter((member) => member.itemId === 'sake').map((member) => member.typeId),
+    ['artisan-product'],
+  )
+  assert.deepEqual(
+    members.filter((member) => member.itemId === 'shrimp').map((member) => member.typeId),
+    ['fish'],
+  )
+  assert.deepEqual(
+    members.filter((member) => member.itemId === 'hay').map((member) => member.typeId),
+    ['ranch'],
+  )
+  assert.deepEqual(
+    members.filter((member) => member.itemId === 'lily').map((member) => member.typeId),
+    ['flower'],
+  )
+  const hayDivergence = (catalog.wikiDivergences ?? []).find(
+    (entry) => entry.itemId === 'hay' && entry.fieldName === 'itemType',
+  )
+  assert.equal(Boolean(hayDivergence), true)
+
+  for (const member of members) {
+    const traces = catalog.fieldTraces.filter(
+      (trace) => trace.entityId === member.itemId && trace.fieldName === 'itemType',
+    )
+    assert.equal(traces.length > 0, true, member.itemId)
+    const source = catalog.sources.find((entry) => entry.id === traces[0].sourceId)
+    assert.equal(source?.url?.startsWith('https://coralisland.wiki/'), true, member.itemId)
+  }
+
+  for (const id of ['turnip', 'banana', 'shrimp']) {
+    assert.deepEqual(
+      catalog.ingredientGroupMembers
+        .filter((member) => member.itemId === id)
+        .map((member) => member.groupId)
+        .sort(),
+      id === 'turnip'
+        ? ['any-organic', 'any-vegetable']
+        : id === 'banana'
+          ? ['any-fruit', 'any-organic']
+          : ['any-fish', 'any-organic'],
+    )
+  }
 })
 
 test('o semente confirma Turnip, utensílios e Fish soup pelo texto do jogo', () => {
