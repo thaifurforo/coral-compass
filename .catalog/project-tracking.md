@@ -63,6 +63,7 @@ O caminho suportado para publicar release é o workflow automático depois do me
 - [`auto-release.yml`](../.github/workflows/auto-release.yml) publica a GitHub Release quando o pull request entra em `main`.
 - Release não nasce de workflow manual, fechamento de milestone ou fechamento avulso de issue.
 - Para bloquear merge, o ruleset de `main` exige os checks `Sensores do pull request` e `Validar rastreio do pull request`.
+- Depois desses checks e dos gates de [workflow-automatico.md](workflow-automatico.md), o agente mescla. A release continua automática no merge em `main`.
 
 ## Labels
 

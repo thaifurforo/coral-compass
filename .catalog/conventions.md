@@ -33,6 +33,8 @@ Pull request para `main` também leva exatamente uma label de impacto, coerente 
 
 O gate [`.github/workflows/pr-gate.yml`](../.github/workflows/pr-gate.yml) bloqueia o merge quando essas regras falham.
 
+O workflow automático de implementação segue este GitHub Flow, o fechamento da issue, as labels de impacto e a release automática depois do merge em `main`. O detalhe está em [workflow-automatico.md](workflow-automatico.md).
+
 ## Versionamento
 
 - Tags e GitHub Releases usam `vMAJOR.MINOR.PATCH`
