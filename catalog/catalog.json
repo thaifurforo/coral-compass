@@ -25111,12 +25111,28 @@
       "sourceId": "game-text-coral-island"
     },
     {
+      "id": "artisan-equipment",
+      "kind": "item-type",
+      "nameEn": "Artisan equipment",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-aging-barrel"
+    },
+    {
       "id": "fruit",
       "kind": "item-type",
       "nameEn": "Fruit",
       "namePtBr": null,
       "ptBrStatus": "unconfirmed",
       "sourceId": "wiki-almond"
+    },
+    {
+      "id": "artisan-product",
+      "kind": "item-type",
+      "nameEn": "Artisan product",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-almond-flour"
     },
     {
       "id": "grain",
@@ -25132,7 +25148,23 @@
       "nameEn": "Scavengeable",
       "namePtBr": null,
       "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-arame"
+      "sourceId": "wiki-amber-pen-shell"
+    },
+    {
+      "id": "fish",
+      "kind": "item-type",
+      "nameEn": "Fish",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-angelfish"
+    },
+    {
+      "id": "consumable",
+      "kind": "item-type",
+      "nameEn": "Consumable",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-apple-pie"
     },
     {
       "id": "vegetable",
@@ -25151,6 +25183,14 @@
       "sourceId": "wiki-battery"
     },
     {
+      "id": "animal-product",
+      "kind": "item-type",
+      "nameEn": "Animal product",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-black-truffle"
+    },
+    {
       "id": "flower",
       "kind": "item-type",
       "nameEn": "Flower",
@@ -25159,28 +25199,12 @@
       "sourceId": "wiki-blue-dahlia"
     },
     {
-      "id": "artisan-product",
+      "id": "resource-processing",
       "kind": "item-type",
-      "nameEn": "Artisan product",
+      "nameEn": "Resource processing",
       "namePtBr": null,
       "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-almond-flour"
-    },
-    {
-      "id": "fish",
-      "kind": "item-type",
-      "nameEn": "Fish",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-angelfish"
-    },
-    {
-      "id": "animal-product",
-      "kind": "item-type",
-      "nameEn": "Animal product",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-black-truffle"
+      "sourceId": "wiki-compost-bin"
     },
     {
       "id": "ranch",
@@ -25205,30 +25229,6 @@
       "namePtBr": null,
       "ptBrStatus": "unconfirmed",
       "sourceId": "wiki-tea-leaf"
-    },
-    {
-      "id": "artisan-equipment",
-      "kind": "item-type",
-      "nameEn": "Artisan equipment",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-aging-barrel"
-    },
-    {
-      "id": "consumable",
-      "kind": "item-type",
-      "nameEn": "Consumable",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-apple-pie"
-    },
-    {
-      "id": "resource-processing",
-      "kind": "item-type",
-      "nameEn": "Resource processing",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-compost-bin"
     }
   ],
   "items": [
@@ -99414,6 +99414,18 @@
       "sourceId": "wiki-aging-barrel"
     },
     {
+      "entityKind": "term",
+      "entityId": "consumable",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-apple-pie"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "resource-processing",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-compost-bin"
+    },
+    {
       "entityKind": "item",
       "entityId": "aging-barrel",
       "fieldName": "itemType",
@@ -99478,12 +99490,6 @@
       "entityId": "apple-juice",
       "fieldName": "itemType",
       "sourceId": "wiki-apple-juice"
-    },
-    {
-      "entityKind": "term",
-      "entityId": "consumable",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-apple-pie"
     },
     {
       "entityKind": "item",
@@ -100114,12 +100120,6 @@
       "entityId": "compost",
       "fieldName": "itemType",
       "sourceId": "wiki-compost"
-    },
-    {
-      "entityKind": "term",
-      "entityId": "resource-processing",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-compost-bin"
     },
     {
       "entityKind": "item",
@@ -105352,6 +105352,320 @@
     {
       "itemId": "yogurt",
       "typeId": "consumable"
+    }
+  ],
+  "wikiDivergences": [
+    {
+      "itemId": "aging-barrel",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan equipment"
+      ],
+      "conferenceValues": [
+        "artisan"
+      ],
+      "preferredSourceId": "wiki-aging-barrel",
+      "conferenceSourceId": "fandom-type-aging-barrel",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "bee-house",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan equipment"
+      ],
+      "conferenceValues": [
+        "artisan"
+      ],
+      "preferredSourceId": "wiki-bee-house",
+      "conferenceSourceId": "fandom-type-bee-house",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cheese-press",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan equipment"
+      ],
+      "conferenceValues": [
+        "artisan"
+      ],
+      "preferredSourceId": "wiki-cheese-press",
+      "conferenceSourceId": "fandom-type-cheese-press",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "cocoa-bean",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Grain"
+      ],
+      "conferenceValues": [
+        "Fruit"
+      ],
+      "preferredSourceId": "wiki-cocoa-bean",
+      "conferenceSourceId": "fandom-type-cocoa-bean",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "compost-bin",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Resource processing"
+      ],
+      "conferenceValues": [
+        "Resource"
+      ],
+      "preferredSourceId": "wiki-compost-bin",
+      "conferenceSourceId": "fandom-type-compost-bin",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "dehydrator",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan equipment"
+      ],
+      "conferenceValues": [
+        "artisan"
+      ],
+      "preferredSourceId": "wiki-dehydrator",
+      "conferenceSourceId": "fandom-type-dehydrator",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "extractor",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Resource processing"
+      ],
+      "conferenceValues": [
+        "Resource"
+      ],
+      "preferredSourceId": "wiki-extractor",
+      "conferenceSourceId": "fandom-type-extractor",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "furnace",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Resource processing"
+      ],
+      "conferenceValues": [
+        "Resource"
+      ],
+      "preferredSourceId": "wiki-furnace",
+      "conferenceSourceId": "fandom-type-furnace",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "goldglow",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Vegetable"
+      ],
+      "conferenceValues": [
+        "Fruit"
+      ],
+      "preferredSourceId": "wiki-goldglow",
+      "conferenceSourceId": "fandom-type-goldglow",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "hay",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Ranch"
+      ],
+      "conferenceValues": [
+        "Resource"
+      ],
+      "preferredSourceId": "wiki-hay",
+      "conferenceSourceId": "fandom-type-hay",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "keg",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan equipment"
+      ],
+      "conferenceValues": [
+        "artisan"
+      ],
+      "preferredSourceId": "wiki-keg",
+      "conferenceSourceId": "fandom-type-keg",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "kiln",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Resource processing"
+      ],
+      "conferenceValues": [
+        "Resource"
+      ],
+      "preferredSourceId": "wiki-kiln",
+      "conferenceSourceId": "fandom-type-kiln",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "lily",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Human"
+      ],
+      "conferenceValues": [
+        "Townie"
+      ],
+      "preferredSourceId": "wiki-lily",
+      "conferenceSourceId": "fandom-type-lily",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "loom",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan equipment"
+      ],
+      "conferenceValues": [
+        "artisan"
+      ],
+      "preferredSourceId": "wiki-loom",
+      "conferenceSourceId": "fandom-type-loom",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "mason-jar",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan equipment"
+      ],
+      "conferenceValues": [
+        "artisan"
+      ],
+      "preferredSourceId": "wiki-mason-jar",
+      "conferenceSourceId": "fandom-type-mason-jar",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "mayonnaise-machine",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan equipment"
+      ],
+      "conferenceValues": [
+        "Artisan"
+      ],
+      "preferredSourceId": "wiki-mayonnaise-machine",
+      "conferenceSourceId": "fandom-type-mayonnaise-machine",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "oil-press",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan equipment"
+      ],
+      "conferenceValues": [
+        "Artisan"
+      ],
+      "preferredSourceId": "wiki-oil-press",
+      "conferenceSourceId": "fandom-type-oil-press",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "pink-coralcap",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Vegetable"
+      ],
+      "conferenceValues": [
+        "Mushroom"
+      ],
+      "preferredSourceId": "wiki-pink-coralcap",
+      "conferenceSourceId": "fandom-type-pink-coralcap",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "recycling-machine",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Resource processing"
+      ],
+      "conferenceValues": [
+        "Resource"
+      ],
+      "preferredSourceId": "wiki-recycling-machine",
+      "conferenceSourceId": "fandom-type-recycling-machine",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "sea-spud",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Vegetable"
+      ],
+      "conferenceValues": [
+        "Fruit"
+      ],
+      "preferredSourceId": "wiki-sea-spud",
+      "conferenceSourceId": "fandom-type-sea-spud",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "soka",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Vegetable"
+      ],
+      "conferenceValues": [
+        "Fruit"
+      ],
+      "preferredSourceId": "wiki-soka",
+      "conferenceSourceId": "fandom-type-soka",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "sproutfruit",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Vegetable"
+      ],
+      "conferenceValues": [
+        "Fruit"
+      ],
+      "preferredSourceId": "wiki-sproutfruit",
+      "conferenceSourceId": "fandom-type-sproutfruit",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "tap",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Artisan equipment"
+      ],
+      "conferenceValues": [
+        "Artisan"
+      ],
+      "preferredSourceId": "wiki-tap",
+      "conferenceSourceId": "fandom-type-tap",
+      "officialSnapshot": "live"
+    },
+    {
+      "itemId": "tea-leaf",
+      "fieldName": "itemType",
+      "preferredValues": [
+        "Herb"
+      ],
+      "conferenceValues": [
+        "Vegetable"
+      ],
+      "preferredSourceId": "wiki-tea-leaf",
+      "conferenceSourceId": "fandom-type-tea-leaf",
+      "officialSnapshot": "live"
     }
   ]
 }

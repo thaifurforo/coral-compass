@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  parseTypesFromHtml,
+  parseTypesFromOfficialHtml,
   parseTypesFromWikitext,
+  resolveTypeTermId,
   typeIdFromLabel,
-  usesInfoboxFood,
 } from './wiki-item-type-utils.mjs'
 
 test('parseia um ou mais campos type do infobox', () => {
@@ -13,24 +13,33 @@ test('parseia um ou mais campos type do infobox', () => {
 |name = Turnip
 }}
 {{Infobox item
-| type = Resource
+|type = Resource
 }}`
   assert.deepEqual(parseTypesFromWikitext(wikitext), ['Vegetable', 'Resource'])
 })
 
-test('ignora type ausente no wikitext', () => {
-  assert.deepEqual(parseTypesFromWikitext('{{Infobox food\n|sell = 10\n}}'), [])
-  assert.equal(usesInfoboxFood('{{Infobox food\n|sell = 10\n}}'), true)
+test('lê Type da ficha renderizada da wiki oficial', () => {
+  const html = `<div data-source="type">
+    <h3 class="pi-data-label"><p>Type</p></h3>
+    <div class="pi-data-value"><p><a href="/wiki/Consumable" title="Consumable">Consumable</a></p></div>
+  </div>`
+  assert.deepEqual(parseTypesFromOfficialHtml(html), ['Consumable'])
 })
 
-test('lê o Type publicado no HTML da ficha', () => {
-  const html = `<div class="pi-item pi-data" data-source="type">
-    <h3 class="pi-data-label"><p>Type</p></h3>
-    <div class="pi-data-value pi-font"><p><a href="/wiki/Consumable">Consumable</a></p></div>
-  </div>`
-  assert.deepEqual(parseTypesFromHtml(html), ['Consumable'])
+test('ignora bloco sem Type publicado', () => {
+  assert.deepEqual(parseTypesFromWikitext('{{Infobox food\n|sell = 10\n}}'), [])
+  assert.deepEqual(parseTypesFromOfficialHtml('<div data-source="sell">x</div>'), [])
 })
 
 test('gera id estável para o tipo', () => {
   assert.equal(typeIdFromLabel('Monster essence'), 'monster-essence')
+})
+
+test('evita colisão com termo de item ou Domínio', () => {
+  const termsById = new Map([
+    ['decoy', { id: 'decoy', kind: 'item' }],
+    ['farming', { id: 'farming', kind: 'mastery' }],
+  ])
+  assert.equal(resolveTypeTermId('Decoy', termsById), 'type-decoy')
+  assert.equal(resolveTypeTermId('Farming', termsById), 'type-farming')
 })

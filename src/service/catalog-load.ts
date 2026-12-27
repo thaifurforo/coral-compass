@@ -621,6 +621,24 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
     }
   }
 
+  const terms = parsed.terms as CatalogDocument['terms']
+  const termsById = new Map(terms.map((term) => [term.id, term]))
+  const itemIds = new Set(items.map((item) => item.id))
+  const typeIds = new Set(itemTypes.map((type) => type.id))
+
+  for (const itemType of itemTypes) {
+    const term = termsById.get(itemType.termId)
+    if (!term || term.kind !== 'item-type') {
+      return failure('O catálogo está inválido. Os itens não foram inventados.')
+    }
+  }
+
+  for (const member of itemTypeMembers) {
+    if (!itemIds.has(member.itemId) || !typeIds.has(member.typeId)) {
+      return failure('O catálogo está inválido. Os itens não foram inventados.')
+    }
+  }
+
   return {
     ok: true,
     catalog: {
@@ -630,7 +648,10 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
         notes: typeof parsed.manifest.notes === 'string' ? parsed.manifest.notes : undefined,
       },
       sources: parsed.sources as CatalogDocument['sources'],
-      terms: parsed.terms as CatalogDocument['terms'],
+      terms,
+      wikiDivergences: Array.isArray(parsed.wikiDivergences)
+        ? (parsed.wikiDivergences as CatalogDocument['wikiDivergences'])
+        : undefined,
       items,
       utensils,
       machines,

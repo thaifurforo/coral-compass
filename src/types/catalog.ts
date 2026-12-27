@@ -175,10 +175,21 @@ export type OfferingRequirement = {
   requiredQuality: string | null
 }
 
+export type WikiFieldDivergence = {
+  itemId: string
+  fieldName: string
+  preferredValues: string[]
+  conferenceValues: string[]
+  preferredSourceId: string
+  conferenceSourceId: string
+  officialSnapshot?: string | null
+}
+
 export type CatalogDocument = {
   manifest: CatalogManifest
   sources: KnowledgeSource[]
   terms: GameTerm[]
+  wikiDivergences?: WikiFieldDivergence[]
   items: CatalogItem[]
   utensils: CatalogUtensil[]
   machines: CatalogMachine[]

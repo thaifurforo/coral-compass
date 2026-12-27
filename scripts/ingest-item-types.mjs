@@ -2,7 +2,12 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { applyGamePtBr, summarizePtBr } from './map-game-ptbr.mjs'
-import { slug, typeIdFromLabel, wikiTitleFromName } from './wiki-item-type-utils.mjs'
+import {
+  resolveTypeTermId,
+  slug,
+  typesMatch,
+  wikiTitleFromName,
+} from './wiki-item-type-utils.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..')
@@ -36,26 +41,29 @@ function hasTrace(traces, entityKind, entityId, fieldName) {
 
 if (!existsSync(scrapePath)) {
   throw new Error(
-    'Falta .ingest/item-type-wiki.json. Rode node scripts/fetch-item-type-scrape.mjs na sessão do Chrome local antes da ingestão.',
+    'Falta .ingest/item-type-wiki.json. Rode o scrape (Chrome local ou conversão de item-wiki-ficha.json) antes da ingestão.',
   )
 }
 
 const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
 const scrape = JSON.parse(readFileSync(scrapePath, 'utf8'))
+
 const groupMembersBefore = JSON.stringify(catalog.ingredientGroupMembers)
 const groupsBefore = JSON.stringify(catalog.ingredientGroups)
 
+catalog.terms = catalog.terms.filter((term) => term.kind !== 'item-type')
+catalog.fieldTraces = (catalog.fieldTraces ?? []).filter((trace) => trace.fieldName !== 'itemType')
+
 const itemIds = new Set(catalog.items.map((item) => item.id))
 const termsById = new Map(catalog.terms.map((term) => [term.id, term]))
-const typeIds = new Set()
+const typeTermById = new Map()
 const itemTypes = []
 const itemTypeMembers = []
+const wikiDivergences = []
 
 if (!Array.isArray(catalog.fieldTraces)) {
   catalog.fieldTraces = []
 }
-
-catalog.fieldTraces = catalog.fieldTraces.filter((trace) => trace.fieldName !== 'itemType')
 
 for (const row of scrape.entries) {
   if (!itemIds.has(row.itemId)) {
@@ -70,46 +78,58 @@ for (const row of scrape.entries) {
     capturedAt: scrape.capturedAt || CAPTURED_AT,
   })
 
-  if (row.diverges) {
-    ensureSource(catalog, {
+  const types = Array.isArray(row.officialTypes) ? row.officialTypes : row.types ?? []
+  const fandomTypes = Array.isArray(row.fandomTypes) ? row.fandomTypes : []
+  if (types.length > 0 && fandomTypes.length > 0 && !typesMatch(types, fandomTypes)) {
+    const conferenceSourceId = ensureSource(catalog, {
       id: `fandom-type-${slug(wikiTitle.replace(/_/g, ' '))}`,
       name: `${wikiTitle.replace(/_/g, ' ')} (conferência Type Fandom)`,
       kind: 'wiki',
       url: fandomUrl(wikiTitle),
       capturedAt: scrape.capturedAt || CAPTURED_AT,
     })
+    wikiDivergences.push({
+      itemId: row.itemId,
+      fieldName: 'itemType',
+      preferredValues: types,
+      conferenceValues: fandomTypes,
+      preferredSourceId: wikiSourceId,
+      conferenceSourceId,
+      officialSnapshot: row.officialSnapshot ?? null,
+    })
   }
 
-  const types = Array.isArray(row.types) ? row.types : []
   for (const label of types) {
-    const typeId = typeIdFromLabel(label)
-    if (!typeId) {
-      continue
-    }
-    if (!typeIds.has(typeId)) {
-      typeIds.add(typeId)
-      if (!termsById.has(typeId)) {
+    const typeTermId = resolveTypeTermId(label, termsById)
+    if (!typeTermById.has(typeTermId)) {
+      const existing = termsById.get(typeTermId)
+      if (!existing) {
         catalog.terms.push({
-          id: typeId,
+          id: typeTermId,
           kind: 'item-type',
           nameEn: label,
           namePtBr: null,
           ptBrStatus: 'unconfirmed',
           sourceId: wikiSourceId,
         })
-        termsById.set(typeId, catalog.terms[catalog.terms.length - 1])
-        if (!hasTrace(catalog.fieldTraces, 'term', typeId, 'nameEn')) {
+        termsById.set(typeTermId, catalog.terms[catalog.terms.length - 1])
+        if (!hasTrace(catalog.fieldTraces, 'term', typeTermId, 'nameEn')) {
           catalog.fieldTraces.push({
             entityKind: 'term',
-            entityId: typeId,
+            entityId: typeTermId,
             fieldName: 'nameEn',
             sourceId: wikiSourceId,
           })
         }
+      } else if (existing.kind !== 'item-type') {
+        throw new Error(
+          `Colisão de termo ao publicar tipo ${label}: ${typeTermId} já existe como ${existing.kind}.`,
+        )
       }
-      itemTypes.push({ id: typeId, termId: typeId })
+      typeTermById.set(typeTermId, label)
+      itemTypes.push({ id: typeTermId, termId: typeTermId })
     }
-    itemTypeMembers.push({ itemId: row.itemId, typeId })
+    itemTypeMembers.push({ itemId: row.itemId, typeId: typeTermId })
     if (!hasTrace(catalog.fieldTraces, 'item', row.itemId, 'itemType')) {
       catalog.fieldTraces.push({
         entityKind: 'item',
@@ -128,13 +148,7 @@ itemTypeMembers.sort((left, right) =>
 
 catalog.itemTypes = itemTypes
 catalog.itemTypeMembers = itemTypeMembers
-
-const keptTypeIds = new Set(itemTypes.map((entry) => entry.id))
-catalog.terms = catalog.terms.filter((term) => term.kind !== 'item-type' || keptTypeIds.has(term.id))
-const keptTermIds = new Set(catalog.terms.map((term) => term.id))
-catalog.fieldTraces = catalog.fieldTraces.filter(
-  (trace) => trace.entityKind !== 'term' || keptTermIds.has(trace.entityId),
-)
+catalog.wikiDivergences = wikiDivergences
 
 if (JSON.stringify(catalog.ingredientGroupMembers) !== groupMembersBefore) {
   throw new Error('A ingestão de tipo alterou ingredientGroupMembers.')
@@ -168,9 +182,12 @@ console.log(
       itemTypes: itemTypes.length,
       itemTypeMembers: itemTypeMembers.length,
       itemsWithType: withType,
-      divergences: scrape.entries.filter((entry) => entry.diverges).length,
+      divergences: wikiDivergences.length,
       turnip: itemTypeMembers.filter((member) => member.itemId === 'turnip'),
       fishSoup: itemTypeMembers.filter((member) => member.itemId === 'fish-soup'),
+      sake: itemTypeMembers.filter((member) => member.itemId === 'sake'),
+      shrimp: itemTypeMembers.filter((member) => member.itemId === 'shrimp'),
+      hay: itemTypeMembers.filter((member) => member.itemId === 'hay'),
       confirmed: summary.confirmed,
       unconfirmed: summary.unconfirmed,
     },
