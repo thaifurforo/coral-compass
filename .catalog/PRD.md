@@ -39,7 +39,8 @@ O MVP é um catálogo consultável com estado pessoal persistido. Ele não lê s
 - Templo, o Lake Temple: informar em quais ofertas o item entra, a quantidade pedida e a exigência de qualidade quando houver, e permitir marcar ou desmarcar a oferta como concluída.
 - Preferência pessoal vender, manter ou sem preferência, editável a qualquer momento e visível na ficha e na busca.
 - Busca de receita de cozinha, do menu Criação ou de processamento, com ingredientes, quantidades, utensílio de cozinha quando for cozinha, máquina quando for processamento, rendimento, desbloqueio do menu Criação e tempo de processamento quando a fonte tiver.
-- Inventário manual com quantidade por item, sem separar qualidade, e busca ou filtro sobre o catálogo.
+- Inventário manual com quantidade por item, sem separar qualidade, e busca pelo nome do item.
+- Vínculo entre inventário, ficha do item e ficha da receita: o inventário abre a ficha do item, e as fichas mostram e permitem editar a quantidade em estoque.
 - Marcação de quais utensílios de cozinha a jogadora já possui.
 - Marcação de quais máquinas a jogadora já possui.
 - Registro do nível de cada Domínio: Farming, Ranching, Foraging, Mining, Diving, Catching, Fishing e Combat. Em pt-BR, o jogo mostra Agricultura, Pecuária, Coleta, Mineração, Mergulho, Captura, Pesca e Combate.
@@ -119,6 +120,7 @@ O sistema deve permitir buscar um item pelo nome, inclusive por trecho do nome, 
 - [ ] CA-83: a busca pelo nome completo em pt-BR do jogo retorna o mesmo item que a busca pelo nome em inglês.
 - [ ] CA-03: uma busca sem resultado mostra estado vazio e não abre ficha de outro item.
 - [ ] CA-04: selecionar um resultado abre a ficha do item escolhido.
+- [ ] CA-100: a ficha do item mostra a quantidade em estoque e permite alterá-la, inclusive para zero.
 
 ### RF-02 — Mostrar preço de venda por qualidade
 O sistema deve mostrar o preço de venda do item em cada qualidade aplicável.
@@ -186,9 +188,12 @@ O sistema deve permitir buscar uma receita de cozinha, do menu Criação ou de p
 - [ ] CA-39: a receita do menu Criação mostra ingredientes, quantidades, quantidade produzida e o requisito de desbloqueio. Quando o desbloqueio for nível de Domínio, a ficha mostra o Domínio e o nível. O nome do Domínio segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
 - [ ] CA-40: busca de receita sem resultado mostra estado vazio.
 - [ ] CA-93: a receita de processamento mostra ingredientes, quantidades, a máquina, a quantidade produzida e o tempo, quando a fonte informar o tempo. Máquina e tempo ausente na fonte aparecem como não informado, sem valor inventado.
+- [ ] CA-101: a ficha da receita mostra a quantidade em estoque de cada ingrediente específico e do item produzido, e permite alterar essas quantidades.
+- [ ] CA-102: ingrediente de grupo, como Any fish, mostra o estoque somado dos membros e não oferece edição de um item único.
+- [ ] CA-103: na ficha da receita, o ingrediente específico e o item produzido abrem a ficha do item correspondente.
 
 ### RF-08 — Registrar inventário, utensílios, máquinas e Domínio
-O sistema deve permitir registrar a quantidade em estoque de cada item, quais utensílios de cozinha e quais máquinas a jogadora já possui, e o nível de cada Domínio.
+O sistema deve permitir registrar a quantidade em estoque de cada item, buscar o item pelo nome no inventário, quais utensílios de cozinha e quais máquinas a jogadora já possui, e o nível de cada Domínio.
 
 **Critérios de aceite**
 - [ ] CA-41: a jogadora informa uma quantidade inteira maior ou igual a zero para um item do catálogo.
@@ -199,7 +204,10 @@ O sistema deve permitir registrar a quantidade em estoque de cada item, quais ut
 - [ ] CA-46: inventário, utensílios, máquinas e níveis de Domínio continuam depois de fechar e reabrir o aplicativo no mesmo navegador.
 - [ ] CA-94: a jogadora marca e desmarca cada máquina do catálogo como possuída. A lista de máquinas é a lista validada na ingestão, com o nome do idioma escolhido.
 - [ ] CA-95: a jogadora informa o nível de cada Domínio como inteiro de 0 a 10, ou deixa o nível como não informado. Os oito Domínios são Farming, Ranching, Foraging, Mining, Diving, Catching, Fishing e Combat.
-- [ ] CA-96: o inventário oferece busca ou filtro pelo nome do item. A tela não precisa despejar o catálogo inteiro de uma vez para a jogadora achar um item.
+- [ ] CA-96: o inventário oferece busca pelo nome do item.
+- [ ] CA-104: com o campo de busca vazio, o inventário lista o catálogo. Com texto, filtra pelo nome em inglês ou pelo nome em pt-BR do jogo, sem diferenciar maiúsculas, a partir da primeira letra.
+- [ ] CA-105: busca de inventário sem resultado mostra estado vazio e não inventa item. Os utensílios, as máquinas e o Domínio continuam visíveis e não entram nesse filtro.
+- [ ] CA-106: no inventário, o item abre a ficha desse item. O voltar devolve a jogadora à aba de origem.
 
 ### RF-09 — Classificar receitas pelo que já existe
 O sistema deve classificar receitas de cozinha, do menu Criação e de processamento em prontas, quase prontas e bloqueadas, e mostrar o que falta.
@@ -316,8 +324,8 @@ Cada preço, receita, doação, oferta, regra de plantio e texto do jogo em pt-B
 4. Busca um item pelo nome em pt-BR do jogo ou pelo nome em inglês e abre a ficha.
 5. Lê preço por qualidade, usos em receita, museu, templo e preferência.
 6. Marca doação de museu, conclui oferta do templo ou altera a preferência vender ou manter.
-7. Atualiza quantidades do inventário, marca os utensílios e as máquinas que já possui e informa o nível de cada Domínio.
-8. Busca uma receita ou abre a lista do que está pronto, quase pronto ou bloqueado.
+7. Atualiza quantidades do inventário, busca um item nessa lista, abre a ficha, marca os utensílios e as máquinas que já possui e informa o nível de cada Domínio.
+8. Busca uma receita ou abre a lista do que está pronto, quase pronto ou bloqueado, e confere ou edita o estoque na ficha.
 9. Abre o calendário e vê o que ainda pode ser plantado, com os fatos de cada cultura, e o que não amadurece a tempo.
 10. Fecha e reabre o aplicativo. Marcações, inventário, data e idioma continuam no mesmo navegador.
 11. Quando quiser guardar uma cópia, exporta o estado pessoal. Se o navegador perder os dados, importa esse arquivo.
@@ -401,7 +409,8 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Nome em pt-BR: o texto do jogo, não tradução literal. A regra vale para todo nome do jogo, inclusive utensílio de cozinha, e não só para item.
 - Busca aceita o nome em pt-BR do jogo e o nome original em inglês.
 - Museu marcado por item. Templo marcado por oferta concluída.
-- Inventário do MVP com uma quantidade por item, sem qualidade.
+- Inventário do MVP com uma quantidade por item, sem qualidade, e com busca pelo nome.
+- A ficha do item e a ficha da receita mostram e editam a quantidade em estoque.
 - Quase pronta: faltam no máximo 2 ingredientes distintos, ou falta só o utensílio, a máquina ou o Domínio.
 - Preço do MVP sem a habilidade Crop Price.
 - Progresso pessoal fora do repositório.
@@ -419,6 +428,8 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Acompanhamento do que cada máquina está processando.
 - Catálogo de roupa, móvel, recado e cosmético.
 - Nome de exibição na interface, se um dia for diferente de Coral Compass.
+- Filtro por tipo e ordenação do inventário. Detalhe em [post-mvp.md](./post-mvp.md).
+- Inventário listando só itens já marcados, com busca à parte para adicionar os demais. Detalhe em [post-mvp.md](./post-mvp.md).
 
 ### Regras de domínio registradas para a ingestão
 - Qualidade: Basic 1, Bronze 1,15, Silver 1,30, Gold 1,50, Osmium 2. Alguns itens têm preço próprio por qualidade.

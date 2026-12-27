@@ -62,24 +62,6 @@ function termById(catalog: CatalogDocument, termId: string): GameTerm | undefine
   return catalog.terms.find((term) => term.id === termId)
 }
 
-function displayForTerm(
-  catalog: CatalogDocument,
-  termId: string,
-  language: AppLanguage,
-): DisplayName {
-  const term = termById(catalog, termId)
-  if (!term) {
-    return { text: termId, language, ptBrConfirmed: false }
-  }
-  return resolveDisplayName(term, language)
-}
-
-export function isInventoryQuantity(value: unknown): value is number {
-  return typeof value === 'number' && Number.isInteger(value) && value >= 0
-}
-
-const MIN_INVENTORY_SEARCH_LENGTH = 2
-
 function normalizeName(value: string): string {
   return value.trim().toLocaleLowerCase()
 }
@@ -98,11 +80,32 @@ function matchesInventoryQuery(term: GameTerm, query: string): boolean {
   if (normalizeName(term.nameEn).includes(query)) {
     return true
   }
+
   const ptBrName = confirmedPtBrName(term)
   return ptBrName !== null && normalizeName(ptBrName).includes(query)
 }
 
-function withCollisionName(entry: InventoryListEntry, nameEn: string, collisions: Set<string>): InventoryListEntry {
+function displayForTerm(
+  catalog: CatalogDocument,
+  termId: string,
+  language: AppLanguage,
+): DisplayName {
+  const term = termById(catalog, termId)
+  if (!term) {
+    return { text: termId, language, ptBrConfirmed: false }
+  }
+  return resolveDisplayName(term, language)
+}
+
+export function isInventoryQuantity(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0
+}
+
+function withCollisionName(
+  entry: InventoryListEntry,
+  nameEn: string,
+  collisions: Set<string>,
+): InventoryListEntry {
   if (!collisions.has(entry.displayName.text) || entry.displayName.text === nameEn) {
     return entry
   }
@@ -122,13 +125,12 @@ export function listInventory(
   query = '',
 ): InventoryListEntry[] {
   const normalized = normalizeName(query)
-  if (normalized.length < MIN_INVENTORY_SEARCH_LENGTH) {
-    return []
-  }
-
   const listed = catalog.items.flatMap((item) => {
     const term = termById(catalog, item.termId)
-    if (!term || !matchesInventoryQuery(term, normalized)) {
+    if (!term) {
+      return []
+    }
+    if (normalized.length > 0 && !matchesInventoryQuery(term, normalized)) {
       return []
     }
     return [

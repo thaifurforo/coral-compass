@@ -441,6 +441,29 @@ test('busca de receita sem resultado devolve lista vazia', () => {
   expect(result.hits).toEqual([])
 })
 
+test('a ficha da receita devolve estoque do item, soma do grupo e do produto', () => {
+  const sheet = getRecipe({
+    catalog,
+    recipeId: 'recipe-fish-soup',
+    language: 'en',
+    personalState: emptyState({ inventory: { sake: 2, shrimp: 3, turnip: 4, 'fish-soup': 1 } }),
+  })
+
+  expect(sheet.ok).toBe(true)
+  if (!sheet.ok) {
+    return
+  }
+
+  expect(sheet.recipe.ingredients[0]?.itemId).toBe('sake')
+  expect(sheet.recipe.ingredients[0]?.ownedQuantity).toBe(2)
+  expect(sheet.recipe.ingredients[1]?.kind).toBe('group')
+  expect(sheet.recipe.ingredients[1]?.ownedQuantity).toBe(3)
+  expect(sheet.recipe.ingredients[1]?.itemId).toBeNull()
+  expect(sheet.recipe.ingredients[2]?.ownedQuantity).toBe(4)
+  expect(sheet.recipe.outputItemId).toBe('fish-soup')
+  expect(sheet.recipe.ownedQuantity).toBe(1)
+})
+
 test('a ficha de Fish soup mostra Sake, Any fish, Any vegetable, Pot e rendimento 2', () => {
   const sheet = getRecipe({
     catalog,

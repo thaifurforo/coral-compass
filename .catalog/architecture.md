@@ -117,13 +117,13 @@ Busca vazia não lista o catálogo inteiro como se fosse resultado. Busca sem re
 
 ### `getItem`
 Entrada: `{ itemId: string }`
-Saída: ficha com preços, usos, museu, ofertas, preferência, referência do ícone do item e dos nomes de receita, grupo e utensílio mostrados, e fatos ausentes marcados como não informados.
+Saída: ficha com preços, usos, museu, ofertas, preferência, quantidade em estoque, referência do ícone do item e dos nomes de receita, grupo e utensílio mostrados, e fatos ausentes marcados como não informados. Quantidade ausente no estado pessoal vale zero.
 Erro: item inexistente.
 
 ### `searchRecipes` e `getRecipe`
 Entrada de busca: `{ query: string }`
 Saída da busca: id, nome de exibição, aviso de pt-BR não confirmado e referência do ícone da receita.
-Saída da receita: ingredientes, quantidades, utensílio quando for cozinha, máquina quando for processamento, quantidade produzida, desbloqueio quando for do menu Criação, tempo quando a fonte tiver, nomes já resolvidos no idioma atual e referência do ícone da receita, de cada ingrediente, do utensílio e da máquina.
+Saída da receita: ingredientes, quantidades pedidas, quantidade em estoque, utensílio quando for cozinha, máquina quando for processamento, quantidade produzida, quantidade em estoque do item produzido, desbloqueio quando for do menu Criação, tempo quando a fonte tiver, nomes já resolvidos no idioma atual e referência do ícone da receita, de cada ingrediente, do utensílio e da máquina. Ingrediente de item traz o `itemId` para abrir a ficha. Ingrediente de grupo traz o estoque somado dos membros e não traz um `itemId` único. Alternativa explícita trata cada opção como item.
 
 ### `setInventoryQuantity`
 Entrada: `{ itemId: string, quantity: number }`
@@ -140,9 +140,9 @@ Entrada: `{ masteryId: string, level: number | null }`
 Erro: nível que não seja inteiro de 0 a 10, salvo `null` para não informado.
 
 ### `listInventory`, `listUtensils`, `listMachines` e `listMasteries`
-Entrada do inventário: `{ query?: string }`. Sem texto, a operação pode devolver o catálogo. Com texto, devolve só os itens cujo nome em inglês ou pt-BR contém o trecho.
+Entrada do inventário: `{ query?: string }`. Sem texto, devolve o catálogo. Com texto, devolve só os itens cujo nome em inglês ou pt-BR confirmado contém o trecho, sem diferenciar maiúsculas, a partir da primeira letra.
 Saída do inventário: cada item listado com quantidade gravada, nome de exibição e referência do ícone.
-Saída dos utensílios: cada utensílio do catálogo, se está marcado e a referência do ícone.
+Saída dos utensílios: cada utensílio do catálogo, se está marcado e a referência do ícone. Utensílio não entra no filtro de nome do inventário.
 Saída das máquinas: cada máquina do catálogo, se está marcada e a referência do ícone.
 Saída dos Domínios: cada Domínio do catálogo, o nível gravado ou não informado, e o nome de exibição.
 

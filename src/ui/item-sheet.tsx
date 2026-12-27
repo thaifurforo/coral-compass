@@ -8,6 +8,7 @@ import {
 import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
+import { QuantityField } from './QuantityField.tsx'
 
 function CatalogIcon({
   icon,
@@ -59,6 +60,7 @@ export function ItemSheetScreen({
   onStartedChange,
   onBack,
   onOpenRecipe,
+  backLabel,
 }: {
   itemId: string
   language: UiLanguage
@@ -66,6 +68,7 @@ export function ItemSheetScreen({
   onStartedChange: (started: StartedApp) => void
   onBack: () => void
   onOpenRecipe: (recipeId: string) => void
+  backLabel?: string
 }) {
   const text = copy[language]
   const [persistError, setPersistError] = useState<string | null>(null)
@@ -84,7 +87,7 @@ export function ItemSheetScreen({
     return (
       <section>
         <button className="button" type="button" onClick={onBack}>
-          {text.backToSearch}
+          {backLabel ?? text.backToSearch}
         </button>
         <p className="alert">{text.itemMissing}</p>
       </section>
@@ -96,7 +99,7 @@ export function ItemSheetScreen({
   return (
     <section className="item-sheet">
       <button className="button" type="button" onClick={onBack}>
-        {text.backToSearch}
+        {backLabel ?? text.backToSearch}
       </button>
       <div className="sheet-heading">
         <CatalogIcon icon={item.icon} name={item.displayName.text} language={language} />
@@ -111,6 +114,22 @@ export function ItemSheetScreen({
       </div>
 
       {persistError ? <p className="alert">{persistError}</p> : null}
+
+      <section className="sheet-block">
+        <h2>{text.stockTitle}</h2>
+        <p className="body-text">
+          {text.inStock}: {item.quantity}
+        </p>
+        <QuantityField
+          itemId={item.id}
+          name={item.displayName.text}
+          quantity={item.quantity}
+          language={language}
+          started={started}
+          onStartedChange={onStartedChange}
+          inputId={`sheet-quantity-${item.id}`}
+        />
+      </section>
 
       <div className="sheet-grid">
         <section className="sheet-block">

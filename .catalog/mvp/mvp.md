@@ -44,6 +44,10 @@ As issues abaixo são o registro das stories e das tasks. Elas estão no milesto
 | T-19 | [#50](https://github.com/thaifurforo/coral-compass/issues/50) |
 | T-20 | [#51](https://github.com/thaifurforo/coral-compass/issues/51) |
 | T-21 | [#52](https://github.com/thaifurforo/coral-compass/issues/52) |
+| US-08 | [#59](https://github.com/thaifurforo/coral-compass/issues/59) |
+| T-22 | [#60](https://github.com/thaifurforo/coral-compass/issues/60) |
+| T-23 | [#61](https://github.com/thaifurforo/coral-compass/issues/61) |
+| T-24 | [#62](https://github.com/thaifurforo/coral-compass/issues/62) |
 
 ## Decisões deste breakdown
 
@@ -77,6 +81,7 @@ Nome em pt-BR só entra como confirmado quando a fonte for o texto do jogo. Íco
 - [ ] US-05: Idioma e estado pessoal (T-12, T-13, T-14)
 - [ ] US-06: Catálogo semente e ampliação (T-02, T-15)
 - [ ] US-07: Itens de consulta e crafting, Criação e processamento (T-16, T-17, T-18, T-19, T-20, T-21)
+- [ ] US-08: Busca no inventário e vínculo com as fichas (T-22, T-23, T-24)
 
 ## Rastreio RF → story
 
@@ -89,6 +94,7 @@ Nome em pt-BR só entra como confirmado quando a fonte for o texto do jogo. Íco
 | Cobertura do catálogo, RNF-03, RNF-09 | US-06 |
 | Consulta e crafting, RF-03, RF-07, RF-08, RF-09, RF-12, RF-13 | US-07 |
 | Casco, RNF-01, RNF-04, RNF-07 | US-01 |
+| CA-100 a CA-106 | US-08 |
 
 RF-14 começa no casco, com padrão pt-BR, e fecha na US-05. RF-12 atravessa as telas que gravam estado e fecha na US-05.
 
@@ -117,6 +123,9 @@ RF-14 começa no casco, com padrão pt-BR, e fecha na US-05. RF-12 atravessa as 
 | T-19 | US-07 | Ingerir receitas de processamento | T-17 | sim, com T-18, depois de T-17 |
 | T-20 | US-07 | Gravar máquinas possuídas e níveis de Domínio | T-16, T-17 | não |
 | T-21 | US-07 | Prontidão, ficha e inventário com o catálogo ampliado | T-18, T-19, T-20 | não |
+| T-22 | US-08 | Contrato da busca e do vínculo | T-21 | não |
+| T-23 | US-08 | Busca no inventário | T-22 | sim, com T-24 |
+| T-24 | US-08 | Vínculo entre inventário, ficha e receita | T-22 | sim, com T-23 |
 
 T-12 pode começar depois de T-03, em paralelo com as telas, desde que a branch parta da dependência correta. T-09 e T-11 precisam de T-12 para gravar quantidade, utensílio e data.
 
@@ -158,6 +167,9 @@ graph TD
   T18 --> T21[T-21 prontidão]
   T19 --> T21
   T20 --> T21
+  T21 --> T22[T-22 contrato inventário]
+  T22 --> T23[T-23 busca inventário]
+  T22 --> T24[T-24 vínculo fichas]
 ```
 
 ## Ordem de execução
@@ -173,9 +185,15 @@ graph TD
 9. T-17
 10. Paralelo: T-18 e T-19. T-20 depois de T-16 e T-17
 11. T-21
+12. T-22
+13. Paralelo: T-23 e T-24
 
 Uma task por vez na implementação, salvo quando duas tasks paralelas tiverem branches separadas.
+
+A T-21 já entrou em `main` com busca a partir de duas letras e lista vazia no campo vazio. A T-23 ajusta essa busca ao contrato da US-08: campo vazio lista o catálogo e o filtro começa na primeira letra.
 
 ## Fora deste MVP
 
 Lucro, ranking de plantio, save, conta, wiki durante o uso, tradução inventada de nome do jogo, o que cada máquina está processando e catálogo de roupa, móvel, recado e cosmético.
+
+Filtro por tipo, ordenação do inventário e lista só com itens já marcados ficam no pós-MVP, em [post-mvp.md](../post-mvp.md).

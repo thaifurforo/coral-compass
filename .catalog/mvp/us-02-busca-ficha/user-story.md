@@ -13,6 +13,7 @@ para ver preço, uso, museu, templo e a preferência de vender ou manter.
 ## Critérios de aceite
 
 - **CA-01 a CA-04 e CA-83:** busca por nome completo ou trecho, em inglês ou no pt-BR do jogo, sem diferenciar maiúsculas. Sem resultado, estado vazio. Selecionar abre a ficha escolhida.
+- **CA-100:** a ficha mostra e edita a quantidade em estoque. O detalhe do vínculo está na US-08.
 - **CA-05 a CA-10:** preço por qualidade, preço próprio da fonte, cálculo a partir do Basic, preço único, item que não pode ser vendido, sem Crop Price.
 - **CA-11 a CA-16:** usos de cozinha e crafting, inclusive grupo, caminho até a receita, item sem uso e uso artesanal quando a fonte tiver o dado.
 - **CA-17 a CA-22:** museu doável ou não, marcar e desmarcar, permanência e indicação na busca.

@@ -172,9 +172,45 @@ test('a busca do inventário desempata nomes iguais em pt-BR com o nome em ingl�
   expect(listed.map((entry) => entry.displayName.text).sort()).toEqual(['Forno (Kiln)', 'Forno (Oven)'])
 })
 
-test('sem busca o inventário não despeja o catálogo inteiro', () => {
-  expect(listInventory(catalog, emptyState(), 'pt-BR')).toEqual([])
-  expect(listInventory(catalog, emptyState(), 'pt-BR', 't')).toEqual([])
+test('campo vazio no inventário continua listando o catálogo', () => {
+  expect(listInventory(catalog, emptyState(), 'pt-BR', '').map((entry) => entry.itemId)).toEqual([
+    'turnip',
+    'shrimp',
+    'kiln',
+    'oven-item',
+  ])
+  expect(listInventory(catalog, emptyState(), 'pt-BR', '   ').map((entry) => entry.itemId)).toEqual([
+    'turnip',
+    'shrimp',
+    'kiln',
+    'oven-item',
+  ])
+})
+
+test('filtra o inventário pelo nome em inglês a partir da primeira letra, sem diferenciar maiúsculas', () => {
+  const listed = listInventory(catalog, emptyState(), 'en', 'T')
+
+  expect(listed.map((entry) => entry.itemId)).toEqual(['turnip'])
+})
+
+test('filtra o inventário pelo nome em pt-BR confirmado', () => {
+  const withPtBr: CatalogDocument = {
+    ...catalog,
+    terms: catalog.terms.map((term) =>
+      term.id === 'turnip' ? { ...term, namePtBr: 'Nabo', ptBrStatus: 'confirmed' } : term,
+    ),
+  }
+
+  expect(listInventory(withPtBr, emptyState(), 'pt-BR', 'nab').map((entry) => entry.itemId)).toEqual([
+    'turnip',
+  ])
+  expect(listInventory(withPtBr, emptyState(), 'en', 'nabo').map((entry) => entry.itemId)).toEqual([
+    'turnip',
+  ])
+})
+
+test('busca de inventário sem resultado devolve lista vazia e não inventa item', () => {
+  expect(listInventory(catalog, emptyState(), 'pt-BR', 'xyzzy')).toEqual([])
 })
 
 test('lista cada utensílio do catálogo com nome, ícone e posse', () => {
