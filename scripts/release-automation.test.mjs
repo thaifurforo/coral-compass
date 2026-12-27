@@ -272,10 +272,10 @@ test('falha quando o milestone da issue fechada está vazio', () => {
   )
 })
 
-test('aceita issue fechada com milestone temático', () => {
+test('aceita issue fechada com milestone de épico', () => {
   assert.doesNotThrow(() =>
     assertClosingIssuesHaveMilestone({
-      issues: [{ number: 79, milestone: { title: 'Ciclo atual' } }],
+      issues: [{ number: 79, milestone: { title: 'Consulta e progresso' } }],
     }),
   )
 })
