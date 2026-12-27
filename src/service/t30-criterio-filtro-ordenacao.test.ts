@@ -310,6 +310,21 @@ test('CA-PM-01.5: Sem tipo lista só item sem Type e não entra no filtro de um 
   expect(allTypeSearch).toEqual(expect.arrayContaining(['turnip', 'mystery']))
 })
 
+function displayedNameTieBreakIds(
+  rows: Array<{ id: string; name: string }>,
+  direction: 'asc' | 'desc',
+): string[] {
+  const ordered = [...rows].sort((left, right) => {
+    const byDisplayedName = left.name.localeCompare(right.name)
+    if (byDisplayedName !== 0) {
+      return byDisplayedName
+    }
+    return left.id.localeCompare(right.id)
+  })
+  const ids = ordered.map((row) => row.id)
+  return direction === 'asc' ? ids : [...ids].reverse()
+}
+
 test('CA-PM-01.8: após ignorar maiúscula e acento, empate desempata pelo nome exibido e depois pelo id', () => {
   const accentAsc = searchIds(
     { ...DEFAULT_ITEM_LIST_CONTROLS, sort: 'name-asc' },
@@ -324,6 +339,20 @@ test('CA-PM-01.8: após ignorar maiúscula e acento, empate desempata pelo nome 
   expect(accentAsc).toEqual(['cafe-plain', 'cafe-accent'])
   expect(accentDesc).toEqual(['cafe-accent', 'cafe-plain'])
 
+  const cafeStock = { 'cafe-plain': 1, 'cafe-accent': 1 }
+  const accentInventoryAsc = inventoryIds(
+    { ...DEFAULT_ITEM_LIST_CONTROLS, sort: 'name-asc' },
+    cafeStock,
+    'caf',
+  )
+  const accentInventoryDesc = inventoryIds(
+    { ...DEFAULT_ITEM_LIST_CONTROLS, sort: 'name-desc' },
+    cafeStock,
+    'caf',
+  )
+  expect(accentInventoryAsc).toEqual(['cafe-plain', 'cafe-accent'])
+  expect(accentInventoryDesc).toEqual(['cafe-accent', 'cafe-plain'])
+
   const caseAsc = searchIds(
     { ...DEFAULT_ITEM_LIST_CONTROLS, sort: 'name-asc' },
     {},
@@ -336,6 +365,57 @@ test('CA-PM-01.8: após ignorar maiúscula e acento, empate desempata pelo nome 
   ).filter((id) => id === 'apple-upper' || id === 'apple-lower')
   expect(caseAsc).toEqual(['apple-lower', 'apple-upper'])
   expect(caseDesc).toEqual(['apple-upper', 'apple-lower'])
+})
+
+test('CA-PM-01.8: Apple e apple desempatam pelo nome exibido quando o id inverteria a ordem', () => {
+  const catalog = catalogFixture()
+  catalog.terms.push(term('aaa-apple', 'Apple', 'Apple'), term('zzz-apple', 'apple', 'apple'))
+  catalog.items.push(item('aaa-apple'), item('zzz-apple'))
+  catalog.itemPrices.push(price('aaa-apple', 'basic', 13), price('zzz-apple', 'basic', 14))
+
+  const rows = [
+    { id: 'aaa-apple', name: 'Apple' },
+    { id: 'zzz-apple', name: 'apple' },
+  ]
+  const expectedAsc = displayedNameTieBreakIds(rows, 'asc')
+  const expectedDesc = displayedNameTieBreakIds(rows, 'desc')
+  const idOrderAsc = ['aaa-apple', 'zzz-apple']
+
+  expect(expectedAsc).not.toEqual(idOrderAsc)
+
+  const searchAsc = searchItems({
+    catalog,
+    query: 'appl',
+    language: 'pt-BR',
+    personalState: personalState(),
+    listControls: { ...DEFAULT_ITEM_LIST_CONTROLS, sort: 'name-asc' },
+  }).hits.map((hit) => hit.id)
+  const searchDesc = searchItems({
+    catalog,
+    query: 'appl',
+    language: 'pt-BR',
+    personalState: personalState(),
+    listControls: { ...DEFAULT_ITEM_LIST_CONTROLS, sort: 'name-desc' },
+  }).hits.map((hit) => hit.id)
+  const inventoryAsc = listInventory(
+    catalog,
+    personalState({ 'aaa-apple': 1, 'zzz-apple': 1 }),
+    'pt-BR',
+    'appl',
+    { ...DEFAULT_ITEM_LIST_CONTROLS, sort: 'name-asc' },
+  ).map((entry) => entry.itemId)
+  const inventoryDesc = listInventory(
+    catalog,
+    personalState({ 'aaa-apple': 1, 'zzz-apple': 1 }),
+    'pt-BR',
+    'appl',
+    { ...DEFAULT_ITEM_LIST_CONTROLS, sort: 'name-desc' },
+  ).map((entry) => entry.itemId)
+
+  expect(searchAsc.filter((id) => id === 'aaa-apple' || id === 'zzz-apple')).toEqual(expectedAsc)
+  expect(searchDesc.filter((id) => id === 'aaa-apple' || id === 'zzz-apple')).toEqual(expectedDesc)
+  expect(inventoryAsc).toEqual(expectedAsc)
+  expect(inventoryDesc).toEqual(expectedDesc)
 })
 
 test('CA-PM-01.8: empate de nome exibido desempata pelo id do item', () => {
@@ -458,8 +538,13 @@ test('CA-PM-01.10: busca, tipo e grupo se combinam e um controle não descarta o
     stocked,
     'banana',
   )
-  const searchGroupDropsWrongType = searchIds(
+  const searchGroupKeepsDualType = searchIds(
     { ...DEFAULT_ITEM_LIST_CONTROLS, typeFilter: 'vegetable', groupFilter: 'any-fruit' },
+    stocked,
+    '',
+  )
+  const searchGroupDropsWrongType = searchIds(
+    { ...DEFAULT_ITEM_LIST_CONTROLS, typeFilter: 'fruit', groupFilter: 'any-vegetable' },
     stocked,
     '',
   )
@@ -468,6 +553,7 @@ test('CA-PM-01.10: busca, tipo e grupo se combinam e um controle não descarta o
   expect(inventoryCombined).toEqual(['shrimp', 'banana', 'turnip'])
   expect(inventorySearchMiss).toEqual([])
   expect(searchTypeOnlyWouldKeepBanana).toEqual(['banana'])
+  expect(searchGroupKeepsDualType).toEqual(['banana'])
   expect(searchGroupDropsWrongType).toEqual([])
 })
 
