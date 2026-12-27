@@ -22,6 +22,15 @@ const vegetableTypeTerm: GameTerm = {
   sourceId: 'game-text-fixture',
 }
 
+const fruitTypeTerm: GameTerm = {
+  id: 'fruit',
+  kind: 'item-type',
+  nameEn: 'Fruit',
+  namePtBr: 'Fruta',
+  ptBrStatus: 'confirmed',
+  sourceId: 'game-text-fixture',
+}
+
 const organicGroupTerm: GameTerm = {
   id: 'any-organic',
   kind: 'ingredient-group',
@@ -45,6 +54,15 @@ const turnipTerm: GameTerm = {
   kind: 'item',
   nameEn: 'Turnip',
   namePtBr: 'Nabo',
+  ptBrStatus: 'confirmed',
+  sourceId: 'game-text-fixture',
+}
+
+const bananaTerm: GameTerm = {
+  id: 'banana',
+  kind: 'item',
+  nameEn: 'Banana',
+  namePtBr: 'Banana',
   ptBrStatus: 'confirmed',
   sourceId: 'game-text-fixture',
 }
@@ -130,9 +148,11 @@ function catalogFixture(): CatalogDocument {
     sources: [],
     terms: [
       vegetableTypeTerm,
+      fruitTypeTerm,
       organicGroupTerm,
       fishGroupTerm,
       turnipTerm,
+      bananaTerm,
       shrimpTerm,
       alphaTerm,
       betaTerm,
@@ -142,6 +162,7 @@ function catalogFixture(): CatalogDocument {
     ],
     items: [
       item('turnip'),
+      item('banana'),
       item('shrimp'),
       item('alpha-item'),
       item('beta-item'),
@@ -175,9 +196,14 @@ function catalogFixture(): CatalogDocument {
       { groupId: 'any-organic', itemId: 'shrimp' },
       { groupId: 'any-fish', itemId: 'shrimp' },
     ],
-    itemTypes: [{ id: 'vegetable', termId: 'vegetable' }],
+    itemTypes: [
+      { id: 'vegetable', termId: 'vegetable' },
+      { id: 'fruit', termId: 'fruit' },
+    ],
     itemTypeMembers: [
       { itemId: 'turnip', typeId: 'vegetable' },
+      { itemId: 'banana', typeId: 'fruit' },
+      { itemId: 'banana', typeId: 'vegetable' },
       { itemId: 'shrimp', typeId: 'vegetable' },
     ],
     artisanUses: [],
@@ -221,11 +247,30 @@ function idsFromSearch(
   return result.hits.map((hit) => hit.id)
 }
 
-test('item com dois tipos entra no filtro de cada tipo publicado', () => {
-  const vegetableOnly = idsFromSearch({ ...DEFAULT_ITEM_LIST_CONTROLS, typeFilter: 'vegetable' })
-  expect(vegetableOnly).toContain('turnip')
-  expect(vegetableOnly).toContain('shrimp')
-  expect(vegetableOnly).not.toContain('mystery')
+test('item com dois tipos publicados entra no filtro de cada tipo na Busca e no Inventário', () => {
+  const fruitSearch = idsFromSearch({ ...DEFAULT_ITEM_LIST_CONTROLS, typeFilter: 'fruit' })
+  const vegetableSearch = idsFromSearch({ ...DEFAULT_ITEM_LIST_CONTROLS, typeFilter: 'vegetable' })
+  expect(fruitSearch).toContain('banana')
+  expect(vegetableSearch).toContain('banana')
+  expect(fruitSearch).not.toContain('turnip')
+
+  const stock = { banana: 2, turnip: 1, shrimp: 3 }
+  const fruitInventory = listInventory(
+    catalogFixture(),
+    personalState(stock),
+    'pt-BR',
+    '',
+    { ...DEFAULT_ITEM_LIST_CONTROLS, typeFilter: 'fruit' },
+  ).map((entry) => entry.itemId)
+  const vegetableInventory = listInventory(
+    catalogFixture(),
+    personalState(stock),
+    'pt-BR',
+    '',
+    { ...DEFAULT_ITEM_LIST_CONTROLS, typeFilter: 'vegetable' },
+  ).map((entry) => entry.itemId)
+  expect(fruitInventory).toEqual(['banana'])
+  expect(vegetableInventory).toEqual(expect.arrayContaining(['banana', 'turnip', 'shrimp']))
 })
 
 test('Sem tipo lista apenas item sem Type publicado', () => {
@@ -330,7 +375,7 @@ test('busca, tipo, grupo e ordenação se combinam na mesma lista', () => {
       sort: 'name-asc',
     },
     { turnip: 1, shrimp: 1, mystery: 1 },
-    'na',
+    'nab',
   )
   expect(combined).toEqual(['turnip'])
 })

@@ -83,6 +83,10 @@ function catalogFixture(): CatalogDocument {
       term('amber', 'Amber', 'Âmbar'),
       term('relic', 'Relic', 'Relíquia'),
       term('unpriced', 'Unpriced', 'Sem preço'),
+      term('cafe-plain', 'Cafe', 'Cafe'),
+      term('cafe-accent', 'Café', 'Café'),
+      term('apple-upper', 'Apple', 'Apple'),
+      term('apple-lower', 'apple', 'apple'),
     ],
     items: [
       item('turnip'),
@@ -95,6 +99,10 @@ function catalogFixture(): CatalogDocument {
       item('amber', { hasQuality: false }),
       item('relic', { sellable: false, hasQuality: false }),
       item('unpriced'),
+      item('cafe-plain'),
+      item('cafe-accent'),
+      item('apple-upper'),
+      item('apple-lower'),
     ],
     utensils: [],
     machines: [],
@@ -111,6 +119,10 @@ function catalogFixture(): CatalogDocument {
       price('lonely', 'basic', 20),
       price('amber', 'single', 145),
       price('unpriced', 'basic', null, 'missing'),
+      price('cafe-plain', 'basic', 8),
+      price('cafe-accent', 'basic', 9),
+      price('apple-upper', 'basic', 11),
+      price('apple-lower', 'basic', 12),
     ],
     plantingFacts: [],
     recipes: [],
@@ -136,6 +148,7 @@ function catalogFixture(): CatalogDocument {
     itemTypeMembers: [
       { itemId: 'turnip', typeId: 'vegetable' },
       { itemId: 'banana', typeId: 'fruit' },
+      { itemId: 'banana', typeId: 'vegetable' },
       { itemId: 'shrimp', typeId: 'vegetable' },
     ],
     artisanUses: [],
@@ -206,6 +219,26 @@ const stocked: Record<string, number> = {
   unpriced: 1,
 }
 
+test('CA-PM-01.4: item com dois tipos publicados entra no filtro de cada tipo na Busca e no Inventário', () => {
+  const fruitSearch = searchIds({ ...DEFAULT_ITEM_LIST_CONTROLS, typeFilter: 'fruit' })
+  const vegetableSearch = searchIds({ ...DEFAULT_ITEM_LIST_CONTROLS, typeFilter: 'vegetable' })
+  expect(fruitSearch).toContain('banana')
+  expect(vegetableSearch).toContain('banana')
+  expect(fruitSearch).not.toContain('turnip')
+  expect(vegetableSearch).toContain('turnip')
+
+  const fruitInventory = inventoryIds(
+    { ...DEFAULT_ITEM_LIST_CONTROLS, typeFilter: 'fruit' },
+    { banana: 2, turnip: 1 },
+  )
+  const vegetableInventory = inventoryIds(
+    { ...DEFAULT_ITEM_LIST_CONTROLS, typeFilter: 'vegetable' },
+    { banana: 2, turnip: 1, shrimp: 3 },
+  )
+  expect(fruitInventory).toEqual(['banana'])
+  expect(vegetableInventory).toEqual(expect.arrayContaining(['banana', 'turnip', 'shrimp']))
+})
+
 test('CA-PM-01.15: item de dois grupos entra no filtro de cada grupo na Busca e no Inventário', () => {
   const organicSearch = searchIds({ ...DEFAULT_ITEM_LIST_CONTROLS, groupFilter: 'any-organic' })
   const vegetableSearch = searchIds({
@@ -275,6 +308,34 @@ test('CA-PM-01.5: Sem tipo lista só item sem Type e não entra no filtro de um 
   expect(noTypeInventory).toContain('amber')
   expect(noTypeInventory).not.toContain('turnip')
   expect(allTypeSearch).toEqual(expect.arrayContaining(['turnip', 'mystery']))
+})
+
+test('CA-PM-01.8: após ignorar maiúscula e acento, empate desempata pelo nome exibido e depois pelo id', () => {
+  const accentAsc = searchIds(
+    { ...DEFAULT_ITEM_LIST_CONTROLS, sort: 'name-asc' },
+    {},
+    'caf',
+  ).filter((id) => id === 'cafe-plain' || id === 'cafe-accent')
+  const accentDesc = searchIds(
+    { ...DEFAULT_ITEM_LIST_CONTROLS, sort: 'name-desc' },
+    {},
+    'caf',
+  ).filter((id) => id === 'cafe-plain' || id === 'cafe-accent')
+  expect(accentAsc).toEqual(['cafe-plain', 'cafe-accent'])
+  expect(accentDesc).toEqual(['cafe-accent', 'cafe-plain'])
+
+  const caseAsc = searchIds(
+    { ...DEFAULT_ITEM_LIST_CONTROLS, sort: 'name-asc' },
+    {},
+    'appl',
+  ).filter((id) => id === 'apple-upper' || id === 'apple-lower')
+  const caseDesc = searchIds(
+    { ...DEFAULT_ITEM_LIST_CONTROLS, sort: 'name-desc' },
+    {},
+    'appl',
+  ).filter((id) => id === 'apple-upper' || id === 'apple-lower')
+  expect(caseAsc).toEqual(['apple-lower', 'apple-upper'])
+  expect(caseDesc).toEqual(['apple-upper', 'apple-lower'])
 })
 
 test('CA-PM-01.8: empate de nome exibido desempata pelo id do item', () => {
@@ -372,7 +433,7 @@ test('CA-PM-01.10: busca, tipo e grupo se combinam e um controle não descarta o
       sort: 'name-asc',
     },
     stocked,
-    'na',
+    'nab',
   )
   const inventoryCombined = inventoryIds(
     {
@@ -386,7 +447,7 @@ test('CA-PM-01.10: busca, tipo e grupo se combinam e um controle não descarta o
   const inventorySearchMiss = inventoryIds(
     {
       typeFilter: 'vegetable',
-      groupFilter: 'any-organic',
+      groupFilter: 'any-fish',
       sort: 'name-asc',
     },
     stocked,
@@ -404,7 +465,7 @@ test('CA-PM-01.10: busca, tipo e grupo se combinam e um controle não descarta o
   )
 
   expect(searchCombined).toEqual(['turnip'])
-  expect(inventoryCombined).toEqual(['shrimp', 'turnip'])
+  expect(inventoryCombined).toEqual(['shrimp', 'banana', 'turnip'])
   expect(inventorySearchMiss).toEqual([])
   expect(searchTypeOnlyWouldKeepBanana).toEqual(['banana'])
   expect(searchGroupDropsWrongType).toEqual([])

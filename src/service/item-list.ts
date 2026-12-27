@@ -1,11 +1,4 @@
-import type {
-  AppLanguage,
-  CatalogDocument,
-  DisplayName,
-  GameTerm,
-  ItemListControls,
-  ItemListSort,
-} from '../types/catalog.ts'
+import type { CatalogDocument, DisplayName, ItemListControls, ItemListSort } from '../types/catalog.ts'
 
 export const DEFAULT_ITEM_LIST_CONTROLS: ItemListControls = {
   typeFilter: 'all',
@@ -95,17 +88,19 @@ export function sellValueForListSort(catalog: CatalogDocument, itemId: string): 
   return typeof price.amount === 'number' ? price.amount : null
 }
 
-function compareDisplayNameText(left: string, right: string): number {
-  return left.localeCompare(right, undefined, { sensitivity: 'base' })
-}
-
-function compareByNameThenId(
+function compareAlphabeticOrder(
   left: { itemId: string; displayName: DisplayName },
   right: { itemId: string; displayName: DisplayName },
 ): number {
-  const byName = compareDisplayNameText(left.displayName.text, right.displayName.text)
-  if (byName !== 0) {
-    return byName
+  const leftText = left.displayName.text
+  const rightText = right.displayName.text
+  const byBase = leftText.localeCompare(rightText, undefined, { sensitivity: 'base' })
+  if (byBase !== 0) {
+    return byBase
+  }
+  const byDisplayedName = leftText.localeCompare(rightText)
+  if (byDisplayedName !== 0) {
+    return byDisplayedName
   }
   return left.itemId.localeCompare(right.itemId)
 }
@@ -125,25 +120,20 @@ export function sortItemListRows<T extends ItemListSortableRow>(
   sorted.sort((left, right) => {
     switch (sort) {
       case 'name-asc':
-        return compareByNameThenId(left, right)
-      case 'name-desc': {
-        const byName = compareDisplayNameText(right.displayName.text, left.displayName.text)
-        if (byName !== 0) {
-          return byName
-        }
-        return right.itemId.localeCompare(left.itemId)
-      }
+        return compareAlphabeticOrder(left, right)
+      case 'name-desc':
+        return compareAlphabeticOrder(right, left)
       case 'quantity-asc': {
         if (left.quantity !== right.quantity) {
           return left.quantity - right.quantity
         }
-        return compareByNameThenId(left, right)
+        return compareAlphabeticOrder(left, right)
       }
       case 'quantity-desc': {
         if (left.quantity !== right.quantity) {
           return right.quantity - left.quantity
         }
-        return compareByNameThenId(left, right)
+        return compareAlphabeticOrder(left, right)
       }
       case 'sell-value-asc':
       case 'sell-value-desc': {
@@ -152,7 +142,7 @@ export function sortItemListRows<T extends ItemListSortableRow>(
         const leftMissing = leftValue === null
         const rightMissing = rightValue === null
         if (leftMissing && rightMissing) {
-          return compareByNameThenId(left, right)
+          return compareAlphabeticOrder(left, right)
         }
         if (leftMissing) {
           return 1
@@ -167,10 +157,10 @@ export function sortItemListRows<T extends ItemListSortableRow>(
         } else if (leftValue !== rightValue) {
           return rightValue - leftValue
         }
-        return compareByNameThenId(left, right)
+        return compareAlphabeticOrder(left, right)
       }
       default:
-        return compareByNameThenId(left, right)
+        return compareAlphabeticOrder(left, right)
     }
   })
   return sorted
@@ -210,22 +200,3 @@ export function applyDisplayNameCollisions<T extends CollisionRow>(
 export function resolveListControls(controls?: ItemListControls): ItemListControls {
   return controls ?? DEFAULT_ITEM_LIST_CONTROLS
 }
-
-export function termNameEnByItemId(catalog: CatalogDocument, itemId: string): string | null {
-  const item = catalog.items.find((entry) => entry.id === itemId)
-  if (!item) {
-    return null
-  }
-  const term = catalog.terms.find((entry) => entry.id === item.termId)
-  return term?.nameEn ?? null
-}
-
-export function termForItem(catalog: CatalogDocument, itemId: string): GameTerm | undefined {
-  const item = catalog.items.find((entry) => entry.id === itemId)
-  if (!item) {
-    return undefined
-  }
-  return catalog.terms.find((entry) => entry.id === item.termId)
-}
-
-export type { AppLanguage }
