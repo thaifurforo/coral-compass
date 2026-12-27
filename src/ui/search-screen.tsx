@@ -103,14 +103,32 @@ export function SearchScreen({
   const [query, setQuery] = useState('')
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
   const [openRecipeId, setOpenRecipeId] = useState<string | null>(null)
+  const [recipeItemId, setRecipeItemId] = useState<string | null>(null)
   const result = searchItems({ query, language })
+
+  if (recipeItemId && openRecipeId) {
+    return (
+      <ItemSheetScreen
+        itemId={recipeItemId}
+        language={language}
+        started={started}
+        onStartedChange={onStartedChange}
+        onBack={() => setRecipeItemId(null)}
+        onOpenRecipe={setOpenRecipeId}
+        backLabel={text.backToRecipe}
+      />
+    )
+  }
 
   if (selectedItemId && openRecipeId) {
     return (
       <RecipeSheetScreen
         recipeId={openRecipeId}
         language={language}
+        started={started}
+        onStartedChange={onStartedChange}
         onBack={() => setOpenRecipeId(null)}
+        onOpenItem={setRecipeItemId}
       />
     )
   }
@@ -125,6 +143,7 @@ export function SearchScreen({
         onBack={() => {
           setSelectedItemId(null)
           setOpenRecipeId(null)
+          setRecipeItemId(null)
         }}
         onOpenRecipe={setOpenRecipeId}
       />

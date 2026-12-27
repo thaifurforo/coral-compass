@@ -144,6 +144,54 @@ h2 {
   min-width: 0;
 }
 
+.inventory-open,
+.sheet-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sheet-stock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.ingredient-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ingredient-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.ingredient-label .sheet-link {
+  display: inline-flex;
+}
+
+h1 .sheet-link {
+  font: inherit;
+  color: inherit;
+}
+
 .icon-missing {
   font-size: 14px;
   font-weight: 400;

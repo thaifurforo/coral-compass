@@ -4,14 +4,18 @@ import {
   listRecipeReadiness,
   searchRecipes,
   type RecipeReadinessEntry,
-  type RecipeSheet,
 } from '../runtime/recipes.ts'
+import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { GameName } from './GameName.tsx'
+import { ItemSheetScreen } from './item-sheet.tsx'
+import { RecipeSheetScreen } from './recipe-sheet.tsx'
 
 type RecipesScreenProps = {
   language: UiLanguage
+  started: StartedApp
+  onStartedChange: (started: StartedApp) => void
 }
 
 function RecipesChromeIcon() {
@@ -136,116 +140,6 @@ function RecipeBlock({
   )
 }
 
-function RecipeSheetView({
-  sheet,
-  language,
-  onBack,
-}: {
-  sheet: RecipeSheet
-  language: UiLanguage
-  onBack: () => void
-}) {
-  const text = copy[language]
-  const kindLabel =
-    sheet.kind === 'crafting'
-      ? text.recipeCrafting
-      : sheet.kind === 'processing'
-        ? text.recipeProcessing
-        : text.recipeCooking
-
-  return (
-    <section>
-      <div className="personal-actions">
-        <button className="button" type="button" onClick={onBack}>
-          {text.recipesBack}
-        </button>
-      </div>
-      <div className="recipe-sheet-heading">
-        <RecipeIcon
-          path={sheet.icon.status === 'informed' ? sheet.icon.path : null}
-          name={sheet.displayName.text}
-          language={language}
-          missingText={text.iconMissing}
-        />
-        <div>
-          <h1>{sheet.displayName.text}</h1>
-          {language === 'pt-BR' && !sheet.displayName.ptBrConfirmed ? (
-            <p className="alert">{text.ptBrUnconfirmed}</p>
-          ) : null}
-          {sheet.icon.status === 'missing' ? <p className="alert">{text.iconMissing}</p> : null}
-          <p className="support">
-            {kindLabel} · {text.recipeYield} {sheet.outputQuantity}
-          </p>
-        </div>
-      </div>
-      <h2>{text.recipeIngredients}</h2>
-      <ul className="recipe-ingredient-list">
-        {sheet.ingredients.map((ingredient) => (
-          <li key={`${ingredient.kind}-${ingredient.displayName.text}`} className="recipe-ingredient">
-            <RecipeIcon
-              path={ingredient.icon.status === 'informed' ? ingredient.icon.path : null}
-              name={ingredient.displayName.text}
-              language={language}
-              missingText={text.iconMissing}
-            />
-            <span>
-              <GameName name={ingredient.displayName} language={language} />
-              {` · ${ingredient.quantity}`}
-            </span>
-          </li>
-        ))}
-      </ul>
-      {sheet.utensil ? (
-        <>
-          <h2>{text.recipeUtensil}</h2>
-          <div className="recipe-ingredient">
-            <RecipeIcon
-              path={sheet.utensil.icon.status === 'informed' ? sheet.utensil.icon.path : null}
-              name={sheet.utensil.displayName.text}
-              language={language}
-              missingText={text.iconMissing}
-            />
-            <GameName name={sheet.utensil.displayName} language={language} />
-          </div>
-        </>
-      ) : null}
-      {sheet.machine ? (
-        <>
-          <h2>{text.recipeMachine}</h2>
-          <div className="recipe-ingredient">
-            <RecipeIcon
-              path={sheet.machine.icon.status === 'informed' ? sheet.machine.icon.path : null}
-              name={sheet.machine.displayName.text}
-              language={language}
-              missingText={text.iconMissing}
-            />
-            <GameName name={sheet.machine.displayName} language={language} />
-          </div>
-        </>
-      ) : null}
-      {sheet.kind === 'processing' ? (
-        <>
-          <h2>{text.recipeProcessingTime}</h2>
-          <p className="body-text">
-            {sheet.processingTimeStatus === 'informed' && sheet.processingTime
-              ? sheet.processingTime
-              : text.missingFact}
-          </p>
-        </>
-      ) : null}
-      {sheet.unlock ? (
-        <>
-          <h2>{text.recipeUnlock}</h2>
-          <p className="body-text">
-            <GameName name={sheet.unlock.displayName} language={language} />
-          </p>
-        </>
-      ) : null}
-      <p className="support">{text.recipeSheetIconHint}</p>
-    </section>
-  )
-}
-
 function filterEntries(
   entries: RecipeReadinessEntry[],
   allowedIds: Set<string> | null,
@@ -256,10 +150,12 @@ function filterEntries(
   return entries.filter((entry) => allowedIds.has(entry.id))
 }
 
-export function RecipesScreen({ language }: RecipesScreenProps) {
+export function RecipesScreen({ language, started, onStartedChange }: RecipesScreenProps) {
   const text = copy[language]
   const [query, setQuery] = useState('')
   const [selectedRecipeId, setSelectedRecipeId] = useState<string | null>(null)
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
+  const [itemRecipeId, setItemRecipeId] = useState<string | null>(null)
   const search = searchRecipes({ query, language })
   const readiness = listRecipeReadiness({ language })
   const allowedIds = search.status === 'results' ? new Set(search.hits.map((hit) => hit.id)) : null
@@ -271,12 +167,46 @@ export function RecipesScreen({ language }: RecipesScreenProps) {
       ? getRecipe({ recipeId: selectedRecipeId, language })
       : null
 
+  if (selectedItemId && itemRecipeId) {
+    return (
+      <RecipeSheetScreen
+        recipeId={itemRecipeId}
+        language={language}
+        started={started}
+        onStartedChange={onStartedChange}
+        onBack={() => setItemRecipeId(null)}
+        onOpenItem={setSelectedItemId}
+      />
+    )
+  }
+
+  if (selectedItemId) {
+    return (
+      <ItemSheetScreen
+        itemId={selectedItemId}
+        language={language}
+        started={started}
+        onStartedChange={onStartedChange}
+        onBack={() => {
+          setSelectedItemId(null)
+          setItemRecipeId(null)
+        }}
+        onOpenRecipe={setItemRecipeId}
+        backLabel={text.backToRecipe}
+      />
+    )
+  }
+
   if (selectedRecipeId && selected?.ok) {
     return (
-      <RecipeSheetView
-        sheet={selected.recipe}
+      <RecipeSheetScreen
+        recipeId={selectedRecipeId}
         language={language}
+        started={started}
+        onStartedChange={onStartedChange}
         onBack={() => setSelectedRecipeId(null)}
+        onOpenItem={setSelectedItemId}
+        backLabel={text.recipesBack}
       />
     )
   }

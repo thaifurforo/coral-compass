@@ -12,6 +12,8 @@ import {
 import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
+import { ItemSheetScreen } from './item-sheet.tsx'
+import { RecipeSheetScreen } from './recipe-sheet.tsx'
 
 type InventoryScreenProps = {
   started: StartedApp
@@ -58,6 +60,9 @@ function GameIcon({
 export function InventoryScreen({ started, language, onStartedChange }: InventoryScreenProps) {
   const text = copy[language]
   const [query, setQuery] = useState('')
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
+  const [openRecipeId, setOpenRecipeId] = useState<string | null>(null)
+  const [recipeItemId, setRecipeItemId] = useState<string | null>(null)
   const items = useMemo(() => listInventory(started, language, query), [started, language, query])
   const inventorySearchStatus = query.trim().length < 2 ? 'idle' : items.length === 0 ? 'no-result' : 'results'
   const utensils = useMemo(() => listUtensils(started, language), [started, language])
@@ -167,6 +172,51 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
     onStartedChange(result.started)
   }
 
+  if (recipeItemId && openRecipeId) {
+    return (
+      <ItemSheetScreen
+        itemId={recipeItemId}
+        language={language}
+        started={started}
+        onStartedChange={onStartedChange}
+        onBack={() => setRecipeItemId(null)}
+        onOpenRecipe={setOpenRecipeId}
+        backLabel={text.backToRecipe}
+      />
+    )
+  }
+
+  if (selectedItemId && openRecipeId) {
+    return (
+      <RecipeSheetScreen
+        recipeId={openRecipeId}
+        language={language}
+        started={started}
+        onStartedChange={onStartedChange}
+        onBack={() => setOpenRecipeId(null)}
+        onOpenItem={setRecipeItemId}
+      />
+    )
+  }
+
+  if (selectedItemId) {
+    return (
+      <ItemSheetScreen
+        itemId={selectedItemId}
+        language={language}
+        started={started}
+        onStartedChange={onStartedChange}
+        onBack={() => {
+          setSelectedItemId(null)
+          setOpenRecipeId(null)
+          setRecipeItemId(null)
+        }}
+        onOpenRecipe={setOpenRecipeId}
+        backLabel={text.backToInventory}
+      />
+    )
+  }
+
   return (
     <section>
       <div className="screen-heading">
@@ -196,6 +246,7 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
           onChange={(event) => setQuery(event.target.value)}
         />
       </div>
+
       {inventorySearchStatus === 'idle' ? <p className="body-text">{text.inventorySearchEmpty}</p> : null}
       {inventorySearchStatus === 'no-result' ? <p className="body-text">{text.inventorySearchNoResult}</p> : null}
 
@@ -204,7 +255,11 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
           const inputId = `quantity-${item.itemId}`
           return (
             <li key={item.itemId} className="inventory-row">
-              <div className="inventory-item">
+              <button
+                className="inventory-open"
+                type="button"
+                onClick={() => setSelectedItemId(item.itemId)}
+              >
                 <GameIcon
                   path={item.icon.status === 'informed' ? item.icon.path : null}
                   name={item.displayName.text}
@@ -212,7 +267,7 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
                   missingText={text.missingIcon}
                 />
                 <span>{item.displayName.text}</span>
-              </div>
+              </button>
               <div className="field quantity-field">
                 <label htmlFor={inputId}>{text.quantity}</label>
                 <input

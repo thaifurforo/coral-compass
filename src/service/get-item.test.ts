@@ -11,9 +11,31 @@ import type {
   IngredientGroupMember,
   ItemPrice,
 } from '../types/catalog.ts'
+import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
+import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { loadCatalog } from './catalog-load.ts'
 import { getItem } from './get-item.ts'
 import { getRecipe } from './get-recipe.ts'
+
+function personalState(inventory: Record<string, number> = {}): PlayerState {
+  return {
+    schemaVersion: PERSONAL_SCHEMA_VERSION,
+    language: 'pt-BR',
+    day: null,
+    season: null,
+    year: null,
+    townRank: null,
+    greenhouseUnlocked: false,
+    oceanFarmUnlocked: false,
+    inventory,
+    ownedUtensils: [],
+    ownedMachines: [],
+    masteryLevels: emptyMasteryLevels(),
+    museumMarks: {},
+    offeringMarks: {},
+    preferences: {},
+  }
+}
 
 const here = dirname(fileURLToPath(import.meta.url))
 const seedRoot = join(here, '..', '..', 'catalog')
@@ -666,6 +688,51 @@ test('receita inexistente é erro', () => {
   const result = getRecipe({ catalog: catalogFixture(), recipeId: 'missing-recipe', language: 'en' })
 
   expect(result.ok).toBe(false)
+})
+
+test('a ficha do item mostra a quantidade em estoque, e zero quando ausente', () => {
+  const missing = getItem({ catalog: catalogFixture(), itemId: 'turnip', language: 'en' })
+  const stocked = getItem({
+    catalog: catalogFixture(),
+    itemId: 'turnip',
+    language: 'en',
+    personalState: personalState({ turnip: 4 }),
+  })
+
+  expect(missing.ok).toBe(true)
+  expect(stocked.ok).toBe(true)
+  if (!missing.ok || !stocked.ok) {
+    return
+  }
+
+  expect(missing.item.quantity).toBe(0)
+  expect(stocked.item.quantity).toBe(4)
+})
+
+test('a ficha da receita mostra estoque do ingrediente, soma do grupo e do item produzido', () => {
+  const result = getRecipe({
+    catalog: catalogFixture(),
+    recipeId: 'recipe-fish-soup',
+    language: 'en',
+    personalState: personalState({ sake: 2, shrimp: 3, turnip: 1, 'fish-soup': 5 }),
+  })
+
+  expect(result.ok).toBe(true)
+  if (!result.ok) {
+    return
+  }
+
+  const sake = result.recipe.ingredients.find((entry) => entry.kind === 'item')
+  const fish = result.recipe.ingredients.find((entry) => entry.displayName.text === 'Any fish')
+  const vegetable = result.recipe.ingredients.find((entry) => entry.displayName.text === 'Any vegetable')
+
+  expect(sake?.itemId).toBe('sake')
+  expect(sake?.ownedQuantity).toBe(2)
+  expect(fish?.ownedQuantity).toBe(3)
+  expect(fish?.itemId).toBeNull()
+  expect(vegetable?.ownedQuantity).toBe(1)
+  expect(result.recipe.outputItemId).toBe('fish-soup')
+  expect(result.recipe.ownedQuantity).toBe(5)
 })
 
 test('metade do cálculo de preço arredonda para cima', () => {
