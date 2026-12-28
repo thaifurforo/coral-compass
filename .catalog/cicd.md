@@ -64,6 +64,8 @@ O `GITHUB_TOKEN` deste gate lê a issue e o milestone. Ele não consulta o Proje
 
 O ruleset de `main` exige os checks `Sensores do pull request` e `Validar rastreio do pull request`.
 
+Se o PR altera workflow, classificador ou política executável, o orquestrador faz a conferência independente pré-merge descrita em [workflow-automatico.md](workflow-automatico.md): usa regras da base e o diff completo, reconcilia os jobs/steps reais do SHA (base, head e merge), rastreio e artefato. O resumo/check alterado pelo PR não é evidência suficiente. Essa verificação não muda o ruleset nem as credenciais.
+
 ## Publicação de produção
 
 Depois do merge em `main`, o mesmo workflow reconstrói o site e publica com GitHub Actions.

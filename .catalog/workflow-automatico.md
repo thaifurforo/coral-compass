@@ -217,6 +217,8 @@ Documentação só, em `docs/*`, leva `release:patch`.
 
 O ruleset **Proteger main** continua exigindo só os checks `Sensores do pull request` e `Validar rastreio do pull request`. O merge pelo agente não acrescenta review humano obrigatório nem review de CODEOWNERS a essa proteção.
 
+Quando o PR altera workflow, classificador ou política executável, antes do merge o orquestrador aplica as regras confiáveis da base ao diff completo e exige cobertura integral. Confere, nos jobs e steps do GitHub Actions para o SHA atual (base, head e merge), cada passo real bem-sucedido, o rastreio e o artefato correspondente; reconcilia comandos e renomeações com a versão anterior. Passo ausente, renomeação não reconciliada, dispensa ou divergência bloqueia o merge. O resumo/check definido pelo próprio PR não basta como evidência: a regra alterada só passa a valer depois do merge. Essa conferência não altera o ruleset nem credenciais.
+
 Depois dos gates, o agente mescla. O merge em `main` publica o GitHub Pages de produção e dispara a release automática. O agente não cria tag nem release à mão.
 
 Se o merge for bloqueado pelas settings do repositório, o ciclo para e registra o bloqueio.
