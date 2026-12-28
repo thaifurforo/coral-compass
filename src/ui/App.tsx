@@ -13,12 +13,15 @@ import {
   type PlayerState,
   type StartAppResult,
 } from '../runtime/start-app.ts'
+import { getGiftScope } from '../runtime/gift-settings.ts'
 import { CalendarScreen } from './CalendarScreen.tsx'
 import { copy } from './copy.ts'
 import { dateSummaryText, type UiLanguage } from './date-summary.ts'
+import { GiftsScreen } from './GiftsScreen.tsx'
 import { InventoryScreen } from './InventoryScreen.tsx'
 import { RecipesScreen } from './RecipesScreen.tsx'
 import { SearchScreen } from './search-screen.tsx'
+import { SettingsScreen } from './SettingsScreen.tsx'
 import { TAB_ORDER, tabLabel, type TabId } from './tabs.ts'
 
 function TabIcon({ id }: { id: TabId }) {
@@ -27,6 +30,19 @@ function TabIcon({ id }: { id: TabId }) {
       <svg className="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
         <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    )
+  }
+  if (id === 'presentes') {
+    return (
+      <svg className="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M4 8h16v12H4V8zm2-4h12v3H6V4z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
+        <path d="M12 8v12" fill="none" stroke="currentColor" strokeWidth="2" />
       </svg>
     )
   }
@@ -73,6 +89,7 @@ export function App() {
   const [language, setLanguage] = useState<UiLanguage>('pt-BR')
   const [tab, setTab] = useState<TabId>('busca')
   const [personalOpen, setPersonalOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const [personalMessage, setPersonalMessage] = useState<string | null>(null)
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false)
 
@@ -215,7 +232,18 @@ export function App() {
             className="button"
             type="button"
             onClick={() => {
+              setSettingsOpen(true)
+              setPersonalOpen(false)
+            }}
+          >
+            {text.settingsTitle}
+          </button>
+          <button
+            className="button"
+            type="button"
+            onClick={() => {
               setPersonalOpen(true)
+              setSettingsOpen(false)
               setPersonalMessage(null)
               setClearConfirmOpen(false)
             }}
@@ -229,7 +257,7 @@ export function App() {
 
       <nav className="tabs" aria-label={text.tabsNav}>
         {TAB_ORDER.map((item) => {
-          const active = !personalOpen && tab === item.id
+          const active = !personalOpen && !settingsOpen && tab === item.id
           return (
             <button
               key={item.id}
@@ -239,6 +267,7 @@ export function App() {
               onClick={() => {
                 setTab(item.id)
                 setPersonalOpen(false)
+                setSettingsOpen(false)
               }}
             >
               <TabIcon id={item.id} />
@@ -258,6 +287,22 @@ export function App() {
           <section className="status-state">
             <p className="body-text">{text.catalogLoading}</p>
           </section>
+        ) : settingsOpen && started?.ok ? (
+          <SettingsScreen
+            language={language}
+            started={started}
+            giftScope={getGiftScope(started)}
+            onStartedChange={(next) => {
+              rememberCalendarSession(next.catalog, next.personalState)
+              rememberAppSession({
+                catalog: next.catalog,
+                language: next.language,
+                personalState: next.personalState,
+              })
+              setStarted(next)
+            }}
+            onBack={() => setSettingsOpen(false)}
+          />
         ) : personalOpen ? (
           <section>
             <div className="personal-actions">
@@ -320,6 +365,20 @@ export function App() {
           </section>
         ) : tab === 'busca' ? (
           <SearchScreen
+            language={language}
+            started={started}
+            onStartedChange={(next) => {
+              rememberCalendarSession(next.catalog, next.personalState)
+              rememberAppSession({
+                catalog: next.catalog,
+                language: next.language,
+                personalState: next.personalState,
+              })
+              setStarted(next)
+            }}
+          />
+        ) : tab === 'presentes' ? (
+          <GiftsScreen
             language={language}
             started={started}
             onStartedChange={(next) => {

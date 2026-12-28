@@ -11,7 +11,7 @@ test.describe('viewport mobile', () => {
     const nav = page.getByRole('navigation', { name: 'Seções da consulta' })
     await expect(nav).toBeVisible()
 
-    const tabs = ['Busca', 'Receitas', 'Inventário', 'Calendário'] as const
+    const tabs = ['Busca', 'Presentes', 'Receitas', 'Inventário', 'Calendário'] as const
     for (const name of tabs) {
       await nav.getByRole('button', { name, exact: true }).click()
       await expect(nav.getByRole('button', { name, exact: true })).toHaveAttribute('aria-current', 'page')
@@ -19,6 +19,9 @@ test.describe('viewport mobile', () => {
 
     await gotoTab(page, 'busca')
     await expect(page.getByRole('heading', { name: 'Buscar item', level: 1 })).toBeVisible()
+
+    await gotoTab(page, 'presentes')
+    await expect(page.getByRole('heading', { name: 'Presentes', level: 1 })).toBeVisible()
 
     await gotoTab(page, 'receitas')
     await expect(page.getByRole('heading', { name: 'Receitas', level: 1 })).toBeVisible()

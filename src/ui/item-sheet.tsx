@@ -307,6 +307,33 @@ export function ItemSheetScreen({
       </div>
 
       <section className="sheet-block">
+        <h2>{text.giftPreferencesTitle}</h2>
+        {item.giftSaveReadingNotice ? (
+          <p className="alert" role="status">
+            {item.giftSaveReadingNotice.message}
+          </p>
+        ) : null}
+        {item.giftPreferences.length === 0 && !item.giftSaveReadingNotice ? (
+          <p className="body-text">{text.giftPreferencesEmpty}</p>
+        ) : null}
+        {item.giftPreferences.length > 0 ? (
+          <ul className="gift-preference-list">
+            {item.giftPreferences.map((row) => (
+              <li key={`${row.npcId}-${row.grade}`} className="gift-preference-row">
+                <span>
+                  {row.npcName.text} · {row.gradeName.text}
+                </span>
+                {language === 'pt-BR' &&
+                (!row.npcName.ptBrConfirmed || !row.gradeName.ptBrConfirmed) ? (
+                  <span className="alert">{text.ptBrUnconfirmed}</span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
+
+      <section className="sheet-block">
         <h2>{text.preferenceTitle}</h2>
         <div className="preference-actions">
           <button

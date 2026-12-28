@@ -378,8 +378,8 @@ h1 .sheet-link {
 
 .tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
   padding: var(--space-section) var(--space-screen);
 }
 
@@ -390,11 +390,12 @@ h1 .sheet-link {
   align-items: center;
   justify-content: center;
   gap: 4px;
+  padding: 4px 2px;
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
   background: var(--paper);
   color: var(--ink);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -780,6 +781,84 @@ h1 {
   padding-top: 0;
 }
 
+.settings-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings-legend {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.settings-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.settings-choice label {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gift-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+  margin-top: var(--space-section);
+}
+
+.gift-group h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.gift-item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gift-item-button {
+  width: 100%;
+  text-align: left;
+}
+
+.gift-item-in-stock {
+  opacity: 1;
+}
+
+.gift-item-out-of-stock {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.gift-preference-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gift-preference-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.gift-preference-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
 @media (max-width: 640px) {
   .site-header {
     align-items: flex-start;
@@ -790,7 +869,21 @@ h1 {
   }
 
   .tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .tab {
+    min-height: 52px;
+    font-size: 10px;
+    gap: 2px;
+  }
+
+  .tab-icon {
+    width: 16px;
+    height: 16px;
   }
 
   h1 {

@@ -10,6 +10,10 @@ test.describe('smoke das quatro telas', () => {
   test('cada aba principal renderiza o título esperado', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Buscar item', level: 1 })).toBeVisible()
 
+    await gotoTab(page, 'presentes')
+    await expect(page.getByRole('heading', { name: 'Presentes', level: 1 })).toBeVisible()
+    await expect(page.getByLabel('NPC')).toBeVisible()
+
     await gotoTab(page, 'receitas')
     await expect(page.getByRole('heading', { name: 'Receitas', level: 1 })).toBeVisible()
     await expect(page.getByLabel('Nome da receita')).toBeVisible()
