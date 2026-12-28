@@ -1,13 +1,24 @@
-const PREFERRED_NAMESPACES = {
-  item: ['DT_InventoryItems'],
-  recipe: ['DT_InventoryItems'],
-  utensil: ['DT_InventoryItems'],
-  machine: ['DT_InventoryItems'],
-  quality: ['SculptureQuality'],
-  'item-type': ['DT_InventoryItems', 'DT_ItemCategories'],
-  npc: ['DT_NPCCharacters', 'DT_CharacterNames'],
-  'gift-grade': ['DT_GiftReaction', 'DT_UI'],
+import { hasNpcTitle, ptBrIssue } from './validate-seed.mjs'
+
+// Contextos em ordem de preferência. Texto de outro contexto não nomeia o termo.
+const CONTEXTS = {
+  item: [isInventoryName],
+  utensil: [isInventoryName, inNamespace('CookingUtensils')],
+  machine: [isInventoryName, inNamespace('CookingUtensils')],
+  recipe: [isRecipeName, isInventoryName],
+  quality: [inNamespace('SculptureQuality')],
+  'item-type': [inNamespace('ItemCategory')],
+  npc: [inNamespace('NPCName')],
+  'gift-grade': [inNamespace('DT_GiftReaction')],
+  season: [inNamespace('ST_Time')],
+  'town-rank': [inNamespace('TownRank')],
+  'ingredient-group': [isGroupName],
+  altar: [isAltarName],
+  offering: [inNamespace('Offering')],
 }
+
+// Nomes de item revisados cujo texto o jogo não traz em DT_InventoryItems.
+const REVIEWED_OUTSIDE_INVENTORY = { murex: 'Múrex' }
 
 export const GAME_TEXT_SOURCE_ID = 'game-text-coral-island'
 
@@ -67,6 +78,35 @@ export const REVIEWED_PTBR = {
   'pandazen-offering': 'Oferenda de Pandazen',
 }
 
+function inNamespace(ns) {
+  return (entry) => entry.ns === ns
+}
+
+function hasNameKey({ key, en }) {
+  const compact = (value) => fold(value).replace(/[^a-z0-9]/g, '')
+  return /_name$/i.test(key) || compact(key) === compact(en)
+}
+
+function isInventoryName(entry) {
+  return entry.ns === 'DT_InventoryItems' && hasNameKey(entry)
+}
+
+function isRecipeName(entry) {
+  return entry.ns === 'DT_CookingRecipes' && hasNameKey(entry)
+}
+
+function isGroupName({ ns, en, pt }) {
+  return ns === '' && /^any\s/i.test(en.trim()) && (!hasText(pt) || /^(?:qualquer|quaisquer|any)\s/i.test(pt.trim()))
+}
+
+function isAltarName({ ns, en }) {
+  return ns === '' && /\saltar$/i.test(en.trim())
+}
+
+function hasText(value) {
+  return typeof value === 'string' && value.trim() !== ''
+}
+
 function fold(value) {
   return value.trim().replace(/[’']/g, "'").toLocaleLowerCase('en')
 }
@@ -86,127 +126,186 @@ function uniqueNormalized(values) {
   return [...map.values()]
 }
 
-function hitsForName(entries, nameEn) {
-  const exact = entries.filter((entry) => entry.en === nameEn)
-  if (exact.length > 0) {
-    return exact
-  }
-  const folded = fold(nameEn)
-  return entries.filter((entry) => fold(entry.en) === folded)
+function referenceOf(entry) {
+  return JSON.stringify([entry.ns, entry.key])
 }
 
-function preferredHits(term, hits, entries) {
-  const namespaces = PREFERRED_NAMESPACES[term.kind]
-  if (!namespaces) {
-    return hits
+function indexEntries(entries) {
+  const byReference = new Map()
+  const byName = new Map()
+  for (const { ns, key, en, pt } of entries) {
+    if (typeof ns !== 'string' || !hasText(key) || !hasText(en)) {
+      continue
+    }
+    const entry = { ns, key, en, pt: hasText(pt) ? pt : null }
+    const reference = referenceOf(entry)
+    const versions = byReference.get(reference) ?? []
+    if (versions.some((version) => version.en === entry.en && version.pt === entry.pt)) {
+      continue
+    }
+    versions.push(entry)
+    byReference.set(reference, versions)
+    const name = fold(en)
+    const sameName = byName.get(name) ?? []
+    sameName.push(entry)
+    byName.set(name, sameName)
   }
-  const preferred = hits.filter((entry) => namespaces.includes(entry.ns))
-  if (preferred.length > 0) {
-    return preferred
-  }
-
-  // O inglês do catálogo pode casar só com outro namespace quando a capitalização
-  // da wiki difere do inventário. Nesse caso, o texto de DT_InventoryItems prevalece.
-  const folded = fold(term.nameEn)
-  const foldedPreferred = entries.filter(
-    (entry) => namespaces.includes(entry.ns) && fold(entry.en) === folded,
-  )
-  return foldedPreferred.length > 0 ? foldedPreferred : hits
+  return { byReference, byName }
 }
 
-function displayedValues(hits) {
-  return hits.map((entry) => (typeof entry.pt === 'string' && entry.pt.trim() !== '' ? entry.pt : entry.en))
+function versionsOf(index, entry) {
+  return index.byReference.get(referenceOf(entry))
 }
 
-function resolveHits(term, hits, entries) {
+function hitsForTerm(term, index) {
+  const name = fold(term.nameEn)
+  const names = term.kind === 'altar' && !name.endsWith('altar') ? [name, `${name} altar`] : [name]
+  const sameName = names.flatMap((entry) => index.byName.get(entry) ?? [])
+  for (const matches of CONTEXTS[term.kind] ?? []) {
+    const hits = sameName.filter(matches)
+    if (hits.length > 0) {
+      return { hits, sameName }
+    }
+  }
+  const reviewed = term.kind === 'item' ? REVIEWED_OUTSIDE_INVENTORY[name] : undefined
+  return { hits: reviewed ? sameName.filter((entry) => entry.pt?.trim() === reviewed) : [], sameName }
+}
+
+function resolveTerm(term, index) {
+  const { hits, sameName } = hitsForTerm(term, index)
+  const occurrences = hits.length > 0 ? hits : sameName
+  if (term.kind === 'npc' && hasNpcTitle(term.nameEn)) {
+    return { reason: 'titulo', occurrences }
+  }
   if (hits.length === 0) {
-    return null
+    return { reason: sameName.length > 0 ? 'outro-contexto' : 'sem-ocorrencia', occurrences }
   }
-
-  const scoped = preferredHits(term, hits, entries)
-  const translated = scoped.filter((entry) => typeof entry.pt === 'string' && entry.pt.trim() !== '')
-  const pool = translated.length > 0 ? translated : scoped
-  const values = uniqueNormalized(displayedValues(pool))
-  if (values.length !== 1) {
-    return null
-  }
-
-  const namePtBr = values[0]
-  const english = fold(pool[0].en)
-  if (translated.length === 0 || fold(namePtBr) === english) {
+  if (hits.some((entry) => versionsOf(index, entry).length > 1)) {
     return {
-      namePtBr,
-      ptBrStatus: 'game-shows-english',
+      reason: 'conflito-de-captura',
+      occurrences: [...new Set(hits.flatMap((entry) => versionsOf(index, entry)))],
     }
   }
-
+  const values = uniqueNormalized(hits.filter((entry) => entry.pt).map((entry) => entry.pt))
+  if (values.length === 0) {
+    return { reason: 'campo-vazio', occurrences }
+  }
+  if (values.length > 1) {
+    return { reason: 'ambiguo', occurrences }
+  }
   return {
-    namePtBr,
-    ptBrStatus: 'confirmed',
+    mapped: {
+      namePtBr: values[0],
+      ptBrStatus: values[0] === term.nameEn ? 'game-shows-english' : 'confirmed',
+    },
+    occurrences,
   }
 }
 
+// O retorno descreve o texto do arquivo de localização, que não prova exibição no jogo.
 export function mapTermFromGameText(term, entries) {
-  let hits = hitsForName(entries, term.nameEn)
-  if (hits.length === 0 && term.kind === 'altar' && !/altar$/i.test(term.nameEn.trim())) {
-    hits = hitsForName(entries, `${term.nameEn.trim()} Altar`)
-  }
-  return resolveHits(term, hits, entries)
+  return resolveTerm(term, indexEntries(entries)).mapped ?? null
 }
 
+// A assinatura atende às ingestões. A captura não promove termo pendente: as sugestões
+// saem em collectGamePtBrReview. Só volta a pendente o estado que descumpre o contrato.
 export function applyGamePtBr(catalog, entries, capturedAt) {
-  const sources = catalog.sources.filter((source) => source.id !== GAME_TEXT_SOURCE_ID)
-  sources.push({
-    id: GAME_TEXT_SOURCE_ID,
-    name: 'Coral Island Game.locres',
-    kind: 'game-text',
-    capturedAt,
-  })
-
-  const traces = (catalog.fieldTraces ?? []).filter(
-    (trace) => !(trace.entityKind === 'term' && trace.fieldName === 'namePtBr'),
-  )
-
+  const sources = new Map(catalog.sources.map((source) => [source.id, source]))
+  const reverted = new Set()
   const terms = catalog.terms.map((term) => {
-    const reviewed = REVIEWED_PTBR[term.id]
-    const mapped = reviewed
-      ? { namePtBr: reviewed, ptBrStatus: 'confirmed' }
-      : mapTermFromGameText(term, entries)
-    if (!mapped) {
-      return {
-        ...term,
-        namePtBr: null,
-        ptBrStatus: 'unconfirmed',
-      }
+    if (!ptBrIssue(term, sources)) {
+      return term
     }
-
-    traces.push({
-      entityKind: 'term',
-      entityId: term.id,
-      fieldName: 'namePtBr',
-      sourceId: GAME_TEXT_SOURCE_ID,
-    })
-
-    return {
-      ...term,
-      namePtBr: mapped.namePtBr,
-      ptBrStatus: mapped.ptBrStatus,
-      sourceId: GAME_TEXT_SOURCE_ID,
-    }
+    reverted.add(term.id)
+    const pending = { ...term, namePtBr: null, ptBrStatus: 'unconfirmed' }
+    delete pending.ptBrSourceId
+    delete pending.ptBrReference
+    return pending
   })
-
   return {
     ...catalog,
-    sources,
     terms,
-    fieldTraces: traces,
+    fieldTraces: (catalog.fieldTraces ?? []).filter(
+      (trace) => !(trace.entityKind === 'term' && trace.fieldName === 'namePtBr' && reverted.has(trace.entityId)),
+    ),
+  }
+}
+
+export function collectGamePtBrReview(catalog, entries) {
+  const index = indexEntries(entries)
+  const sources = new Map(catalog.sources.map((source) => [source.id, source]))
+  const titledNames = new Set(
+    catalog.terms
+      .filter((term) => term.kind === 'npc' && hasNpcTitle(term.nameEn))
+      .map((term) => fold(term.nameEn.trim().replace(/^\S+\s*/, ''))),
+  )
+  const candidates = []
+  const review = []
+
+  for (const term of catalog.terms) {
+    const invalid = ptBrIssue(term, sources)
+    if (term.ptBrStatus !== 'unconfirmed' && !invalid) {
+      continue
+    }
+    const { mapped, reason, occurrences } = resolveTerm(term, index)
+    const row = { termId: term.id, kind: term.kind, nameEn: term.nameEn, occurrences }
+    if (REVIEWED_PTBR[term.id]) {
+      row.reviewedPtBr = REVIEWED_PTBR[term.id]
+    }
+    if (invalid) {
+      const { namePtBr, ptBrStatus, ptBrSourceId, ptBrReference } = term
+      review.push({ ...row, reason: 'evidencia-insuficiente', published: { namePtBr, ptBrStatus, ptBrSourceId, ptBrReference } })
+    } else if (term.kind === 'npc' && titledNames.has(fold(term.nameEn))) {
+      review.push({ ...row, reason: 'apelido' })
+    } else if (term.kind === 'npc' && (reason === 'campo-vazio' || mapped?.ptBrStatus === 'game-shows-english')) {
+      candidates.push({ ...row, suggestion: { namePtBr: term.nameEn, ptBrStatus: 'preserved-name' } })
+    } else if (mapped) {
+      candidates.push({ ...row, suggestion: mapped })
+    } else {
+      review.push({ ...row, reason })
+    }
+  }
+
+  const captureConflicts = [...index.byReference.values()]
+    .filter((versions) => versions.length > 1)
+    .map((versions) => ({
+      ns: versions[0].ns,
+      key: versions[0].key,
+      versions: versions.map(({ en, pt }) => ({ en, pt })),
+    }))
+  return { candidates, review, captureConflicts }
+}
+
+// Ingestões que recriam termos usam esta função para manter a decisão de idioma já publicada.
+export function restorePublishedPtBr(catalog, published) {
+  const previous = new Map(published.terms.map((term) => [term.id, term]))
+  const restored = new Set()
+  const terms = catalog.terms.map((term) => {
+    const before = previous.get(term.id)
+    if (!before || before === term || before.kind !== term.kind || before.nameEn !== term.nameEn) {
+      return term
+    }
+    restored.add(term.id)
+    return before
+  })
+  const isNameTrace = (trace) => trace.entityKind === 'term' && trace.fieldName === 'namePtBr' && restored.has(trace.entityId)
+  return {
+    ...catalog,
+    terms,
+    fieldTraces: [
+      ...catalog.fieldTraces.filter((trace) => !isNameTrace(trace)),
+      ...(published.fieldTraces ?? []).filter(isNameTrace),
+    ],
   }
 }
 
 export function summarizePtBr(terms) {
+  const count = (status) => terms.filter((term) => term.ptBrStatus === status).length
   return {
-    confirmed: terms.filter((term) => term.ptBrStatus === 'confirmed').length,
-    gameShowsEnglish: terms.filter((term) => term.ptBrStatus === 'game-shows-english').length,
-    unconfirmed: terms.filter((term) => term.ptBrStatus === 'unconfirmed').length,
+    confirmed: count('confirmed'),
+    gameShowsEnglish: count('game-shows-english'),
+    editorialApproved: count('editorial-approved'),
+    preservedName: count('preserved-name'),
+    unconfirmed: count('unconfirmed'),
   }
 }

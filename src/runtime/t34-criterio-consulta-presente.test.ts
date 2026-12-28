@@ -172,20 +172,25 @@ test('RF-PM-06a.11 e CA-PM-06a.8 falha: Runtime não mostra grau neutro nem univ
   expect(banana.item.giftPreferences.some((row) => row.grade === 'like')).toBe(false)
 })
 
-test('RF-PM-06a.13 e CA-PM-06a.9 feliz: Runtime avisa NPC e grau sem pt-BR confirmado', async () => {
+test('RF-PM-06a.13 e CA-PM-06a.9 feliz: Runtime avisa só o NPC pendente, não o preservado nem o grau confirmado', async () => {
   const { started } = await startSeed()
   const benTerm = started.catalog.terms.find((entry) => entry.id === 'ben')
+  const pendingTerm = started.catalog.terms.find((entry) => entry.id === 'krakatoa')
   const loveTerm = started.catalog.terms.find((entry) => entry.id === 'gift-grade-love')
   const bananaTerm = started.catalog.terms.find((entry) => entry.id === 'banana')
-  expect(benTerm && loveTerm && bananaTerm).toBeTruthy()
+  expect(benTerm && pendingTerm && loveTerm && bananaTerm).toBeTruthy()
 
   const benName = resolveTermDisplayName(benTerm!, 'pt-BR')
   expect(benName.text).toBe('Ben')
-  expect(displayNameWarningVisible(benName)).toBe(true)
+  expect(displayNameWarningVisible(benName)).toBe(false)
+
+  const pendingName = resolveTermDisplayName(pendingTerm!, 'pt-BR')
+  expect(pendingName.text).toBe('Krakatoa')
+  expect(displayNameWarningVisible(pendingName)).toBe(true)
 
   const loveName = resolveTermDisplayName(loveTerm!, 'pt-BR')
-  expect(loveName.text).toBe('Love')
-  expect(displayNameWarningVisible(loveName)).toBe(true)
+  expect(loveName.text).toBe('Adora')
+  expect(displayNameWarningVisible(loveName)).toBe(false)
 
   const bananaName = resolveTermDisplayName(bananaTerm!, 'pt-BR')
   expect(bananaName.text).toBe('Banana')

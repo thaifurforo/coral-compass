@@ -20,6 +20,7 @@ type CatalogJson = {
     namePtBr: string | null
     ptBrStatus: string
     sourceId: string
+    ptBrSourceId?: string
   }>
   items: Array<{ id: string; termId: string }>
   ingredientGroups: Array<{ id: string }>
@@ -86,8 +87,8 @@ test('a versão do catálogo sobe em relação a mvp-0.6.1', async () => {
     return
   }
 
-  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.0')
-  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.0')
+  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.1')
+  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.1')
   expect(loaded.catalog.manifest.catalogVersion > 'mvp-0.6.1').toBe(true)
 })
 
@@ -181,6 +182,6 @@ test('nome de tipo confirmado aponta para o texto do jogo', () => {
       continue
     }
     expect(term.namePtBr, itemType.id).toBeTruthy()
-    expect(sources.get(term.sourceId)?.kind, itemType.id).toBe('game-text')
+    expect(sources.get(term.ptBrSourceId ?? term.sourceId)?.kind, itemType.id).toBe('game-text')
   }
 })

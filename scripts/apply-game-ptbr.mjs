@@ -1,28 +1,55 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { applyGamePtBr, summarizePtBr } from './map-game-ptbr.mjs'
+import { parseArgs } from 'node:util'
+import { applyGamePtBr, collectGamePtBrReview, summarizePtBr } from './map-game-ptbr.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..')
-const catalogPath = join(root, 'catalog', 'catalog.json')
+const publishedPath = join(root, 'catalog', 'catalog.json')
 const entriesPath = join(root, '.ingest', 'game-locres', 'entries.json')
-const capturedAt = '2026-12-26'
-const catalogVersion = 'mvp-0.6.1'
+const reportPath = join(root, '.ingest', 'game-ptbr-review.json')
 
-const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
-const entries = JSON.parse(readFileSync(entriesPath, 'utf8'))
-const next = applyGamePtBr(catalog, entries, capturedAt)
-next.manifest = {
-  ...next.manifest,
-  catalogVersion,
-  generatedAt: capturedAt,
-  notes:
-    'Catálogo ampliado do MVP. Nomes em pt-BR confirmados pelo Game.locres da instalação local do jogo, inclusive os termos revisados à mão quando a chave automática não era única.',
+const { values } = parseArgs({
+  options: { catalog: { type: 'string' }, 'captured-at': { type: 'string' } },
+})
+const capturedAt = values['captured-at']
+
+function isSameFile(left, right) {
+  const [a, b] = [left, right].map((path) => statSync(path, { bigint: true }))
+  return realpathSync(left) === realpathSync(right) || (a.dev === b.dev && a.ino === b.ino)
 }
 
-writeFileSync(catalogPath, `${JSON.stringify(next, null, 2)}\n`)
-const summary = summarizePtBr(next.terms)
+function isCalendarDate(value) {
+  const date = new Date(value)
+  return /^\d{4}-\d{2}-\d{2}$/.test(value ?? '') && !Number.isNaN(date.getTime())
+    && date.toISOString().startsWith(value)
+}
+
+if (!values.catalog || isSameFile(values.catalog, publishedPath)) {
+  throw new Error('Informe em --catalog uma cópia do catálogo. O catálogo publicado não é alterado por este comando.')
+}
+if (!isCalendarDate(capturedAt)) {
+  throw new Error('Informe em --captured-at a data da captura, no formato AAAA-MM-DD.')
+}
+
+const catalog = JSON.parse(readFileSync(values.catalog, 'utf8'))
+const entries = JSON.parse(readFileSync(entriesPath, 'utf8'))
+const report = { capturedAt, ...collectGamePtBrReview(catalog, entries) }
+writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`)
+
+const next = applyGamePtBr(catalog, entries, capturedAt)
+writeFileSync(values.catalog, `${JSON.stringify(next, null, 2)}\n`)
 console.log(
-  `versão=${catalogVersion} confirmed=${summary.confirmed} game-shows-english=${summary.gameShowsEnglish} unconfirmed=${summary.unconfirmed}`,
+  JSON.stringify(
+    {
+      version: next.manifest.catalogVersion,
+      ...summarizePtBr(next.terms),
+      candidates: report.candidates.length,
+      review: report.review.length,
+      captureConflicts: report.captureConflicts.length,
+    },
+    null,
+    2,
+  ),
 )
