@@ -21,6 +21,7 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 |---|---|---|---|---|
 | Scrape prévio de dados e assets | data | proposta | Chrome com sessão real na wiki | [scrape-previo.md](./data/scrape-previo.md) |
 | Refatoração do domínio e do catálogo | chore | proposta | scrape prévio, exceto o fato universal de presente | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
+| Receita como forma de obter o item, sem nome nem ícone duplicados | chore | proposta | issues 132 e 135–138 concluídas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
 
 ### 2. Receitas e ficha do item
 
@@ -75,7 +76,7 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 É uma proposta. Itens da mesma linha podem andar em paralelo, respeitando os arquivos em comum.
 
 1. Correção do dia de colheita; busca sem acentuação; presentes que valem para todos os NPCs; scrape prévio.
-2. Receitas e ficha do item; preferência e filtros de pendentes; refatoração do catálogo, só no recorte que o scrape justificar.
+2. Receita como forma de obter o item, de preferência antes da ficha única; receitas e ficha do item; preferência e filtros de pendentes; refatoração do catálogo, só no recorte que o scrape justificar.
 3. Demais presentes e itens que faltam; base com Tailwind e shadcn/ui.
 4. Lista e ficha de NPC; página nova do calendário e dados de colheita; interface visual.
 5. PM-07, depois de acertar com PM-05 como a quantidade é gravada.

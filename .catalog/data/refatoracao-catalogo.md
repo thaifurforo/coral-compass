@@ -2,7 +2,7 @@
 
 **Classificação:** chore
 **Estado:** proposta (avaliação contra o código e o catálogo de 28/12/2026; nenhuma alteração de código)
-**IDs:** RF-REF.1 a RF-REF.17, CA-REF.1 a CA-REF.15, P-REF1 e P-REF2. Cita P-SCR2 de [`scrape-previo.md`](./scrape-previo.md). Preserva os IDs PM, RF e CA existentes.
+**IDs:** RF-REF.1 a RF-REF.22, CA-REF.1 a CA-REF.19, P-REF1 a P-REF4. Cita P-SCR2 de [`scrape-previo.md`](./scrape-previo.md). Preserva os IDs PM, RF e CA existentes.
 
 ## Objetivo e limite
 
@@ -37,7 +37,7 @@ Conferido em `catalog/catalog.json` (`mvp-0.8.0`: 1.097 itens, 73 NPCs, 1.645 pr
 - `GiftPreferenceGrade` tem quatro graus (`love`, `like`, `dislike`, `hate`). Não há neutro. `GiftPreference` é `{ npcId, itemId, grade, sourceId }`.
 - `scripts/wiki-npc-gift-utils.mjs`: `SKIP_NPC_TOKENS` contém `universal`, `everyone`, `all`, `every villager` e `every character`. `resolveNpcId` devolve nulo para eles, e a preferência universal é descartada. A coleta usa só os quatro graus nomeados, então `neutral` some.
 - `ingest-npc-gifts.mjs` monta um mapa por `npcId:itemId` e lança erro em grau conflitante. `validate-seed.mjs` e `catalog-load.ts` recusam par duplicado. Hoje há 0 duplicatas em 1.645.
-- Recontagem da captura local (`.ingest/item-wiki-ficha.json`, 1.097 páginas, 577 com `Gifting`), em 28/12/2026:
+- Recontagem da captura local (`.ingest/item-wiki-ficha.json`, 1.097 páginas, 577 capturadas, 550 com algum grau de presente), em 28/12/2026:
   - universal: gosta 381, não gosta 57, odeia 3, ama 0, neutro 71 (oculto);
   - 441 itens nos graus visíveis, todos em `catalog.items`; nenhum com universal visível em mais de um grau;
   - 137 desses 441 não têm nenhuma preferência no catálogo;
@@ -68,6 +68,7 @@ Decisões da usuária em 28/12/2026 que afetam este módulo:
 - Presentes: todos os itens dos quatro graus aparecem, com validação, carga do que falta e explicação das ausências. O grau neutro continua oculto.
 - Calendário e colheita: lucro mínimo = base × rendimento, com rebrota, menos custo da semente; árvore frutífera em 1 ano. A PM-04 foi incorporada a esta melhoria e substitui a CA-74. A ficha de colheita mostra estações de plantio e produção, tempo até as colheitas e tipo. Isso exige semente, rendimento e estações tipados.
 - Estado pessoal e save: PM-14 depende da PM-05 e fica para depois da leitura de save, que é de outra frente de trabalho. `GIFT_KNOWLEDGE_FROM_SAVE_ENABLED` segue falso.
+- Item e receita: a usuária aceitou incluir a proposta 6 neste módulo. Os requisitos dela ainda aguardam ok.
 - Traduções e ícones são de outra frente de trabalho. Nome em pt-BR só com texto do jogo confirmado. O catálogo não consulta a wiki em tempo de uso.
 
 ## Proposta
@@ -76,15 +77,16 @@ Decisões da usuária em 28/12/2026 que afetam este módulo:
 
 Faz sentido refatorar, em recorte pequeno de contrato e de dados. Não faz sentido reescrever o catálogo, trocar o validador manual por biblioteca, remover a checagem exata de versão, criar segundo grau para o mesmo par, mexer nas pipelines de tradução e ícones, alterar o estado pessoal ou unificar os scripts de ingestão.
 
-Cinco mudanças de contrato:
+Seis mudanças de contrato:
 
 1. `seasons` vira lista validada.
 2. Resolvedor único de preço no Service.
 3. Presentes ganham fato universal por item e grau, com exceções explícitas. **Não depende da captura nova e pode vir antes dela.**
 4. `CatalogNpc` carrega namorável e ilustração resolvidas.
 5. `PlantingFact` ganha vínculo com a semente, custo, lojas, rendimento e, se confirmado, estações de produção.
+6. Receita passa a ser forma de obter o item, sem nome nem ícone próprios. **Entrega separada, depois das issues 132 e 135–138.**
 
-Ficam: o loader manual, a versão exata, a unicidade explícita por par, o catálogo como fonte de fato informado ou ausente, o estado pessoal, receitas e grupos, as pipelines de tradução e ícones e a UI.
+Ficam: o loader manual, a versão exata, a unicidade explícita por par, o catálogo como fonte de fato informado ou ausente, o estado pessoal, os grupos, as pipelines de tradução e ícones e a UI.
 
 ### 1. `seasons` como lista validada
 
@@ -194,6 +196,40 @@ giftNeutralExceptions?: GiftNeutralException[]
 - **Risco:** médio-alto, concentrado em dados. A semente pode não ser item, o título pode divergir, a wiki pode não informar rendimento, custo ou loja. Publicar as 89 sementes como itens mudaria Busca, Inventário, contagens, traduções e ícones; P-REF2 recomenda não fazer isso agora. O lucro mínimo é cálculo do Service, na feature; aqui entram só os fatos.
 - **Prova:** os 89 fatos mantêm `itemId`, nome, cultura, crescimento, rebrota, estações e rank; golden de `listPlantings` ignorando os campos novos é idêntico. Relatório de vínculo mostra semente por id ou motivo para cada um dos 89. Banana aponta para `Banana seedling`, custo 800, Sam's General Store, rank E e rendimento 2. Campo não informado fica `null` ou `missing`, nunca 0 ou 1. O Service não busca semente por nome.
 
+### 6. Receita como forma de obter o item
+
+**Feature:** ficha única do item, já aprovada em [`receitas-e-ficha.md`](../features/receitas-e-ficha.md). Os blocos "Como obter" e "Usos", os textos e a navegação já estão decididos lá e não mudam aqui. Esta proposta só arruma o contrato por trás deles.
+
+**Ideia:** o item é a entidade única. A receita é uma forma de obter o item, não um tipo de item, e deixa de ter nome e ícone próprios.
+
+**Por que não um registro único com um campo "tipo":**
+
+- Um item pode ter mais de uma receita. São 15 itens sem contar as receitas genéricas; `resin` tem três.
+- "O que é" e "como se obtém" são perguntas diferentes. 24 itens (20 `resource` e 4 `scavengeable`) também saem de receita não genérica, de máquina ou de Criação. Um campo só perderia uma das respostas.
+
+**Situação atual** (`mvp-0.8.0`):
+
+- As 524 receitas apontam para item existente. 516 têm termo próprio com o mesmo nome em inglês do item.
+- Dessas 516, uma diverge em pt-BR: `recipe-sauteed-chard` é "Acelga Refogada" e o item é "Acelga salteada".
+- Em 105 das 516, o ícone da receita é outro arquivo com conteúdo idêntico ao do item. Nas outras, o caminho já é o mesmo ou o ícone falta nos dois.
+- 8 receitas da Slime of Replication são genéricas (`any-gem`, `any-fossil`, `any-artifact`, `any-ore`, `any-bar`, `any-monster-essence`, `any-kelp`, `any-kelp-essence`). Cada uma recebe um grupo e aponta para um único item, como `any-gem` para `amber`, embora `outputGroupId` já guarde o grupo.
+- `artisanUses` tem 845 linhas: 649 repetem uma receita de máquina comum, 195 vêm das 8 genéricas e 1 não tem receita (`lily-flower` para `lily-honey`). `lily` e `lily-flower` são itens separados e parecem o mesmo item cadastrado duas vezes; conferir na wiki antes de remover um deles.
+
+**Contrato:**
+
+- `CatalogRecipe.termId` vira `string | null`. `null` significa que nome e ícone são os do item produzido. Só as 8 genéricas mantêm termo próprio.
+- `CatalogRecipe.outputItemId` vira `string | null`. Cada receita tem exatamente um resultado: item ou grupo. As genéricas ficam só com `outputGroupId`.
+- `kind`, utensílio, máquina, tempo, desbloqueio, quantidade e ingredientes não mudam.
+- **Os ids das 524 receitas não mudam.** A marcação de receita desbloqueada vai gravar esses ids no estado pessoal.
+- `artisanUses` sai do catálogo. O Service deriva o uso artesanal das receitas de máquina.
+- O tipo do item (`itemTypes`) continua dizendo o que ele é. A forma de obter é derivada no Service a partir de `recipes` e `plantingFacts`, sem campo gravado.
+
+**Limite dos dados:** 500 itens têm receita não genérica e 89 têm plantio, sem sobreposição. Os outros 508 não têm forma de obter conhecida no catálogo. Coleta, pesca, criação de animais e compra dependem de `How to obtain`, da captura. Até lá, aparecem como não informado.
+
+**Risco:** médio-alto. Toca ingestão, loader, `get-item`, `get-recipe`, `recipes`, Busca e fichas, e remove termos e ícones que as issues 132 e 135–138 estão alterando. Por isso, só começa depois delas. As 195 linhas das genéricas mudam de resultado: de um item fixo para o grupo. É delta declarado, não equivalência.
+
+**Prova:** golden de nome e ícone das 516 receitas igual antes e depois, exceto `recipe-sauteed-chard`, cujo nome segue o texto do jogo confirmado. Os 649 usos artesanais comuns, derivados, são iguais aos gravados. Conjunto de ids de receita idêntico. Prontidão das 516 receitas igual para os mesmos estados pessoais de teste.
+
 ### knownGiftFacts
 
 - A chave continua `npcId:itemId:grade` (`giftFactKey`) e vale para o **par resolvido**. Para universal, cada NPC resolvido gera a sua chave (ex.: `ben:almond-flour:like`). Não há chave curinga por item. Schema e `schemaVersion` 2 não mudam.
@@ -208,8 +244,9 @@ giftNeutralExceptions?: GiftNeutralException[]
 - **Unicidade explícita por par:** não criar segundo grau para o mesmo par. A exceção neutra só suprime o universal.
 - **Preços:** `itemPrices` com fato informado ou ausente; cálculo no Service; sem preço calculado no JSON; RF-02 e Crop Price intactos.
 - **Estado pessoal e save:** `schemaVersion`, exportação, armazenamento, `knownGiftFacts`, escopo, PM-05, PM-07 e PM-14 não mudam.
-- **Traduções e ícones:** sem tocar nas issues 132 e 135–138, no mapa pt-BR, em `Game.locres`, em `catalog/icons/`, no array `icons` ou na auditoria.
-- **Receitas, grupos, máquinas, Domínios, ofertas e templo:** sem mudança.
+- **Traduções e ícones:** sem tocar nas issues 132 e 135–138, no mapa pt-BR, em `Game.locres`, em `catalog/icons/`, no array `icons` ou na auditoria. A proposta 6 remove termos e ícones duplicados de receita, só depois dessas issues.
+- **Receitas:** só a proposta 6. Não fundir item e receita em um registro, não criar campo único de tipo e não trocar ids.
+- **Grupos, máquinas, Domínios, ofertas e templo:** sem mudança.
 - **UI e framework:** sem Tailwind, shadcn/ui, banner ou telas novas.
 - **Calendário:** não reescrever `evaluatePlanting`, `cropKind`, estufa, oceano ou a regra do dia de colheita.
 - **Ingestão:** não unificar scripts nem regerar o catálogo inteiro. Tocar só no ponto de plantio e nos campos novos, com a versão no mesmo conjunto.
@@ -220,13 +257,14 @@ giftNeutralExceptions?: GiftNeutralException[]
 1. Captura prévia em [`scrape-previo.md`](./scrape-previo.md) e aprovação do relatório. Sem ela, NPC, semente, loja e rendimento não têm dado.
 2. `seasons` e resolvedor de preço, juntos ou separados, cada um com migração e versão.
 3. Campos de NPC e de plantio, cada um com migração e versão.
-4. Telas, em issues próprias, consumindo contratos já provados.
+4. Receita como forma de obter (proposta 6), em pull request próprio, depois das issues 132 e 135–138. Não depende da captura nem dos passos 1 a 3. É melhor que venha antes da ficha única, para não refazer a ficha, mas não a bloqueia.
+5. Telas, em issues próprias, consumindo contratos já provados.
 
 Cada mudança de catálogo sobe a versão em `src/config/app.ts`, no manifesto e no JSON publicado, no mesmo PR, com testes e `validate-seed` passando.
 
 ## Requisitos
 
-Proposta RF-REF.1 a RF-REF.17:
+Proposta RF-REF.1 a RF-REF.22:
 
 - RF-REF.1: refatoração restrita ao que as features exigem; toda mudança de comportamento declarada e provada.
 - RF-REF.2: `seasons` é lista de estações validadas, sem duplicata, em ordem canônica; `null` preserva a ausência; migração dos 89 fatos.
@@ -245,10 +283,15 @@ Proposta RF-REF.1 a RF-REF.17:
 - RF-REF.15: camadas mantidas (Types, Config, Repository, Service, Runtime, UI); traduções e ícones das issues 132 e 135–138 não são duplicados.
 - RF-REF.16: fato universal por item e grau, expandido pelo Service para todos os NPCs publicados, com precedência explícito > neutro > universal; neutro nunca é exibido; o catálogo não grava um par por NPC; na ficha do item o universal é resumo; na ficha do NPC, é recolhido.
 - RF-REF.17: `knownGiftFacts` continua com chave `npcId:itemId:grade` do par resolvido, sem curinga e sem mudança de schema.
+- RF-REF.18: a receita não genérica usa nome e ícone do item produzido; só as 8 genéricas têm termo próprio.
+- RF-REF.19: cada receita tem exatamente um resultado, item ou grupo; receita genérica não aponta para item fixo.
+- RF-REF.20: os ids das 524 receitas são preservados.
+- RF-REF.21: `artisanUses` sai do catálogo e o Service deriva o uso artesanal das receitas de máquina; `lily-flower` é conferido antes.
+- RF-REF.22: a forma de obter é derivada no Service e separada do tipo do item; sem dado, aparece como não informado.
 
 ## Critérios de aceite
 
-Proposta CA-REF.1 a CA-REF.15:
+Proposta CA-REF.1 a CA-REF.19:
 
 - CA-REF.1: migração dos 89 fatos igual ao `parseSeasons` atual; loader recusa estação inválida; golden de `listPlantings` igual.
 - CA-REF.2: o resolvedor reproduz `getItem` nos 1.097 itens; `Basic 50` vira 58, 65, 75 e 100; nenhum Crop Price.
@@ -260,11 +303,15 @@ Proposta CA-REF.1 a CA-REF.15:
 - CA-REF.8: campos antigos dos 89 fatos iguais; golden de `listPlantings` ignorando campos novos é idêntico; a ingestão não usa 10/4 nem 28/4 quando há dado capturado.
 - CA-REF.9: 1.097 itens, 73 NPCs, 1.645 preferências, 89 fatos, receitas, grupos e ofertas mantêm ids e nomes; diffs se limitam aos deltas declarados.
 - CA-REF.10: `schemaVersion` 2, exportação e armazenamento passam sem mudança; `GIFT_KNOWLEDGE_FROM_SAVE_ENABLED` segue falso; nenhum módulo lê save.
-- CA-REF.11: o diff não altera arquivos das issues 132 e 135–138; o PR registra a coordenação de versão e assets com a outra frente.
+- CA-REF.11: o diff não altera arquivos das issues 132 e 135–138, exceto na proposta 6, feita depois delas; o PR registra a coordenação de versão e assets com a outra frente.
 - CA-REF.12: a UI não tem cálculo de preço, classificação de namorável, tradução, escolha de ilustração por id nem semente por nome.
 - CA-REF.13: cada mudança de contrato tem prova no PR: relatório de migração com contagens, golden antes e depois, deltas e `validate-seed` passando. Campo inválido falha com a mensagem de catálogo inválido e não inventa item.
 - CA-REF.14: os 441 itens universais (381 gosta, 57 não gosta, 3 odeia) são publicados; os 137 sem preferência passam a aparecer; o universal resolve 30.709 pares; Artichoke mostra Jack em ama, Leah, Raj e Scott em não gosta, Macy e Pablo ocultos e 67 em gosta; Almond flour em gosta para os 73 NPCs; o universal neutro (71) não aparece. A contagem usa os NPCs publicados, não 73 fixo.
 - CA-REF.15: `knownGiftFacts` com `ben:almond-flour:like` resolve o par; chave de neutro do mesmo item não aparece; nenhuma chave curinga é aceita.
+- CA-REF.16: as 516 receitas não genéricas mostram o nome e o ícone do item; o golden só muda em `recipe-sauteed-chard`; nenhum termo ou ícone exclusivo dessas receitas sobra no catálogo.
+- CA-REF.17: loader e `validate-seed` recusam receita sem resultado ou com item e grupo ao mesmo tempo; a ficha de `amber` não mostra a receita `any-gem` como se produzisse só Âmbar.
+- CA-REF.18: os 649 usos artesanais comuns derivados são iguais aos gravados hoje; os 195 das genéricas mostram o grupo; o caso `lily-flower` tem decisão registrada.
+- CA-REF.19: `resin` mostra as três receitas; o conjunto de ids de receita é idêntico antes e depois; item sem receita nem plantio mostra a forma de obter como não informada.
 
 ## Dados necessários
 
@@ -281,6 +328,7 @@ Sem captura nova. A parte universal vem da captura local existente; o resto, de 
 | NPC: namorável e ilustração | Fato com fonte; asset com URL, fonte e tipo | Página do NPC (bloqueada na VM) | `dateable: null`; `missing`, sem caminho |
 | NPC: nome pt-BR | Texto do jogo | `Game.locres` | Inglês com aviso |
 | Semente, custo, loja, rendimento | Vínculo por id, `seed_price`, `Shop availability`, rendimento | Ficha (`seed`), página da semente e do item | `null`/`missing`; sem vínculo, motivo; lucro não calculado (P-SCR2) |
+| Receita como forma de obter | 524 receitas, 89 plantios; `How to obtain` para coleta, pesca e compra | Catálogo; captura para o resto | Forma de obter não informada |
 
 A captura não lê save nem exportação pessoal.
 
@@ -306,3 +354,11 @@ Recomendação: mostrar o calculado, com o mesmo arredondamento e sem Crop Price
 **P-REF2.** As 89 sementes de cultura devem virar itens do catálogo, pesquisáveis na Busca e presentes no Inventário, ou ficam como fato de plantio ligado ao produto?
 
 Recomendação: não publicar as 89 agora. Guardar o vínculo, o custo, a loja e o rank no fato de plantio, com termo de semente e termo de lugar. Publicar uma semente como item só quando ela já estiver no catálogo, for pedida por receita ou aparecer como presente. Publicar todas amplia o escopo e exige nomes em pt-BR, ícones e coordenação com as issues 132 e 135–138.
+
+**P-REF3.** A Busca deve ganhar um filtro por forma de obter (plantio, cozinha, Criação, máquina)?
+
+Recomendação: não agora. 508 dos 1.097 itens ficariam como não informado. Reavaliar quando a captura trouxer coleta, pesca, criação de animais e compra.
+
+**P-REF4.** O que a Slime of Replication devolve: uma cópia do item colocado ou outro item do mesmo grupo?
+
+Recomendação: conferir na wiki durante a captura. Até lá, a receita mostra o grupo como resultado, sem prometer um item.

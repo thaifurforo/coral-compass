@@ -419,7 +419,7 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Ambiente de teste no GitHub Pages em `https://thaifurforo.github.io/coral-compass/preview/`, publicado à mão a partir de um pull request. Todo merge em `main` gera release; deploy de produção e smoke seguem os sensores e pendências acumuladas conforme `.catalog/cicd.md`.
 
 ### Decisões adiadas
-- Ranking de plantio e lucro.
+- Lucro por plantio (PM-04), incorporado à melhoria do calendário em [calendario-e-colheita.md](./features/calendario-e-colheita.md).
 - Leitura de save.
 - Auxílio para encontrar ou produzir os itens das missões ativas.
 - Inventário separado por qualidade.

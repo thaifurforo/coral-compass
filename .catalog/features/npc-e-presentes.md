@@ -30,7 +30,7 @@ Causa principal encontrada na captura local: a ingestão descarta a preferência
 - Na captura local há **441 itens** com preferência universal nos graus visíveis — 381 em gosta (`like`), 57 em não gosta (`dislike`), 3 em odeia (`hate`) e 0 em ama (`love`). São itens que a wiki declara para todos os NPCs (com as exceções explícitas do item, ver RF-PRE), mas que hoje não aparecem para ninguém por causa desse descarte.
 - Destes 441, **137 não têm nenhuma preferência no catálogo hoje**. Os demais têm só os fatos explícitos por NPC já publicados; falta a parte universal.
 - A regra "só entra presente cujo item já está no catálogo" continua como causa secundária: item fora do catálogo fica invisível nas duas telas.
-- Outros **520 itens do catálogo não têm bloco de presentes capturado**. Para esses itens, a captura local nem registra quem gosta ou não gosta — a resposta só vem com o scrape (entrega b).
+- Outros **547 itens do catálogo não têm nenhum grau de presente capturado**: 520 cuja página não foi capturada, 22 com página capturada sem o bloco `Gifting` e 5 com o bloco vazio. Para esses itens, a captura local não registra quem gosta ou não gosta — a resposta só vem com o scrape (entrega b).
 
 A conferência ao vivo do campo Dateable da wiki foi bloqueada. Não se afirma aqui a lista de namoráveis da wiki.
 
@@ -110,7 +110,7 @@ Duas entregas, nesta ordem:
 
 **Entrega (b) — completar com o scrape**
 
-- Capturar o que falta: os 520 itens do catálogo sem bloco de presentes capturado; os itens citados pela wiki que estão fora do catálogo; e a conferência nas páginas de NPC e na página `Gifting` (inclui a precedência de RF-PRE.3 na entrega (a)).
+- Capturar o que falta: os 520 itens do catálogo sem página capturada; conferir os 27 com página capturada e sem grau nenhum; os itens citados pela wiki que estão fora do catálogo; e a conferência nas páginas de NPC e na página `Gifting` (inclui a precedência de RF-PRE.3 na entrega (a)).
 - A ingestão parte da captura em `../data/scrape-previo.md`, com a fonte registrada. O que falta entrar no catálogo é carregado a partir dela.
 - É gerado relatório do que falta, por tipo de item e por grau: para cada item da wiki que ainda não está no catálogo, o relatório registra o item, o tipo (quando a captura informar), o NPC, o grau e a fonte. O total fecha com catálogo mais faltantes, sem sobra.
 - O relatório registra a causa de cada ausência. A causa principal já apurada é o descarte de `universal`; a regra "só entra presente cujo item já está no catálogo" é a secundária. Se a captura nova mostrar um tipo inteiro fora, o relatório o nomeia com a causa, sem concluir antes da conferência.
@@ -153,7 +153,7 @@ Proposta nova RF-PRE (completude em duas entregas):
 - RF-PRE.3 (precedência proposta): a preferência universal vale para todos os NPCs publicados, exceto os que o item cita explicitamente em outro grau, inclusive neutro. A citação explícita prevalece. A regra será conferida na página `Gifting` na entrega (b). O Service resolve a expansão e a precedência; a UI não expande, não classifica e não aplica exceção.
 - RF-PRE.4: todo item publicado na entrega (a) ou na final aparece na aba Presentes, na ficha do NPC e na ficha do item, no grau correto, respeitando o escopo wiki / save-known vigente. Na ficha do item, a parte universal aparece como resumo (RF-PRE.9), não como uma linha por NPC.
 - RF-PRE.5: o grau neutro continua oculto: nenhum fato neutro ganha linha nem grau nas telas. Um fato neutro explícito só atua como exceção à preferência universal (RF-PRE.3), sem grau exibido.
-- RF-PRE.6 (entrega b): o scrape completa a captura — os 520 itens do catálogo sem bloco de presentes capturado, os itens citados fora do catálogo e a conferência nas páginas de NPC e na página `Gifting`.
+- RF-PRE.6 (entrega b): o scrape completa a captura — os 520 itens do catálogo sem página capturada, os 27 com página capturada e sem grau nenhum, os itens citados fora do catálogo e a conferência nas páginas de NPC e na página `Gifting`.
 - RF-PRE.7: existe relatório do que falta, por tipo de item e por grau, fechando a conta captura = catálogo + faltantes, com a causa de cada ausência. A captura de referência é `../data/scrape-previo.md`.
 - RF-PRE.8 (efeito na tela, proposta — ver P-PRE1): na ficha do NPC, dentro de cada grau, os presentes próprios vêm primeiro e os que valem para todos vêm depois, recolhidos.
 - RF-PRE.9 (efeito na tela, proposta — ver P-PRE1): na ficha do item, a preferência universal aparece como "Todos <grau no plural>, exceto …", seguida das exceções explícitas como linhas individuais. Sem exceção, fica só o resumo.
@@ -185,7 +185,7 @@ Proposta nova CA-PRE:
 
 - CA-PRE.1 (entrega a): `Almond flour` aparece como "gosta" para todos os 73 NPCs na ficha de cada NPC e como resumo "Todos gostam, exceto …" na ficha do item, sem depender do scrape novo. Se algum NPC for citado pelo item em outro grau, esse NPC sai do resumo e aparece só no grau explícito dele.
 - CA-PRE.2 (entrega a): os 441 itens universais dos graus visíveis (gosta 381, não gosta 57, odeia 3, ama 0) aparecem para todos os NPCs, ressalvadas as exceções explícitas; os 137 que hoje não têm preferência nenhuma passam a aparecer. Nenhum fato universal é aplicado à UI pela tela: quem expande é o Service (RF-PRE.3).
-- CA-PRE.3 (entrega b, completude): para um NPC conferido na captura nova, cada item dos quatro graus aparece na aba Presentes e na ficha do item no mesmo grau da captura — inclusive item que hoje não aparece por não estar no catálogo, depois de ingerido. Os 520 itens sem bloco capturado estão cobertos por essa conferência.
+- CA-PRE.3 (entrega b, completude): para um NPC conferido na captura nova, cada item dos quatro graus aparece na aba Presentes e na ficha do item no mesmo grau da captura — inclusive item que hoje não aparece por não estar no catálogo, depois de ingerido. Os 520 itens sem página capturada e os 27 sem grau nenhum estão cobertos por essa conferência.
 - CA-PRE.4: o relatório de faltantes fecha a conta: itens da captura nos quatro graus = itens publicados no catálogo + itens listados como faltantes, por tipo e por grau, com a causa de cada ausência (a principal é o descarte de `universal`). Faltante continua fora das telas até a ingestão, sem ser inventado; sem fechar essa conta, a completude final não é declarada.
 - CA-PRE.5: um item listado pela wiki só como neutro para um NPC não aparece com grau na aba Presentes nem na ficha do item desse NPC. Se houver preferência universal para o mesmo item, esse NPC entra só na lista de exceções do resumo, sem linha de grau.
 - CA-PRE.6 (efeito na tela, proposta — ver P-PRE1): na ficha de um NPC, dentro do grau "gosta", os presentes próprios vêm antes dos universais, e os universais ficam recolhidos até abrir. Na ficha de um item universal, aparece uma linha-resumo "Todos gostam, exceto …" em vez de 73 linhas; as exceções continuam individuais e clicáveis.
@@ -220,7 +220,7 @@ Permanecem os textos já aprovados de Presentes: Gifts, Configurações, os dois
 - Fato namorável por NPC e ilustração representativa por NPC, ingeridos da ficha do personagem na wiki preferida, com a fonte registrada; a ilustração como asset versionado no catálogo.
 - A lista completa de presentes por NPC e grau, a partir da captura prévia em `../data/scrape-previo.md`, com os itens que faltam no catálogo e o relatório por tipo e grau (RF-PRE.7).
 - Os fatos universais já capturados (441 itens nos graus visíveis), para a entrega (a) sem scrape novo. Hoje a ingestão os descarta em `SKIP_NPC_TOKENS` (`scripts/wiki-npc-gift-utils.mjs`); a entrega (a) passa a registrá-los para o Service expandir.
-- Os 520 itens do catálogo sem bloco de presentes capturado, para a entrega (b).
+- Os 520 itens do catálogo sem página capturada e os 27 com página capturada e sem grau nenhum, para a entrega (b).
 - Hoje `CatalogNpc` não tem nenhum dos dois campos novos, e a ingestão leu só o campo Gifting das fichas de item.
 
 ## Camadas e estado pessoal

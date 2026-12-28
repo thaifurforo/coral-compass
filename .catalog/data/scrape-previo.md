@@ -15,7 +15,7 @@ Fora: publicar dados, traduzir nomes, escolher ícone na UI, ler save/exportaç�
 Conferido no código e em `catalog/catalog.json` (`mvp-0.8.0`) em 28/12/2026:
 
 - Catálogo: 1.097 itens, 14 tipos, 570 vínculos item-tipo, 73 NPCs e 1.645 preferências (601 ama, 191 gosta, 340 não gosta, 513 odeia), 394 itens distintos, sem par duplicado nem grau neutro. Termos de 73 NPCs e 4 graus com `ptBrStatus: 'unconfirmed'` e `namePtBr` nulo; `CatalogNpc` é `{ id, termId }`. `GIFT_KNOWLEDGE_FROM_SAVE_ENABLED = false`; leitura de save é de outra frente de trabalho. `catalog/README.md` exclui roupa, móvel, recado e cosmético, salvo receita publicada; tradução e ícones são das issues 132 e 135–138 (outra frente).
-- Captura local (`item-wiki-ficha.json`): 1.097 páginas, 577 com bloco `Gifting` e 520 sem; 570 tipos, 569 preços de venda, 545 `How to obtain`. O final guarda wikitext e `ficha` (tipos, infobox, preços, `unlockRequirements`, `growthTime`, `season`, `howToObtain`, `gifting`); o HTML renderizado fica só no parcial `officialHtml` (apagá-lo perde prosa e lojas). Os 89 itens de plantio têm `seed`, `seed_price` e `growth`; 46 têm `regrowth`. O HTML traz prosa e loja (Banana: rendimento de duas frutas, Sam's General Store no rank E), mas `extractOfficialFicha` não promove rendimento, loja, vínculo de semente nem tipo de página. O scrape usa `connectOverCDP` em `http://127.0.0.1:9222` e `/w/api.php` (sem `launch()`), parte de `catalog.items` e não tem páginas de NPC, `Gifting`, namoráveis nem ilustração. Na VM em 28/12/2026, `coralisland.wiki/wiki/Villagers` deu HTTP 403 do Cloudflare e a Fandom `Villagers` deu 404; nada de namorável é afirmado. Colisão: `Lily` lida como personagem e `Lily_(flower)` como item; o catálogo usa o override `Lily_(flower)` e o scrape precisa validar o tipo de página.
+- Captura local (`item-wiki-ficha.json`): 1.097 páginas, 577 capturadas e 520 ausentes; das capturadas, 550 têm algum grau de presente, 5 têm o bloco `Gifting` vazio e 22 não têm o bloco; 570 tipos, 569 preços de venda, 545 `How to obtain`. O final guarda wikitext e `ficha` (tipos, infobox, preços, `unlockRequirements`, `growthTime`, `season`, `howToObtain`, `gifting`); o HTML renderizado fica só no parcial `officialHtml` (apagá-lo perde prosa e lojas). Os 89 itens de plantio têm `seed`, `seed_price` e `growth`; 46 têm `regrowth`. O HTML traz prosa e loja (Banana: rendimento de duas frutas, Sam's General Store no rank E), mas `extractOfficialFicha` não promove rendimento, loja, vínculo de semente nem tipo de página. O scrape usa `connectOverCDP` em `http://127.0.0.1:9222` e `/w/api.php` (sem `launch()`), parte de `catalog.items` e não tem páginas de NPC, `Gifting`, namoráveis nem ilustração. Na VM em 28/12/2026, `coralisland.wiki/wiki/Villagers` deu HTTP 403 do Cloudflare e a Fandom `Villagers` deu 404; nada de namorável é afirmado. Colisão: `Lily` lida como personagem e `Lily_(flower)` como item; o catálogo usa o override `Lily_(flower)` e o scrape precisa validar o tipo de página.
 
 ### Medição dos presentes universais
 
@@ -27,7 +27,7 @@ Recontado em `.ingest/item-wiki-ficha.json`, sem scrape novo:
 - Dos 381 universais de gosta, 261 também citam NPCs em outro grau, isto é, têm exceções.
 - Há 329 exceções explícitas neutras em itens com universal visível; o universal neutro (71) continua oculto.
 
-Os 441 itens já saem da captura local existente, sem scrape novo. O scrape novo é necessário para os 520 sem bloco `Gifting`, itens fora do catálogo, páginas de NPC, conferência da regra na página `Gifting` e demais campos e assets.
+Os 441 itens já saem da captura local existente, sem scrape novo. O scrape novo é necessário para as 520 páginas ausentes, a conferência das 27 capturadas sem grau de presente, itens fora do catálogo, páginas de NPC, conferência da regra na página `Gifting` e demais campos e assets.
 
 ### Por que os presentes ficam de fora hoje
 
@@ -51,7 +51,7 @@ Decisões de 28/12/2026 que afetam a captura:
 
 ## Proposta
 
-Os 441 itens universais visíveis saem da extração local existente, sem scrape novo. O scrape novo cobre o restante, sem espelhar a wiki inteira: 520 páginas sem bloco `Gifting`, itens fora do catálogo, páginas de NPC, página `Gifting` para conferir precedência e tokens, plantio/sementes dos 89 fatos, páginas faltantes e assets.
+Os 441 itens universais visíveis saem da extração local existente, sem scrape novo. O scrape novo cobre o restante, sem espelhar a wiki inteira: 520 páginas ausentes, as 27 capturadas sem grau de presente, itens fora do catálogo, páginas de NPC, página `Gifting` para conferir precedência e tokens, plantio/sementes dos 89 fatos, páginas faltantes e assets.
 
 - `Gifting`: página inteira com graus nomeados, neutro e universais no bruto.
 - NPCs: todos os de `Gifting` e das listas, inclusive fora do catálogo; nome em inglês, namorável, imagem, wikitext e HTML.
@@ -114,7 +114,7 @@ Proposta CA-SCR.1 a CA-SCR.16:
 - CA-SCR.2: a execução captura `Gifting` e todas as páginas de NPC; o bruto preserva quatro graus, neutro e universais; a saída publica o fato universal dos graus visíveis por item e grau e não exibe universal neutro.
 - CA-SCR.3: por NPC, o relatório mostra namorável e ilustração encontrados, ausentes ou bloqueados; sem página capturada, o campo fica desconhecido e nenhuma lista de namoráveis é afirmada com a wiki bloqueada.
 - CA-SCR.4: itens de presente fora do catálogo aparecem no relatório com tipo ou `sem tipo`, grau, NPCs, título e motivo; categoria inteira fora é nomeada com a causa apurada.
-- CA-SCR.5: as 520 páginas sem bloco `Gifting` ficam classificadas por motivo; após nova execução, cada uma fica capturada, ausente na API ou bloqueada, nunca ficha vazia silenciosa.
+- CA-SCR.5: as 520 páginas ausentes e as 27 capturadas sem grau de presente (22 sem o bloco `Gifting` e 5 com o bloco vazio) ficam classificadas por motivo; após nova execução, cada uma fica capturada, ausente na API ou bloqueada, nunca ficha vazia silenciosa.
 - CA-SCR.6: retomar no meio de um lote não refaz páginas salvas nem corrompe o parcial; mudar a data não descarta cache válido; só falta, falha ou desatualizado é buscado.
 - CA-SCR.7: teste com HTTP 403 interrompe, mantém o parcial, marca restantes bloqueados com HTTP 403 e horário e mostra mensagem em português, sem contorno nem retentativa agressiva.
 - CA-SCR.8: o caso `Lily` resolve `Lily_(flower)` como item e a página de personagem como NPC; tipo divergente vira `mismatch` no manifesto.
@@ -133,7 +133,7 @@ Proposta CA-SCR.1 a CA-SCR.16:
 
 | Feature/uso | Campo | Existe no catálogo? | Já capturado? | Fonte e observação |
 |---|---|---|---|---|
-| Presentes explícitos: ama, gosta, não gosta, odeia | par `npcId` + `itemId` + grau | Sim: 1.645 pares únicos, 73 NPCs, 394 itens; sem neutro | Parcial: 577 páginas com bloco `Gifting`, só itens do catálogo | `Gifting`, páginas de NPC e campo `Gifting` do item; união sem filtro |
+| Presentes explícitos: ama, gosta, não gosta, odeia | par `npcId` + `itemId` + grau | Sim: 1.645 pares únicos, 73 NPCs, 394 itens; sem neutro | Parcial: 550 das 577 páginas capturadas têm algum grau, só itens do catálogo | `Gifting`, páginas de NPC e campo `Gifting` do item; união sem filtro |
 | Preferência universal visível | fato por item e grau (novo) | Não existe | Sim: 441 itens da captura local (381 gosta, 57 não gosta, 3 odeia); 137 sem preferência | Captura local, sem scrape novo; precedência a conferir em `Gifting` |
 | Exceções de item universal | `giftPreferences` e exceção neutra (novo, oculta) | Não há universal nem exceção neutra | Sim: 261 no gosta com exceção; 329 exceções neutras | Captura local; neutra só suprime o universal, não exibe |
 | Itens fora do catálogo como presente | item, termo e tipo | Não existem em `items` | Não; scrape e ingestão partem de `catalog.items` | `Gifting` e páginas de NPC; relatório de faltantes |
@@ -157,7 +157,7 @@ Proposta CA-SCR.1 a CA-SCR.16:
 | Inventário, busca, preferência vender/manter/nenhuma, filtros, pendentes, PM-07 e botões | estado pessoal e dados publicados | Sim no modelo atual (PM-07 proposta) | Não exige scrape | Estado no navegador; PM-05/PM-14 com outra frente; PM-07 depende de acordo com PM-05 |
 | Ícones de item existentes | `icons`, `catalog/icons/` | Sim: 1.662 registros, 1.532 informados, 130 ausentes (70 itens, 13 grupos, 47 receitas) | Parcial pelo pipeline das issues 132 e 135–138, em andamento | Não duplicar tradução/ícones; asset novo em `.ingest/assets/`, coordena na ingestão |
 
-Não pedem captura nova: preços, museu, templo (quantidade e qualidade já existem), inventário/busca/filtros/pendentes/PM-07, estado pessoal e os 441 universais da captura local. O scrape resolve: páginas de NPC, namorável, ilustração, `Gifting`, itens fora do catálogo, 520 páginas sem bloco, 527 sem tipo, rendimento/custo/loja/vínculo de semente, conferência dos 89 fatos, regra universal e assets novos.
+Não pedem captura nova: preços, museu, templo (quantidade e qualidade já existem), inventário/busca/filtros/pendentes/PM-07, estado pessoal e os 441 universais da captura local. O scrape resolve: páginas de NPC, namorável, ilustração, `Gifting`, itens fora do catálogo, 520 páginas ausentes, 27 capturadas sem grau de presente, 527 sem tipo, rendimento/custo/loja/vínculo de semente, conferência dos 89 fatos, regra universal e assets novos.
 
 ## Camadas e estado pessoal
 
@@ -175,7 +175,7 @@ Não pedem captura nova: preços, museu, templo (quantidade e qualidade já exis
 
 ## Perguntas abertas
 
-P-SCR1: A captura nova deve cobrir só a união necessária às features mapeadas (itens das listas fora do catálogo, 520 páginas sem bloco, NPCs, plantio, páginas faltantes e assets) ou tentar espelhar toda a wiki?
+P-SCR1: A captura nova deve cobrir só a união necessária às features mapeadas (itens das listas fora do catálogo, 520 páginas ausentes, 27 capturadas sem grau de presente, NPCs, plantio, páginas faltantes e assets) ou tentar espelhar toda a wiki?
 
 Recomendação: capturar a união necessária, sem espelhar a wiki inteira nem todo o acervo de imagens. O relatório mostra o que ficou fora; se surgir categoria inteira relevante, o alvo pode ser ampliado com medida. Controla custo e tempo sem perder item que as telas pedem.
 
