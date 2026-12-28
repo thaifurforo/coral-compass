@@ -181,6 +181,107 @@ test('aceita PR de release 1.0.0 com issue, tipo e impacto coerentes', () => {
   )
 })
 
+test('falha quando o PR fecha duas issues distintas', () => {
+  assert.throws(
+    () =>
+      assertPullRequest({
+        pullRequest: pullRequest({ body: 'Closes #72 and fixes #73' }),
+        existingIssueNumbers: [72, 73],
+      }),
+    /uma única issue|exatamente uma issue|uma issue distinta/i,
+  )
+})
+
+test('aceita a mesma issue repetida nas closing keywords', () => {
+  assert.doesNotThrow(() =>
+    assertPullRequest({
+      pullRequest: pullRequest({ body: 'Closes #72 and fixes #72' }),
+      existingIssueNumbers: [72],
+    }),
+  )
+})
+
+test('reconhece dois-pontos depois da palavra-chave de fechamento', () => {
+  assert.throws(
+    () => assertPullRequest({
+      pullRequest: pullRequest({ body: 'Closes #72\nRESOLVES: #73' }),
+      existingIssueNumbers: [72, 73],
+    }),
+    /exatamente uma issue/,
+  )
+})
+
+test('ignora palavras que terminam com uma palavra-chave de fechamento', () => {
+  assert.deepEqual(getClosingIssueNumbers('discloses #72\nprefix #73\nécloses #74'), [])
+})
+
+test('deduplica referências locais por repositório e número', () => {
+  const result = assertPullRequest({
+    pullRequest: pullRequest({
+      body: [
+        'Closes #72',
+        'Fixes: Outro-Owner/Outro-Repo#72',
+        'Resolves <https://github.com/outro-owner/outro-repo/issues/72>',
+      ].join('\n'),
+    }),
+    existingIssueNumbers: [72],
+    repository: 'outro-owner/outro-repo',
+  })
+  assert.deepEqual(result.issueNumbers, [72])
+  assert.deepEqual(
+    getClosingIssueNumbers('Closes https://github.com/thaifurforo/coral-compass/issues/72'),
+    [72],
+  )
+})
+
+test('rejeita referências externas mesmo com o número de uma issue local', () => {
+  for (const body of [
+    'Closes outra-org/outro-repo#72',
+    'Closes #72\nFixes: outra-org/outro-repo#72',
+    'Closes #72\nResolves https://github.com/outra-org/outro-repo/issues/72',
+  ]) {
+    assert.throws(
+      () => assertPullRequest({ pullRequest: pullRequest({ body }), existingIssueNumbers: [72] }),
+      /outro repositório/,
+    )
+  }
+})
+
+test('reconhece somente URLs completas de issues com delimitadores válidos', () => {
+  const issueUrl = 'https://github.com/thaifurforo/coral-compass/issues/72'
+  for (const invalid of [
+    `${issueUrl}/anything`,
+    `<${issueUrl}/anything>`,
+    `${issueUrl}.json`,
+    `${issueUrl}?query=extra`,
+    `<${issueUrl}`,
+    `${issueUrl}>`,
+  ]) {
+    assert.throws(
+      () => assertPullRequest({
+        pullRequest: pullRequest({ body: `Closes ${invalid}` }),
+        existingIssueNumbers: [72],
+      }),
+      /pelo menos uma issue/,
+      invalid,
+    )
+  }
+  assert.deepEqual(getClosingIssueNumbers(`Closes ${issueUrl}.`), [72])
+  assert.deepEqual(getClosingIssueNumbers(`Closes <${issueUrl}>.`), [72])
+})
+
+test('ignora referências de fechamento dentro de comentários HTML', () => {
+  assert.throws(
+    () => assertPullRequest({
+      pullRequest: pullRequest({ body: '<!-- Closes #72 -->' }),
+      existingIssueNumbers: [72],
+    }),
+    /pelo menos uma issue/,
+  )
+  const body = 'Closes #72\n<!--\nFixes outro/repo#72\n-->\n<!-- Resolves #73'
+  assert.deepEqual(getClosingIssueNumbers(body), [72])
+})
+
 test('PR empilhado que não aponta para main dispensa label de impacto', () => {
   assert.doesNotThrow(() =>
     assertPullRequest({

@@ -7,9 +7,16 @@ import { fileURLToPath } from 'node:url'
 export const BRANCH_TYPES = ['feature', 'fix', 'hotfix', 'chore', 'refactor', 'docs', 'release']
 export const RELEASE_IMPACT_LABELS = ['release:patch', 'release:minor', 'release:major']
 
+const DEFAULT_REPOSITORY = 'thaifurforo/coral-compass'
 const BRANCH_PATTERN = /^(feature|fix|hotfix|chore|refactor|docs|release)\/([1-9]\d*)-([a-z0-9]+(?:-[a-z0-9]+)*)$/
 const VERSION_PATTERN = /^v(?<major>0|[1-9]\d*)\.(?<minor>0|[1-9]\d*)\.(?<patch>0|[1-9]\d*)$/
-const CLOSING_PATTERN = /(?<keyword>close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+(?:[\w.-]+\/[\w.-]+)?#(?<number>\d+)/gi
+const CLOSING_PATTERN = new RegExp([
+  String.raw`<!--[\s\S]*?(?:-->|$)|`,
+  String.raw`(?<![\p{L}\p{M}\p{N}_])(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)(?:\s*:\s*|\s+)`,
+  String.raw`(?:(?<shortRepository>[\w.-]+/[\w.-]+)?#(?<shortNumber>\d+)(?![\p{L}\p{M}\p{N}_])`,
+  String.raw`|(?<openingAngle><)?https?://(?:www\.)?github\.com/(?<urlRepository>[\w.-]+/[\w.-]+)/issues/(?<urlNumber>\d+)`,
+  String.raw`(?:(?<closingAngle>>)|(?=[.,;:!)]*(?:\s|$))))`,
+].join(''), 'giu')
 
 export function getLabelNames(labels = []) {
   return labels
@@ -17,19 +24,26 @@ export function getLabelNames(labels = []) {
     .filter((name) => typeof name === 'string' && name.trim().length > 0)
 }
 
-export function getClosingIssueNumbers(body) {
+export function getClosingIssueNumbers(body, repository = DEFAULT_REPOSITORY) {
   if (typeof body !== 'string' || body.trim().length === 0) {
     return []
   }
 
-  const numbers = []
-  for (const match of body.matchAll(CLOSING_PATTERN)) {
-    const number = Number(match.groups?.number)
-    if (!numbers.includes(number)) {
-      numbers.push(number)
+  const localRepository = repository.toLowerCase()
+  const numbers = new Set()
+  for (const { groups } of body.matchAll(CLOSING_PATTERN)) {
+    const issueNumber = groups.shortNumber ?? groups.urlNumber
+    if (!issueNumber || Boolean(groups.openingAngle) !== Boolean(groups.closingAngle)) {
+      continue
     }
+    const referenceRepository = groups.shortRepository ?? groups.urlRepository
+    const number = Number(issueNumber)
+    if (referenceRepository && referenceRepository.toLowerCase() !== localRepository) {
+      throw new Error(`O pull request referencia uma issue de outro repositório: ${referenceRepository}#${number}.`)
+    }
+    numbers.add(number)
   }
-  return numbers
+  return [...numbers]
 }
 
 export function parseBranchName(headRefName) {
@@ -166,9 +180,9 @@ function getImpactLabels(labelNames) {
   return labelNames.filter((name) => RELEASE_IMPACT_LABELS.includes(name))
 }
 
-export function assertPullRequest({ pullRequest, existingIssueNumbers = [] }) {
+export function assertPullRequest({ pullRequest, existingIssueNumbers = [], repository }) {
   const body = pullRequest?.body ?? ''
-  const issueNumbers = getClosingIssueNumbers(body)
+  const issueNumbers = getClosingIssueNumbers(body, repository)
   if (issueNumbers.length === 0) {
     throw new Error('O pull request precisa fechar pelo menos uma issue com Closes, Fixes ou Resolves.')
   }
@@ -177,6 +191,9 @@ export function assertPullRequest({ pullRequest, existingIssueNumbers = [] }) {
   if (missingIssues.length > 0) {
     const formatted = missingIssues.map((number) => `#${number}`).join(', ')
     throw new Error(`O pull request referencia issue inexistente neste repositório: ${formatted}`)
+  }
+  if (issueNumbers.length > 1) {
+    throw new Error('O pull request precisa fechar exatamente uma issue distinta.')
   }
 
   const branch = parseBranchName(pullRequest?.headRefName)
@@ -287,10 +304,10 @@ function getClosingIssuesFromGitHub(repository, issueNumbers) {
 
 function validatePullRequestOnGitHub(repository, pullRequestNumber) {
   const pullRequest = getPullRequestFromGitHub(repository, pullRequestNumber)
-  const issueNumbers = getClosingIssueNumbers(pullRequest.body ?? '')
+  const issueNumbers = getClosingIssueNumbers(pullRequest.body ?? '', repository)
   const closingIssues = getClosingIssuesFromGitHub(repository, issueNumbers)
   const existingIssueNumbers = closingIssues.map((issue) => issue.number)
-  const result = assertPullRequest({ pullRequest, existingIssueNumbers })
+  const result = assertPullRequest({ pullRequest, existingIssueNumbers, repository })
   assertClosingIssuesHaveMilestone({ issues: closingIssues })
   const issues = result.issueNumbers.map((number) => `#${number}`).join(', ')
   const impact = result.impactLabel ? ` e impacto ${result.impactLabel}` : ''
