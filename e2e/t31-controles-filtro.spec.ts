@@ -83,7 +83,7 @@ test.describe('T-31 controles de filtro e ordenação', () => {
     expect(searchTypes).toContain('vegetable')
     expect(searchTypes.at(-1)).toBe('no-type')
     expect(await optionLabels(page, '#search-type-filter')).toEqual(
-      expect.arrayContaining(['Todos', 'Sem tipo', 'Vegetable']),
+      expect.arrayContaining(['Todos', 'Sem tipo', 'Vegetal']),
     )
 
     const searchGroups = await optionValues(page, '#search-group-filter')
@@ -91,7 +91,7 @@ test.describe('T-31 controles de filtro e ordenação', () => {
     expect(searchGroups).toContain('any-vegetable')
     expect(searchGroups.at(-1)).toBe('no-group')
     expect(await optionLabels(page, '#search-group-filter')).toEqual(
-      expect.arrayContaining(['Todos', 'Sem grupo', 'Qualquer Vegetal', 'Any gem']),
+      expect.arrayContaining(['Todos', 'Sem grupo', 'Qualquer Vegetal', 'Qualquer gema']),
     )
 
     expect(await optionLabels(page, '#search-sort')).toEqual([
@@ -114,13 +114,19 @@ test.describe('T-31 controles de filtro e ordenação', () => {
     expect(await optionValues(page, '#inventory-group-filter')).toContain('no-group')
   })
 
-  test('aviso de pt-BR aparece nos filtros quando o nome não está confirmado', async ({ page }) => {
+  test('aviso de pt-BR não aparece nos filtros confirmados e aparece no NPC pendente', async ({ page }) => {
     await expect(
       page.getByText('Texto em pt-BR não confirmado. A tela mostra o nome em inglês.'),
-    ).toBeVisible()
+    ).toHaveCount(0)
     await gotoTab(page, 'inventario')
     await expect(
       page.getByText('Texto em pt-BR não confirmado. A tela mostra o nome em inglês.'),
+    ).toHaveCount(0)
+
+    await gotoTab(page, 'presentes')
+    await page.locator('#gift-npc').selectOption('krakatoa')
+    await expect(
+      page.getByText('Texto em pt-BR não confirmado. A tela mostra o nome em inglês.').first(),
     ).toBeVisible()
 
     await page.locator('#language-select').selectOption('en')

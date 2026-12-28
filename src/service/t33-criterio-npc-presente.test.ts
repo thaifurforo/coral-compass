@@ -24,6 +24,7 @@ type CatalogJson = {
     namePtBr: string | null
     ptBrStatus: string
     sourceId: string
+    ptBrSourceId?: string
   }>
   items: Array<{ id: string; termId: string }>
   npcs?: Array<{ id: string; termId: string }>
@@ -92,8 +93,8 @@ test('CA-PM-06a.2 feliz: a carga publica NPCs e preferências na versão esperad
     return
   }
 
-  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.0')
-  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.0')
+  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.1')
+  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.1')
   expect(loaded.catalog.npcs?.length).toBeGreaterThan(0)
   expect(loaded.catalog.giftPreferences?.length).toBeGreaterThan(0)
 })
@@ -265,7 +266,7 @@ test('RF-PM-06a.12 limite: a carga aceita catálogo sem preferências', async ()
   expect(loaded.catalog.giftPreferences).toEqual([])
 })
 
-test('RF-PM-06a.13 e CA-PM-06a.9 feliz: item confirmado usa o texto do jogo; NPC e grau sem confirmação avisam', () => {
+test('RF-PM-06a.13 e CA-PM-06a.9 feliz: item e grau confirmados usam o texto do jogo; NPC preservado não avisa e pendente avisa', () => {
   const terms = new Map(published.terms.map((term) => [term.id, term]))
   const turnip = resolveDisplayName(terms.get('turnip')!, 'pt-BR')
   expect(turnip.text).toBe('Nabo')
@@ -276,12 +277,13 @@ test('RF-PM-06a.13 e CA-PM-06a.9 feliz: item confirmado usa o texto do jogo; NPC
   expect(banana.ptBrConfirmed).toBe(true)
 
   const ben = resolveDisplayName(terms.get('ben')!, 'pt-BR')
-  expect(ben.text).toBe('Ben')
-  expect(ben.ptBrConfirmed).toBe(false)
+  expect(ben).toMatchObject({ text: 'Ben', ptBrConfirmed: false, ptBrResolved: true })
 
   const love = resolveDisplayName(terms.get('gift-grade-love')!, 'pt-BR')
-  expect(love.text).toBe('Love')
-  expect(love.ptBrConfirmed).toBe(false)
+  expect(love).toMatchObject({ text: 'Adora', ptBrConfirmed: true, ptBrResolved: true })
+
+  const krakatoa = resolveDisplayName(terms.get('krakatoa')!, 'pt-BR')
+  expect(krakatoa).toMatchObject({ text: 'Krakatoa', ptBrConfirmed: false, ptBrResolved: false })
 })
 
 test('CA-PM-06a.9 falha: em inglês o aviso de pt-BR não aparece', () => {
@@ -321,7 +323,7 @@ test('RF-PM-06a.13 limite: NPC ou grau confirmado no catálogo aponta para fonte
       continue
     }
     expect(term.namePtBr, term.id).toBeTruthy()
-    expect(sources.get(term.sourceId)?.kind, term.id).toBe('game-text')
+    expect(sources.get(term.ptBrSourceId ?? term.sourceId)?.kind, term.id).toBe('game-text')
   }
 })
 

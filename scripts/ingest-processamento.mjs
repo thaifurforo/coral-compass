@@ -699,7 +699,7 @@ for (const recipe of withPtBr.recipes.filter((entry) => entry.kind === 'processi
     continue
   }
   const productTerm =
-    termsById.get(recipe.outputItemId) ||
+    termsById.get(recipe.outputGroupId ?? recipe.outputItemId) ||
     withPtBr.terms.find(
       (term) =>
         (term.kind === 'item' || term.kind === 'ingredient-group') &&
@@ -712,6 +712,19 @@ for (const recipe of withPtBr.recipes.filter((entry) => entry.kind === 'processi
   recipeTerm.namePtBr = productTerm.namePtBr
   recipeTerm.ptBrStatus = productTerm.ptBrStatus
   recipeTerm.sourceId = productTerm.sourceId
+  if (productTerm.ptBrSourceId) {
+    recipeTerm.ptBrSourceId = productTerm.ptBrSourceId
+  }
+  withPtBr.fieldTraces = withPtBr.fieldTraces.filter(
+    (trace) =>
+      !(trace.entityKind === 'term' && trace.entityId === recipeTerm.id && trace.fieldName === 'namePtBr'),
+  )
+  withPtBr.fieldTraces.push({
+    entityKind: 'term',
+    entityId: recipeTerm.id,
+    fieldName: 'namePtBr',
+    sourceId: recipeTerm.ptBrSourceId ?? recipeTerm.sourceId,
+  })
 }
 withPtBr.manifest = {
   catalogVersion: CATALOG_VERSION,

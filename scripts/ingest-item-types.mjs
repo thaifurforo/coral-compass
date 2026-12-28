@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { applyGamePtBr, summarizePtBr } from './map-game-ptbr.mjs'
+import { applyGamePtBr, restorePublishedPtBr, summarizePtBr } from './map-game-ptbr.mjs'
 import {
   resolveTypeTermId,
   slug,
@@ -46,6 +46,7 @@ if (!existsSync(scrapePath)) {
 }
 
 const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
+const publishedCatalog = { ...catalog }
 const scrape = JSON.parse(readFileSync(scrapePath, 'utf8'))
 
 const groupMembersBefore = JSON.stringify(catalog.ingredientGroupMembers)
@@ -161,10 +162,10 @@ if (JSON.stringify(catalog.ingredientGroups) !== groupsBefore) {
   throw new Error('A ingestão de tipo alterou ingredientGroups.')
 }
 
-let working = catalog
+let working = restorePublishedPtBr(catalog, publishedCatalog)
 if (existsSync(entriesPath)) {
   const entries = JSON.parse(readFileSync(entriesPath, 'utf8'))
-  working = applyGamePtBr(catalog, entries, CAPTURED_AT)
+  working = applyGamePtBr(working, entries, CAPTURED_AT)
 }
 
 working.manifest = {

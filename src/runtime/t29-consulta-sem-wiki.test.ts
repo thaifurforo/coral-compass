@@ -32,7 +32,7 @@ test('a consulta lê o catálogo publicado e não chama a wiki', async () => {
     return
   }
 
-  expect(started.catalogVersion).toBe('mvp-0.8.0')
+  expect(started.catalogVersion).toBe('mvp-0.8.1')
   expect(started.catalog.itemTypeMembers.some((member) => member.itemId === 'turnip')).toBe(true)
 
   const search = searchItems({ query: 'Turnip', language: 'en' })

@@ -84,7 +84,7 @@ test('RF-PM-06a.14 limite: ficha de item ausente não inventa presente e continu
   expect(calls).toEqual([])
 })
 
-test('CA-PM-06a.9 feliz: Runtime avisa NPC e grau sem pt-BR confirmado', async () => {
+test('CA-PM-06a.9 feliz: Runtime avisa só o NPC pendente, não o preservado nem o grau confirmado', async () => {
   const started = await startApp({
     catalogReader: createFileCatalogReader(seedRoot),
     personalStorage: createMemoryPersonalStorage(),
@@ -95,19 +95,25 @@ test('CA-PM-06a.9 feliz: Runtime avisa NPC e grau sem pt-BR confirmado', async (
   }
 
   const ben = started.catalog.terms.find((term) => term.id === 'ben')
+  const pendingNpc = started.catalog.terms.find((term) => term.id === 'krakatoa')
   const love = started.catalog.terms.find((term) => term.id === 'gift-grade-love')
   const turnip = started.catalog.terms.find((term) => term.id === 'turnip')
   expect(ben).toBeTruthy()
+  expect(pendingNpc).toBeTruthy()
   expect(love).toBeTruthy()
   expect(turnip).toBeTruthy()
 
   const benName = resolveTermDisplayName(ben!, 'pt-BR')
   expect(benName.text).toBe('Ben')
-  expect(displayNameWarningVisible(benName)).toBe(true)
+  expect(displayNameWarningVisible(benName)).toBe(false)
+
+  const pendingName = resolveTermDisplayName(pendingNpc!, 'pt-BR')
+  expect(pendingName.text).toBe('Krakatoa')
+  expect(displayNameWarningVisible(pendingName)).toBe(true)
 
   const loveName = resolveTermDisplayName(love!, 'pt-BR')
-  expect(loveName.text).toBe('Love')
-  expect(displayNameWarningVisible(loveName)).toBe(true)
+  expect(loveName.text).toBe('Adora')
+  expect(displayNameWarningVisible(loveName)).toBe(false)
 
   const turnipName = resolveTermDisplayName(turnip!, 'pt-BR')
   expect(turnipName.text).toBe('Nabo')

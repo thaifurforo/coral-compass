@@ -116,7 +116,13 @@ test('RF-PM-06a.6 limite: trocar o idioma troca o nome mostrado, não o id', asy
   const { started } = await startSeed()
   const pt = listGiftNpcs('pt-BR')
   const en = listGiftNpcs('en')
-  expect(pt.map((npc) => npc.id)).toEqual(en.map((npc) => npc.id))
+  expect(pt.map((npc) => npc.id).sort()).toEqual(en.map((npc) => npc.id).sort())
+  expect(pt.find((npc) => npc.id === 'king-krakatoa')?.displayName.text).toBe('Rei Krakatoa')
+  expect(en.find((npc) => npc.id === 'king-krakatoa')?.displayName.text).toBe('King Krakatoa')
+  for (const [npcs, language] of [[pt, 'pt-BR'], [en, 'en']] as const) {
+    const names = npcs.map((npc) => npc.displayName.text)
+    expect(names).toEqual([...names].sort((left, right) => left.localeCompare(right, language, { sensitivity: 'base' })))
+  }
   const evaTerm = started.catalog.terms.find((entry) => entry.id === 'eva' || entry.id === pt.find((npc) => npc.id === 'eva')?.id)
   expect(pt.some((npc) => npc.id === 'eva')).toBe(true)
   expect(en.find((npc) => npc.id === 'eva')?.displayName.language).toBe('en')
@@ -240,19 +246,24 @@ test('RF-PM-06a.10 falha: item inexistente não abre ficha a partir da lista', a
   expect(getItem({ itemId: 'item-que-nao-existe', language: 'pt-BR' }).ok).toBe(false)
 })
 
-test('RF-PM-06a.13 e CA-PM-06a.9 feliz: Runtime avisa nome e grau sem pt-BR confirmado', async () => {
+test('RF-PM-06a.13 e CA-PM-06a.9 feliz: Runtime avisa só o NPC pendente, não o preservado nem o grau confirmado', async () => {
   const { started } = await startSeed()
   const benTerm = started.catalog.terms.find((entry) => entry.id === 'ben')
+  const pendingTerm = started.catalog.terms.find((entry) => entry.id === 'krakatoa')
   const loveTerm = started.catalog.terms.find((entry) => entry.id === 'gift-grade-love')
-  expect(benTerm && loveTerm).toBeTruthy()
+  expect(benTerm && pendingTerm && loveTerm).toBeTruthy()
 
   const benName = resolveTermDisplayName(benTerm!, 'pt-BR')
   expect(benName.text).toBe('Ben')
-  expect(displayNameWarningVisible(benName)).toBe(true)
+  expect(displayNameWarningVisible(benName)).toBe(false)
+
+  const pendingName = resolveTermDisplayName(pendingTerm!, 'pt-BR')
+  expect(pendingName.text).toBe('Krakatoa')
+  expect(displayNameWarningVisible(pendingName)).toBe(true)
 
   const loveName = resolveTermDisplayName(loveTerm!, 'pt-BR')
-  expect(loveName.text).toBe('Love')
-  expect(displayNameWarningVisible(loveName)).toBe(true)
+  expect(loveName.text).toBe('Adora')
+  expect(displayNameWarningVisible(loveName)).toBe(false)
 })
 
 test('RF-PM-06a.13 falha: inglês não mostra o aviso de pt-BR', async () => {
