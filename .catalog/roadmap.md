@@ -1,55 +1,95 @@
 # Roadmap — Coral Compass
 
-Índice canônico das iniciativas futuras do Coral Compass.
+Documento base do trabalho futuro. Mostra o que existe, em que estado está e do que depende. O detalhe fica no módulo de cada grupo.
 
-Este documento registra estado e dependências. Requisitos aprovados continuam em PRD, domínio, interface, arquitetura e documentos canônicos de cada entrega. O acompanhamento operacional continua no GitHub Issues, Project e Milestones.
+Estar aqui não autoriza implementação. Cada ciclo começa com a escolha e o ok da usuária, conforme [workflow-automatico.md](./workflow-automatico.md). O andamento fica nas issues e nos milestones, conforme [project-tracking.md](./project-tracking.md).
 
-## Estados e classificações
+## Como ler
 
-Estados: **proposta**, **aprovado**, **bloqueado**, **descartado por enquanto**, **removido permanentemente** e **entregue**.
+- **Aprovado:** requisitos decididos. Falta só o ok para entrar em um ciclo.
+- **Proposta:** a usuária pediu, mas os requisitos detalhados ainda precisam de ok.
+- **Bloqueado:** depende de outra entrega ou de um dado que falta.
+- **Descartado por enquanto:** fora do planejamento, documentado para uma possível volta.
 
-Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e `documentation`.
+Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e `documentation`. Servem para organizar este documento e não substituem as labels nem os prefixos de branch.
 
-## Histórico entregue
+## Grupos
 
-- PM-01 — filtro por tipo e grupo de ingrediente e ordenação da Busca e do Inventário.
-- PM-02 — Inventário limitado ao estoque e Busca com o catálogo completo.
-- PM-06a — preferências de presentes de NPC já publicadas no catálogo.
-- PM-13 — estado visual de doação e oferta.
+### 1. Dados e catálogo
 
-Essas entregas permanecem no histórico e não devem ser replanejadas como iniciativas futuras.
+| Iniciativa | Classificação | Estado | Depende de | Módulo |
+|---|---|---|---|---|
+| Scrape prévio de dados e assets | data | proposta | Chrome com sessão real na wiki | [scrape-previo.md](./data/scrape-previo.md) |
+| Refatoração do domínio e do catálogo | chore | proposta | scrape prévio, exceto o fato universal de presente | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
+| Receita como forma de obter o item, sem nome nem ícone duplicados | chore | proposta | issues 132 e 135–138 concluídas; resposta sobre as receitas genéricas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
 
-## Iniciativas futuras
+### 2. Receitas e ficha do item
 
-| ID | Iniciativa | Classificação | Estado | Dependência | Fonte |
-|---|---|---|---|---|---|
-| — | Busca à parte na Busca ou no Inventário para adicionar itens fora do estoque à lista do catálogo | enhancement | proposta | PM-02 | Interface atual e refinamentos do ciclo |
-| — | Scrape completo dos dados e assets necessários às features futuras | data | proposta | acesso à wiki oficial fora da VM | Refinamentos pós-ciclo |
-| — | Refatoração do domínio e do catálogo após o scrape | chore | proposta | scrape prévio e dados confirmados | Refinamentos pós-ciclo |
-| PM-05 | Leitura do save: inventário agregado, data e conhecimento de presentes | release | aprovado | formato do save confirmado | PRD e interface |
-| PM-14 | Preencher pelo save dados que não sejam inventário, data ou conhecimento de presentes | feature | proposta | PM-05 | Decisão vigente de recorte do save |
-| PM-04 | Ranking de plantio e lucro | feature | proposta | dados completos de plantio, sementes e preços | US-04 e refinamentos pós-ciclo |
-| PM-07 | Inventário separado por qualidade, com total agregado e subdivisão Básico, Bronze, Prata, Ouro e Ósmio | feature | proposta | modelo pessoal e migração de schema | PRD e refinamentos pós-ciclo |
-| PM-06b | Auxílio para encontrar ou produzir itens necessários a missões ativas | feature | proposta | catálogo de missões e dados de requisitos | PRD e refinamentos pós-ciclo |
-| — | Calendário corrigido para exatamente 28 dias por estação | fix | proposta | dados completos de plantio | Refinamentos pós-ciclo |
-| — | Melhorias de UX/UI da barra superior, banner, menus, ícones, Museu, Templo e preferências | enhancement | proposta | revisão de interface | Refinamentos pós-ciclo |
-| — | Busca sem acentuação | enhancement | proposta | contratos de nomes resolvidos | Refinamentos pós-ciclo |
-| — | Filtros de itens pendentes no Museu e no Templo | enhancement | proposta | dados de elegibilidade e ofertas | Refinamentos pós-ciclo |
-| — | Auditoria completa das quatro categorias principais de presentes dos NPCs e itens faltantes | data | proposta | scrape completo dos dados oficiais | Refinamentos pós-ciclo |
-| — | Tailwind CSS e shadcn/ui como base incremental da interface | chore | proposta | decisão de migração visual | Stack atual |
-| PM-03 | Apoio à decisão da fase 2 | feature | descartado por enquanto | — | PRD e refinamentos pós-ciclo |
-| PM-08 | Atualização automática do catálogo quando a wiki mudar | feature | descartado por enquanto | — | PRD e refinamentos pós-ciclo |
-| PM-09 | Planejador de máquinas artesanais | feature | descartado por enquanto | — | PRD e refinamentos pós-ciclo |
-| PM-11 | Catálogo de roupa, móvel, recado e cosmético | feature | descartado por enquanto | — | PRD e refinamentos pós-ciclo |
+| Iniciativa | Classificação | Estado | Depende de | Módulo |
+|---|---|---|---|---|
+| Receitas desbloqueadas, marcação manual | feature | aprovado | — | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
+| Ficha única do item | enhancement | aprovado | — | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
+| Filtro de tipo na aba Receitas | enhancement | aprovado | — | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
 
-## Removidos permanentemente
+### 3. Inventário e busca
 
-PM-10 e PM-12 não são iniciativas futuras e não devem ser reabertos como backlog ativo.
+| Iniciativa | Classificação | Estado | Depende de | Módulo |
+|---|---|---|---|---|
+| Busca sem acentuação | enhancement | proposta | — | [inventario-e-busca.md](./features/inventario-e-busca.md) |
+| Preferência na lista e filtro por preferência | enhancement | proposta | — | [inventario-e-busca.md](./features/inventario-e-busca.md) |
+| Filtros de pendentes do museu e do templo | feature | proposta | — | [inventario-e-busca.md](./features/inventario-e-busca.md) |
+| PM-07 — Inventário por qualidade | feature | proposta | acordo com PM-05 sobre a quantidade gravada | [inventario-e-busca.md](./features/inventario-e-busca.md) |
 
-## Dependências principais
+### 4. Calendário e colheita
 
-- PM-14 depende de PM-05.
-- PM-04 depende dos dados completos de plantio e de uma fórmula aprovada de lucro e ranking.
-- A auditoria de presentes depende da captura completa dos dados oficiais.
-- Qualidade e save precisam ser reconciliados antes de PM-07 alterar o esquema pessoal.
-- Missões ficam limitadas a mostrar como encontrar ou produzir itens de missões ativas; não incluem um sistema geral de acompanhamento.
+| Iniciativa | Classificação | Estado | Depende de | Módulo |
+|---|---|---|---|---|
+| Correção do dia de colheita acima de 28 | fix | proposta | — | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
+| Página nova do calendário, com lucro mínimo (PM-04) | enhancement | proposta | correção do dia; custo da semente e rendimento, do scrape | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
+| Dados de colheita na ficha do item | enhancement | proposta | correção do dia | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
+
+### 5. NPCs e presentes
+
+| Iniciativa | Classificação | Estado | Depende de | Módulo |
+|---|---|---|---|---|
+| Presentes que valem para todos os NPCs, hoje descartados na ingestão | fix | proposta | fato universal no catálogo | [npc-e-presentes.md](./features/npc-e-presentes.md) |
+| Demais presentes e itens que faltam no catálogo | data | proposta | scrape prévio | [npc-e-presentes.md](./features/npc-e-presentes.md) |
+| Lista, busca e filtro de NPC, ficha do NPC e ilustrações | feature | proposta | scrape prévio | [npc-e-presentes.md](./features/npc-e-presentes.md) |
+
+### 6. Interface visual
+
+| Iniciativa | Classificação | Estado | Depende de | Módulo |
+|---|---|---|---|---|
+| Base incremental com Tailwind e shadcn/ui | chore | proposta | — | [tailwind-shadcn.md](./engineering/tailwind-shadcn.md) |
+| Banner, barra superior, ícones, Museu, Templo e preferência | enhancement | proposta | base com Tailwind e shadcn/ui | [interface-visual.md](./features/interface-visual.md) |
+
+### 7. Leitura de save
+
+| Iniciativa | Classificação | Estado | Depende de | Módulo |
+|---|---|---|---|---|
+| PM-05 — Inventário, data e presentes conhecidos | release | aprovado | conferência do formato do save | [leitura-de-save.md](./features/leitura-de-save.md) |
+| Receitas desbloqueadas a partir do save | feature | bloqueado | PM-05 e marcação manual | [leitura-de-save.md](./features/leitura-de-save.md) |
+| PM-14 — Demais dados pessoais pelo save | feature | bloqueado | PM-05 | [leitura-de-save.md](./features/leitura-de-save.md) |
+
+## Ordem recomendada
+
+É uma proposta. Itens da mesma linha podem andar em paralelo, respeitando os arquivos em comum.
+
+1. Correção do dia de colheita; busca sem acentuação; presentes que valem para todos os NPCs; scrape prévio.
+2. Receita como forma de obter o item, de preferência antes da ficha única; receitas e ficha do item; preferência e filtros de pendentes; refatoração do catálogo, só no recorte que o scrape justificar.
+3. Demais presentes e itens que faltam; base com Tailwind e shadcn/ui.
+4. Lista e ficha de NPC; página nova do calendário e dados de colheita; interface visual.
+5. PM-07, depois de acertar com PM-05 como a quantidade é gravada.
+
+A leitura de save segue em frente própria. PM-14 e receitas pelo save só começam depois dela.
+
+## Descartado por enquanto
+
+PM-03, PM-06b, PM-08, PM-09 e PM-11, além de conta online e da migração do armazenamento local. O que cada um significa está em [descartadas-por-enquanto.md](./features/descartadas-por-enquanto.md).
+
+## Já entregue
+
+- PM-01: filtro por tipo e grupo e ordenação, na Busca e no Inventário.
+- PM-02: Inventário só com o estoque e Busca com o catálogo completo.
+- PM-06a: presentes de NPC, com a aba Presentes e o bloco na ficha do item.
+- PM-13: estado visual dos botões de doação e de oferta.
