@@ -1,4 +1,5 @@
 import { dirname, join } from 'node:path'
+import { defaultGiftPersonalFields } from './gift-consult.ts'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
@@ -69,6 +70,7 @@ const emptyState: PlayerState = {
   museumMarks: {},
   offeringMarks: {},
   preferences: {},
+    ...defaultGiftPersonalFields(),
 }
 
 const validInput = {

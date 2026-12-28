@@ -2,6 +2,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
+import { withDefaultGiftFields } from './gift-scope.ts'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import type { CatalogDocument, GameTerm } from '../types/catalog.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
@@ -84,7 +85,7 @@ function catalogFixture(overrides?: Partial<CatalogDocument>): CatalogDocument {
 }
 
 function emptyState(overrides: Partial<PlayerState> = {}): PlayerState {
-  return {
+  return withDefaultGiftFields({
     schemaVersion: PERSONAL_SCHEMA_VERSION,
     language: 'pt-BR',
     day: null,
@@ -101,7 +102,7 @@ function emptyState(overrides: Partial<PlayerState> = {}): PlayerState {
     offeringMarks: {},
     preferences: {},
     ...overrides,
-  }
+  })
 }
 
 async function seedCatalog(): Promise<CatalogDocument> {

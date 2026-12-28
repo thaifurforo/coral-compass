@@ -17,6 +17,7 @@ import type {
 } from '../types/catalog.ts'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
+import { defaultGiftPersonalFields, giftPreferencesForItem } from './gift-consult.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 
@@ -234,6 +235,7 @@ function emptyPersonalMarks(): PlayerState {
     museumMarks: {},
     offeringMarks: {},
     preferences: {},
+    ...defaultGiftPersonalFields(),
   }
 }
 
@@ -304,6 +306,12 @@ export function getItem(input: {
 
   const personalState = input.personalState ?? emptyPersonalMarks()
   const artisan = artisanFor(input.catalog, item, input.language)
+  const gifts = giftPreferencesForItem({
+    catalog: input.catalog,
+    itemId: item.id,
+    language: input.language,
+    personalState,
+  })
 
   return {
     ok: true,
@@ -321,6 +329,8 @@ export function getItem(input: {
       offerings: offeringsFor(input.catalog, item, input.language, personalState),
       preference: preferenceFor(personalState, item.id),
       quantity: personalState.inventory[item.id] ?? 0,
+      giftPreferences: gifts.preferences,
+      giftSaveReadingNotice: gifts.giftSaveReadingNotice,
     },
   }
 }

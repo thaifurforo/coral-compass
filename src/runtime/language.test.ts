@@ -2,6 +2,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
+import { defaultGiftPersonalFields } from '../service/gift-consult.ts'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { createMemoryPersonalStorage, createQuotaExceededStorage } from '../repository/memory-storage.ts'
 import type { GameTerm } from '../types/catalog.ts'
@@ -61,6 +62,7 @@ const savedState: PlayerState = {
   museumMarks: { turnip: true },
   offeringMarks: { 'spring-offering': false },
   preferences: { turnip: 'sell' },
+  ...defaultGiftPersonalFields(),
 }
 
 test('trocar o idioma grava a escolha e não muda os ids gravados', () => {

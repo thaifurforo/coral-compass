@@ -1,5 +1,7 @@
 import type { AppLanguage } from './catalog.ts'
 
+export type GiftScope = 'wiki' | 'save-known'
+
 export const MASTERY_IDS = [
   'farming',
   'ranching',
@@ -46,6 +48,10 @@ export type PlayerState = {
   museumMarks: Record<string, boolean>
   offeringMarks: Record<string, boolean>
   preferences: Record<string, 'sell' | 'keep'>
+  /** wiki: todos os presentes publicados; save-known: só fatos já conhecidos do save. */
+  giftScope: GiftScope
+  /** Chaves `npcId:itemId:grade` conhecidas do save; nesta release permanece vazio sem leitura. */
+  knownGiftFacts: string[]
 }
 
 export type PersonalStorage = {

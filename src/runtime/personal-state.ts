@@ -1,4 +1,5 @@
 import { DEFAULT_LANGUAGE, PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
+import { defaultGiftPersonalFields } from '../service/gift-consult.ts'
 import { emptyMasteryLevels } from '../types/player-state.ts'
 import { createPersonalExportFile } from '../repository/personal-export-file.ts'
 import { createBrowserPersonalStateRepository, createPersonalStateRepository } from '../repository/player-state-store.ts'
@@ -38,6 +39,7 @@ export function emptyPersonalState(): PlayerState {
     museumMarks: {},
     offeringMarks: {},
     preferences: {},
+    ...defaultGiftPersonalFields(),
   }
 }
 

@@ -2,6 +2,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
 import { PERSONAL_SCHEMA_VERSION, PERSONAL_STORAGE_KEY } from '../config/app.ts'
+import { defaultGiftPersonalFields } from '../service/gift-consult.ts'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
@@ -32,6 +33,7 @@ const savedState: PlayerState = {
   museumMarks: { turnip: true },
   offeringMarks: { 'spring-offering': true },
   preferences: { turnip: 'keep' },
+  ...defaultGiftPersonalFields(),
 }
 
 test('exportar, limpar e importar restaura marcações, inventário e idioma', async () => {

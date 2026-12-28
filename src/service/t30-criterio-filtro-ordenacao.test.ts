@@ -1,4 +1,5 @@
 import { dirname, join } from 'node:path'
+import { defaultGiftPersonalFields } from './gift-consult.ts'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
@@ -174,6 +175,7 @@ function personalState(inventory: Record<string, number> = {}): PlayerState {
     museumMarks: {},
     offeringMarks: {},
     preferences: {},
+    ...defaultGiftPersonalFields(),
   }
 }
 

@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { defaultGiftPersonalFields } from './gift-consult.ts'
 import type { CatalogDocument, CatalogItem, GameIcon, GameTerm } from '../types/catalog.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { searchItems } from './search-items.ts'
@@ -124,6 +125,7 @@ function emptyPersonalState(): PlayerState {
     museumMarks: {},
     offeringMarks: {},
     preferences: {},
+    ...defaultGiftPersonalFields(),
   }
 }
 

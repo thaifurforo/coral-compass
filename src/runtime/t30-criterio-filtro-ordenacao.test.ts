@@ -1,4 +1,5 @@
 import { dirname, join } from 'node:path'
+import { defaultGiftPersonalFields } from '../service/gift-consult.ts'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
@@ -35,6 +36,7 @@ function savedState(): PlayerState {
     museumMarks: {},
     offeringMarks: {},
     preferences: {},
+    ...defaultGiftPersonalFields(),
   }
 }
 

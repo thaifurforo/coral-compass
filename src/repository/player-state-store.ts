@@ -3,7 +3,9 @@ import {
   PERSONAL_SCHEMA_VERSION_1,
   PERSONAL_STORAGE_KEY,
 } from '../config/app.ts'
+import { DEFAULT_GIFT_SCOPE } from '../config/gift.ts'
 import type { AppLanguage } from '../types/catalog.ts'
+import type { GiftScope } from '../types/player-state.ts'
 import {
   emptyMasteryLevels,
   MASTERY_IDS,
@@ -74,6 +76,17 @@ function readBooleanRecord(value: unknown): Record<string, boolean> | null {
   return result
 }
 
+function readGiftScope(value: unknown): GiftScope {
+  return value === 'save-known' ? 'save-known' : DEFAULT_GIFT_SCOPE
+}
+
+function readKnownGiftFacts(value: unknown): string[] {
+  if (!Array.isArray(value) || value.some((entry) => typeof entry !== 'string')) {
+    return []
+  }
+  return [...value]
+}
+
 function readPreferenceRecord(value: unknown): Record<string, 'sell' | 'keep'> | null {
   if (!isRecord(value)) {
     return null
@@ -124,7 +137,7 @@ function readMasteryLevels(value: unknown): MasteryLevels | null {
 
 function readSharedPlayerFields(parsed: Record<string, unknown>): Omit<
   PlayerState,
-  'schemaVersion' | 'ownedMachines' | 'masteryLevels'
+  'schemaVersion' | 'ownedMachines' | 'masteryLevels' | 'giftScope' | 'knownGiftFacts'
 > | null {
   if (!isAppLanguage(parsed.language)) {
     return null
@@ -182,12 +195,17 @@ export function parsePlayerStateDocument(raw: string): PlayerState | null {
     return null
   }
 
+  const giftScope = readGiftScope(parsed.giftScope)
+  const knownGiftFacts = readKnownGiftFacts(parsed.knownGiftFacts)
+
   if (parsed.schemaVersion === PERSONAL_SCHEMA_VERSION_1) {
     return {
       schemaVersion: PERSONAL_SCHEMA_VERSION,
       ...shared,
       ownedMachines: [],
       masteryLevels: emptyMasteryLevels(),
+      giftScope,
+      knownGiftFacts,
     }
   }
 
@@ -206,6 +224,8 @@ export function parsePlayerStateDocument(raw: string): PlayerState | null {
     ...shared,
     ownedMachines,
     masteryLevels,
+    giftScope,
+    knownGiftFacts,
   }
 }
 

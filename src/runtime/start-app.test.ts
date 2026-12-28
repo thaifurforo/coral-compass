@@ -1,4 +1,5 @@
 import { mkdtempSync, writeFileSync, mkdirSync, cpSync } from 'node:fs'
+import { defaultGiftPersonalFields } from '../service/gift-consult.ts'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -49,6 +50,7 @@ test('startApp restaura o estado pessoal gravado', async () => {
     museumMarks: { turnip: true },
     offeringMarks: { 'spring-offering': false },
     preferences: { turnip: 'sell' },
+    ...defaultGiftPersonalFields(),
   }
 
   expect(persistPersonalState(saved, { personalStorage: storage })).toEqual({ ok: true })
@@ -87,6 +89,7 @@ test('quota estourada devolve erro e o catálogo permanece consultável', async 
       museumMarks: {},
       offeringMarks: {},
       preferences: {},
+    ...defaultGiftPersonalFields(),
     },
     { personalStorage: createQuotaExceededStorage() },
   )
@@ -129,6 +132,7 @@ test('estado salvo no semente permanece depois de carregar o catálogo ampliado'
     museumMarks: { turnip: true },
     offeringMarks: { 'spring-sesajen': true },
     preferences: { turnip: 'keep' },
+    ...defaultGiftPersonalFields(),
   }
 
   expect(persistPersonalState(saved, { personalStorage: storage })).toEqual({ ok: true })

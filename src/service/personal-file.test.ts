@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
+import { defaultGiftPersonalFields } from './gift-consult.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { INVALID_IMPORT_MESSAGE, parseImportedPlayerState, serializePlayerStateExport } from './personal-file.ts'
 
@@ -19,6 +20,7 @@ const savedState: PlayerState = {
   museumMarks: { turnip: true },
   offeringMarks: { 'spring-offering': true },
   preferences: { turnip: 'keep' },
+  ...defaultGiftPersonalFields(),
 }
 
 test('a exportação serializa schemaVersion, idioma, marcações e inventário sem catálogo', () => {

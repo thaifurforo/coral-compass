@@ -1,4 +1,5 @@
 import { mkdtempSync } from 'node:fs'
+import { defaultGiftPersonalFields } from '../service/gift-consult.ts'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -115,6 +116,7 @@ test('Turnip em estoque e Shrimp fora do estoque aparecem com quantidade no hit'
     museumMarks: {},
     offeringMarks: {},
     preferences: {},
+    ...defaultGiftPersonalFields(),
   })
 
   const turnip = searchItems({ query: 'Turnip', language: 'pt-BR' }).hits.find((hit) => hit.id === 'turnip')
@@ -141,6 +143,7 @@ test('a preferência gravada aparece no resultado da busca', async () => {
     museumMarks: {},
     offeringMarks: {},
     preferences: { turnip: 'sell' },
+    ...defaultGiftPersonalFields(),
   })
 
   const result = searchItems({ query: 'Turnip', language: 'pt-BR' })
@@ -166,6 +169,7 @@ test('a marca de museu do semente aparece no item doável', async () => {
     museumMarks: { shrimp: true },
     offeringMarks: {},
     preferences: {},
+    ...defaultGiftPersonalFields(),
   })
 
   const result = searchItems({ query: 'Shrimp', language: 'en' })

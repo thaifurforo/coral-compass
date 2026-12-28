@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { defaultGiftPersonalFields } from '../service/gift-consult.ts'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
@@ -43,6 +44,7 @@ function savedState(): PlayerState {
     museumMarks: {},
     offeringMarks: {},
     preferences: {},
+    ...defaultGiftPersonalFields(),
   }
 }
 
