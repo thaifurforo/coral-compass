@@ -21,7 +21,7 @@ CREATE TABLE knowledge_source (
 
 CREATE TABLE game_term (
   id TEXT PRIMARY KEY,
-  kind TEXT NOT NULL, -- item | recipe | utensil | offering | altar | ingredient-group | quality | season | town-rank | machine | mastery | place
+  kind TEXT NOT NULL, -- item | recipe | utensil | offering | altar | ingredient-group | item-type | quality | season | town-rank | machine | mastery | place
   name_en TEXT NOT NULL,
   name_pt_br TEXT,
   pt_br_status TEXT NOT NULL, -- confirmed | unconfirmed | game-shows-english
@@ -64,6 +64,18 @@ CREATE TABLE ingredient_group_member (
   group_id TEXT NOT NULL,
   item_id TEXT NOT NULL,
   PRIMARY KEY (group_id, item_id)
+);
+
+CREATE TABLE item_type (
+  id TEXT PRIMARY KEY,
+  term_id TEXT NOT NULL,
+  FOREIGN KEY (term_id) REFERENCES game_term(id)
+);
+
+CREATE TABLE item_type_member (
+  item_id TEXT NOT NULL,
+  type_id TEXT NOT NULL,
+  PRIMARY KEY (item_id, type_id)
 );
 
 CREATE TABLE machine (
@@ -215,8 +227,8 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Responsabilidade: versionar fatos do jogo, o ícone do jogo e a fonte de cada campo.
 
 ### Item
-- `Item`, `ItemPrice`, `ArtisanUse`, `PlantingFact`
-- Responsabilidade: ficha de consulta, preço, museu, uso artesanal e plantio.
+- `Item`, `ItemPrice`, `ItemType`, `ArtisanUse`, `PlantingFact`
+- Responsabilidade: ficha de consulta, preço, tipo pelo campo Type, museu, uso artesanal e plantio.
 
 ### Receita
 - `Recipe`, `RecipeIngredient`, `IngredientGroup`, `Utensil`, `Machine`, `Mastery`
@@ -245,18 +257,25 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 
 ## Relacionamentos
 
-- Um `GameTerm` nomeia um item, receita, utensílio, oferta, altar, grupo, qualidade, estação, rank, máquina, Domínio ou local.
+- Um `GameTerm` nomeia um item, receita, utensílio, oferta, altar, grupo de ingrediente, tipo de item, qualidade, estação, rank, máquina, Domínio ou local.
 - Um `GameIcon` pertence ao termo de item, receita, grupo de ingrediente, utensílio ou máquina. O caminho só existe quando `icon_status` for `informed`.
 - Um item pode ter preços por qualidade, usos artesanais, fato de plantio, marca de museu e preferência.
 - Uma receita tem ingredientes. O ingrediente aponta para um item ou para um grupo. Alternativas compartilham `alternative_key`.
 - Receita de cozinha aponta para um utensílio. Receita do menu Criação não aponta para utensílio nem para máquina, e guarda o requisito de desbloqueio. Receita de processamento aponta para uma máquina.
 - Um grupo tem muitos itens.
+- Um tipo de item nomeia um termo `item-type`. Um item pode ter vários tipos quando a wiki publica mais de um valor no campo Type.
 - Uma oferta tem altar e vários requisitos.
 - O estado pessoal referencia ids do catálogo e não copia nome, preço nem regra.
 
 ## Regras de domínio
 
 - Busca compara o texto digitado com `name_en` e com `name_pt_br` confirmado, sem diferenciar maiúsculas. O idioma da tela não restringe a busca.
+- Tipo de item vem do campo Type da ficha na wiki oficial, ingerido em `item_type` e `item_type_member`. O nome do tipo segue o idioma da tela pelo `game_term` do tipo, com a mesma regra de nome exibido dos demais termos.
+- Filtro por grupo de ingrediente usa `ingredient_group` e `ingredient_group_member` já publicados no catálogo. Esse filtro não exige ingestão nova; só expõe na consulta o que receitas e grupos genéricos já carregaram.
+- Nas listas da Busca e do Inventário, o filtro de tipo aceita `all` (sem restrição), o id de um tipo publicado (só itens membros; item com dois tipos entra em cada filtro correspondente) ou `no-type` (só itens sem Type publicado). O filtro de grupo aceita `all`, o id de um grupo publicado ou `no-group` (só itens que não são membro de grupo publicado).
+- Busca, tipo, grupo e ordenação combinam na mesma lista. Com filtros ativos e lista vazia, a causa é o filtro e não apenas o nome digitado.
+- Ordenação alfabética usa o nome de exibição já resolvido no idioma da tela. Ordenação por quantidade usa o estoque gravado. Ordenação por valor de venda usa o preço basic quando o item tem qualidade, ou single quando não tem; item não vendável ou sem preço informado fica por último nesse critério. Empate cai para ordem alfabética e, se ainda empatar, para o id do item.
+- Controles de tipo, grupo e ordenação ficam na sessão do Runtime, compartilhados entre Busca e Inventário. Não entram no estado pessoal nem no arquivo de exportação. Ao reabrir o aplicativo, voltam a `all`, `all` e ordem alfabética crescente.
 - Nome exibido: em `en`, `name_en`. Em `pt-BR`, `name_pt_br` quando `pt_br_status` for `confirmed`. Se o status for `game-shows-english`, mostra o nome que o jogo exibe em pt-BR e não sinaliza falta de confirmação. Se o status for `unconfirmed`, mostra `name_en` e sinaliza que o pt-BR não foi confirmado.
 - `name_pt_br` só entra como confirmado quando a fonte for o texto do jogo.
 - Preço calculado: Bronze `basic * 1.15`, Silver `basic * 1.30`, Gold `basic * 1.50`, Osmium `basic * 2`. Arredonda para o inteiro mais próximo. Metade arredonda para cima. Preço próprio da fonte vence o multiplicador.
@@ -284,6 +303,8 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 
 ### Catálogo
 - Fatos de preço, receita, museu, templo e plantio: wiki registrada na ingestão, com divergência anotada.
+- Tipo de item (campo Type da ficha): wiki oficial registrada na ingestão, com conferência na Fandom quando aplicável.
+- Grupo de ingrediente para filtro: catálogo já publicado com receitas e membros de grupo; o filtro só consulta esse vínculo.
 - Ícone de item, receita, grupo de ingrediente e utensílio: arquivo do jogo baixado na ingestão, com a URL da wiki registrada.
 - Nome em pt-BR: texto do jogo. Wiki, guia e tradução literal não confirmam esse nome.
 

@@ -42,7 +42,7 @@ Types → Config → Repository → Service → Runtime → UI
 - Não calcula preço, não classifica receita, não escolhe nome de exibição e não busca a wiki.
 
 ### Service
-- Responsabilidade: busca, ficha, preço, museu, templo, preferência, inventário, classificação de receita, calendário, resolução de nome, resolução de ícone e validação de importação.
+- Responsabilidade: busca, ficha, preço, museu, templo, preferência, inventário, filtro e ordenação das listas de item, opções publicadas de tipo e de grupo de ingrediente, classificação de receita, calendário, resolução de nome, resolução de ícone e validação de importação.
 - Pode importar: Types, Config, Repository.
 - Não pode importar: Runtime, UI.
 - Não traduz nome. Só devolve o texto confirmado ou o fallback explícito.
@@ -111,9 +111,9 @@ Saída: idioma gravado.
 A troca não altera ids, marcações nem quantidades.
 
 ### `searchItems`
-Entrada: `{ query: string, language?: AppLanguage }`
+Entrada: `{ query: string, language?: AppLanguage, listControls?: ItemListControls }`. `listControls` traz `typeFilter` (`all`, id de tipo publicado ou `no-type`), `groupFilter` (`all`, id de grupo publicado ou `no-group`) e `sort` (`name-asc`, `name-desc`, `quantity-asc`, `quantity-desc`, `sell-value-asc`, `sell-value-desc`). Omitido, usa os controles atuais da sessão.
 Saída: `{ status: 'idle' | 'no-result' | 'results', hits: ItemSearchHit[] }`. Cada hit traz id, nome de exibição, aviso de pt-BR não confirmado, referência do ícone, quantidade em estoque, preferência e marca de museu quando couber.
-Sem sessão iniciada, `status` é `idle` e `hits` fica vazio. Sem texto na query, devolve todos os itens do catálogo com `status` `results`. Com texto, devolve só os itens cujo nome em inglês ou pt-BR confirmado contém o trecho, sem diferenciar maiúsculas, a partir da primeira letra. Nenhum hit: `status` `no-result` e `hits` vazio.
+Sem sessão iniciada, `status` é `idle` e `hits` fica vazio. Sem texto na query, considera todos os itens do catálogo antes de filtro e ordenação. Com texto, restringe aos itens cujo nome em inglês ou pt-BR confirmado contém o trecho, sem diferenciar maiúsculas, a partir da primeira letra. Tipo e grupo filtram a lista resultante. A ordenação segue o critério pedido e usa nome de exibição, quantidade em estoque ou valor de venda conforme o caso. Nenhum hit após busca e filtros: `status` `no-result` e `hits` vazio.
 
 ### `getItem`
 Entrada: `{ itemId: string }`
@@ -139,8 +139,13 @@ Entrada: `{ machineId: string, owned: boolean }`
 Entrada: `{ masteryId: string, level: number | null }`
 Erro: nível que não seja inteiro de 0 a 10, salvo `null` para não informado.
 
+### `getItemListControls`, `setItemListControls` e `listItemTypeFilterOptions` / `listIngredientGroupFilterOptions`
+Entrada de `setItemListControls`: `{ typeFilter?, groupFilter?, sort? }` com os mesmos valores de `searchItems`.
+Saída: `ItemListControls` completo após a alteração. Busca e Inventário compartilham o mesmo estado na sessão do Runtime. `getItemListControls` devolve a cópia atual. `startApp` repõe `all`, `all` e `name-asc`. O estado pessoal, a exportação e a importação não gravam esses controles.
+`listItemTypeFilterOptions` e `listIngredientGroupFilterOptions` recebem `language` e devolvem as opções publicadas no catálogo (`id` e nome de exibição), em ordem alfabética no idioma pedido. Sem catálogo carregado na sessão, devolvem lista vazia e não inventam opção.
+
 ### `listInventory`, `listUtensils`, `listMachines` e `listMasteries`
-Entrada do inventário: `{ query?: string }`. Sem texto, devolve só os itens com quantidade maior que zero. Com texto, filtra essa lista pelos itens cujo nome em inglês ou pt-BR confirmado contém o trecho, sem diferenciar maiúsculas, a partir da primeira letra.
+Entrada do inventário: `{ query?: string, listControls?: ItemListControls }`. Sem texto, devolve só os itens com quantidade maior que zero. Com texto, filtra essa lista pelos itens cujo nome em inglês ou pt-BR confirmado contém o trecho, sem diferenciar maiúsculas, a partir da primeira letra. Tipo, grupo e ordenação seguem o mesmo contrato de `searchItems`, inclusive os controles compartilhados da sessão quando `listControls` não é passado.
 Saída do inventário: cada item listado com quantidade gravada, nome de exibição e referência do ícone.
 Saída dos utensílios: cada utensílio do catálogo, se está marcado e a referência do ícone. Utensílio, máquina e Domínio não entram no filtro de nome do inventário.
 Saída das máquinas: cada máquina do catálogo, se está marcada e a referência do ícone.
@@ -185,9 +190,9 @@ sequenceDiagram
   participant S as Service
   participant R as Repository
 
-  U->>UI: Digita o nome em pt-BR ou em ingles
-  UI->>RT: searchItems
-  RT->>S: Buscar nos dois nomes
+  U->>UI: Digita o nome, tipo, grupo ou ordenacao
+  UI->>RT: setItemListControls e searchItems
+  RT->>S: Filtrar por nome, tipo e grupo; ordenar
   S->>R: Ler catalogo em memoria
   S-->>UI: Resultados com nome do idioma atual e referencia do icone
   U->>UI: Abre um resultado
@@ -359,7 +364,7 @@ RF/RNF atendido: RF-03, RF-07, RF-08, RF-09, RF-12, RF-13, RNF-06, RNF-09.
 | Wiki divergente em preço, utensílio ou oferta | Alto | Fonte por campo e validação de um conjunto pequeno antes de ampliar o catálogo |
 | UI passar a calcular preço, receita ou calendário | Médio | Camadas com lint e testes de Service |
 | `localStorage` limpo ou quota estourada | Médio | Exportação e importação; erro explícito; catálogo fora do estado pessoal |
-| Catálogo grande deixar a busca lenta | Médio | Índice em memória com os dois nomes, montado na carga; inventário com busca pelo nome |
+| Catálogo grande deixar a busca lenta | Médio | Índice em memória com os dois nomes, montado na carga; inventário com busca pelo nome; índices de tipo e de grupo de ingrediente montados na carga para filtro |
 | Importação aceitar arquivo de outra versão e corromper marcações | Médio | `schemaVersion` obrigatória; arquivo inválido não grava |
 | Texto do jogo em pt-BR incompleto | Alto | `unconfirmed` ou `game-shows-english`; o app não completa a tradução |
 | Ícone ausente, trocado ou buscado pela UI | Alto | Arquivo e fonte gravados na ingestão; consulta devolve a referência ou `missing`; a UI não monta o caminho |
@@ -394,14 +399,14 @@ Feedback:
 
 | RF | Componentes |
 |---|---|
-| RF-01 | Service de busca, catálogo de termos, ícone do item, UI de busca |
+| RF-01 | Service de busca, filtro e ordenação de itens, catálogo de termos e tipos, ícone do item, UI de busca |
 | RF-02 | Service de preço, `item_price`, ficha |
 | RF-03 | Service de usos, receitas, grupos, uso artesanal e ícones desses nomes |
 | RF-04 | Service de museu, `museum_mark` |
 | RF-05 | Service de templo, `offering_mark` |
 | RF-06 | Service de preferência, `item_preference` |
 | RF-07 | Service de receita, ícone da receita, dos ingredientes e do utensílio, UI de receita |
-| RF-08 | Service de inventário e utensílio, ícone do item e do utensílio |
+| RF-08 | Service de inventário, filtro e ordenação de itens em estoque, utensílio, ícone do item e do utensílio |
 | RF-09 | Service de classificação de receita, ícone da receita |
 | RF-10 | Service de calendário, `player_state` |
 | RF-11 | Service de plantio, `planting_fact`, ícone da cultura |
@@ -414,6 +419,8 @@ Feedback:
 A etapa de interface define telas. A revisão desta arquitetura já inclui a referência do ícone nas consultas. A interface foi aprovada. Os contratos atuais cobrem:
 - busca de item e de receita, com referência do ícone
 - ficha do item, com referência do ícone do item e dos usos mostrados
+- busca e inventário com filtro por tipo (campo Type), por grupo de ingrediente já publicado e com ordenação
+- controles compartilhados de lista, opções de filtro publicadas no catálogo e referência do ícone
 - inventário e utensílios, com referência do ícone
 - listas de receita, com referência do ícone
 - data e calendário, com referência do ícone da cultura
