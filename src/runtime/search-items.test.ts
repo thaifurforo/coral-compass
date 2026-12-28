@@ -62,6 +62,16 @@ test('o semente encontra Turnip pelo nome em pt-BR confirmado', async () => {
   expect(result.hits.find((hit) => hit.id === 'turnip')?.displayName.text).toBe('Nabo')
 })
 
+test('o semente encontra Abóbora pelo nome pt-BR sem acento', async () => {
+  await startSeed()
+
+  const result = searchItems({ query: 'abobora', language: 'pt-BR' })
+
+  expect(result.status).toBe('results')
+  expect(result.hits.map((hit) => hit.id)).toContain('pumpkin')
+  expect(result.hits.find((hit) => hit.id === 'pumpkin')?.displayName.text).toBe('Abóbora')
+})
+
 test('o catálogo ampliado encontra Banana pelo nome do jogo', async () => {
   await startSeed()
 
