@@ -1,5 +1,13 @@
 import { useMemo, useState } from 'react'
 import {
+  getItemListControls,
+  setItemListControls,
+} from '../runtime/item-list-controls.ts'
+import {
+  listIngredientGroupFilterOptions,
+  listItemTypeFilterOptions,
+} from '../runtime/item-list-options.ts'
+import {
   listInventory,
   listMachines,
   listMasteries,
@@ -9,7 +17,9 @@ import {
   setUtensilOwned,
 } from '../runtime/inventory.ts'
 import type { StartedApp } from '../runtime/start-app.ts'
+import type { ItemListControls } from '../types/catalog.ts'
 import { copy } from './copy.ts'
+import { ItemListControlsPanel } from './ItemListControlsPanel.tsx'
 import type { UiLanguage } from './date-summary.ts'
 import { ItemSheetScreen } from './item-sheet.tsx'
 import { QuantityField } from './QuantityField.tsx'
@@ -52,10 +62,21 @@ function GameIcon({
 export function InventoryScreen({ started, language, onStartedChange }: InventoryScreenProps) {
   const text = copy[language]
   const [query, setQuery] = useState('')
+  const [listControls, setListControlsState] = useState<ItemListControls>(() => getItemListControls())
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
   const [openRecipeId, setOpenRecipeId] = useState<string | null>(null)
   const [recipeItemId, setRecipeItemId] = useState<string | null>(null)
-  const items = useMemo(() => listInventory(started, language, query), [started, language, query])
+  const typeOptions = useMemo(() => listItemTypeFilterOptions(language), [language])
+  const groupOptions = useMemo(() => listIngredientGroupFilterOptions(language), [language])
+
+  function updateListControls(partial: Partial<ItemListControls>) {
+    setListControlsState(setItemListControls(partial))
+  }
+
+  const items = useMemo(
+    () => listInventory(started, language, query, listControls),
+    [started, language, query, listControls],
+  )
   const utensils = useMemo(() => listUtensils(started, language), [started, language])
   const machines = useMemo(() => listMachines(started, language), [started, language])
   const masteries = useMemo(() => listMasteries(started, language), [started, language])
@@ -202,6 +223,14 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
           onChange={(event) => setQuery(event.target.value)}
         />
       </div>
+      <ItemListControlsPanel
+        language={language}
+        idPrefix="inventory"
+        controls={listControls}
+        typeOptions={typeOptions}
+        groupOptions={groupOptions}
+        onControlsChange={updateListControls}
+      />
       {query.trim().length > 0 && items.length === 0 ? (
         <p className="body-text">{text.inventorySearchNoResult}</p>
       ) : null}

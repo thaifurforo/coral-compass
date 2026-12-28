@@ -1,7 +1,17 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import {
+  getItemListControls,
+  setItemListControls,
+} from '../runtime/item-list-controls.ts'
+import {
+  listIngredientGroupFilterOptions,
+  listItemTypeFilterOptions,
+} from '../runtime/item-list-options.ts'
 import { searchItems, type ItemSearchHit } from '../runtime/search-items.ts'
 import type { StartedApp } from '../runtime/start-app.ts'
+import type { ItemListControls } from '../types/catalog.ts'
 import { copy } from './copy.ts'
+import { ItemListControlsPanel } from './ItemListControlsPanel.tsx'
 import type { UiLanguage } from './date-summary.ts'
 import { ItemSheetScreen } from './item-sheet.tsx'
 import { QuantityField } from './QuantityField.tsx'
@@ -116,10 +126,18 @@ export function SearchScreen({
 }) {
   const text = copy[language]
   const [query, setQuery] = useState('')
+  const [listControls, setListControlsState] = useState<ItemListControls>(() => getItemListControls())
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
   const [openRecipeId, setOpenRecipeId] = useState<string | null>(null)
   const [recipeItemId, setRecipeItemId] = useState<string | null>(null)
-  const result = searchItems({ query, language })
+  const typeOptions = useMemo(() => listItemTypeFilterOptions(language), [language])
+  const groupOptions = useMemo(() => listIngredientGroupFilterOptions(language), [language])
+
+  function updateListControls(partial: Partial<ItemListControls>) {
+    setListControlsState(setItemListControls(partial))
+  }
+
+  const result = searchItems({ query, language, listControls })
 
   if (recipeItemId && openRecipeId) {
     return (
@@ -185,6 +203,14 @@ export function SearchScreen({
           onChange={(event) => setQuery(event.target.value)}
         />
       </div>
+      <ItemListControlsPanel
+        language={language}
+        idPrefix="search"
+        controls={listControls}
+        typeOptions={typeOptions}
+        groupOptions={groupOptions}
+        onControlsChange={updateListControls}
+      />
       {result.status === 'idle' ? (
         <p className="body-text">{text.catalogLoading}</p>
       ) : result.status === 'no-result' ? (
