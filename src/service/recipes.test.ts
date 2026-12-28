@@ -11,6 +11,7 @@ import type {
   GameTerm,
 } from '../types/catalog.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
+import { withDefaultGiftFields } from './gift-scope.ts'
 import { getRecipe, listRecipeReadiness, searchRecipes } from './recipes.ts'
 
 function term(
@@ -348,7 +349,7 @@ const catalog: CatalogDocument = {
 }
 
 function emptyState(overrides: Partial<PlayerState> = {}): PlayerState {
-  return {
+  return withDefaultGiftFields({
     schemaVersion: 1,
     language: 'pt-BR',
     day: null,
@@ -365,7 +366,7 @@ function emptyState(overrides: Partial<PlayerState> = {}): PlayerState {
     offeringMarks: {},
     preferences: {},
     ...overrides,
-  }
+  })
 }
 
 function namesOf(entries: { displayName: { text: string } }[]): string[] {

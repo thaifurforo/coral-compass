@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
+import { withDefaultGiftFields } from './gift-scope.ts'
 import type { CatalogDocument } from '../types/catalog.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import {
@@ -138,7 +139,7 @@ const catalog: CatalogDocument = {
 }
 
 function emptyState(overrides: Partial<PlayerState> = {}): PlayerState {
-  return {
+  return withDefaultGiftFields({
     schemaVersion: PERSONAL_SCHEMA_VERSION,
     language: 'pt-BR',
     day: null,
@@ -155,7 +156,7 @@ function emptyState(overrides: Partial<PlayerState> = {}): PlayerState {
     offeringMarks: {},
     preferences: {},
     ...overrides,
-  }
+  })
 }
 
 test('inventário sem estoque devolve lista vazia na busca por nome', () => {

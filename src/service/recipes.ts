@@ -11,6 +11,7 @@ import type {
   ResolvedGameIcon,
 } from '../types/catalog.ts'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
+import { defaultGiftPersonalFields } from './gift-consult.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
@@ -239,6 +240,7 @@ function emptyStock(): PlayerState {
     museumMarks: {},
     offeringMarks: {},
     preferences: {},
+    ...defaultGiftPersonalFields(),
   }
 }
 

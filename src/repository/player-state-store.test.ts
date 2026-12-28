@@ -20,6 +20,8 @@ const savedState: PlayerState = {
   museumMarks: { turnip: true },
   offeringMarks: { 'spring-offering': true },
   preferences: { turnip: 'keep' },
+  giftScope: 'wiki',
+  knownGiftFacts: [],
 }
 
 test('grava o estado, recria o repositório e lê o mesmo documento', () => {

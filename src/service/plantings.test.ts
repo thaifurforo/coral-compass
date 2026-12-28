@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import type { CatalogDocument } from '../types/catalog.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
+import { withDefaultGiftFields } from './gift-scope.ts'
 import { listPlantings } from './plantings.ts'
 
 const catalog: CatalogDocument = {
@@ -142,7 +143,7 @@ const catalog: CatalogDocument = {
 }
 
 function state(overrides: Partial<PlayerState> = {}): PlayerState {
-  return {
+  return withDefaultGiftFields({
     schemaVersion: 1,
     language: 'pt-BR',
     day: 20,
@@ -159,7 +160,7 @@ function state(overrides: Partial<PlayerState> = {}): PlayerState {
     offeringMarks: {},
     preferences: {},
     ...overrides,
-  }
+  })
 }
 
 test('sem data válida, o calendário pede a data e não lista plantio', () => {

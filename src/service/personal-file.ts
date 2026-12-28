@@ -25,6 +25,8 @@ function exportDocument(state: PlayerState): PlayerState {
     museumMarks: { ...state.museumMarks },
     offeringMarks: { ...state.offeringMarks },
     preferences: { ...state.preferences },
+    giftScope: state.giftScope,
+    knownGiftFacts: [...state.knownGiftFacts],
   }
 }
 

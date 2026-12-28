@@ -150,6 +150,41 @@ export type ItemTypeMember = {
 
 export type GiftPreferenceGrade = 'love' | 'like' | 'dislike' | 'hate'
 
+export const GIFT_PREFERENCE_GRADES: GiftPreferenceGrade[] = ['love', 'like', 'dislike', 'hate']
+
+export type GiftStockAppearance = 'in-stock' | 'out-of-stock'
+
+export type ItemGiftPreference = {
+  npcId: string
+  npcName: DisplayName
+  grade: GiftPreferenceGrade
+  gradeName: DisplayName
+}
+
+export type GiftSaveReadingNotice = {
+  message: string
+  language: AppLanguage
+}
+
+export type NpcGiftListItem = {
+  itemId: string
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+  quantity: number
+  stockAppearance: GiftStockAppearance
+}
+
+export type NpcGiftGroup = {
+  grade: GiftPreferenceGrade
+  gradeName: DisplayName
+  items: NpcGiftListItem[]
+}
+
+export type NpcListEntry = {
+  id: string
+  displayName: DisplayName
+}
+
 export type CatalogNpc = {
   id: string
   termId: string
@@ -286,7 +321,20 @@ export type ItemSheet = {
   offerings: ItemOffering[]
   preference: ItemPreference | null
   quantity: number
+  giftPreferences: ItemGiftPreference[]
+  giftSaveReadingNotice: GiftSaveReadingNotice | null
 }
+
+export type NpcGiftsSheet = {
+  npcId: string
+  npcName: DisplayName
+  groups: NpcGiftGroup[]
+  giftSaveReadingNotice: GiftSaveReadingNotice | null
+}
+
+export type GetNpcGiftsResult =
+  | { ok: true; gifts: NpcGiftsSheet }
+  | { ok: false; error: ItemLookupError }
 
 export type RecipeIngredientView = {
   position: number

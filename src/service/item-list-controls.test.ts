@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { defaultGiftPersonalFields } from './gift-consult.ts'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
 import type {
   CatalogDocument,
@@ -229,6 +230,7 @@ function personalState(inventory: Record<string, number> = {}): PlayerState {
     museumMarks: {},
     offeringMarks: {},
     preferences: {},
+    ...defaultGiftPersonalFields(),
   }
 }
 
