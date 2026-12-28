@@ -46,7 +46,7 @@ Resumo. O detalhe está em [design-system.md](./design-system.md).
 | Espaçamento base | 8px | Ritmo interno |
 | Raio | 12px em controle, 16px em bloco | Botão, campo, painel |
 
-Componentes base: Button, Input, Select, Heading, Surface, aba, aviso e ícone do jogo.
+Componentes base: Button, MarkStateButton, Input, Select, Heading, Surface, aba, aviso e ícone do jogo.
 
 ## 3. Casco e navegação
 
@@ -128,7 +128,13 @@ Mockup: [assets/interface/mockup-ficha.png](./assets/interface/mockup-ficha.png)
 
 Hierarquia: voltar à origem, ícone do jogo, nome, avisos, estoque, preço, usos, museu, templo, presentes de NPC e preferência de vender ou manter.
 
-A ficha mostra preço por qualidade quando o item tem qualidade, preço único quando não tem, e a condição de item que não pode ser vendido. O bloco de inventário mostra a quantidade atual e o campo para alterá-la, inclusive para zero. Uso de receita mostra ícone e nome da receita, do grupo e do utensílio, e abre a receita. Museu e templo têm marcação independente. O bloco **Presentes de NPC** lista cada NPC publicado para aquele item e o grau (ama, gosta, não gosta ou odeia), conforme o escopo em Configurações. Grau neutro ou não publicado não aparece. Com escopo “Só presentes conhecidos do save” nesta release, o bloco mostra o aviso aprovado de que a leitura de save ainda não está nesta versão e não inventa conhecimento. Preferência: vender, manter ou sem preferência. O voltar devolve Busca, Presentes ou Inventário, conforme a origem.
+A ficha mostra preço por qualidade quando o item tem qualidade, preço único quando não tem, e a condição de item que não pode ser vendido. O bloco de inventário mostra a quantidade atual e o campo para alterá-la, inclusive para zero. Uso de receita mostra ícone e nome da receita, do grupo e do utensílio, e abre a receita. Museu e templo têm marcação independente: marcar doação no museu não conclui oferta de templo, e marcar oferta não altera a doação no museu.
+
+No bloco **Museu**, quando o item é doável, um **botão de marcação** (`MarkStateButton`) alterna o estado. Pendente: ícone X, fundo vermelho suave (`--mark-pending-bg`) e o texto “Marcar como doado” (em inglês, “Mark as donated”). Concluído: ícone check, fundo verde suave (`--mark-complete-bg`) e o texto “Desmarcar doação” (“Unmark donation”). Item não doável mostra só o texto informativo, sem botão.
+
+No bloco **Templo**, cada oferta publicada para o item tem a mesma variante de botão. Pendente: X, vermelho suave e “Marcar oferta” (“Mark offering”). Concluído: check, verde suave e “Desmarcar oferta” (“Unmark offering”). Ícone e rótulo aparecem juntos no botão. As cores são claras e semitransparentes, sem verde ou vermelho saturado de alerta; texto e ícone usam a cor principal (`--ink`) e mantêm contraste legível (pelo menos 4,5:1) sobre o fundo suave. Os tokens e o componente estão em [design-system.md](./design-system.md).
+
+O bloco **Presentes de NPC** lista cada NPC publicado para aquele item e o grau (ama, gosta, não gosta ou odeia), conforme o escopo em Configurações. Grau neutro ou não publicado não aparece. Com escopo “Só presentes conhecidos do save” nesta release, o bloco mostra o aviso aprovado de que a leitura de save ainda não está nesta versão e não inventa conhecimento. Preferência: vender, manter ou sem preferência. O voltar devolve Busca, Presentes ou Inventário, conforme a origem.
 
 O mockup usa Turnip e Fish soup como exemplo do protótipo. A ficha real cobre o catálogo do MVP. Dado que a fonte não informa aparece como “não informado na fonte”.
 
