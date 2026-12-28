@@ -1,14 +1,13 @@
 import type {
   AppLanguage,
   CatalogDocument,
-  GameTerm,
   ItemListControls,
   ItemPreference,
   ItemSearchHit,
   ItemSearchResult,
 } from '../types/catalog.ts'
 import type { PlayerState } from '../types/player-state.ts'
-import { resolveDisplayName, resolvedPtBrName } from './display-name.ts'
+import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 import {
   applyDisplayNameCollisions,
@@ -18,19 +17,7 @@ import {
   resolveListControls,
   sortItemListRows,
 } from './item-list.ts'
-
-function normalize(value: string): string {
-  return value.trim().toLocaleLowerCase()
-}
-
-function matchesQuery(term: GameTerm, query: string): boolean {
-  if (normalize(term.nameEn).includes(query)) {
-    return true
-  }
-
-  const ptBrName = resolvedPtBrName(term)
-  return ptBrName !== null && normalize(ptBrName).includes(query)
-}
+import { normalizeSearchText, termMatchesSearch } from './search-text.ts'
 
 function preferenceOf(personalState: PlayerState, itemId: string): ItemPreference | null {
   const preference = personalState.preferences[itemId]
@@ -44,7 +31,7 @@ export function searchItems(input: {
   personalState: PlayerState
   listControls?: ItemListControls
 }): ItemSearchResult {
-  const query = normalize(input.query)
+  const query = normalizeSearchText(input.query)
   const controls = resolveListControls(input.listControls)
   const indexes = buildItemListIndexes(input.catalog)
 
@@ -57,7 +44,7 @@ export function searchItems(input: {
     if (!term) {
       continue
     }
-    if (query.length > 0 && !matchesQuery(term, query)) {
+    if (query.length > 0 && !termMatchesSearch(term, query)) {
       continue
     }
     if (!matchesItemTypeFilter(item.id, controls.typeFilter, indexes)) {
