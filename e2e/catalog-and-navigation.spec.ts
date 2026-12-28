@@ -6,10 +6,13 @@ test.describe('primeira abertura e navegação', () => {
     await resetPlayerState(page)
   })
 
-  test('carrega o catálogo e troca entre as quatro abas', async ({ page }) => {
+  test('carrega o catálogo e troca entre as cinco abas', async ({ page }) => {
     await openApp(page)
 
     await expect(page.getByText('A data ainda não foi informada.')).toBeVisible()
+
+    await gotoTab(page, 'presentes')
+    await expect(page.getByRole('heading', { name: 'Presentes', level: 1 })).toBeVisible()
 
     await gotoTab(page, 'receitas')
     await expect(page.getByRole('heading', { name: 'Receitas', level: 1 })).toBeVisible()

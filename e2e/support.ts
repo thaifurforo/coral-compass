@@ -5,6 +5,7 @@ export const PLAYER_STATE_STORAGE_KEY = 'coral-compass.player-state'
 
 const TAB_LABELS_PT = {
   busca: 'Busca',
+  presentes: 'Presentes',
   receitas: 'Receitas',
   inventario: 'Inventário',
   calendario: 'Calendário',
@@ -12,6 +13,7 @@ const TAB_LABELS_PT = {
 
 const TAB_LABELS_EN = {
   busca: 'Search',
+  presentes: 'Gifts',
   receitas: 'Recipes',
   inventario: 'Inventory',
   calendario: 'Calendar',
@@ -103,4 +105,16 @@ export async function leavePersonalState(page: Page) {
   await expect(page.getByRole('heading', { name: 'Estado pessoal', level: 1 })).toBeHidden({
     timeout: 15_000,
   })
+}
+
+export async function openSettings(page: Page, language: E2eUiLanguage = 'pt-BR') {
+  const label = language === 'en' ? 'Settings' : 'Configurações'
+  await page.getByRole('button', { name: label }).click()
+  await expect(page.getByRole('heading', { name: label, level: 1 })).toBeVisible()
+}
+
+export async function leaveSettings(page: Page, language: E2eUiLanguage = 'pt-BR') {
+  const back = language === 'en' ? 'Back' : 'Voltar'
+  await page.getByRole('main').getByRole('button', { name: back }).click()
+  await expect(page.getByRole('heading', { name: language === 'en' ? 'Settings' : 'Configurações', level: 1 })).toBeHidden()
 }
