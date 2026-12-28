@@ -23,7 +23,7 @@ export default defineConfig({
     },
     {
       name: 'mobile-chrome',
-      testMatch: /mobile\.spec\.ts|gifts-settings\.spec\.ts/,
+      testMatch: /mobile\.spec\.ts|gifts-settings\.spec\.ts|museum-offering-marks\.spec\.ts/,
       use: { ...devices['Pixel 7'] },
     },
   ],
