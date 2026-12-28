@@ -17,60 +17,147 @@ jobs:
   quality:
     name: Sensores do pull request
     runs-on: ubuntu-latest
+    env:
+      PR_BASE: ${{ github.event.pull_request.base.sha }}
+      PR_HEAD: ${{ github.event.pull_request.head.sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }}
+
+      - name: Classificar o diff completo com a política da base
+        id: impact
+        if: github.event_name == 'pull_request'
+        run: |
+          test "$(git show -s --format='%H %P' HEAD)" = "$GITHUB_SHA $PR_BASE $PR_HEAD"
+          git show "${PR_BASE}:scripts/ci-impact.mjs" > "$RUNNER_TEMP/ci-impact.mjs"
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs'
+          const policy = await import(process.env.RUNNER_TEMP + '/ci-impact.mjs')
+          const { PR_BASE, PR_HEAD, GITHUB_OUTPUT } = process.env
+          // A primeira execução ainda encontra a versão anterior da política na base.
+          const plan = policy.classifyPullRequest
+            ? policy.classifyPullRequest(PR_BASE, PR_HEAD)
+            : { ...policy.classifyImpact([], false), reasons: ['Ativação da política exige cobertura integral.'] }
+          appendFileSync(GITHUB_OUTPUT, 'plan=' + JSON.stringify(plan) + '\n')
+          for (const step of plan.steps) appendFileSync(GITHUB_OUTPUT, step + '=true\n')
+          NODE
 
       - name: Setup Node
+        if: github.event_name != 'pull_request' || steps.impact.outputs.install == 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: npm
 
       - name: Instalar dependências
+        id: install
+        if: github.event_name != 'pull_request' || steps.impact.outputs.install == 'true'
         run: npm ci
 
       - name: Lint e camadas
+        id: lint
+        if: github.event_name != 'pull_request' || steps.impact.outputs.lint == 'true'
         run: npm run lint
 
       - name: Type-check
+        id: typecheck
+        if: github.event_name != 'pull_request' || steps.impact.outputs.typecheck == 'true'
         run: npm run typecheck
 
       - name: Testes unitários
+        id: unit
+        if: github.event_name != 'pull_request' || steps.impact.outputs.unit == 'true'
         run: npm test
 
       - name: Auditoria de dependências
+        id: audit
+        if: github.event_name != 'pull_request' || steps.impact.outputs.audit == 'true'
         run: npm audit --audit-level=high
 
       - name: Build de produção para o GitHub Pages
+        id: build
+        if: github.event_name != 'pull_request' || steps.impact.outputs.build == 'true'
         run: npm run build
         env:
           GITHUB_PAGES: 'true'
           PAGES_BASE_PATH: /coral-compass/
 
       - name: Conferir artefato publicado
+        id: dist
+        if: github.event_name != 'pull_request' || steps.impact.outputs.dist == 'true'
         run: npm run check:dist
         env:
           PAGES_BASE_PATH: /coral-compass/
 
       - name: Instalar Chromium para e2e
+        id: chromium
+        if: github.event_name != 'pull_request' || steps.impact.outputs.chromium == 'true'
         run: npx playwright install --with-deps chromium
 
       - name: Testes e2e no navegador
-        run: npm run test:e2e
+        id: e2e
+        if: github.event_name != 'pull_request' || steps.impact.outputs.e2e == 'true'
+        run: npx playwright test
         env:
           CI: 'true'
+          CI_VERIFIED_DIST: ${{ steps.dist.outcome == 'success' }}
           GITHUB_PAGES: 'true'
           PAGES_BASE_PATH: /coral-compass/
 
       - name: Guardar o build do pull request
-        if: github.event_name == 'pull_request'
+        id: artifact
+        if: github.event_name == 'pull_request' && steps.impact.outputs.artifact == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coral-compass-pages-${{ github.event.pull_request.number }}
           path: dist
           if-no-files-found: error
           include-hidden-files: true
+
+      - name: Conferir a revisão e registrar as evidências dos sensores
+        if: always() && github.event_name == 'pull_request'
+        env:
+          PLAN: ${{ steps.impact.outputs.plan }}
+          OBSERVED: ${{ toJSON(steps) }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs'
+          import { spawnSync } from 'node:child_process'
+          const { PR_BASE, PR_HEAD, GITHUB_SHA, GITHUB_STEP_SUMMARY, PLAN, OBSERVED } = process.env
+          const checked = spawnSync('git', ['show', '-s', '--format=%H %P', 'HEAD'], { encoding: 'utf8' })
+          const revision = checked.stdout?.trim() ?? ''
+          const validRevision = revision === [GITHUB_SHA, PR_BASE, PR_HEAD].join(' ')
+          const write = (line) => appendFileSync(GITHUB_STEP_SUMMARY, line + '\n')
+          write('## Sensores do pull request')
+          write('Base: ' + PR_BASE + '  \nHead: ' + PR_HEAD + '  \nSHA da execução: ' + GITHUB_SHA)
+          write('Revisão testada: ' + (revision.split(' ')[0] || 'indisponível'))
+          if (!PLAN || !validRevision) {
+            write('Evidência reprovada. A classificação ou a identidade da revisão não foi confirmada.')
+            process.exit(1)
+          }
+          const plan = JSON.parse(PLAN)
+          const policy = await import(process.env.RUNNER_TEMP + '/ci-impact.mjs')
+          const outcomes = Object.fromEntries(Object.entries(JSON.parse(OBSERVED)).map(([id, step]) => [id, step.outcome]))
+          const all = policy.classifyImpact([], false).steps
+          // A versão anterior da base exige sucesso de todos os sensores na ativação.
+          const missing = policy.evaluateEvidence
+            ? policy.evaluateEvidence(plan.steps, outcomes).missing
+            : all.filter((step) => outcomes[step] !== 'success')
+          write('Base comum: ' + (plan.mergeBase ?? 'indisponível') + '  \nClasses: ' + plan.classes.join(', '))
+          write('Motivo da seleção: ' + plan.reasons.join(' '))
+          write('\n| Sensor | Exigência | Resultado |\n| --- | --- | --- |')
+          const labels = { success: 'Sucesso', failure: 'Falha', cancelled: 'Cancelado', skipped: 'Pulado' }
+          for (const step of all) {
+            write('| ' + step + ' | ' + (plan.steps.includes(step) ? 'Obrigatório' : 'Dispensado') +
+              ' | ' + (labels[outcomes[step]] ?? 'Sem resultado') + ' |')
+          }
+          if (missing.length) {
+            write('\nEvidência reprovada. Sensores obrigatórios sem sucesso: ' + missing.join(', '))
+            process.exitCode = 1
+          }
+          NODE
 
   deploy:
     name: Publicar no GitHub Pages

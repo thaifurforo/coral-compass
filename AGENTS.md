@@ -31,7 +31,7 @@ O workflow automático de implementação está em [.catalog/workflow-automatico
 
 ## Gates de agentes
 
-Quando os commits alteram apenas documentação, os agentes não fazem novos testes, QA e E2E. Os sensores do CI continuam integrais e obrigatórios em cada pull request até a ativação de T-41. A matriz de custo e evidência está em [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md).
+Quando os commits alteram apenas documentação, os agentes não fazem novos testes, QA e E2E. Em pull requests, T-41 classifica o diff completo e executa os sensores correspondentes; documentação interna não instala dependências nem roda audit. Push para `main`, publicação, preview manual e coleta semanal continuam integrais até T-42. A matriz de custo e evidência está em [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md).
 
 Depois dos primeiros testes, QA e E2E, uma modificação pontual refaz esses gates só no que foi alterado ou no que a alteração pode impactar. Não é necessário refazer a suíte inteira nem a jornada completa. O detalhe está em [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md).
 

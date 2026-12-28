@@ -1,3 +1,6 @@
+import { execFileSync } from 'node:child_process'
+import { pathToFileURL } from 'node:url'
+
 const ALL_STEPS = [
   'install',
   'lint',
@@ -146,4 +149,50 @@ export function classifyImpact(changes, complete) {
   }
 
   return buildImpact(classes)
+}
+
+export function evaluateEvidence(required, observed) {
+  const missing = required.filter((step) => observed?.[step] !== 'success')
+  return { approved: missing.length === 0, missing }
+}
+
+function parseNameStatus(buffer) {
+  if (!buffer.length) return []
+  const fields = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buffer).split('\0')
+  if (fields.pop() !== '') throw new Error('Diff truncado.')
+
+  const changes = []
+  for (let i = 0; i < fields.length;) {
+    const status = fields[i++]
+    if (/^R\d{1,3}$/.test(status)) {
+      changes.push({ status: 'R', previousPath: fields[i++], path: fields[i++] })
+    } else {
+      changes.push({ status, path: fields[i++] })
+    }
+  }
+  return changes
+}
+
+export function classifyPullRequest(base, head) {
+  let mergeBase = null
+  const sha = /^[0-9a-f]{40}$/
+  try {
+    if (!sha.test(base) || !sha.test(head)) throw new Error('Revisão inválida.')
+    const git = (args) => execFileSync('git', args, { stdio: ['ignore', 'pipe', 'pipe'] })
+    if (git(['rev-parse', '--is-shallow-repository']).toString().trim() !== 'false') {
+      throw new Error('Histórico incompleto.')
+    }
+    const common = git(['merge-base', '--all', base, head]).toString().trim()
+    if (!sha.test(common)) throw new Error('Base comum ambígua.')
+    mergeBase = common
+    const diff = git(['diff', '--name-status', '-z', '--find-renames', '--no-ext-diff',
+      '--ignore-submodules=none', mergeBase, head, '--'])
+    return { ...classifyImpact(parseNameStatus(diff), true), mergeBase }
+  } catch {
+    return { ...classifyImpact([], false), mergeBase }
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href && process.argv[2] === 'pr') {
+  console.log(JSON.stringify(classifyPullRequest(process.argv[3], process.argv[4])))
 }

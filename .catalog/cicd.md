@@ -22,7 +22,7 @@ custo de correção:
 
 ## Ordem dos sensores
 
-Em [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), [`.github/workflows/gc.yml`](../.github/workflows/gc.yml) e na fase de sensores de [`.github/workflows/preview.yml`](../.github/workflows/preview.yml), a sequência é:
+Em [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), [`.github/workflows/gc.yml`](../.github/workflows/gc.yml) e na fase de sensores de [`.github/workflows/preview.yml`](../.github/workflows/preview.yml), os sensores aplicáveis seguem esta sequência:
 
 1. `npm run lint` — ESLint e bloqueio de import fora da ordem das camadas
 2. `npm run typecheck` — TypeScript strict
@@ -31,23 +31,23 @@ Em [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), [`.github/workflow
 5. `npm run build` — com `GITHUB_PAGES=true` e `PAGES_BASE_PATH` igual à base pública do artefato (`/coral-compass/` na produção; `/coral-compass/preview/` no checkout do pull request dentro de `preview.yml`)
 6. `npm run check:dist` — mesma base do passo anterior
 7. `npx playwright install --with-deps chromium`
-8. `npm run test:e2e` — Playwright no build servido com `vite preview`, com `CI=true`, `GITHUB_PAGES=true` e `PAGES_BASE_PATH=/coral-compass/` (sempre a base de produção, mesmo quando o build do pull request usa `/coral-compass/preview/`)
+8. E2E — em `ci.yml`, `npx playwright test` com `CI_VERIFIED_DIST=true`, servindo o `dist` já construído e verificado; nos demais fluxos, `npm run test:e2e` serve o build com `vite preview`. Ambos usam `CI=true`, `GITHUB_PAGES=true` e `PAGES_BASE_PATH=/coral-compass/` (base de produção, mesmo quando o build do pull request usa `/coral-compass/preview/`).
 
-O `webServer` do Playwright reconstrói o `dist` para o preview local com a base de produção. Nos workflows que repetem sensores, o passo 7 roda uma vez por checkout onde couber (`preview.yml` instala antes do primeiro e2e e reutiliza o Chromium no segundo). No checkout do pull request em `preview.yml`, depois do e2e o workflow gera de novo o `dist` com `/coral-compass/preview/` e roda `check:dist` nessa base antes de montar e publicar o preview.
+Em `ci.yml`, o Playwright serve o `dist` já construído e verificado, sem reconstruí-lo. O reaproveitamento vale somente para esse workflow. Nos workflows que repetem sensores, o passo 7 roda uma vez por checkout onde couber (`preview.yml` instala antes do primeiro e2e e reutiliza o Chromium no segundo). No checkout do pull request em `preview.yml`, depois do e2e o workflow gera de novo o `dist` com `/coral-compass/preview/` e roda `check:dist` nessa base antes de montar e publicar o preview.
 
 ## Sensores por pull request
 
 O workflow [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) dispara em todo `pull_request`, em push para `main` e sob demanda. Segue a [ordem dos sensores](#ordem-dos-sensores) acima, com base `/coral-compass/`.
 
-No pull request, o `dist` fica disponível como artefato após os sensores do job. O Pages de produção não é atualizado pelo pull request. O QA do workflow automático usa esse build. A publicação em `/preview/` continua manual e fora do gate automático. O detalhe está em [workflow-automatico.md](workflow-automatico.md).
+Quando a classificação inclui build/artefato, o `dist` fica disponível como artefato após os sensores do job. O Pages de produção não é atualizado pelo pull request. O QA do workflow automático usa esse build quando ele foi produzido; caso contrário, usa a evidência do gate aplicável. A publicação em `/preview/` continua manual e fora do gate automático. O detalhe está em [workflow-automatico.md](workflow-automatico.md).
 
 Os sensores do CI não abrem `coralisland.wiki`. Review, testes e QA que precisem conferir um fato nessa wiki seguem [workflow-automatico.md](workflow-automatico.md). Na máquina virtual, se o Cloudflare bloquear a leitura, essa etapa é pulada, o motivo fica registrado e o gate não reprova só por isso. O CI verde continua sendo o dos sensores e do rastreio.
 
-Os sensores do CI rodam por inteiro em cada pull request, inclusive quando o diff altera só documentação. Os gates de agentes seguem [workflow-automatico.md](workflow-automatico.md): commit que altera apenas documentação dispensa novos testes, QA e E2E pelos agentes; depois da primeira rodada, uma modificação pontual refaz esses gates só no que foi alterado ou no que a alteração pode impactar.
+Em pull requests, T-41 classifica o diff completo e roda somente os sensores exigidos pelas classes identificadas. Documentação interna (`.catalog/*.md`, `README.md` e `AGENTS.md`) não exige instalação, audit ou outros sensores de código. `catalog/README.md` mantém instalação, audit, build, `check:dist` e artefato. Arquivos `src/**/*.test.ts` reconhecidos pelo padrão do classificador rodam instalação, lint, typecheck, unit e audit; arquivos `e2e/*.spec.ts` rodam instalação, audit, build, `check:dist`, Chromium, E2E e artefato. Exclusões de testes, diffs mistos e alterações não reconhecidas ampliam a execução; ingestão, imagens e fallback desconhecido permanecem conservadores. Push para `main` continua com sensores integrais até T-42. Preview manual e GC também preservam a sequência integral. Os gates de agentes seguem [workflow-automatico.md](workflow-automatico.md).
 
 ### Custo e evidência operacional
 
-Até T-41 implementar e ativar sensores condicionais, a execução integral acima é obrigatória em cada pull request. A dispensa dos gates de agentes para documentação não reduz os passos de CI. T-42 ainda não alterou publicação pós-merge; portanto, manter o fluxo atual de deploy, smoke e release.
+T-41 está ativa para pull requests. O classificador considera o diff completo; renames combinam caminho anterior e novo, remoção de teste amplia a execução, e diff vazio/incompleto, erro ou caminho desconhecido usa cobertura integral. Push para `main` segue integral até T-42; deploy, smoke e release permanecem no fluxo atual. Preview manual e GC seguem integrais.
 
 Registrar duração observada por etapa, minutos totais do runner e custo faturado quando disponível. Tokens de agentes são medidos separadamente, sem presumir equivalência monetária. Como referência operacional, o PR #117, limitado a `.catalog/*.md`, teve no run 52226290082 cerca de 24 s para instalar Chromium e 75 s para E2E. Esses tempos documentam uma execução observada, não uma economia garantida nem custo monetário. Comparações futuras devem usar execuções normais equivalentes e incluir falhas, retries, manutenção e trabalho residual.
 
