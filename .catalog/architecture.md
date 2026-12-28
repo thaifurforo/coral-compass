@@ -146,8 +146,8 @@ Saída: `ItemListControls` completo após a alteração. Busca e Inventário com
 
 ### `listInventory`, `listUtensils`, `listMachines` e `listMasteries`
 Entrada do inventário: `{ query?: string, listControls?: ItemListControls }`. Sem texto, devolve só os itens com quantidade maior que zero. Com texto, filtra essa lista pelos itens cujo nome em inglês ou pt-BR confirmado contém o trecho, sem diferenciar maiúsculas, a partir da primeira letra. Tipo, grupo e ordenação seguem o mesmo contrato de `searchItems`, inclusive os controles compartilhados da sessão quando `listControls` não é passado.
-Saída do inventário: cada item listado com quantidade gravada, nome de exibição e referência do ícone.
-Saída dos utensílios: cada utensílio do catálogo, se está marcado e a referência do ícone. Utensílio, máquina e Domínio não entram no filtro de nome do inventário.
+Saída do inventário: cada item listado com quantidade gravada, nome de exibição e referência do ícone. Filtro de tipo, filtro de grupo e ordenação aplicam-se apenas a essa lista de itens.
+Saída dos utensílios: cada utensílio do catálogo, se está marcado e a referência do ícone. `listUtensils`, `listMachines` e `listMasteries` não recebem `query` nem `listControls`. O filtro de nome do inventário não restringe utensílio, máquina nem Domínio; as três listas laterais permanecem completas e fora da ordenação dos itens em estoque.
 Saída das máquinas: cada máquina do catálogo, se está marcada e a referência do ícone.
 Saída dos Domínios: cada Domínio do catálogo, o nível gravado ou não informado, e o nome de exibição.
 
@@ -190,9 +190,10 @@ sequenceDiagram
   participant S as Service
   participant R as Repository
 
-  U->>UI: Digita o nome, tipo, grupo ou ordenacao
-  UI->>RT: setItemListControls e searchItems
-  RT->>S: Filtrar por nome, tipo e grupo; ordenar
+  U->>UI: Digita nome ou escolhe tipo, grupo e ordenar
+  UI->>RT: setItemListControls quando tipo, grupo ou ordenar mudam
+  UI->>RT: searchItems
+  RT->>S: Filtrar por nome, tipo e grupo; ordenar resultado
   S->>R: Ler catalogo em memoria
   S-->>UI: Resultados com nome do idioma atual e referencia do icone
   U->>UI: Abre um resultado
@@ -364,7 +365,7 @@ RF/RNF atendido: RF-03, RF-07, RF-08, RF-09, RF-12, RF-13, RNF-06, RNF-09.
 | Wiki divergente em preço, utensílio ou oferta | Alto | Fonte por campo e validação de um conjunto pequeno antes de ampliar o catálogo |
 | UI passar a calcular preço, receita ou calendário | Médio | Camadas com lint e testes de Service |
 | `localStorage` limpo ou quota estourada | Médio | Exportação e importação; erro explícito; catálogo fora do estado pessoal |
-| Catálogo grande deixar a busca lenta | Médio | Índice em memória com os dois nomes, montado na carga; inventário com busca pelo nome; índices de tipo e de grupo de ingrediente montados na carga para filtro |
+| Catálogo grande deixar a busca lenta | Médio | Catálogo em memória após a carga; a cada `searchItems` ou `listInventory`, o Service monta índices de tipo e de grupo (`buildItemListIndexes`) e percorre itens com busca pelo nome quando houver `query` |
 | Importação aceitar arquivo de outra versão e corromper marcações | Médio | `schemaVersion` obrigatória; arquivo inválido não grava |
 | Texto do jogo em pt-BR incompleto | Alto | `unconfirmed` ou `game-shows-english`; o app não completa a tradução |
 | Ícone ausente, trocado ou buscado pela UI | Alto | Arquivo e fonte gravados na ingestão; consulta devolve a referência ou `missing`; a UI não monta o caminho |
