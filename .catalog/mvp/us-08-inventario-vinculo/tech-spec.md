@@ -25,10 +25,10 @@ O catálogo ampliado deixa o inventário longo demais para percorrer. A consulta
 ## Tarefas
 
 ### T-22 — Contrato da busca e do vínculo
-**Descrição:** Atualizar PRD, interface, arquitetura, breakdown, US-08 e o recorte pós-MVP. Sem código de tela.
+**Descrição:** Atualizar PRD, interface, arquitetura, breakdown e US-08. Sem código de tela.
 **Critérios de aceite relacionados:** CA-100 a CA-106
 **Where:** `.catalog/`
-**Done when:** os documentos fecham busca do inventário, quantidade nas fichas e o recorte pós-MVP.
+**Done when:** os documentos fecham busca do inventário, quantidade nas fichas e o planejamento futuro no roadmap.
 **Gate:** revisão dos documentos contra o recorte aprovado
 **Depends:** T-21
 **Reuses:** contrato atual de inventário, ficha e receita
@@ -69,4 +69,4 @@ A ficha passa a gravar inventário. A classificação de receita continua lendo 
 - User story: `./user-story.md`
 - PRD: [PRD.md](../../PRD.md)
 - Interface: [interface.md](../../interface.md)
-- Pós-MVP: [post-mvp.md](../../post-mvp.md)
+- Roadmap: [roadmap.md](../../roadmap.md)
