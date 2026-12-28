@@ -373,24 +373,24 @@ Consequências: atualizar ícone exige nova versão do catálogo. Ícone não in
 RF/RNF atendido: RF-01, RF-03, RF-07, RF-08, RF-09, RF-11, RNF-03, RNF-09.
 
 ### ADR-08
-Decisão: publicar o `dist` do Vite no GitHub Pages do repositório, em `https://thaifurforo.github.io/coral-compass/`, com base `/coral-compass/`.
+Decisão: publicar o `dist` do Vite no GitHub Pages do repositório, em `https://thaifurforo.github.io/coral-compass/`, com base `/coral-compass/`. O disparo e a necessidade de deploy em cada push seguem a política vigente em [cicd.md](cicd.md).
 Contexto: o MVP é um site estático, o repositório é público e não há servidor de aplicação.
 Alternativas: branch `gh-pages`; pasta `/docs`; Netlify, Vercel ou Cloudflare Pages; domínio próprio.
 Consequências: o build de produção precisa da base do repositório. Caminho absoluto a partir da raiz do domínio quebra catálogo, ícone e logo. O `localStorage` fica na origem `https://thaifurforo.github.io`, com chave própria do aplicativo. Desenvolvimento local continua na base `/`.
 RF/RNF atendido: RNF-01, RNF-04, RNF-08.
 
 ### ADR-09
-Decisão: o CI roda em cada pull request, com lint, type-check, testes, auditoria e build do Pages. A publicação em `main` só acontece depois desses sensores.
+Decisão: o CI roda em cada pull request, com os sensores classificados pelo diff. A publicação em `main` só acontece depois dos sensores aplicáveis e, conforme a política vigente, pode ser dispensada com evidência documentada.
 Contexto: a implementação já está em andamento, com um pull request por task. Deixar o pipeline para o fim esconde quebra de camada, tipo, catálogo ou base pública.
 Alternativas: CI só no merge; publicar o pull request em um segundo site; CI só local.
 Consequências: cada task precisa passar no mesmo pipeline. O Pages de produção não muda no pull request. Não há Dockerfile, porque o Pages entrega arquivo estático.
 RF/RNF atendido: RNF-01, RNF-03, RNF-08, RNF-09.
 
 ### ADR-10
-Decisão: o ambiente de teste fica no mesmo GitHub Pages, em `https://thaifurforo.github.io/coral-compass/preview/`. A publicação desse caminho é manual e usa o pull request escolhido. O merge em `main` atualiza a produção e preserva a pasta `preview/`.
+Decisão: o ambiente de teste fica no mesmo GitHub Pages, em `https://thaifurforo.github.io/coral-compass/preview/`. A publicação desse caminho é manual e usa o pull request escolhido. Quando ocorre deploy de produção, preserva a pasta `preview/`.
 Contexto: o Pages entrega um site por repositório. O preview oficial de pull request ainda não está disponível para o público. Publicar só o preview apagaria a produção, e publicar só a produção apagaria o preview.
 Alternativas: segundo repositório Pages; uma URL por pull request; esperar o preview oficial.
-Consequências: o build de teste usa a base `/coral-compass/preview/`. Cada deploy monta produção e preview no mesmo artefato. O último preview publicado substitui o anterior. A chave do `localStorage` de teste é `coral-compass.preview.player-state`.
+Consequências: o build de teste usa a base `/coral-compass/preview/`. Cada deploy de produção monta produção e preview no mesmo artefato. O último preview publicado substitui o anterior. A chave do `localStorage` de teste é `coral-compass.preview.player-state`.
 RF/RNF atendido: RNF-01, RNF-04, RNF-08.
 
 ### ADR-11

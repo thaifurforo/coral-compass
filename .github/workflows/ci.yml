@@ -14,38 +14,72 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  production-reference:
+    name: Identificar a produção verificada
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      sha: ${{ steps.reference.outputs.sha }}
+      evidence: ${{ steps.reference.outputs.evidence }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Consultar deploy e smoke das execuções de produção
+        id: reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci-production.mjs
+
   quality:
     name: Sensores do pull request
+    needs: production-reference
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.impact.outputs.deploy }}
     env:
       PR_BASE: ${{ github.event.pull_request.base.sha }}
       PR_HEAD: ${{ github.event.pull_request.head.sha }}
+      PUSH_BASE: ${{ github.event.before }}
+      VERIFIED_SHA: ${{ needs.production-reference.outputs.sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }}
+          fetch-depth: 0
 
-      - name: Classificar o diff completo com a política da base
+      - name: Classificar o diff completo e selecionar sensores
         id: impact
-        if: github.event_name == 'pull_request'
+        if: github.event_name != 'workflow_dispatch'
         run: |
-          test "$(git show -s --format='%H %P' HEAD)" = "$GITHUB_SHA $PR_BASE $PR_HEAD"
-          git show "${PR_BASE}:scripts/ci-impact.mjs" > "$RUNNER_TEMP/ci-impact.mjs"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            test "$(git show -s --format='%H %P' HEAD)" = "$GITHUB_SHA $PR_BASE $PR_HEAD"
+            git show "${PR_BASE}:scripts/ci-impact.mjs" > "$RUNNER_TEMP/ci-impact.mjs"
+          else
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          fi
           node --input-type=module <<'NODE'
           import { appendFileSync } from 'node:fs'
-          const policy = await import(process.env.RUNNER_TEMP + '/ci-impact.mjs')
-          const { PR_BASE, PR_HEAD, GITHUB_OUTPUT } = process.env
-          // A primeira execução ainda encontra a versão anterior da política na base.
-          const plan = policy.classifyPullRequest
-            ? policy.classifyPullRequest(PR_BASE, PR_HEAD)
-            : { ...policy.classifyImpact([], false), reasons: ['Ativação da política exige cobertura integral.'] }
+          const { PR_BASE, PR_HEAD, PUSH_BASE, VERIFIED_SHA, GITHUB_EVENT_NAME, GITHUB_SHA, GITHUB_OUTPUT } = process.env
+          let plan
+          if (GITHUB_EVENT_NAME === 'pull_request') {
+            const policy = await import(process.env.RUNNER_TEMP + '/ci-impact.mjs')
+            plan = policy.classifyPullRequest(PR_BASE, PR_HEAD)
+          } else {
+            const policy = await import('./scripts/ci-impact.mjs')
+            plan = policy.planProduction(PUSH_BASE, GITHUB_SHA, VERIFIED_SHA)
+            appendFileSync(GITHUB_OUTPUT, 'deploy=' + plan.publication.deploy + '\n')
+          }
           appendFileSync(GITHUB_OUTPUT, 'plan=' + JSON.stringify(plan) + '\n')
           for (const step of plan.steps) appendFileSync(GITHUB_OUTPUT, step + '=true\n')
           NODE
 
       - name: Setup Node
-        if: github.event_name != 'pull_request' || steps.impact.outputs.install == 'true'
+        if: github.event_name == 'workflow_dispatch' || steps.impact.outputs.install == 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
@@ -53,32 +87,32 @@ jobs:
 
       - name: Instalar dependências
         id: install
-        if: github.event_name != 'pull_request' || steps.impact.outputs.install == 'true'
+        if: github.event_name == 'workflow_dispatch' || steps.impact.outputs.install == 'true'
         run: npm ci
 
       - name: Lint e camadas
         id: lint
-        if: github.event_name != 'pull_request' || steps.impact.outputs.lint == 'true'
+        if: github.event_name == 'workflow_dispatch' || steps.impact.outputs.lint == 'true'
         run: npm run lint
 
       - name: Type-check
         id: typecheck
-        if: github.event_name != 'pull_request' || steps.impact.outputs.typecheck == 'true'
+        if: github.event_name == 'workflow_dispatch' || steps.impact.outputs.typecheck == 'true'
         run: npm run typecheck
 
       - name: Testes unitários
         id: unit
-        if: github.event_name != 'pull_request' || steps.impact.outputs.unit == 'true'
+        if: github.event_name == 'workflow_dispatch' || steps.impact.outputs.unit == 'true'
         run: npm test
 
       - name: Auditoria de dependências
         id: audit
-        if: github.event_name != 'pull_request' || steps.impact.outputs.audit == 'true'
+        if: github.event_name == 'workflow_dispatch' || steps.impact.outputs.audit == 'true'
         run: npm audit --audit-level=high
 
       - name: Build de produção para o GitHub Pages
         id: build
-        if: github.event_name != 'pull_request' || steps.impact.outputs.build == 'true'
+        if: github.event_name == 'workflow_dispatch' || steps.impact.outputs.build == 'true'
         run: npm run build
         env:
           GITHUB_PAGES: 'true'
@@ -86,19 +120,19 @@ jobs:
 
       - name: Conferir artefato publicado
         id: dist
-        if: github.event_name != 'pull_request' || steps.impact.outputs.dist == 'true'
+        if: github.event_name == 'workflow_dispatch' || steps.impact.outputs.dist == 'true'
         run: npm run check:dist
         env:
           PAGES_BASE_PATH: /coral-compass/
 
       - name: Instalar Chromium para e2e
         id: chromium
-        if: github.event_name != 'pull_request' || steps.impact.outputs.chromium == 'true'
+        if: github.event_name == 'workflow_dispatch' || steps.impact.outputs.chromium == 'true'
         run: npx playwright install --with-deps chromium
 
       - name: Testes e2e no navegador
         id: e2e
-        if: github.event_name != 'pull_request' || steps.impact.outputs.e2e == 'true'
+        if: github.event_name == 'workflow_dispatch' || steps.impact.outputs.e2e == 'true'
         run: npx playwright test
         env:
           CI: 'true'
@@ -117,35 +151,41 @@ jobs:
           include-hidden-files: true
 
       - name: Conferir a revisão e registrar as evidências dos sensores
-        if: always() && github.event_name == 'pull_request'
+        if: always() && github.event_name != 'workflow_dispatch'
         env:
           PLAN: ${{ steps.impact.outputs.plan }}
           OBSERVED: ${{ toJSON(steps) }}
+          REFERENCE_EVIDENCE: ${{ needs.production-reference.outputs.evidence }}
         run: |
           node --input-type=module <<'NODE'
           import { appendFileSync } from 'node:fs'
           import { spawnSync } from 'node:child_process'
-          const { PR_BASE, PR_HEAD, GITHUB_SHA, GITHUB_STEP_SUMMARY, PLAN, OBSERVED } = process.env
+          const { PR_BASE, PR_HEAD, PUSH_BASE, VERIFIED_SHA, REFERENCE_EVIDENCE, GITHUB_SHA, GITHUB_STEP_SUMMARY, PLAN, OBSERVED } = process.env
+          const isPr = process.env.GITHUB_EVENT_NAME === 'pull_request'
           const checked = spawnSync('git', ['show', '-s', '--format=%H %P', 'HEAD'], { encoding: 'utf8' })
           const revision = checked.stdout?.trim() ?? ''
-          const validRevision = revision === [GITHUB_SHA, PR_BASE, PR_HEAD].join(' ')
+          const validRevision = isPr ? revision === [GITHUB_SHA, PR_BASE, PR_HEAD].join(' ') : revision.split(' ')[0] === GITHUB_SHA
           const write = (line) => appendFileSync(GITHUB_STEP_SUMMARY, line + '\n')
-          write('## Sensores do pull request')
-          write('Base: ' + PR_BASE + '  \nHead: ' + PR_HEAD + '  \nSHA da execução: ' + GITHUB_SHA)
+          write(isPr ? '## Sensores do pull request' : '## Sensores e publicação do push')
+          write('Base: ' + (isPr ? PR_BASE : PUSH_BASE) + '  \nHead: ' + (isPr ? PR_HEAD : GITHUB_SHA) + '  \nSHA da execução: ' + GITHUB_SHA)
           write('Revisão testada: ' + (revision.split(' ')[0] || 'indisponível'))
           if (!PLAN || !validRevision) {
             write('Evidência reprovada. A classificação ou a identidade da revisão não foi confirmada.')
             process.exit(1)
           }
           const plan = JSON.parse(PLAN)
-          const policy = await import(process.env.RUNNER_TEMP + '/ci-impact.mjs')
+          const policy = await import(isPr ? process.env.RUNNER_TEMP + '/ci-impact.mjs' : './scripts/ci-impact.mjs')
           const outcomes = Object.fromEntries(Object.entries(JSON.parse(OBSERVED)).map(([id, step]) => [id, step.outcome]))
           const all = policy.classifyImpact([], false).steps
-          // A versão anterior da base exige sucesso de todos os sensores na ativação.
-          const missing = policy.evaluateEvidence
-            ? policy.evaluateEvidence(plan.steps, outcomes).missing
-            : all.filter((step) => outcomes[step] !== 'success')
-          write('Base comum: ' + (plan.mergeBase ?? 'indisponível') + '  \nClasses: ' + plan.classes.join(', '))
+          const { missing } = policy.evaluateEvidence(plan.steps, outcomes)
+          if (isPr) {
+            write('Base comum: ' + (plan.mergeBase ?? 'indisponível'))
+          } else {
+            write('Produção verificada: ' + (VERIFIED_SHA || 'indisponível') + '. ' + (REFERENCE_EVIDENCE || 'Consulta sem evidência.'))
+            write('Classes do push: ' + plan.push.classes.join(', ') + '  \nClasses desde a produção: ' + plan.sinceVerified.classes.join(', '))
+            write('**Deploy e smoke ' + (plan.publication.deploy ? 'exigidos' : 'dispensados') + '.** ' + plan.publication.reason)
+          }
+          write('Classes dos sensores: ' + plan.classes.join(', '))
           write('Motivo da seleção: ' + plan.reasons.join(' '))
           write('\n| Sensor | Exigência | Resultado |\n| --- | --- | --- |')
           const labels = { success: 'Sucesso', failure: 'Falha', cancelled: 'Cancelado', skipped: 'Pulado' }
@@ -161,7 +201,9 @@ jobs:
 
   deploy:
     name: Publicar no GitHub Pages
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: >-
+      !cancelled() && needs.quality.result == 'success' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || needs.quality.outputs.deploy == 'true')
     needs: quality
     runs-on: ubuntu-latest
     permissions:
@@ -239,6 +281,22 @@ jobs:
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ./pages-dist
+
+      - name: Conferir a ponta de main antes da publicação
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CURRENT_MAIN_SHA="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
+          export CURRENT_MAIN_SHA
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs'
+          import { isCurrentProductionRevision } from './scripts/ci-impact.mjs'
+          const { GITHUB_SHA, CURRENT_MAIN_SHA, GITHUB_STEP_SUMMARY } = process.env
+          if (!isCurrentProductionRevision(GITHUB_SHA, CURRENT_MAIN_SHA)) {
+            appendFileSync(GITHUB_STEP_SUMMARY, 'Publicação bloqueada. Revisão: ' + GITHUB_SHA + '. Ponta de main: ' + (CURRENT_MAIN_SHA || 'indisponível') + '.\n')
+            process.exitCode = 1
+          }
+          NODE
 
       - name: Publicar
         id: deployment
