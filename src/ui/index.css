@@ -99,6 +99,16 @@ select {
   gap: 4px;
 }
 
+.list-controls-block {
+  margin-bottom: var(--space-section);
+}
+
+.list-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-section);
+}
+
 .field label,
 .field-label {
   font-size: 14px;

@@ -37,6 +37,21 @@ test('os estados de receita acompanham o idioma da interface', () => {
   expect(copy.en.recipesNoneReady).toBe('No recipe is ready with the current inventory.')
 })
 
+test('os textos de filtro e ordenação acompanham o idioma da interface', () => {
+  expect(copy['pt-BR'].filterType).toBe('Tipo')
+  expect(copy['pt-BR'].filterIngredientGroup).toBe('Grupo de ingrediente')
+  expect(copy['pt-BR'].filterAll).toBe('Todos')
+  expect(copy['pt-BR'].filterNoType).toBe('Sem tipo')
+  expect(copy['pt-BR'].filterNoGroup).toBe('Sem grupo')
+  expect(copy['pt-BR'].sortLabel).toBe('Ordenar')
+  expect(copy['pt-BR'].sortNameAsc).toBe('A a Z')
+  expect(copy.en.filterIngredientGroup).toBe('Ingredient group')
+  expect(copy.en.filterNoGroup).toBe('No group')
+  expect(copy.en.sortSellValueDesc).toBe('Sell value, high to low')
+  expect(copy['pt-BR'].filterNoMatch).toBe('Nenhum item corresponde aos filtros atuais.')
+  expect(copy.en.filterNoMatch).toBe('No item matches the current filters.')
+})
+
 test('os textos de museu, templo e preferência acompanham o idioma da interface', () => {
   expect(copy['pt-BR'].museumCannotDonate).toBe('Este item não pode ser doado no museu.')
   expect(copy['pt-BR'].markOffering).toBe('Marcar oferta')
