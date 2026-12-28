@@ -119,4 +119,14 @@ node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs
 
 Esses testes leem o catálogo publicado e não abrem a wiki. A conferência ao vivo de um fato na ficha de `coralisland.wiki` segue a regra da VM em [.catalog/workflow-automatico.md](../.catalog/workflow-automatico.md).
 
+## Auditoria de traduções e ícones
+
+Execute `npm run audit:catalog` ou `node scripts/audit-catalog.mjs`. O comando lê o catálogo e os ícones locais, imprime os totais e grava `.ingest/audit-catalog.json` com ordem estável. A auditoria funciona sem rede e o relatório fica fora do Git.
+
+Cada lacuna identifica a entidade, o campo e o motivo. O relatório distingue tradução sem confirmação, inglês registrado para revalidação, evidência insuficiente e fonte ausente. Para ícones, distingue a ausência de imagem no catálogo de um arquivo ausente ou inválido. A verificação local dos PNGs confere a assinatura, as dimensões, a presença de dados de imagem e a integridade dos blocos. Os desbloqueios de texto livre são agrupados pelo original e trazem os IDs das receitas. Para uma receita sem ícone próprio com produto no catálogo, o relatório registra o vínculo com o produto para reaproveitar sua imagem.
+
+Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução.
+
+## Ingestão
+
 A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-crafting.mjs`, fora da interface. A ingestão das receitas do menu Criação fica em `scripts/ingest-criacao.mjs`. A ingestão das receitas de processamento fica em `scripts/ingest-processamento.mjs`. A ingestão das conchas de praia fica em `scripts/ingest-beach-shells.mjs`. A ingestão dos tipos de item fica em `scripts/fetch-item-type-scrape.mjs` e `scripts/ingest-item-types.mjs`. O scrape da wiki oficial usa o Chrome real com sessão local e `connectOverCDP`, como está em [AGENTS.md](../AGENTS.md). A ingestão seguinte lê só `.ingest/`. O scrape grava em `.ingest/item-wiki-ficha.json` o wikitext e os campos da ficha oficial — Type, preço de venda, restore, unlock, growth time, season, How to obtain e Gifting — mesmo quando o catálogo publicado ainda não usa esses campos. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `scripts/apply-game-ptbr.mjs` aplica os nomes ao catálogo publicado. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.
