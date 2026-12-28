@@ -21,7 +21,7 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 |---|---|---|---|---|
 | Scrape prévio de dados e assets | data | proposta | Chrome com sessão real na wiki | [scrape-previo.md](./data/scrape-previo.md) |
 | Refatoração do domínio e do catálogo | chore | proposta | scrape prévio, exceto o fato universal de presente | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
-| Receita como forma de obter o item, sem nome nem ícone duplicados | chore | proposta | issues 132 e 135–138 concluídas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
+| Receita como forma de obter o item, sem nome nem ícone duplicados | chore | proposta | issues 132 e 135–138 concluídas; resposta sobre as receitas genéricas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
 
 ### 2. Receitas e ficha do item
 

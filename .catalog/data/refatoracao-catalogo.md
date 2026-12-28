@@ -2,7 +2,7 @@
 
 **Classificação:** chore
 **Estado:** proposta (avaliação contra o código e o catálogo de 28/12/2026; nenhuma alteração de código)
-**IDs:** RF-REF.1 a RF-REF.22, CA-REF.1 a CA-REF.19, P-REF1 a P-REF4. Cita P-SCR2 de [`scrape-previo.md`](./scrape-previo.md). Preserva os IDs PM, RF e CA existentes.
+**IDs:** RF-REF.1 a RF-REF.22, CA-REF.1 a CA-REF.19, P-REF1 a P-REF5. Cita P-SCR2 de [`scrape-previo.md`](./scrape-previo.md). Preserva os IDs PM, RF e CA existentes.
 
 ## Objetivo e limite
 
@@ -84,7 +84,7 @@ Seis mudanças de contrato:
 3. Presentes ganham fato universal por item e grau, com exceções explícitas. **Não depende da captura nova e pode vir antes dela.**
 4. `CatalogNpc` carrega namorável e ilustração resolvidas.
 5. `PlantingFact` ganha vínculo com a semente, custo, lojas, rendimento e, se confirmado, estações de produção.
-6. Receita passa a ser forma de obter o item, sem nome nem ícone próprios. **Entrega separada, depois das issues 132 e 135–138.**
+6. Receita passa a ser forma de obter o item, sem nome nem ícone duplicados. **Entrega separada, depois das issues 132 e 135–138.**
 
 Ficam: o loader manual, a versão exata, a unicidade explícita por par, o catálogo como fonte de fato informado ou ausente, o estado pessoal, os grupos, as pipelines de tradução e ícones e a UI.
 
@@ -200,7 +200,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 **Feature:** ficha única do item, já aprovada em [`receitas-e-ficha.md`](../features/receitas-e-ficha.md). Os blocos "Como obter" e "Usos", os textos e a navegação já estão decididos lá e não mudam aqui. Esta proposta só arruma o contrato por trás deles.
 
-**Ideia:** o item é a entidade única. A receita é uma forma de obter o item, não um tipo de item, e deixa de ter nome e ícone próprios.
+**Ideia:** o item é a entidade única. A receita é uma forma de obter o item, não um tipo de item, e deixa de repetir o nome e o ícone do item.
 
 **Por que não um registro único com um campo "tipo":**
 
@@ -217,8 +217,8 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 **Contrato:**
 
-- `CatalogRecipe.termId` vira `string | null`. `null` significa que nome e ícone são os do item produzido. Só as 8 genéricas mantêm termo próprio.
-- `CatalogRecipe.outputItemId` vira `string | null`. Cada receita tem exatamente um resultado: item ou grupo. As genéricas ficam só com `outputGroupId`.
+- `CatalogRecipe.termId` vira `string | null`. `null` significa que nome e ícone são os do item produzido. Mantêm termo próprio as 8 genéricas e a receita cujo nome difere do item em inglês ou em pt-BR, hoje só `recipe-sauteed-chard`. Assim a ficha única continua mostrando o item e o nome da receita (CA-REC.12). Se o texto do jogo mostrar que os dois nomes são o mesmo, o termo da receita sai. O ícone da `recipe-sauteed-chard` também é o do item.
+- `CatalogRecipe.outputItemId` vira `string | null`. Cada receita tem exatamente um resultado: item ou grupo. As genéricas ficam só com `outputGroupId`, depois de respondidas P-REF4 e P-REF5; até lá, mantêm o item fixo de hoje.
 - `kind`, utensílio, máquina, tempo, desbloqueio, quantidade e ingredientes não mudam.
 - **Os ids das 524 receitas não mudam.** A marcação de receita desbloqueada vai gravar esses ids no estado pessoal.
 - `artisanUses` sai do catálogo. O Service deriva o uso artesanal das receitas de máquina.
@@ -228,7 +228,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 **Risco:** médio-alto. Toca ingestão, loader, `get-item`, `get-recipe`, `recipes`, Busca e fichas, e remove termos e ícones que as issues 132 e 135–138 estão alterando. Por isso, só começa depois delas. As 195 linhas das genéricas mudam de resultado: de um item fixo para o grupo. É delta declarado, não equivalência.
 
-**Prova:** golden de nome e ícone das 516 receitas igual antes e depois, exceto `recipe-sauteed-chard`, cujo nome segue o texto do jogo confirmado. Os 649 usos artesanais comuns, derivados, são iguais aos gravados. Conjunto de ids de receita idêntico. Prontidão das 516 receitas igual para os mesmos estados pessoais de teste.
+**Prova:** golden de nome e ícone das 516 receitas igual antes e depois, inclusive `recipe-sauteed-chard`. Os 649 usos artesanais comuns, derivados, são iguais aos gravados. Conjunto de ids de receita idêntico. Prontidão das 516 receitas igual para os mesmos estados pessoais de teste.
 
 ### knownGiftFacts
 
@@ -249,7 +249,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 - **Grupos, máquinas, Domínios, ofertas e templo:** sem mudança.
 - **UI e framework:** sem Tailwind, shadcn/ui, banner ou telas novas.
 - **Calendário:** não reescrever `evaluatePlanting`, `cropKind`, estufa, oceano ou a regra do dia de colheita.
-- **Ingestão:** não unificar scripts nem regerar o catálogo inteiro. Tocar só no ponto de plantio e nos campos novos, com a versão no mesmo conjunto.
+- **Ingestão:** não unificar scripts nem regerar o catálogo inteiro. Tocar só no ponto de plantio, nos campos novos e, na proposta 6, nos deltas de receita e `artisanUses` listados nela, com a versão no mesmo conjunto.
 
 ### Ordem
 
@@ -283,7 +283,7 @@ Proposta RF-REF.1 a RF-REF.22:
 - RF-REF.15: camadas mantidas (Types, Config, Repository, Service, Runtime, UI); traduções e ícones das issues 132 e 135–138 não são duplicados.
 - RF-REF.16: fato universal por item e grau, expandido pelo Service para todos os NPCs publicados, com precedência explícito > neutro > universal; neutro nunca é exibido; o catálogo não grava um par por NPC; na ficha do item o universal é resumo; na ficha do NPC, é recolhido.
 - RF-REF.17: `knownGiftFacts` continua com chave `npcId:itemId:grade` do par resolvido, sem curinga e sem mudança de schema.
-- RF-REF.18: a receita não genérica usa nome e ícone do item produzido; só as 8 genéricas têm termo próprio.
+- RF-REF.18: a receita usa nome e ícone do item produzido; têm termo próprio só as genéricas e as que têm nome diferente do item.
 - RF-REF.19: cada receita tem exatamente um resultado, item ou grupo; receita genérica não aponta para item fixo.
 - RF-REF.20: os ids das 524 receitas são preservados.
 - RF-REF.21: `artisanUses` sai do catálogo e o Service deriva o uso artesanal das receitas de máquina; `lily-flower` é conferido antes.
@@ -308,7 +308,7 @@ Proposta CA-REF.1 a CA-REF.19:
 - CA-REF.13: cada mudança de contrato tem prova no PR: relatório de migração com contagens, golden antes e depois, deltas e `validate-seed` passando. Campo inválido falha com a mensagem de catálogo inválido e não inventa item.
 - CA-REF.14: os 441 itens universais (381 gosta, 57 não gosta, 3 odeia) são publicados; os 137 sem preferência passam a aparecer; o universal resolve 30.709 pares; Artichoke mostra Jack em ama, Leah, Raj e Scott em não gosta, Macy e Pablo ocultos e 67 em gosta; Almond flour em gosta para os 73 NPCs; o universal neutro (71) não aparece. A contagem usa os NPCs publicados, não 73 fixo.
 - CA-REF.15: `knownGiftFacts` com `ben:almond-flour:like` resolve o par; chave de neutro do mesmo item não aparece; nenhuma chave curinga é aceita.
-- CA-REF.16: as 516 receitas não genéricas mostram o nome e o ícone do item; o golden só muda em `recipe-sauteed-chard`; nenhum termo ou ícone exclusivo dessas receitas sobra no catálogo.
+- CA-REF.16: 515 receitas não genéricas mostram o nome e o ícone do item, sem termo nem ícone exclusivo no catálogo; `recipe-sauteed-chard` mantém o seu nome e a ficha mostra o item e a receita; o golden de nome e ícone não muda.
 - CA-REF.17: loader e `validate-seed` recusam receita sem resultado ou com item e grupo ao mesmo tempo; a ficha de `amber` não mostra a receita `any-gem` como se produzisse só Âmbar.
 - CA-REF.18: os 649 usos artesanais comuns derivados são iguais aos gravados hoje; os 195 das genéricas mostram o grupo; o caso `lily-flower` tem decisão registrada.
 - CA-REF.19: `resin` mostra as três receitas; o conjunto de ids de receita é idêntico antes e depois; item sem receita nem plantio mostra a forma de obter como não informada.
@@ -362,3 +362,7 @@ Recomendação: não agora. 508 dos 1.097 itens ficariam como não informado. Re
 **P-REF4.** O que a Slime of Replication devolve: uma cópia do item colocado ou outro item do mesmo grupo?
 
 Recomendação: conferir na wiki durante a captura. Até lá, a receita mostra o grupo como resultado, sem prometer um item.
+
+**P-REF5.** Na aba Receitas, o que abre ao escolher uma receita genérica, como `any-gem`? A regra aprovada, "escolher uma receita abre a ficha do item produzido" (CA-REC.13), supõe um item único, e essas 8 produzem um grupo.
+
+Recomendação: abrir na própria lista os dados da receita e os itens do grupo; escolher um deles abre a ficha desse item. A ficha da receita não volta a ser tela. É uma exceção à CA-REC.13 só para as 8 genéricas e precisa de ok. Sem ok, elas continuam abrindo o item fixo de hoje.
