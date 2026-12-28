@@ -218,7 +218,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 **Contrato:**
 
 - `CatalogRecipe.termId` vira `string | null`. `null` significa que nome e ícone são os do item produzido. Mantêm termo próprio as 8 genéricas e a receita cujo nome difere do item em inglês ou em pt-BR, hoje só `recipe-sauteed-chard`. Assim a ficha única continua mostrando o item e o nome da receita (CA-REC.12). Se o texto do jogo mostrar que os dois nomes são o mesmo, o termo da receita sai. O ícone da `recipe-sauteed-chard` também é o do item.
-- `CatalogRecipe.outputItemId` vira `string | null`. Cada receita tem exatamente um resultado: item ou grupo. As genéricas ficam só com `outputGroupId`, depois de respondidas P-REF4 e P-REF5; até lá, mantêm o item fixo de hoje.
+- `CatalogRecipe.outputItemId` vira `string | null`. Cada receita tem exatamente um resultado: item ou grupo. As genéricas ficam só com `outputGroupId`, depois de respondidas P-REF4 e P-REF5; até lá, mantêm o item fixo de hoje só como destino da navegação, sem o apresentar como o resultado da receita.
 - `kind`, utensílio, máquina, tempo, desbloqueio, quantidade e ingredientes não mudam.
 - **Os ids das 524 receitas não mudam.** A marcação de receita desbloqueada vai gravar esses ids no estado pessoal.
 - `artisanUses` sai do catálogo. O Service deriva o uso artesanal das receitas de máquina.
