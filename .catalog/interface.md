@@ -87,11 +87,11 @@ flowchart TD
 
 | Tela | Objetivo | Entrada | Saída | Estados |
 |---|---|---|---|---|
-| Busca | Achar um item pelo nome e informar quantidade | Texto opcional; filtro a partir da primeira letra | Lista com ícone, nome, preferência quando houver, marca de museu quando couber e caixa de quantidade | Carregando catálogo, catálogo completo com campo vazio, sem resultado, erro de catálogo |
+| Busca | Achar um item pelo nome, filtrar por tipo e grupo, ordenar e informar quantidade | Texto opcional a partir da primeira letra; selects Tipo, Grupo de ingrediente e Ordenar | Lista com ícone, nome, preferência quando houver, marca de museu quando couber e caixa de quantidade | Carregando catálogo, catálogo completo com campo vazio, sem resultado por nome, sem resultado por filtro, erro de catálogo |
 | Ficha do item | Ver preço, usos, museu, templo, preferência e estoque | Item escolhido | Marcações pessoais, quantidade e abertura da receita | Carregando, item inexistente, dado não informado, pt-BR não confirmado, ícone ausente, quantidade inválida |
 | Receitas | Buscar receita e ver prontidão | Texto de busca e inventário atual | Listas de prontas, quase prontas e bloqueadas | Vazio de busca, sem resultado, nenhuma receita pronta, carregando |
 | Ficha da receita | Ver ingredientes, utensílio, máquina, desbloqueio, tempo, rendimento e estoque | Receita escolhida | Fatos da receita, quantidade e abertura da ficha do item | Receita inexistente, pt-BR não confirmado, ícone ausente, quantidade inválida |
-| Inventário | Ver estoque, registrar quantidade, utensílios, máquinas e Domínio | Quantidade, marcação, nível e busca | Estado pessoal gravado e abertura da ficha | Estoque vazio, lista do estoque, lista filtrada, sem resultado na busca, quantidade inválida, nível inválido |
+| Inventário | Ver estoque filtrado e ordenado, registrar quantidade, utensílios, máquinas e Domínio | Quantidade, marcação, nível, busca e os mesmos selects da Busca | Estado pessoal gravado e abertura da ficha | Estoque vazio, lista do estoque, lista filtrada por nome, tipo ou grupo, sem resultado por filtro, quantidade inválida, nível inválido |
 | Calendário | Informar data e ver plantios | Dia, estação, ano, rank e desbloqueios | Viáveis e inviáveis, com motivo | Data ausente, dia inválido, lista vazia de um dos blocos |
 | Estado pessoal | Exportar, importar e limpar | Arquivo local | Cópia baixada ou estado restaurado | Erro de importação, confirmação de limpeza |
 
@@ -101,14 +101,17 @@ flowchart TD
 
 Mockups: [assets/interface/mockup-busca.png](./assets/interface/mockup-busca.png) e [assets/interface/mockup-celular.png](./assets/interface/mockup-celular.png).
 
-Hierarquia: título “Buscar item”, texto de apoio, regra do ícone, campo “Nome do item”, resultado.
+Hierarquia: título “Buscar item”, texto de apoio, regra do ícone, campo “Nome do item”, bloco com Tipo, Grupo de ingrediente e Ordenar, resultado.
 
-Com o campo vazio, a lista mostra o catálogo completo. A partir da primeira letra, filtra pelo nome em inglês e pelo nome em pt-BR do jogo, sem diferenciar maiúsculas. Cada linha mostra o ícone do jogo, o nome no idioma atual, a preferência e a marca de museu quando couber, e uma caixa de quantidade. Selecionar a linha abre a ficha. A ficha também mostra a quantidade em estoque e permite alterá-la.
+Com o campo vazio, a lista mostra o catálogo completo antes de filtro e ordenação. A partir da primeira letra, filtra pelo nome em inglês e pelo nome em pt-BR do jogo, sem diferenciar maiúsculas. O select Tipo traz “Todos”, os tipos publicados no catálogo (campo Type da wiki) em ordem alfabética no idioma da tela e “Sem tipo” para itens sem Type publicado. O select **Grupo de ingrediente** traz “Todos”, os grupos já publicados para receitas na mesma ordem e “Sem grupo” para itens sem membro de grupo publicado; esse filtro não exige ingestão nova. O select **Ordenar** traz seis critérios fixos na interface — A a Z, Z a A, quantidade crescente e decrescente e valor de venda crescente e decrescente — sem opções vindas do catálogo e sem sentinela. Busca, tipo, grupo e ordenação combinam na mesma lista e compartilham estado com o Inventário. Trocar de aba não zera os selects; reabrir o aplicativo devolve Todos, Todos e A a Z. A exportação pessoal não grava esses controles.
+
+Cada linha mostra o ícone do jogo, o nome no idioma atual, a preferência e a marca de museu quando couber, e uma caixa de quantidade. Selecionar a linha abre a ficha. A ficha também mostra a quantidade em estoque e permite alterá-la. Em pt-BR, quando alguma opção dos selects de tipo ou de grupo ainda não tiver nome confirmado do jogo, a tela mostra o aviso de pt-BR não confirmado no bloco dos selects, como nos demais nomes do jogo. O select Ordenar não participa desse aviso.
 
 Estados:
 
 - Catálogo carregando: informa que o catálogo ainda não apareceu.
-- Sem resultado: “Nenhum item com esse nome. Tente outro trecho.”
+- Sem resultado pelo nome, com filtros em Todos: “Nenhum item com esse nome. Tente outro trecho.”
+- Lista vazia com tipo ou grupo restrito, ou combinação que zera a lista: “Nenhum item corresponde aos filtros atuais.”
 - Catálogo indisponível: a tela explica a falha e não inventa itens.
 
 ### Ficha do item
@@ -145,11 +148,11 @@ A nota do mockup sobre conferir só Turnip e Pot é limite do protótipo. A pron
 
 Mockup: [assets/interface/mockup-inventario.png](./assets/interface/mockup-inventario.png).
 
-A tela tem busca pelo nome do item. Com o campo vazio, lista só os itens com quantidade maior que zero. A partir da primeira letra, filtra essa lista pelo nome em inglês e pelo nome em pt-BR do jogo, sem diferenciar maiúsculas. Estoque vazio: “Nenhum item no inventário. Informe a quantidade na Busca.” Busca sem resultado na lista em estoque: “Nenhum item com esse nome. Tente outro trecho.” Utensílios, máquinas e Domínio ficam abaixo e não entram nesse filtro.
+A tela tem busca pelo nome do item e o mesmo bloco de selects da Busca — Tipo com Todos, tipos publicados e Sem tipo; Grupo com Todos, grupos publicados e Sem grupo; Ordenar com as seis ordens fixas —, com estado compartilhado. Com o campo vazio, lista só os itens com quantidade maior que zero; em seguida aplicam-se filtro e ordenação só a essa lista de itens. A partir da primeira letra, filtra essa lista pelo nome em inglês e pelo nome em pt-BR do jogo, sem diferenciar maiúsculas. Estoque vazio com filtros em Todos: “Nenhum item no inventário. Informe a quantidade na Busca.” Busca sem resultado na lista em estoque: “Nenhum item com esse nome. Tente outro trecho.” Lista vazia só por tipo ou grupo: “Nenhum item corresponde aos filtros atuais.” Utensílios, máquinas e Domínio aparecem abaixo, em listas próprias; não entram no filtro de nome do estoque e não seguem a ordenação escolhida para itens.
 
 Cada item listado tem ícone, nome e campo de quantidade inteira maior ou igual a zero. Ícone e nome abrem a ficha do item. A quantidade não separa qualidade. Utensílios e máquinas aparecem como botões com ícone do jogo e nome no idioma atual. Os oito Domínios aparecem com o nome do jogo e um campo de nível de 0 a 10, ou vazio quando o nível ainda não foi informado. Em pt-BR, o nome do utensílio, da máquina e do Domínio é o texto do jogo.
 
-O mockup mostra só dois itens e três utensílios de exemplo. A tela real cobre o estoque atual, os nove utensílios validados, as máquinas publicadas e os oito Domínios. Filtro por tipo e ordenação ficam para o pós-MVP, em [post-mvp.md](./post-mvp.md).
+O mockup mostra só dois itens e três utensílios de exemplo, sem os selects de filtro e ordenação. A tela real cobre o estoque atual com filtro e ordenação, os nove utensílios validados, as máquinas publicadas e os oito Domínios. Listar só itens já marcados, sem o catálogo completo na busca vazia, continua em [post-mvp.md](./post-mvp.md).
 
 ### Calendário
 
@@ -182,7 +185,8 @@ Arquivo inválido: “Arquivo inválido. O estado atual foi mantido.” O botão
 | Carregando catálogo | Abertura | A tela informa que o catálogo está carregando e não mostra lista inventada |
 | Catálogo ausente ou inválido | Abertura | A tela explica a falha |
 | Vazio inicial | Receitas | Pede o nome antes de listar |
-| Sem resultado | Busca, receitas e inventário | Diz que não há resultado e não abre outra ficha |
+| Sem resultado | Busca, receitas e inventário | Diz que não há resultado pelo nome e não abre outra ficha |
+| Sem resultado por filtro | Busca e inventário | “Nenhum item corresponde aos filtros atuais.” quando tipo ou grupo restringe a lista a vazio |
 | Dado não informado | Ficha, receita, calendário | “não informado na fonte” |
 | pt-BR não confirmado | Qualquer nome do jogo | Mostra o inglês e o aviso |
 | Ícone ausente | Qualquer ícone do jogo | Mostra o nome e avisa que o ícone não está no catálogo |
@@ -212,14 +216,14 @@ Textos de botão, estado e mensagem acompanham o idioma. Nomes do jogo não são
 
 | Impacto | Sim ou não | Detalhe |
 |---|---|---|
-| Contratos de API ou payloads | Sim | A US-07 acrescenta `setMachineOwned`, `setMasteryLevel`, `listMachines` e `listMasteries`. A US-08 fecha `listInventory` com `query` e faz `getItem` e `getRecipe` devolverem quantidade em estoque. A UI continua chamando só o Runtime |
+| Contratos de API ou payloads | Sim | A US-07 acrescenta `setMachineOwned`, `setMasteryLevel`, `listMachines` e `listMasteries`. A US-08 fecha `listInventory` com `query` e faz `getItem` e `getRecipe` devolverem quantidade em estoque. A US-10 acrescenta `listControls` em `searchItems` e `listInventory`, `getItemListControls`, `setItemListControls`, `listItemTypeFilterOptions` e `listIngredientGroupFilterOptions`. A UI continua chamando só o Runtime |
 | Rotas, deep links ou navegação | Não | As quatro abas e as fichas são navegação da UI estática. O inventário passa a abrir a ficha do item, sem API nem boundary novo |
 | Estado cliente vs servidor | Não | Continua sem servidor. Estado pessoal no navegador. Catálogo versionado com o aplicativo |
 | Auth, permissões ou fluxo multi-step | Não | Sem conta |
 | Boundaries UI, Runtime, SSR ou CSR | Não | A UI continua chamando só o Runtime |
 | Novo módulo ou pacote de UI compartilhada | Não | O design system é documentação e componentes da própria UI |
 
-O gate da US-08 altera contrato de consulta: busca no inventário e quantidade nas fichas. A UI continua sem regra de domínio. Tipografia, grade do celular, logo e paleta não mudam.
+O gate da US-08 altera contrato de consulta: busca no inventário e quantidade nas fichas. A US-10 acrescenta os selects Tipo, Grupo de ingrediente e Ordenar em Busca e Inventário, sem mudar rotas nem persistir filtro no export. A UI continua sem regra de domínio. Tipografia, grade do celular, logo e paleta não mudam.
 
 ## 10. Fora desta interface
 
@@ -227,7 +231,7 @@ O gate da US-08 altera contrato de consulta: busca no inventário e quantidade n
 - Conta, sincronização e leitura de save
 - Busca de ícone na wiki durante o uso
 - Tela fora do PRD
-- Filtro e ordenação, descritos em [post-mvp.md](./post-mvp.md)
+- Inventário que lista só itens já marcados e busca à parte para adicionar itens, em [post-mvp.md](./post-mvp.md)
 
 ## 11. Próximo passo
 
