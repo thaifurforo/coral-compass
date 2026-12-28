@@ -1,12 +1,12 @@
 # Catálogo do MVP
 
-Versão: `mvp-0.8.0`
+Versão: `mvp-0.8.1`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26. Os tipos de item foram relidos nessa wiki em 2026-12-27. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. Ícones seguem a ordem jogo local, wiki oficial e anexo manual quando ainda pendentes. As fontes são `game-icon`, `wiki` e `manual-icon`. O arquivo publicado fica em `catalog/icons/`. Item, receita ou termo sem arquivo fica com `iconStatus` `missing`. Ilustração representativa não é usada.
 
 Os ícones, os nomes e os demais conteúdos de Coral Island pertencem aos respectivos titulares. O catálogo registra a fonte de cada arquivo. Esta publicação é de um guia comunitário não oficial e não concede licença sobre a arte do jogo.
 
-O jogo instalado localmente tem prioridade para nomes e ícones. A wiki oficial rege os demais fatos e a Fandom só confere divergências. Texto localizado só é comprovado por demonstração do jogo. Os nomes em pt-BR deste catálogo foram lidos no `Game.locres` da instalação local, nas pastas `en` e `pt-BR`. O cruzamento usa o inglês do catálogo e prefere `DT_InventoryItems` para item, receita, utensílio e máquina, e `SculptureQuality` para qualidade. Capitalização diferente casa com o texto do jogo. Quando a chave automática não era única, o nome publicado foi conferido na revisão. O dump da localização não entra no repositório. Sem comprovação no jogo, usar lote manual com sugestões e campo livre ou pedir imagem, nunca ilustração representativa.
+O jogo instalado localmente tem prioridade para nomes e ícones. A wiki oficial rege os demais fatos e a Fandom só confere divergências. Texto localizado só é comprovado por demonstração do jogo. Os nomes em pt-BR deste catálogo vêm do `Game.locres` da instalação local, nas pastas `en` e `pt-BR`, ou da [conferência na tela do jogo](#conferência-na-tela-do-jogo). O cruzamento usa o inglês do catálogo, a chave e o contexto de cada tipo de termo. Texto de outro contexto não nomeia o termo. Capitalização diferente casa com o texto do jogo. Quando a chave automática não era única, o nome publicado foi conferido na revisão. A presença no arquivo de localização não prova a exibição, e campo vazio não prova que o jogo mostra o inglês. Por isso a captura só gera sugestões para revisão. O dump da localização não entra no repositório. Sem comprovação no jogo, usar lote manual com sugestões e campo livre ou pedir imagem, nunca ilustração representativa.
 
 `GameTerm.sourceId` registra a fonte original. `ptBrSourceId` opcional registra a fonte do nome em pt-BR. Registros oficiais antigos podem usar `sourceId` como fallback. `ptBrStatus` pode ser `confirmed`, `game-shows-english`, `editorial-approved`, `preserved-name` ou `unconfirmed`. Os estados oficiais exigem fonte `game-text`. `game-shows-english` exige o mesmo texto de `nameEn`. `editorial-approved` e `preserved-name` exigem, respectivamente, fontes `editorial` e `preserved-name` em `ptBrSourceId`, além de `ptBrReference` não vazia, registrando decisão e referência sem dados pessoais. Nome editorial precisa ser válido como nome do jogo. Nome preservado só vale para NPC inequívoco idêntico a `nameEn`. Títulos exigem revisão. `DisplayName.ptBrConfirmed` é verdadeiro somente para nomes oficiais. `ptBrResolved` inclui nomes oficiais, editoriais aprovados e preservados. Em pt-BR, nome não resolvido mostra o original e aviso. Em inglês sempre se mostra o original.
 
@@ -42,7 +42,7 @@ A conferência ao vivo desses fatos, quando o gate pede abrir a ficha em `corali
 
 O catálogo publicado tem 1097 itens, 14 tipos de item, 570 vínculos item–tipo pelo campo Type da ficha, 108 receitas do menu Criação e 310 receitas de processamento.
 
-Os tipos vêm do campo Type da ficha em `coralisland.wiki`. Item sem Type publicado fica sem tipo. Um item pode ter mais de um tipo quando a ficha publica mais de um valor. Os grupos de ingrediente publicados em `mvp-0.6.1` permanecem sem republicação nesta versão. Nome de tipo em pt-BR só entra confirmado quando a fonte for o texto do jogo; caso contrário, o catálogo guarda o inglês como `unconfirmed`.
+Os tipos vêm do campo Type da ficha em `coralisland.wiki`. Item sem Type publicado fica sem tipo. Um item pode ter mais de um tipo quando a ficha publica mais de um valor. Os grupos de ingrediente publicados em `mvp-0.6.1` permanecem sem republicação nesta versão. Nome de tipo em pt-BR só entra confirmado quando a fonte for o texto do jogo. Os 14 tipos foram confirmados na conferência na tela.
 
 - 886 itens já publicados em `mvp-0.3.0`
 - recursos, minérios, barras, kelps e espólios que faltavam, inclusive Bronze ore, Coal, Scrap, Trash, Hardwood, Hay, Glass e Battery
@@ -71,7 +71,7 @@ Chaves especiais do jogo: Sprinkler I e Sprinkler II usam `SprinklerI` e `Sprink
 
 ## O que ficou de fora
 
-- Nome em pt-BR sem tradução no `Game.locres`. Os grupos Any gem, Any bar, Any kelp e Any kelp essence ficam `unconfirmed`, porque o jogo não traz esse nome de grupo. Any Fossil, Any Artifact, Any Monster Essence e Any Organic casaram com o texto do jogo.
+- Nome em pt-BR de `krakatoa` e `miranjani`. Os dois ficam `unconfirmed`, porque são cadastros duplicados de King Krakatoa e Princess Miranjani. A união está na [issue #144](https://github.com/thaifurforo/coral-compass/issues/144).
 - Receita da Yogurt machine. A wiki preferida marca a máquina como removida; o item da máquina entra no catálogo.
 - Receitas da Seed maker. A Fandom marca a máquina como removida ou indisponível em 1.0.
 - Receitas que a Fandom lista e a página Crafting de `coralisland.wiki` omite, inclusive espantalhos extras, Auto harvest, Seed maker e baús de DLC.
@@ -121,14 +121,48 @@ node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs
 
 Esses testes leem o catálogo publicado e não abrem a wiki. A conferência ao vivo de um fato na ficha de `coralisland.wiki` segue a regra da VM em [.catalog/workflow-automatico.md](../.catalog/workflow-automatico.md).
 
+## Conferência na tela do jogo
+
+A conferência foi feita em 2026-12-28, na versão 1.4-1252 do jogo, com o idioma em português do Brasil. A fonte é `game-screen-1-4-1252-2026-12-28`, do tipo `game-text`. Ela fica em `ptBrSourceId`, e `sourceId` continua com a fonte original do termo.
+
+| Categoria | Nome em pt-BR (`confirmed`) | Jogo mostra o inglês (`game-shows-english`) | Total |
+|---|---:|---:|---:|
+| Item | 0 | 38 | 38 |
+| Receita | 4 | 28 | 32 |
+| Tipo de item | 14 | 0 | 14 |
+| Nível da cidade | 0 | 5 | 5 |
+| Grupo de ingrediente | 4 | 0 | 4 |
+| Grau de presente | 4 | 0 | 4 |
+| NPC com título | 4 | 0 | 4 |
+| Qualidade | 0 | 1 | 1 |
+| Total | 30 | 72 | 102 |
+
+Os grupos são Any gem (Qualquer gema), Any bar (Qualquer barra), Any kelp (Qualquer alga) e Any kelp essence (Qualquer essência de alga). As quatro receitas de Slime of replication que produzem esses grupos usam o mesmo nome, porque no jogo a receita e o que ela produz são a mesma coisa. Os NPCs com título são Chieftain (Chefe), King Krakatoa (Rei Krakatoa), Princess Miranjani (Princesa Miranjani) e Queen Nanda Devi (Rainha Nanda Devi).
+
+Outros 67 NPCs têm nome próprio sem título e mantêm a grafia original, com `preserved-name`, fonte `npc-preserved-name` e a chave ou a página de referência em `ptBrReference`. Esse estado não afirma que o nome foi conferido na tela.
+
+Com isso, o catálogo tem 1667 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name` e 2 `unconfirmed`. Os dois pendentes são `krakatoa` e `miranjani`, tratados na [issue #144](https://github.com/thaifurforo/coral-compass/issues/144).
+
+Cada termo com `ptBrSourceId` tem um só rastro `namePtBr` em `fieldTraces`, com essa mesma fonte. O rastro anterior foi substituído, porque o domínio aceita um rastro por campo.
+
 ## Auditoria de traduções e ícones
 
 Execute `npm run audit:catalog` ou `node scripts/audit-catalog.mjs`. O comando lê o catálogo e os ícones locais, imprime os totais e grava `.ingest/audit-catalog.json` com ordem estável. A auditoria funciona sem rede e o relatório fica fora do Git.
 
 Cada lacuna identifica a entidade, o campo e o motivo. O relatório distingue tradução sem confirmação, inglês registrado para revalidação, evidência insuficiente e fonte ausente. Para ícones, distingue a ausência de imagem no catálogo de um arquivo ausente ou inválido. A verificação local dos PNGs confere a assinatura, as dimensões, a presença de dados de imagem e a integridade dos blocos. Os desbloqueios de texto livre são agrupados pelo original e trazem os IDs das receitas. Para uma receita sem ícone próprio com produto no catálogo, o relatório registra o vínculo com o produto para reaproveitar sua imagem.
 
-Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução.
+Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.1`, restam 2 termos sem confirmação. Os 72 registros de inglês continuam listados em `englishReview`, porque a auditoria conta todo `game-shows-english`, inclusive o já conferido na tela.
 
 ## Ingestão
 
-A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-crafting.mjs`, fora da interface. A ingestão das receitas do menu Criação fica em `scripts/ingest-criacao.mjs`. A ingestão das receitas de processamento fica em `scripts/ingest-processamento.mjs`. A ingestão das conchas de praia fica em `scripts/ingest-beach-shells.mjs`. A ingestão dos tipos de item fica em `scripts/fetch-item-type-scrape.mjs` e `scripts/ingest-item-types.mjs`. O scrape da wiki oficial usa o Chrome real com sessão local e `connectOverCDP`, como está em [AGENTS.md](../AGENTS.md). A ingestão seguinte lê só `.ingest/`. O scrape grava em `.ingest/item-wiki-ficha.json` o wikitext e os campos da ficha oficial — Type, preço de venda, restore, unlock, growth time, season, How to obtain e Gifting — mesmo quando o catálogo publicado ainda não usa esses campos. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `scripts/apply-game-ptbr.mjs` aplica os nomes ao catálogo publicado. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.
+A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-crafting.mjs`, fora da interface. A ingestão das receitas do menu Criação fica em `scripts/ingest-criacao.mjs`. A ingestão das receitas de processamento fica em `scripts/ingest-processamento.mjs`. A ingestão das conchas de praia fica em `scripts/ingest-beach-shells.mjs`. A ingestão dos tipos de item fica em `scripts/fetch-item-type-scrape.mjs` e `scripts/ingest-item-types.mjs`. O scrape da wiki oficial usa o Chrome real com sessão local e `connectOverCDP`, como está em [AGENTS.md](../AGENTS.md). A ingestão seguinte lê só `.ingest/`. O scrape grava em `.ingest/item-wiki-ficha.json` o wikitext e os campos da ficha oficial — Type, preço de venda, restore, unlock, growth time, season, How to obtain e Gifting — mesmo quando o catálogo publicado ainda não usa esses campos. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `node scripts/apply-game-ptbr.mjs --catalog <cópia> --captured-at <AAAA-MM-DD>` trabalha em uma cópia existente e recusa o catálogo publicado. O comando não muda versão, data nem notas e não promove termo pendente. Ele grava em `.ingest/game-ptbr-review.json` as sugestões, os casos para revisão e os conflitos da captura. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.
+
+O efeito de cada ingestão sobre os nomes em pt-BR varia:
+
+- `scripts/ingest-criacao.mjs`, `scripts/ingest-item-types.mjs` e `scripts/ingest-npc-gifts.mjs` recriam termos e restauram a decisão de idioma já publicada quando o id, o tipo de termo e o nome em inglês são os mesmos. Termo novo entra como `unconfirmed` até a revisão.
+- `scripts/ingest-consulta-crafting.mjs` não recria termo existente. Termo novo entra como `unconfirmed`.
+- `scripts/ingest-processamento.mjs` mantém os termos existentes. Receita ainda sem nome confirmado recebe o nome, o estado e a fonte do grupo ou do item que produz, se ele já tiver nome `confirmed` ou `game-shows-english`.
+- `scripts/ingest-beach-shells.mjs` grava nas 7 conchas e em Ground beetle o nome e o estado que o mapeador encontra na captura, mesmo que já exista um nome publicado.
+- `scripts/ingest-mvp-catalog.mjs` recria o catálogo inteiro, com todos os termos `unconfirmed`, e não restaura nomes.
+
+Essas ingestões gravam direto em `catalog/catalog.json`, com a versão fixa de cada script, menor que a publicada. Antes de publicar, confira a versão, a data e as notas do manifesto e revise o diff.

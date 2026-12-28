@@ -70,7 +70,7 @@ test.describe('filtro e ordenação na busca e no inventário', () => {
     await expect(page.getByLabel('Ordenar', { exact: true })).toBeVisible()
     await expect(
       page.getByText('Texto em pt-BR não confirmado. A tela mostra o nome em inglês.'),
-    ).toBeVisible()
+    ).toHaveCount(0)
 
     await gotoTab(page, 'inventario')
     await expect(page.locator('#inventory-type-filter')).toHaveValue('all')
@@ -79,7 +79,7 @@ test.describe('filtro e ordenação na busca e no inventário', () => {
     await expect(page.getByLabel('Ordenar', { exact: true })).toBeVisible()
     await expect(
       page.getByText('Texto em pt-BR não confirmado. A tela mostra o nome em inglês.'),
-    ).toBeVisible()
+    ).toHaveCount(0)
 
     await seedInventoryStock(page)
 

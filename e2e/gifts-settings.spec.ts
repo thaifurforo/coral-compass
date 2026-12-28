@@ -32,7 +32,7 @@ test.describe('presentes e configurações', () => {
     ).toBeVisible()
 
     await page.locator('#gift-npc').selectOption({ label: 'Ben' })
-    await expect(page.getByRole('heading', { name: 'Love', level: 2 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Adora', level: 2 })).toBeVisible()
 
     const bananaRow = page.locator('.gift-item-button').filter({ hasText: 'Banana' })
     await expect(bananaRow).toHaveClass(/gift-item-out-of-stock/)
@@ -49,7 +49,7 @@ test.describe('presentes e configurações', () => {
     await page.locator('.gift-item-button').filter({ hasText: 'Banana' }).click()
     await expect(page.getByRole('heading', { name: 'Banana', level: 1 })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Presentes de NPC' })).toBeVisible()
-    await expect(page.getByText('Ben · Love')).toBeVisible()
+    await expect(page.getByText('Ben · Adora')).toBeVisible()
 
     await page.getByRole('button', { name: 'Voltar aos presentes' }).click()
     await expect(page.getByRole('heading', { name: 'Presentes', level: 1 })).toBeVisible()
@@ -86,7 +86,7 @@ test.describe('presentes e configurações', () => {
     await gotoTab(page, 'busca')
     await page.locator('.search-result').filter({ hasText: 'Banana' }).first().click()
     await expect(page.getByRole('status')).toHaveText(SAVE_NOTICE_PT)
-    await expect(page.getByText('Ben · Love')).toHaveCount(0)
+    await expect(page.getByText('Ben · Adora')).toHaveCount(0)
   })
 
   test('persistência, exportação e idioma Gifts em inglês', async ({ page }) => {

@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "catalogVersion": "mvp-0.8.0",
-    "generatedAt": "2026-12-27",
+    "catalogVersion": "mvp-0.8.1",
+    "generatedAt": "2026-12-28",
     "notes": "Catálogo com NPCs e preferências de presente pelo campo Gifting da ficha em coralisland.wiki, tipos de item, itens de consulta e crafting, receitas do menu Criação e receitas de processamento. Grupos de ingrediente de mvp-0.6.1 preservados. Grau neutro não entra. Só entra presente cujo item já está no catálogo. Nomes em pt-BR confirmados pelo Game.locres quando disponível."
   },
   "sources": [
@@ -11399,6 +11399,18 @@
       "kind": "wiki",
       "url": "https://coralisland.wiki/wiki/Gifting",
       "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "game-screen-1-4-1252-2026-12-28",
+      "name": "Coral Island 1.4-1252, conferência manual na tela",
+      "kind": "game-text",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "npc-preserved-name",
+      "name": "Nomes próprios de NPCs preservados",
+      "kind": "preserved-name",
+      "capturedAt": "2026-12-26"
     }
   ],
   "terms": [
@@ -11712,7 +11724,8 @@
       "nameEn": "Banana",
       "namePtBr": "Banana",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "carrot",
@@ -12160,7 +12173,8 @@
       "nameEn": "Cranberry",
       "namePtBr": "Cranberry",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "eggplant",
@@ -12384,7 +12398,8 @@
       "nameEn": "Soka",
       "namePtBr": "Soka",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "spring-sealeaf",
@@ -12864,7 +12879,8 @@
       "nameEn": "Barracuda",
       "namePtBr": "Barracuda",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "giant-sea-bass",
@@ -12928,7 +12944,8 @@
       "nameEn": "Barramundi",
       "namePtBr": "Barramundi",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "jellyfish",
@@ -15112,7 +15129,8 @@
       "nameEn": "Jade",
       "namePtBr": "Jade",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "serpentine",
@@ -15176,7 +15194,8 @@
       "nameEn": "Wasabi",
       "namePtBr": "Wasabi",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "watercress",
@@ -15272,7 +15291,8 @@
       "nameEn": "Burrito",
       "namePtBr": "Burrito",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "tortilla",
@@ -15288,7 +15308,8 @@
       "nameEn": "Edamame",
       "namePtBr": "Edamame",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "lettuce-wrap",
@@ -15304,7 +15325,8 @@
       "nameEn": "Onigiri",
       "namePtBr": "Onigiri",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "slimy-okra",
@@ -15344,7 +15366,8 @@
       "nameEn": "Guacamole",
       "namePtBr": "Guacamole",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "hummus",
@@ -15376,7 +15399,8 @@
       "nameEn": "Jamu",
       "namePtBr": "Jamu",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "ginger",
@@ -15392,7 +15416,8 @@
       "nameEn": "Ginseng",
       "namePtBr": "Ginseng",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "ketchup",
@@ -15400,7 +15425,8 @@
       "nameEn": "Ketchup",
       "namePtBr": "Ketchup",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "gourmet-salt",
@@ -15440,7 +15466,8 @@
       "nameEn": "Smoothie",
       "namePtBr": "Smoothie",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "wasabi-paste",
@@ -15456,7 +15483,8 @@
       "nameEn": "Cenil",
       "namePtBr": "Cenil",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "sugar",
@@ -15480,7 +15508,8 @@
       "nameEn": "Es cendol",
       "namePtBr": "Es cendol",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "rice-flour",
@@ -15504,7 +15533,8 @@
       "nameEn": "Es doger",
       "namePtBr": "Es doger",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "milk",
@@ -15528,7 +15558,8 @@
       "nameEn": "Klepon",
       "namePtBr": "Klepon",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "puree",
@@ -15544,7 +15575,8 @@
       "nameEn": "Wakame",
       "namePtBr": "Wakame",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "seaweed",
@@ -15600,7 +15632,8 @@
       "nameEn": "Sashimi",
       "namePtBr": "Sashimi",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "sushi",
@@ -15608,7 +15641,8 @@
       "nameEn": "Sushi",
       "namePtBr": "Sushi",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "whole-coconut-drink",
@@ -15656,7 +15690,8 @@
       "nameEn": "Falafel",
       "namePtBr": "Falafel",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "fried-rice",
@@ -15680,7 +15715,8 @@
       "nameEn": "Tempeh",
       "namePtBr": "Tempeh",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "kale-chips",
@@ -15696,7 +15732,8 @@
       "nameEn": "Omurice",
       "namePtBr": "Omurice",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "pad-thai",
@@ -15704,7 +15741,8 @@
       "nameEn": "Pad thai",
       "namePtBr": "Pad thai",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "wheat-flour",
@@ -15720,7 +15758,8 @@
       "nameEn": "Peyek",
       "namePtBr": "Peyek",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "potato-chips",
@@ -15920,7 +15959,8 @@
       "nameEn": "Kue kancing",
       "namePtBr": "Kue kancing",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "minced-jackfruit-pie",
@@ -15976,7 +16016,8 @@
       "nameEn": "Pizza",
       "namePtBr": "Pizza",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "pumpkin-pie",
@@ -16000,7 +16041,8 @@
       "nameEn": "Ratatouille",
       "namePtBr": "Ratatouille",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "red-velvet-cake",
@@ -16152,7 +16194,8 @@
       "nameEn": "Kue lapis",
       "namePtBr": "Kue lapis",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "lodeh",
@@ -16160,7 +16203,8 @@
       "nameEn": "Lodeh",
       "namePtBr": "Lodeh",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "red-curry",
@@ -16224,7 +16268,8 @@
       "nameEn": "Kombu",
       "namePtBr": "Kombu",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "wild-mushroom-polenta",
@@ -16288,7 +16333,8 @@
       "nameEn": "Popiah",
       "namePtBr": "Popiah",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "sauteed-chard",
@@ -16312,7 +16358,8 @@
       "nameEn": "Serabi",
       "namePtBr": "Serabi",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "spring-frittata",
@@ -17352,7 +17399,8 @@
       "nameEn": "Canola",
       "namePtBr": "Canola",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "cosmo",
@@ -18656,7 +18704,8 @@
       "nameEn": "Matsutake",
       "namePtBr": "Matsutake",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "sea-mushroom",
@@ -18672,7 +18721,8 @@
       "nameEn": "Shiitake",
       "namePtBr": "Shiitake",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "amber-pen-shell",
@@ -18792,7 +18842,8 @@
       "nameEn": "Burrito",
       "namePtBr": "Burrito",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-edamame",
@@ -18800,7 +18851,8 @@
       "nameEn": "Edamame",
       "namePtBr": "Edamame",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-lettuce-wrap",
@@ -18816,7 +18868,8 @@
       "nameEn": "Onigiri",
       "namePtBr": "Onigiri",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-slimy-okra",
@@ -18848,7 +18901,8 @@
       "nameEn": "Guacamole",
       "namePtBr": "Guacamole",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-hummus",
@@ -18872,7 +18926,8 @@
       "nameEn": "Jamu",
       "namePtBr": "Jamu",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-ketchup",
@@ -18880,7 +18935,8 @@
       "nameEn": "Ketchup",
       "namePtBr": "Ketchup",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-peanut-butter",
@@ -18896,7 +18952,8 @@
       "nameEn": "Smoothie",
       "namePtBr": "Smoothie",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-wasabi-paste",
@@ -18912,7 +18969,8 @@
       "nameEn": "Cenil",
       "namePtBr": "Cenil",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-egg-custard",
@@ -18928,7 +18986,8 @@
       "nameEn": "Es cendol",
       "namePtBr": "Es cendol",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-es-doger",
@@ -18936,7 +18995,8 @@
       "nameEn": "Es doger",
       "namePtBr": "Es doger",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-klepon",
@@ -18944,7 +19004,8 @@
       "nameEn": "Klepon",
       "namePtBr": "Klepon",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-puree",
@@ -18960,7 +19021,8 @@
       "nameEn": "Wakame",
       "namePtBr": "Wakame",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-yogurt",
@@ -19000,7 +19062,8 @@
       "nameEn": "Sashimi",
       "namePtBr": "Sashimi",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-sushi",
@@ -19008,7 +19071,8 @@
       "nameEn": "Sushi",
       "namePtBr": "Sushi",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-whole-coconut-drink",
@@ -19048,7 +19112,8 @@
       "nameEn": "Falafel",
       "namePtBr": "Falafel",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-fried-rice",
@@ -19080,7 +19145,8 @@
       "nameEn": "Omurice",
       "namePtBr": "Omurice",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-pad-thai",
@@ -19088,7 +19154,8 @@
       "nameEn": "Pad thai",
       "namePtBr": "Pad thai",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-peyek",
@@ -19096,7 +19163,8 @@
       "nameEn": "Peyek",
       "namePtBr": "Peyek",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-potato-chips",
@@ -19296,7 +19364,8 @@
       "nameEn": "Kue kancing",
       "namePtBr": "Kue kancing",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-minced-jackfruit-pie",
@@ -19344,7 +19413,8 @@
       "nameEn": "Pizza",
       "namePtBr": "Pizza",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-pumpkin-pie",
@@ -19368,7 +19438,8 @@
       "nameEn": "Ratatouille",
       "namePtBr": "Ratatouille",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-red-velvet-cake",
@@ -19464,7 +19535,8 @@
       "nameEn": "Kue lapis",
       "namePtBr": "Kue lapis",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-lodeh",
@@ -19472,7 +19544,8 @@
       "nameEn": "Lodeh",
       "namePtBr": "Lodeh",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-red-curry",
@@ -19576,7 +19649,8 @@
       "nameEn": "Popiah",
       "namePtBr": "Popiah",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-sauteed-chard",
@@ -19600,7 +19674,8 @@
       "nameEn": "Serabi",
       "namePtBr": "Serabi",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-spring-frittata",
@@ -19648,7 +19723,8 @@
       "nameEn": "Bronze",
       "namePtBr": "Bronze",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "quality-silver",
@@ -19712,7 +19788,8 @@
       "nameEn": "F",
       "namePtBr": "F",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "town-rank-e",
@@ -19720,7 +19797,8 @@
       "nameEn": "E",
       "namePtBr": "E",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "town-rank-d",
@@ -19728,7 +19806,8 @@
       "nameEn": "D",
       "namePtBr": "D",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "town-rank-c",
@@ -19736,7 +19815,8 @@
       "nameEn": "C",
       "namePtBr": "C",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "town-rank-b",
@@ -19744,7 +19824,8 @@
       "nameEn": "B",
       "namePtBr": "B",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "essential-resources",
@@ -22542,9 +22623,10 @@
       "id": "any-gem",
       "kind": "ingredient-group",
       "nameEn": "Any gem",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-compost-bin"
+      "namePtBr": "Qualquer gema",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-compost-bin",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "any-fossil",
@@ -22566,25 +22648,28 @@
       "id": "any-bar",
       "kind": "ingredient-group",
       "nameEn": "Any bar",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-compost-bin"
+      "namePtBr": "Qualquer barra",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-compost-bin",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "any-kelp",
       "kind": "ingredient-group",
       "nameEn": "Any kelp",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-compost-bin"
+      "namePtBr": "Qualquer alga",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-compost-bin",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "any-kelp-essence",
       "kind": "ingredient-group",
       "nameEn": "Any kelp essence",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-compost-bin"
+      "namePtBr": "Qualquer essência de alga",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-compost-bin",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "any-monster-essence",
@@ -24264,7 +24349,8 @@
       "nameEn": "Tempeh",
       "namePtBr": "Tempeh",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-tomato-jam-mason-jar-tomato",
@@ -24982,9 +25068,10 @@
       "id": "recipe-any-gem-slime-of-replication",
       "kind": "recipe",
       "nameEn": "Any gem",
-      "namePtBr": "Âmbar",
+      "namePtBr": "Qualquer gema",
       "ptBrStatus": "confirmed",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-any-fossil-slime-of-replication",
@@ -25014,9 +25101,10 @@
       "id": "recipe-any-bar-slime-of-replication",
       "kind": "recipe",
       "nameEn": "Any bar",
-      "namePtBr": "Barra de bronze",
+      "namePtBr": "Qualquer barra",
       "ptBrStatus": "confirmed",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-any-monster-essence-slime-of-replication",
@@ -25030,17 +25118,19 @@
       "id": "recipe-any-kelp-slime-of-replication",
       "kind": "recipe",
       "nameEn": "Any kelp",
-      "namePtBr": "Alga de bronze",
+      "namePtBr": "Qualquer alga",
       "ptBrStatus": "confirmed",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-any-kelp-essence-slime-of-replication",
       "kind": "recipe",
       "nameEn": "Any kelp essence",
-      "namePtBr": "Essência de alga de bronze",
+      "namePtBr": "Qualquer essência de alga",
       "ptBrStatus": "confirmed",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-battery-solar-panel",
@@ -25064,7 +25154,8 @@
       "nameEn": "Matsutake",
       "namePtBr": "Matsutake",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "recipe-morel-mushroom-log-morel",
@@ -25080,7 +25171,8 @@
       "nameEn": "Shiitake",
       "namePtBr": "Shiitake",
       "ptBrStatus": "game-shows-english",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "cockle",
@@ -25142,425 +25234,511 @@
       "id": "artisan-equipment",
       "kind": "item-type",
       "nameEn": "Artisan equipment",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-aging-barrel"
+      "namePtBr": "Equipamento artesanal",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-aging-barrel",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "fruit",
       "kind": "item-type",
       "nameEn": "Fruit",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-almond"
+      "namePtBr": "Fruta",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-almond",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "artisan-product",
       "kind": "item-type",
       "nameEn": "Artisan product",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-almond-flour"
+      "namePtBr": "Produto artesanal",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-almond-flour",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "grain",
       "kind": "item-type",
       "nameEn": "Grain",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-amaranth"
+      "namePtBr": "Grão",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-amaranth",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "scavengeable",
       "kind": "item-type",
       "nameEn": "Scavengeable",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-amber-pen-shell"
+      "namePtBr": "Coletável",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-amber-pen-shell",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "fish",
       "kind": "item-type",
       "nameEn": "Fish",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-angelfish"
+      "namePtBr": "Peixe",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-angelfish",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "consumable",
       "kind": "item-type",
       "nameEn": "Consumable",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-apple-pie"
+      "namePtBr": "Consumível",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-apple-pie",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "vegetable",
       "kind": "item-type",
       "nameEn": "Vegetable",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-artichoke"
+      "namePtBr": "Vegetal",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-artichoke",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "resource",
       "kind": "item-type",
       "nameEn": "Resource",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-battery"
+      "namePtBr": "Recurso",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-battery",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "animal-product",
       "kind": "item-type",
       "nameEn": "Animal product",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-black-truffle"
+      "namePtBr": "Produto de Origem Animal",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-black-truffle",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "flower",
       "kind": "item-type",
       "nameEn": "Flower",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-blue-dahlia"
+      "namePtBr": "Flor",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-blue-dahlia",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "resource-processing",
       "kind": "item-type",
       "nameEn": "Resource processing",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-compost-bin"
+      "namePtBr": "Equipamento de recursos",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-compost-bin",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "ranch",
       "kind": "item-type",
       "nameEn": "Ranch",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-hay"
+      "namePtBr": "Rancho",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-hay",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "herb",
       "kind": "item-type",
       "nameEn": "Herb",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-tea-leaf"
+      "namePtBr": "Erva",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-tea-leaf",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "gift-grade-love",
       "kind": "gift-grade",
       "nameEn": "Love",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Adora",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "gift-grade-like",
       "kind": "gift-grade",
       "nameEn": "Like",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Gosta",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "gift-grade-dislike",
       "kind": "gift-grade",
       "nameEn": "Dislike",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Não gosta",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "gift-grade-hate",
       "kind": "gift-grade",
       "nameEn": "Hate",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Odeia",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "aaliyah",
       "kind": "npc",
       "nameEn": "Aaliyah",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Aaliyah",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Aaliyah"
     },
     {
       "id": "agung",
       "kind": "npc",
       "nameEn": "Agung",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Agung",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Agung"
     },
     {
       "id": "alice",
       "kind": "npc",
       "nameEn": "Alice",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Alice",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Alice"
     },
     {
       "id": "anne",
       "kind": "npc",
       "nameEn": "Anne",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Anne",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Anne"
     },
     {
       "id": "antonio",
       "kind": "npc",
       "nameEn": "Antonio",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Antonio",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Antonio"
     },
     {
       "id": "archie",
       "kind": "npc",
       "nameEn": "Archie",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Archie",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Archie"
     },
     {
       "id": "ben",
       "kind": "npc",
       "nameEn": "Ben",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Ben",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Ben"
     },
     {
       "id": "betty",
       "kind": "npc",
       "nameEn": "Betty",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Betty",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Betty"
     },
     {
       "id": "bree",
       "kind": "npc",
       "nameEn": "Bree",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Bree",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Bree"
     },
     {
       "id": "chaem",
       "kind": "npc",
       "nameEn": "Chaem",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Chaem",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Chaem"
     },
     {
       "id": "charles",
       "kind": "npc",
       "nameEn": "Charles",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Charles",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Charles"
     },
     {
       "id": "chieftain",
       "kind": "npc",
       "nameEn": "Chieftain",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Chefe",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "cho-oyu",
       "kind": "npc",
       "nameEn": "Cho Oyu",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Cho Oyu",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:ChoOyu"
     },
     {
       "id": "connor",
       "kind": "npc",
       "nameEn": "Connor",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Connor",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Connor"
     },
     {
       "id": "denali",
       "kind": "npc",
       "nameEn": "Denali",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Denali",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Denali"
     },
     {
       "id": "dinda",
       "kind": "npc",
       "nameEn": "Dinda",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Dinda",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Dinda"
     },
     {
       "id": "dippa",
       "kind": "npc",
       "nameEn": "Dippa",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Dippa",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Dippa"
     },
     {
       "id": "eleanor",
       "kind": "npc",
       "nameEn": "Eleanor",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Eleanor",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Eleanor"
     },
     {
       "id": "emily",
       "kind": "npc",
       "nameEn": "Emily",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Emily",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Emily"
     },
     {
       "id": "emma",
       "kind": "npc",
       "nameEn": "Emma",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Emma",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Emma"
     },
     {
       "id": "erika",
       "kind": "npc",
       "nameEn": "Erika",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Erika",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Erika"
     },
     {
       "id": "etna",
       "kind": "npc",
       "nameEn": "Etna",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Etna",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Etna"
     },
     {
       "id": "eva",
       "kind": "npc",
       "nameEn": "Eva",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Eva",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Eva"
     },
     {
       "id": "frank",
       "kind": "npc",
       "nameEn": "Frank",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Frank",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Frank"
     },
     {
       "id": "giu",
       "kind": "npc",
       "nameEn": "Giu",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Giu",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Giu"
     },
     {
       "id": "gong",
       "kind": "npc",
       "nameEn": "Gong",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Gong",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Gong"
     },
     {
       "id": "gort",
       "kind": "npc",
       "nameEn": "Gort",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Gort",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "https://coralisland.wiki/wiki/Gort"
     },
     {
       "id": "grog",
       "kind": "npc",
       "nameEn": "Grog",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Grog",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Grog"
     },
     {
       "id": "groo",
       "kind": "npc",
       "nameEn": "Groo",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Groo",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Groo"
     },
     {
       "id": "jack",
       "kind": "npc",
       "nameEn": "Jack",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Jack",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Jack"
     },
     {
       "id": "jim",
       "kind": "npc",
       "nameEn": "Jim",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Jim",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Jim"
     },
     {
       "id": "joko",
       "kind": "npc",
       "nameEn": "Joko",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Joko",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Joko"
     },
     {
       "id": "kenny",
       "kind": "npc",
       "nameEn": "Kenny",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Kenny",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Kenny"
     },
     {
       "id": "king-krakatoa",
       "kind": "npc",
       "nameEn": "King Krakatoa",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Rei Krakatoa",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "kira",
       "kind": "npc",
       "nameEn": "Kira",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Kira",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Kira"
     },
     {
       "id": "krakatoa",
@@ -25574,57 +25752,71 @@
       "id": "leah",
       "kind": "npc",
       "nameEn": "Leah",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Leah",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Leah"
     },
     {
       "id": "lily-npc",
       "kind": "npc",
       "nameEn": "Lily",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Lily",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Lily"
     },
     {
       "id": "ling",
       "kind": "npc",
       "nameEn": "Ling",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Ling",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Ling"
     },
     {
       "id": "luke",
       "kind": "npc",
       "nameEn": "Luke",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Luke",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Luke"
     },
     {
       "id": "macy",
       "kind": "npc",
       "nameEn": "Macy",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Macy",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Macy"
     },
     {
       "id": "mark",
       "kind": "npc",
       "nameEn": "Mark",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Mark",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Mark"
     },
     {
       "id": "millie",
       "kind": "npc",
       "nameEn": "Millie",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Millie",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Millie"
     },
     {
       "id": "miranjani",
@@ -25638,233 +25830,289 @@
       "id": "nina",
       "kind": "npc",
       "nameEn": "Nina",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Nina",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Nina"
     },
     {
       "id": "noah",
       "kind": "npc",
       "nameEn": "Noah",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Noah",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Noah"
     },
     {
       "id": "olan",
       "kind": "npc",
       "nameEn": "Olan",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Olan",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "https://coralisland.wiki/wiki/Olan"
     },
     {
       "id": "oliver",
       "kind": "npc",
       "nameEn": "Oliver",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Oliver",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Oliver"
     },
     {
       "id": "pablo",
       "kind": "npc",
       "nameEn": "Pablo",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Pablo",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Pablo"
     },
     {
       "id": "paul",
       "kind": "npc",
       "nameEn": "Paul",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Paul",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Paul"
     },
     {
       "id": "princess-miranjani",
       "kind": "npc",
       "nameEn": "Princess Miranjani",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Princesa Miranjani",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "queen-nanda-devi",
       "kind": "npc",
       "nameEn": "Queen Nanda Devi",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Rainha Nanda Devi",
+      "ptBrStatus": "confirmed",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "id": "rafael",
       "kind": "npc",
       "nameEn": "Rafael",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Rafael",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Rafael"
     },
     {
       "id": "raj",
       "kind": "npc",
       "nameEn": "Raj",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Raj",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Raj"
     },
     {
       "id": "randy",
       "kind": "npc",
       "nameEn": "Randy",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Randy",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Randy"
     },
     {
       "id": "rysy",
       "kind": "npc",
       "nameEn": "Rysy",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Rysy",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Rysy"
     },
     {
       "id": "sam",
       "kind": "npc",
       "nameEn": "Sam",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Sam",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Sam"
     },
     {
       "id": "scott",
       "kind": "npc",
       "nameEn": "Scott",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Scott",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Scott"
     },
     {
       "id": "semeru",
       "kind": "npc",
       "nameEn": "Semeru",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Semeru",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "https://coralisland.wiki/wiki/Semeru"
     },
     {
       "id": "slamet",
       "kind": "npc",
       "nameEn": "Slamet",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Slamet",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Slamet"
     },
     {
       "id": "suki",
       "kind": "npc",
       "nameEn": "Suki",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Suki",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Suki"
     },
     {
       "id": "sunny",
       "kind": "npc",
       "nameEn": "Sunny",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Sunny",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Sunny"
     },
     {
       "id": "surya",
       "kind": "npc",
       "nameEn": "Surya",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Surya",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Surya"
     },
     {
       "id": "tahat",
       "kind": "npc",
       "nameEn": "Tahat",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Tahat",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Tahat"
     },
     {
       "id": "takeba",
       "kind": "npc",
       "nameEn": "Takeba",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Takeba",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Takeba"
     },
     {
       "id": "theo",
       "kind": "npc",
       "nameEn": "Theo",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Theo",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Theo"
     },
     {
       "id": "valentina",
       "kind": "npc",
       "nameEn": "Valentina",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Valentina",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Valentina"
     },
     {
       "id": "wakuu",
       "kind": "npc",
       "nameEn": "Wakuu",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Wakuu",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Wakuu"
     },
     {
       "id": "walter",
       "kind": "npc",
       "nameEn": "Walter",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Walter",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Walter"
     },
     {
       "id": "wataru",
       "kind": "npc",
       "nameEn": "Wataru",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Wataru",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Wataru"
     },
     {
       "id": "yuri",
       "kind": "npc",
       "nameEn": "Yuri",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Yuri",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Yuri"
     },
     {
       "id": "zarah",
       "kind": "npc",
       "nameEn": "Zarah",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Zarah",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Zarah"
     },
     {
       "id": "zoe",
       "kind": "npc",
       "nameEn": "Zoe",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
+      "namePtBr": "Zoe",
+      "ptBrStatus": "preserved-name",
+      "sourceId": "wiki-official-gifts",
+      "ptBrSourceId": "npc-preserved-name",
+      "ptBrReference": "NPCName:Zoe"
     }
   ],
   "items": [
@@ -89943,7 +90191,7 @@
       "entityKind": "term",
       "entityId": "banana",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -90279,7 +90527,7 @@
       "entityKind": "term",
       "entityId": "cranberry",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -90447,7 +90695,7 @@
       "entityKind": "term",
       "entityId": "soka",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -90807,7 +91055,7 @@
       "entityKind": "term",
       "entityId": "barracuda",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -90855,7 +91103,7 @@
       "entityKind": "term",
       "entityId": "barramundi",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92493,7 +92741,7 @@
       "entityKind": "term",
       "entityId": "jade",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92541,7 +92789,7 @@
       "entityKind": "term",
       "entityId": "wasabi",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92613,7 +92861,7 @@
       "entityKind": "term",
       "entityId": "burrito",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92625,7 +92873,7 @@
       "entityKind": "term",
       "entityId": "edamame",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92637,7 +92885,7 @@
       "entityKind": "term",
       "entityId": "onigiri",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92667,7 +92915,7 @@
       "entityKind": "term",
       "entityId": "guacamole",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92691,7 +92939,7 @@
       "entityKind": "term",
       "entityId": "jamu",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92703,13 +92951,13 @@
       "entityKind": "term",
       "entityId": "ginseng",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "ketchup",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92739,7 +92987,7 @@
       "entityKind": "term",
       "entityId": "smoothie",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92751,7 +92999,7 @@
       "entityKind": "term",
       "entityId": "cenil",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92769,7 +93017,7 @@
       "entityKind": "term",
       "entityId": "es-cendol",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92787,7 +93035,7 @@
       "entityKind": "term",
       "entityId": "es-doger",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92805,7 +93053,7 @@
       "entityKind": "term",
       "entityId": "klepon",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92817,7 +93065,7 @@
       "entityKind": "term",
       "entityId": "wakame",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92859,13 +93107,13 @@
       "entityKind": "term",
       "entityId": "sashimi",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "sushi",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92901,7 +93149,7 @@
       "entityKind": "term",
       "entityId": "falafel",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92919,7 +93167,7 @@
       "entityKind": "term",
       "entityId": "tempeh",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92931,13 +93179,13 @@
       "entityKind": "term",
       "entityId": "omurice",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "pad-thai",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -92949,7 +93197,7 @@
       "entityKind": "term",
       "entityId": "peyek",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -93099,7 +93347,7 @@
       "entityKind": "term",
       "entityId": "kue-kancing",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -93141,7 +93389,7 @@
       "entityKind": "term",
       "entityId": "pizza",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -93159,7 +93407,7 @@
       "entityKind": "term",
       "entityId": "ratatouille",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -93273,13 +93521,13 @@
       "entityKind": "term",
       "entityId": "kue-lapis",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "lodeh",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -93327,7 +93575,7 @@
       "entityKind": "term",
       "entityId": "kombu",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -93375,7 +93623,7 @@
       "entityKind": "term",
       "entityId": "popiah",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -93393,7 +93641,7 @@
       "entityKind": "term",
       "entityId": "serabi",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -94173,7 +94421,7 @@
       "entityKind": "term",
       "entityId": "canola",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95151,7 +95399,7 @@
       "entityKind": "term",
       "entityId": "matsutake",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95163,7 +95411,7 @@
       "entityKind": "term",
       "entityId": "shiitake",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95253,13 +95501,13 @@
       "entityKind": "term",
       "entityId": "recipe-burrito",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "recipe-edamame",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95271,7 +95519,7 @@
       "entityKind": "term",
       "entityId": "recipe-onigiri",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95295,7 +95543,7 @@
       "entityKind": "term",
       "entityId": "recipe-guacamole",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95313,13 +95561,13 @@
       "entityKind": "term",
       "entityId": "recipe-jamu",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "recipe-ketchup",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95331,7 +95579,7 @@
       "entityKind": "term",
       "entityId": "recipe-smoothie",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95343,7 +95591,7 @@
       "entityKind": "term",
       "entityId": "recipe-cenil",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95355,19 +95603,19 @@
       "entityKind": "term",
       "entityId": "recipe-es-cendol",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "recipe-es-doger",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "recipe-klepon",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95379,7 +95627,7 @@
       "entityKind": "term",
       "entityId": "recipe-wakame",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95409,13 +95657,13 @@
       "entityKind": "term",
       "entityId": "recipe-sashimi",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "recipe-sushi",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95445,7 +95693,7 @@
       "entityKind": "term",
       "entityId": "recipe-falafel",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95469,19 +95717,19 @@
       "entityKind": "term",
       "entityId": "recipe-omurice",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "recipe-pad-thai",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "recipe-peyek",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95631,7 +95879,7 @@
       "entityKind": "term",
       "entityId": "recipe-kue-kancing",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95667,7 +95915,7 @@
       "entityKind": "term",
       "entityId": "recipe-pizza",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95685,7 +95933,7 @@
       "entityKind": "term",
       "entityId": "recipe-ratatouille",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95757,13 +96005,13 @@
       "entityKind": "term",
       "entityId": "recipe-kue-lapis",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "recipe-lodeh",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95841,7 +96089,7 @@
       "entityKind": "term",
       "entityId": "recipe-popiah",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95859,7 +96107,7 @@
       "entityKind": "term",
       "entityId": "recipe-serabi",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95895,7 +96143,7 @@
       "entityKind": "term",
       "entityId": "quality-bronze",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -95943,31 +96191,31 @@
       "entityKind": "term",
       "entityId": "town-rank-f",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "town-rank-e",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "town-rank-d",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "town-rank-c",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
       "entityId": "town-rank-b",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -99321,7 +99569,7 @@
       "entityKind": "term",
       "entityId": "recipe-tempeh-mason-jar-soybean",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -99873,7 +100121,7 @@
       "entityKind": "term",
       "entityId": "recipe-matsutake-mushroom-log-matsutake",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "term",
@@ -99885,7 +100133,7 @@
       "entityKind": "term",
       "entityId": "recipe-shiitake-mushroom-log-shiitake",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
     },
     {
       "entityKind": "item",
@@ -107620,6 +107868,588 @@
       "entityId": "yogurt",
       "fieldName": "giftPreference",
       "sourceId": "wiki-yogurt"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "any-gem",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "any-bar",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "any-kelp",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "any-kelp-essence",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-any-gem-slime-of-replication",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-any-bar-slime-of-replication",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-any-kelp-slime-of-replication",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "recipe-any-kelp-essence-slime-of-replication",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "artisan-equipment",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "fruit",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "artisan-product",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "grain",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "scavengeable",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "fish",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "consumable",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "vegetable",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "resource",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "animal-product",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "flower",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "resource-processing",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "ranch",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "herb",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "gift-grade-love",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "gift-grade-like",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "gift-grade-dislike",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "gift-grade-hate",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "aaliyah",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "agung",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "alice",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "anne",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "antonio",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "archie",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "ben",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "betty",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "bree",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "chaem",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "charles",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "chieftain",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "cho-oyu",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "connor",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "denali",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "dinda",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "dippa",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "eleanor",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "emily",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "emma",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "erika",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "etna",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "eva",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "frank",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "giu",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "gong",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "gort",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "grog",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "groo",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "jack",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "jim",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "joko",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "kenny",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "king-krakatoa",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "kira",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "leah",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "lily-npc",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "ling",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "luke",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "macy",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "mark",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "millie",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "nina",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "noah",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "olan",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "oliver",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "pablo",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "paul",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "princess-miranjani",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "queen-nanda-devi",
+      "fieldName": "namePtBr",
+      "sourceId": "game-screen-1-4-1252-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "rafael",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "raj",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "randy",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "rysy",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "sam",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "scott",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "semeru",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "slamet",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "suki",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "sunny",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "surya",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "tahat",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "takeba",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "theo",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "valentina",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "wakuu",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "walter",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "wataru",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "yuri",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "zarah",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "zoe",
+      "fieldName": "namePtBr",
+      "sourceId": "npc-preserved-name"
     }
   ],
   "divergences": [

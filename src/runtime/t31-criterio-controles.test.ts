@@ -100,16 +100,16 @@ test('CA-PM-01.3 falha: sem sessão o Runtime não inventa opção de tipo nem d
   expect(listIngredientGroupFilterOptions('en')).toEqual([])
 })
 
-test('CA-PM-01.2: tipo sem pt-BR confirmado mostra inglês; grupo Any gem também avisa', async () => {
+test('CA-PM-01.2: tipo e grupo conferidos na tela do jogo mostram o nome em pt-BR', async () => {
   await startSeed()
 
   const vegetable = listItemTypeFilterOptions('pt-BR').find((option) => option.id === 'vegetable')
-  expect(vegetable?.displayName.text).toBe('Vegetable')
-  expect(vegetable?.displayName.ptBrConfirmed).toBe(false)
+  expect(vegetable?.displayName.text).toBe('Vegetal')
+  expect(vegetable?.displayName.ptBrConfirmed).toBe(true)
 
   const gem = listIngredientGroupFilterOptions('pt-BR').find((option) => option.id === 'any-gem')
-  expect(gem?.displayName.text).toBe('Any gem')
-  expect(gem?.displayName.ptBrConfirmed).toBe(false)
+  expect(gem?.displayName.text).toBe('Qualquer gema')
+  expect(gem?.displayName.ptBrConfirmed).toBe(true)
 
   const organic = listIngredientGroupFilterOptions('pt-BR').find(
     (option) => option.id === 'any-organic',

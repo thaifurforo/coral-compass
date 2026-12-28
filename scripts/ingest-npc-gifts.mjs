@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { applyGamePtBr, summarizePtBr } from './map-game-ptbr.mjs'
+import { applyGamePtBr, restorePublishedPtBr, summarizePtBr } from './map-game-ptbr.mjs'
 import {
   collectGiftPreferencesFromGifting,
   giftGradeLabelEn,
@@ -50,6 +50,7 @@ if (!existsSync(fichaPath)) {
 }
 
 const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
+const publishedCatalog = { ...catalog }
 const ficha = JSON.parse(readFileSync(fichaPath, 'utf8'))
 
 const groupMembersBefore = JSON.stringify(catalog.ingredientGroupMembers)
@@ -222,10 +223,10 @@ if (JSON.stringify(catalog.itemTypeMembers) !== itemTypeMembersBefore) {
   throw new Error('A ingestão de presente alterou itemTypeMembers.')
 }
 
-let working = catalog
+let working = restorePublishedPtBr(catalog, publishedCatalog)
 if (existsSync(entriesPath)) {
   const entries = JSON.parse(readFileSync(entriesPath, 'utf8'))
-  working = applyGamePtBr(catalog, entries, CAPTURED_AT)
+  working = applyGamePtBr(working, entries, CAPTURED_AT)
 }
 
 working.manifest = {
