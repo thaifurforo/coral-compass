@@ -85,13 +85,13 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
   const [masteryError, setMasteryError] = useState<string | null>(null)
   const [persistError, setPersistError] = useState<string | null>(null)
 
-  const unconfirmedItems = language === 'pt-BR' && items.some((item) => !item.displayName.ptBrConfirmed)
+  const unconfirmedItems = language === 'pt-BR' && items.some((item) => !item.displayName.ptBrResolved)
   const unconfirmedUtensils =
-    language === 'pt-BR' && utensils.some((utensil) => !utensil.displayName.ptBrConfirmed)
+    language === 'pt-BR' && utensils.some((utensil) => !utensil.displayName.ptBrResolved)
   const unconfirmedMachines =
-    language === 'pt-BR' && machines.some((machine) => !machine.displayName.ptBrConfirmed)
+    language === 'pt-BR' && machines.some((machine) => !machine.displayName.ptBrResolved)
   const unconfirmedMasteries =
-    language === 'pt-BR' && masteries.some((mastery) => !mastery.displayName.ptBrConfirmed)
+    language === 'pt-BR' && masteries.some((mastery) => !mastery.displayName.ptBrResolved)
 
   function masteryDraftValue(masteryId: string, level: number | null): string {
     if (masteryDrafts[masteryId] !== undefined) {

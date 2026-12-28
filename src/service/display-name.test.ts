@@ -38,12 +38,23 @@ const gameShowsEnglishWithoutPtBr: GameTerm = {
   sourceId: 'game-text-fixture',
 }
 
+const editorialApproved: GameTerm = {
+  id: 'editorial-fixture', kind: 'item', nameEn: 'Fixture', namePtBr: 'Nome editorial',
+  ptBrStatus: 'editorial-approved', sourceId: 'wiki-fixture', ptBrSourceId: 'editorial-fixture', ptBrReference: 'Referência fixture',
+}
+
+const preservedName: GameTerm = {
+  id: 'npc-fixture', kind: 'npc', nameEn: 'Ben', namePtBr: 'Ben',
+  ptBrStatus: 'preserved-name', sourceId: 'wiki-fixture', ptBrSourceId: 'preserved-fixture', ptBrReference: 'Referência fixture',
+}
+
 test('em pt-BR, nome confirmado devolve o texto do jogo', () => {
   const resolved = resolveDisplayName(confirmedTurnip, 'pt-BR')
 
   expect(resolved.text).toBe('Nabo-fixture')
   expect(resolved.language).toBe('pt-BR')
   expect(resolved.ptBrConfirmed).toBe(true)
+  expect(resolved.ptBrResolved).toBe(true)
 })
 
 test('em pt-BR, nome sem confirmação devolve o inglês e o aviso', () => {
@@ -52,6 +63,7 @@ test('em pt-BR, nome sem confirmação devolve o inglês e o aviso', () => {
   expect(resolved.text).toBe('Turnip')
   expect(resolved.language).toBe('pt-BR')
   expect(resolved.ptBrConfirmed).toBe(false)
+  expect(resolved.ptBrResolved).toBe(false)
 })
 
 test('em pt-BR, game-shows-english devolve o nome do jogo e não pede aviso', () => {
@@ -60,13 +72,20 @@ test('em pt-BR, game-shows-english devolve o nome do jogo e não pede aviso', ()
   expect(resolved.text).toBe('Banana')
   expect(resolved.language).toBe('pt-BR')
   expect(resolved.ptBrConfirmed).toBe(true)
+  expect(resolved.ptBrResolved).toBe(true)
 })
 
-test('em pt-BR, game-shows-english sem namePtBr usa o nome em inglês e não pede aviso', () => {
+test('em pt-BR, game-shows-english sem namePtBr não confirma a resolução nem suprime aviso', () => {
   const resolved = resolveDisplayName(gameShowsEnglishWithoutPtBr, 'pt-BR')
 
   expect(resolved.text).toBe('Pot')
-  expect(resolved.ptBrConfirmed).toBe(true)
+  expect(resolved.ptBrConfirmed).toBe(false)
+  expect(resolved.ptBrResolved).toBe(false)
+})
+
+test('resolve nomes editoriais aprovados e nomes preservados em pt-BR', () => {
+  expect(resolveDisplayName(editorialApproved, 'pt-BR')).toMatchObject({ text: 'Nome editorial', ptBrConfirmed: false, ptBrResolved: true })
+  expect(resolveDisplayName(preservedName, 'pt-BR')).toMatchObject({ text: 'Ben', ptBrConfirmed: false, ptBrResolved: true })
 })
 
 test('em inglês, o nome exibido é o nome original', () => {
@@ -74,6 +93,8 @@ test('em inglês, o nome exibido é o nome original', () => {
 
   expect(resolved.text).toBe('Turnip')
   expect(resolved.language).toBe('en')
+  expect(resolved.ptBrConfirmed).toBe(true)
+  expect(resolved.ptBrResolved).toBe(true)
 })
 
 test('em inglês, nome sem confirmação continua no nome original e sem exigir o texto em pt-BR', () => {
@@ -81,4 +102,11 @@ test('em inglês, nome sem confirmação continua no nome original e sem exigir 
 
   expect(resolved.text).toBe('Turnip')
   expect(resolved.language).toBe('en')
+  expect(resolved.ptBrConfirmed).toBe(false)
+  expect(resolved.ptBrResolved).toBe(false)
+})
+
+test('em inglês, nomes editoriais e preservados resolvem a presença de pt-BR sem alterar o nome exibido', () => {
+  expect(resolveDisplayName(editorialApproved, 'en')).toMatchObject({ text: 'Fixture', ptBrConfirmed: false, ptBrResolved: true })
+  expect(resolveDisplayName(preservedName, 'en')).toMatchObject({ text: 'Ben', ptBrConfirmed: false, ptBrResolved: true })
 })

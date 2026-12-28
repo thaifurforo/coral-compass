@@ -17,12 +17,12 @@ const defaultControls: ItemListControls = {
 
 const confirmedOption: ItemListFilterOption = {
   id: 'vegetable',
-  displayName: { text: 'Legume', language: 'pt-BR', ptBrConfirmed: true },
+  displayName: { text: 'Legume', language: 'pt-BR', ptBrConfirmed: true, ptBrResolved: true },
 }
 
 const unconfirmedOption: ItemListFilterOption = {
   id: 'fruit',
-  displayName: { text: 'Fruit', language: 'pt-BR', ptBrConfirmed: false },
+  displayName: { text: 'Fruit', language: 'pt-BR', ptBrConfirmed: false, ptBrResolved: false },
 }
 
 test('filtros ativos quando tipo ou grupo não é Todos', () => {

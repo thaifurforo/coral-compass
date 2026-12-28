@@ -91,7 +91,7 @@ function SearchHitRow({
         )}
         <span className="search-result-body">
           <span className="search-result-name">{hit.displayName.text}</span>
-          {hit.displayName.ptBrConfirmed || language === 'en' ? null : (
+          {hit.displayName.ptBrResolved || language === 'en' ? null : (
             <span className="alert">{text.ptBrUnconfirmed}</span>
           )}
           {hit.icon.status === 'missing' ? <span className="alert">{text.iconMissing}</span> : null}

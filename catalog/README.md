@@ -2,11 +2,13 @@
 
 Versão: `mvp-0.8.0`
 
-A ingestão leu `coralisland.wiki` em 2026-12-26. Os tipos de item foram relidos nessa wiki em 2026-12-27. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. O ícone publicado é o arquivo do jogo servido por essa wiki, gravado em `catalog/icons/`. Item, receita ou termo sem arquivo local fica com `iconStatus` `missing`.
+A ingestão leu `coralisland.wiki` em 2026-12-26. Os tipos de item foram relidos nessa wiki em 2026-12-27. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. Ícones seguem a ordem jogo local, wiki oficial e anexo manual quando ainda pendentes. As fontes são `game-icon`, `wiki` e `manual-icon`. O arquivo publicado fica em `catalog/icons/`. Item, receita ou termo sem arquivo fica com `iconStatus` `missing`. Ilustração representativa não é usada.
 
 Os ícones, os nomes e os demais conteúdos de Coral Island pertencem aos respectivos titulares. O catálogo registra a fonte de cada arquivo. Esta publicação é de um guia comunitário não oficial e não concede licença sobre a arte do jogo.
 
-Os nomes em pt-BR foram lidos no `Game.locres` da instalação local do jogo, nas pastas `en` e `pt-BR`. O cruzamento usa o inglês do catálogo e prefere `DT_InventoryItems` para item, receita, utensílio e máquina, e `SculptureQuality` para qualidade. Capitalização diferente da wiki casa com o texto do jogo. Quando a chave automática não era única, o nome publicado é o texto do jogo conferido na revisão. O dump da localização não entra no repositório.
+O jogo instalado localmente tem prioridade para nomes e ícones. A wiki oficial rege os demais fatos e a Fandom só confere divergências. Texto localizado só é comprovado por demonstração do jogo. Os nomes em pt-BR deste catálogo foram lidos no `Game.locres` da instalação local, nas pastas `en` e `pt-BR`. O cruzamento usa o inglês do catálogo e prefere `DT_InventoryItems` para item, receita, utensílio e máquina, e `SculptureQuality` para qualidade. Capitalização diferente casa com o texto do jogo. Quando a chave automática não era única, o nome publicado foi conferido na revisão. O dump da localização não entra no repositório. Sem comprovação no jogo, usar lote manual com sugestões e campo livre ou pedir imagem, nunca ilustração representativa.
+
+`GameTerm.sourceId` registra a fonte original. `ptBrSourceId` opcional registra a fonte do nome em pt-BR. Registros oficiais antigos podem usar `sourceId` como fallback. `ptBrStatus` pode ser `confirmed`, `game-shows-english`, `editorial-approved`, `preserved-name` ou `unconfirmed`. Os estados oficiais exigem fonte `game-text`. `game-shows-english` exige o mesmo texto de `nameEn`. `editorial-approved` e `preserved-name` exigem, respectivamente, fontes `editorial` e `preserved-name` em `ptBrSourceId`, além de `ptBrReference` não vazia, registrando decisão e referência sem dados pessoais. Nome editorial precisa ser válido como nome do jogo. Nome preservado só vale para NPC inequívoco idêntico a `nameEn`. Títulos exigem revisão. `DisplayName.ptBrConfirmed` é verdadeiro somente para nomes oficiais. `ptBrResolved` inclui nomes oficiais, editoriais aprovados e preservados. Em pt-BR, nome não resolvido mostra o original e aviso. Em inglês sempre se mostra o original.
 
 ## Critério de cobertura
 
@@ -56,7 +58,7 @@ Os tipos vêm do campo Type da ficha em `coralisland.wiki`. Item sem Type public
 - 108 receitas do menu Criação, com rendimento, ingredientes e desbloqueio
 - 228 receitas artesanais convertidas a partir dos usos já publicados, com quantidade, rendimento e tempo da página Artisan product
 - receitas de Furnace, Kiln, Extractor, Recycling machine e Compost bin lidas em `coralisland.wiki`
-- receitas de Dehydrator, Slime of transmutation, Slime of replication, Solar panel e Mushroom log lidas na Fandom, porque a wiki preferida não tem a página ou a tabela
+- receitas de Dehydrator, Slime of transmutation, Slime of replication, Solar panel e Mushroom log incluídas no catálogo, com revisão da fonte oficial pendente quando a wiki não tem página ou tabela
 - Slime of replication publicado por grupo, com rendimento 2 e tempo ausente, porque a tabela da Fandom varia o tempo por item
 - uso artesanal na ficha do item, agora derivado da mesma fonte das receitas de processamento
 - preço de venda só quando a página do item em `coralisland.wiki` informa o valor

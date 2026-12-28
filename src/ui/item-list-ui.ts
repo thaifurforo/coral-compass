@@ -15,8 +15,8 @@ export function filterSelectsNeedPtBrWarning(
     return false
   }
   return (
-    typeOptions.some((option) => !option.displayName.ptBrConfirmed) ||
-    groupOptions.some((option) => !option.displayName.ptBrConfirmed)
+    typeOptions.some((option) => !option.displayName.ptBrResolved) ||
+    groupOptions.some((option) => !option.displayName.ptBrResolved)
   )
 }
 

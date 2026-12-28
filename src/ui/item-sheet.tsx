@@ -106,7 +106,7 @@ export function ItemSheetScreen({
         <CatalogIcon icon={item.icon} name={item.displayName.text} language={language} />
         <div>
           <h1>{item.displayName.text}</h1>
-          {language === 'pt-BR' && !item.displayName.ptBrConfirmed ? (
+          {language === 'pt-BR' && !item.displayName.ptBrResolved ? (
             <p className="alert">{text.ptBrUnconfirmed}</p>
           ) : null}
           {item.icon.status === 'missing' ? <p className="alert">{text.iconMissing}</p> : null}
@@ -141,7 +141,7 @@ export function ItemSheetScreen({
           ) : null}
           {item.sellable &&
           language === 'pt-BR' &&
-          item.prices.some((row) => row.qualityName && !row.qualityName.ptBrConfirmed) ? (
+          item.prices.some((row) => row.qualityName && !row.qualityName.ptBrResolved) ? (
             <p className="alert">{text.ptBrUnconfirmed}</p>
           ) : null}
           {item.sellable ? (
@@ -202,10 +202,10 @@ export function ItemSheetScreen({
                     <span className="use-button-body">
                       <span className="search-result-name">{recipeUseLabel(use)}</span>
                       {language === 'pt-BR' &&
-                      (!use.recipeName.ptBrConfirmed ||
-                        (use.groupName && !use.groupName.ptBrConfirmed) ||
-                        (use.utensilName && !use.utensilName.ptBrConfirmed) ||
-                        (use.machineName && !use.machineName.ptBrConfirmed)) ? (
+                      (!use.recipeName.ptBrResolved ||
+                        (use.groupName && !use.groupName.ptBrResolved) ||
+                        (use.utensilName && !use.utensilName.ptBrResolved) ||
+                        (use.machineName && !use.machineName.ptBrResolved)) ? (
                         <span className="alert">{text.ptBrUnconfirmed}</span>
                       ) : null}
                       {[use.recipeIcon, use.groupIcon, use.utensilIcon, use.machineIcon].some(
@@ -279,9 +279,9 @@ export function ItemSheetScreen({
                       : ''}
                   </p>
                   {language === 'pt-BR' &&
-                  (!offering.offeringName.ptBrConfirmed ||
-                    !offering.altarName.ptBrConfirmed ||
-                    (offering.requiredQualityName && !offering.requiredQualityName.ptBrConfirmed)) ? (
+                  (!offering.offeringName.ptBrResolved ||
+                    !offering.altarName.ptBrResolved ||
+                    (offering.requiredQualityName && !offering.requiredQualityName.ptBrResolved)) ? (
                     <p className="alert">{text.ptBrUnconfirmed}</p>
                   ) : null}
                   <MarkStateButton
@@ -321,7 +321,7 @@ export function ItemSheetScreen({
                   {row.npcName.text} · {row.gradeName.text}
                 </span>
                 {language === 'pt-BR' &&
-                (!row.npcName.ptBrConfirmed || !row.gradeName.ptBrConfirmed) ? (
+                (!row.npcName.ptBrResolved || !row.gradeName.ptBrResolved) ? (
                   <span className="alert">{text.ptBrUnconfirmed}</span>
                 ) : null}
               </li>

@@ -115,7 +115,7 @@ function findTerm(catalog: CatalogDocument, termId: string): GameTerm | undefine
 }
 
 function fallbackName(text: string, language: AppLanguage): DisplayName {
-  return { text, language, ptBrConfirmed: language === 'en' }
+  return { text, language, ptBrConfirmed: false, ptBrResolved: false }
 }
 
 function pricesFor(catalog: CatalogDocument, item: CatalogItem | undefined): SellPriceFact[] {

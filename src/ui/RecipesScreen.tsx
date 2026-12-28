@@ -96,6 +96,9 @@ function RecipeRow({
           <GameName name={entry.displayName} language={language} />
           {entry.icon.status === 'missing' ? <span className="alert">{text.iconMissing}</span> : null}
           {missing ? <span className="recipe-missing">{missing}</span> : null}
+          {missing && language === 'pt-BR' && entry.missing.some((item) => !item.displayName.ptBrResolved) ? (
+            <span className="alert">{text.ptBrUnconfirmed}</span>
+          ) : null}
         </span>
       </button>
     </li>

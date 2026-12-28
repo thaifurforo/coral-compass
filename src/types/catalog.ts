@@ -22,15 +22,23 @@ export type GameTerm = {
   nameEn: string
   namePtBr?: string | null
   ptBrStatus: PtBrStatus | string
+  ptBrSourceId?: string
+  ptBrReference?: string
   sourceId: string
 }
 
-export type PtBrStatus = 'confirmed' | 'unconfirmed' | 'game-shows-english'
+export type PtBrStatus =
+  | 'confirmed'
+  | 'unconfirmed'
+  | 'game-shows-english'
+  | 'editorial-approved'
+  | 'preserved-name'
 
 export type DisplayName = {
   text: string
   language: AppLanguage
   ptBrConfirmed: boolean
+  ptBrResolved: boolean
 }
 
 export type GameIcon = {

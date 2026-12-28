@@ -303,6 +303,71 @@ test('falha quando game-shows-english não aponta para fonte do jogo', () => {
   assert.equal(errors.some((error) => error.includes('fonte do jogo')), true)
 })
 
+test('valida fontes próprias dos nomes e aceita fallback legado para fontes oficiais', () => {
+  const catalog = loadCatalog(catalogPath)
+  const official = catalog.terms.find((term) => term.ptBrStatus === 'confirmed')
+  assert.ok(official)
+  delete official.ptBrSourceId
+  assert.deepEqual(validateSeed(catalog, catalogRoot), [])
+
+  official.sourceId = 'missing-original-source'
+  assert.ok(validateSeed(catalog, catalogRoot).some((error) => error.includes(`termo ${official.id} precisa de fonte`)))
+})
+
+test('editorial-approved exige fonte editorial separada e referência não vazia', () => {
+  const catalog = loadCatalog(catalogPath)
+  const term = catalog.terms.find((entry) => entry.ptBrStatus === 'unconfirmed')
+  assert.ok(term)
+  catalog.sources.push({ id: 'test-editorial-source', kind: 'editorial', url: 'https://example.test/reference' })
+  term.ptBrStatus = 'editorial-approved'
+  term.namePtBr = 'Nome revisado'
+  term.ptBrSourceId = 'test-editorial-source'
+  term.ptBrReference = 'Revisão editorial'
+  assert.deepEqual(validateSeed(catalog, catalogRoot), [])
+
+  term.ptBrSourceId = term.sourceId
+  assert.ok(validateSeed(catalog, catalogRoot).some((error) => error.includes(`termo ${term.id}`)))
+  term.ptBrSourceId = 'test-editorial-source'
+  term.ptBrReference = '  '
+  assert.ok(validateSeed(catalog, catalogRoot).some((error) => error.includes(`termo ${term.id}`)))
+  term.ptBrReference = 'Revisão editorial'
+  term.namePtBr = '  '
+  assert.ok(validateSeed(catalog, catalogRoot).some((error) => error.includes(`termo ${term.id}`)))
+})
+
+test('preserved-name exige fonte preserved-name, referência e NPC com nome idêntico ao inglês', () => {
+  const catalog = loadCatalog(catalogPath)
+  const term = catalog.terms.find((entry) => entry.kind === 'npc')
+  assert.ok(term)
+  catalog.sources.push({ id: 'test-preserved-source', kind: 'preserved-name', url: 'https://example.test/reference' })
+  term.ptBrStatus = 'preserved-name'
+  term.namePtBr = term.nameEn
+  term.ptBrSourceId = 'test-preserved-source'
+  term.ptBrReference = 'Nome próprio preservado'
+  assert.deepEqual(validateSeed(catalog, catalogRoot), [])
+
+  term.namePtBr = 'Outro nome'
+  assert.ok(validateSeed(catalog, catalogRoot).some((error) => error.includes(`termo ${term.id}`)))
+  const original = term.nameEn
+  term.namePtBr = term.nameEn = 'Queen Nanda Devi'
+  assert.ok(validateSeed(catalog, catalogRoot).some((error) => error.includes('sem título')))
+  term.nameEn = original
+  term.namePtBr = term.nameEn
+  term.ptBrSourceId = term.sourceId
+  assert.ok(validateSeed(catalog, catalogRoot).some((error) => error.includes(`termo ${term.id}`)))
+})
+
+test('unconfirmed exige nome vazio e ptBrResolved não presume tradução', () => {
+  const catalog = loadCatalog(catalogPath)
+  const term = catalog.terms.find((entry) => entry.ptBrStatus === 'unconfirmed')
+  assert.ok(term)
+  term.namePtBr = 'Tradução sem confirmação'
+  assert.ok(validateSeed(catalog, catalogRoot).some((error) => error.includes(`termo ${term.id}`)))
+  term.namePtBr = null
+  term.ptBrSourceId = 'missing-source'
+  assert.ok(validateSeed(catalog, catalogRoot).some((error) => error.includes(`termo ${term.id}`)))
+})
+
 test('o validador lê um catálogo temporário sem versão', () => {
   const dir = mkdtempSync(join(tmpdir(), 'coral-seed-'))
   const broken = { manifest: {}, sources: [], terms: [], utensils: [], icons: [] }

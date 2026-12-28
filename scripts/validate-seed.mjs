@@ -17,6 +17,46 @@ export function loadCatalog(catalogPath) {
   return JSON.parse(readFileSync(catalogPath, 'utf8'))
 }
 
+function hasText(value) {
+  return typeof value === 'string' && value.trim() !== ''
+}
+
+export function ptBrIssue(term, sources) {
+  const { id, namePtBr, nameEn, ptBrStatus, ptBrSourceId, ptBrReference } = term
+  if (!hasText(nameEn)) return `O termo ${id} precisa do original em inglês.`
+  if (ptBrStatus === 'unconfirmed') {
+    return namePtBr != null || ptBrSourceId != null || ptBrReference != null
+      ? `O termo ${id} está pendente e não pode conter tradução ou confirmação.`
+      : null
+  }
+  if (ptBrStatus === 'confirmed' || ptBrStatus === 'game-shows-english') {
+    const source = sources.get(ptBrSourceId ?? term.sourceId)
+    if (!hasText(namePtBr) || source?.kind !== 'game-text') {
+      return `Nome pt-BR de ${id} precisa apontar para fonte do jogo.`
+    }
+    if (ptBrStatus === 'game-shows-english' && nameEn !== namePtBr) {
+      return `Inglês exibido pelo jogo em ${id} precisa coincidir com o original.`
+    }
+    return null
+  }
+  if (ptBrStatus !== 'editorial-approved' && ptBrStatus !== 'preserved-name') {
+    return `Status pt-BR desconhecido em ${id}.`
+  }
+  const kind = ptBrStatus === 'editorial-approved' ? 'editorial' : 'preserved-name'
+  if (!hasText(namePtBr) || !hasText(ptBrReference) || !hasText(ptBrSourceId)
+    || sources.get(ptBrSourceId)?.kind !== kind) {
+    return `A decisão de idioma do termo ${id} exige texto, referência e fonte ${kind}.`
+  }
+  if (kind === 'preserved-name' && (term.kind !== 'npc' || namePtBr !== nameEn || hasNpcTitle(nameEn))) {
+    return `O nome preservado do termo ${id} exige a grafia original de um NPC sem título.`
+  }
+  return null
+}
+
+export function hasNpcTitle(name) {
+  return /^(?:Chieftain|King|Queen|Princess)\b/i.test(name.trim())
+}
+
 export function validateSeed(catalog, catalogRoot) {
   const errors = []
   const version = catalog?.manifest?.catalogVersion
@@ -44,7 +84,7 @@ export function validateSeed(catalog, catalogRoot) {
     if (icon.iconStatus !== 'informed') {
       continue
     }
-    if (!icon.sourceId || !sources.has(icon.sourceId)) {
+    if (!['wiki', 'game-icon', 'manual-icon'].includes(sources.get(icon.sourceId)?.kind)) {
       errors.push(`Ícone informado de ${icon.termId} precisa de fonte.`)
     }
     if (!icon.assetPath || !existsSync(join(catalogRoot, icon.assetPath))) {
@@ -56,13 +96,8 @@ export function validateSeed(catalog, catalogRoot) {
     if (!term.sourceId || !sources.has(term.sourceId)) {
       errors.push(`O termo ${term.id} precisa de fonte.`)
     }
-    if (term.ptBrStatus !== 'confirmed' && term.ptBrStatus !== 'game-shows-english') {
-      continue
-    }
-    const source = sources.get(term.sourceId)
-    if (!term.namePtBr || source?.kind !== 'game-text') {
-      errors.push(`Nome pt-BR de ${term.id} precisa apontar para fonte do jogo.`)
-    }
+    const issue = ptBrIssue(term, sources)
+    if (issue) errors.push(issue)
   }
 
   for (const trace of catalog.fieldTraces ?? []) {

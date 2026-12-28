@@ -17,17 +17,17 @@ const defaultControls: ItemListControls = {
 
 const confirmedType: ItemListFilterOption = {
   id: 'vegetable',
-  displayName: { text: 'Vegetable', language: 'pt-BR', ptBrConfirmed: true },
+  displayName: { text: 'Vegetable', language: 'pt-BR', ptBrConfirmed: true, ptBrResolved: true },
 }
 
 const unconfirmedType: ItemListFilterOption = {
   id: 'fruit',
-  displayName: { text: 'Fruit', language: 'pt-BR', ptBrConfirmed: false },
+  displayName: { text: 'Fruit', language: 'pt-BR', ptBrConfirmed: false, ptBrResolved: false },
 }
 
 const unconfirmedGroup: ItemListFilterOption = {
   id: 'any-gem',
-  displayName: { text: 'Any gem', language: 'pt-BR', ptBrConfirmed: false },
+  displayName: { text: 'Any gem', language: 'pt-BR', ptBrConfirmed: false, ptBrResolved: false },
 }
 
 const searchCopy = {
