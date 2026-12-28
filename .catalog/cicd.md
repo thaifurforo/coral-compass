@@ -45,6 +45,12 @@ Os sensores do CI não abrem `coralisland.wiki`. Review, testes e QA que precise
 
 Os sensores do CI rodam por inteiro em cada pull request, inclusive quando o diff altera só documentação. Os gates de agentes seguem [workflow-automatico.md](workflow-automatico.md): commit que altera apenas documentação dispensa novos testes, QA e E2E pelos agentes; depois da primeira rodada, uma modificação pontual refaz esses gates só no que foi alterado ou no que a alteração pode impactar.
 
+### Custo e evidência operacional
+
+Até T-41 implementar e ativar sensores condicionais, a execução integral acima é obrigatória em cada pull request. A dispensa dos gates de agentes para documentação não reduz os passos de CI. T-42 ainda não alterou publicação pós-merge; portanto, manter o fluxo atual de deploy, smoke e release.
+
+Registrar duração observada por etapa, minutos totais do runner e custo faturado quando disponível. Tokens de agentes são medidos separadamente, sem presumir equivalência monetária. Como referência operacional, o PR #117, limitado a `.catalog/*.md`, teve no run 52226290082 cerca de 24 s para instalar Chromium e 75 s para E2E. Esses tempos documentam uma execução observada, não uma economia garantida nem custo monetário. Comparações futuras devem usar execuções normais equivalentes e incluir falhas, retries, manutenção e trabalho residual.
+
 O workflow [`.github/workflows/pr-gate.yml`](../.github/workflows/pr-gate.yml) valida o rastreio de todo pull request:
 
 1. O corpo fecha pelo menos uma issue com `Closes`, `Fixes` ou `Resolves`

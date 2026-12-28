@@ -27,11 +27,11 @@ A revisão da arquitetura para o ícone do jogo, a interface e as tasks foram ap
 
 Toda issue nova nasce no Project `Coral Compass` e com um épico (milestone) listado em [.catalog/project-tracking.md](.catalog/project-tracking.md). Cada pull request fecha uma issue, usa branch `{tipo}/{numero}-{slug}` e, quando aponta para `main`, leva exatamente uma label `release:*` coerente com o prefixo. O pull request não entra no Project e não recebe milestone. O merge em `main` publica o GitHub Pages de produção e a GitHub Release. A primeira versão formal é a estável `1.0.0`. O ambiente de teste fica em `https://thaifurforo.github.io/coral-compass/preview/` e publica à mão o pull request escolhido. O pipeline está em [.catalog/cicd.md](.catalog/cicd.md).
 
-O workflow automático de implementação está em [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md). A usuária escolhe as features, revisa requisitos e critérios, e dá ok antes do ciclo. Pergunta e conflito sobem antes do workflow começar. Implementação usa Composer. Review, testes e QA usam Grok, em sessões separadas. Depois dos gates, o agente mescla. A proteção de `main` continua só com os checks de CI e de rastreio.
+O workflow automático de implementação está em [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md). A usuária escolhe as features, revisa requisitos e critérios, e dá ok antes do ciclo. Pergunta e conflito sobem antes do workflow começar. Para cada papel, selecionar o modelo disponível de menor custo que passe nos casos de referência e tenha capacidade mínima para a tarefa. Implementação, review, testes e QA usam sessões independentes quando houver julgamento; registrar versão, consumo e motivo da escolha. Depois dos gates, o agente mescla. A proteção de `main` continua só com os checks de CI e de rastreio.
 
 ## Gates de agentes
 
-Quando os commits alteram apenas documentação, os agentes não fazem novos testes, QA e E2E. Os sensores do CI continuam em cada pull request.
+Quando os commits alteram apenas documentação, os agentes não fazem novos testes, QA e E2E. Os sensores do CI continuam integrais e obrigatórios em cada pull request até a ativação de T-41. A matriz de custo e evidência está em [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md).
 
 Depois dos primeiros testes, QA e E2E, uma modificação pontual refaz esses gates só no que foi alterado ou no que a alteração pode impactar. Não é necessário refazer a suíte inteira nem a jornada completa. O detalhe está em [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md).
 
