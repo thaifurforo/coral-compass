@@ -78,12 +78,44 @@ test('CA-INV.3: na aba Receitas, "abobora" acha a Torta e o Kimchi de Abóbora',
   )
 })
 
+test('CA-INV.3: "ABÓBORA" e "PUMPKIN" também acham a Torta e o Kimchi de Abóbora', async () => {
+  const catalog = await publishedCatalog()
+
+  for (const query of ['ABÓBORA', 'PUMPKIN']) {
+    const result = searchRecipes({ catalog, query, language: 'pt-BR' })
+    expect(result.hits.map((hit) => hit.id)).toEqual(
+      expect.arrayContaining(['recipe-pumpkin-pie', 'recipe-pumpkin-kimchi-aging-barrel-pickled-pumpkin']),
+    )
+  }
+})
+
+test('uma letra com marca de acento continua abaixo do mínimo da receita', async () => {
+  const catalog = await publishedCatalog()
+  const result = searchRecipes({ catalog, query: 'a\u0301', language: 'pt-BR' })
+
+  expect(result.status).toBe('idle')
+  expect(result.hits).toEqual([])
+})
+
 test('CA-INV.4: no Inventário, "abo" lista só itens com quantidade maior que zero', async () => {
   const catalog = await publishedCatalog()
   const state = personalState({ inventory: { pumpkin: 3, turnip: 2, okra: 0 } })
   const listed = listInventory(catalog, state, 'pt-BR', 'abo')
 
   expect(listed.map((entry) => entry.itemId).sort()).toEqual(['pumpkin', 'turnip'])
+})
+
+test('CA-INV.4: "abobora" e "ABÓBORA" listam a mesma quantidade de cada item com estoque', async () => {
+  const catalog = await publishedCatalog()
+  const state = personalState({ inventory: { pumpkin: 3, labu: 1, turnip: 2 } })
+  const summarize = (query: string) =>
+    listInventory(catalog, state, 'pt-BR', query).map((entry) => [entry.itemId, entry.quantity]).sort()
+
+  expect(summarize('abobora')).toEqual([
+    ['labu', 1],
+    ['pumpkin', 3],
+  ])
+  expect(summarize('ABÓBORA')).toEqual(summarize('abobora'))
 })
 
 test('o nome em inglês continua pesquisável, sem diferenciar maiúsculas nem acento', async () => {
