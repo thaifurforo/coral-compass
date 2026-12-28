@@ -146,6 +146,63 @@ test('deixa unconfirmed quando o mesmo inglês tem dois pt-BR no namespace do it
   assert.equal(mapped, null)
 })
 
+test('cada tipo de termo só aceita o texto do próprio contexto', () => {
+  const contexts = [
+    ['quality', 'SculptureQuality', 'Gold', 'Ouro'],
+    ['item-type', 'ItemCategory', 'Fruit', 'Fruta'],
+    ['gift-grade', 'DT_GiftReaction', 'Love', 'Adora'],
+    ['season', 'ST_Time', 'Fall', 'Outono'],
+    ['town-rank', 'TownRank', 'Rank', 'Nível'],
+    ['offering', 'Offering', 'Rare Crops', 'Plantações Raras'],
+    ['utensil', 'CookingUtensils', 'Pot', 'Panela'],
+    ['machine', 'CookingUtensils', 'Dehydrator', 'Desidratador'],
+    ['recipe', 'DT_CookingRecipes', 'Fish soup', 'Sopa de peixe'],
+  ]
+  for (const [kind, ns, en, pt] of contexts) {
+    const own = { ns, key: en, en, pt }
+    const others = ['', 'NPCName', 'Dialogue'].map((other) => ({ ns: other, key: en, en, pt: 'Outro sentido' }))
+    assert.deepEqual(mapTermFromGameText({ kind, nameEn: en }, [...others, own]), { namePtBr: pt, ptBrStatus: 'confirmed' }, kind)
+    assert.equal(mapTermFromGameText({ kind, nameEn: en }, others), null, kind)
+  }
+  assert.equal(mapTermFromGameText({ kind: 'mastery', nameEn: 'Gold' }, entries), null, 'tipo sem contexto conhecido')
+})
+
+test('receita prefere o texto de receita e só usa o do inventário na falta dele', () => {
+  const term = { kind: 'recipe', nameEn: 'Sauteed chard' }
+  const recipe = { ns: 'DT_CookingRecipes', key: 'recipe_1_name', en: 'Sauteed chard', pt: 'Acelga Refogada' }
+  const item = { ns: 'DT_InventoryItems', key: 'item_1_name', en: 'Sauteed chard', pt: 'Acelga salteada' }
+  assert.equal(mapTermFromGameText(term, [item, recipe]).namePtBr, 'Acelga Refogada')
+  assert.equal(mapTermFromGameText(term, [item]).namePtBr, 'Acelga salteada')
+  assert.equal(mapTermFromGameText(term, [item, { ...recipe, pt: null }]), null, 'receita vazia não herda o nome do item')
+})
+
+test('todo título conhecido fica para revisão, sem confundir nome que só começa igual', () => {
+  const map = (nameEn) =>
+    mapTermFromGameText({ kind: 'npc', nameEn }, [{ ns: 'NPCName', key: nameEn, en: nameEn, pt: `${nameEn} pt` }])
+  for (const nameEn of ['Chieftain', 'King Krakatoa', 'Princess Miranjani', 'Queen Nanda Devi']) {
+    assert.equal(map(nameEn), null, nameEn)
+  }
+  assert.equal(map('Kingsley').namePtBr, 'Kingsley pt')
+})
+
+test('captura divergente não muda o catálogo publicado e só os dois apelidos vão para revisão', () => {
+  const catalog = JSON.parse(readFileSync(join(here, '..', 'catalog', 'catalog.json'), 'utf8'))
+  const namespaces = {
+    recipe: 'DT_CookingRecipes', npc: 'NPCName', 'item-type': 'ItemCategory', 'gift-grade': 'DT_GiftReaction',
+    quality: 'SculptureQuality', 'town-rank': 'TownRank', 'ingredient-group': '',
+  }
+  const divergent = catalog.terms.map(({ kind, nameEn }) => ({
+    ns: namespaces[kind] ?? 'DT_InventoryItems', key: `${kind}_${nameEn}_name`, en: nameEn, pt: `Qualquer outro ${nameEn}`,
+  }))
+  const firstPass = applyGamePtBr(catalog, divergent, '2030-01-01')
+  assert.deepEqual(firstPass, catalog)
+  assert.deepEqual(applyGamePtBr(firstPass, divergent, '2030-01-01'), firstPass)
+
+  const report = collectGamePtBrReview(catalog, divergent)
+  assert.deepEqual(report.candidates, [])
+  assert.deepEqual(report.review.map((row) => [row.termId, row.reason]), [['krakatoa', 'apelido'], ['miranjani', 'apelido']])
+})
+
 test('a lista de nomes revisados permanece íntegra', () => {
   assert.equal(Object.keys(REVIEWED_PTBR).length, 53)
   assert.equal(REVIEWED_PTBR['ocean-scavengables'], 'Espólios do Oceano')

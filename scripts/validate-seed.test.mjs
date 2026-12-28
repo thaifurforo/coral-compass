@@ -279,6 +279,58 @@ test('receita que produz um grupo usa o nome do grupo, não o de um item dele', 
   }
 })
 
+test('os nomes conferidos na tela têm o texto, a fonte e os totais por categoria da conferência', () => {
+  const catalog = loadCatalog(catalogPath)
+  const source = catalog.sources.find((entry) => entry.id === 'game-screen-1-4-1252-2026-12-28')
+  assert.equal(source?.kind, 'game-text')
+  assert.equal(source.name.includes('1.4-1252'), true)
+  const checked = catalog.terms.filter((term) => term.ptBrSourceId === source.id)
+
+  const english = checked.filter((term) => term.ptBrStatus === 'game-shows-english')
+  const totals = {}
+  for (const { kind } of english) totals[kind] = (totals[kind] ?? 0) + 1
+  assert.deepEqual(totals, { item: 38, recipe: 28, 'town-rank': 5, quality: 1 })
+  assert.equal(catalog.terms.filter((term) => term.ptBrStatus === 'game-shows-english').length, english.length)
+
+  const translated = checked.filter((term) => term.ptBrStatus !== 'game-shows-english')
+  assert.equal(translated.every((term) => term.ptBrStatus === 'confirmed'), true)
+  assert.deepEqual(Object.fromEntries(translated.map((term) => [term.id, term.namePtBr])), {
+    'any-gem': 'Qualquer gema',
+    'any-bar': 'Qualquer barra',
+    'any-kelp': 'Qualquer alga',
+    'any-kelp-essence': 'Qualquer essência de alga',
+    'recipe-any-gem-slime-of-replication': 'Qualquer gema',
+    'recipe-any-bar-slime-of-replication': 'Qualquer barra',
+    'recipe-any-kelp-slime-of-replication': 'Qualquer alga',
+    'recipe-any-kelp-essence-slime-of-replication': 'Qualquer essência de alga',
+    'artisan-equipment': 'Equipamento artesanal',
+    'artisan-product': 'Produto artesanal',
+    'animal-product': 'Produto de Origem Animal',
+    'resource-processing': 'Equipamento de recursos',
+    consumable: 'Consumível',
+    fish: 'Peixe',
+    flower: 'Flor',
+    fruit: 'Fruta',
+    grain: 'Grão',
+    herb: 'Erva',
+    ranch: 'Rancho',
+    resource: 'Recurso',
+    scavengeable: 'Coletável',
+    vegetable: 'Vegetal',
+    'gift-grade-love': 'Adora',
+    'gift-grade-like': 'Gosta',
+    'gift-grade-dislike': 'Não gosta',
+    'gift-grade-hate': 'Odeia',
+    chieftain: 'Chefe',
+    'king-krakatoa': 'Rei Krakatoa',
+    'princess-miranjani': 'Princesa Miranjani',
+    'queen-nanda-devi': 'Rainha Nanda Devi',
+  })
+
+  const pending = catalog.terms.filter((term) => term.ptBrStatus === 'unconfirmed')
+  assert.deepEqual(pending.map((term) => term.id).sort(), ['krakatoa', 'miranjani'])
+})
+
 test('nome conferido na tela ou preservado tem um só rastro, com a fonte efetiva', () => {
   const catalog = loadCatalog(catalogPath)
   const traces = Map.groupBy(
