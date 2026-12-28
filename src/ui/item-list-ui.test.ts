@@ -3,8 +3,10 @@ import type { ItemListFilterOption } from '../runtime/item-list-options.ts'
 import type { ItemListControls } from '../types/catalog.ts'
 import {
   filterSelectsNeedPtBrWarning,
+  inventoryEmptyListMessage,
   inventoryHasStock,
   listFiltersActive,
+  searchEmptyListMessage,
 } from './item-list-ui.ts'
 
 const defaultControls: ItemListControls = {
@@ -44,4 +46,27 @@ test('inventário tem estoque quando alguma quantidade é positiva', () => {
   expect(inventoryHasStock({})).toBe(false)
   expect(inventoryHasStock({ turnip: 0 })).toBe(false)
   expect(inventoryHasStock({ turnip: 2 })).toBe(true)
+})
+
+const searchEmptyCopy = {
+  filterNoMatch: 'filtros',
+  searchNoResult: 'nome',
+}
+
+const inventoryEmptyCopy = {
+  filterNoMatch: 'filtros',
+  inventorySearchNoResult: 'nome',
+  inventoryEmpty: 'vazio',
+}
+
+test('mensagem vazia na busca prioriza filtros ativos sobre busca por nome', () => {
+  expect(searchEmptyListMessage(false, searchEmptyCopy)).toBe('nome')
+  expect(searchEmptyListMessage(true, searchEmptyCopy)).toBe('filtros')
+})
+
+test('mensagem vazia no inventário prioriza filtros, depois nome e por último inventário vazio', () => {
+  expect(inventoryEmptyListMessage(true, true, inventoryEmptyCopy)).toBe('filtros')
+  expect(inventoryEmptyListMessage(true, false, inventoryEmptyCopy)).toBe('filtros')
+  expect(inventoryEmptyListMessage(false, true, inventoryEmptyCopy)).toBe('nome')
+  expect(inventoryEmptyListMessage(false, false, inventoryEmptyCopy)).toBe('vazio')
 })

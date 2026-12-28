@@ -20,7 +20,7 @@ import type { StartedApp } from '../runtime/start-app.ts'
 import type { ItemListControls } from '../types/catalog.ts'
 import { copy } from './copy.ts'
 import { ItemListControlsPanel } from './ItemListControlsPanel.tsx'
-import { inventoryHasStock, listFiltersActive } from './item-list-ui.ts'
+import { inventoryEmptyListMessage, listFiltersActive } from './item-list-ui.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { ItemSheetScreen } from './item-sheet.tsx'
 import { QuantityField } from './QuantityField.tsx'
@@ -232,14 +232,13 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
         groupOptions={groupOptions}
         onControlsChange={updateListControls}
       />
-      {query.trim().length > 0 && items.length === 0 ? (
-        <p className="body-text">{text.inventorySearchNoResult}</p>
-      ) : null}
-      {query.trim().length === 0 && items.length === 0 ? (
+      {items.length === 0 ? (
         <p className="body-text">
-          {inventoryHasStock(started.personalState.inventory) && listFiltersActive(listControls)
-            ? text.filterNoMatch
-            : text.inventoryEmpty}
+          {inventoryEmptyListMessage(
+            listFiltersActive(listControls),
+            query.trim().length > 0,
+            text,
+          )}
         </p>
       ) : null}
 

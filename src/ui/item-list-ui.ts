@@ -23,3 +23,35 @@ export function filterSelectsNeedPtBrWarning(
 export function inventoryHasStock(inventory: Record<string, number>): boolean {
   return Object.values(inventory).some((quantity) => quantity > 0)
 }
+
+type SearchEmptyCopy = {
+  filterNoMatch: string
+  searchNoResult: string
+}
+
+type InventoryEmptyCopy = {
+  filterNoMatch: string
+  inventorySearchNoResult: string
+  inventoryEmpty: string
+}
+
+export function searchEmptyListMessage(
+  filtersActive: boolean,
+  text: SearchEmptyCopy,
+): string {
+  return filtersActive ? text.filterNoMatch : text.searchNoResult
+}
+
+export function inventoryEmptyListMessage(
+  filtersActive: boolean,
+  queryFilled: boolean,
+  text: InventoryEmptyCopy,
+): string {
+  if (filtersActive) {
+    return text.filterNoMatch
+  }
+  if (queryFilled) {
+    return text.inventorySearchNoResult
+  }
+  return text.inventoryEmpty
+}

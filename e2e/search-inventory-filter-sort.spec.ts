@@ -1,5 +1,11 @@
 import { expect, test, type Page } from '@playwright/test'
-import { gotoTab, openApp, resetPlayerState, searchItem } from './support.ts'
+import {
+  filterInventoryByName,
+  gotoTab,
+  openApp,
+  resetPlayerState,
+  searchItem,
+} from './support.ts'
 
 async function setListControl(
   page: Page,
@@ -128,6 +134,16 @@ test.describe('filtro e ordenação na busca e no inventário', () => {
     expect(ids).toEqual(expect.arrayContaining(['turnip']))
     expect(ids).not.toContain('shrimp')
 
+    await setListControl(page, 'search', 'type', 'fish')
+    await expect(page.getByText('Nenhum item corresponde aos filtros atuais.')).toBeVisible()
+    await expect(page.getByText('Nenhum item com esse nome. Tente outro trecho.')).toHaveCount(0)
+
+    await setListControl(page, 'search', 'type', 'all')
+    await setListControl(page, 'search', 'group', 'any-fish')
+    await expect(page.getByText('Nenhum item corresponde aos filtros atuais.')).toBeVisible()
+    await expect(page.getByText('Nenhum item com esse nome. Tente outro trecho.')).toHaveCount(0)
+    await setListControl(page, 'search', 'group', 'all')
+
     await gotoTab(page, 'inventario')
     await setListControl(page, 'inventory', 'type', 'all')
     await setListControl(page, 'inventory', 'group', 'all')
@@ -161,6 +177,14 @@ test.describe('filtro e ordenação na busca e no inventário', () => {
     await expect(page.getByText('Nenhum item no inventário. Informe a quantidade na Busca.')).toHaveCount(0)
 
     await setListControl(page, 'inventory', 'group', 'all')
+    await setListControl(page, 'inventory', 'type', 'all')
+    await filterInventoryByName(page, 'nabo')
+    await setListControl(page, 'inventory', 'type', 'fish')
+    await expect(page.getByText('Nenhum item corresponde aos filtros atuais.')).toBeVisible()
+    await expect(page.getByText('Nenhum item com esse nome. Tente outro trecho.')).toHaveCount(0)
+
+    await filterInventoryByName(page, '')
+    await setListControl(page, 'inventory', 'type', 'all')
     await setListControl(page, 'inventory', 'type', 'fruit')
     expect(await inventoryStockIds(page)).toEqual(['banana'])
     await expect(page.getByRole('heading', { name: 'Utensílios', level: 2 })).toBeVisible()

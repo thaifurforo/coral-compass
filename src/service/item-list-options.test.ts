@@ -51,4 +51,8 @@ test('as opções de tipo e de grupo seguem o idioma e a ordem alfabética', () 
 
   const groupsEn = listPublishedIngredientGroupOptions(catalog, 'en').map((entry) => entry.displayName.text)
   expect(groupsEn).toEqual(['Any Organic'])
+
+  const groupsPt = listPublishedIngredientGroupOptions(catalog, 'pt-BR')
+  expect(groupsPt[0]?.displayName.ptBrConfirmed).toBe(true)
+  expect(listPublishedItemTypeOptions(catalog, 'pt-BR')[1]?.displayName.ptBrConfirmed).toBe(false)
 })

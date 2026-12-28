@@ -13,7 +13,7 @@ import type { ItemListControls } from '../types/catalog.ts'
 import { copy } from './copy.ts'
 import { ItemListControlsPanel } from './ItemListControlsPanel.tsx'
 import type { UiLanguage } from './date-summary.ts'
-import { listFiltersActive } from './item-list-ui.ts'
+import { listFiltersActive, searchEmptyListMessage } from './item-list-ui.ts'
 import { ItemSheetScreen } from './item-sheet.tsx'
 import { QuantityField } from './QuantityField.tsx'
 import { RecipeSheetScreen } from './recipe-sheet.tsx'
@@ -218,9 +218,7 @@ export function SearchScreen({
         <div className="empty-state">
           <EmptyIllustration />
           <p className="body-text">
-            {query.trim() === '' && listFiltersActive(listControls)
-              ? text.filterNoMatch
-              : text.searchNoResult}
+            {searchEmptyListMessage(listFiltersActive(listControls), text)}
           </p>
         </div>
       ) : (
