@@ -11,10 +11,11 @@ const DEFAULT_REPOSITORY = 'thaifurforo/coral-compass'
 const BRANCH_PATTERN = /^(feature|fix|hotfix|chore|refactor|docs|release)\/([1-9]\d*)-([a-z0-9]+(?:-[a-z0-9]+)*)$/
 const VERSION_PATTERN = /^v(?<major>0|[1-9]\d*)\.(?<minor>0|[1-9]\d*)\.(?<patch>0|[1-9]\d*)$/
 const CLOSING_PATTERN = new RegExp([
+  String.raw`<!--[\s\S]*?(?:-->|$)|`,
   String.raw`(?<![\p{L}\p{M}\p{N}_])(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)(?:\s*:\s*|\s+)`,
-  String.raw`(?:(?<shortRepository>[\w.-]+/[\w.-]+)?#(?<shortNumber>\d+)`,
-  String.raw`|<?https?://(?:www\.)?github\.com/(?<urlRepository>[\w.-]+/[\w.-]+)/issues/(?<urlNumber>\d+))`,
-  String.raw`(?![\p{L}\p{M}\p{N}_])`,
+  String.raw`(?:(?<shortRepository>[\w.-]+/[\w.-]+)?#(?<shortNumber>\d+)(?![\p{L}\p{M}\p{N}_])`,
+  String.raw`|(?<openingAngle><)?https?://(?:www\.)?github\.com/(?<urlRepository>[\w.-]+/[\w.-]+)/issues/(?<urlNumber>\d+)`,
+  String.raw`(?:(?<closingAngle>>)|(?=[.,;:!)]*(?:\s|$))))`,
 ].join(''), 'giu')
 
 export function getLabelNames(labels = []) {
@@ -31,8 +32,12 @@ export function getClosingIssueNumbers(body, repository = DEFAULT_REPOSITORY) {
   const localRepository = repository.toLowerCase()
   const numbers = new Set()
   for (const { groups } of body.matchAll(CLOSING_PATTERN)) {
+    const issueNumber = groups.shortNumber ?? groups.urlNumber
+    if (!issueNumber || Boolean(groups.openingAngle) !== Boolean(groups.closingAngle)) {
+      continue
+    }
     const referenceRepository = groups.shortRepository ?? groups.urlRepository
-    const number = Number(groups.shortNumber ?? groups.urlNumber)
+    const number = Number(issueNumber)
     if (referenceRepository && referenceRepository.toLowerCase() !== localRepository) {
       throw new Error(`O pull request referencia uma issue de outro repositório: ${referenceRepository}#${number}.`)
     }

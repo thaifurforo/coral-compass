@@ -247,6 +247,41 @@ test('rejeita referências externas mesmo com o número de uma issue local', () 
   }
 })
 
+test('reconhece somente URLs completas de issues com delimitadores válidos', () => {
+  const issueUrl = 'https://github.com/thaifurforo/coral-compass/issues/72'
+  for (const invalid of [
+    `${issueUrl}/anything`,
+    `<${issueUrl}/anything>`,
+    `${issueUrl}.json`,
+    `${issueUrl}?query=extra`,
+    `<${issueUrl}`,
+    `${issueUrl}>`,
+  ]) {
+    assert.throws(
+      () => assertPullRequest({
+        pullRequest: pullRequest({ body: `Closes ${invalid}` }),
+        existingIssueNumbers: [72],
+      }),
+      /pelo menos uma issue/,
+      invalid,
+    )
+  }
+  assert.deepEqual(getClosingIssueNumbers(`Closes ${issueUrl}.`), [72])
+  assert.deepEqual(getClosingIssueNumbers(`Closes <${issueUrl}>.`), [72])
+})
+
+test('ignora referências de fechamento dentro de comentários HTML', () => {
+  assert.throws(
+    () => assertPullRequest({
+      pullRequest: pullRequest({ body: '<!-- Closes #72 -->' }),
+      existingIssueNumbers: [72],
+    }),
+    /pelo menos uma issue/,
+  )
+  const body = 'Closes #72\n<!--\nFixes outro/repo#72\n-->\n<!-- Resolves #73'
+  assert.deepEqual(getClosingIssueNumbers(body), [72])
+})
+
 test('PR empilhado que não aponta para main dispensa label de impacto', () => {
   assert.doesNotThrow(() =>
     assertPullRequest({
