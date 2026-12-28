@@ -29,13 +29,37 @@ import {
 
 const DAYS_PER_YEAR = DAYS_PER_SEASON * CALENDAR_SEASONS.length
 
+type SeasonRef = {
+  season: CalendarSeasonId
+  name: string
+}
+
 type HarvestText = {
-  sowSeason: string
+  verb: string
+  sow: SeasonRef
   sowDay: number
   growth: number
-  harvestSeason: string
+  harvest: SeasonRef
   harvestDay: number
   years: number
+}
+
+const ptSeasonPreposition: Record<CalendarSeasonId, string> = {
+  spring: 'na',
+  summer: 'no',
+  fall: 'no',
+  winter: 'no',
+}
+
+function ptSeason(ref: SeasonRef): string {
+  return `${ptSeasonPreposition[ref.season]} ${ref.name}`
+}
+
+function joinList(items: string[], conjunction: string): string {
+  if (items.length <= 1) {
+    return items.join('')
+  }
+  return `${items.slice(0, -1).join(', ')} ${conjunction} ${items[items.length - 1]}`
 }
 
 const kindLabels = {
@@ -59,10 +83,12 @@ const copy = {
     missingFact: 'não informado na fonte',
     missingRegrow: 'Rebrota: não informado na fonte.',
     locked: 'Semente ainda bloqueada pelo Town Rank.',
-    harvest: ({ sowSeason, sowDay, growth, harvestSeason, harvestDay, years }: HarvestText) =>
-      `Plantio na estação ${sowSeason}, dia ${sowDay}, com ${growth} dias: colhe na estação ${harvestSeason}, dia ${harvestDay}${years > 0 ? ', no ano seguinte' : ''}.`,
+    harvestVerb: 'colhe',
+    matureVerb: 'amadurece',
+    harvest: ({ verb, sow, sowDay, growth, harvest, harvestDay, years }: HarvestText) =>
+      `Plantio ${ptSeason(sow)}, dia ${sowDay}, com ${growth} dias: ${verb} ${ptSeason(harvest)}, dia ${harvestDay}${years > 0 ? ', no ano seguinte' : ''}.`,
     dieBeforeHarvest: 'A planta morre antes da colheita.',
-    wrongSeason: (seasons: string) => `Esta cultura só cresce em ${seasons}.`,
+    wrongSeason: (seasons: SeasonRef[]) => `Esta cultura só cresce ${joinList(seasons.map(ptSeason), 'e')}.`,
     greenhouse:
       'Com a estufa liberada, a cultura de terra não é tratada como morta na virada da estação.',
     twoSeason: 'Cultura de duas estações: a colheita cabe nas duas estações.',
@@ -84,10 +110,12 @@ const copy = {
     missingFact: 'not informed in the source',
     missingRegrow: 'Regrowth: not informed in the source.',
     locked: 'Seed still locked by Town Rank.',
-    harvest: ({ sowSeason, sowDay, growth, harvestSeason, harvestDay, years }: HarvestText) =>
-      `Planting in ${sowSeason}, day ${sowDay}, with ${growth} days: harvests in ${harvestSeason}, day ${harvestDay}${years > 0 ? ', in the following year' : ''}.`,
+    harvestVerb: 'harvests',
+    matureVerb: 'matures',
+    harvest: ({ verb, sow, sowDay, growth, harvest, harvestDay, years }: HarvestText) =>
+      `Planting in ${sow.name}, day ${sowDay}, with ${growth} days: ${verb} in ${harvest.name}, day ${harvestDay}${years > 0 ? ', in the following year' : ''}.`,
     dieBeforeHarvest: 'The plant dies before harvest.',
-    wrongSeason: (seasons: string) => `This crop only grows in ${seasons}.`,
+    wrongSeason: (seasons: SeasonRef[]) => `This crop only grows in ${joinList(seasons.map((ref) => ref.name), 'and')}.`,
     greenhouse: 'With the greenhouse unlocked, a land crop is not treated as dead at the season turn.',
     twoSeason: 'Two-season crop: the harvest fits within both seasons.',
     fruitPlantWindow: 'A fruit plant dies when its two-season window ends, except in the greenhouse.',
@@ -225,25 +253,28 @@ function evaluatePlanting(
     return { viable: false, reason: text.missingGrowth }
   }
 
-  const seasonText = seasons.map(seasonName).join(', ')
+  const seasonRefs = [...seasons]
+    .sort((left, right) => seasonIndex(left) - seasonIndex(right))
+    .map((season) => ({ season, name: seasonName(season) }))
   const current = normalizeSeason(state.season)
   if (current == null) {
-    return { viable: false, reason: text.wrongSeason(seasonText) }
+    return { viable: false, reason: text.wrongSeason(seasonRefs) }
   }
 
   const harvest = harvestOf(current, day, growth)
   const harvestLine = text.harvest({
-    sowSeason: seasonName(current),
+    verb: cropKind === 'fruit-tree' ? text.matureVerb : text.harvestVerb,
+    sow: { season: current, name: seasonName(current) },
     sowDay: day,
     growth,
-    harvestSeason: seasonName(harvest.season),
+    harvest: { season: harvest.season, name: seasonName(harvest.season) },
     harvestDay: harvest.day,
     years: harvest.years,
   })
   const inSeason = seasons.includes(current)
 
   if (cropKind === 'fruit-tree') {
-    const extra = inSeason ? '' : ` ${text.fruitTreeOffSeason}`
+    const extra = seasons.includes(harvest.season) ? '' : ` ${text.fruitTreeOffSeason}`
     return { viable: true, reason: `${text.fruitTree(growth)} ${harvestLine}${extra}` }
   }
 
@@ -252,7 +283,7 @@ function evaluatePlanting(
   }
 
   if (!inSeason) {
-    return { viable: false, reason: text.wrongSeason(seasonText) }
+    return { viable: false, reason: text.wrongSeason(seasonRefs) }
   }
 
   const offset = windowOffset(current, day, seasons)

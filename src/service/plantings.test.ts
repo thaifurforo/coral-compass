@@ -50,6 +50,14 @@ const catalog: CatalogDocument = {
       sourceId: 'wiki-turnip',
     },
     {
+      id: 'season-fall',
+      kind: 'season',
+      nameEn: 'Fall',
+      namePtBr: 'Outono',
+      ptBrStatus: 'confirmed',
+      sourceId: 'wiki-turnip',
+    },
+    {
       id: 'season-winter',
       kind: 'season',
       nameEn: 'Winter',
@@ -204,11 +212,11 @@ test('no dia 20, a cultura de 4 dias é viável e a de 10 dias é inviável', ()
   expect(listed.needsDate).toBe(false)
   expect(turnip?.harvest).toEqual({ season: 'spring', day: 24, years: 0 })
   expect(turnip?.reason).toBe(
-    'Plantio na estação Primavera, dia 20, com 4 dias: colhe na estação Primavera, dia 24.',
+    'Plantio na Primavera, dia 20, com 4 dias: colhe na Primavera, dia 24.',
   )
   expect(cauliflower?.harvest).toEqual({ season: 'summer', day: 2, years: 0 })
   expect(cauliflower?.reason).toBe(
-    'Plantio na estação Primavera, dia 20, com 10 dias: colhe na estação Verão, dia 2. A planta morre antes da colheita.',
+    'Plantio na Primavera, dia 20, com 10 dias: colhe no Verão, dia 2. A planta morre antes da colheita.',
   )
   expect(listed.viable.some((row) => row.itemId === 'cauliflower')).toBe(false)
 })
@@ -299,7 +307,7 @@ test('primavera dia 10 com 20 dias colhe no verão, dia 2, e a planta morre ante
   expect(listed.viable).toBe(false)
   expect(listed.row?.harvest).toEqual({ season: 'summer', day: 2, years: 0 })
   expect(listed.row?.reason).toBe(
-    'Plantio na estação Primavera, dia 10, com 20 dias: colhe na estação Verão, dia 2. A planta morre antes da colheita.',
+    'Plantio na Primavera, dia 10, com 20 dias: colhe no Verão, dia 2. A planta morre antes da colheita.',
   )
 })
 
@@ -315,7 +323,7 @@ test('cultura de duas estações que cruza o ano colhe na primavera do ano segui
 
   expect(inverno.viable).toBe(true)
   expect(inverno.row?.harvest).toEqual({ season: 'spring', day: 2, years: 1 })
-  expect(inverno.row?.reason).toContain('colhe na estação Primavera, dia 2, no ano seguinte.')
+  expect(inverno.row?.reason).toContain('colhe na Primavera, dia 2, no ano seguinte.')
   expect(primavera.viable).toBe(false)
   expect(primavera.row?.harvest).toEqual({ season: 'summer', day: 7, years: 0 })
   expect(primavera.row?.reason).toContain('A planta morre antes da colheita.')
@@ -341,7 +349,7 @@ test('com a estufa liberada, a cultura de terra segue viável e só o texto do d
   expect(cauliflower.viable).toBe(true)
   expect(cauliflower.row?.harvest).toEqual({ season: 'summer', day: 2, years: 0 })
   expect(cauliflower.row?.reason).toBe(
-    'Com a estufa liberada, a cultura de terra não é tratada como morta na virada da estação. Plantio na estação Primavera, dia 20, com 10 dias: colhe na estação Verão, dia 2.',
+    'Com a estufa liberada, a cultura de terra não é tratada como morta na virada da estação. Plantio na Primavera, dia 20, com 10 dias: colhe no Verão, dia 2.',
   )
 })
 
@@ -356,7 +364,7 @@ test('árvore sem dado de crescimento não usa 28 e não é viável', () => {
   expect(durian.row?.reason).toBe('Dias até a primeira colheita: não informado na fonte.')
 })
 
-test('árvore frutífera colhe no próprio tempo de crescimento e não morre fora da estação', () => {
+test('árvore frutífera amadurece no próprio tempo de crescimento e não morre fora da estação', () => {
   const durian = listFact(
     plantingFact({ itemId: 'durian', cropKind: 'fruit-tree', growthDays: 28, seasons: 'spring' }),
     { day: 10 },
@@ -364,10 +372,69 @@ test('árvore frutífera colhe no próprio tempo de crescimento e não morre for
 
   expect(durian.viable).toBe(true)
   expect(durian.row?.harvest).toEqual({ season: 'summer', day: 10, years: 0 })
-  expect(durian.row?.reason).toContain('Árvore frutífera leva 28 dias para amadurecer')
-  expect(durian.row?.reason).toContain('colhe na estação Verão, dia 10.')
-  expect(durian.row?.reason).not.toContain('dentro do dia 28')
+  expect(durian.row?.reason).toBe(
+    'Árvore frutífera leva 28 dias para amadurecer, não morre fora de estação e só frutifica na estação dela. Plantio na Primavera, dia 10, com 28 dias: amadurece no Verão, dia 10. Fora da estação dela, a árvore não frutifica.',
+  )
 })
+
+test('árvore que amadurece na própria estação não recebe a frase de fora da estação', () => {
+  const durian = listFact(
+    plantingFact({ itemId: 'durian', cropKind: 'fruit-tree', growthDays: 28, seasons: 'spring' }),
+    { season: 'winter', day: 10 },
+  )
+
+  expect(durian.row?.harvest).toEqual({ season: 'spring', day: 10, years: 1 })
+  expect(durian.row?.reason).toBe(
+    'Árvore frutífera leva 28 dias para amadurecer, não morre fora de estação e só frutifica na estação dela. Plantio no Inverno, dia 10, com 28 dias: amadurece na Primavera, dia 10, no ano seguinte.',
+  )
+})
+
+test('em inglês, a árvore amadurece em Summer e a frase de fora da estação segue o dia de amadurecer', () => {
+  const durian = listFact(
+    plantingFact({ itemId: 'durian', cropKind: 'fruit-tree', growthDays: 28, seasons: 'spring' }),
+    { day: 10 },
+    'en',
+  )
+
+  expect(durian.row?.reason).toBe(
+    'A fruit tree takes 28 days to mature, does not die off-season and only fruits in its season. Planting in Spring, day 10, with 28 days: matures in Summer, day 10. Outside its season, the tree does not fruit.',
+  )
+})
+
+test('cada estação do catálogo aparece no motivo em pt-BR, com a preposição certa', () => {
+  const estacoes = [
+    { season: 'spring', nome: 'Primavera', preposicao: 'na' },
+    { season: 'summer', nome: 'Verão', preposicao: 'no' },
+    { season: 'fall', nome: 'Outono', preposicao: 'no' },
+    { season: 'winter', nome: 'Inverno', preposicao: 'no' },
+  ] as const
+
+  estacoes.forEach(({ season, nome, preposicao }, index) => {
+    const outra = estacoes[(index + 1) % estacoes.length].season
+    const plantio = listFact(plantingFact({ itemId: `cultura-${season}`, growthDays: 4, seasons: season }), {
+      season,
+      day: 1,
+    })
+    const fora = listFact(plantingFact({ itemId: `fora-${season}`, growthDays: 4, seasons: season }), {
+      season: outra,
+      day: 1,
+    })
+
+    expect(plantio.row?.reason).toBe(
+      `Plantio ${preposicao} ${nome}, dia 1, com 4 dias: colhe ${preposicao} ${nome}, dia 5.`,
+    )
+    expect(fora.row?.reason).toBe(`Esta cultura só cresce ${preposicao} ${nome}.`)
+  })
+})
+
+test('duas estações erradas listam as estações do catálogo em ordem do ano', () => {
+  const ptBr = listFact(plantingFact({ itemId: 'duas', seasons: 'winter,spring' }), { season: 'summer' })
+  const en = listFact(plantingFact({ itemId: 'duas', seasons: 'winter,spring' }), { season: 'summer' }, 'en')
+
+  expect(ptBr.row?.reason).toBe('Esta cultura só cresce na Primavera e no Inverno.')
+  expect(en.row?.reason).toBe('This crop only grows in Spring and Winter.')
+})
+
 
 test('rebrota nula mostra não informado na fonte e nunca não rebrota', () => {
   const listed = listFact(plantingFact({ itemId: 'sem-dado', regrows: null }))
