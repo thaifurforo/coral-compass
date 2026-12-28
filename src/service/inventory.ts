@@ -7,7 +7,7 @@ import type {
   ResolvedGameIcon,
 } from '../types/catalog.ts'
 import type { PlayerState } from '../types/player-state.ts'
-import { resolveDisplayName } from './display-name.ts'
+import { resolveDisplayName, resolvedPtBrName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 import {
   applyDisplayNameCollisions,
@@ -75,22 +75,12 @@ function normalizeName(value: string): string {
   return value.trim().toLocaleLowerCase()
 }
 
-function confirmedPtBrName(term: GameTerm): string | null {
-  if (term.ptBrStatus !== 'confirmed') {
-    return null
-  }
-  if (typeof term.namePtBr !== 'string' || term.namePtBr.trim() === '') {
-    return null
-  }
-  return term.namePtBr
-}
-
 function matchesInventoryQuery(term: GameTerm, query: string): boolean {
   if (normalizeName(term.nameEn).includes(query)) {
     return true
   }
 
-  const ptBrName = confirmedPtBrName(term)
+  const ptBrName = resolvedPtBrName(term)
   return ptBrName !== null && normalizeName(ptBrName).includes(query)
 }
 
@@ -101,7 +91,7 @@ function displayForTerm(
 ): DisplayName {
   const term = termById(catalog, termId)
   if (!term) {
-    return { text: termId, language, ptBrConfirmed: false }
+    return { text: termId, language, ptBrConfirmed: false, ptBrResolved: false }
   }
   return resolveDisplayName(term, language)
 }

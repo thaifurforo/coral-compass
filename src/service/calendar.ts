@@ -129,7 +129,8 @@ function fallbackDisplayName(text: string, language: AppLanguage): DisplayName {
   return {
     text,
     language,
-    ptBrConfirmed: language === 'en',
+    ptBrConfirmed: false,
+    ptBrResolved: false,
   }
 }
 

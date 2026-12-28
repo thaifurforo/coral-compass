@@ -61,7 +61,7 @@ No desktop, as cinco abas ficam em uma linha. No celular, as cinco abas ficam na
 
 Configurações abre um painel no lugar do conteúdo da aba, como Exportar abre o estado pessoal. Fechar Configurações ou Exportar devolve a última aba escolhida. Nesta release o painel Configurações mostra só a escolha de quais presentes exibir. O interruptor de leitura de save completa, no mesmo painel, fica para a release posterior de leitura de save.
 
-O idioma padrão é pt-BR. O seletor troca para inglês e volta. Nome do jogo segue o idioma, com o texto do jogo em pt-BR. Se o status for `unconfirmed`, a tela mostra o nome em inglês e o aviso “Texto em pt-BR não confirmado. A tela mostra o nome em inglês.” Se o status for `game-shows-english`, a tela mostra o nome que o jogo exibe e não usa esse aviso.
+O idioma padrão é pt-BR. O seletor troca para inglês e volta. Em inglês, sempre se mostra o nome original. Em pt-BR, usa-se o nome resolvido por `DisplayName.ptBrResolved`, incluindo nomes oficiais, editoriais aprovados e preservados segundo o contrato do domínio. Se não estiver resolvido, a tela mostra o original em inglês e o aviso “Texto em pt-BR não confirmado. A tela mostra o nome em inglês.” `DisplayName.ptBrConfirmed` indica somente texto oficial comprovado pelo jogo. `game-shows-english` mostra o mesmo nome inglês do jogo sem aviso.
 
 O resumo da data mostra dia, estação e ano já gravados. Sem data, o resumo diz que a data ainda não foi informada.
 
@@ -255,7 +255,7 @@ Carregamento do catálogo é local e curto. Mesmo assim, a abertura não pode pa
 
 ## 8. Idioma na interface
 
-Textos de botão, estado e mensagem acompanham o idioma. Nomes do jogo não são traduzidos pela interface. O mockup ainda mostra alguns nomes em inglês porque o protótipo usou o texto ainda não confirmado. Na implementação, o nome em pt-BR entra quando o catálogo tiver o texto do jogo.
+Textos de botão, estado e mensagem acompanham o idioma. A interface não traduz nomes do jogo. O catálogo resolve os nomes conforme domínio: o jogo local precede a wiki oficial, e só demonstração do jogo comprova texto localizado. Quando faltar comprovação, a coleta usa lote manual com sugestões e campo livre ou pede imagem. Nunca usa ilustração representativa. A Fandom só confere divergência. Nomes editoriais aprovados e preservados aparecem apenas com a referência registrada exigida pelo contrato.
 
 ## 9. Gate de arquitetura
 

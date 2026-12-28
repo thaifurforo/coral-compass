@@ -60,5 +60,5 @@ export function resolveCatalogDisplayNames(
 }
 
 export function displayNameWarningVisible(name: DisplayName): boolean {
-  return name.language === 'pt-BR' && !name.ptBrConfirmed
+  return name.language === 'pt-BR' && !name.ptBrResolved
 }

@@ -144,7 +144,7 @@ export function RecipeSheetScreen({
               onOpenItem={onOpenItem}
             />
           </h1>
-          {language === 'pt-BR' && !recipe.displayName.ptBrConfirmed ? (
+          {language === 'pt-BR' && !recipe.displayName.ptBrResolved ? (
             <p className="alert">{text.ptBrUnconfirmed}</p>
           ) : null}
           {recipe.icon.status === 'missing' ? <p className="alert">{text.iconMissing}</p> : null}
@@ -181,7 +181,7 @@ export function RecipeSheetScreen({
                 />
                 <span>· {ingredient.quantity}</span>
               </span>
-              {language === 'pt-BR' && !ingredient.displayName.ptBrConfirmed ? (
+              {language === 'pt-BR' && !ingredient.displayName.ptBrResolved ? (
                 <span className="alert">{text.ptBrUnconfirmed}</span>
               ) : null}
               {ingredient.icon.status === 'missing' ? (
@@ -203,7 +203,7 @@ export function RecipeSheetScreen({
                           language={language}
                           onOpenItem={onOpenItem}
                         />
-                        {language === 'pt-BR' && !alternative.displayName.ptBrConfirmed ? (
+                        {language === 'pt-BR' && !alternative.displayName.ptBrResolved ? (
                           <span className="alert">{text.ptBrUnconfirmed}</span>
                         ) : null}
                         <IngredientStock
@@ -244,7 +244,7 @@ export function RecipeSheetScreen({
               language={language}
             />
             <span>{recipe.utensil.displayName.text}</span>
-            {language === 'pt-BR' && !recipe.utensil.displayName.ptBrConfirmed ? (
+            {language === 'pt-BR' && !recipe.utensil.displayName.ptBrResolved ? (
               <span className="alert">{text.ptBrUnconfirmed}</span>
             ) : null}
           </p>
@@ -260,7 +260,7 @@ export function RecipeSheetScreen({
               language={language}
             />
             <span>{recipe.machine.displayName.text}</span>
-            {language === 'pt-BR' && !recipe.machine.displayName.ptBrConfirmed ? (
+            {language === 'pt-BR' && !recipe.machine.displayName.ptBrResolved ? (
               <span className="alert">{text.ptBrUnconfirmed}</span>
             ) : null}
           </p>
@@ -280,7 +280,7 @@ export function RecipeSheetScreen({
         <>
           <h2>{text.unlockTitle}</h2>
           <p className="body-text">{recipe.unlock.displayName.text}</p>
-          {language === 'pt-BR' && !recipe.unlock.displayName.ptBrConfirmed ? (
+          {language === 'pt-BR' && !recipe.unlock.displayName.ptBrResolved ? (
             <p className="alert">{text.ptBrUnconfirmed}</p>
           ) : null}
         </>

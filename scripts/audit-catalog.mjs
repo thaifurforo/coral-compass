@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from '
 import { dirname, isAbsolute, join, relative, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { crc32 } from 'node:zlib'
-import { catalogRootFromFile, loadCatalog } from './validate-seed.mjs'
+import { catalogRootFromFile, loadCatalog, ptBrIssue } from './validate-seed.mjs'
 
 const PNG_SIGNATURE = Buffer.from('89504e470d0a1a0a', 'hex')
 const PNG_END = Buffer.from('0000000049454e44ae426082', 'hex')
@@ -88,19 +88,18 @@ export function auditCatalog(catalog, catalogRoot) {
 
   for (const term of terms.values()) {
     const { id, kind: termKind, nameEn, namePtBr, ptBrStatus, sourceId } = term
-    const context = { termKind, nameEn, ptBrStatus, sourceId }
-    const source = sources.get(sourceId)
-    if (!source) addGap('term', id, 'sourceId', 'fonte-ausente', context)
+    const context = { termKind, nameEn, ptBrStatus, sourceId, ptBrSourceId: term.ptBrSourceId }
+    if (!sources.has(sourceId)) addGap('term', id, 'sourceId', 'fonte-ausente', context)
+    if (term.ptBrSourceId != null && !sources.has(term.ptBrSourceId)) {
+      addGap('term', id, 'ptBrSourceId', 'fonte-ausente', context)
+    }
 
     if (ptBrStatus === 'game-shows-english') {
-      const showsOriginal = source?.kind === 'game-text'
-        && hasText(namePtBr) && hasText(nameEn)
-        && namePtBr.trim().toLowerCase() === nameEn.trim().toLowerCase()
-      const reason = showsOriginal ? 'ingles-a-revalidar' : 'evidencia-insuficiente'
+      const reason = ptBrIssue(term, sources) ? 'evidencia-insuficiente' : 'ingles-a-revalidar'
       addGap('term', id, 'ptBrStatus', reason, { ...context, namePtBr })
     } else if (ptBrStatus === 'unconfirmed' || !hasText(namePtBr)) {
       addGap('term', id, 'namePtBr', 'traducao-nao-confirmada', context)
-    } else if (ptBrStatus === 'confirmed' && source && source.kind !== 'game-text') {
+    } else if (ptBrIssue(term, sources)) {
       addGap('term', id, 'namePtBr', 'evidencia-insuficiente', { ...context, namePtBr })
     }
   }

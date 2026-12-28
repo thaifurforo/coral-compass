@@ -29,7 +29,7 @@ function PlantingCard({ row, missingLabel, unconfirmedLabel }: { row: PlantingRo
       <PlantingIcon row={row} missingLabel={missingLabel} />
       <div>
         <h3>{row.displayName.text}</h3>
-        {!row.displayName.ptBrConfirmed && row.displayName.language === 'pt-BR' ? (
+        {!row.displayName.ptBrResolved && row.displayName.language === 'pt-BR' ? (
           <p className="alert">{unconfirmedLabel}</p>
         ) : null}
         {row.seedLockedLabel ? <p className="alert">{row.seedLockedLabel}</p> : null}
@@ -175,7 +175,8 @@ export function CalendarScreen({ language, onCalendarSaved }: CalendarScreenProp
         </button>
       </form>
       {error ? <p className="alert">{error}</p> : null}
-      {form?.seasons.some((option) => language === 'pt-BR' && !option.displayName.ptBrConfirmed) ? (
+      {language === 'pt-BR' && form &&
+      [...form.seasons, ...form.townRanks].some((option) => !option.displayName.ptBrResolved) ? (
         <p className="alert">{text.calendarUnconfirmed}</p>
       ) : null}
       {!listed.needsDate ? null : <p className="body-text">{text.calendarNeedDate}</p>}

@@ -14,7 +14,7 @@ CREATE TABLE catalog_manifest (
 CREATE TABLE knowledge_source (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
-  kind TEXT NOT NULL, -- wiki | game-text
+  kind TEXT NOT NULL, -- wiki | game-text | editorial | preserved-name | game-icon | manual-icon
   url TEXT,
   captured_at TEXT NOT NULL
 );
@@ -24,9 +24,12 @@ CREATE TABLE game_term (
   kind TEXT NOT NULL, -- item | recipe | utensil | offering | altar | ingredient-group | item-type | quality | season | town-rank | machine | mastery | place | npc | gift-grade
   name_en TEXT NOT NULL,
   name_pt_br TEXT,
-  pt_br_status TEXT NOT NULL, -- confirmed | unconfirmed | game-shows-english
+  pt_br_status TEXT NOT NULL, -- confirmed | game-shows-english | editorial-approved | preserved-name | unconfirmed
   source_id TEXT NOT NULL,
-  FOREIGN KEY (source_id) REFERENCES knowledge_source(id)
+  pt_br_source_id TEXT,
+  pt_br_reference TEXT,
+  FOREIGN KEY (source_id) REFERENCES knowledge_source(id),
+  FOREIGN KEY (pt_br_source_id) REFERENCES knowledge_source(id)
 );
 
 CREATE TABLE item (
@@ -310,8 +313,10 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Busca, tipo, grupo e ordenação combinam na mesma lista. Com filtros ativos e lista vazia, a causa é o filtro e não apenas o nome digitado.
 - Ordenação alfabética usa o nome de exibição já resolvido no idioma da tela, comparado sem diferenciar maiúsculas nem acentos; em empate, compara o texto literal e depois o id do item. A ordem alfabética das opções nos selects de tipo e de grupo segue a mesma regra no idioma pedido. Ordenação por quantidade usa o estoque gravado. Ordenação por valor de venda usa o preço basic quando o item tem qualidade, ou single quando não tem; item não vendável ou sem preço informado fica por último nesse critério. Empate nos critérios numéricos cai para a mesma ordem alfabética.
 - Controles de tipo, grupo e ordenação ficam na sessão do Runtime, compartilhados entre Busca e Inventário. Não entram no estado pessoal nem no arquivo de exportação. Ao reabrir o aplicativo, voltam a `all`, `all` e ordem alfabética crescente.
-- Nome exibido: em `en`, `name_en`. Em `pt-BR`, `name_pt_br` quando `pt_br_status` for `confirmed`. Se o status for `game-shows-english`, mostra o nome que o jogo exibe em pt-BR e não sinaliza falta de confirmação. Se o status for `unconfirmed`, mostra `name_en` e sinaliza que o pt-BR não foi confirmado.
-- `name_pt_br` só entra como confirmado quando a fonte for o texto do jogo.
+- `GameTerm.sourceId` registra a fonte original do termo. `ptBrSourceId` é opcional e registra a fonte específica do nome em pt-BR. Registros oficiais antigos podem usar `sourceId` como fallback.
+- Nome exibido: em `en`, sempre `name_en`. Em `pt-BR`, `DisplayName.ptBrResolved` é verdadeiro para os estados oficiais `confirmed` e `game-shows-english`, além de `editorial-approved` e `preserved-name`. Nesses casos usa `name_pt_br`. Nos demais casos usa `name_en` e `DisplayName.ptBrConfirmed` é falso, com aviso na interface.
+- `ptBrStatus` aceita `confirmed`, `game-shows-english`, `editorial-approved`, `preserved-name` e `unconfirmed`. `confirmed` exige fonte `game-text`. `game-shows-english` também exige fonte oficial `game-text` e nome pt-BR idêntico a `name_en`. `editorial-approved` exige `ptBrSourceId` de tipo `editorial`. `preserved-name` exige `ptBrSourceId` de tipo `preserved-name`. Ambos exigem `ptBrReference` não vazia, que registra a decisão e sua referência sem dados pessoais.
+- Nome editorial aprovado precisa ser válido como nome do jogo. Nome preservado só é válido para NPC inequívoco e deve ser idêntico a `name_en`. Títulos precisam de revisão editorial. Estado `unconfirmed` não contém tradução resolvida.
 - Preço calculado: Bronze `basic * 1.15`, Silver `basic * 1.30`, Gold `basic * 1.50`, Osmium `basic * 2`. Arredonda para o inteiro mais próximo. Metade arredonda para cima. Preço próprio da fonte vence o multiplicador.
 - Crop Price não entra no preço.
 - Grupo genérico é cumprido por qualquer membro em estoque, somando quantidades até a pedida.
@@ -331,7 +336,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Limpar estado pessoal não apaga o catálogo.
 - A consulta devolve o ícone ingerido do termo. A UI não escolhe ícone pelo id e não busca a wiki.
 - Ícone com status `missing` não esconde o nome. A tela mostra o nome e o aviso de ícone ausente.
-- O ícone publicado é o ícone do jogo disponível na wiki registrada. Desenho próprio não substitui esse ícone.
+- O ícone publicado segue a ordem jogo local, wiki oficial e anexo manual quando ainda pendente. As fontes usam `game-icon`, `wiki` e `manual-icon`. A Fandom só confere divergências. Nunca usar ilustração representativa.
 - Presente de NPC vem da wiki preferida na ingestão. Entram todos os NPCs que a wiki lista com presentes. A consulta não lê a wiki durante o uso.
 - Graus publicados são só `love`, `like`, `dislike` e `hate`. Neutro ou ausente na fonte fica oculto na ficha e na aba Presentes.
 - Com escopo `wiki`, a ficha e a aba mostram todo fato publicado no catálogo. Com escopo `save-known`, só aparece fato cuja chave `npcId:itemId:grade` estiver em `known_gift_fact`.
@@ -342,11 +347,12 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 ## Fontes de verdade
 
 ### Catálogo
-- Fatos de preço, receita, museu, templo e plantio: wiki registrada na ingestão, com divergência anotada.
+- Fatos de preço, receita, museu, templo e plantio: wiki oficial registrada na ingestão, com divergência anotada.
 - Tipo de item (campo Type da ficha): wiki oficial registrada na ingestão, com conferência na Fandom quando aplicável.
 - Grupo de ingrediente para filtro: catálogo já publicado com receitas e membros de grupo; o filtro só consulta esse vínculo.
-- Ícone de item, receita, grupo de ingrediente e utensílio: arquivo do jogo baixado na ingestão, com a URL da wiki registrada.
-- Nome em pt-BR: texto do jogo. Wiki, guia e tradução literal não confirmam esse nome.
+- Ícone de item, receita, grupo de ingrediente e utensílio: procurar primeiro no jogo local e depois na wiki oficial. Se continuar pendente, anexar imagem manualmente, com fonte `manual-icon`. Usar tipos `game-icon`, `wiki` e `manual-icon` conforme a origem. Nunca usar ilustração representativa. A Fandom só confere divergências.
+- Nome em pt-BR e ícone do jogo: a instalação local tem prioridade. Só demonstração do jogo comprova texto localizado. Se indisponível, usar lote manual com sugestões e campo livre ou pedir imagem, nunca ilustração representativa. A wiki oficial rege os demais fatos e a Fandom serve só para conferir divergências.
+- Nome em pt-BR aprovado editorialmente ou preservado exige fonte e referência conforme o contrato de `GameTerm`. Guia ou tradução literal não confirmam texto do jogo.
 - Presente de NPC e nome de NPC: wiki preferida `coralisland.wiki`, com divergência anotada e Fandom só para conferência. Nome de NPC e de grau em pt-BR segue o texto do jogo quando confirmado.
 
 ### Estado pessoal

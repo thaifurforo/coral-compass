@@ -1,47 +1,32 @@
 import type { AppLanguage, DisplayName, GameTerm } from '../types/catalog.ts'
 
-function gamePtBrText(term: GameTerm): string | null {
-  if (typeof term.namePtBr !== 'string' || term.namePtBr.trim() === '') {
-    return null
+export function resolvedPtBrName(term: GameTerm): string | null {
+  const name = term.namePtBr
+  if (typeof name !== 'string' || !name.trim()) return null
+  if (term.ptBrStatus === 'editorial-approved' || term.ptBrStatus === 'preserved-name') {
+    if (!term.ptBrSourceId?.trim() || !term.ptBrReference?.trim()) return null
   }
-  return term.namePtBr
-}
 
-function hasKnownGameName(term: GameTerm): boolean {
-  return term.ptBrStatus === 'confirmed' || term.ptBrStatus === 'game-shows-english'
+  switch (term.ptBrStatus) {
+    case 'confirmed':
+    case 'editorial-approved':
+      return name
+    case 'game-shows-english':
+      return name === term.nameEn ? name : null
+    case 'preserved-name':
+      return term.kind === 'npc' && name === term.nameEn ? name : null
+    default:
+      return null
+  }
 }
 
 export function resolveDisplayName(term: GameTerm, language: AppLanguage): DisplayName {
-  if (language === 'en') {
-    return {
-      text: term.nameEn,
-      language,
-      ptBrConfirmed: hasKnownGameName(term),
-    }
-  }
-
-  if (term.ptBrStatus === 'confirmed') {
-    const confirmed = gamePtBrText(term)
-    if (confirmed) {
-      return {
-        text: confirmed,
-        language,
-        ptBrConfirmed: true,
-      }
-    }
-  }
-
-  if (term.ptBrStatus === 'game-shows-english') {
-    return {
-      text: gamePtBrText(term) ?? term.nameEn,
-      language,
-      ptBrConfirmed: true,
-    }
-  }
-
+  const name = resolvedPtBrName(term)
   return {
-    text: term.nameEn,
+    text: language === 'pt-BR' && name !== null ? name : term.nameEn,
     language,
-    ptBrConfirmed: false,
+    ptBrConfirmed: name !== null &&
+      (term.ptBrStatus === 'confirmed' || term.ptBrStatus === 'game-shows-english'),
+    ptBrResolved: name !== null,
   }
 }

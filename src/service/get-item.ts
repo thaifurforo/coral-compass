@@ -47,7 +47,7 @@ function displayForTerm(
 ): DisplayName {
   const term = termById(catalog, termId)
   if (!term) {
-    return { text: termId, language, ptBrConfirmed: language === 'en' }
+    return { text: termId, language, ptBrConfirmed: false, ptBrResolved: false }
   }
   return resolveDisplayName(term, language)
 }

@@ -8,7 +8,7 @@ import type {
   ItemSearchResult,
 } from '../types/catalog.ts'
 import type { PlayerState } from '../types/player-state.ts'
-import { resolveDisplayName } from './display-name.ts'
+import { resolveDisplayName, resolvedPtBrName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 import {
   applyDisplayNameCollisions,
@@ -23,22 +23,12 @@ function normalize(value: string): string {
   return value.trim().toLocaleLowerCase()
 }
 
-function confirmedPtBrName(term: GameTerm): string | null {
-  if (term.ptBrStatus !== 'confirmed') {
-    return null
-  }
-  if (typeof term.namePtBr !== 'string' || term.namePtBr.trim() === '') {
-    return null
-  }
-  return term.namePtBr
-}
-
 function matchesQuery(term: GameTerm, query: string): boolean {
   if (normalize(term.nameEn).includes(query)) {
     return true
   }
 
-  const ptBrName = confirmedPtBrName(term)
+  const ptBrName = resolvedPtBrName(term)
   return ptBrName !== null && normalize(ptBrName).includes(query)
 }
 

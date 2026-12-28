@@ -17,7 +17,7 @@ Tracking: `project_tracking.tool: github`. A solução técnica vive neste arqui
 
 ## Solução
 
-O MVP é um aplicativo web estático. React e TypeScript mostram as telas. O catálogo do jogo fica em JSON versionado, com fonte por campo, nome em inglês e em pt-BR, e o ícone do jogo já ingerido. As regras de preço, busca, receita, calendário, idioma e referência de ícone ficam fora da UI. O progresso pessoal fica no navegador e pode ser exportado e importado em arquivo local.
+O MVP é um aplicativo web estático. React e TypeScript mostram as telas. O catálogo do jogo fica em JSON versionado, com fonte por campo, nome original em inglês e resolução pt-BR rastreável. A wiki oficial rege os fatos. Para nomes e ícones, vale primeiro a instalação local, depois a wiki oficial e, se ainda pendente, um anexo manual. Só demonstração do jogo comprova texto localizado. Sem essa comprovação, o lote manual aceita sugestões e campo livre ou pede imagem, nunca ilustração representativa. A Fandom só confere divergência. Nomes editoriais aprovados e preservados exigem fonte e referência conforme [domain.md](./domain.md). As regras de preço, busca, receita, calendário, idioma e referência de ícone ficam fora da UI. O progresso pessoal fica no navegador e pode ser exportado e importado em arquivo local.
 
 A publicação de produção é o GitHub Pages em `https://thaifurforo.github.io/coral-compass/`. Cada pull request fecha uma issue, usa branch tipada e roda lint, type-check, testes, auditoria, o build com a base `/coral-compass/` e o gate de rastreio. O site de produção e a GitHub Release só atualizam depois do merge em `main`. A primeira versão formal do aplicativo é a estável `1.0.0`. O ambiente de teste fica em `https://thaifurforo.github.io/coral-compass/preview/` e só publica quando a pipe manual recebe o número do pull request.
 
@@ -27,7 +27,7 @@ Não há conta, API, leitura de save nem consulta à wiki durante o uso.
 
 - Motor de decisão, lucro e ranking de plantio
 - Servidor, banco remoto e sincronização
-- Tradução de nome do jogo pela interface
+- Resolução de nome do jogo pela interface
 - Busca do ícone na wiki durante o uso, ou escolha do ícone pela interface
 - Servidor de aplicação, container ou pasta `gh-pages` com o build commitado
 

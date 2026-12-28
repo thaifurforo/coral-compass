@@ -56,7 +56,7 @@ function GiftItemButton({
         <GiftItemIcon item={item} language={language} />
         <span className="search-result-body">
           <span className="search-result-name">{item.displayName.text}</span>
-          {language === 'pt-BR' && !item.displayName.ptBrConfirmed ? (
+          {language === 'pt-BR' && !item.displayName.ptBrResolved ? (
             <span className="alert">{text.ptBrUnconfirmed}</span>
           ) : null}
           {item.icon.status === 'missing' ? <span className="alert">{text.iconMissing}</span> : null}
@@ -160,6 +160,9 @@ export function GiftsScreen({ language, started, onStartedChange }: GiftsScreenP
             </option>
           ))}
         </select>
+        {language === 'pt-BR' && npcs.some((npc) => !npc.displayName.ptBrResolved) ? (
+          <p className="alert">{text.ptBrUnconfirmed}</p>
+        ) : null}
       </div>
 
       {npcId && giftsResult && !giftsResult.ok ? (
@@ -177,7 +180,7 @@ export function GiftsScreen({ language, started, onStartedChange }: GiftsScreenP
           {giftsResult.gifts.groups.map((group) => (
             <section className="gift-group" key={group.grade}>
               <h2>{group.gradeName.text}</h2>
-              {language === 'pt-BR' && !group.gradeName.ptBrConfirmed ? (
+              {language === 'pt-BR' && !group.gradeName.ptBrResolved ? (
                 <p className="alert">{text.ptBrUnconfirmed}</p>
               ) : null}
               <ul className="gift-item-list">

@@ -314,6 +314,7 @@ test('CA-05: em pt-BR a qualidade sem texto do jogo aparece em inglês com aviso
     text: 'Basic',
     language: 'pt-BR',
     ptBrConfirmed: false,
+    ptBrResolved: false,
   })
 })
 

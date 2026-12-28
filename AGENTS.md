@@ -39,7 +39,7 @@ Depois dos primeiros testes, QA e E2E, uma modificação pontual refaz esses gat
 
 Na máquina virtual do ciclo, a etapa de review, teste ou QA que exige abrir `https://coralisland.wiki` para validar dado é pulada quando o Cloudflare impede a leitura da página. O parecer registra o motivo, o status HTTP quando houver e que o campo da ficha não ficou legível. Esse pulo não reprova o gate sozinho. Os demais critérios do gate continuam valendo.
 
-A ingestão local com Chrome e sessão real continua sendo o caminho quando alguém estiver na própria máquina. O dado publicado continua sendo o da wiki oficial. Quando o Cloudflare bloquear a VM, a captura desse dado acontece fora da VM. A Fandom só confere divergência. O detalhe está em [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md).
+A ingestão local com Chrome e sessão real continua sendo o caminho quando alguém estiver na própria máquina. A wiki oficial rege os fatos e a Fandom só confere divergência. O jogo local tem prioridade para nomes e ícones. Só demonstração do jogo comprova texto localizado. Quando o Cloudflare bloquear a VM, a captura do fato da wiki acontece fora da VM. O detalhe está em [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md).
 
 ## Camadas
 
@@ -53,7 +53,7 @@ A UI não calcula preço, não classifica receita, não decide plantio, não tra
 
 Toda a documentação do repositório, descrições de commit e textos de acompanhamento devem ser escritos em português brasileiro, com acentuação correta.
 
-O aplicativo oferece pt-BR e inglês, com padrão pt-BR. Todo nome do jogo em pt-BR deve ser o texto do jogo, não tradução literal. A regra vale para item, receita, utensílio de cozinha, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina artesanal, local e qualquer outro termo que o jogo nomeia. O nome original em inglês também fica no catálogo. Quando o PRD citar um nome do jogo, pode usar o nome em inglês da wiki e, se o texto do jogo em pt-BR já estiver confirmado, pode citar os dois.
+O aplicativo oferece pt-BR e inglês, com padrão pt-BR. Para nomes e ícones, a instalação local tem prioridade. Para os demais fatos, vale a wiki oficial. Só demonstração do jogo comprova texto localizado. Se não houver essa comprovação, usar lote manual com sugestões e campo livre ou pedir imagem. Nunca usar ilustração representativa. A Fandom só confere divergência. Nome em pt-BR editorialmente aprovado ou preservado segue o contrato em [.catalog/domain.md](.catalog/domain.md). O nome original em inglês também fica no catálogo. Quando o PRD citar um nome do jogo, pode usar o nome em inglês da wiki e, se o texto do jogo em pt-BR já estiver confirmado, pode citar os dois.
 
 ## Repositório público
 
@@ -68,7 +68,7 @@ Não commitar, colar em issue, pull request, log ou documentação:
 
 Nome e e-mail de autor de commit não são dados sensíveis. Para reduzir exposição nos próximos commits, preferir o e-mail `noreply` do GitHub.
 
-Dados do jogo vindos da wiki podem ser versionados, com a fonte registrada. Nome em pt-BR só entra no catálogo quando a fonte for o texto do jogo.
+Dados do jogo podem ser versionados, com a fonte registrada. A wiki oficial rege os fatos. O jogo local prevalece para nomes e ícones. A Fandom serve só para divergências. Texto localizado só é comprovado por demonstração do jogo. Nomes editoriais aprovados ou preservados exigem referência registrada, sem dados pessoais.
 
 Antes de cada push, revisar o diff em busca de secret ou dado pessoal. Se algo sensível já tiver sido enviado, parar, avisar e orientar a rotação do segredo. Não tentar esconder o vazamento só apagando o arquivo no commit seguinte.
 

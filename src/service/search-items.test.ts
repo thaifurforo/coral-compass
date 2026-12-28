@@ -13,6 +13,11 @@ const turnipTerm: GameTerm = {
   sourceId: 'game-text-fixture',
 }
 
+const editorialTerm: GameTerm = {
+  id: 'editorial-fixture', kind: 'item', nameEn: 'Fixture', namePtBr: 'Nome editorial',
+  ptBrStatus: 'editorial-approved', sourceId: 'wiki-fixture', ptBrSourceId: 'editorial-fixture', ptBrReference: 'Referência fixture',
+}
+
 const cauliflowerTerm: GameTerm = {
   id: 'cauliflower',
   kind: 'item',
@@ -56,6 +61,10 @@ const cauliflowerItem: CatalogItem = {
   museumDonatable: false,
 }
 
+const editorialItem: CatalogItem = {
+  id: 'editorial-fixture', termId: 'editorial-fixture', sellable: true, hasQuality: false, museumDonatable: false,
+}
+
 const shrimpItem: CatalogItem = {
   id: 'shrimp',
   termId: 'shrimp',
@@ -87,8 +96,8 @@ function catalogFixture(overrides?: Partial<CatalogDocument>): CatalogDocument {
   return {
     manifest: { catalogVersion: 'seed-0.1.1', generatedAt: '2026-12-26' },
     sources: [],
-    terms: [turnipTerm, cauliflowerTerm, shrimpTerm, potTerm],
-    items: [turnipItem, cauliflowerItem, shrimpItem],
+    terms: [turnipTerm, editorialTerm, cauliflowerTerm, shrimpTerm, potTerm],
+    items: [turnipItem, editorialItem, cauliflowerItem, shrimpItem],
     utensils: [],
     machines: [],
     masteries: [],
@@ -107,6 +116,14 @@ function catalogFixture(overrides?: Partial<CatalogDocument>): CatalogDocument {
     ...overrides,
   }
 }
+
+test('a busca pelo nome editorial aprovado encontra e exibe o item em pt-BR', () => {
+  const result = searchItems({
+    catalog: catalogFixture(), query: 'Nome editorial', language: 'pt-BR', personalState: emptyPersonalState(),
+  })
+  expect(result.status).toBe('results')
+  expect(result.hits[0]?.displayName).toMatchObject({ text: 'Nome editorial', ptBrConfirmed: false, ptBrResolved: true })
+})
 
 function emptyPersonalState(): PlayerState {
   return {
@@ -186,7 +203,7 @@ test('com consulta vazia a busca devolve o catálogo inteiro', () => {
   })
 
   expect(result.status).toBe('results')
-  expect(result.hits.map((hit) => hit.id).sort()).toEqual(['cauliflower', 'shrimp', 'turnip'])
+  expect(result.hits.map((hit) => hit.id).sort()).toEqual(['cauliflower', 'editorial-fixture', 'shrimp', 'turnip'])
 })
 
 test('uma letra já filtra o catálogo', () => {
@@ -198,7 +215,7 @@ test('uma letra já filtra o catálogo', () => {
   })
 
   expect(result.status).toBe('results')
-  expect(result.hits.map((hit) => hit.id)).toEqual(['turnip'])
+  expect(result.hits.map((hit) => hit.id)).toEqual(['turnip', 'editorial-fixture'])
 })
 
 test('o hit da busca traz a quantidade gravada, inclusive zero fora do estoque', () => {
@@ -273,6 +290,7 @@ test('em pt-BR, o resultado mostra o texto confirmado do jogo', () => {
     text: 'Nabo-fixture',
     language: 'pt-BR',
     ptBrConfirmed: true,
+    ptBrResolved: true,
   })
 })
 

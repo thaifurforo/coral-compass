@@ -13,7 +13,7 @@ import type {
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
 import { defaultGiftPersonalFields } from './gift-consult.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
-import { resolveDisplayName } from './display-name.ts'
+import { resolveDisplayName, resolvedPtBrName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 
 const MIN_SEARCH_LENGTH = 2
@@ -106,22 +106,12 @@ function normalize(value: string): string {
   return value.trim().toLocaleLowerCase()
 }
 
-function confirmedPtBrName(term: GameTerm): string | null {
-  if (term.ptBrStatus !== 'confirmed') {
-    return null
-  }
-  if (typeof term.namePtBr !== 'string' || term.namePtBr.trim() === '') {
-    return null
-  }
-  return term.namePtBr
-}
-
 function matchesQuery(term: GameTerm, query: string): boolean {
   if (normalize(term.nameEn).includes(query)) {
     return true
   }
 
-  const ptBrName = confirmedPtBrName(term)
+  const ptBrName = resolvedPtBrName(term)
   return ptBrName !== null && normalize(ptBrName).includes(query)
 }
 
@@ -136,7 +126,7 @@ function displayForTerm(
 ): DisplayName {
   const term = termById(catalog, termId)
   if (!term) {
-    return { text: termId, language, ptBrConfirmed: false }
+    return { text: termId, language, ptBrConfirmed: false, ptBrResolved: false }
   }
   return resolveDisplayName(term, language)
 }
@@ -186,7 +176,8 @@ function combinedDisplayName(names: DisplayName[], language: AppLanguage): Displ
   return {
     text: names.map((name) => name.text).join(alternativeJoiner(language)),
     language,
-    ptBrConfirmed: names.every((name) => name.ptBrConfirmed),
+    ptBrConfirmed: names.length > 0 && names.every((name) => name.ptBrConfirmed),
+    ptBrResolved: names.length > 0 && names.every((name) => name.ptBrResolved),
   }
 }
 
@@ -387,6 +378,7 @@ function unlockDisplayName(
       text: `${masteryName.text} ${level}`.trim(),
       language,
       ptBrConfirmed: masteryName.ptBrConfirmed,
+      ptBrResolved: masteryName.ptBrResolved,
     }
   }
 
@@ -394,7 +386,8 @@ function unlockDisplayName(
   return {
     text,
     language,
-    ptBrConfirmed: language === 'en',
+    ptBrConfirmed: false,
+    ptBrResolved: false,
   }
 }
 

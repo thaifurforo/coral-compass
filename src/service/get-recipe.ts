@@ -25,7 +25,7 @@ function displayForTerm(
 ): DisplayName {
   const term = termById(catalog, termId)
   if (!term) {
-    return { text: termId, language, ptBrConfirmed: language === 'en' }
+    return { text: termId, language, ptBrConfirmed: false, ptBrResolved: false }
   }
   return resolveDisplayName(term, language)
 }
@@ -86,7 +86,7 @@ function ingredientView(
   return {
     position: ingredient.position,
     quantity: ingredient.quantity,
-    displayName: { text: alternative, language, ptBrConfirmed: language === 'en' },
+    displayName: { text: alternative, language, ptBrConfirmed: false, ptBrResolved: false },
     icon: { status: 'missing' },
     kind: 'alternative',
     itemId: null,
@@ -129,12 +129,14 @@ export function getRecipe(input: {
         text: `${masteryName.text} ${recipe.unlockLevel ?? ''}`.trim(),
         language: input.language,
         ptBrConfirmed: masteryName.ptBrConfirmed,
+        ptBrResolved: masteryName.ptBrResolved,
       }
     } else {
       unlockName = {
         text: recipe.unlockText?.trim() || recipe.unlockKind || '',
         language: input.language,
-        ptBrConfirmed: input.language === 'en',
+        ptBrConfirmed: false,
+        ptBrResolved: false,
       }
     }
   }

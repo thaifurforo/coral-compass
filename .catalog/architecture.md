@@ -345,10 +345,10 @@ Consequências: implementação simples. A jogadora ainda precisa exportar, porq
 RF/RNF atendido: RF-12, RF-13, RNF-01, RNF-05, RNF-08.
 
 ### ADR-04
-Decisão: cada nome do jogo tem id estável, texto em inglês e texto em pt-BR com status de confirmação.
+Decisão: cada nome do jogo tem id estável, texto original em inglês, fonte original e resolução de pt-BR separada, com status e fonte próprios.
 Contexto: a busca aceita os dois idiomas, a tela segue o idioma escolhido e o pt-BR tem de ser o texto do jogo.
 Alternativas: guardar só o nome em inglês e traduzir na UI; guardar só o nome do idioma atual.
-Consequências: a UI não traduz. Nome sem confirmação cai para o inglês e mostra o aviso. Trocar idioma não troca o id gravado no estado pessoal.
+Consequências: `GameTerm.sourceId` identifica a fonte original e `ptBrSourceId` opcional identifica a fonte do nome localizado. Registros oficiais antigos podem usar `sourceId` como fallback. `DisplayName.ptBrConfirmed` vale somente para nomes oficiais de `source.kind` `game-text` com estado `confirmed` ou `game-shows-english`. `DisplayName.ptBrResolved` vale para esses nomes oficiais e também para `editorial-approved` e `preserved-name`. Em inglês sempre se mostra o original. Em pt-BR, nome não resolvido cai para o original e mostra aviso. `game-shows-english` exige nome idêntico ao original. Os estados editoriais exigem `ptBrSourceId` do tipo correspondente e `ptBrReference` não vazia, sem dados pessoais. Nome preservado só vale para NPC inequívoco idêntico ao original. Títulos exigem revisão. Texto localizado só se comprova por demonstração do jogo. A instalação local prevalece para nomes e ícones. A wiki oficial rege os demais fatos, e a Fandom só confere divergências. Sem evidência, o lote manual aceita sugestões e campo livre ou pede imagem, nunca usa ilustração representativa. Trocar idioma não troca o id gravado no estado pessoal.
 RF/RNF atendido: RF-01, RF-07, RF-14, RNF-04, RNF-06, RNF-09.
 
 ### ADR-05
@@ -362,14 +362,14 @@ RF/RNF atendido: RF-02, RF-09, RF-11, RF-14, RNF-02.
 Decisão: ingestão do catálogo fora do aplicativo, com fonte por campo.
 Contexto: o PRD proíbe leitura automática da wiki durante o uso e exige fonte rastreável.
 Alternativas: scraper dentro do app; catálogo editável pela jogadora.
-Consequências: o aplicativo lê catálogo pronto. Divergência entre wikis fica registrada na ingestão. Nome em pt-BR sem texto do jogo fica não confirmado.
+Consequências: o aplicativo lê catálogo pronto. A wiki oficial rege os fatos, com divergências registradas e Fandom apenas como conferência. A instalação local prevalece para nomes e ícones. Texto pt-BR sem comprovação no jogo não é declarado oficial. Decisões editoriais e nomes preservados seguem o contrato de ADR-04.
 RF/RNF atendido: RNF-03, RNF-06, RNF-09.
 
 ### ADR-07
-Decisão: o ícone do jogo entra no catálogo na ingestão, com o arquivo e a fonte da wiki. Cada consulta que mostra item, receita, grupo, utensílio ou cultura devolve essa referência.
-Contexto: a direção visual aprovada exige o ícone do jogo. O aplicativo não lê a wiki durante o uso, e a UI não escolhe ícone pelo id.
+Decisão: o ícone entra no catálogo na ingestão com arquivo e fonte. Cada consulta que mostra item, receita, grupo, utensílio ou cultura devolve essa referência.
+Contexto: a direção visual aprovada exige ícones rastreáveis. O aplicativo não lê a wiki durante o uso, e a UI não escolhe ícone pelo id.
 Alternativas: a UI montar o ícone pelo id; buscar a wiki na consulta; mostrar só o nome quando o arquivo faltar.
-Consequências: atualizar ícone exige nova versão do catálogo. Ícone não ingerido aparece como ausente, e o nome continua visível. O arquivo de exportação pessoal não leva o catálogo nem os ícones.
+Consequências: a busca do ícone segue jogo local, wiki oficial e, se ainda pendente, anexo manual. As fontes usam `game-icon`, `wiki` e `manual-icon`. A Fandom só confere divergências e nunca se usa ilustração representativa. Atualizar ícone exige nova versão do catálogo. Ícone não ingerido aparece como ausente, e o nome continua visível. O arquivo de exportação pessoal não leva o catálogo nem os ícones.
 RF/RNF atendido: RF-01, RF-03, RF-07, RF-08, RF-09, RF-11, RNF-03, RNF-09.
 
 ### ADR-08
