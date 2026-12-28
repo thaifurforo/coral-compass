@@ -60,7 +60,7 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.0')
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.1')
   assert.equal(catalog.items.length, 1097)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
@@ -261,6 +261,34 @@ test('o semente confirma Turnip, utensílios e Fish soup pelo texto do jogo', ()
     assert.equal(term?.namePtBr, namePtBr, id)
     assert.equal(term?.ptBrStatus, 'confirmed', id)
     assert.equal(sources.get(term.sourceId)?.kind, 'game-text', id)
+  }
+})
+
+test('receita que produz um grupo usa o nome do grupo, não o de um item dele', () => {
+  const catalog = loadCatalog(catalogPath)
+  const terms = new Map(catalog.terms.map((term) => [term.id, term]))
+  const recipes = catalog.recipes.filter((recipe) => recipe.outputGroupId)
+  assert.equal(recipes.length, 8)
+  for (const recipe of recipes) {
+    const { namePtBr } = terms.get(recipe.termId)
+    const memberNames = catalog.ingredientGroupMembers
+      .filter((member) => member.groupId === recipe.outputGroupId)
+      .map((member) => terms.get(member.itemId).namePtBr)
+    assert.equal(memberNames.includes(namePtBr), false, `${recipe.id}: ${namePtBr}`)
+    assert.equal(namePtBr, terms.get(recipe.outputGroupId).namePtBr, recipe.id)
+  }
+})
+
+test('nome conferido na tela ou preservado tem um só rastro, com a fonte efetiva', () => {
+  const catalog = loadCatalog(catalogPath)
+  const traces = Map.groupBy(
+    catalog.fieldTraces.filter((trace) => trace.entityKind === 'term' && trace.fieldName === 'namePtBr'),
+    (trace) => trace.entityId,
+  )
+  const terms = catalog.terms.filter((term) => term.ptBrSourceId)
+  assert.equal(terms.length > 0, true)
+  for (const term of terms) {
+    assert.deepEqual(traces.get(term.id)?.map((trace) => trace.sourceId), [term.ptBrSourceId], term.id)
   }
 })
 

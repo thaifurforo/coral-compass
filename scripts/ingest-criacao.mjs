@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { applyGamePtBr, summarizePtBr } from './map-game-ptbr.mjs'
+import { applyGamePtBr, restorePublishedPtBr, summarizePtBr } from './map-game-ptbr.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..')
@@ -383,6 +383,7 @@ function ensureGroup(catalog, groupName, sourceId) {
 }
 
 const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
+const publishedCatalog = { ...catalog }
 const entries = JSON.parse(readFileSync(entriesPath, 'utf8'))
 const crafting = JSON.parse(readFileSync(craftingPath, 'utf8'))
 
@@ -551,7 +552,7 @@ for (const row of rows) {
 
 catalog.items.sort((left, right) => left.id.localeCompare(right.id))
 
-const withPtBr = applyGamePtBr(catalog, entries, CAPTURED_AT)
+const withPtBr = applyGamePtBr(restorePublishedPtBr(catalog, publishedCatalog), entries, CAPTURED_AT)
 withPtBr.manifest = {
   catalogVersion: CATALOG_VERSION,
   generatedAt: CAPTURED_AT,

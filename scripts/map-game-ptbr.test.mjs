@@ -1,6 +1,19 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { copyFileSync, existsSync, linkSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import test from 'node:test'
-import { applyGamePtBr, mapTermFromGameText, REVIEWED_PTBR } from './map-game-ptbr.mjs'
+import {
+  applyGamePtBr,
+  collectGamePtBrReview,
+  mapTermFromGameText,
+  restorePublishedPtBr,
+  REVIEWED_PTBR,
+} from './map-game-ptbr.mjs'
+
+const here = dirname(fileURLToPath(import.meta.url))
 
 const entries = [
   { ns: 'DT_InventoryItems', key: 'item_21005_name', en: 'Turnip', pt: 'Nabo' },
@@ -14,7 +27,7 @@ const entries = [
   { ns: '', key: 'crop-altar', en: 'Crop Altar', pt: 'Altar de Plantações' },
   { ns: '', key: 'guardian-altar', en: 'Guardian Altar', pt: 'Altar do Guardião' },
   { ns: 'DT_InventoryItems', key: 'item_lily_name', en: 'Lily', pt: 'Lírio' },
-  { ns: '', key: 'lily-npc', en: 'Lily', pt: 'Lily' },
+  { ns: 'NPCName', key: 'Lily', en: 'Lily', pt: 'Lily' },
   { ns: 'DT_InventoryItems', key: 'item_snowdrop_name', en: 'Snowdrop', pt: 'Galanthus' },
   { ns: '', key: 'snowdrop-other', en: 'Snowdrop', pt: 'Galanto' },
 ]
@@ -24,9 +37,75 @@ test('confirma o nome do item pelo texto de DT_InventoryItems', () => {
   assert.deepEqual(mapped, { namePtBr: 'Nabo', ptBrStatus: 'confirmed' })
 })
 
-test('marca game-shows-english quando a chave pt-BR falta e o jogo volta ao inglês', () => {
-  const mapped = mapTermFromGameText({ kind: 'item', nameEn: 'Banana' }, entries)
+test('campo pt-BR vazio não vira game-shows-english', () => {
+  for (const pt of [null, undefined, '', '   ']) {
+    const mapped = mapTermFromGameText({ kind: 'item', nameEn: 'Banana' }, [
+      { ns: 'DT_InventoryItems', key: 'item_21021_name', en: 'Banana', pt },
+    ])
+    assert.equal(mapped, null)
+  }
+})
+
+test('texto pt-BR explícito igual ao inglês mantém o formato game-shows-english', () => {
+  const mapped = mapTermFromGameText({ kind: 'item', nameEn: 'Banana' }, [
+    { ns: 'DT_InventoryItems', key: 'item_21021_name', en: 'Banana', pt: 'Banana' },
+  ])
   assert.deepEqual(mapped, { namePtBr: 'Banana', ptBrStatus: 'game-shows-english' })
+})
+
+test('NPC Lily não recebe o nome da flor', () => {
+  const term = { kind: 'npc', nameEn: 'Lily' }
+  assert.deepEqual(mapTermFromGameText(term, entries), { namePtBr: 'Lily', ptBrStatus: 'game-shows-english' })
+  assert.equal(mapTermFromGameText(term, entries.filter((entry) => entry.ns !== 'NPCName')), null)
+  assert.equal(mapTermFromGameText({ kind: 'item', nameEn: 'Lily' }, entries).namePtBr, 'Lírio')
+})
+
+test('Any gem não recebe o nome de uma gema, nem no namespace global', () => {
+  const term = { kind: 'ingredient-group', nameEn: 'Any gem' }
+  const amber = [
+    { ns: 'DT_InventoryItems', key: 'item_amber_name', en: 'Any gem', pt: 'Âmbar' },
+    { ns: '', key: 'amber-label', en: 'Any gem', pt: 'Âmbar' },
+  ]
+  assert.equal(mapTermFromGameText(term, amber), null)
+  assert.deepEqual(
+    mapTermFromGameText(term, [...amber, { ns: '', key: 'any-gem', en: 'Any gem', pt: 'Qualquer gema' }]),
+    { namePtBr: 'Qualquer gema', ptBrStatus: 'confirmed' },
+  )
+})
+
+test('a chave de descrição não serve de nome, mesmo no namespace do item', () => {
+  const mapped = mapTermFromGameText({ kind: 'item', nameEn: 'Milk' }, [
+    { ns: 'DT_InventoryItems', key: 'item_milk_description', en: 'Milk', pt: 'Leite fresco' },
+  ])
+  assert.equal(mapped, null)
+})
+
+test('item sem nome no inventário não herda texto de outro contexto', () => {
+  assert.equal(mapTermFromGameText({ kind: 'item', nameEn: 'Milk' }, [
+    { ns: '', key: 'milk-verb', en: 'Milk', pt: 'Ordenhar' },
+  ]), null)
+})
+
+test('Murex mantém a exceção revisada fora do inventário', () => {
+  const term = { kind: 'item', nameEn: 'Murex' }
+  assert.deepEqual(mapTermFromGameText(term, [{ ns: 'Other', key: 'murex', en: 'Murex', pt: 'Múrex' }]), {
+    namePtBr: 'Múrex', ptBrStatus: 'confirmed',
+  })
+  assert.equal(mapTermFromGameText(term, [{ ns: 'Other', key: 'murex', en: 'Murex', pt: 'Outro' }]), null)
+})
+
+test('NPC com título fica para revisão', () => {
+  assert.equal(mapTermFromGameText({ kind: 'npc', nameEn: 'King Krakatoa' }, [
+    { ns: 'NPCName', key: 'KingKrakatoa', en: 'King Krakatoa', pt: 'Rei Krakatoa' },
+  ]), null)
+})
+
+test('entradas conflitantes na mesma chave não resolvem o nome', () => {
+  const turnip = { ns: 'DT_InventoryItems', key: 'item_1_name', en: 'Turnip', pt: 'Nabo' }
+  const term = { kind: 'item', nameEn: 'Turnip' }
+  assert.equal(mapTermFromGameText(term, [turnip, { ...turnip, pt: 'Rabanete' }]), null)
+  assert.equal(mapTermFromGameText(term, [turnip, { ...turnip, en: 'Radish', pt: 'Rabanete' }]), null)
+  assert.equal(mapTermFromGameText(term, [turnip, { ...turnip }]).namePtBr, 'Nabo')
 })
 
 test('usa o namespace do item quando o inglês também aparece com outro sentido', () => {
@@ -61,97 +140,283 @@ test('completa o altar pelo texto do jogo quando o catálogo omite Altar', () =>
 
 test('deixa unconfirmed quando o mesmo inglês tem dois pt-BR no namespace do item', () => {
   const mapped = mapTermFromGameText({ kind: 'item', nameEn: 'Snowdrop' }, [
-    { ns: 'DT_InventoryItems', key: 'a', en: 'Snowdrop', pt: 'Galanthus' },
-    { ns: 'DT_InventoryItems', key: 'b', en: 'Snowdrop', pt: 'Galanto' },
+    { ns: 'DT_InventoryItems', key: 'item_a_name', en: 'Snowdrop', pt: 'Galanthus' },
+    { ns: 'DT_InventoryItems', key: 'item_b_name', en: 'Snowdrop', pt: 'Galanto' },
   ])
   assert.equal(mapped, null)
 })
 
-test('aplica a fonte do jogo só nos termos resolvidos e preserva o inglês publicado', () => {
-  const catalog = applyGamePtBr(
-    {
-      sources: [{ id: 'wiki-turnip', name: 'Turnip', kind: 'wiki', url: 'https://coralisland.wiki/wiki/Turnip' }],
-      terms: [
-        {
-          id: 'turnip',
-          kind: 'item',
-          nameEn: 'Turnip',
-          namePtBr: null,
-          ptBrStatus: 'unconfirmed',
-          sourceId: 'wiki-turnip',
-        },
-        {
-          id: 'snowdrop',
-          kind: 'item',
-          nameEn: 'Snowdrop',
-          namePtBr: null,
-          ptBrStatus: 'unconfirmed',
-          sourceId: 'wiki-snowdrop',
-        },
-      ],
-      fieldTraces: [],
-    },
-    [
-      ...entries,
-      { ns: 'DT_InventoryItems', key: 'snow-a', en: 'Snowdrop', pt: 'Galanthus' },
-      { ns: 'DT_InventoryItems', key: 'snow-b', en: 'Snowdrop', pt: 'Galanto' },
-    ],
-    '2026-12-26',
-  )
-
-  const turnip = catalog.terms.find((term) => term.id === 'turnip')
-  const snowdrop = catalog.terms.find((term) => term.id === 'snowdrop')
-  assert.equal(turnip.nameEn, 'Turnip')
-  assert.equal(turnip.namePtBr, 'Nabo')
-  assert.equal(turnip.ptBrStatus, 'confirmed')
-  assert.equal(turnip.sourceId, 'game-text-coral-island')
-  assert.equal(snowdrop.ptBrStatus, 'unconfirmed')
-  assert.equal(snowdrop.sourceId, 'wiki-snowdrop')
-  assert.equal(catalog.sources.some((source) => source.kind === 'game-text'), true)
-})
-
-test('aplica o nome revisado quando a chave automática não é única', () => {
+test('a lista de nomes revisados permanece íntegra', () => {
   assert.equal(Object.keys(REVIEWED_PTBR).length, 53)
   assert.equal(REVIEWED_PTBR['ocean-scavengables'], 'Espólios do Oceano')
   assert.equal(REVIEWED_PTBR['any-egg'], 'Qualquer Ovo')
   assert.equal(REVIEWED_PTBR['recipe-sauteed-chard'], 'Acelga Refogada')
   assert.equal(REVIEWED_PTBR['sauteed-chard'], 'Acelga salteada')
+})
 
-  const catalog = applyGamePtBr(
-    {
-      sources: [{ id: 'wiki-lake-temple', name: 'Lake Temple', kind: 'wiki', url: 'https://coralisland.wiki/wiki/Lake_Temple' }],
-      terms: [
-        {
-          id: 'ocean-scavengables',
-          kind: 'offering',
-          nameEn: 'Ocean Scavengables',
-          namePtBr: null,
-          ptBrStatus: 'unconfirmed',
-          sourceId: 'wiki-lake-temple',
-        },
-        {
-          id: 'any-egg',
-          kind: 'ingredient-group',
-          nameEn: 'Any egg',
-          namePtBr: null,
-          ptBrStatus: 'unconfirmed',
-          sourceId: 'wiki-any-egg',
-        },
-      ],
-      fieldTraces: [],
-    },
-    [
-      { ns: '', key: 'any-egg-a', en: 'Any Egg', pt: 'Qualquer Ovo' },
-      { ns: '', key: 'any-egg-b', en: 'Any Egg', pt: 'Quaisquer Ovos' },
+function term(id, kind, nameEn, extra = {}) {
+  return { id, kind, nameEn, namePtBr: null, ptBrStatus: 'unconfirmed', sourceId: 'wiki', ...extra }
+}
+
+function sampleCatalog() {
+  return {
+    manifest: { catalogVersion: 'mvp-9.9.9', generatedAt: '2025-01-01', notes: 'Nota mantida' },
+    sources: [
+      { id: 'wiki', name: 'Wiki', kind: 'wiki', capturedAt: '2025-01-01' },
+      { id: 'game-text-coral-island', name: 'Jogo', kind: 'game-text', capturedAt: '2025-01-02' },
+      { id: 'tela', name: 'Tela', kind: 'game-text', capturedAt: '2025-01-03' },
+      { id: 'editorial', name: 'Editorial', kind: 'editorial', capturedAt: '2025-01-04' },
+      { id: 'preservado', name: 'Preservado', kind: 'preserved-name', capturedAt: '2025-01-05' },
     ],
-    '2026-12-26',
-  )
+    terms: [
+      term('turnip', 'item', 'Turnip'),
+      term('any-egg', 'ingredient-group', 'Any egg'),
+      term('banana', 'item', 'Banana', { namePtBr: 'Banana', ptBrStatus: 'game-shows-english', ptBrSourceId: 'tela' }),
+      term('milk', 'item', 'Milk', { namePtBr: 'Leite antigo', ptBrStatus: 'confirmed', sourceId: 'game-text-coral-island', note: 'manter' }),
+      term('fruit', 'item-type', 'Fruit', { namePtBr: 'Fruta', ptBrStatus: 'editorial-approved', ptBrSourceId: 'editorial', ptBrReference: 'decisão' }),
+      term('ben', 'npc', 'Ben', { namePtBr: 'Ben', ptBrStatus: 'preserved-name', ptBrSourceId: 'preservado', ptBrReference: 'decisão' }),
+    ],
+    items: [{ id: 'turnip', termId: 'turnip' }],
+    fieldTraces: [{ entityKind: 'term', entityId: 'milk', fieldName: 'namePtBr', sourceId: 'game-text-coral-island' }],
+  }
+}
 
-  const ocean = catalog.terms.find((term) => term.id === 'ocean-scavengables')
-  const egg = catalog.terms.find((term) => term.id === 'any-egg')
-  assert.equal(ocean.namePtBr, 'Espólios do Oceano')
-  assert.equal(ocean.ptBrStatus, 'confirmed')
-  assert.equal(ocean.sourceId, 'game-text-coral-island')
-  assert.equal(egg.namePtBr, 'Qualquer Ovo')
-  assert.equal(egg.ptBrStatus, 'confirmed')
+test('applyGamePtBr preserva fatos, fontes, notas e aprovações e não promove pendentes', () => {
+  const input = sampleCatalog()
+  const before = structuredClone(input)
+  const firstPass = applyGamePtBr(input, entries, '2026-12-28')
+  assert.deepEqual(firstPass, before)
+  assert.deepEqual(input, before, 'a entrada não pode ser alterada')
+  assert.deepEqual(applyGamePtBr(firstPass, entries, '2026-12-28'), firstPass)
+})
+
+test('applyGamePtBr devolve a pendente o inglês presumido sem fonte do jogo e o relatório guarda o texto', () => {
+  const input = sampleCatalog()
+  input.terms.push(term('soka', 'item', 'Soka', { namePtBr: 'Soka', ptBrStatus: 'game-shows-english', note: 'fato' }))
+  input.fieldTraces.push(
+    { entityKind: 'term', entityId: 'soka', fieldName: 'namePtBr', sourceId: 'wiki' },
+    { entityKind: 'term', entityId: 'soka', fieldName: 'nameEn', sourceId: 'wiki' },
+  )
+  const firstPass = applyGamePtBr(input, [{ ns: 'DT_InventoryItems', key: 'item_soka_name', en: 'Soka', pt: '' }], '2026-12-28')
+  assert.deepEqual(firstPass.terms.at(-1), term('soka', 'item', 'Soka', { note: 'fato' }))
+  assert.deepEqual(firstPass.fieldTraces.filter((trace) => trace.entityId === 'soka').map((trace) => trace.fieldName), ['nameEn'])
+  assert.deepEqual(applyGamePtBr(firstPass, [], '2026-12-28'), firstPass)
+
+  const row = collectGamePtBrReview(input, []).review.find((entry) => entry.termId === 'soka')
+  assert.equal(row.reason, 'evidencia-insuficiente')
+  assert.equal(row.published.namePtBr, 'Soka')
+})
+
+test('o relatório separa candidatos, conflitos, ambiguidades, títulos e apelidos', () => {
+  const catalog = {
+    sources: [{ id: 'wiki', kind: 'wiki' }],
+    terms: [
+      term('turnip', 'item', 'Turnip'),
+      term('snowdrop', 'item', 'Snowdrop'),
+      term('radish', 'item', 'Radish'),
+      term('banana', 'item', 'Banana'),
+      term('milk', 'item', 'Milk'),
+      term('nada', 'item', 'Nothing'),
+      term('alice', 'npc', 'Alice'),
+      term('krakatoa', 'npc', 'Krakatoa'),
+      term('king-krakatoa', 'npc', 'King Krakatoa'),
+      term('any-egg', 'ingredient-group', 'Any egg'),
+    ],
+  }
+  const radish = { ns: 'DT_InventoryItems', key: 'item_radish_name', en: 'Radish', pt: 'Rabanete' }
+  const captured = [
+    ...entries.filter((entry) => entry.key !== 'item_milk_name'),
+    { ns: 'DT_InventoryItems', key: 'item_snow_name', en: 'Snowdrop', pt: 'Galanto' },
+    radish,
+    { ...radish, pt: 'Nabo-redondo' },
+    { ns: 'NPCName', key: 'Alice', en: 'Alice', pt: null },
+    { ns: 'NPCName', key: 'Krakatoa', en: 'Krakatoa', pt: 'Krakatoa' },
+    { ns: 'NPCName', key: 'KingKrakatoa', en: 'King Krakatoa', pt: 'Rei Krakatoa' },
+  ]
+  assert.deepEqual(applyGamePtBr(catalog, captured, '2026-12-28').terms, catalog.terms, 'o conflito não impede a aplicação')
+  const report = collectGamePtBrReview(catalog, captured)
+
+  assert.deepEqual(report.candidates.map((row) => [row.termId, row.suggestion]), [
+    ['turnip', { namePtBr: 'Nabo', ptBrStatus: 'confirmed' }],
+    ['alice', { namePtBr: 'Alice', ptBrStatus: 'preserved-name' }],
+  ])
+  assert.deepEqual(Object.fromEntries(report.review.map((row) => [row.termId, row.reason])), {
+    snowdrop: 'ambiguo',
+    radish: 'conflito-de-captura',
+    banana: 'campo-vazio',
+    milk: 'outro-contexto',
+    nada: 'sem-ocorrencia',
+    krakatoa: 'apelido',
+    'king-krakatoa': 'titulo',
+    'any-egg': 'sem-ocorrencia',
+  })
+  assert.deepEqual(report.review.find((row) => row.termId === 'radish').occurrences.map((row) => row.pt), ['Rabanete', 'Nabo-redondo'])
+  assert.equal(report.review.find((row) => row.termId === 'any-egg').reviewedPtBr, 'Qualquer Ovo')
+  assert.deepEqual(report.captureConflicts.map(({ ns, key, versions }) => [ns, key, versions.length]), [
+    ['DT_InventoryItems', 'item_radish_name', 2],
+  ])
+})
+
+test('restorePublishedPtBr devolve a decisão só para a mesma identidade', () => {
+  const published = sampleCatalog()
+  const recreated = {
+    ...published,
+    terms: [term('ben', 'npc', 'Ben'), term('fruit', 'item-type', 'Fruits'), term('novo', 'npc', 'Novo'), term('milk', 'item', 'Milk')],
+    fieldTraces: [],
+  }
+  const restored = restorePublishedPtBr(recreated, published)
+  assert.deepEqual(restored.terms, [published.terms[5], recreated.terms[1], recreated.terms[2], published.terms[3]])
+  assert.deepEqual(restored.fieldTraces, published.fieldTraces)
+})
+
+function makeProject(t, scripts) {
+  const root = mkdtempSync(join(tmpdir(), 'coral-t45-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  for (const dir of ['scripts', 'catalog', '.ingest/game-locres']) mkdirSync(join(root, dir), { recursive: true })
+  for (const file of ['map-game-ptbr.mjs', 'validate-seed.mjs', ...scripts]) {
+    copyFileSync(join(here, file), join(root, 'scripts', file))
+  }
+  const path = (file) => join(root, file)
+  return {
+    path,
+    write: (file, value) => writeFileSync(path(file), JSON.stringify(value)),
+    read: (file) => JSON.parse(readFileSync(path(file), 'utf8')),
+    run: (script, ...args) => spawnSync(process.execPath, [path(`scripts/${script}`), ...args], { encoding: 'utf8' }),
+  }
+}
+
+test('o aplicador grava só na cópia, mantém versão e data e gera o relatório mesmo com conflito', (t) => {
+  const project = makeProject(t, ['apply-game-ptbr.mjs'])
+  const turnip = { ns: 'DT_InventoryItems', key: 'item_1_name', en: 'Turnip', pt: 'Nabo' }
+  project.write('catalog/catalog.json', sampleCatalog())
+  project.write('copia.json', sampleCatalog())
+  project.write('.ingest/game-locres/entries.json', [turnip, { ...turnip, pt: 'Outro' }])
+  const args = ['--catalog', project.path('copia.json'), '--captured-at', '2026-12-28']
+
+  const first = project.run('apply-game-ptbr.mjs', ...args)
+  assert.equal(first.status, 0, first.stderr)
+  const firstPass = readFileSync(project.path('copia.json'), 'utf8')
+  assert.deepEqual(JSON.parse(firstPass), sampleCatalog())
+  assert.deepEqual(project.read('catalog/catalog.json'), sampleCatalog())
+  const report = project.read('.ingest/game-ptbr-review.json')
+  assert.equal(report.capturedAt, '2026-12-28')
+  assert.equal(report.captureConflicts.length, 1)
+  assert.equal(report.review.find((row) => row.termId === 'turnip').reason, 'conflito-de-captura')
+
+  assert.equal(project.run('apply-game-ptbr.mjs', ...args).status, 0)
+  assert.equal(readFileSync(project.path('copia.json'), 'utf8'), firstPass)
+})
+
+test('o aplicador recusa o catálogo publicado, o hard link e a data ausente ou inválida', (t) => {
+  const project = makeProject(t, ['apply-game-ptbr.mjs'])
+  project.write('catalog/catalog.json', sampleCatalog())
+  project.write('copia.json', sampleCatalog())
+  project.write('.ingest/game-locres/entries.json', [])
+  linkSync(project.path('catalog/catalog.json'), project.path('link.json'))
+  const date = ['--captured-at', '2026-12-28']
+  for (const args of [
+    date,
+    ['--catalog', project.path('catalog/catalog.json'), ...date],
+    ['--catalog', project.path('link.json'), ...date],
+    ['--catalog', project.path('ausente.json'), ...date],
+    ['--catalog', project.path('copia.json')],
+    ['--catalog', project.path('copia.json'), '--captured-at', '2026-02-30'],
+  ]) {
+    assert.notEqual(project.run('apply-game-ptbr.mjs', ...args).status, 0, args.join(' '))
+  }
+  assert.deepEqual(project.read('catalog/catalog.json'), sampleCatalog())
+  assert.equal(existsSync(project.path('.ingest/game-ptbr-review.json')), false)
+})
+
+const REINGESTIONS = {
+  'ingest-item-types.mjs': {
+    helpers: ['wiki-item-type-utils.mjs'],
+    kept: term('fruit', 'item-type', 'Fruit', { namePtBr: 'Fruta', ptBrStatus: 'confirmed', ptBrSourceId: 'tela' }),
+  },
+  'ingest-npc-gifts.mjs': {
+    helpers: ['wiki-npc-gift-utils.mjs', 'wiki-item-type-utils.mjs', 'item-wiki-title-overrides.mjs'],
+    kept: term('ben', 'npc', 'Ben', { namePtBr: 'Ben', ptBrStatus: 'preserved-name', ptBrSourceId: 'preservado', ptBrReference: 'decisão' }),
+  },
+  'ingest-criacao.mjs': {
+    helpers: [],
+    kept: term('recipe-old', 'recipe', 'Old', { namePtBr: 'Antigo', ptBrStatus: 'confirmed', sourceId: 'game-text-coral-island' }),
+  },
+}
+
+for (const [script, { helpers, kept }] of Object.entries(REINGESTIONS)) {
+  test(`${script} não perde nome já publicado ao recriar o termo`, (t) => {
+    const project = makeProject(t, [script, ...helpers])
+    const trace = { entityKind: 'term', entityId: kept.id, fieldName: 'namePtBr', sourceId: kept.ptBrSourceId ?? kept.sourceId }
+    project.write('catalog/catalog.json', {
+      ...sampleCatalog(),
+      terms: [
+        term('old', 'item', 'Old', { namePtBr: 'Antigo', ptBrStatus: 'confirmed', sourceId: 'game-text-coral-island' }),
+        term('banana', 'item', 'Banana'),
+        kept,
+      ],
+      items: [{ id: 'old', termId: 'old' }, { id: 'banana', termId: 'banana' }],
+      icons: [], itemPrices: [], ingredientGroups: [], ingredientGroupMembers: [], recipeIngredients: [],
+      recipes: [{ id: 'recipe-old', termId: 'recipe-old', kind: 'crafting', outputItemId: 'old', outputQuantity: 1 }],
+      fieldTraces: [trace],
+    })
+    project.write('.ingest/game-locres/entries.json', entries)
+    project.write('.ingest/item-type-wiki.json', { entries: [{ itemId: 'banana', wikiTitle: 'Banana', officialTypes: ['Fruit'] }] })
+    project.write('.ingest/item-wiki-ficha.json', {
+      capturedAt: '2026-12-27', items: [{ itemId: 'banana', wikiTitle: 'Banana', gifting: { love: ['Ben'] } }],
+    })
+    project.write('.ingest/crafting-wiki.json', {
+      recipes: [{ name: 'Old', ingredientText: 'Banana × 1', ingredients: ['Banana'], source: 'Farming level 1' }],
+    })
+
+    const result = project.run(script)
+    assert.equal(result.status, 0, result.stderr)
+    const output = project.read('catalog/catalog.json')
+    assert.deepEqual(output.terms.find((entry) => entry.id === kept.id), kept)
+    assert.deepEqual(output.fieldTraces.filter((entry) => entry.entityId === kept.id && entry.fieldName === 'namePtBr'), [trace])
+  })
+}
+
+test('ingest-processamento.mjs nomeia a receita de grupo pelo grupo e mantém nomes publicados', (t) => {
+  const project = makeProject(t, ['ingest-processamento.mjs'])
+  const screenName = (id, kind, nameEn, namePtBr) =>
+    term(id, kind, nameEn, { namePtBr, ptBrStatus: 'confirmed', ptBrSourceId: 'tela' })
+  const kept = screenName('recipe-any-bar-slime-of-replication', 'recipe', 'Any bar', 'Qualquer barra')
+  const catalog = {
+    ...sampleCatalog(),
+    terms: [
+      screenName('amber', 'item', 'Amber', 'Âmbar'),
+      screenName('bronze-bar', 'item', 'Bronze bar', 'Barra de bronze'),
+      screenName('bronze-kelp', 'item', 'Bronze kelp', 'Alga de bronze'),
+      screenName('any-gem', 'ingredient-group', 'Any gem', 'Qualquer gema'),
+      screenName('any-bar', 'ingredient-group', 'Any bar', 'Qualquer barra'),
+      term('any-kelp', 'ingredient-group', 'Any kelp'),
+      kept,
+    ],
+    items: ['amber', 'bronze-bar', 'bronze-kelp'].map((id) => ({ id, termId: id })),
+    ingredientGroups: ['any-gem', 'any-bar', 'any-kelp'].map((id) => ({ id, termId: id })),
+    recipes: [{
+      id: kept.id, termId: kept.id, kind: 'processing', outputItemId: 'bronze-bar', outputGroupId: 'any-bar', outputQuantity: 2,
+    }],
+    ingredientGroupMembers: [], recipeIngredients: [], icons: [], plantingFacts: [], artisanUses: [],
+  }
+  project.write('catalog/catalog.json', catalog)
+  project.write('.ingest/game-locres/entries.json', [])
+  project.write('.ingest/artisan.json', { rows: [] })
+  project.write('.ingest/t19-artisan-times.json', {})
+  project.write('.ingest/t19-dehydrator.json', [])
+
+  for (const pass of ['primeira', 'segunda']) {
+    const result = project.run('ingest-processamento.mjs')
+    assert.equal(result.status, 0, result.stderr)
+    const output = project.read('catalog/catalog.json')
+    const byId = new Map(output.terms.map((entry) => [entry.id, entry]))
+    const gem = byId.get('recipe-any-gem-slime-of-replication')
+    assert.deepEqual([gem.namePtBr, gem.ptBrStatus, gem.ptBrSourceId], ['Qualquer gema', 'confirmed', 'tela'], pass)
+    assert.equal(byId.get('recipe-any-kelp-slime-of-replication').ptBrStatus, 'unconfirmed', pass)
+    const bar = byId.get('recipe-bronze-bar-furnace-bronze-ore')
+    assert.deepEqual([bar.namePtBr, bar.ptBrSourceId], ['Barra de bronze', 'tela'], pass)
+    for (const before of catalog.terms) {
+      assert.deepEqual(byId.get(before.id), before, `${pass}: ${before.id}`)
+    }
+  }
 })
