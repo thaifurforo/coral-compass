@@ -715,6 +715,16 @@ for (const recipe of withPtBr.recipes.filter((entry) => entry.kind === 'processi
   if (productTerm.ptBrSourceId) {
     recipeTerm.ptBrSourceId = productTerm.ptBrSourceId
   }
+  withPtBr.fieldTraces = withPtBr.fieldTraces.filter(
+    (trace) =>
+      !(trace.entityKind === 'term' && trace.entityId === recipeTerm.id && trace.fieldName === 'namePtBr'),
+  )
+  withPtBr.fieldTraces.push({
+    entityKind: 'term',
+    entityId: recipeTerm.id,
+    fieldName: 'namePtBr',
+    sourceId: recipeTerm.ptBrSourceId ?? recipeTerm.sourceId,
+  })
 }
 withPtBr.manifest = {
   catalogVersion: CATALOG_VERSION,

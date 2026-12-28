@@ -387,6 +387,7 @@ test('ingest-processamento.mjs nomeia a receita de grupo pelo grupo e mantém no
       screenName('amber', 'item', 'Amber', 'Âmbar'),
       screenName('bronze-bar', 'item', 'Bronze bar', 'Barra de bronze'),
       screenName('bronze-kelp', 'item', 'Bronze kelp', 'Alga de bronze'),
+      term('coal', 'item', 'Coal', { namePtBr: 'Carvão', ptBrStatus: 'confirmed', sourceId: 'game-text-coral-island' }),
       screenName('any-gem', 'ingredient-group', 'Any gem', 'Qualquer gema'),
       screenName('any-bar', 'ingredient-group', 'Any bar', 'Qualquer barra'),
       term('any-kelp', 'ingredient-group', 'Any kelp'),
@@ -398,6 +399,9 @@ test('ingest-processamento.mjs nomeia a receita de grupo pelo grupo e mantém no
       id: kept.id, termId: kept.id, kind: 'processing', outputItemId: 'bronze-bar', outputGroupId: 'any-bar', outputQuantity: 2,
     }],
     ingredientGroupMembers: [], recipeIngredients: [], icons: [], plantingFacts: [], artisanUses: [],
+    fieldTraces: [{
+      entityKind: 'term', entityId: 'recipe-bronze-bar-furnace-bronze-ore', fieldName: 'namePtBr', sourceId: 'game-text-coral-island',
+    }],
   }
   project.write('catalog/catalog.json', catalog)
   project.write('.ingest/game-locres/entries.json', [])
@@ -418,5 +422,12 @@ test('ingest-processamento.mjs nomeia a receita de grupo pelo grupo e mantém no
     for (const before of catalog.terms) {
       assert.deepEqual(byId.get(before.id), before, `${pass}: ${before.id}`)
     }
+    const nameSources = (id) => output.fieldTraces
+      .filter((trace) => trace.entityKind === 'term' && trace.entityId === id && trace.fieldName === 'namePtBr')
+      .map((trace) => trace.sourceId)
+    assert.deepEqual(nameSources('recipe-bronze-bar-furnace-bronze-ore'), ['tela'], pass)
+    assert.deepEqual(nameSources('recipe-any-gem-slime-of-replication'), ['tela'], pass)
+    assert.deepEqual(nameSources('recipe-coal-kiln-wood'), ['game-text-coral-island'], pass)
+    assert.deepEqual(nameSources('recipe-any-kelp-slime-of-replication'), [], pass)
   }
 })
