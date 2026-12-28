@@ -6,11 +6,14 @@ import type {
   CatalogLoadError,
   CatalogMachine,
   CatalogMastery,
+  CatalogNpc,
   CatalogReader,
   CatalogRecipe,
   CatalogUtensil,
   CropKind,
   GameIcon,
+  GiftPreference,
+  GiftPreferenceGrade,
   IngredientGroup,
   IngredientGroupMember,
   ItemType,
@@ -36,6 +39,7 @@ const failure = (message: string): CatalogLoadResult => ({
 
 const CROP_KINDS: CropKind[] = ['land', 'fruit-plant', 'fruit-tree', 'ocean']
 const RECIPE_KINDS: RecipeKind[] = ['cooking', 'crafting', 'processing']
+const GIFT_GRADES: GiftPreferenceGrade[] = ['love', 'like', 'dislike', 'hate']
 const UNLOCK_KINDS: UnlockKind[] = [
   'mastery',
   'initially',
@@ -408,6 +412,59 @@ function readItemTypeMembers(value: unknown): ItemTypeMember[] | null {
   return members
 }
 
+function readNpcs(value: unknown): CatalogNpc[] | null {
+  if (value === undefined) {
+    return []
+  }
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const npcs: CatalogNpc[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const id = asString(entry.id)
+    const termId = asString(entry.termId)
+    if (!id || !termId) {
+      return null
+    }
+    npcs.push({ id, termId })
+  }
+  return npcs
+}
+
+function readGiftPreferences(value: unknown): GiftPreference[] | null {
+  if (value === undefined) {
+    return []
+  }
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const preferences: GiftPreference[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) {
+      return null
+    }
+    const npcId = asString(entry.npcId)
+    const itemId = asString(entry.itemId)
+    const grade = asString(entry.grade)
+    const sourceId = asString(entry.sourceId)
+    if (!npcId || !itemId || !grade || !sourceId || !GIFT_GRADES.includes(grade as GiftPreferenceGrade)) {
+      return null
+    }
+    preferences.push({
+      npcId,
+      itemId,
+      grade: grade as GiftPreferenceGrade,
+      sourceId,
+    })
+  }
+  return preferences
+}
+
 function readIngredientGroupMembers(value: unknown): IngredientGroupMember[] | null {
   if (!Array.isArray(value)) {
     return null
@@ -649,6 +706,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   const ingredientGroupMembers = readIngredientGroupMembers(parsed.ingredientGroupMembers)
   const itemTypes = readItemTypes(parsed.itemTypes)
   const itemTypeMembers = readItemTypeMembers(parsed.itemTypeMembers)
+  const npcs = readNpcs(parsed.npcs)
+  const giftPreferences = readGiftPreferences(parsed.giftPreferences)
   const artisanUses = readArtisanUses(parsed.artisanUses)
   const templeOfferings = readTempleOfferings(parsed.templeOfferings)
   const offeringRequirements = readOfferingRequirements(parsed.offeringRequirements)
@@ -665,6 +724,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
     !ingredientGroupMembers ||
     !itemTypes ||
     !itemTypeMembers ||
+    !npcs ||
+    !giftPreferences ||
     !artisanUses ||
     !templeOfferings ||
     !offeringRequirements
@@ -685,6 +746,7 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   const termsById = new Map(terms.map((term) => [term.id, term]))
   const itemIds = new Set(items.map((item) => item.id))
   const typeIds = new Set(itemTypes.map((type) => type.id))
+  const npcIds = new Set(npcs.map((npc) => npc.id))
   const sourceIds = new Set((parsed.sources as Array<{ id: string }>).map((source) => source.id))
   const wikiDivergences = readWikiDivergences(parsed.wikiDivergences, itemIds, sourceIds)
   if (wikiDivergences === null) {
@@ -702,6 +764,25 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
     if (!itemIds.has(member.itemId) || !typeIds.has(member.typeId)) {
       return failure('O catálogo está inválido. Os itens não foram inventados.')
     }
+  }
+
+  for (const npc of npcs) {
+    const term = termsById.get(npc.termId)
+    if (!term || term.kind !== 'npc') {
+      return failure('O catálogo está inválido. Os itens não foram inventados.')
+    }
+  }
+
+  const giftPairs = new Set<string>()
+  for (const preference of giftPreferences) {
+    if (!npcIds.has(preference.npcId) || !itemIds.has(preference.itemId) || !sourceIds.has(preference.sourceId)) {
+      return failure('O catálogo está inválido. Os itens não foram inventados.')
+    }
+    const pairKey = `${preference.npcId}:${preference.itemId}`
+    if (giftPairs.has(pairKey)) {
+      return failure('O catálogo está inválido. Os itens não foram inventados.')
+    }
+    giftPairs.add(pairKey)
   }
 
   return {
@@ -728,6 +809,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       ingredientGroupMembers,
       itemTypes,
       itemTypeMembers,
+      npcs,
+      giftPreferences,
       artisanUses,
       templeOfferings,
       offeringRequirements,

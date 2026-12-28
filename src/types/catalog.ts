@@ -148,6 +148,20 @@ export type ItemTypeMember = {
   typeId: string
 }
 
+export type GiftPreferenceGrade = 'love' | 'like' | 'dislike' | 'hate'
+
+export type CatalogNpc = {
+  id: string
+  termId: string
+}
+
+export type GiftPreference = {
+  npcId: string
+  itemId: string
+  grade: GiftPreferenceGrade
+  sourceId: string
+}
+
 export type CatalogItemType = ItemType
 export type CatalogItemTypeMember = ItemTypeMember
 
@@ -203,6 +217,8 @@ export type CatalogDocument = {
   ingredientGroupMembers: IngredientGroupMember[]
   itemTypes: ItemType[]
   itemTypeMembers: ItemTypeMember[]
+  npcs?: CatalogNpc[]
+  giftPreferences?: GiftPreference[]
   artisanUses: ArtisanUse[]
   templeOfferings: TempleOffering[]
   offeringRequirements: OfferingRequirement[]

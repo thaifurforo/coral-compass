@@ -23,7 +23,7 @@ test('startApp carrega o semente e devolve idioma, estado e versão', async () =
   }
 
   expect(result.language).toBe('pt-BR')
-  expect(result.catalogVersion).toBe('mvp-0.7.0')
+  expect(result.catalogVersion).toBe('mvp-0.8.0')
   expect(result.personalState.language).toBe('pt-BR')
   expect(result.personalState.inventory).toEqual({})
   expect(result.personalState.ownedMachines).toEqual([])
@@ -65,7 +65,7 @@ test('startApp restaura o estado pessoal gravado', async () => {
 
   expect(result.language).toBe('en')
   expect(result.personalState).toEqual(saved)
-  expect(result.catalogVersion).toBe('mvp-0.7.0')
+  expect(result.catalogVersion).toBe('mvp-0.8.0')
   expect(result.persistenceError).toBeNull()
 })
 
@@ -107,7 +107,7 @@ test('quota estourada devolve erro e o catálogo permanece consultável', async 
   if (!result.ok) {
     return
   }
-  expect(result.catalogVersion).toBe('mvp-0.7.0')
+  expect(result.catalogVersion).toBe('mvp-0.8.0')
   expect(result.language).toBe('pt-BR')
 })
 
@@ -143,7 +143,7 @@ test('estado salvo no semente permanece depois de carregar o catálogo ampliado'
     return
   }
 
-  expect(result.catalogVersion).toBe('mvp-0.7.0')
+  expect(result.catalogVersion).toBe('mvp-0.8.0')
   expect(result.personalState).toEqual(saved)
   expect(result.catalog.items.map((item) => item.id)).toEqual(
     expect.arrayContaining(['turnip', 'banana']),
