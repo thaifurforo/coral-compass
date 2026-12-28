@@ -42,7 +42,7 @@ Types → Config → Repository → Service → Runtime → UI
 - Não calcula preço, não classifica receita, não escolhe nome de exibição e não busca a wiki.
 
 ### Service
-- Responsabilidade: busca, ficha, preço, museu, templo, preferência, inventário, filtro e ordenação das listas de item, opções publicadas de tipo e de grupo de ingrediente, classificação de receita, calendário, resolução de nome, resolução de ícone e validação de importação.
+- Responsabilidade: busca, ficha, preço, museu, templo, preferência de vender ou manter, presentes de NPC, escopo de exibição de presentes, inventário, filtro e ordenação das listas de item, opções publicadas de tipo e de grupo de ingrediente, classificação de receita, calendário, resolução de nome, resolução de ícone e validação de importação.
 - Pode importar: Types, Config, Repository.
 - Não pode importar: Runtime, UI.
 - Não traduz nome. Só devolve o texto confirmado ou o fallback explícito.
@@ -117,8 +117,22 @@ Sem sessão iniciada, `status` é `idle` e `hits` fica vazio. Sem texto na query
 
 ### `getItem`
 Entrada: `{ itemId: string }`
-Saída: ficha com preços, usos, museu, ofertas, preferência, quantidade em estoque, referência do ícone do item e dos nomes de receita, grupo e utensílio mostrados, e fatos ausentes marcados como não informados. Quantidade ausente no estado pessoal vale zero.
+Saída: ficha com preços, usos, museu, ofertas, preferência de vender ou manter, presentes de NPC (NPC, grau e nomes já resolvidos no idioma atual, filtrados pelo escopo de presentes), aviso de leitura de save quando o escopo for `save-known` e a leitura ainda não existir nesta release, quantidade em estoque, referência do ícone do item e dos nomes de receita, grupo e utensílio mostrados, e fatos ausentes marcados como não informados. Quantidade ausente no estado pessoal vale zero.
 Erro: item inexistente.
+
+### `listGiftNpcs`
+Entrada: `{ language?: AppLanguage }`
+Saída: lista de NPCs publicados no catálogo com lista de presentes, cada um com `id` e nome de exibição, em ordem alfabética no idioma pedido. Sem catálogo carregado na sessão, devolve lista vazia.
+
+### `getNpcGifts`
+Entrada: `{ npcId: string, language?: AppLanguage }`
+Saída: ficha de presentes do NPC com grupos por grau (`love`, `like`, `dislike`, `hate`), cada item com nome, ícone, quantidade em estoque e aparência em estoque ou fora de estoque; grupos sem item publicado ficam omitidos; aviso de leitura de save quando couber, no mesmo contrato de `getItem`.
+Erro: NPC inexistente no catálogo.
+
+### `getGiftScope` e `setGiftScope`
+Entrada de `setGiftScope`: `{ scope: 'wiki' | 'save-known' }`
+Saída: escopo gravado após alteração. Valor inválido não grava.
+O escopo padrão é `wiki`. Persiste no estado pessoal e entra na exportação. Limpar o estado devolve `wiki`. Nesta release não há leitura de arquivo de save; `setGiftScope` para `save-known` não preenche `knownGiftFacts` e não altera inventário nem data.
 
 ### `searchRecipes` e `getRecipe`
 Entrada de busca: `{ query: string }`
@@ -166,13 +180,13 @@ Entrada: id e o novo estado.
 Marcar museu não conclui oferta. Concluir oferta não marca museu.
 
 ### `exportPlayerState`
-Saída: arquivo JSON com `schemaVersion` 2, idioma, data, desbloqueios, inventário, utensílios, máquinas, níveis de Domínio, museu, ofertas e preferências.
+Saída: arquivo JSON com `schemaVersion` 2, idioma, data, desbloqueios, inventário, utensílios, máquinas, níveis de Domínio, museu, ofertas, preferências de vender ou manter, `giftScope` e `knownGiftFacts`.
 O catálogo e os arquivos de ícone não entram no arquivo.
 
 ### `importPlayerState`
 Entrada: arquivo escolhido pela jogadora.
 Erro: arquivo inválido. O estado atual permanece.
-Arquivo com `schemaVersion` 1 importa o estado antigo e completa máquinas vazias e Domínios não informados.
+Arquivo com `schemaVersion` 1 importa o estado antigo e completa máquinas vazias, Domínios não informados, `giftScope` `wiki` e `knownGiftFacts` vazio.
 
 ### `clearPlayerState`
 Saída: estado pessoal vazio, idioma de volta ao padrão `pt-BR`.
@@ -253,6 +267,35 @@ sequenceDiagram
   RT->>S: Resolver nomes do catalogo
   S-->>UI: Mesmos ids, textos do idioma escolhido
 ```
+
+### Consultar presentes e escopo
+
+```mermaid
+sequenceDiagram
+  participant U as Jogadora
+  participant UI as UI
+  participant RT as Runtime
+  participant S as Service
+  participant R as Repository
+
+  U->>UI: Abre Presentes ou Configuracoes
+  alt escolhe escopo de presentes
+    U->>UI: Todos da wiki ou so conhecidos do save
+    UI->>RT: setGiftScope
+    RT->>R: Gravar estado pessoal
+  else lista por NPC
+    U->>UI: Escolhe NPC
+    UI->>RT: getNpcGifts
+    RT->>S: Filtrar por escopo e montar grupos
+    S->>R: Ler catalogo e estado em memoria
+    S-->>UI: Grupos, estoque e aviso se save ainda nao existir
+  end
+  U->>UI: Abre item da lista
+  UI->>RT: getItem
+  S-->>UI: Ficha com presentes do mesmo escopo
+```
+
+Nesta release o painel de configurações mostra só a escolha de presentes. O interruptor de leitura de save completa entra em release posterior no mesmo painel.
 
 ### Exportar e importar
 
@@ -357,6 +400,13 @@ Alternativas: manter processamento só como fato na ficha; tratar máquina como 
 Consequências: a carga do catálogo aceita `processing` com `machineId` e `crafting` com requisito de desbloqueio. A prontidão lê máquinas e Domínio. Arquivo de schema 1 continua importável. O aplicativo continua sem ler save e sem acompanhar o que está processando.
 RF/RNF atendido: RF-03, RF-07, RF-08, RF-09, RF-12, RF-13, RNF-06, RNF-09.
 
+### ADR-12
+Decisão: presentes de NPC entram no catálogo versionado (`npc`, `gift_preference` e termos de grau), com consulta no Service e escopo `wiki` ou `save-known` no estado pessoal.
+Contexto: a usuária pediu ficha, aba Presentes e painel de configurações nesta release, com leitura de save completa em release própria depois.
+Alternativas: buscar presentes na wiki durante o uso; guardar só no estado pessoal sem catálogo.
+Consequências: a ingestão publica NPC e preferência antes do uso. A UI não classifica grau nem filtra por save. Com escopo `save-known` antes da release de save, o Service devolve aviso aprovado e não inventa `knownGiftFacts`. A release de save poderá preencher conhecimento de presente sem preencher o restante do estado.
+RF/RNF atendido: requisitos PM-06a; prepara PM-05 sem misturar o interruptor de save nesta entrega.
+
 ## 9. Riscos Técnicos
 
 | Risco | Severidade | Mitigação |
@@ -374,6 +424,8 @@ RF/RNF atendido: RF-03, RF-07, RF-08, RF-09, RF-12, RF-13, RNF-06, RNF-09.
 | `localStorage` compartilhado com outros sites em `thaifurforo.github.io` | Médio | Produção usa `coral-compass.player-state`; preview usa `coral-compass.preview.player-state`; exportação continua disponível |
 | Preview publicado a partir de pull request sem a base `/coral-compass/preview/` | Alto | A pipe manual só deve publicar pull request que já lê `PAGES_BASE_PATH` |
 | Deploy de produção apagar a pasta `preview/` | Alto | O artefato de produção recoloca o último preview publicado antes do deploy |
+| Presente ingerido de fonte divergente ou grau neutro tratado como visível | Alto | Só graus publicados entram; divergência fica na ingestão; neutro não aparece |
+| UI filtrar presente por save ou traduzir grau | Médio | Escopo e visibilidade no Service; nomes já resolvidos pelo catálogo |
 
 ## 10. Configuração de Sensores Computacionais
 
@@ -419,7 +471,9 @@ Feedback:
 
 A etapa de interface define telas. A revisão desta arquitetura já inclui a referência do ícone nas consultas. A interface foi aprovada. Os contratos atuais cobrem:
 - busca de item e de receita, com referência do ícone
-- ficha do item, com referência do ícone do item e dos usos mostrados
+- ficha do item, com referência do ícone do item, dos usos mostrados e dos presentes de NPC no escopo atual
+- aba Presentes, com NPC, grupos por grau e destaque de estoque
+- painel de configurações nesta release só com escopo de presentes; leitura de save com interruptor em release posterior
 - busca e inventário com filtro por tipo (campo Type), por grupo de ingrediente já publicado e com ordenação
 - controles compartilhados de lista, opções de filtro publicadas no catálogo e referência do ícone
 - inventário e utensílios, com referência do ícone

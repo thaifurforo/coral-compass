@@ -20,6 +20,7 @@ Os tokens abaixo saíram do ícone aprovado e do protótipo com a paleta ajustad
 | `--rose` | `#fb6c78` | Coral do ícone. Só marca e ilustração, não texto |
 | `--rose-deep` | `#b5475b` | Nome da marca, aviso e texto sobre fundo rosado |
 | `--rose-soft` | `#ffe8ea` | Fundo da aba ativa e do bloco do que não amadurece |
+| `--gift-out-stock-opacity` | `0.35` | Opacidade do item fora do estoque na aba Presentes |
 | `--coral-start` | `#fe7f68` | Início do degradê do coral no logo |
 | `--coral-end` | `#fb5e7a` | Fim do degradê do coral no logo |
 
@@ -56,20 +57,23 @@ Não usar fonte serifada. A pilha de fallback só entra quando Trebuchet MS não
 
 - **Button.** Altura mínima de 40px. Primário com fundo `--sky-deep` e texto claro. Secundário com fundo `--paper`, borda `--line` e texto `--ink`. Estado pressionado usa `aria-pressed`.
 - **Input.** Rótulo visível acima do campo. Fundo `--paper`. Foco com contorno visível em `--sky-deep`.
-- **Select.** Mesmo tratamento do campo. Usado no idioma, na estação e no Town Rank.
+- **Select.** Mesmo tratamento do campo. Usado no idioma, na estação, no Town Rank e no NPC da aba Presentes.
 - **Link de navegação interna.** Resultado de busca, uso de receita e linha de plantio são botões com nome acessível, não links sem rótulo.
 - **Heading.** Um `h1` por tela. Blocos da ficha usam `h2`.
 - **Surface.** Painel com fundo `--paper` ou `--sky-soft`, borda `--line` e raio de 16px.
-- **Aba.** Quatro abas. A ativa tem fundo `--rose-soft` e texto `--ink`, para o contraste ficar em pelo menos 4,5:1. As outras têm fundo `--paper` e texto `--ink`.
+- **Aba.** Cinco abas: Busca, Presentes, Receitas, Inventário e Calendário. A ativa tem fundo `--rose-soft` e texto `--ink`, para o contraste ficar em pelo menos 4,5:1. As outras têm fundo `--paper` e texto `--ink`. No celular, cinco colunas na mesma faixa, com rótulo e ícone compactos.
 - **Ícone do jogo.** Imagem vinda da referência do catálogo, com texto alternativo “Ícone do jogo:” seguido do nome exibido. Se a referência vier `missing`, a tela mostra o nome e o aviso de ícone ausente.
 - **Aviso.** Texto `--rose-deep` para pt-BR não confirmado, ícone ausente, dado não informado e erro.
-- **Ilustração de cromo.** SVG da cena, da busca, do inventário e do calendário. Não substitui o ícone do jogo.
+- **Ilustração de cromo.** SVG da cena, da busca, do inventário, dos presentes e do calendário. Não substitui o ícone do jogo.
+- **Lista de presente.** Cada item é um botão no mesmo padrão de resultado de busca. Classe em estoque: opacidade 1 e cor plena. Classe fora de estoque: `filter: grayscale(1)` e opacidade `--gift-out-stock-opacity`, mantendo nome e ícone legíveis.
+- **Painel de configurações.** Mesmo `Surface` e campo de formulário. Fieldset com rádio para escopo de presentes. Nesta release não inclui interruptor de save nem upload de arquivo.
+- **Bloco de presentes na ficha.** Lista com divisor `--line`; cada linha mostra NPC e grau. Aviso de save usa o mesmo **Aviso** `--rose-deep`.
 
 ## Ícone do jogo e cromo
 
 O ícone de item, receita, grupo de ingrediente, utensílio e cultura é o ícone do jogo, o mesmo disponível nas wikis. Ele entra no catálogo na ingestão. A UI só exibe a referência devolvida pela consulta.
 
-Ícones de aba, seta, moeda, museu e templo são cromo da interface. Eles não representam item do jogo.
+Ícones de aba, seta, moeda, museu, templo e presentes são cromo da interface. Eles não representam item do jogo. O ícone da aba Presentes não substitui o ícone do item na lista.
 
 ## Movimento
 

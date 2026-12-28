@@ -21,7 +21,7 @@ CREATE TABLE knowledge_source (
 
 CREATE TABLE game_term (
   id TEXT PRIMARY KEY,
-  kind TEXT NOT NULL, -- item | recipe | utensil | offering | altar | ingredient-group | item-type | quality | season | town-rank | machine | mastery | place
+  kind TEXT NOT NULL, -- item | recipe | utensil | offering | altar | ingredient-group | item-type | quality | season | town-rank | machine | mastery | place | npc | gift-grade
   name_en TEXT NOT NULL,
   name_pt_br TEXT,
   pt_br_status TEXT NOT NULL, -- confirmed | unconfirmed | game-shows-english
@@ -76,6 +76,22 @@ CREATE TABLE item_type_member (
   item_id TEXT NOT NULL,
   type_id TEXT NOT NULL,
   PRIMARY KEY (item_id, type_id)
+);
+
+CREATE TABLE npc (
+  id TEXT PRIMARY KEY,
+  term_id TEXT NOT NULL,
+  FOREIGN KEY (term_id) REFERENCES game_term(id)
+);
+
+CREATE TABLE gift_preference (
+  npc_id TEXT NOT NULL,
+  item_id TEXT NOT NULL,
+  grade TEXT NOT NULL, -- love | like | dislike | hate
+  source_id TEXT NOT NULL,
+  PRIMARY KEY (npc_id, item_id, grade),
+  FOREIGN KEY (npc_id) REFERENCES npc(id),
+  FOREIGN KEY (item_id) REFERENCES item(id)
 );
 
 CREATE TABLE machine (
@@ -216,9 +232,19 @@ CREATE TABLE item_preference (
   item_id TEXT PRIMARY KEY,
   preference TEXT NOT NULL -- sell | keep
 );
+
+CREATE TABLE player_gift_scope (
+  scope TEXT NOT NULL -- wiki | save-known
+);
+
+CREATE TABLE known_gift_fact (
+  fact_key TEXT PRIMARY KEY -- npcId:itemId:grade
+);
 ```
 
 Preferência ausente significa “sem preferência”. Quantidade ausente significa zero.
+
+`player_gift_scope` e `known_gift_fact` fazem parte do documento JSON do estado pessoal (`schemaVersion` 2), junto com inventário e demais marcações. O escopo padrão é `wiki` (todos os presentes publicados na wiki). `known_gift_fact` guarda o que o save já registrou como conhecido; nesta release permanece vazio até existir leitura de save. Limpar o estado pessoal devolve o escopo `wiki` e esvazia `known_gift_fact`.
 
 ## Agregados
 
@@ -238,6 +264,10 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - `TempleOffering`, `OfferingRequirement`
 - Responsabilidade: altar, itens, quantidade e qualidade pedida.
 
+### Presente de NPC
+- `Npc`, `GiftPreference` no catálogo; `player_gift_scope` e `known_gift_fact` no estado pessoal
+- Responsabilidade: quais NPCs existem na fonte com lista de presentes; para cada par NPC e item publicado no catálogo, o grau ama, gosta, não gosta ou odeia; o que a tela mostra conforme o escopo escolhido pela jogadora. Não inventa NPC, grau nem item fora do catálogo.
+
 ### Progresso
 - `PlayerState` e as marcações pessoais
 - Responsabilidade: o que a jogadora já fez, tem ou prefere. Não altera o catálogo.
@@ -251,13 +281,17 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - `Season`
 - `TownRank`
 - `SellKeepPreference`
+- `GiftPreferenceGrade`: `love`, `like`, `dislike`, `hate`
+- `GiftScope`: `wiki` ou `save-known`
+- `GiftStockAppearance`: `in-stock` ou `out-of-stock`, para a lista da aba Presentes
 - `RecipeReadiness`: `ready`, `almost`, `blocked`
 - `PlantingVerdict`: viável ou inviável, com motivo
 - `MissingFact`: campo sem dado na fonte
 
 ## Relacionamentos
 
-- Um `GameTerm` nomeia um item, receita, utensílio, oferta, altar, grupo de ingrediente, tipo de item, qualidade, estação, rank, máquina, Domínio ou local.
+- Um `GameTerm` nomeia um item, receita, utensílio, oferta, altar, grupo de ingrediente, tipo de item, qualidade, estação, rank, máquina, Domínio, local, NPC ou grau de presente.
+- Um `Npc` tem termo próprio. `gift_preference` liga `npc_id`, `item_id` e `grade`. Só entram itens que já existem em `item`. Preferência neutra ou não publicada na fonte não entra no catálogo.
 - Um `GameIcon` pertence ao termo de item, receita, grupo de ingrediente, utensílio ou máquina. O caminho só existe quando `icon_status` for `informed`.
 - Um item pode ter preços por qualidade, usos artesanais, fato de plantio, marca de museu e preferência.
 - Uma receita tem ingredientes. O ingrediente aponta para um item ou para um grupo. Alternativas compartilham `alternative_key`.
@@ -298,6 +332,12 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - A consulta devolve o ícone ingerido do termo. A UI não escolhe ícone pelo id e não busca a wiki.
 - Ícone com status `missing` não esconde o nome. A tela mostra o nome e o aviso de ícone ausente.
 - O ícone publicado é o ícone do jogo disponível na wiki registrada. Desenho próprio não substitui esse ícone.
+- Presente de NPC vem da wiki preferida na ingestão. Entram todos os NPCs que a wiki lista com presentes. A consulta não lê a wiki durante o uso.
+- Graus publicados são só `love`, `like`, `dislike` e `hate`. Neutro ou ausente na fonte fica oculto na ficha e na aba Presentes.
+- Com escopo `wiki`, a ficha e a aba mostram todo fato publicado no catálogo. Com escopo `save-known`, só aparece fato cuja chave `npcId:itemId:grade` estiver em `known_gift_fact`.
+- Nesta release não há leitura de save. Se a jogadora escolher `save-known` sem fatos conhecidos, a consulta não inventa conhecimento: devolve listas vazias de presente e o aviso aprovado de que a leitura de save ainda não está nesta versão. A leitura completa de save, com interruptor no mesmo painel, é release posterior; quando existir, o save poderá preencher `known_gift_fact` sem preencher museu, oferta nem o restante do inventário.
+- Na aba Presentes, item com quantidade maior que zero no inventário resolve para aparência em estoque; quantidade zero ou ausente resolve para fora de estoque. A UI não calcula estoque; o Service devolve a marca.
+- Grupo de presentes de um NPC sem item publicado no catálogo não aparece na aba.
 
 ## Fontes de verdade
 
@@ -307,6 +347,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Grupo de ingrediente para filtro: catálogo já publicado com receitas e membros de grupo; o filtro só consulta esse vínculo.
 - Ícone de item, receita, grupo de ingrediente e utensílio: arquivo do jogo baixado na ingestão, com a URL da wiki registrada.
 - Nome em pt-BR: texto do jogo. Wiki, guia e tradução literal não confirmam esse nome.
+- Presente de NPC e nome de NPC: wiki preferida `coralisland.wiki`, com divergência anotada e Fandom só para conferência. Nome de NPC e de grau em pt-BR segue o texto do jogo quando confirmado.
 
 ### Estado pessoal
 - Navegador da jogadora e arquivo de exportação.
