@@ -72,7 +72,7 @@ Ordem das estações: primavera 0, verão 1, outono 2, inverno 3. Dia de 1 a 28.
 3. Converter H: estação = `((H − 1) ÷ 28) mod 4`; dia = `((H − 1) mod 28) + 1`; anos a somar = `(H − 1) ÷ 112`, com divisão inteira.
 4. Janela: começa na estação sem antecessora na lista, no ciclo do ano (`winter,spring` começa no inverno). Tem 28 dias por estação.
 5. Terra e planta frutífera: viável quando `28 × ((índice − início) mod 4) + dia + N ≤ 28 × número de estações`.
-6. Árvore: colheita em `P + 28`. Não morre. Frutifica só na estação dela.
+6. Árvore: amadurece em `P + N`, com N da fonte (28 no catálogo). Não morre. Frutifica só na estação dela. Para árvore, o dia calculado é o de amadurecer, não o de colheita; a primeira fruta fica para B.
 7. Estufa e oceano: a regra de morte não se aplica. Ver P-CAL.2 e P-CAL.3.
 
 Exemplos (conferidos por script e à mão):
@@ -83,9 +83,9 @@ Exemplos (conferidos por script e à mão):
 - Avocado (inverno e primavera, 10 dias), inverno dia 20: P = 104 e H = 114, **primavera, dia 2, ano seguinte**. Na janela de 56 dias, a colheita cai no dia 30. Viável.
 - Avocado, primavera dia 25: na janela, 28 + 25 + 10 = 63 > 56. Inviável. A planta morre no fim da primavera; a colheita cairia em verão, dia 7.
 - Snowdrop (primavera e inverno, 12 dias), inverno dia 20: P = 104 e H = 116, **primavera, dia 4, ano seguinte**. Viável. Hoje sai inviável.
-- Durian (árvore, primavera, 28 dias), primavera dia 10: H = 38, **verão, dia 10**.
+- Durian (árvore, primavera, 28 dias), primavera dia 10: H = 38, **amadurece no verão, dia 10**. Como árvore só frutifica na estação dela, a frase "Fora da estação dela, a árvore não frutifica." aparece porque ela amadurece fora da primavera. Se plantada no inverno dia 10, amadurece na primavera, dia 10, ano seguinte, e a frase não aparece.
 
-Motivo proposto: "Plantio na primavera, dia 10, com 20 dias: colhe no verão, dia 2." Se passar da janela, acrescenta que a planta morre antes da colheita.
+Motivo proposto: "Plantio na Primavera, dia 10, com 20 dias: colhe no Verão, dia 2." Se passar da janela, acrescenta que a planta morre antes da colheita. Nome de estação vem do catálogo, com preposição pelo id (na Primavera; no Verão, no Outono, no Inverno).
 
 ### (a) Rebrotas restantes
 
