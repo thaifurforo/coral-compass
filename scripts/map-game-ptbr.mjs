@@ -5,6 +5,8 @@ const PREFERRED_NAMESPACES = {
   machine: ['DT_InventoryItems'],
   quality: ['SculptureQuality'],
   'item-type': ['DT_InventoryItems', 'DT_ItemCategories'],
+  npc: ['DT_NPCCharacters', 'DT_CharacterNames'],
+  'gift-grade': ['DT_GiftReaction', 'DT_UI'],
 }
 
 export const GAME_TEXT_SOURCE_ID = 'game-text-coral-island'

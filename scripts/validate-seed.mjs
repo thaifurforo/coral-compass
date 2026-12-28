@@ -87,6 +87,33 @@ export function validateSeed(catalog, catalogRoot) {
     }
   }
 
+  const npcIds = new Set((catalog.npcs ?? []).map((npc) => npc.id))
+  for (const entry of catalog.npcs ?? []) {
+    if (!terms.has(entry.termId)) {
+      errors.push(`O NPC ${entry.id} precisa de termo.`)
+    }
+  }
+  const giftPairs = new Set()
+  for (const row of catalog.giftPreferences ?? []) {
+    if (!npcIds.has(row.npcId)) {
+      errors.push(`Preferência de presente com NPC desconhecido: ${row.npcId}.`)
+    }
+    if (!itemIds.has(row.itemId)) {
+      errors.push(`Preferência de presente com item fora do catálogo: ${row.itemId}.`)
+    }
+    if (!['love', 'like', 'dislike', 'hate'].includes(row.grade)) {
+      errors.push(`Grau de presente inválido: ${row.npcId}/${row.itemId} = ${row.grade}.`)
+    }
+    if (!row.sourceId || !sources.has(row.sourceId)) {
+      errors.push(`Preferência ${row.npcId}/${row.itemId} precisa de fonte.`)
+    }
+    const pair = `${row.npcId}:${row.itemId}`
+    if (giftPairs.has(pair)) {
+      errors.push(`Preferência duplicada para ${pair}.`)
+    }
+    giftPairs.add(pair)
+  }
+
   return errors
 }
 
