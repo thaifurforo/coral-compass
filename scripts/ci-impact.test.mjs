@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { classifyImpact } from './ci-impact.mjs'
+import { classifyImpact, evaluateEvidence } from './ci-impact.mjs'
 
 const allSteps = [
   'install',
@@ -141,4 +141,26 @@ test('alteração do próprio classificador usa cobertura integral', () => {
   const result = classify(['scripts/ci-impact.mjs'])
   assert.deepEqual(result.steps, allSteps)
   assert.equal(result.publish, true)
+})
+
+test('evidência aprova quando todos os sensores obrigatórios terminaram com sucesso', () => {
+  const required = ['install', 'unit', 'audit']
+  const observed = { install: 'success', unit: 'success', audit: 'success', e2e: 'skipped' }
+  assert.deepEqual(evaluateEvidence(required, observed), { approved: true, missing: [] })
+})
+
+test('evidência lista sensores obrigatórios ausentes ou não verdes', () => {
+  const required = ['lint', 'unit', 'build', 'e2e']
+  const observed = { lint: 'success', unit: 'skipped', build: 'failure', e2e: 'cancelled' }
+  assert.deepEqual(evaluateEvidence(required, observed), {
+    approved: false,
+    missing: ['unit', 'build', 'e2e'],
+  })
+})
+
+test('evidência incompleta sem resultado para um step obrigatório reprova', () => {
+  assert.deepEqual(evaluateEvidence(['install', 'audit'], { install: 'success' }), {
+    approved: false,
+    missing: ['audit'],
+  })
 })

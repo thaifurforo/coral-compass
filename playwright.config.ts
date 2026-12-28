@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test'
 const host = '127.0.0.1'
 const port = 4173
 const baseURL = `http://${host}:${port}/coral-compass/`
+const preview = `npm run preview -- --host ${host} --port ${port} --strictPort`
 
 export default defineConfig({
   testDir: './e2e',
@@ -28,7 +29,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run build && npm run preview -- --host ${host} --port ${port} --strictPort`,
+    command: process.env.CI && process.env.CI_VERIFIED_DIST === 'true'
+      ? preview
+      : `npm run build && ${preview}`,
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

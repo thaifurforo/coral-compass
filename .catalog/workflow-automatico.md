@@ -45,7 +45,7 @@ Cada papel abaixo é uma sessão própria. Review, testes unitários, testes fun
 | Documentação | sessão própria, quando o contrato mudar | Atualiza `.catalog/` só quando a entrega muda contrato, interface ou convenção | Duplicar issue em markdown de status |
 | CI | GitHub Actions | Espera `Sensores do pull request` e `Validar rastreio do pull request` | Tratar CI verde como substituto de QA de tela |
 
-O implementador pode rodar lint, typecheck e os testes já existentes para não abrir pull request quebrado. Essa execução é higiene. O gate de teste é a suíte que o autor de testes independente confirma ou amplia, rodada de novo por ele.
+O implementador pode rodar lint, typecheck e os testes já existentes para não abrir pull request quebrado. Essa execução é higiene. O autor de testes independente confirma ou amplia a suíte e registra a evidência por SHA; não repete execução determinística já comprovada no mesmo SHA, salvo falha/instabilidade ou evidência insuficiente.
 
 ### Matriz aprovada de custo e evidência
 
@@ -61,25 +61,25 @@ O custo é medido por papel e por execução: tokens de entrada e saída, quando
 | E2E | Jornadas aplicáveis passam no artefato do PR | Playwright e parecer independente no build | Inicial: configuração e casos de referência; manutenção: fixtures e jornadas; recorrente: tokens e minutos de runner, incluindo instalação quando necessária | Uma rodada por SHA quando o diff impactar jornadas; capacidade de exercitar fluxos do navegador no build publicado | Falha, instabilidade sem diagnóstico ou jornada sem cobertura exige correção/diagnóstico |
 | QA | Comportamento observado no build bate com aceite | Sessão independente reproduz no artefato do PR; passos e resultado registrados | Inicial: roteiro do aceite; manutenção: atualizar roteiro; recorrente: sessão e tempo de execução | Uma rodada por SHA; após primeira rodada, escopo pontual só conforme regra vigente | Divergência, risco ou evidência insuficiente escala para execução/capacidade adicional |
 | Documentação | `.catalog/` reflete mudança de contrato, interface ou convenção | Revisão do diff documental contra o comportamento e a issue | Inicial: política vigente; manutenção: sincronizar páginas; recorrente: tokens/tempo do autor e revisor quando necessário | Quando o contrato/documentação muda | Contradição entre páginas bloqueia merge e exige reconciliação |
-| CI e rastreio | Sensores e rastreio verdes no SHA; release/publicação conforme pipeline | GitHub Actions atual, em ordem integral; resumo de checks, logs e artefatos | Inicial: pipeline existente; manutenção: revisão a cada mudança do workflow; recorrente: minutos de runner e faturamento disponível | Integral em todo PR, push à main e agenda configurada; preservar capacidade de concluir todos os sensores | Falha, telemetria ausente ou classificador desconhecido mantém execução integral e bloqueia conforme resultado |
+| CI e rastreio | Sensores classificados e rastreio verdes no SHA; release/publicação conforme pipeline | GitHub Actions; resumo de classes, passos, logs e artefatos | Inicial: pipeline existente; manutenção: revisão a cada mudança do workflow; recorrente: minutos de runner e faturamento disponível | PR conforme impacto; push à `main`, preview manual e GC integrais até T-42 | Falha, telemetria ausente ou classificação desconhecida amplia para execução integral e bloqueia conforme resultado |
 | Merge e publicação | Gates aplicáveis aprovados no mesmo SHA; deploy, smoke e release conferidos | Agente mescla; Actions publica e registra resultados | Inicial: configuração já existente; manutenção: workflow; recorrente: execução de deploy/smoke/release | Por merge em `main` | Deploy ou smoke falho interrompe próxima task dependente até recuperação |
 
 ### Matriz por tipo de diff
 
-As dispensas abaixo descrevem o comportamento candidato após T-41/T-42 serem implementadas, validadas e ativadas. Até lá, toda linha usa os sensores integrais do PR e o fluxo atual de publicação. A distinção entre testes unitários dos agentes e sensores automatizados do CI permanece explícita. `npm audit --audit-level=high` é obrigatório sempre que o fluxo instalar dependências ou executar código do projeto; a classificação não pode dispensá-lo nesses casos.
+T-41 está ativa para classificar sensores em pull requests. A tabela descreve o comportamento efetivo do CI no PR; o fluxo pós-merge continua como hoje até T-42. A distinção entre testes unitários dos agentes e sensores automatizados do CI permanece explícita. Quando uma classe exige instalação ou execução de código, `npm audit --audit-level=high` permanece obrigatório.
 
-| Categoria | PR: manter | PR: dispensar após T-41 | Pós-merge: regra candidata após T-42 | Fallback |
+| Categoria | PR: executar | PR: dispensar | Pós-merge até T-42 | Fallback |
 |---|---|---|---|---|
-| Documentação interna (`.catalog/`, `README.md` raiz, `AGENTS.md`; sem catálogo público) | Rastreio, revisão documental e Docs se contrato/convenção mudar | Lint, typecheck, testes, build, check:dist, instalação, npm audit e upload de artefato, quando a classificação integral confirmar ausência de impacto | Comparar o push completo à última produção verificada; sem impacto publicado novo, manter release e dispensar deploy/smoke | Diff incompleto/desconhecido executa sensores integrais e publicação completa |
-| `catalog/README.md` ou outra documentação publicada | Rastreio, revisão documental, instalação, npm audit, validação/build do artefato, check:dist e upload do artefato | Lint, typecheck, testes unitários e Playwright se não houver impacto de regra/tela; manter validação de catálogo quando aplicável | Considerar publicável: deploy e smoke necessários se houver mudança desde a última produção verificada | Se não for possível provar que apenas conteúdo publicado mudou, sensores integrais |
-| Testes unitários isolados | Rastreio, lint, typecheck e testes unitários afetados (`npm test` enquanto não houver seletor validado); npm audit pois executa código | Build, check:dist, Chromium e E2E quando não houver mudança de produto nem de jornada | Sem mudança publicada no diff, manter release e dispensar deploy/smoke se a referência de produção for confiável | Alteração simultânea de código ou configuração amplia a classificação |
-| Cenários Playwright (`e2e/`, configuração ou fixtures), sem outros arquivos | Rastreio, instalação, npm audit, build/check:dist, upload do artefato e E2E | Testes unitários, lint e typecheck, por não incidirem no diff E2E isolado | Sem mudança publicada, manter release e dispensar deploy/smoke com base verificada | Se houver código/configuração compartilhada fora de E2E ou classificação incerta, executar sensores integrais |
-| Ingestão isolada (`scripts/ingest-*`, extratores e seus testes), sem catálogo versionado alterado | Rastreio, instalação, npm audit, lint/typecheck quando scripts os usam e testes focados de ingestão/validação de seed | Build de UI, check:dist, upload do artefato e E2E se catálogo, runtime e interface não mudaram | Sem artefato publicado alterado, manter release e dispensar deploy/smoke com referência verificada | Se catálogo versionado mudar, combinar com categoria de dados/catálogo; se impacto não for claro, integral |
-| Imagens estáticas | Rastreio, verificação de arquivos, build/check:dist e upload do artefato; QA visual independente e E2E das jornadas afetadas | Testes unitários sem relação com o asset e jornadas não afetadas | Considerar mudança publicável e fazer deploy/smoke se posterior à produção verificada | Imagem compartilhada, referência desconhecida ou asset inválido exige checagem integral; imagem que afete jornada exige E2E dessa jornada |
-| Código, dados publicados, dependências, infraestrutura/workflows ou configuração compartilhada | Todos os sensores, testes/QA/E2E aplicáveis e rastreio | Nenhuma dispensa por categoria | Deploy e smoke; manter release por merge | Falha de CI ou produção não verificada bloqueia dispensa e mantém fluxo completo |
-| Diff misto ou desconhecido | União dos passos de todas as categorias afetadas | Só dispensar passo se todas as mudanças forem classificadas e a equivalência estiver demonstrada | Classificar push inteiro e comparar mudanças publicáveis desde a última produção verificada | Cobertura integral; sem base verificada, deploy e smoke completos |
+| Documentação interna (`.catalog/*.md`, `README.md` raiz, `AGENTS.md`; sem catálogo público) | Rastreio e revisão documental/agente Docs quando contrato ou convenção mudar | Todos os sensores de código, incluindo instalação, audit e artefato | Push à `main` ainda publica, executa smoke e release | Diff inválido, incompleto, vazio ou desconhecido usa todos os sensores |
+| `catalog/README.md` | Instalação, audit, build, `check:dist` e artefato | Lint, typecheck, unit, Chromium e E2E | Push à `main` ainda publica, executa smoke e release | Qualquer diff misto soma passos; erro ou incompletude usa todos |
+| Teste unitário isolado (`src/**/*.test.ts` aceito pelo padrão do classificador) | Instalação, lint, typecheck, unit e audit | Build, `check:dist`, Chromium, E2E e artefato | Push à `main` ainda publica, executa smoke e release | Remoção de teste, mudança de outro tipo ou caminho fora do padrão amplia a execução |
+| Cenário Playwright (`e2e/*.spec.ts` no padrão do classificador) | Instalação, audit, build, `check:dist`, Chromium, E2E e artefato; CI serve o `dist` já validado sem reconstruir | Lint, typecheck e unit | Push à `main` ainda publica, executa smoke e release | Configuração/fixture fora do padrão, diff misto ou classificação incerta amplia a execução |
+| Ingestão (`scripts/ingest-*`, `scripts/extract-*`) | Cobertura integral conservadora | Nenhum passo | Push à `main` ainda publica, executa smoke e release | Mantém cobertura integral, inclusive quando combinada com outra classe |
+| Imagens estáticas | Cobertura integral conservadora | Nenhum passo | Push à `main` ainda publica, executa smoke e release | Mantém cobertura integral enquanto impacto nas jornadas for incerto |
+| Código, dados publicados, dependências, infraestrutura/workflows ou configuração compartilhada | Todos os sensores, testes/QA/E2E aplicáveis e rastreio | Nenhuma dispensa por categoria | Push à `main` ainda publica, executa smoke e release | Falha ou classe compartilhada mantém execução integral |
+| Diff misto ou desconhecido | União dos passos das classes; fallback amplo para classe desconhecida | Só dispensa passo ausente em todas as classes identificadas | Push à `main` ainda publica, executa smoke e release | Diff incompleto, inválido, vazio, erro de classificação ou política alterada: cobertura integral |
 
-O classificador futuro deve considerar o diff completo contra a base comum e o head, não apenas o último commit. Para rename, combinar impacto do caminho anterior e do novo; para exclusão, considerar o que o arquivo removido afetava. Diff vazio sem explicação, incompleto, caminho desconhecido, erro de classificação ou alteração do próprio classificador usa cobertura integral.
+O classificador considera o diff completo contra a base comum e o head, não apenas o último commit. Para rename, combina impacto do caminho anterior e do novo; exclusão de teste aciona cobertura integral. Diff vazio, incompleto, malformado, caminho desconhecido, erro de classificação ou alteração do próprio classificador usa cobertura integral. A sessão de CI registra o impacto residual considerado pela revisão e a evidência dos passos já concluídos. Não repetir uma execução determinística já evidenciada para o mesmo SHA; repetir apenas quando houver mudança de SHA, falha/instabilidade ou evidência insuficiente.
 
 Em T-42, a decisão de publicar compara o impacto do push todo para sensores com o impacto acumulado desde a última execução de produção que concluiu deploy e smoke. Tag de release, preview e execução com falha não contam como produção verificada. Sem SHA de referência confiável, publicar e rodar smoke integralmente. Todo merge continua gerando release, inclusive docs; o preview manual segue completo e a coleta semanal (GC) mantém sensores integrais.
 
@@ -91,7 +91,7 @@ Para cada proposta, calcular economia líquida conservadora: `execuções previs
 
 Comparar modelos com casos de referência do papel e registrar consumo/custo efetivamente exposto. Se o modelo de menor custo falhar, escalar por ambiguidade, risco ou falha; repetir julgamento em sessão independente. CI verde não substitui review, teste independente ou QA subjetivo. Reavaliar manutenção e custo real após amostra suficiente, sem reduzir capacidade mínima nem cobertura.
 
-As regras de dispensa de sensores do CI em PR e de publicação pós-merge são futuras: dependem, respectivamente, de T-41 e T-42. Até sua implementação e ativação, CI permanece integral em todo PR e o comportamento atual de publicação permanece vigente.
+T-41 condiciona sensores de pull request; T-42 ainda não está ativa. Push para `main`, deploy, smoke, release, preview manual e GC seguem integrais conforme o pipeline atual.
 
 ## Isolamento
 
@@ -167,13 +167,13 @@ Correção de CI feita pelo implementador reabre review, testes, QA e e2e no SHA
 
 ## Gates pontuais e mudança só de documentação
 
-Quando os commits do pull request alteram apenas documentação, os agentes não fazem novos testes, QA e E2E. O parecer registra que o diff é só documentação. Review do texto, o gate Docs quando couber, os sensores do CI e o rastreio continuam.
+Quando os commits do pull request alteram apenas documentação, os agentes não fazem novos testes, QA e E2E. O parecer registra que o diff é só documentação. Review do texto, o gate Docs quando couber, os sensores classificados do CI e o rastreio continuam.
 
 Depois dos primeiros testes, QA e E2E da entrega, uma modificação pontual refaz esses gates só no que foi alterado ou no que a alteração pode impactar. Os agentes não precisam refazer a suíte inteira, o QA completo nem a jornada e2e completa. O parecer registra o recorte refeito e o que ficou coberto pelo veredito anterior no SHA da primeira rodada.
 
 A primeira rodada de testes, QA e E2E da entrega continua completa, salvo a dispensa de mudança só de documentação. Se a correção pontual alterar contrato, tela compartilhada ou regra que outras jornadas usam, o recorte inclui o que essa alteração pode impactar.
 
-Os sensores do CI continuam rodando por inteiro em cada pull request, na ordem de [cicd.md](cicd.md). Essa dispensa e esse recorte valem para os gates feitos pelos agentes.
+Os sensores do CI do pull request seguem as classes do diff e a ordem aplicável de [cicd.md](cicd.md); não são integrais por padrão. Push para `main`, preview manual e GC continuam integrais até T-42. A dispensa documental e o recorte pontual também valem para os gates feitos pelos agentes.
 
 ## Testes, QA, e2e e preview
 
@@ -185,7 +185,7 @@ QA de agente abre o build do pull request, de preferência o `dist` do CI servid
 
 A pipe **Publicar preview** continua manual e fora do gate automático. O QA não espera essa pipe. Se a usuária quiser o preview publicado, isso fica como passo extra.
 
-Este repositório já tem suíte E2E em Playwright. O gate E2E executa a jornada aplicável no artefato do PR; a instalação do navegador e a execução entram na medição de custo do CI. Até T-41, os sensores continuam integrais em cada pull request. Mudança só de documentação, sem efeito de tela, dispensa novos testes, QA e E2E pelos agentes. Depois da primeira rodada, uma modificação pontual refaz testes, QA e E2E só no que foi alterado ou no que a alteração pode impactar. Ver [Gates pontuais e mudança só de documentação](#gates-pontuais-e-mudança-só-de-documentação).
+Este repositório já tem suíte E2E em Playwright. Quando a classificação inclui E2E, o gate executa a jornada aplicável no `dist` construído e verificado; em `ci.yml`, `npx playwright test` usa `CI_VERIFIED_DIST=true` para servir esse diretório sem reconstrução. A instalação do navegador entra na medição de custo do CI. Mudança só de documentação, sem efeito de tela, dispensa novos testes, QA e E2E pelos agentes. Depois da primeira rodada, uma modificação pontual refaz testes, QA e E2E só no que foi alterado ou no que a alteração pode impactar. Ver [Gates pontuais e mudança só de documentação](#gates-pontuais-e-mudança-só-de-documentação).
 
 E2e não substitui teste unitário de Service, não lê save do jogo, não usa o smoke de `health.json` como jornada e não roda contra produção como gate de PR.
 
@@ -216,6 +216,8 @@ O gate de rastreio recusa issue fechada sem milestone. Antes do merge, o orquest
 Documentação só, em `docs/*`, leva `release:patch`.
 
 O ruleset **Proteger main** continua exigindo só os checks `Sensores do pull request` e `Validar rastreio do pull request`. O merge pelo agente não acrescenta review humano obrigatório nem review de CODEOWNERS a essa proteção.
+
+Quando o PR altera workflow, classificador ou política executável, antes do merge o orquestrador aplica as regras confiáveis da base ao diff completo e exige cobertura integral. Confere, nos jobs e steps do GitHub Actions para o SHA atual (base, head e merge), cada passo real bem-sucedido, o rastreio e o artefato correspondente; reconcilia comandos e renomeações com a versão anterior. Passo ausente, renomeação não reconciliada, dispensa ou divergência bloqueia o merge. O resumo/check definido pelo próprio PR não basta como evidência: a regra alterada só passa a valer depois do merge. Essa conferência não altera o ruleset nem credenciais.
 
 Depois dos gates, o agente mescla. O merge em `main` publica o GitHub Pages de produção e dispara a release automática. O agente não cria tag nem release à mão.
 
