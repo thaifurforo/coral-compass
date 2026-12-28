@@ -12,7 +12,7 @@ Marca: Coral Compass. Subtítulo: Consulta de Coral Island.
 
 Tom: consulta clara, acolhedora e ilustrada, próxima da identidade do jogo, sem imitar uma wiki.
 
-Logo: o ícone enviado pela usuária, com coral ramificado e agulha de bússola. As cores originais foram mantidas, inclusive o degradê do coral, de cerca de `#fe7f68` a `#fb5e7a`. O fundo branco foi removido. A paleta da interface foi ajustada a essas cores. Tipografia: Trebuchet MS. Navegação no celular: duas abas por linha.
+Logo: o ícone enviado pela usuária, com coral ramificado e agulha de bússola. As cores originais foram mantidas, inclusive o degradê do coral, de cerca de `#fe7f68` a `#fb5e7a`. O fundo branco foi removido. A paleta da interface foi ajustada a essas cores. Tipografia: Trebuchet MS. O casco tem cinco abas; no celular elas permanecem na mesma faixa, com rótulo e ícone compactos.
 
 ### Assets
 
@@ -52,12 +52,14 @@ Componentes base: Button, Input, Select, Heading, Surface, aba, aviso e ícone d
 
 O casco é fixo em todas as telas:
 
-1. Cabeçalho com a marca, o seletor de idioma, o resumo da data e o botão Exportar.
+1. Cabeçalho com a marca, o seletor de idioma, o resumo da data, o botão Configurações e o botão Exportar.
 2. Cena ilustrada.
-3. Quatro abas: Busca, Receitas, Inventário e Calendário.
+3. Cinco abas, nesta ordem: Busca, Presentes, Receitas, Inventário e Calendário.
 4. Conteúdo da tela.
 
-No desktop, as quatro abas ficam em uma linha. No celular, a partir de 640px de largura para baixo, as abas ficam em grade de duas colunas: Busca e Receitas na primeira linha, Inventário e Calendário na segunda.
+No desktop, as cinco abas ficam em uma linha. No celular, as cinco abas ficam na mesma faixa, em grade de cinco colunas, com tipografia e ícone de aba reduzidos para caber sem quebrar a ordem acima.
+
+Configurações abre um painel no lugar do conteúdo da aba, como Exportar abre o estado pessoal. Fechar Configurações ou Exportar devolve a última aba escolhida. Nesta release o painel Configurações mostra só a escolha de quais presentes exibir. O interruptor de leitura de save completa, no mesmo painel, fica para a release posterior de leitura de save.
 
 O idioma padrão é pt-BR. O seletor troca para inglês e volta. Nome do jogo segue o idioma, com o texto do jogo em pt-BR. Se o status for `unconfirmed`, a tela mostra o nome em inglês e o aviso “Texto em pt-BR não confirmado. A tela mostra o nome em inglês.” Se o status for `game-shows-english`, a tela mostra o nome que o jogo exibe e não usa esse aviso.
 
@@ -67,18 +69,22 @@ Exportar, no cabeçalho, abre a tela de estado pessoal. Nessa tela, “Baixar c�
 
 ```mermaid
 flowchart TD
-  casco[Casco: marca, idioma, data, Exportar]
+  casco[Casco: marca, idioma, data, Configuracoes, Exportar]
   casco --> busca[Busca]
+  casco --> presentes[Presentes]
   casco --> receitas[Receitas]
   casco --> inventario[Inventário]
   casco --> calendario[Calendário]
+  casco --> configuracoes[Configuracoes]
   casco --> estado[Estado pessoal]
   busca --> ficha[Ficha do item]
+  presentes --> ficha
   inventario --> ficha
   ficha --> receita[Ficha da receita]
   receitas --> receita
   receita --> ficha
   ficha --> busca
+  ficha --> presentes
   ficha --> inventario
   receita --> receitas
 ```
@@ -88,7 +94,9 @@ flowchart TD
 | Tela | Objetivo | Entrada | Saída | Estados |
 |---|---|---|---|---|
 | Busca | Achar um item pelo nome, filtrar por tipo e grupo, ordenar e informar quantidade | Texto opcional a partir da primeira letra; selects Tipo, Grupo de ingrediente e Ordenar | Lista com ícone, nome, preferência quando houver, marca de museu quando couber e caixa de quantidade | Carregando catálogo, catálogo completo com campo vazio, sem resultado por nome, sem resultado por filtro, erro de catálogo |
-| Ficha do item | Ver preço, usos, museu, templo, preferência e estoque | Item escolhido | Marcações pessoais, quantidade e abertura da receita | Carregando, item inexistente, dado não informado, pt-BR não confirmado, ícone ausente, quantidade inválida |
+| Presentes | Ver o que um NPC ama, gosta, não gosta e odeia | Select de NPC | Grupos por grau com itens do catálogo; item fora do estoque aparece esmaecido | Sem NPC escolhido, NPC inválido, escopo do save sem leitura, grupo vazio oculto |
+| Configurações | Escolher quais presentes a consulta mostra | Radio entre wiki e save conhecido | Escopo gravado | Escopo padrão wiki; aviso ao escolher save nesta release |
+| Ficha do item | Ver preço, usos, museu, templo, presentes de NPC, preferência e estoque | Item escolhido | Marcações pessoais, quantidade e abertura da receita | Carregando, item inexistente, dado não informado, pt-BR não confirmado, ícone ausente, quantidade inválida, aviso de save quando escopo save-known |
 | Receitas | Buscar receita e ver prontidão | Texto de busca e inventário atual | Listas de prontas, quase prontas e bloqueadas | Vazio de busca, sem resultado, nenhuma receita pronta, carregando |
 | Ficha da receita | Ver ingredientes, utensílio, máquina, desbloqueio, tempo, rendimento e estoque | Receita escolhida | Fatos da receita, quantidade e abertura da ficha do item | Receita inexistente, pt-BR não confirmado, ícone ausente, quantidade inválida |
 | Inventário | Ver estoque filtrado e ordenado, registrar quantidade, utensílios, máquinas e Domínio | Quantidade, marcação, nível, busca e os mesmos selects da Busca | Estado pessoal gravado e abertura da ficha | Estoque vazio, lista do estoque, lista filtrada por nome, tipo ou grupo, sem resultado por filtro, quantidade inválida, nível inválido |
@@ -118,9 +126,9 @@ Estados:
 
 Mockup: [assets/interface/mockup-ficha.png](./assets/interface/mockup-ficha.png).
 
-Hierarquia: voltar à origem, ícone do jogo, nome, avisos, estoque, preço, usos, museu, templo e preferência.
+Hierarquia: voltar à origem, ícone do jogo, nome, avisos, estoque, preço, usos, museu, templo, presentes de NPC e preferência de vender ou manter.
 
-A ficha mostra preço por qualidade quando o item tem qualidade, preço único quando não tem, e a condição de item que não pode ser vendido. O bloco de inventário mostra a quantidade atual e o campo para alterá-la, inclusive para zero. Uso de receita mostra ícone e nome da receita, do grupo e do utensílio, e abre a receita. Museu e templo têm marcação independente. Preferência: vender, manter ou sem preferência. O voltar devolve a busca ou o inventário, conforme a origem.
+A ficha mostra preço por qualidade quando o item tem qualidade, preço único quando não tem, e a condição de item que não pode ser vendido. O bloco de inventário mostra a quantidade atual e o campo para alterá-la, inclusive para zero. Uso de receita mostra ícone e nome da receita, do grupo e do utensílio, e abre a receita. Museu e templo têm marcação independente. O bloco **Presentes de NPC** lista cada NPC publicado para aquele item e o grau (ama, gosta, não gosta ou odeia), conforme o escopo em Configurações. Grau neutro ou não publicado não aparece. Com escopo “Só presentes conhecidos do save” nesta release, o bloco mostra o aviso aprovado de que a leitura de save ainda não está nesta versão e não inventa conhecimento. Preferência: vender, manter ou sem preferência. O voltar devolve Busca, Presentes ou Inventário, conforme a origem.
 
 O mockup usa Turnip e Fish soup como exemplo do protótipo. A ficha real cobre o catálogo do MVP. Dado que a fonte não informa aparece como “não informado na fonte”.
 
@@ -154,6 +162,35 @@ Cada item listado tem ícone, nome e campo de quantidade inteira maior ou igual 
 
 O mockup mostra só dois itens e três utensílios de exemplo, sem os selects de filtro e ordenação. A tela real cobre o estoque atual com filtro e ordenação, os nove utensílios validados, as máquinas publicadas e os oito Domínios. Listar só itens já marcados, sem o catálogo completo na busca vazia, continua em [post-mvp.md](./post-mvp.md).
 
+### Presentes
+
+Hierarquia: título “Presentes” (em inglês, “Gifts”), texto de apoio aprovado, select “NPC”, grupos por grau.
+
+Texto de apoio em pt-BR: “Escolha um NPC para ver o que ele ama, gosta, não gosta e odeia.” Em inglês: “Choose an NPC to see what they love, like, dislike, and hate.”
+
+Sem NPC escolhido, a tela mostra só o título, o apoio e o select. Depois da escolha, aparecem blocos por grau publicado, cada um com nome do grau no idioma atual e lista de itens do catálogo. Grupo sem item fica oculto. Cada item é um botão com ícone e nome; abre a ficha do item. O voltar da ficha devolve Presentes.
+
+Item com quantidade maior que zero no inventário aparece em cor plena, com opacidade total. Item com quantidade zero ou ausente aparece em escala de cinza com opacidade reduzida, sem esconder o nome.
+
+Com escopo “Todos os presentes da wiki” em Configurações, a lista segue o catálogo publicado. Com escopo “Só presentes conhecidos do save”, nesta release a tela mostra o aviso: “Para ver só os presentes conhecidos, é preciso a leitura de save, que ainda não está nesta versão.” (em inglês, o par aprovado correspondente). A lista de presentes fica vazia até existir leitura de save na release posterior.
+
+NPC fora do catálogo mostra erro e não inventa lista.
+
+### Configurações
+
+Painel acionado pelo cabeçalho, com título Configurações (Settings em inglês) e botão para voltar às abas.
+
+Nesta release o painel contém só o fieldset **Presentes mostrados** / **Gifts shown**, com duas opções de rádio:
+
+| Uso | pt-BR | English |
+|---|---|---|
+| Todos da wiki | Todos os presentes da wiki | All wiki gifts |
+| Só do save | Só presentes conhecidos do save | Only gifts known from the save |
+
+O padrão ao abrir é todos os presentes da wiki. A escolha persiste no estado pessoal, entra na exportação e sobrevive a recarregar. Limpar estado devolve todos os presentes da wiki.
+
+Não há nesta release interruptor de leitura de save, botão Sincronizar nem escolha de arquivo de save. Esses controles entram na release própria de leitura de save (PM-05), no mesmo painel, sem remover a escolha de presentes.
+
 ### Calendário
 
 Mockup: [assets/interface/mockup-calendario.png](./assets/interface/mockup-calendario.png).
@@ -186,6 +223,8 @@ Arquivo inválido: “Arquivo inválido. O estado atual foi mantido.” O botão
 | Catálogo ausente ou inválido | Abertura | A tela explica a falha |
 | Vazio inicial | Receitas | Pede o nome antes de listar |
 | Sem resultado | Busca, receitas e inventário | Diz que não há resultado pelo nome e não abre outra ficha |
+| Presente pendente de save | Ficha e Presentes com escopo save-known | Aviso aprovado de que a leitura de save ainda não está nesta versão; não mostra fato da wiki como se viesse do save |
+| Sem presente publicado | Ficha do item | Texto de lista vazia no bloco de presentes, sem inventar NPC |
 | Sem resultado por filtro | Busca e inventário | “Nenhum item corresponde aos filtros atuais.” quando tipo ou grupo restringe a lista a vazio |
 | Dado não informado | Ficha, receita, calendário | “não informado na fonte” |
 | pt-BR não confirmado | Qualquer nome do jogo | Mostra o inglês e o aviso |
@@ -205,7 +244,7 @@ Carregamento do catálogo é local e curto. Mesmo assim, a abertura não pode pa
 - Ícone do jogo tem texto alternativo com o nome exibido. Ícone só decorativo fica oculto para leitor de tela.
 - Foco visível em campo, botão, aba e resultado.
 - A ordem do teclado segue cabeçalho, abas e conteúdo.
-- A interface funciona em desktop e celular, com as abas em duas colunas no celular.
+- A interface funciona em desktop e celular, com cinco abas na faixa de navegação.
 - Não há animação necessária. Movimento futuro respeita redução de movimento.
 
 ## 8. Idioma na interface
@@ -216,19 +255,20 @@ Textos de botão, estado e mensagem acompanham o idioma. Nomes do jogo não são
 
 | Impacto | Sim ou não | Detalhe |
 |---|---|---|
-| Contratos de API ou payloads | Sim | A US-07 acrescenta `setMachineOwned`, `setMasteryLevel`, `listMachines` e `listMasteries`. A US-08 fecha `listInventory` com `query` e faz `getItem` e `getRecipe` devolverem quantidade em estoque. A US-10 acrescenta `listControls` em `searchItems` e `listInventory`, `getItemListControls`, `setItemListControls`, `listItemTypeFilterOptions` e `listIngredientGroupFilterOptions`. A UI continua chamando só o Runtime |
-| Rotas, deep links ou navegação | Não | As quatro abas e as fichas são navegação da UI estática. O inventário passa a abrir a ficha do item, sem API nem boundary novo |
+| Contratos de API ou payloads | Sim | A US-07 acrescenta `setMachineOwned`, `setMasteryLevel`, `listMachines` e `listMasteries`. A US-08 fecha `listInventory` com `query` e faz `getItem` e `getRecipe` devolverem quantidade em estoque. A US-10 acrescenta `listControls` em `searchItems` e `listInventory`, `getItemListControls`, `setItemListControls`, `listItemTypeFilterOptions` e `listIngredientGroupFilterOptions`. A US-11 acrescenta `listGiftNpcs`, `getNpcGifts`, `getGiftScope` e `setGiftScope`, e estende `getItem` com presentes de NPC e aviso de save. A UI continua chamando só o Runtime |
+| Rotas, deep links ou navegação | Sim | O casco passa a cinco abas (Presentes depois de Busca) e a um painel Configurações no cabeçalho. Voltar da ficha respeita Presentes. Ainda sem deep link nem rota URL |
 | Estado cliente vs servidor | Não | Continua sem servidor. Estado pessoal no navegador. Catálogo versionado com o aplicativo |
 | Auth, permissões ou fluxo multi-step | Não | Sem conta |
 | Boundaries UI, Runtime, SSR ou CSR | Não | A UI continua chamando só o Runtime |
 | Novo módulo ou pacote de UI compartilhada | Não | O design system é documentação e componentes da própria UI |
 
-O gate da US-08 altera contrato de consulta: busca no inventário e quantidade nas fichas. A US-10 acrescenta os selects Tipo, Grupo de ingrediente e Ordenar em Busca e Inventário, sem mudar rotas nem persistir filtro no export. A UI continua sem regra de domínio. Tipografia, grade do celular, logo e paleta não mudam.
+O gate da US-08 altera contrato de consulta: busca no inventário e quantidade nas fichas. A US-10 acrescenta os selects Tipo, Grupo de ingrediente e Ordenar em Busca e Inventário, sem mudar rotas nem persistir filtro no export. A US-11 acrescenta a aba Presentes, o bloco de presentes na ficha, Configurações só com escopo de presentes e textos aprovados; a leitura de save com interruptor fica documentada para release posterior. A UI continua sem regra de domínio. Tipografia, logo e paleta não mudam; a faixa de abas passa a cinco itens.
 
 ## 10. Fora desta interface
 
 - Recomendação de plantio, lucro e ranking
-- Conta, sincronização e leitura de save
+- Conta e sincronização entre aparelhos
+- Leitura de save com interruptor, sincronização periódica e preenchimento de inventário (release própria PM-05; nesta release só o escopo de presentes e o aviso quando o save ainda não é lido)
 - Busca de ícone na wiki durante o uso
 - Tela fora do PRD
 - Inventário que lista só itens já marcados e busca à parte para adicionar itens, em [post-mvp.md](./post-mvp.md)
