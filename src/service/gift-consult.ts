@@ -80,6 +80,10 @@ function gradeDisplayName(catalog: CatalogDocument, grade: GiftPreferenceGrade, 
   return displayForTerm(catalog, `gift-grade-${grade}`, language)
 }
 
+function isNamedGiftGrade(grade: string): grade is GiftPreferenceGrade {
+  return (GRADE_ORDER as readonly string[]).includes(grade)
+}
+
 export function defaultGiftPersonalFields(): Pick<PlayerState, 'giftScope' | 'knownGiftFacts'> {
   return {
     giftScope: DEFAULT_GIFT_SCOPE,
@@ -121,6 +125,9 @@ export function giftPreferencesForItem(input: {
 
   for (const row of input.catalog.giftPreferences ?? []) {
     if (row.itemId !== input.itemId || !itemIds.has(row.itemId)) {
+      continue
+    }
+    if (!isNamedGiftGrade(row.grade)) {
       continue
     }
     const npc = npcs.get(row.npcId)
@@ -214,6 +221,9 @@ export function getNpcGifts(input: {
 
   for (const row of input.catalog.giftPreferences ?? []) {
     if (row.npcId !== input.npcId || !itemIds.has(row.itemId)) {
+      continue
+    }
+    if (!isNamedGiftGrade(row.grade)) {
       continue
     }
     if (!preferenceVisible(input.personalState, row.npcId, row.itemId, row.grade)) {
