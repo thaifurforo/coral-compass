@@ -8,6 +8,7 @@ import {
 import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
+import { MarkStateButton } from './MarkStateButton.tsx'
 import { QuantityField } from './QuantityField.tsx'
 
 function CatalogIcon({
@@ -246,9 +247,9 @@ export function ItemSheetScreen({
               <p className="body-text">
                 {item.museum.donated ? text.museumDonated : text.museumPending}
               </p>
-              <button
-                className="button"
-                type="button"
+              <MarkStateButton
+                completed={item.museum.donated}
+                label={item.museum.donated ? text.museumUnmark : text.museumMark}
                 onClick={() => {
                   applyWrite(
                     setMuseumDonated(
@@ -257,9 +258,7 @@ export function ItemSheetScreen({
                     ),
                   )
                 }}
-              >
-                {item.museum.donated ? text.museumUnmark : text.museumMark}
-              </button>
+              />
             </>
           )}
         </section>
@@ -285,9 +284,9 @@ export function ItemSheetScreen({
                     (offering.requiredQualityName && !offering.requiredQualityName.ptBrConfirmed)) ? (
                     <p className="alert">{text.ptBrUnconfirmed}</p>
                   ) : null}
-                  <button
-                    className="button"
-                    type="button"
+                  <MarkStateButton
+                    completed={offering.completed}
+                    label={offering.completed ? text.unmarkOffering : text.markOffering}
                     onClick={() => {
                       applyWrite(
                         setOfferingCompleted(
@@ -296,9 +295,7 @@ export function ItemSheetScreen({
                         ),
                       )
                     }}
-                  >
-                    {offering.completed ? text.unmarkOffering : text.markOffering}
-                  </button>
+                  />
                 </li>
               ))}
             </ul>

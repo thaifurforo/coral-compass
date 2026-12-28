@@ -11,6 +11,10 @@
   --rose: #fb6c78;
   --rose-deep: #b5475b;
   --rose-soft: #ffe8ea;
+  --mark-pending-bg: rgba(255, 232, 234, 0.88);
+  --mark-pending-border: #f3cdd2;
+  --mark-complete-bg: rgba(227, 246, 240, 0.92);
+  --mark-complete-border: #b8e2d6;
   --coral-start: #fe7f68;
   --coral-end: #fb5e7a;
   --space: 8px;
@@ -759,6 +763,31 @@ h1 {
 .button[aria-pressed='true'] {
   border-color: var(--sky-deep);
   background: var(--sky-soft);
+}
+
+.mark-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.mark-button__icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.mark-button--pending {
+  border-color: var(--mark-pending-border);
+  background: var(--mark-pending-bg);
+  color: var(--ink);
+}
+
+.mark-button--completed {
+  border-color: var(--mark-complete-border);
+  background: var(--mark-complete-bg);
+  color: var(--ink);
 }
 
 .offering-list {
