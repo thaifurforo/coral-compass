@@ -178,6 +178,9 @@ export function assertPullRequest({ pullRequest, existingIssueNumbers = [] }) {
     const formatted = missingIssues.map((number) => `#${number}`).join(', ')
     throw new Error(`O pull request referencia issue inexistente neste repositório: ${formatted}`)
   }
+  if (issueNumbers.length > 1) {
+    throw new Error('O pull request precisa fechar exatamente uma issue distinta.')
+  }
 
   const branch = parseBranchName(pullRequest?.headRefName)
   if (!issueNumbers.includes(branch.issueNumber)) {

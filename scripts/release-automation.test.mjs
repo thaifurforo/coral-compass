@@ -181,6 +181,26 @@ test('aceita PR de release 1.0.0 com issue, tipo e impacto coerentes', () => {
   )
 })
 
+test('falha quando o PR fecha duas issues distintas', () => {
+  assert.throws(
+    () =>
+      assertPullRequest({
+        pullRequest: pullRequest({ body: 'Closes #72 and fixes #73' }),
+        existingIssueNumbers: [72, 73],
+      }),
+    /uma única issue|exatamente uma issue|uma issue distinta/i,
+  )
+})
+
+test('aceita a mesma issue repetida nas closing keywords', () => {
+  assert.doesNotThrow(() =>
+    assertPullRequest({
+      pullRequest: pullRequest({ body: 'Closes #72 and fixes #72' }),
+      existingIssueNumbers: [72],
+    }),
+  )
+})
+
 test('PR empilhado que não aponta para main dispensa label de impacto', () => {
   assert.doesNotThrow(() =>
     assertPullRequest({
