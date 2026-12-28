@@ -20,6 +20,10 @@ Os tokens abaixo saíram do ícone aprovado e do protótipo com a paleta ajustad
 | `--rose` | `#fb6c78` | Coral do ícone. Só marca e ilustração, não texto |
 | `--rose-deep` | `#b5475b` | Nome da marca, aviso e texto sobre fundo rosado |
 | `--rose-soft` | `#ffe8ea` | Fundo da aba ativa e do bloco do que não amadurece |
+| `--mark-pending-bg` | `rgba(255, 232, 234, 0.88)` | Fundo suave do botão de marcação em estado pendente |
+| `--mark-pending-border` | `#f3cdd2` | Borda do botão de marcação em estado pendente |
+| `--mark-complete-bg` | `rgba(227, 246, 240, 0.92)` | Fundo suave do botão de marcação em estado concluído |
+| `--mark-complete-border` | `#b8e2d6` | Borda do botão de marcação em estado concluído |
 | `--gift-out-stock-opacity` | `0.35` | Opacidade do item fora do estoque na aba Presentes |
 | `--coral-start` | `#fe7f68` | Início do degradê do coral no logo |
 | `--coral-end` | `#fb5e7a` | Fim do degradê do coral no logo |
@@ -27,6 +31,8 @@ Os tokens abaixo saíram do ícone aprovado e do protótipo com a paleta ajustad
 O logo mantém as cores originais do ícone, inclusive o degradê do coral. A interface usa a paleta acima. O coral claro `#fb6c78` não é cor de texto: o contraste com o fundo fica abaixo de 3:1.
 
 Texto principal usa `--ink`. Texto de apoio usa `--muted`. Aviso e nome da marca usam `--rose-deep`.
+
+Os tokens `--mark-pending-*` e `--mark-complete-*` são fundos suaves e semitransparentes para o botão de museu e de oferta. Eles não reutilizam `--rose` nem `--rose-soft` como fundo do botão, para evitar vermelho saturado de alerta. O verde concluído também fica claro e translúcido, não saturado. Ícone e rótulo do botão usam `--ink` nos dois estados, para manter contraste de pelo menos 4,5:1 sobre esses fundos.
 
 ## Tipografia
 
@@ -56,6 +62,7 @@ Não usar fonte serifada. A pilha de fallback só entra quando Trebuchet MS não
 ## Componentes
 
 - **Button.** Altura mínima de 40px. Primário com fundo `--sky-deep` e texto claro. Secundário com fundo `--paper`, borda `--line` e texto `--ink`. Estado pressionado usa `aria-pressed`.
+- **Botão de marcação (`MarkStateButton`).** Variante do botão secundário usada na ficha do item para museu e para cada oferta de templo. O mesmo controle alterna entre pendente e concluído. Classes: `button mark-button` mais `mark-button--pending` ou `mark-button--completed`. Layout em linha com ícone SVG de 18px (`mark-button__icon`) e rótulo em `<span>`; espaçamento de 8px entre ícone e texto; peso 600 no rótulo. Pendente: ícone em X (traço `currentColor`) e fundo `--mark-pending-bg` com borda `--mark-pending-border`. Concluído: ícone em check e fundo `--mark-complete-bg` com borda `--mark-complete-border`. Nos dois estados, cor do texto e do traço do ícone é `--ink`. O ícone decorativo fica com `aria-hidden="true"`. A prop `label` traz o texto publicado no idioma atual; a UI não inventa rótulo. A gravação continua nas ações do Runtime (`setMuseumDonated` e `setOfferingCompleted`); museu e oferta permanecem independentes.
 - **Input.** Rótulo visível acima do campo. Fundo `--paper`. Foco com contorno visível em `--sky-deep`.
 - **Select.** Mesmo tratamento do campo. Usado no idioma, na estação, no Town Rank e no NPC da aba Presentes.
 - **Link de navegação interna.** Resultado de busca, uso de receita e linha de plantio são botões com nome acessível, não links sem rótulo.
