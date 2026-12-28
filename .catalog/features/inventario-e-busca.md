@@ -1,6 +1,6 @@
 # Inventário e busca
 
-**Estado:** proposta. Nada aqui está aprovado para código.
+**Estado:** (a) entregue pela T-51 (issue 148). (b), (c) e (d) seguem em proposta: nada delas está aprovado para código.
 **IDs:** RF-INV.1 a RF-INV.21, CA-INV.1 a CA-INV.19, P-INV-1 a P-INV-9. PM-07 mantém o ID.
 
 Quatro entregas separáveis, nesta ordem: (a) busca sem acento; (b) preferência na lista e filtro por preferência; (c) filtros de pendentes do museu e do templo; (d) PM-07, inventário por qualidade. Cada uma pode sair em pull request próprio.
@@ -11,7 +11,7 @@ Fatos do catálogo conferidos em `catalog/catalog.json` em 28/12/2026.
 
 ## (a) Busca sem acento
 
-**Classificação:** enhancement · **Estado:** proposta · **IDs:** RF-INV.1 a RF-INV.4, CA-INV.1 a CA-INV.4
+**Classificação:** enhancement · **Estado:** entregue pela T-51 (issue 148) · **IDs:** RF-INV.1 a RF-INV.4, CA-INV.1 a CA-INV.4
 
 ### Objetivo e limite
 

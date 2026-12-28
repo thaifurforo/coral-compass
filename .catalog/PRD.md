@@ -116,11 +116,11 @@ O sistema deve permitir buscar um item pelo nome, inclusive por trecho do nome, 
 
 **Critérios de aceite**
 - [ ] CA-01: a busca pelo nome completo em inglês, como Turnip, retorna esse item.
-- [ ] CA-02: a busca por um trecho do nome em inglês ou do nome em pt-BR do jogo retorna os itens cujo nome contém esse trecho, sem diferenciar maiúsculas de minúsculas.
+- [ ] CA-02: a busca por um trecho do nome em inglês ou do nome em pt-BR do jogo retorna os itens cujo nome contém esse trecho, sem diferenciar maiúsculas de minúsculas nem acentos.
 - [ ] CA-83: a busca pelo nome completo em pt-BR do jogo retorna o mesmo item que a busca pelo nome em inglês.
 - [ ] CA-03: uma busca sem resultado mostra estado vazio e não abre ficha de outro item.
 - [ ] CA-04: selecionar um resultado abre a ficha do item escolhido.
-- [ ] CA-104: na aba Busca, com o campo de busca vazio, a lista mostra o catálogo completo. Com texto, filtra pelo nome em inglês ou pelo nome em pt-BR do jogo, sem diferenciar maiúsculas, a partir da primeira letra. Cada linha mostra a caixa de quantidade.
+- [ ] CA-104: na aba Busca, com o campo de busca vazio, a lista mostra o catálogo completo. Com texto, filtra pelo nome em inglês ou pelo nome em pt-BR do jogo, sem diferenciar maiúsculas nem acentos, a partir da primeira letra. Cada linha mostra a caixa de quantidade.
 - [ ] CA-100: a ficha do item mostra a quantidade em estoque e permite alterá-la, inclusive para zero.
 
 ### RF-02 — Mostrar preço de venda por qualidade
@@ -205,7 +205,7 @@ O sistema deve permitir registrar a quantidade em estoque de cada item, buscar o
 - [ ] CA-46: inventário, utensílios, máquinas e níveis de Domínio continuam depois de fechar e reabrir o aplicativo no mesmo navegador.
 - [ ] CA-94: a jogadora marca e desmarca cada máquina do catálogo como possuída. A lista de máquinas é a lista validada na ingestão, com o nome do idioma escolhido.
 - [ ] CA-95: a jogadora informa o nível de cada Domínio como inteiro de 0 a 10, ou deixa o nível como não informado. Os oito Domínios são Farming, Ranching, Foraging, Mining, Diving, Catching, Fishing e Combat.
-- [ ] CA-96: na aba Inventário, com o campo de busca vazio, a lista mostra só os itens com quantidade maior que zero. Com texto, filtra essa lista pelo nome em inglês ou pelo nome em pt-BR do jogo, sem diferenciar maiúsculas, a partir da primeira letra.
+- [ ] CA-96: na aba Inventário, com o campo de busca vazio, a lista mostra só os itens com quantidade maior que zero. Com texto, filtra essa lista pelo nome em inglês ou pelo nome em pt-BR do jogo, sem diferenciar maiúsculas nem acentos, a partir da primeira letra.
 - [ ] CA-105: na Busca e no Inventário, busca sem resultado mostra estado vazio e não inventa item. No Inventário, os utensílios, as máquinas e o Domínio continuam visíveis e não entram no filtro de nome.
 - [ ] CA-106: no inventário, o item abre a ficha desse item. O voltar devolve a jogadora à aba de origem.
 
