@@ -421,13 +421,13 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 ### Decisões adiadas
 - Ranking de plantio e lucro.
 - Leitura de save.
-- Presentes de NPC, missões e outros sistemas no estilo FOM Oracle.
+- Auxílio para encontrar ou produzir os itens das missões ativas.
 - Inventário separado por qualidade.
 - Atualização automática do catálogo quando a wiki mudar.
 - Planejador de máquinas artesanais.
-- Acompanhamento do que cada máquina está processando.
 - Catálogo de roupa, móvel, recado e cosmético.
-- Nome de exibição na interface, se um dia for diferente de Coral Compass.
+
+O estado e o detalhe de cada item estão em [roadmap.md](./roadmap.md).
 
 ### Regras de domínio registradas para a ingestão
 - Qualidade: Basic 1, Bronze 1,15, Silver 1,30, Gold 1,50, Osmium 2. Alguns itens têm preço próprio por qualidade.

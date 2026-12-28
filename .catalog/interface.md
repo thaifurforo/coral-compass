@@ -166,7 +166,7 @@ A tela tem busca pelo nome do item e o mesmo bloco de selects da Busca — Tipo 
 
 Cada item listado tem ícone, nome e campo de quantidade inteira maior ou igual a zero. Ícone e nome abrem a ficha do item. A quantidade não separa qualidade. Utensílios e máquinas aparecem como botões com ícone do jogo e nome no idioma atual. Os oito Domínios aparecem com o nome do jogo e um campo de nível de 0 a 10, ou vazio quando o nível ainda não foi informado. Em pt-BR, o nome do utensílio, da máquina e do Domínio é o texto do jogo.
 
-O mockup mostra só dois itens e três utensílios de exemplo, sem os selects de filtro e ordenação. A tela real cobre o estoque atual com filtro e ordenação, os nove utensílios validados, as máquinas publicadas e os oito Domínios. A busca à parte para adicionar itens fora do estoque permanece no [roadmap](./roadmap.md), sem substituir a lista do estoque.
+O mockup mostra só dois itens e três utensílios de exemplo, sem os selects de filtro e ordenação. A tela real cobre o estoque atual com filtro e ordenação, os nove utensílios validados, as máquinas publicadas e os oito Domínios. Item fora do estoque se adiciona pela aba Busca.
 
 ### Presentes
 
@@ -277,7 +277,7 @@ O gate da US-08 altera contrato de consulta: busca no inventário e quantidade n
 - Leitura de save com interruptor, sincronização periódica e preenchimento de inventário (release própria PM-05; nesta release só o escopo de presentes e o aviso quando o save ainda não é lido)
 - Busca de ícone na wiki durante o uso
 - Tela fora do PRD
-- Busca à parte para adicionar itens fora do estoque, sem substituir o Inventário limitado ao estoque, no [roadmap](./roadmap.md)
+- Demais iniciativas do [roadmap](./roadmap.md)
 
 ## 11. Próximo passo
 
