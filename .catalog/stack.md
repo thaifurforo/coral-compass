@@ -14,7 +14,7 @@
 | Testes | Vitest | Runner nativo do Vite para as regras de domínio e para o contrato do estado pessoal | RNF-02, RNF-06 |
 | Limite de camadas | TypeScript strict + ESLint com regra de import | Impede a UI de importar repositório ou regra de domínio | RNF-03, RNF-09 |
 | Publicação | GitHub Pages, via GitHub Actions | Um site por repositório. Produção na raiz. Teste em `/preview/`, publicado pela pipe manual | RNF-01, RNF-08 |
-| CI | GitHub Actions em cada pull request | Lint, type-check, testes, auditoria e build com a base `/coral-compass/` rodam antes do merge. O Pages de produção só atualiza depois do merge em `main`. O Pages de teste publica só pela pipe manual | RNF-01, RNF-08 |
+| CI | GitHub Actions em cada pull request e push para `main` | Em PR, sensores classificados pelo diff rodam antes do merge. Em `main`, T-42 seleciona sensores pelo diff completo e pendências desde a última produção verificada; sem histórico ou evidência confiável, executa sensores integrais e deploy com smoke. A release ocorre em todo merge. O Pages de teste publica só pela pipe manual | RNF-01, RNF-08 |
 
 ## Direção geral
 

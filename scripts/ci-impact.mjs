@@ -53,6 +53,29 @@ const STATUSES = new Set(['A', 'M', 'D', 'R'])
 const PATH_SEGMENT = /^[\p{L}\p{M}\p{N}_. -]+$/u
 const WINDOWS_DEVICE = /^(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(?:\.|$)/i
 const TEST_CLASSES = new Set(['unit-test', 'e2e-test'])
+const SHA = /^[0-9a-f]{40}$/
+
+function validSha(value) {
+  return typeof value === 'string' && SHA.test(value) && !/^0+$/.test(value)
+}
+
+export function isCurrentProductionRevision(sha, currentMainSha) {
+  return validSha(sha) && sha === currentMainSha
+}
+
+export function decidePublication(pushImpact, sinceVerifiedImpact, verifiedSha) {
+  let reason
+  if (!validSha(verifiedSha)) {
+    reason = 'Sem SHA de produção verificado. Publicação e smoke integrais.'
+  } else if (pushImpact?.publish !== false) {
+    reason = 'O impacto do push exige publicação e smoke.'
+  } else if (sinceVerifiedImpact?.publish !== false) {
+    reason = 'Há impacto publicável ou incerto desde a produção verificada.'
+  } else {
+    return { deploy: false, smoke: false, reason: 'Push e alterações acumuladas dispensam publicação e smoke.' }
+  }
+  return { deploy: true, smoke: true, reason }
+}
 
 function isCanonicalPath(path) {
   return typeof path === 'string' && path.split('/').every((segment) =>
@@ -175,15 +198,14 @@ function parseNameStatus(buffer) {
 
 export function classifyPullRequest(base, head) {
   let mergeBase = null
-  const sha = /^[0-9a-f]{40}$/
   try {
-    if (!sha.test(base) || !sha.test(head)) throw new Error('Revisão inválida.')
+    if (!validSha(base) || !validSha(head)) throw new Error('Revisão inválida.')
     const git = (args) => execFileSync('git', args, { stdio: ['ignore', 'pipe', 'pipe'] })
     if (git(['rev-parse', '--is-shallow-repository']).toString().trim() !== 'false') {
       throw new Error('Histórico incompleto.')
     }
     const common = git(['merge-base', '--all', base, head]).toString().trim()
-    if (!sha.test(common)) throw new Error('Base comum ambígua.')
+    if (!validSha(common)) throw new Error('Base comum ambígua.')
     mergeBase = common
     const diff = git(['diff', '--name-status', '-z', '--find-renames', '--no-ext-diff',
       '--ignore-submodules=none', mergeBase, head, '--'])
@@ -191,6 +213,25 @@ export function classifyPullRequest(base, head) {
   } catch {
     return { ...classifyImpact([], false), mergeBase }
   }
+}
+
+function classifyProductionRange(base, head) {
+  const impact = classifyPullRequest(base, head)
+  // Em main, o próprio início do intervalo precisa ser ancestral da revisão.
+  return validSha(base) && impact.mergeBase === base ? impact : classifyImpact([], false)
+}
+
+export function planProduction(before, head, verifiedSha) {
+  const push = classifyProductionRange(before, head)
+  const sinceVerified = classifyProductionRange(verifiedSha, head)
+  const publication = decidePublication(push, sinceVerified, verifiedSha)
+  const classes = new Set(push.classes)
+  if (sinceVerified.publish) {
+    for (const name of sinceVerified.classes) classes.add(name)
+  }
+  const plan = buildImpact(classes)
+  // O upload do artefato de revisão é exclusivo de pull request.
+  return { ...plan, steps: plan.steps.filter((step) => step !== 'artifact'), push, sinceVerified, publication }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href && process.argv[2] === 'pr') {

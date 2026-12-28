@@ -4,7 +4,7 @@ O aplicativo é estático e é publicado no GitHub Pages do repositório `thaifu
 
 | Ambiente | URL | Quando publica |
 |---|---|---|
-| Produção | [https://thaifurforo.github.io/coral-compass/](https://thaifurforo.github.io/coral-compass/) | Automático no merge em `main` |
+| Produção | [https://thaifurforo.github.io/coral-compass/](https://thaifurforo.github.io/coral-compass/) | No push para `main`, conforme sensores e pendências acumuladas; sem histórico confiável, integral |
 | Teste | [https://thaifurforo.github.io/coral-compass/preview/](https://thaifurforo.github.io/coral-compass/preview/) | Manual, para o pull request escolhido |
 
 O GitHub Pages entrega um site por repositório. O preview oficial de pull request ainda não está disponível para este repositório. Produção fica na raiz do site. Teste fica em `/preview/`. O último preview publicado substitui o anterior.
@@ -13,11 +13,11 @@ A base da produção é `/coral-compass/`. A base do teste é `/coral-compass/pr
 
 ## Princípio
 
-Os sensores rodam em cada pull request, durante a implementação. A publicação em produção acontece só depois do merge em `main`, e só se os sensores tiverem passado. O ambiente de teste só muda quando alguém dispara a pipe manual. O merge em `main` também publica a GitHub Release.
+Os sensores rodam em cada pull request, durante a implementação. Após o merge em `main`, os sensores de push são selecionados pelo diff completo e pelas pendências acumuladas desde a última produção com deploy e smoke verificados. Sem referência confiável, executam-se sensores integrais e deploy com smoke. A GitHub Release é gerada em todo merge, mesmo quando o deploy é dispensado. O ambiente de teste só muda quando alguém dispara a pipe manual.
 
 ```text
 custo de correção:
-  local < CI do pull request < preview manual < merge em main < site publicado
+  local < CI do pull request < preview manual < merge em main < deploy/smoke conforme T-42
 ```
 
 ## Ordem dos sensores
@@ -43,11 +43,11 @@ Quando a classificação inclui build/artefato, o `dist` fica disponível como a
 
 Os sensores do CI não abrem `coralisland.wiki`. Review, testes e QA que precisem conferir um fato nessa wiki seguem [workflow-automatico.md](workflow-automatico.md). Na máquina virtual, se o Cloudflare bloquear a leitura, essa etapa é pulada, o motivo fica registrado e o gate não reprova só por isso. O CI verde continua sendo o dos sensores e do rastreio.
 
-Em pull requests, T-41 classifica o diff completo e roda somente os sensores exigidos pelas classes identificadas. Documentação interna (`.catalog/*.md`, `README.md` e `AGENTS.md`) não exige instalação, audit ou outros sensores de código. `catalog/README.md` mantém instalação, audit, build, `check:dist` e artefato. Arquivos `src/**/*.test.ts` reconhecidos pelo padrão do classificador rodam instalação, lint, typecheck, unit e audit; arquivos `e2e/*.spec.ts` rodam instalação, audit, build, `check:dist`, Chromium, E2E e artefato. Exclusões de testes, diffs mistos e alterações não reconhecidas ampliam a execução; ingestão, imagens e fallback desconhecido permanecem conservadores. Push para `main` continua com sensores integrais até T-42. Preview manual e GC também preservam a sequência integral. Os gates de agentes seguem [workflow-automatico.md](workflow-automatico.md).
+Em pull requests, T-41 classifica o diff completo e roda somente os sensores exigidos pelas classes identificadas. Documentação interna (`.catalog/*.md`, `README.md` e `AGENTS.md`) não exige instalação, audit ou outros sensores de código. `catalog/README.md` mantém instalação, audit, build, `check:dist` e artefato. Arquivos `src/**/*.test.ts` reconhecidos pelo padrão do classificador rodam instalação, lint, typecheck, unit e audit; arquivos `e2e/*.spec.ts` rodam instalação, audit, build, `check:dist`, Chromium, E2E e artefato. Exclusões de testes, diffs mistos e alterações não reconhecidas ampliam a execução; ingestão, imagens e fallback desconhecido permanecem conservadores. Em push para `main`, T-42 classifica o diff completo e o acumulado desde a última produção com deploy e smoke verificados. Preview manual e GC preservam a sequência integral. Os gates de agentes seguem [workflow-automatico.md](workflow-automatico.md).
 
 ### Custo e evidência operacional
 
-T-41 está ativa para pull requests. O classificador considera o diff completo; renames combinam caminho anterior e novo, remoção de teste amplia a execução, e diff vazio/incompleto, erro ou caminho desconhecido usa cobertura integral. Push para `main` segue integral até T-42; deploy, smoke e release permanecem no fluxo atual. Preview manual e GC seguem integrais.
+T-41 classifica pull requests. T-42 classifica pushes para `main` pelo diff completo e pelo acumulado desde a última produção verificada. Renames combinam caminho anterior e novo; remoção de teste amplia a execução; diff vazio/incompleto, erro ou caminho desconhecido usa cobertura integral. Release sempre ocorre. Preview manual e GC seguem integrais.
 
 Registrar duração observada por etapa, minutos totais do runner e custo faturado quando disponível. Tokens de agentes são medidos separadamente, sem presumir equivalência monetária. Como referência operacional, o PR #117, limitado a `.catalog/*.md`, teve no run 52226290082 cerca de 24 s para instalar Chromium e 75 s para E2E. Esses tempos documentam uma execução observada, não uma economia garantida nem custo monetário. Comparações futuras devem usar execuções normais equivalentes e incluir falhas, retries, manutenção e trabalho residual.
 
@@ -68,7 +68,7 @@ Se o PR altera workflow, classificador ou política executável, o orquestrador 
 
 ## Publicação de produção
 
-Depois do merge em `main`, o mesmo workflow reconstrói o site e publica com GitHub Actions.
+Depois do merge em `main`, o workflow verifica a ponta de `main` antes de qualquer publicação. Se a decisão de T-42 exigir deploy, reconstrói o site de produção e publica com GitHub Actions; um build feito para E2E não conta como rebuild de publicação. Se o deploy for dispensado, o orquestrador registra a decisão e sua evidência, e a GitHub Release ainda é gerada.
 
 Se já existir um preview publicado, o deploy de produção recoloca a pasta `preview/` no artefato. Sem isso, a publicação da raiz apagaria o ambiente de teste. O artefato do preview vale 90 dias. Se o último preview tiver expirado, a produção publica sem a pasta de teste até a próxima pipe manual.
 

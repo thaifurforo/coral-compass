@@ -416,7 +416,7 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Progresso pessoal fora do repositório.
 - Documentação em português brasileiro.
 - Publicação do aplicativo no GitHub Pages do repositório público, em `https://thaifurforo.github.io/coral-compass/`.
-- Ambiente de teste no GitHub Pages em `https://thaifurforo.github.io/coral-compass/preview/`, publicado à mão a partir de um pull request. O merge em `main` publica a produção.
+- Ambiente de teste no GitHub Pages em `https://thaifurforo.github.io/coral-compass/preview/`, publicado à mão a partir de um pull request. Todo merge em `main` gera release; deploy de produção e smoke seguem os sensores e pendências acumuladas conforme `.catalog/cicd.md`.
 
 ### Decisões adiadas
 - Ranking de plantio e lucro.
