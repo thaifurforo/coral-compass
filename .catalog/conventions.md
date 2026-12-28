@@ -23,6 +23,19 @@ Nome obrigatório: `{tipo}/{numero-da-issue}-{slug}`, em minúsculas.
 - O número no nome da branch precisa ser uma das issues fechadas pelo pull request
 - Pull request empilhado continua permitido: a base pode ser a branch da dependência, com o mesmo padrão de nome e o mesmo vínculo de issue
 
+## Worktrees
+
+- O clone principal fica sozinho na pasta do projeto. Os worktrees ficam fora dele, em uma pasta irmã, como `coral-compass-worktrees/<numero>-<slug>`.
+- Criar um worktree a partir do clone principal com o nome da branch no padrão do projeto:
+
+```bash
+git worktree add ../coral-compass-worktrees/<numero>-<slug> -b <tipo>/<numero>-<slug>
+```
+
+- Não criar worktrees nem clones dentro da pasta do clone principal.
+- Não adicionar caminhos locais de worktrees ao `.gitignore` do projeto. Para uma pasta temporária dentro da árvore, usar `.git/info/exclude`.
+- Depois do merge, remover o worktree com `git worktree remove <caminho>`.
+
 ## Pull requests
 
 Todo pull request, inclusive o que não aponta para `main`:
