@@ -247,14 +247,32 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           chosen=""
+          if ! runs="$(gh run list --repo "${GITHUB_REPOSITORY}" --workflow preview.yml --status success --limit 20 --json databaseId --jq '.[].databaseId')"; then
+            echo "Falha ao consultar as execuções do preview." >&2
+            exit 1
+          fi
           while IFS= read -r id; do
             [ -z "${id}" ] && continue
-            available="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/artifacts" --jq '[.artifacts[] | select(.name == "pages-preview-dist" and .expired == false)] | length')"
-            if [ "${available}" != "0" ]; then
+            if ! [[ "$id" =~ ^[1-9][0-9]*$ ]]; then
+              echo "Identificador de execução do preview inválido." >&2
+              exit 1
+            fi
+            if ! available="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/artifacts?name=pages-preview-dist&per_page=100" --jq '
+              if (.artifacts | type) == "array" and (.artifacts | length) == .total_count and
+                 all(.artifacts[]; .name == "pages-preview-dist" and (.expired | type) == "boolean")
+              then [.artifacts[] | select(.expired == false)] | length
+              else error("Resposta de artefatos incompleta.") end')"; then
+              echo "Falha ao confirmar os artefatos do preview da execução ${id}." >&2
+              exit 1
+            fi
+            if [ "${available}" = "1" ]; then
               chosen="${id}"
               break
+            elif [ "${available}" != "0" ]; then
+              echo "Artefato de preview ambíguo na execução ${id}." >&2
+              exit 1
             fi
-          done < <(gh run list --repo "${GITHUB_REPOSITORY}" --workflow preview.yml --status success --limit 20 --json databaseId --jq '.[].databaseId')
+          done <<< "$runs"
           echo "run_id=${chosen}" >> "$GITHUB_OUTPUT"
 
       - name: Recuperar o preview publicado
@@ -267,8 +285,14 @@ jobs:
           run-id: ${{ steps.preview-run.outputs.run_id }}
 
       - name: Montar o site com o preview preservado
+        env:
+          PREVIEW_RUN: ${{ steps.preview-run.outputs.run_id }}
         run: |
-          if [ -f preview-dist/index.html ]; then
+          if [ -n "$PREVIEW_RUN" ]; then
+            if [ ! -s preview-dist/index.html ] || [ ! -s preview-dist/health.json ]; then
+              echo "O preview selecionado está incompleto. Publicação interrompida." >&2
+              exit 1
+            fi
             node scripts/assemble-pages.mjs --production dist --preview preview-dist --out pages-dist
           else
             node scripts/assemble-pages.mjs --production dist --out pages-dist
