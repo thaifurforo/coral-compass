@@ -245,8 +245,8 @@ O sistema deve listar o que pode ser plantado na data informada e separar o que 
 - [ ] CA-64: cada linha mostra nome, tipo, dias até a primeira colheita, se rebrota, intervalo de rebrota quando houver, estações, preço Basic e preços por qualidade.
 - [ ] CA-65: semente cujo Town Rank exigido é maior que o rank informado aparece marcada como ainda bloqueada.
 - [ ] CA-66: cultura de terra de uma estação só é viável se a estação atual for a dela e a primeira colheita couber até o dia 28.
-- [ ] CA-67: a wiki conta o dia do plantio no tempo de crescimento. Se a cultura leva N dias e é plantada no dia D, a primeira colheita cai no dia D+N. Ela é viável nessa estação quando D+N for no máximo 28.
-- [ ] CA-68: cultura de duas estações continua viável na segunda estação, mesmo depois do dia 28 da primeira.
+- [ ] CA-67: a wiki conta o dia do plantio no tempo de crescimento. Se a cultura leva N dias e é plantada no dia D, a primeira colheita cai no dia D+N, contado a partir do início da estação; passando de 28, cai na estação seguinte, no dia D+N−28. Ela é viável nessa estação quando D+N for no máximo 28.
+- [ ] CA-68: cultura de duas estações continua viável na segunda estação, mesmo depois do dia 28 da primeira, desde que a colheita caiba nas duas.
 - [ ] CA-69: com a estufa marcada como liberada, cultura de terra não é tratada como morta na virada da estação.
 - [ ] CA-70: árvore frutífera leva 28 dias para amadurecer, não morre fora de estação e só frutifica na estação dela. A lista mostra esses fatos e não a trata como cultura que morre na virada.
 - [ ] CA-71: planta frutífera usa os dias de crescimento e as duas estações informados pela fonte, e morre quando essa janela acaba, salvo na estufa.

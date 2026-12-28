@@ -44,9 +44,8 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
-| Correção do dia de colheita acima de 28 | fix | proposta | — | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
-| Página nova do calendário, com lucro mínimo (PM-04) | enhancement | proposta | correção do dia; custo da semente e rendimento, do scrape | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
-| Dados de colheita na ficha do item | enhancement | proposta | correção do dia | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
+| Página nova do calendário, com lucro mínimo (PM-04) | enhancement | proposta | custo da semente e rendimento, do scrape | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
+| Dados de colheita na ficha do item | enhancement | proposta | — | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
 
 ### 5. NPCs e presentes
 
@@ -75,7 +74,7 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 É uma proposta. Itens da mesma linha podem andar em paralelo, respeitando os arquivos em comum.
 
-1. Correção do dia de colheita; busca sem acentuação; presentes que valem para todos os NPCs; scrape prévio.
+1. Busca sem acentuação; presentes que valem para todos os NPCs; scrape prévio.
 2. Receita como forma de obter o item, de preferência antes da ficha única; receitas e ficha do item; preferência e filtros de pendentes; refatoração do catálogo, só no recorte que o scrape justificar.
 3. Demais presentes e itens que faltam; base com Tailwind e shadcn/ui.
 4. Lista e ficha de NPC; página nova do calendário e dados de colheita; interface visual.
@@ -93,3 +92,4 @@ PM-03, PM-06b, PM-08, PM-09 e PM-11, além de conta online e da migração do ar
 - PM-02: Inventário só com o estoque e Busca com o catálogo completo.
 - PM-06a: presentes de NPC, com a aba Presentes e o bloco na ficha do item.
 - PM-13: estado visual dos botões de doação e de oferta.
+- Correção do dia de colheita acima de 28, com estação e ano seguinte (T-50, issue 147).

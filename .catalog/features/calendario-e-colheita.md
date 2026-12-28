@@ -1,7 +1,7 @@
 # Calendário e colheita
 
 **Classificação:** fix (entrega A); enhancement (entregas B e C)
-**Estado:** proposta. A regra de dia (A) e a ficha (C) estão prontas para revisão. A página nova (B) depende de rendimento e custo vindos do scrape.
+**Estado:** entrega A entregue pela T-50 (issue 147). A ficha (C) segue em revisão. A página nova (B) depende de rendimento e custo vindos do scrape.
 **IDs:** RF-CAL.1 a RF-CAL.12; CA-CAL.1 a CA-CAL.17. Absorve PM-04 e substitui CA-74 quando B for entregue. CA-64 também muda com B. RF-11 e CA-62 a CA-75 seguem valendo no restante.
 
 ## Objetivo e limite
@@ -41,11 +41,11 @@ Catálogo (`catalog/catalog.json`, mvp-0.8.0, conferido por script em 28/12/2026
 
 Defeitos confirmados:
 
-1. Árvore: Durian, plantio na primavera dia 10. Hoje: "colhe no dia 38, dentro do dia 28". Correto: verão, dia 10.
-2. Inviável com dia bruto: Cauliflower, primavera dia 20, 10 dias. Hoje: "colhe no dia 30". Correto: verão, dia 2.
-3. Estufa e duas estações: 154 combinações de dia × estação dizem "dentro do dia 28" com colheita depois do dia 28. Árvore: 784 combinações (7 árvores × 4 estações × 28 dias).
-4. Inverno + primavera: 4 fatos mudam de veredito em 84 de 8.288 combinações (74 fatos × 4 estações × 28 dias). Avocado, inverno dia 20: hoje inviável, correto viável. Avocado, primavera dia 25: hoje viável, correto inviável.
-5. Rebrota nula: `factsFor` (linha 239) mostra "Não rebrota" para nulo. Hoje não ocorre (0 nulos), mas o tipo aceita `null`.
+1. Árvore: Durian, plantio na primavera dia 10. Hoje: "colhe no dia 38, dentro do dia 28". Correto: verão, dia 10. **Corrigido pela T-50.**
+2. Inviável com dia bruto: Cauliflower, primavera dia 20, 10 dias. Hoje: "colhe no dia 30". Correto: verão, dia 2. **Corrigido pela T-50.**
+3. Estufa e duas estações: 154 combinações de dia × estação dizem "dentro do dia 28" com colheita depois do dia 28. Árvore: 784 combinações (7 árvores × 4 estações × 28 dias). **Corrigido pela T-50.**
+4. Inverno + primavera: 4 fatos mudam de veredito em 84 de 8.288 combinações (74 fatos × 4 estações × 28 dias). Avocado, inverno dia 20: hoje inviável, correto viável. Avocado, primavera dia 25: hoje viável, correto inviável. **Corrigido pela T-50.**
+5. Rebrota nula: `factsFor` (linha 239) mostra "Não rebrota" para nulo. Hoje não ocorre (0 nulos), mas o tipo aceita `null`. **Corrigido pela T-50.**
 
 ## Decidido
 
