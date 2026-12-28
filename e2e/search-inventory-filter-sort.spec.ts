@@ -46,6 +46,8 @@ async function seedInventoryStock(page: Page) {
 }
 
 test.describe('filtro e ordenação na busca e no inventário', () => {
+  test.describe.configure({ timeout: 120_000 })
+
   test.beforeEach(async ({ page }) => {
     await resetPlayerState(page)
     await openApp(page)
@@ -60,16 +62,29 @@ test.describe('filtro e ordenação na busca e no inventário', () => {
     await expect(page.getByLabel('Tipo', { exact: true })).toBeVisible()
     await expect(page.getByLabel('Grupo de ingrediente', { exact: true })).toBeVisible()
     await expect(page.getByLabel('Ordenar', { exact: true })).toBeVisible()
+    await expect(
+      page.getByText('Texto em pt-BR não confirmado. A tela mostra o nome em inglês.'),
+    ).toBeVisible()
 
     await gotoTab(page, 'inventario')
     await expect(page.locator('#inventory-type-filter')).toHaveValue('all')
     await expect(page.getByLabel('Tipo', { exact: true })).toBeVisible()
     await expect(page.getByLabel('Grupo de ingrediente', { exact: true })).toBeVisible()
     await expect(page.getByLabel('Ordenar', { exact: true })).toBeVisible()
+    await expect(
+      page.getByText('Texto em pt-BR não confirmado. A tela mostra o nome em inglês.'),
+    ).toBeVisible()
 
     await seedInventoryStock(page)
 
     await gotoTab(page, 'busca')
+    await searchItem(page, '')
+    await setListControl(page, 'search', 'type', 'vegetable')
+    await setListControl(page, 'search', 'group', 'any-fish')
+    await expect(page.getByText('Nenhum item corresponde aos filtros atuais.')).toBeVisible()
+    await expect(page.getByText('Nenhum item com esse nome. Tente outro trecho.')).toHaveCount(0)
+
+    await setListControl(page, 'search', 'group', 'all')
     await setListControl(page, 'search', 'type', 'vegetable')
     let ids = await searchStockIds(page)
     expect(ids).toContain('turnip')
@@ -140,6 +155,12 @@ test.describe('filtro e ordenação na busca e no inventário', () => {
     const sellDesc = await inventoryStockIds(page)
     expect(sellDesc.indexOf('turnip')).toBeLessThan(sellDesc.indexOf('shrimp'))
 
+    await setListControl(page, 'inventory', 'type', 'vegetable')
+    await setListControl(page, 'inventory', 'group', 'any-fish')
+    await expect(page.getByText('Nenhum item corresponde aos filtros atuais.')).toBeVisible()
+    await expect(page.getByText('Nenhum item no inventário. Informe a quantidade na Busca.')).toHaveCount(0)
+
+    await setListControl(page, 'inventory', 'group', 'all')
     await setListControl(page, 'inventory', 'type', 'fruit')
     expect(await inventoryStockIds(page)).toEqual(['banana'])
     await expect(page.getByRole('heading', { name: 'Utensílios', level: 2 })).toBeVisible()
@@ -159,5 +180,21 @@ test.describe('filtro e ordenação na busca e no inventário', () => {
     await expect(page.locator('#inventory-type-filter')).toHaveValue('all')
     await expect(page.locator('#inventory-group-filter')).toHaveValue('all')
     await expect(page.locator('#inventory-sort')).toHaveValue('name-asc')
+
+    await gotoTab(page, 'busca')
+    await page.locator('#language-select').selectOption('en')
+    await expect(page.getByRole('heading', { name: 'Search item', level: 1 })).toBeVisible()
+    await expect(page.getByLabel('Type', { exact: true })).toBeVisible()
+    await expect(page.getByLabel('Ingredient group', { exact: true })).toBeVisible()
+    await setListControl(page, 'search', 'type', 'vegetable')
+    await setListControl(page, 'search', 'group', 'any-fish')
+    await expect(page.getByText('No item matches the current filters.')).toBeVisible()
+
+    await gotoTab(page, 'inventario', 'en')
+    await expect(page.getByLabel('Type', { exact: true })).toBeVisible()
+    await expect(page.getByLabel('Ingredient group', { exact: true })).toBeVisible()
+    await setListControl(page, 'inventory', 'type', 'vegetable')
+    await setListControl(page, 'inventory', 'group', 'any-fish')
+    await expect(page.getByText('No item matches the current filters.')).toBeVisible()
   })
 })

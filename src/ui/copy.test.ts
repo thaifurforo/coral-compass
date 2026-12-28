@@ -48,6 +48,8 @@ test('os textos de filtro e ordenação acompanham o idioma da interface', () =>
   expect(copy.en.filterIngredientGroup).toBe('Ingredient group')
   expect(copy.en.filterNoGroup).toBe('No group')
   expect(copy.en.sortSellValueDesc).toBe('Sell value, high to low')
+  expect(copy['pt-BR'].filterNoMatch).toBe('Nenhum item corresponde aos filtros atuais.')
+  expect(copy.en.filterNoMatch).toBe('No item matches the current filters.')
 })
 
 test('os textos de museu, templo e preferência acompanham o idioma da interface', () => {

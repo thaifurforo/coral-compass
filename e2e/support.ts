@@ -10,7 +10,20 @@ const TAB_LABELS_PT = {
   calendario: 'Calendário',
 } as const
 
+const TAB_LABELS_EN = {
+  busca: 'Search',
+  receitas: 'Recipes',
+  inventario: 'Inventory',
+  calendario: 'Calendar',
+} as const
+
+const TABS_NAV = {
+  'pt-BR': 'Seções da consulta',
+  en: 'Lookup sections',
+} as const
+
 export type TabKey = keyof typeof TAB_LABELS_PT
+export type E2eUiLanguage = keyof typeof TABS_NAV
 
 export async function resetPlayerState(page: Page) {
   await page.goto('/')
@@ -27,14 +40,15 @@ export async function openApp(page: Page) {
   await expect(page.getByRole('heading', { name: 'Buscar item', level: 1 })).toBeVisible()
 }
 
-export async function gotoTab(page: Page, tab: TabKey) {
-  const label = TAB_LABELS_PT[tab]
+export async function gotoTab(page: Page, tab: TabKey, language: E2eUiLanguage = 'pt-BR') {
+  const label = language === 'en' ? TAB_LABELS_EN[tab] : TAB_LABELS_PT[tab]
+  const navLabel = TABS_NAV[language]
   await page
-    .getByRole('navigation', { name: 'Seções da consulta' })
+    .getByRole('navigation', { name: navLabel })
     .getByRole('button', { name: label, exact: true })
     .click()
   await expect(
-    page.getByRole('navigation', { name: 'Seções da consulta' }).getByRole('button', { name: label }),
+    page.getByRole('navigation', { name: navLabel }).getByRole('button', { name: label }),
   ).toHaveAttribute('aria-current', 'page')
 }
 

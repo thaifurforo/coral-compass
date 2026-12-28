@@ -1,11 +1,8 @@
-import type { DisplayName, ItemListControls, ItemListSort } from '../types/catalog.ts'
-
-export type ItemListFilterOption = {
-  id: string
-  displayName: DisplayName
-}
+import type { ItemListFilterOption } from '../runtime/item-list-options.ts'
+import type { ItemListControls, ItemListSort } from '../types/catalog.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
+import { filterSelectsNeedPtBrWarning } from './item-list-ui.ts'
 
 const SORT_ORDER: ItemListSort[] = [
   'name-asc',
@@ -57,55 +54,59 @@ export function ItemListControlsPanel({
   const typeId = `${idPrefix}-type-filter`
   const groupId = `${idPrefix}-group-filter`
   const sortId = `${idPrefix}-sort`
+  const showPtBrWarning = filterSelectsNeedPtBrWarning(language, typeOptions, groupOptions)
 
   return (
-    <div className="list-controls">
-      <div className="field">
-        <label htmlFor={typeId}>{text.filterType}</label>
-        <select
-          id={typeId}
-          value={controls.typeFilter}
-          onChange={(event) => onControlsChange({ typeFilter: event.target.value })}
-        >
-          <option value="all">{text.filterAll}</option>
-          {typeOptions.map((option) => (
-            <option key={option.id} value={option.id}>
-              {option.displayName.text}
-            </option>
-          ))}
-          <option value="no-type">{text.filterNoType}</option>
-        </select>
+    <div className="list-controls-block">
+      <div className="list-controls">
+        <div className="field">
+          <label htmlFor={typeId}>{text.filterType}</label>
+          <select
+            id={typeId}
+            value={controls.typeFilter}
+            onChange={(event) => onControlsChange({ typeFilter: event.target.value })}
+          >
+            <option value="all">{text.filterAll}</option>
+            {typeOptions.map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.displayName.text}
+              </option>
+            ))}
+            <option value="no-type">{text.filterNoType}</option>
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor={groupId}>{text.filterIngredientGroup}</label>
+          <select
+            id={groupId}
+            value={controls.groupFilter}
+            onChange={(event) => onControlsChange({ groupFilter: event.target.value })}
+          >
+            <option value="all">{text.filterAll}</option>
+            {groupOptions.map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.displayName.text}
+              </option>
+            ))}
+            <option value="no-group">{text.filterNoGroup}</option>
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor={sortId}>{text.sortLabel}</label>
+          <select
+            id={sortId}
+            value={controls.sort}
+            onChange={(event) => onControlsChange({ sort: event.target.value as ItemListSort })}
+          >
+            {SORT_ORDER.map((sort) => (
+              <option key={sort} value={sort}>
+                {sortLabel(sort, language)}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
-      <div className="field">
-        <label htmlFor={groupId}>{text.filterIngredientGroup}</label>
-        <select
-          id={groupId}
-          value={controls.groupFilter}
-          onChange={(event) => onControlsChange({ groupFilter: event.target.value })}
-        >
-          <option value="all">{text.filterAll}</option>
-          {groupOptions.map((option) => (
-            <option key={option.id} value={option.id}>
-              {option.displayName.text}
-            </option>
-          ))}
-          <option value="no-group">{text.filterNoGroup}</option>
-        </select>
-      </div>
-      <div className="field">
-        <label htmlFor={sortId}>{text.sortLabel}</label>
-        <select
-          id={sortId}
-          value={controls.sort}
-          onChange={(event) => onControlsChange({ sort: event.target.value as ItemListSort })}
-        >
-          {SORT_ORDER.map((sort) => (
-            <option key={sort} value={sort}>
-              {sortLabel(sort, language)}
-            </option>
-          ))}
-        </select>
-      </div>
+      {showPtBrWarning ? <p className="alert">{text.ptBrUnconfirmed}</p> : null}
     </div>
   )
 }
