@@ -19,7 +19,7 @@ para não percorrer o catálogo inteiro e para ajustar a quantidade sem sair da 
 
 ## Fora do escopo
 
-Filtro por tipo, ordenação e inventário só com itens marcados. Esse recorte está em [post-mvp.md](../../post-mvp.md).
+O Inventário limitado ao estoque já é entrega desta linha. A busca à parte para adicionar itens fora do estoque é uma proposta futura registrada no [roadmap](../../roadmap.md).
 
 A US-07 já está em `main`. A T-23 ajusta a busca da T-21 ao contrato desta story.
 

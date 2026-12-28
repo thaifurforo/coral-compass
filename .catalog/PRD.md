@@ -428,7 +428,6 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Acompanhamento do que cada máquina está processando.
 - Catálogo de roupa, móvel, recado e cosmético.
 - Nome de exibição na interface, se um dia for diferente de Coral Compass.
-- Filtro por tipo e ordenação do inventário e da Busca. Detalhe em [post-mvp.md](./post-mvp.md).
 
 ### Regras de domínio registradas para a ingestão
 - Qualidade: Basic 1, Bronze 1,15, Silver 1,30, Gold 1,50, Osmium 2. Alguns itens têm preço próprio por qualidade.

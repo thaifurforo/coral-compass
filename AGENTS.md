@@ -12,7 +12,7 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 - Interface: [.catalog/interface.md](.catalog/interface.md)
 - Design system: [.catalog/design-system.md](.catalog/design-system.md)
 - Tasks: [.catalog/mvp/mvp.md](.catalog/mvp/mvp.md)
-- Pós-MVP: [.catalog/post-mvp.md](.catalog/post-mvp.md)
+- Roadmap: [.catalog/roadmap.md](.catalog/roadmap.md)
 - CI/CD: [.catalog/cicd.md](.catalog/cicd.md)
 - Convenções: [.catalog/conventions.md](.catalog/conventions.md)
 - Tracking: [.catalog/project-tracking.md](.catalog/project-tracking.md)

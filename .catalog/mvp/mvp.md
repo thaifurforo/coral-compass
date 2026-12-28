@@ -196,4 +196,4 @@ A T-21 já entrou em `main` com busca a partir de duas letras e lista vazia no c
 
 Lucro, ranking de plantio, save, conta, wiki durante o uso, tradução inventada de nome do jogo, o que cada máquina está processando e catálogo de roupa, móvel, recado e cosmético.
 
-Filtro por tipo, ordenação do inventário e lista só com itens já marcados ficam no pós-MVP, em [post-mvp.md](../post-mvp.md).
+O filtro por tipo e a ordenação da Busca e do Inventário já são entregas desta linha. A busca à parte para adicionar itens fora do estoque permanece no [roadmap](../roadmap.md).
