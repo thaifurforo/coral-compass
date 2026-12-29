@@ -1,4 +1,5 @@
 import type { CatalogDocument, DisplayName, ItemListControls, ItemListSort } from '../types/catalog.ts'
+import { informedAmount } from './item-prices.ts'
 
 export const DEFAULT_ITEM_LIST_CONTROLS: ItemListControls = {
   typeFilter: 'all',
@@ -78,14 +79,7 @@ export function sellValueForListSort(catalog: CatalogDocument, itemId: string): 
     return null
   }
 
-  const quality = item.hasQuality ? 'basic' : 'single'
-  const price = catalog.itemPrices.find(
-    (entry) => entry.itemId === itemId && entry.quality === quality,
-  )
-  if (!price || price.amountStatus === 'missing' || price.amountStatus === 'not-sellable') {
-    return null
-  }
-  return typeof price.amount === 'number' ? price.amount : null
+  return informedAmount(catalog, itemId, item.hasQuality ? 'basic' : 'single')
 }
 
 export function compareAlphabeticOrder(

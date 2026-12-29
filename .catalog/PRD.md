@@ -242,8 +242,8 @@ O sistema deve listar o que pode ser plantado na data informada e separar o que 
 **Critérios de aceite**
 - [ ] CA-62: a lista inclui culturas de terra, plantas frutíferas e árvores frutíferas.
 - [ ] CA-63: culturas oceânicas entram na lista somente quando a fazenda subaquática está marcada como liberada.
-- [ ] CA-64: cada linha mostra nome, tipo, dias até a primeira colheita, se rebrota, intervalo de rebrota quando houver, estações, preço Basic e preços por qualidade.
-- [ ] CA-65: semente cujo nível exigido na Classificação da Cidade é maior que o nível informado aparece marcada como ainda bloqueada.
+- [ ] CA-64: cada linha mostra nome, tipo, dias até a primeira colheita, se rebrota, intervalo de rebrota quando houver, estações, preço Basic e preços por qualidade conforme a RF-02. Sem preço informado nem base para cálculo, mostra “não informado na fonte”.
+- [ ] CA-65: semente cujo nível exigido na Classificação da Cidade é maior que o nível informado aparece marcada como ainda bloqueada, com um aviso por cultura em ambos os idiomas, legível por leitor de tela.
 - [ ] CA-66: cultura de terra de uma estação só é viável se a estação atual for a dela e a primeira colheita couber até o dia 28.
 - [ ] CA-67: a wiki conta o dia do plantio no tempo de crescimento. Se a cultura leva N dias e é plantada no dia D, a primeira colheita cai no dia D+N, contado a partir do início da estação; passando de 28, cai na estação seguinte, no dia D+N−28. Ela é viável nessa estação quando D+N for no máximo 28.
 - [ ] CA-68: cultura de duas estações continua viável na segunda estação, mesmo depois do dia 28 da primeira, desde que a colheita caiba nas duas.

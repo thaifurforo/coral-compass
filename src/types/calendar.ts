@@ -1,4 +1,4 @@
-import type { AppLanguage, DisplayName, ResolvedGameIcon } from './catalog.ts'
+import type { AppLanguage, DisplayName, ItemPriceRow, ResolvedGameIcon } from './catalog.ts'
 
 export type CalendarSeasonId = 'spring' | 'summer' | 'fall' | 'winter'
 
@@ -25,11 +25,7 @@ export type CalendarValidationError = {
   message: string
 }
 
-export type SellPriceFact = {
-  quality: string
-  amount: number | null
-  amountStatus: string
-}
+export type SellPriceFact = Omit<ItemPriceRow, 'qualityName'>
 
 export type PlantingHarvest = {
   season: CalendarSeasonId

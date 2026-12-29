@@ -203,7 +203,7 @@ Mockup: [assets/interface/mockup-calendario.png](./assets/interface/mockup-calen
 
 Campos: dia, estação, ano, Classificação da Cidade, estufa liberada e fazenda subaquática liberada. Em inglês, os rótulos correspondentes são “Town Rank” e “Ocean farm unlocked”. Nome de estação e nível da classificação seguem o idioma. Dia fora de 1 a 28 mostra “Dia precisa ser um inteiro de 1 a 28.” e o último valor válido permanece.
 
-A lista separa “Ainda pode plantar” e “Não amadurece a tempo”. Cada linha mostra os fatos do RF-11 e o motivo em texto. A lista não ordena por lucro. Sem data válida, o calendário pede a data e não lista plantio.
+A lista separa “Ainda pode plantar” e “Não amadurece a tempo”. Cada linha mostra os fatos do RF-11 e o motivo em texto. Os preços por qualidade seguem a ficha: valores informados e calculados têm o mesmo formato, e, sem base para cálculo, o preço ausente aparece como “não informado na fonte”. O aviso de semente bloqueada aparece uma vez, em destaque no cartão, com texto no idioma atual acessível a leitores de tela. A lista não ordena por lucro. Sem data válida, o calendário pede a data e não lista plantio.
 
 O mockup usa as linhas de exemplo do PRD. A implementação lista as culturas do catálogo, com ícone do jogo.
 
