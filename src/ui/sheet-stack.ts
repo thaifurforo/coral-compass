@@ -1,8 +1,11 @@
-import { useState } from 'react'
+export type SheetOrigin = {
+  scrollY: number
+  controlKey: string
+}
 
 export type SheetEntry =
-  | { kind: 'item'; id: string }
-  | { kind: 'recipe'; id: string; openRow: number | null }
+  | { kind: 'item'; id: string; origin: SheetOrigin }
+  | { kind: 'recipe'; id: string; openRow: number | null; origin: SheetOrigin }
 
 export type SheetStack = readonly SheetEntry[]
 
@@ -12,16 +15,24 @@ export type SheetBackLabels = {
   root: string
 }
 
+export function sheetControlKey(...parts: Array<string | number>): string {
+  return parts.join(':')
+}
+
 export function topSheet(stack: SheetStack): SheetEntry | null {
   return stack[stack.length - 1] ?? null
 }
 
-export function pushItem(stack: SheetStack, itemId: string): SheetStack {
-  return [...stack, { kind: 'item', id: itemId }]
+export function topOrigin(stack: SheetStack): SheetOrigin | null {
+  return topSheet(stack)?.origin ?? null
 }
 
-export function pushRecipe(stack: SheetStack, recipeId: string): SheetStack {
-  return [...stack, { kind: 'recipe', id: recipeId, openRow: null }]
+export function pushItem(stack: SheetStack, itemId: string, origin: SheetOrigin): SheetStack {
+  return [...stack, { kind: 'item', id: itemId, origin }]
+}
+
+export function pushRecipe(stack: SheetStack, recipeId: string, origin: SheetOrigin): SheetStack {
+  return [...stack, { kind: 'recipe', id: recipeId, openRow: null, origin }]
 }
 
 export function popSheet(stack: SheetStack): SheetStack {
@@ -46,18 +57,4 @@ export function sheetBackLabel(stack: SheetStack, labels: SheetBackLabels): stri
     return labels.item
   }
   return labels.root
-}
-
-export function useSheetStack() {
-  const [stack, setStack] = useState<SheetStack>([])
-
-  return {
-    stack,
-    top: topSheet(stack),
-    openItem: (itemId: string) => setStack((current) => pushItem(current, itemId)),
-    openRecipe: (recipeId: string) => setStack((current) => pushRecipe(current, recipeId)),
-    back: () => setStack((current) => popSheet(current)),
-    toggleGroupRow: (row: number) => setStack((current) => toggleGroupRow(current, row)),
-    clear: () => setStack([]),
-  }
 }

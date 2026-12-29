@@ -221,6 +221,12 @@ Ações reais:
 
 Arquivo inválido: “Arquivo inválido. O estado atual foi mantido.” O botão “Mostrar erro de importação” existe só no protótipo e não entra no produto.
 
+### Voltar da ficha
+
+Busca, Receitas, Inventário e Presentes abrem as fichas numa pilha. Voltar tira só a ficha do topo e leva a tela de volta ao ponto em que a pessoa estava. Ao abrir uma ficha, a tela sobe ao topo dela e o foco vai para o título da ficha. Ao voltar, a rolagem volta à posição guardada na origem (a lista da tela ou a ficha de baixo) e o foco vai para o controle que abriu a ficha: linha da lista, nome, uso ou presente. Controle que não existe mais, por exemplo um item que saiu da lista filtrada, leva o foco ao título da ficha de baixo ou ao título da tela, sem erro.
+
+Abrir e voltar são os únicos gatilhos que movem a rolagem e o foco. Alterar estoque, abrir um grupo, trocar o idioma ou trocar de aba não movem a tela nem o foco. A regra vale em desktop e em 360 px, e a navegação só por teclado segue a mesma ordem.
+
 ## 6. Estados comuns
 
 | Estado | Onde aparece | Texto ou comportamento |

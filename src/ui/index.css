@@ -49,6 +49,11 @@ select {
   outline-offset: 2px;
 }
 
+[data-sheet-title]:focus:not(:focus-visible),
+.screen-heading h1:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .app-shell {
   min-height: 100vh;
   background: var(--mist);

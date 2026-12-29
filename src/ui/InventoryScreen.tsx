@@ -24,7 +24,8 @@ import { inventoryEmptyListMessage, listFiltersActive } from './item-list-ui.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { personalErrorText, type WriteError } from './error-text.ts'
 import { QuantityField } from './QuantityField.tsx'
-import { useSheetStack } from './sheet-stack.ts'
+import { sheetControlKey } from './sheet-stack.ts'
+import { useSheetStack } from './use-sheet-stack.ts'
 import { SheetStackView } from './sheet-stack-view.tsx'
 
 type InventoryScreenProps = {
@@ -215,12 +216,14 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
       <ul className="inventory-list">
         {items.map((item) => {
           const inputId = `quantity-${item.itemId}`
+          const controlKey = sheetControlKey('inventory', item.itemId)
           return (
             <li key={item.itemId} className="inventory-row">
               <button
                 className="inventory-open"
                 type="button"
-                onClick={() => sheets.openItem(item.itemId)}
+                data-sheet-control={controlKey}
+                onClick={() => sheets.openItem(item.itemId, controlKey)}
               >
                 <GameIcon
                   path={item.icon.status === 'informed' ? item.icon.path : null}
