@@ -295,7 +295,7 @@ test('o estoque dos membros de Qualquer Peixe vem do estado pessoal do aplicativ
   expect(group?.members?.find((member) => member.itemId === 'salmon')?.ownedQuantity).toBe(0)
 })
 
-test('Qualquer Ingrediente Comestível não tem membro cadastrado no semente', async () => {
+test('Qualquer Ingrediente Comestível lista os leites de estelita comprovados', async () => {
   await startSeed()
 
   const sheet = getRecipe({ recipeId: 'recipe-stone-soup', language: 'pt-BR' })
@@ -305,7 +305,7 @@ test('Qualquer Ingrediente Comestível não tem membro cadastrado no semente', a
   }
 
   const group = sheet.recipe.ingredients.find((entry) => entry.kind === 'group')
-  expect(group?.members).toEqual([])
+  expect(group?.members?.map(({ itemId }) => itemId)).toEqual(['large-starlet-milk', 'small-starlet-milk'])
 })
 
 test('sem catálogo carregado a busca de receita não inventa resultado', async () => {

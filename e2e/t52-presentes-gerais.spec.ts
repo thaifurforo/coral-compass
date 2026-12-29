@@ -13,7 +13,7 @@ for (const width of [360, 1280]) {
 
       const pt = language === 'pt-BR'
       const likes = page.locator('.gift-group').filter({ has: page.getByRole('heading', { name: pt ? 'Gosta' : 'Like', exact: true }) })
-      const toggle = likes.getByRole('button', { name: pt ? 'Que valem para todos (385)' : 'That apply to everyone (385)' })
+      const toggle = likes.getByRole('button', { name: pt ? 'Que valem para todos (411)' : 'That apply to everyone (411)' })
       const general = likes.locator('.gift-universal-list')
       const ownArtichoke = likes.locator(`button[data-sheet-control$=":artichoke"]`)
       await expect(ownArtichoke).toBeVisible()
@@ -22,7 +22,7 @@ for (const width of [360, 1280]) {
       expect(await ownArtichoke.evaluate((button) => Boolean(button.closest('ul')?.nextElementSibling?.matches('.gift-universal-toggle')))).toBe(true)
       await toggle.focus()
       await toggle.press('Enter')
-      await expect(general.locator('li')).toHaveCount(385)
+      await expect(general.locator('li')).toHaveCount(411)
       await expect(general.locator('img').first()).toHaveAttribute('loading', 'lazy')
       await expect(general.locator(`button[data-sheet-control$=":artichoke"]`)).toHaveCount(0)
 
@@ -62,7 +62,7 @@ test('T-52: mede a maior lista geral ao abrir em 360 px', async ({ page }, info)
   await openApp(page)
   await gotoTab(page, 'presentes')
   await page.locator('#gift-npc').selectOption('antonio')
-  const toggle = page.getByRole('button', { name: 'Que valem para todos (484)' })
+  const toggle = page.getByRole('button', { name: 'Que valem para todos (520)' })
   const measures = await toggle.evaluate(async (button: HTMLButtonElement) => {
     const closedNodes = document.querySelectorAll('*').length
     const start = performance.now()
@@ -70,8 +70,22 @@ test('T-52: mede a maior lista geral ao abrir em 360 px', async ({ page }, info)
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
     return { closedNodes, openNodes: document.querySelectorAll('*').length, openingMs: Math.round(performance.now() - start) }
   })
-  await expect(page.locator('.gift-universal-list > li')).toHaveCount(484)
+  await expect(page.locator('.gift-universal-list > li')).toHaveCount(520)
   await info.attach('escala-360px', { body: JSON.stringify(measures), contentType: 'application/json' })
+})
+
+test('#196: Raj ama o grão Gesha; a ficha mantém os graus próprios e esconde a geral neutra', async ({ page }) => {
+  await resetPlayerState(page)
+  await openApp(page)
+  await gotoTab(page, 'presentes')
+  await page.locator('#gift-npc').selectOption('raj')
+  const loves = page.locator('.gift-group').filter({ has: page.getByRole('heading', { name: 'Adora', exact: true }) })
+  await loves.locator('button[data-sheet-control$=":gesha-coffee-bean"]').click()
+  await expect(page.locator('[data-sheet-title]')).toContainText('Gesha coffee bean')
+  const gifts = page.locator('.sheet-block').filter({ has: page.getByRole('heading', { name: 'Presentes de NPC', exact: true }) })
+  await expect(gifts.locator('.gift-preference-row').filter({ hasText: 'Raj' })).toContainText('Adora')
+  await expect(gifts.locator('.gift-preference-row').filter({ hasText: 'Gong' })).toContainText('Gosta')
+  await expect(gifts).not.toContainText('Neutro')
 })
 
 test('T-52: Beer aparece em Odeia para Archie e mantém a geral Gosta na ficha', async ({ page }) => {

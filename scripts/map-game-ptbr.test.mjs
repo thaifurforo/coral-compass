@@ -185,7 +185,7 @@ test('todo título conhecido fica para revisão, sem confundir nome que só come
   assert.equal(map('Kingsley').namePtBr, 'Kingsley pt')
 })
 
-test('captura divergente preserva o catálogo, inclusive os desbloqueios editoriais, e não reabre a revisão', () => {
+test('captura divergente preserva nomes aprovados e lista só os novos presentes para revisão', () => {
   const catalog = JSON.parse(readFileSync(join(here, '..', 'catalog', 'catalog.json'), 'utf8'))
   const namespaces = {
     recipe: 'DT_CookingRecipes', npc: 'NPCName', 'item-type': 'ItemCategory', 'gift-grade': 'DT_GiftReaction',
@@ -199,7 +199,10 @@ test('captura divergente preserva o catálogo, inclusive os desbloqueios editori
   assert.deepEqual(applyGamePtBr(firstPass, divergent, '2030-01-01'), firstPass)
 
   const report = collectGamePtBrReview(catalog, divergent)
-  assert.deepEqual(report.candidates, [])
+  assert.deepEqual(
+    report.candidates.map(({ termId }) => termId),
+    catalog.terms.filter((term) => term.sourceId?.startsWith('wiki-presente-')).map(({ id }) => id),
+  )
   assert.deepEqual(report.review, [])
 })
 

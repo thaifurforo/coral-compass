@@ -125,6 +125,7 @@ test('membro com pt-BR confirmado mostra o nome do jogo e sinaliza resolução',
 
 test('grupo sem membro cadastrado devolve lista vazia, sem item inventado', async () => {
   const catalog = await seedCatalog()
+  catalog.ingredientGroupMembers = catalog.ingredientGroupMembers.filter(({ groupId }) => groupId !== 'any-edible-ingredient')
   const group = groupIngredient(catalog, 'recipe-stone-soup', 'any-edible-ingredient', 'pt-BR')
 
   expect(group?.members).toEqual([])

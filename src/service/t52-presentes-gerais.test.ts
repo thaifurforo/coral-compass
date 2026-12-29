@@ -123,7 +123,7 @@ test('RF-PRE.3: as duas consultas expõem os mesmos pares visíveis em todo o ca
       byItem.set(key, row.grade)
     }
   }
-  expect(byNpc.size).toBe(55_948)
+  expect(byNpc.size).toBe(59_027)
   expect(byItem.size).toBe(byNpc.size)
   expect([...byNpc].filter(([key, grade]) => byItem.get(key) !== grade)).toEqual([])
 })
