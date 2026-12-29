@@ -74,6 +74,7 @@ function persistStartedState(
     started: {
       ...started,
       personalState: nextState,
+      persistenceError: null,
     },
   }
 }

@@ -10,14 +10,16 @@ import {
   setLanguage as persistLanguage,
   startApp,
   type PersonalExportFile,
+  type PersonalStateError,
   type PlayerState,
   type StartAppResult,
+  type StartedApp,
 } from '../runtime/start-app.ts'
 import { getGiftScope } from '../runtime/gift-settings.ts'
 import { CalendarScreen } from './CalendarScreen.tsx'
 import { copy } from './copy.ts'
 import { dateSummaryText, type UiLanguage } from './date-summary.ts'
-import { catalogErrorText, personalErrorText, type WriteError } from './error-text.ts'
+import { catalogErrorText, personalErrorText } from './error-text.ts'
 import { GiftsScreen } from './GiftsScreen.tsx'
 import { InventoryScreen } from './InventoryScreen.tsx'
 import { RecipesScreen } from './RecipesScreen.tsx'
@@ -91,7 +93,7 @@ export function App() {
   const [tab, setTab] = useState<TabId>('busca')
   const [personalOpen, setPersonalOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
-  const [personalError, setPersonalError] = useState<WriteError | null>(null)
+  const [personalError, setPersonalError] = useState<PersonalStateError | null>(null)
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false)
 
   useEffect(() => {
@@ -107,6 +109,7 @@ export function App() {
 
   const text = copy[language]
   const personalState = started?.ok ? started.personalState : null
+  const persistenceError = started?.ok ? started.persistenceError : null
   const calendarForm = started?.ok ? getCalendarForm(language) : null
   const calendarVisible = tab === 'calendario' && !personalOpen && !settingsOpen
   const dateText = dateSummaryText(
@@ -162,6 +165,27 @@ export function App() {
     setLanguage(next.language)
   }
 
+  function handleStartedChange(next: StartedApp) {
+    if (next.personalState !== personalState) {
+      rememberCalendarSession(next.catalog, next.personalState)
+      rememberAppSession({
+        catalog: next.catalog,
+        language: next.language,
+        personalState: next.personalState,
+      })
+    }
+    setStarted(next)
+  }
+
+  function handlePersonalWriteError(error: PersonalStateError) {
+    if (error.code === 'invalid-file' || !started?.ok) {
+      setPersonalError(error)
+      return
+    }
+    setPersonalError(null)
+    setStarted((current) => current?.ok ? { ...current, persistenceError: error } : current)
+  }
+
   function handleDownloadCopy() {
     const exported = exportPlayerState()
     if (!exported.ok) {
@@ -180,7 +204,7 @@ export function App() {
     const contents = await file.text()
     const imported = importPlayerState(contents)
     if (!imported.ok) {
-      setPersonalError(imported.error)
+      handlePersonalWriteError(imported.error)
       return
     }
 
@@ -192,7 +216,7 @@ export function App() {
   function handleClearState() {
     const cleared = clearPlayerState()
     if (!cleared.ok) {
-      setPersonalError(cleared.error)
+      handlePersonalWriteError(cleared.error)
       return
     }
 
@@ -276,10 +300,10 @@ export function App() {
       </nav>
 
       <main className="content">
-        {started?.ok && started.persistenceError && !calendarVisible ? (
+        {persistenceError && !calendarVisible ? (
           <section className="status-state">
             <p className="alert" role="alert">
-              {personalErrorText(started.persistenceError, language)}
+              {personalErrorText(persistenceError, language)}
             </p>
           </section>
         ) : null}
@@ -292,15 +316,7 @@ export function App() {
             language={language}
             started={started}
             giftScope={getGiftScope(started)}
-            onStartedChange={(next) => {
-              rememberCalendarSession(next.catalog, next.personalState)
-              rememberAppSession({
-                catalog: next.catalog,
-                language: next.language,
-                personalState: next.personalState,
-              })
-              setStarted(next)
-            }}
+            onStartedChange={handleStartedChange}
             onBack={() => setSettingsOpen(false)}
           />
         ) : personalOpen ? (
@@ -357,7 +373,7 @@ export function App() {
                 </div>
               </div>
             ) : null}
-            {personalError ? (
+            {personalError && personalError.code !== persistenceError?.code ? (
               <p className="alert" role="alert">
                 {personalErrorText(personalError, language)}
               </p>
@@ -373,57 +389,25 @@ export function App() {
           <SearchScreen
             language={language}
             started={started}
-            onStartedChange={(next) => {
-              rememberCalendarSession(next.catalog, next.personalState)
-              rememberAppSession({
-                catalog: next.catalog,
-                language: next.language,
-                personalState: next.personalState,
-              })
-              setStarted(next)
-            }}
+            onStartedChange={handleStartedChange}
           />
         ) : tab === 'presentes' ? (
           <GiftsScreen
             language={language}
             started={started}
-            onStartedChange={(next) => {
-              rememberCalendarSession(next.catalog, next.personalState)
-              rememberAppSession({
-                catalog: next.catalog,
-                language: next.language,
-                personalState: next.personalState,
-              })
-              setStarted(next)
-            }}
+            onStartedChange={handleStartedChange}
           />
         ) : tab === 'receitas' ? (
           <RecipesScreen
             language={language}
             started={started}
-            onStartedChange={(next) => {
-              rememberCalendarSession(next.catalog, next.personalState)
-              rememberAppSession({
-                catalog: next.catalog,
-                language: next.language,
-                personalState: next.personalState,
-              })
-              setStarted(next)
-            }}
+            onStartedChange={handleStartedChange}
           />
         ) : tab === 'inventario' ? (
           <InventoryScreen
             started={started}
             language={language}
-            onStartedChange={(next) => {
-              rememberCalendarSession(next.catalog, next.personalState)
-              rememberAppSession({
-                catalog: next.catalog,
-                language: next.language,
-                personalState: next.personalState,
-              })
-              setStarted(next)
-            }}
+            onStartedChange={handleStartedChange}
           />
         ) : (
           <CalendarScreen

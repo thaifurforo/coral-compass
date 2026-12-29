@@ -87,6 +87,9 @@ test.describe('profundidade de fichas', () => {
     await language.selectOption('pt-BR')
     await expect(ricePt).toHaveValue('0')
     await expect(alert).toHaveText('A quantidade precisa ser um inteiro maior ou igual a zero.')
+    await expect(groupPt).toHaveAttribute('aria-expanded', 'true')
+    await expect((await groupList(page, groupPt)).getByRole('button', { name: /^(Bacalhau|Peixe-anjo)\./ }))
+      .toHaveText(['Bacalhau', 'Peixe-anjo'])
     expect(await readPlayerStateBytes(page)).toBe(saved)
 
     await language.selectOption('en')

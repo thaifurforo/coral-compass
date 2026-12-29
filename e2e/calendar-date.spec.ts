@@ -90,4 +90,61 @@ test.describe('calendário e resumo no cabeçalho', () => {
       expect(await readPlayerStateBytes(page)).toContain('"day":20')
     })
   }
+
+  for (const [language, labels] of Object.entries({
+    'pt-BR': {
+      apply: 'Atualizar calendário', quota: /armazenamento do navegador está cheio/,
+      quantity: 'Quantidade Nabo', validation: 'A quantidade precisa ser um inteiro maior ou igual a zero.',
+    },
+    en: {
+      apply: 'Update calendar', quota: /browser storage is full/,
+      quantity: 'Quantity Turnip', validation: 'Quantity must be an integer greater than or equal to zero.',
+    },
+  } as const)) {
+    test(`gravação na Busca recupera o Calendário e o aviso é único (${language})`, async ({ page }) => {
+      await page.locator('#language-select').selectOption(language)
+      await page.locator('#calendar-day').fill('12')
+      await page.locator('#calendar-year').fill('1')
+      await page.getByRole('button', { name: labels.apply }).click()
+      const saved = await readPlayerStateBytes(page)
+      expect(saved).toContain('"day":12')
+
+      const originalSetItem = await page.evaluateHandle(() => Storage.prototype.setItem)
+      await page.evaluate((key) => {
+        const setItem = Storage.prototype.setItem
+        Storage.prototype.setItem = function (name, value) {
+          if (name === key) throw new DOMException('Cota cheia no teste', 'QuotaExceededError')
+          setItem.call(this, name, value)
+        }
+      }, PLAYER_STATE_STORAGE_KEY)
+      await page.locator('#calendar-day').fill('20')
+      await page.getByRole('button', { name: labels.apply }).click()
+
+      await gotoTab(page, 'busca', language === 'en' ? 'en' : 'pt-BR')
+      await page.locator('#item-name').fill('Turnip')
+      const quantity = page.getByRole('textbox', { name: labels.quantity, exact: true })
+      const persistenceAlert = page.getByRole('alert').filter({ hasText: labels.quota })
+      await expect(persistenceAlert).toHaveCount(1)
+
+      await quantity.fill('4')
+      await quantity.press('Enter')
+      await expect.soft(persistenceAlert).toHaveCount(1)
+      expect(await readPlayerStateBytes(page)).toBe(saved)
+
+      await page.evaluate((setItem) => { Storage.prototype.setItem = setItem }, originalSetItem)
+      await page.locator('#search-sort').selectOption('name-desc')
+      await quantity.fill('-1')
+      await quantity.press('Enter')
+      await expect(quantity.locator('xpath=../..').getByRole('alert')).toHaveText(labels.validation)
+      await expect(persistenceAlert).toHaveCount(1)
+      expect(await readPlayerStateBytes(page)).toBe(saved)
+
+      await quantity.fill('4')
+      await quantity.press('Enter')
+      await expect(page.getByRole('alert')).toHaveCount(0)
+      expect(JSON.parse((await readPlayerStateBytes(page))!)).toEqual({
+        ...JSON.parse(saved!), day: 20, inventory: { turnip: 4 },
+      })
+    })
+  }
 })
