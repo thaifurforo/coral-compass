@@ -68,26 +68,55 @@ test.describe('idioma', () => {
     await expect(page.getByRole('button', { name: /Turnip/i })).toHaveCount(0)
   })
 
-  test('lista e ficha mostram o mesmo desbloqueio, com aviso só no texto pendente em pt-BR', async ({ page }) => {
+  test('lista e ficha mostram o desbloqueio no idioma escolhido, sem aviso para a tradução editorial', async ({ page }) => {
     const cases = [
-      { query: 'Auto seed', pt: 'Lings Lab', en: 'Lings Lab', pending: true },
-      { query: 'Bee house', pt: 'Captura 3', en: 'Catching 3', pending: false },
+      { query: 'Auto seed', pt: 'Laboratório da Ling', en: 'Lings Lab' },
+      { query: 'Bee house', pt: 'Captura 3', en: 'Catching 3' },
     ]
     for (const language of ['pt-BR', 'en'] as const) {
       await chooseLanguage(page, language)
       await gotoTab(page, 'receitas', language)
-      for (const { query, pt, en, pending } of cases) {
+      for (const { query, pt, en } of cases) {
         const unlock = language === 'en' ? en : pt
         await page.locator('#recipe-name').fill(query)
         const row = page.locator('.recipe-row').first()
         await expect(row.locator('.recipe-missing')).toContainText(unlock)
+        await expect(row.getByText(UNCONFIRMED)).toHaveCount(0)
         await row.click()
 
         const heading = page.getByRole('heading', { name: language === 'en' ? 'Unlock' : 'Desbloqueio', level: 2 })
         await expect(heading.locator('xpath=following-sibling::p[1]')).toHaveText(unlock)
-        await expect(page.locator('.recipe-sheet > .alert', { hasText: UNCONFIRMED })).toHaveCount(
-          pending && language === 'pt-BR' ? 1 : 0,
-        )
+        await expect(page.locator('.recipe-sheet > .alert', { hasText: UNCONFIRMED })).toHaveCount(0)
+        await page.getByRole('button', { name: language === 'en' ? 'Back to recipes' : 'Voltar às receitas' }).click()
+      }
+    }
+  })
+
+  test('os demais desbloqueios editoriais aparecem nas fichas e, quando pendentes, nas listas', async ({ page }) => {
+    const cases = [
+      { query: 'Makeshift chest', pt: 'Disponível desde o início', en: 'Started with', listed: false },
+      { query: 'Lumina sprinkler I', pt: 'Desenvolva na Câmara do Oráculo, depois de desbloquear a fazenda subaquática.', en: "Develop at Oracle's Chamber, after unlocking underwater farming.", listed: true },
+      { query: 'Solar core', pt: 'Desbloqueie a fazenda subaquática', en: 'Unlock underwater farm', listed: true },
+      { query: 'Extractor', pt: 'Colete uma Alga de bronze', en: 'harvest a Bronze kelp', listed: true },
+      { query: 'Furnace', pt: 'Minere um Minério de bronze', en: 'mine a Bronze ore', listed: true },
+      { query: 'Weather conch', pt: 'Complete a missão "Canção do Mar"', en: 'Complete Song of the Sea quest', listed: true },
+    ]
+    for (const language of ['pt-BR', 'en'] as const) {
+      await chooseLanguage(page, language)
+      await gotoTab(page, 'receitas', language)
+      for (const { query, pt, en, listed } of cases) {
+        const unlock = language === 'en' ? en : pt
+        await page.locator('#recipe-name').fill(query)
+        const row = page.locator('.recipe-row').first()
+        await expect(row).toBeVisible()
+        if (listed) {
+          await expect(row.locator('.recipe-missing')).toContainText(unlock)
+          await expect(row.getByText(UNCONFIRMED)).toHaveCount(0)
+        }
+        await row.click()
+        const heading = page.getByRole('heading', { name: language === 'en' ? 'Unlock' : 'Desbloqueio', level: 2 })
+        await expect(heading.locator('xpath=following-sibling::p[1]')).toHaveText(unlock)
+        await expect(page.locator('.recipe-sheet > .alert', { hasText: UNCONFIRMED })).toHaveCount(0)
         await page.getByRole('button', { name: language === 'en' ? 'Back to recipes' : 'Voltar às receitas' }).click()
       }
     }
@@ -110,12 +139,16 @@ test.describe('idioma', () => {
 
   test('o ícone do Calendário tem texto alternativo no idioma da tela', async ({ page }) => {
     await gotoTab(page, 'calendario')
+    await expect(page.getByLabel('Classificação da Cidade', { exact: true })).toBeVisible()
+    await expect(page.getByLabel('Fazenda subaquática liberada', { exact: true })).toBeVisible()
     await page.locator('#calendar-day').fill('1')
     await page.locator('#calendar-year').fill('1')
     await page.getByRole('button', { name: 'Atualizar calendário' }).click()
     await expect(page.getByAltText('Ícone do jogo: Nabo', { exact: true })).toBeVisible()
 
     await chooseLanguage(page, 'en')
+    await expect(page.getByLabel('Town Rank', { exact: true })).toBeVisible()
+    await expect(page.getByLabel('Ocean farm unlocked', { exact: true })).toBeVisible()
     await expect(page.getByAltText('Game icon: Turnip', { exact: true })).toBeVisible()
     await expect(page.getByAltText(/Ícone do jogo/)).toHaveCount(0)
   })

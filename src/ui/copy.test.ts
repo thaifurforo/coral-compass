@@ -6,6 +6,12 @@ test('o subtítulo acompanha o idioma da interface', () => {
   expect(copy.en.subtitle).toBe('Coral Island lookup')
 })
 
+test('os textos fixos pt-BR não usam Town Rank nem submarina', () => {
+  for (const text of Object.values(copy['pt-BR'])) {
+    expect(text).not.toMatch(/town rank|submarina/i)
+  }
+})
+
 test('arquivo inválido usa a mensagem de estado mantido', () => {
   expect(copy['pt-BR'].invalidImport).toBe('Arquivo inválido. O estado atual foi mantido.')
   expect(copy['pt-BR'].downloadCopy).toBe('Baixar cópia')
@@ -60,13 +66,12 @@ test('os textos de museu, templo e preferência acompanham o idioma da interface
   expect(copy.en.templeNone).toBe('This item is not used in a temple offering.')
 })
 
-test('texto igual nos dois idiomas é intencional ou segue listado como pendência', () => {
+test('texto igual nos dois idiomas é intencional', () => {
   const intentional = ['portuguese', 'english', 'giftNpcLabel']
-  const pendingGameText = ['calendarRank']
   const keys = Object.keys(copy.en) as Array<keyof typeof copy.en>
 
   expect(Object.keys(copy['pt-BR']).sort()).toEqual([...keys].sort())
   expect(keys.filter((key) => copy.en[key] === copy['pt-BR'][key]).sort()).toEqual(
-    [...intentional, ...pendingGameText].sort(),
+    intentional.sort(),
   )
 })

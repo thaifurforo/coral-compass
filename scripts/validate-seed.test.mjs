@@ -60,7 +60,7 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.3')
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.4')
   assert.equal(catalog.items.length, 1097)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
@@ -334,7 +334,7 @@ test('os nomes conferidos na tela têm o texto, a fonte e os totais por categori
   )
 })
 
-test('os 7 desbloqueios compartilhados têm termo pendente com o original e cobrem 22 receitas', () => {
+test('os 7 desbloqueios compartilhados têm aprovação editorial, preservam a fonte original e cobrem 22 receitas', () => {
   const catalog = loadCatalog(catalogPath)
   const unlocks = catalog.terms.filter((term) => term.kind === 'unlock')
   const linked = catalog.recipes.filter((recipe) => recipe.unlockTermId)
@@ -345,7 +345,10 @@ test('os 7 desbloqueios compartilhados têm termo pendente com o original e cobr
     new Set(catalog.recipes.filter((recipe) => recipe.kind === 'crafting' && recipe.unlockKind !== 'mastery').map((recipe) => recipe.id)),
   )
   for (const term of unlocks) {
-    assert.deepEqual([term.ptBrStatus, term.namePtBr, term.sourceId], ['unconfirmed', null, 'wiki-crafting'], term.id)
+    assert.equal(term.ptBrStatus, 'editorial-approved', term.id)
+    assert.equal(term.sourceId, 'wiki-crafting', term.id)
+    assert.equal(catalog.sources.find((source) => source.id === term.ptBrSourceId)?.kind, 'editorial', term.id)
+    assert.match(term.ptBrReference, /mantenedora.*28\/12\/2026/)
     assert.equal(linked.some((recipe) => recipe.unlockTermId === term.id), true, term.id)
   }
 })
@@ -365,7 +368,7 @@ test('falha quando o termo do desbloqueio não existe, é de outro tipo, diverge
   }
 })
 
-test('nome conferido na tela ou preservado tem um só rastro, com a fonte efetiva', () => {
+test('nome com fonte específica em pt-BR tem um só rastro, com a fonte efetiva', () => {
   const catalog = loadCatalog(catalogPath)
   const traces = Map.groupBy(
     catalog.fieldTraces.filter((trace) => trace.entityKind === 'term' && trace.fieldName === 'namePtBr'),
