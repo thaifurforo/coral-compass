@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { rememberAppSession } from '../runtime/app-session.ts'
-import { getCalendarForm, rememberCalendarSession } from '../runtime/calendar.ts'
+import { getCalendarForm } from '../runtime/calendar.ts'
 import { publicAssetUrl } from '../runtime/public-assets.ts'
 import {
   clearPlayerState,
@@ -13,7 +12,6 @@ import {
   type PersonalStateError,
   type PlayerState,
   type StartAppResult,
-  type StartedApp,
 } from '../runtime/start-app.ts'
 import { getGiftScope } from '../runtime/gift-settings.ts'
 import { CalendarScreen } from './CalendarScreen.tsx'
@@ -105,7 +103,7 @@ function observePersistenceAlert(alert: HTMLDivElement | null) {
 
 export function App() {
   const [started, setStarted] = useState<StartAppResult | null>(null)
-  const [language, setLanguage] = useState<UiLanguage>('pt-BR')
+  const [loadingLanguage, setLoadingLanguage] = useState<UiLanguage>('pt-BR')
   const [tab, setTab] = useState<TabId>('busca')
   const [personalOpen, setPersonalOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -114,12 +112,10 @@ export function App() {
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false)
 
   useEffect(() => {
-    void startApp().then((result) => {
-      setStarted(result)
-      setLanguage(result.language)
-    })
+    void startApp().then(setStarted)
   }, [])
 
+  const language = started?.language ?? loadingLanguage
   useEffect(() => {
     document.documentElement.lang = language
   }, [language])
@@ -144,55 +140,25 @@ export function App() {
     if (!isAppLanguage(next)) {
       return
     }
-    setLanguage(next)
     if (!started?.ok) {
+      if (started) {
+        setStarted({ ...started, language: next })
+      } else {
+        setLoadingLanguage(next)
+      }
       return
     }
     const switched = persistLanguage(started.personalState, { language: next })
-    if (switched.persistenceError) setPersistenceAttempt((attempt) => attempt + 1)
-    rememberCalendarSession(started.catalog, switched.personalState)
-    rememberAppSession({
-      catalog: started.catalog,
-      language: switched.language,
-      personalState: switched.personalState,
-    })
-    setStarted({
-      ...started,
-      language: switched.language,
-      personalState: switched.personalState,
-      persistenceError: switched.persistenceError,
-    })
+    applyPersonalState(switched.personalState, switched.persistenceError)
   }
 
-  function applyPersonalState(next: PlayerState) {
+  function applyPersonalState(next: PlayerState, error: PersonalStateError | null = null) {
+    if (error) setPersistenceAttempt((attempt) => attempt + 1)
     setStarted((current) => {
-      if (!current?.ok) {
-        return current
-      }
-      rememberCalendarSession(current.catalog, next)
-      rememberAppSession({
-        catalog: current.catalog,
-        language: next.language,
-        personalState: next,
-      })
-      return {
-        ...current,
-        language: next.language,
-        personalState: next,
-        persistenceError: null,
-      }
+      if (!current) return current
+      if (!current.ok) return { ...current, language: next.language }
+      return { ...current, language: next.language, personalState: next, persistenceError: error }
     })
-    setLanguage(next.language)
-  }
-
-  function handleStartedChange(next: StartedApp) {
-    rememberCalendarSession(next.catalog, next.personalState)
-    rememberAppSession({
-      catalog: next.catalog,
-      language: next.language,
-      personalState: next.personalState,
-    })
-    setStarted(next)
   }
 
   function handlePersistenceError(error: PersonalStateError) {
@@ -345,7 +311,7 @@ export function App() {
             language={language}
             started={started}
             giftScope={getGiftScope(started)}
-            onStartedChange={handleStartedChange}
+            onStartedChange={setStarted}
             onBack={() => setSettingsOpen(false)}
           />
         ) : personalOpen ? (
@@ -418,32 +384,31 @@ export function App() {
           <SearchScreen
             language={language}
             started={started}
-            onStartedChange={handleStartedChange}
+            onStartedChange={setStarted}
           />
         ) : tab === 'presentes' ? (
           <GiftsScreen
             language={language}
             started={started}
-            onStartedChange={handleStartedChange}
+            onStartedChange={setStarted}
           />
         ) : tab === 'receitas' ? (
           <RecipesScreen
             language={language}
             started={started}
-            onStartedChange={handleStartedChange}
+            onStartedChange={setStarted}
           />
         ) : tab === 'inventario' ? (
           <InventoryScreen
             started={started}
             language={language}
-            onStartedChange={handleStartedChange}
+            onStartedChange={setStarted}
           />
         ) : (
           <CalendarScreen
             language={language}
             onCalendarApplied={({ personalState, persistenceError }) => {
-              if (persistenceError) setPersistenceAttempt((attempt) => attempt + 1)
-              handleStartedChange({ ...started, personalState, persistenceError })
+              applyPersonalState(personalState, persistenceError)
             }}
           />
         )}
