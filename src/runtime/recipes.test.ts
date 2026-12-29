@@ -248,6 +248,64 @@ test('Bee house e Bronze bar classificam com Domínio e máquina no semente', as
   expect(ready.ready.map((entry) => entry.id)).toContain('recipe-bronze-bar-furnace-bronze-ore')
 })
 
+test('a ficha do semente lista os 69 membros de Qualquer Peixe, com Bacalhau', async () => {
+  await startSeed()
+
+  const sheet = getRecipe({ recipeId: 'recipe-sushi', language: 'pt-BR' })
+  expect(sheet.ok).toBe(true)
+  if (!sheet.ok) {
+    return
+  }
+
+  const group = sheet.recipe.ingredients.find((entry) => entry.kind === 'group')
+  expect(group?.displayName.text).toBe('Qualquer Peixe')
+  expect(group?.members).toHaveLength(69)
+  expect(group?.members?.map((member) => member.displayName.text)).toContain('Bacalhau')
+})
+
+test('o estoque dos membros de Qualquer Peixe vem do estado pessoal do aplicativo', async () => {
+  const { started, storage } = await startSeed()
+  if (!started.ok) {
+    return
+  }
+
+  const written = setInventoryQuantity({ itemId: 'cod', quantity: 2 }, { started, personalStorage: storage })
+  expect(written.ok).toBe(true)
+  if (!written.ok) {
+    return
+  }
+
+  rememberAppSession({
+    catalog: written.started.catalog,
+    language: written.started.language,
+    personalState: written.started.personalState,
+  })
+
+  const sheet = getRecipe({ recipeId: 'recipe-sushi', language: 'pt-BR' })
+  expect(sheet.ok).toBe(true)
+  if (!sheet.ok) {
+    return
+  }
+
+  const group = sheet.recipe.ingredients.find((entry) => entry.kind === 'group')
+  expect(group?.ownedQuantity).toBe(2)
+  expect(group?.members?.find((member) => member.itemId === 'cod')?.ownedQuantity).toBe(2)
+  expect(group?.members?.find((member) => member.itemId === 'salmon')?.ownedQuantity).toBe(0)
+})
+
+test('Qualquer Ingrediente Comestível não tem membro cadastrado no semente', async () => {
+  await startSeed()
+
+  const sheet = getRecipe({ recipeId: 'recipe-stone-soup', language: 'pt-BR' })
+  expect(sheet.ok).toBe(true)
+  if (!sheet.ok) {
+    return
+  }
+
+  const group = sheet.recipe.ingredients.find((entry) => entry.kind === 'group')
+  expect(group?.members).toEqual([])
+})
+
 test('sem catálogo carregado a busca de receita não inventa resultado', async () => {
   const { clearAppSession } = await import('./app-session.ts')
   clearAppSession()

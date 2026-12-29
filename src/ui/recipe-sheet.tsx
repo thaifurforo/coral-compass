@@ -1,4 +1,4 @@
-import { getRecipe, type RecipeSheet } from '../runtime/recipes.ts'
+import { getRecipe, type RecipeGroupMemberView, type RecipeSheet } from '../runtime/recipes.ts'
 import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
@@ -89,6 +89,60 @@ function IngredientStock({
   )
 }
 
+export function RecipeGroupItems({
+  id,
+  open,
+  members,
+  language,
+  onOpenItem,
+}: {
+  id: string
+  open: boolean
+  members: RecipeGroupMemberView[]
+  language: UiLanguage
+  onOpenItem?: (itemId: string) => void
+}) {
+  const text = copy[language]
+
+  return (
+    <div id={id} hidden={!open}>
+      {open ? (
+        <>
+          <h3>{text.groupItemsTitle}</h3>
+          {members.length === 0 ? (
+            <p className="body-text">{text.groupItemsEmpty}</p>
+          ) : (
+            <ul className="ingredient-list">
+              {members.map((member) => (
+                <li key={member.itemId} className="ingredient-row">
+                  <CatalogIcon icon={member.icon} name={member.displayName.text} language={language} />
+                  <div className="ingredient-body">
+                    <ItemNameLink
+                      itemId={member.itemId}
+                      name={member.displayName.text}
+                      language={language}
+                      onOpenItem={onOpenItem}
+                    />
+                    <p className="body-text">
+                      {text.groupItemStock}: {member.ownedQuantity}
+                    </p>
+                    {language === 'pt-BR' && !member.displayName.ptBrResolved ? (
+                      <span className="alert">{text.ptBrUnconfirmed}</span>
+                    ) : null}
+                    {member.icon.status === 'missing' ? (
+                      <span className="alert">{text.iconMissing}</span>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      ) : null}
+    </div>
+  )
+}
+
 export function RecipeSheetScreen({
   recipeId,
   language,
@@ -96,6 +150,8 @@ export function RecipeSheetScreen({
   onStartedChange,
   onBack,
   onOpenItem,
+  openGroupId,
+  onToggleGroup,
   backLabel,
 }: {
   recipeId: string
@@ -104,6 +160,8 @@ export function RecipeSheetScreen({
   onStartedChange: (started: StartedApp) => void
   onBack: () => void
   onOpenItem?: (itemId: string) => void
+  openGroupId: string | null
+  onToggleGroup: (groupId: string) => void
   backLabel?: string
 }) {
   const text = copy[language]
@@ -164,75 +222,102 @@ export function RecipeSheetScreen({
       />
       <h2>{text.ingredientsTitle}</h2>
       <ul className="ingredient-list">
-        {recipe.ingredients.map((ingredient, index) => (
-          <li key={`${ingredient.kind}-${ingredient.displayName.text}-${index}`} className="ingredient-row">
-            <CatalogIcon
-              icon={ingredient.icon}
-              name={ingredient.displayName.text}
-              language={language}
-            />
-            <div className="ingredient-body">
-              <span className="ingredient-label">
-                <ItemNameLink
-                  itemId={ingredient.itemId}
-                  name={ingredient.displayName.text}
-                  language={language}
-                  onOpenItem={onOpenItem}
-                />
-                <span>· {ingredient.quantity}</span>
-              </span>
-              {language === 'pt-BR' && !ingredient.displayName.ptBrResolved ? (
-                <span className="alert">{text.ptBrUnconfirmed}</span>
-              ) : null}
-              {ingredient.icon.status === 'missing' ? (
-                <span className="alert">{text.iconMissing}</span>
-              ) : null}
-              {ingredient.kind === 'alternative' && ingredient.alternatives ? (
-                <ul className="ingredient-list">
-                  {ingredient.alternatives.map((alternative) => (
-                    <li key={alternative.id} className="ingredient-row">
-                      <CatalogIcon
-                        icon={alternative.icon}
-                        name={alternative.displayName.text}
-                        language={language}
-                      />
-                      <div className="ingredient-body">
-                        <ItemNameLink
-                          itemId={alternative.itemId}
+        {recipe.ingredients.map((ingredient, index) => {
+          const groupId = ingredient.groupId
+          const groupListId = `recipe-group-items-${recipe.id}-${index}`
+          const groupOpen = groupId !== null && openGroupId === groupId
+
+          return (
+            <li key={`${ingredient.kind}-${ingredient.displayName.text}-${index}`} className="ingredient-row">
+              <CatalogIcon
+                icon={ingredient.icon}
+                name={ingredient.displayName.text}
+                language={language}
+              />
+              <div className="ingredient-body">
+                <span className="ingredient-label">
+                  {groupId !== null ? (
+                    <button
+                      className="sheet-link"
+                      type="button"
+                      aria-expanded={groupOpen}
+                      aria-controls={groupListId}
+                      onClick={() => onToggleGroup(groupId)}
+                    >
+                      {ingredient.displayName.text}
+                    </button>
+                  ) : (
+                    <ItemNameLink
+                      itemId={ingredient.itemId}
+                      name={ingredient.displayName.text}
+                      language={language}
+                      onOpenItem={onOpenItem}
+                    />
+                  )}
+                  <span>· {ingredient.quantity}</span>
+                </span>
+                {language === 'pt-BR' && !ingredient.displayName.ptBrResolved ? (
+                  <span className="alert">{text.ptBrUnconfirmed}</span>
+                ) : null}
+                {ingredient.icon.status === 'missing' ? (
+                  <span className="alert">{text.iconMissing}</span>
+                ) : null}
+                {ingredient.kind === 'alternative' && ingredient.alternatives ? (
+                  <ul className="ingredient-list">
+                    {ingredient.alternatives.map((alternative) => (
+                      <li key={alternative.id} className="ingredient-row">
+                        <CatalogIcon
+                          icon={alternative.icon}
                           name={alternative.displayName.text}
                           language={language}
-                          onOpenItem={onOpenItem}
                         />
-                        {language === 'pt-BR' && !alternative.displayName.ptBrResolved ? (
-                          <span className="alert">{text.ptBrUnconfirmed}</span>
-                        ) : null}
-                        <IngredientStock
-                          itemId={alternative.itemId}
-                          name={alternative.displayName.text}
-                          ownedQuantity={alternative.ownedQuantity}
-                          language={language}
-                          started={started}
-                          onStartedChange={onStartedChange}
-                          inputId={`recipe-alternative-${recipe.id}-${index}-${alternative.id}`}
-                        />
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <IngredientStock
-                  itemId={ingredient.itemId}
-                  name={ingredient.displayName.text}
-                  ownedQuantity={ingredient.ownedQuantity}
-                  language={language}
-                  started={started}
-                  onStartedChange={onStartedChange}
-                  inputId={`recipe-ingredient-${recipe.id}-${index}`}
-                />
-              )}
-            </div>
-          </li>
-        ))}
+                        <div className="ingredient-body">
+                          <ItemNameLink
+                            itemId={alternative.itemId}
+                            name={alternative.displayName.text}
+                            language={language}
+                            onOpenItem={onOpenItem}
+                          />
+                          {language === 'pt-BR' && !alternative.displayName.ptBrResolved ? (
+                            <span className="alert">{text.ptBrUnconfirmed}</span>
+                          ) : null}
+                          <IngredientStock
+                            itemId={alternative.itemId}
+                            name={alternative.displayName.text}
+                            ownedQuantity={alternative.ownedQuantity}
+                            language={language}
+                            started={started}
+                            onStartedChange={onStartedChange}
+                            inputId={`recipe-alternative-${recipe.id}-${index}-${alternative.id}`}
+                          />
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <IngredientStock
+                    itemId={ingredient.itemId}
+                    name={ingredient.displayName.text}
+                    ownedQuantity={ingredient.ownedQuantity}
+                    language={language}
+                    started={started}
+                    onStartedChange={onStartedChange}
+                    inputId={`recipe-ingredient-${recipe.id}-${index}`}
+                  />
+                )}
+                {groupId !== null ? (
+                  <RecipeGroupItems
+                    id={groupListId}
+                    open={groupOpen}
+                    members={ingredient.members ?? []}
+                    language={language}
+                    onOpenItem={onOpenItem}
+                  />
+                ) : null}
+              </div>
+            </li>
+          )
+        })}
       </ul>
       {recipe.utensil ? (
         <>

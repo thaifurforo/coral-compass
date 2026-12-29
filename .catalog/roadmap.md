@@ -32,7 +32,6 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 | Receitas desbloqueadas, marcação manual | feature | aprovado | correção dos grupos (ou leitura que ignora os ids removidos) | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
 | Ficha única do item | enhancement | aprovado | — | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
 | Filtro de tipo na aba Receitas | enhancement | aprovado | — | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
-| Lista dos itens de um grupo "Qualquer…" na ficha | feature | proposta | sem scrape; membros que faltam vêm da correção dos grupos | [receitas-e-ficha.md](./features/receitas-e-ficha.md), seção 4 |
 
 ### 3. Inventário e busca
 
@@ -99,3 +98,4 @@ PM-03, PM-06b, PM-08, PM-09 e PM-11, além de conta online e da migração do ar
 - PM-13: estado visual dos botões de doação e de oferta.
 - Correção do dia de colheita acima de 28, com estação e ano seguinte (T-50, issue 147).
 - Busca sem acentuação (T-51): a busca de item, de estoque e de receita ignora acento, no nome em inglês e no pt-BR resolvido.
+- Lista dos itens de um grupo "Qualquer…" na ficha da receita (T-54, issue 156): clicar no grupo na receita abre os itens do grupo, com estoque e link para a ficha de cada item.
