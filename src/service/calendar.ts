@@ -30,9 +30,9 @@ const messages = {
     day: 'Dia precisa ser um inteiro de 1 a 28.',
     season: (names: string[]) => `Estação precisa ser ${names.slice(0, -1).join(', ')} ou ${names.at(-1)}.`,
     year: 'Ano precisa ser um inteiro maior ou igual a 1.',
-    townRank: 'Town Rank precisa ser um rank usado pela fonte para liberar semente.',
+    townRank: 'Selecione um nível válido da Classificação da Cidade para verificar quais sementes estão disponíveis.',
     greenhouseUnlocked: 'Estufa precisa ser marcada como liberada ou não liberada.',
-    oceanFarmUnlocked: 'Fazenda submarina precisa ser marcada como liberada ou não liberada.',
+    oceanFarmUnlocked: 'Fazenda subaquática precisa ser marcada como liberada ou não liberada.',
   },
   en: {
     day: 'Day must be an integer from 1 to 28.',

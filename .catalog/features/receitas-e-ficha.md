@@ -25,7 +25,7 @@ Conferido no código e no catálogo (`catalog/catalog.json`, versão `mvp-0.8.0`
 
 - `src/ui/RecipesScreen.tsx`: a tela tem busca por nome e mostra três blocos de prontidão (pronta, quase pronta, bloqueada). Não há filtro de tipo, não há filtro "só as que eu tenho" e não há marca de desbloqueio.
 - Escolher uma receita abre a ficha da receita (`src/ui/recipe-sheet.tsx`), que é uma tela separada da ficha do item.
-- `src/types/player-state.ts`: o estado pessoal não tem campo de receitas desbloqueadas. Já existem inventário, utensílios possuídos, máquinas possuídas, níveis de Domínio e fazenda submarina.
+- `src/types/player-state.ts`: o estado pessoal não tem campo de receitas desbloqueadas. Já existem inventário, utensílios possuídos, máquinas possuídas, níveis de Domínio e fazenda subaquática.
 - Catálogo: 524 receitas — 106 de cozinha (`cooking`), 108 de Criação (`crafting`), 310 de processamento (`processing`). Conferido de novo em `mvp-0.8.1`, com os mesmos números. Depois da correção dos grupos (`refatoracao-catalogo.md`, seção 7): 516 receitas, com 302 de processamento.
 
 ## Decidido
@@ -35,7 +35,7 @@ Conferido no código e no catálogo (`catalog/catalog.json`, versão `mvp-0.8.0`
 - O craft de laboratório, colheita, mina e missão usa a mesma marcação manual.
 - Critério de "receita que ela tem":
   - Craft inicial conta como receita que ela tem.
-  - Fazenda submarina conta quando já marcada.
+  - Fazenda subaquática conta quando já marcada.
   - Processamento conta quando a máquina está possuída.
   - Craft de Domínio conta quando o nível informado for suficiente.
 - A ficha do item sempre separa "Receitas que eu tenho" e "Receitas que eu não tenho", sem segundo filtro. As receitas aparecem como Prontas e Pendente (quase pronta + bloqueada), com o texto visível.
@@ -86,7 +86,7 @@ Derivados das decisões acima. Não são os CA-RD originais (ver Rastreabilidade
 ## Dados necessários
 
 - Marcas manuais de receita desbloqueada por receita, no estado pessoal.
-- Nível de Domínio, fazenda submarina e máquinas possuídas, que já existem no estado pessoal.
+- Nível de Domínio, fazenda subaquática e máquinas possuídas, que já existem no estado pessoal.
 - O catálogo já traz o tipo e o desbloqueio de cada receita (`kind`, `unlockKind` quando informado). Onde o catálogo não informa o desbloqueio, vale a marcação manual.
 - Os ids `recipe-any-*-slime-of-replication` saem na correção dos grupos (`refatoracao-catalogo.md`, seção 7). A marcação de desbloqueio ignora esses ids (RF-REF.23). A correção vem antes desta entrega; se não vier, a leitura já ignora esses ids.
 

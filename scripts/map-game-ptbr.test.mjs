@@ -185,7 +185,7 @@ test('todo título conhecido fica para revisão, sem confundir nome que só come
   assert.equal(map('Kingsley').namePtBr, 'Kingsley pt')
 })
 
-test('captura divergente não muda o catálogo publicado e só os dois apelidos e os desbloqueios vão para revisão', () => {
+test('captura divergente preserva o catálogo, inclusive os desbloqueios editoriais, e só os dois apelidos vão para revisão', () => {
   const catalog = JSON.parse(readFileSync(join(here, '..', 'catalog', 'catalog.json'), 'utf8'))
   const namespaces = {
     recipe: 'DT_CookingRecipes', npc: 'NPCName', 'item-type': 'ItemCategory', 'gift-grade': 'DT_GiftReaction',
@@ -200,12 +200,10 @@ test('captura divergente não muda o catálogo publicado e só os dois apelidos 
 
   const report = collectGamePtBrReview(catalog, divergent)
   assert.deepEqual(report.candidates, [])
-  const isUnlock = (row) => row.kind === 'unlock'
   assert.deepEqual(
-    report.review.filter((row) => !isUnlock(row)).map((row) => [row.termId, row.reason]),
+    report.review.map((row) => [row.termId, row.reason]),
     [['krakatoa', 'apelido'], ['miranjani', 'apelido']],
   )
-  assert.deepEqual(report.review.filter(isUnlock).map((row) => row.reason), Array(7).fill('outro-contexto'))
 })
 
 test('a lista de nomes revisados permanece íntegra', () => {
@@ -241,6 +239,16 @@ function sampleCatalog() {
     items: [{ id: 'turnip', termId: 'turnip' }],
     fieldTraces: [{ entityKind: 'term', entityId: 'milk', fieldName: 'namePtBr', sourceId: 'game-text-coral-island' }],
   }
+}
+
+const editorialUnlock = term('unlock-lings-lab', 'unlock', 'Lings Lab', {
+  namePtBr: 'Laboratório da Ling',
+  ptBrStatus: 'editorial-approved',
+  ptBrSourceId: 'editorial',
+  ptBrReference: 'Decisão da mantenedora em 28/12/2026',
+})
+const editorialUnlockTrace = {
+  entityKind: 'term', entityId: editorialUnlock.id, fieldName: 'namePtBr', sourceId: editorialUnlock.ptBrSourceId,
 }
 
 test('applyGamePtBr preserva fatos, fontes, notas e aprovações e não promove pendentes', () => {
@@ -351,14 +359,17 @@ test('o aplicador grava só na cópia, mantém versão e data e gera o relatóri
   const project = makeProject(t, ['apply-game-ptbr.mjs'])
   const turnip = { ns: 'DT_InventoryItems', key: 'item_1_name', en: 'Turnip', pt: 'Nabo' }
   project.write('catalog/catalog.json', sampleCatalog())
-  project.write('copia.json', sampleCatalog())
+  const catalog = sampleCatalog()
+  catalog.terms.push(editorialUnlock)
+  catalog.fieldTraces.push(editorialUnlockTrace)
+  project.write('copia.json', catalog)
   project.write('.ingest/game-locres/entries.json', [turnip, { ...turnip, pt: 'Outro' }])
   const args = ['--catalog', project.path('copia.json'), '--captured-at', '2026-12-28']
 
   const first = project.run('apply-game-ptbr.mjs', ...args)
   assert.equal(first.status, 0, first.stderr)
   const firstPass = readFileSync(project.path('copia.json'), 'utf8')
-  assert.deepEqual(JSON.parse(firstPass), sampleCatalog())
+  assert.deepEqual(JSON.parse(firstPass), catalog)
   assert.deepEqual(project.read('catalog/catalog.json'), sampleCatalog())
   const report = project.read('.ingest/game-ptbr-review.json')
   assert.equal(report.capturedAt, '2026-12-28')
@@ -391,6 +402,10 @@ test('o aplicador recusa o catálogo publicado, o hard link e a data ausente ou 
 })
 
 const REINGESTIONS = {
+  'ingest-consulta-crafting.mjs': {
+    helpers: [],
+    kept: term('old', 'item', 'Old', { namePtBr: 'Antigo', ptBrStatus: 'confirmed', sourceId: 'game-text-coral-island' }),
+  },
   'ingest-item-types.mjs': {
     helpers: ['wiki-item-type-utils.mjs'],
     kept: term('fruit', 'item-type', 'Fruit', { namePtBr: 'Fruta', ptBrStatus: 'confirmed', ptBrSourceId: 'tela' }),
@@ -406,21 +421,24 @@ const REINGESTIONS = {
 }
 
 for (const [script, { helpers, kept }] of Object.entries(REINGESTIONS)) {
-  test(`${script} não perde nome já publicado ao recriar o termo`, (t) => {
+  test(`${script} preserva nomes publicados e a tradução editorial do desbloqueio`, (t) => {
     const project = makeProject(t, [script, ...helpers])
     const trace = { entityKind: 'term', entityId: kept.id, fieldName: 'namePtBr', sourceId: kept.ptBrSourceId ?? kept.sourceId }
-    project.write('catalog/catalog.json', {
+    const old = term('old', 'item', 'Old', { namePtBr: 'Antigo', ptBrStatus: 'confirmed', sourceId: 'game-text-coral-island' })
+    const catalog = {
       ...sampleCatalog(),
       terms: [
-        term('old', 'item', 'Old', { namePtBr: 'Antigo', ptBrStatus: 'confirmed', sourceId: 'game-text-coral-island' }),
         term('banana', 'item', 'Banana'),
+        editorialUnlock,
         kept,
+        ...(kept.id === old.id ? [] : [old]),
       ],
       items: [{ id: 'old', termId: 'old' }, { id: 'banana', termId: 'banana' }],
       icons: [], itemPrices: [], ingredientGroups: [], ingredientGroupMembers: [], recipeIngredients: [],
       recipes: [{ id: 'recipe-old', termId: 'recipe-old', kind: 'crafting', outputItemId: 'old', outputQuantity: 1 }],
-      fieldTraces: [trace],
-    })
+      fieldTraces: [trace, editorialUnlockTrace],
+    }
+    project.write('catalog/catalog.json', catalog)
     project.write('.ingest/game-locres/entries.json', entries)
     project.write('.ingest/item-type-wiki.json', { entries: [{ itemId: 'banana', wikiTitle: 'Banana', officialTypes: ['Fruit'] }] })
     project.write('.ingest/item-wiki-ficha.json', {
@@ -429,18 +447,27 @@ for (const [script, { helpers, kept }] of Object.entries(REINGESTIONS)) {
     project.write('.ingest/crafting-wiki.json', {
       recipes: [{ name: 'Old', ingredientText: 'Banana × 1', ingredients: ['Banana'], source: 'Farming level 1' }],
     })
+    project.write('.ingest/t17-wiki-scrape.json', [])
+    project.write('.ingest/t17-scrape-names.json', ['Old'])
 
-    const result = project.run(script)
-    assert.equal(result.status, 0, result.stderr)
-    const output = project.read('catalog/catalog.json')
-    assert.deepEqual(output.terms.find((entry) => entry.id === kept.id), kept)
-    assert.deepEqual(output.fieldTraces.filter((entry) => entry.entityId === kept.id && entry.fieldName === 'namePtBr'), [trace])
+    for (const pass of ['primeira', 'segunda']) {
+      const result = project.run(script)
+      assert.equal(result.status, 0, result.stderr)
+      const output = project.read('catalog/catalog.json')
+      assert.deepEqual(output.terms.find((entry) => entry.id === kept.id), kept, pass)
+      assert.deepEqual(output.terms.find((entry) => entry.id === editorialUnlock.id), editorialUnlock, pass)
+      assert.deepEqual(output.sources.find((source) => source.id === editorialUnlock.ptBrSourceId),
+        catalog.sources.find((source) => source.id === editorialUnlock.ptBrSourceId), pass)
+      const ptBrTraces = (id) => output.fieldTraces.filter((entry) => entry.entityId === id && entry.fieldName === 'namePtBr')
+      assert.deepEqual(ptBrTraces(kept.id), [trace], pass)
+      assert.deepEqual(ptBrTraces(editorialUnlock.id), [editorialUnlockTrace], pass)
+    }
   })
 }
 
-test('ingest-criacao.mjs mantém o termo do desbloqueio enquanto o original for o mesmo', (t) => {
+test('ingest-criacao.mjs mantém a tradução editorial e o vínculo enquanto o original for o mesmo', (t) => {
   const project = makeProject(t, ['ingest-criacao.mjs'])
-  const unlock = term('unlock-lings-lab', 'unlock', 'Lings Lab')
+  const unlock = editorialUnlock
   const recipe = (id) => ({
     id: `recipe-${id}`, termId: `recipe-${id}`, kind: 'crafting', outputItemId: id, outputQuantity: 1,
     unlockKind: 'lab', unlockText: 'Lings Lab', unlockTermId: unlock.id,
@@ -451,7 +478,7 @@ test('ingest-criacao.mjs mantém o termo do desbloqueio enquanto o original for 
     items: ['same', 'changed', 'banana'].map((id) => ({ id, termId: id })),
     icons: [], itemPrices: [], ingredientGroups: [], ingredientGroupMembers: [], recipeIngredients: [],
     recipes: [recipe('same'), recipe('changed')],
-    fieldTraces: [],
+    fieldTraces: [editorialUnlockTrace],
   })
   project.write('.ingest/game-locres/entries.json', [])
   project.write('.ingest/crafting-wiki.json', {
@@ -460,14 +487,18 @@ test('ingest-criacao.mjs mantém o termo do desbloqueio enquanto o original for 
     })),
   })
 
-  const result = project.run('ingest-criacao.mjs')
-  assert.equal(result.status, 0, result.stderr)
-  const output = project.read('catalog/catalog.json')
-  assert.deepEqual(output.terms.find((entry) => entry.id === unlock.id), unlock)
-  assert.deepEqual(output.recipes.map((entry) => [entry.id, entry.unlockText, entry.unlockTermId]), [
-    ['recipe-same', 'Lings Lab', unlock.id],
-    ['recipe-changed', 'Farming level 1', undefined],
-  ])
+  for (const pass of ['primeira', 'segunda']) {
+    const result = project.run('ingest-criacao.mjs')
+    assert.equal(result.status, 0, result.stderr)
+    const output = project.read('catalog/catalog.json')
+    assert.deepEqual(output.terms.find((entry) => entry.id === unlock.id), unlock, pass)
+    assert.deepEqual(output.sources.find((source) => source.id === unlock.ptBrSourceId), sampleCatalog().sources[3], pass)
+    assert.deepEqual(output.fieldTraces.filter((trace) => trace.entityId === unlock.id && trace.fieldName === 'namePtBr'), [editorialUnlockTrace], pass)
+    assert.deepEqual(output.recipes.map((entry) => [entry.id, entry.unlockText, entry.unlockTermId]), [
+      ['recipe-same', 'Lings Lab', unlock.id],
+      ['recipe-changed', 'Farming level 1', undefined],
+    ], pass)
+  }
 })
 
 test('ingest-processamento.mjs nomeia a receita de grupo pelo grupo e mantém nomes publicados', (t) => {
@@ -475,27 +506,37 @@ test('ingest-processamento.mjs nomeia a receita de grupo pelo grupo e mantém no
   const screenName = (id, kind, nameEn, namePtBr) =>
     term(id, kind, nameEn, { namePtBr, ptBrStatus: 'confirmed', ptBrSourceId: 'tela' })
   const kept = screenName('recipe-any-bar-slime-of-replication', 'recipe', 'Any bar', 'Qualquer barra')
+  const edited = term('recipe-any-gem-slime-of-replication', 'recipe', 'Any gem', {
+    namePtBr: 'Uma gema qualquer', ptBrStatus: 'editorial-approved', ptBrSourceId: 'editorial', ptBrReference: 'decisão',
+  })
   const catalog = {
     ...sampleCatalog(),
     terms: [
       screenName('amber', 'item', 'Amber', 'Âmbar'),
       screenName('bronze-bar', 'item', 'Bronze bar', 'Barra de bronze'),
       screenName('bronze-kelp', 'item', 'Bronze kelp', 'Alga de bronze'),
+      term('bronze-kelp-essence', 'item', 'Bronze kelp essence'),
       term('coal', 'item', 'Coal', { namePtBr: 'Carvão', ptBrStatus: 'confirmed', sourceId: 'game-text-coral-island' }),
       screenName('any-gem', 'ingredient-group', 'Any gem', 'Qualquer gema'),
       screenName('any-bar', 'ingredient-group', 'Any bar', 'Qualquer barra'),
+      screenName('any-kelp-essence', 'ingredient-group', 'Any kelp essence', 'Qualquer essência de alga'),
       term('any-kelp', 'ingredient-group', 'Any kelp'),
       kept,
+      edited,
+      editorialUnlock,
     ],
-    items: ['amber', 'bronze-bar', 'bronze-kelp'].map((id) => ({ id, termId: id })),
-    ingredientGroups: ['any-gem', 'any-bar', 'any-kelp'].map((id) => ({ id, termId: id })),
-    recipes: [{
-      id: kept.id, termId: kept.id, kind: 'processing', outputItemId: 'bronze-bar', outputGroupId: 'any-bar', outputQuantity: 2,
-    }],
+    items: ['amber', 'bronze-bar', 'bronze-kelp', 'bronze-kelp-essence'].map((id) => ({ id, termId: id })),
+    ingredientGroups: ['any-gem', 'any-bar', 'any-kelp', 'any-kelp-essence'].map((id) => ({ id, termId: id })),
+    recipes: [
+      { id: kept.id, termId: kept.id, kind: 'processing', outputItemId: 'bronze-bar', outputGroupId: 'any-bar', outputQuantity: 2 },
+      { id: edited.id, termId: edited.id, kind: 'processing', outputItemId: 'amber', outputGroupId: 'any-gem', outputQuantity: 2 },
+    ],
     ingredientGroupMembers: [], recipeIngredients: [], icons: [], plantingFacts: [], artisanUses: [],
-    fieldTraces: [{
-      entityKind: 'term', entityId: 'recipe-bronze-bar-furnace-bronze-ore', fieldName: 'namePtBr', sourceId: 'game-text-coral-island',
-    }],
+    fieldTraces: [
+      { entityKind: 'term', entityId: 'recipe-bronze-bar-furnace-bronze-ore', fieldName: 'namePtBr', sourceId: 'game-text-coral-island' },
+      { entityKind: 'term', entityId: edited.id, fieldName: 'namePtBr', sourceId: 'editorial' },
+      editorialUnlockTrace,
+    ],
   }
   project.write('catalog/catalog.json', catalog)
   project.write('.ingest/game-locres/entries.json', [])
@@ -508,8 +549,8 @@ test('ingest-processamento.mjs nomeia a receita de grupo pelo grupo e mantém no
     assert.equal(result.status, 0, result.stderr)
     const output = project.read('catalog/catalog.json')
     const byId = new Map(output.terms.map((entry) => [entry.id, entry]))
-    const gem = byId.get('recipe-any-gem-slime-of-replication')
-    assert.deepEqual([gem.namePtBr, gem.ptBrStatus, gem.ptBrSourceId], ['Qualquer gema', 'confirmed', 'tela'], pass)
+    const essence = byId.get('recipe-any-kelp-essence-slime-of-replication')
+    assert.deepEqual([essence.namePtBr, essence.ptBrStatus, essence.ptBrSourceId], ['Qualquer essência de alga', 'confirmed', 'tela'], pass)
     assert.equal(byId.get('recipe-any-kelp-slime-of-replication').ptBrStatus, 'unconfirmed', pass)
     const bar = byId.get('recipe-bronze-bar-furnace-bronze-ore')
     assert.deepEqual([bar.namePtBr, bar.ptBrSourceId], ['Barra de bronze', 'tela'], pass)
@@ -520,7 +561,10 @@ test('ingest-processamento.mjs nomeia a receita de grupo pelo grupo e mantém no
       .filter((trace) => trace.entityKind === 'term' && trace.entityId === id && trace.fieldName === 'namePtBr')
       .map((trace) => trace.sourceId)
     assert.deepEqual(nameSources('recipe-bronze-bar-furnace-bronze-ore'), ['tela'], pass)
-    assert.deepEqual(nameSources('recipe-any-gem-slime-of-replication'), ['tela'], pass)
+    assert.deepEqual(nameSources(essence.id), ['tela'], pass)
+    assert.deepEqual(nameSources(edited.id), ['editorial'], pass)
+    assert.deepEqual(nameSources(editorialUnlock.id), ['editorial'], pass)
+    assert.deepEqual(output.sources.find((source) => source.id === 'editorial'), catalog.sources[3], pass)
     assert.deepEqual(nameSources('recipe-coal-kiln-wood'), ['game-text-coral-island'], pass)
     assert.deepEqual(nameSources('recipe-any-kelp-slime-of-replication'), [], pass)
   }

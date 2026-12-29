@@ -52,7 +52,7 @@ Defeitos confirmados:
 Decisões da usuária em 28/12/2026:
 
 - Cada estação tem 28 dias. "Dia 30" é defeito.
-- Página: "Desbloqueado" acima. "Bloqueado" em caixa separada abaixo, dizendo o Town Rank que desbloqueia.
+- Página: "Desbloqueado" acima. "Bloqueado" em caixa separada abaixo, indicando o nível exigido na Classificação da Cidade.
 - Página focada em: item; dia da primeira colheita se plantar hoje; quantas vezes ainda rebrota se plantar hoje (nesta estação e nas próximas, se a planta não murchar); lucro mínimo.
 - Árvore frutífera nunca morre: mostrar só a cada quantos dias produz.
 - Lucro mínimo = valor de venda do básico × quantidade que deve render, com rebrotas, menos custo da semente. Árvore: ver P-CAL.1 abaixo.
@@ -128,9 +128,9 @@ Hoje, "Não amadurece a tempo" junta dois motivos. Na primavera dia 20, sem árv
 - **Ainda pode plantar:** desbloqueadas e viáveis. Ordem em RF-CAL.13 (P-CAL.4, decidido).
 - **Não amadurece a tempo nesta estação:** recolhido por padrão.
 - **Fora desta estação:** recolhido por padrão.
-- **Bloqueados:** todo rank acima do jogador, no fim da página, recolhido. Mostra "Desbloqueia no Town Rank X". Rank tem precedência: semente bloqueada aparece só aqui, mesmo fora de estação.
+- **Bloqueados:** todo rank acima do jogador, no fim da página, recolhido. Mostra "Desbloqueia no nível X da Classificação da Cidade". Rank tem precedência: semente bloqueada aparece só aqui, mesmo fora de estação.
 
-Com Town Rank F, na primavera dia 20: das 14 plantas viáveis, 9 vão para Bloqueados e 5 ficam em Ainda pode plantar (Carrot, Daisy, Peony, Potato e Turnip). Como o catálogo atual não tem custo de semente, todas as cinco mostram lucro "não informado: falta custo da semente", e a ordem cai no nome (empate por nome, RF-CAL.13). Quando o custo entrar pela ingestão, a ordem passa a ser pelo lucro. Bloqueados tem 58 itens no rank F, 38 no E, 20 no D, 1 no C e 0 no B.
+Com Classificação da Cidade F, na primavera dia 20: das 14 plantas viáveis, 9 vão para Bloqueados e 5 ficam em Ainda pode plantar (Carrot, Daisy, Peony, Potato e Turnip). Como o catálogo atual não tem custo de semente, todas as cinco mostram lucro "não informado: falta custo da semente", e a ordem cai no nome (empate por nome, RF-CAL.13). Quando o custo entrar pela ingestão, a ordem passa a ser pelo lucro. Bloqueados tem 58 itens no rank F, 38 no E, 20 no D, 1 no C e 0 no B.
 
 Toque no cartão abre a ficha do item (nova origem: Calendário).
 
@@ -140,7 +140,7 @@ Esboço em texto:
 DESKTOP (cartões em 3 colunas)
 
 Calendário
-Dia 20 · Primavera · Ano 1 · Town Rank F                        [Editar data]
+Dia 20 · Primavera · Ano 1 · Classificação da Cidade F                        [Editar data]
 
 Ainda pode plantar (5)
 ┌──────────────────────┐ ┌──────────────────────┐ ┌──────────────────────┐
@@ -213,7 +213,7 @@ Bloco "Colheita" na ficha, só para item com fato de plantio:
 
 (b)
 
-- CA-CAL.7: rank F, primavera dia 20: Ainda pode plantar mostra Carrot, Daisy, Peony, Potato e Turnip, nessa ordem de nome enquanto o custo da semente não estiver no catálogo. Soybean aparece em Bloqueados com "Desbloqueia no Town Rank E".
+- CA-CAL.7: rank F, primavera dia 20: Ainda pode plantar mostra Carrot, Daisy, Peony, Potato e Turnip, nessa ordem de nome enquanto o custo da semente não estiver no catálogo. Soybean aparece em Bloqueados com "Desbloqueia no nível E da Classificação da Cidade".
 - CA-CAL.8: Tomate, verão dia 5, mostra "Colhe: verão, dia 15", "Rebrota: 3 vezes nesta estação" e lucro não informado.
 - CA-CAL.9: Avocado, inverno dia 20, mostra "Colhe: primavera, dia 2" e "Rebrota: 6 vezes até o fim da primavera".
 - CA-CAL.10 (P-SCR2 e P-CAL.1): fixture com rendimento 1 e custo 10 faz Tomate (básico 34) mostrar lucro 126. Sem rendimento na fonte, mostra o mesmo lucro com "mínimo suposto: rendimento não informado na fonte". Sem custo, mostra "não informado: falta custo da semente".
@@ -293,7 +293,7 @@ Nenhuma.
 | Estações de produção | Não existe | Só se a fonte publicar; não inferir | C |
 | Rendimento por colheita | Não existe | Prosa da wiki em 19 frutíferas (12 com 2, 7 com 3); 70 sem fonte; `yieldPerHarvest` proposto | B. Sem fonte, conta 1 com indicação (P-SCR2); pendência: validar os valores reais com a usuária e depois atualizar os dados |
 | Custo da semente | Não existe | `seed_price` nas 89 fichas; `seedCost` proposto | B |
-| Town Rank | 74 com rank; 15 oceânicos sem | Tabela e ficha | B |
+| Classificação da Cidade | 74 com rank; 15 oceânicos sem | Tabela e ficha | B |
 | Aniversário do NPC | Não existe em `CatalogNpc` (73 NPCs) | Página do NPC (RF-SCR.17), capturada; 9 de 73 sem data, "não informado" | Aniversários do dia e ficha do NPC |
 
 ## Camadas e estado pessoal
@@ -304,7 +304,7 @@ Nenhuma.
 - **Service:** regra de dia, janela, rebrota e lucro. A ficha de colheita vem por `getItem`. A lista de aniversários do dia cruza a data com o aniversário do NPC.
 - **Runtime:** `listPlantings` e `getItem` só repassam.
 - **UI:** `CalendarScreen` nova e bloco Colheita em `item-sheet`.
-- **Estado pessoal:** nenhum campo novo. Lê dia, estação, ano, rank, estufa e fazenda submarina já gravados. Não lê save.
+- **Estado pessoal:** nenhum campo novo. Lê dia, estação, ano, rank, estufa e fazenda subaquática já gravados. Não lê save.
 
 ## Dependências
 

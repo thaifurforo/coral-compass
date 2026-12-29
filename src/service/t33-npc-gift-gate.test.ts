@@ -36,8 +36,8 @@ test('a versão do catálogo sobe em relação a mvp-0.7.0', async () => {
     return
   }
 
-  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.3')
-  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.3')
+  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.4')
+  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.4')
   expect(loaded.catalog.manifest.catalogVersion > 'mvp-0.7.0').toBe(true)
   expect(loaded.catalog.npcs?.length).toBeGreaterThan(0)
   expect(loaded.catalog.giftPreferences?.length).toBeGreaterThan(0)

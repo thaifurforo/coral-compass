@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "catalogVersion": "mvp-0.8.3",
+    "catalogVersion": "mvp-0.8.4",
     "generatedAt": "2026-12-28",
     "notes": "Catálogo com NPCs e preferências de presente pelo campo Gifting da ficha em coralisland.wiki, tipos de item, itens de consulta e crafting, receitas do menu Criação e receitas de processamento. Grupos de ingrediente de mvp-0.6.1 preservados. Grau neutro não entra. Só entra presente cujo item já está no catálogo. Nomes em pt-BR confirmados pelo Game.locres quando disponível."
   },
@@ -11578,6 +11578,13 @@
       "name": "Seafood jerky icon",
       "kind": "wiki",
       "url": "https://coralisland.wiki/wiki/File:221Seafood_jerky.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "editorial-t57-2026-12-28",
+      "name": "Aprovação editorial dos desbloqueios compartilhados (T-57)",
+      "kind": "editorial",
+      "url": "https://github.com/thaifurforo/coral-compass/issues/161",
       "capturedAt": "2026-12-28"
     }
   ],
@@ -26286,57 +26293,71 @@
       "id": "unlock-started-with",
       "kind": "unlock",
       "nameEn": "Started with",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-crafting"
+      "namePtBr": "Disponível desde o início",
+      "ptBrStatus": "editorial-approved",
+      "sourceId": "wiki-crafting",
+      "ptBrSourceId": "editorial-t57-2026-12-28",
+      "ptBrReference": "Decisão da mantenedora em 28/12/2026 (T-57, issue #161)."
     },
     {
       "id": "unlock-lings-lab",
       "kind": "unlock",
       "nameEn": "Lings Lab",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-crafting"
+      "namePtBr": "Laboratório da Ling",
+      "ptBrStatus": "editorial-approved",
+      "sourceId": "wiki-crafting",
+      "ptBrSourceId": "editorial-t57-2026-12-28",
+      "ptBrReference": "Decisão da mantenedora em 28/12/2026 (T-57, issue #161)."
     },
     {
       "id": "unlock-oracles-chamber",
       "kind": "unlock",
       "nameEn": "Develop at Oracle's Chamber, after unlocking underwater farming.",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-crafting"
+      "namePtBr": "Desenvolva na Câmara do Oráculo, depois de desbloquear a fazenda subaquática.",
+      "ptBrStatus": "editorial-approved",
+      "sourceId": "wiki-crafting",
+      "ptBrSourceId": "editorial-t57-2026-12-28",
+      "ptBrReference": "Decisão da mantenedora em 28/12/2026 (T-57, issue #161)."
     },
     {
       "id": "unlock-underwater-farm",
       "kind": "unlock",
       "nameEn": "Unlock underwater farm",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-crafting"
+      "namePtBr": "Desbloqueie a fazenda subaquática",
+      "ptBrStatus": "editorial-approved",
+      "sourceId": "wiki-crafting",
+      "ptBrSourceId": "editorial-t57-2026-12-28",
+      "ptBrReference": "Decisão da mantenedora em 28/12/2026 (T-57, issue #161)."
     },
     {
       "id": "unlock-harvest-bronze-kelp",
       "kind": "unlock",
       "nameEn": "harvest a Bronze kelp",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-crafting"
+      "namePtBr": "Colete uma Alga de bronze",
+      "ptBrStatus": "editorial-approved",
+      "sourceId": "wiki-crafting",
+      "ptBrSourceId": "editorial-t57-2026-12-28",
+      "ptBrReference": "Decisão da mantenedora em 28/12/2026 (T-57, issue #161)."
     },
     {
       "id": "unlock-mine-bronze-ore",
       "kind": "unlock",
       "nameEn": "mine a Bronze ore",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-crafting"
+      "namePtBr": "Minere um Minério de bronze",
+      "ptBrStatus": "editorial-approved",
+      "sourceId": "wiki-crafting",
+      "ptBrSourceId": "editorial-t57-2026-12-28",
+      "ptBrReference": "Decisão da mantenedora em 28/12/2026 (T-57, issue #161)."
     },
     {
       "id": "unlock-song-of-the-sea",
       "kind": "unlock",
       "nameEn": "Complete Song of the Sea quest",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-crafting"
+      "namePtBr": "Complete a missão \"Canção do Mar\"",
+      "ptBrStatus": "editorial-approved",
+      "sourceId": "wiki-crafting",
+      "ptBrSourceId": "editorial-t57-2026-12-28",
+      "ptBrReference": "Decisão da mantenedora em 28/12/2026 (T-57, issue #161)."
     }
   ],
   "items": [
@@ -108850,6 +108871,48 @@
       "entityId": "unlock-song-of-the-sea",
       "fieldName": "nameEn",
       "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unlock-started-with",
+      "fieldName": "namePtBr",
+      "sourceId": "editorial-t57-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unlock-lings-lab",
+      "fieldName": "namePtBr",
+      "sourceId": "editorial-t57-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unlock-oracles-chamber",
+      "fieldName": "namePtBr",
+      "sourceId": "editorial-t57-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unlock-underwater-farm",
+      "fieldName": "namePtBr",
+      "sourceId": "editorial-t57-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unlock-harvest-bronze-kelp",
+      "fieldName": "namePtBr",
+      "sourceId": "editorial-t57-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unlock-mine-bronze-ore",
+      "fieldName": "namePtBr",
+      "sourceId": "editorial-t57-2026-12-28"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unlock-song-of-the-sea",
+      "fieldName": "namePtBr",
+      "sourceId": "editorial-t57-2026-12-28"
     }
   ],
   "divergences": [

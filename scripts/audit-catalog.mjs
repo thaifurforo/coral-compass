@@ -175,6 +175,9 @@ export function auditCatalog(catalog, catalogRoot) {
     }
 
     if (recipe.unlockKind !== 'mastery' && hasText(recipe.unlockText)) {
+      const term = terms.get(recipe.unlockTermId)
+      if (term?.kind === 'unlock' && term.nameEn === recipe.unlockText
+        && term.ptBrStatus !== 'unconfirmed' && !ptBrIssue(term, sources)) continue
       const text = recipe.unlockText.trim()
       const matches = unlocks.get(text) ?? []
       matches.push(recipe.id)
