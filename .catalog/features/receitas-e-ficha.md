@@ -2,9 +2,9 @@
 
 **Classificação:** enhancement
 **Estado:** aprovado
-**IDs:** RF-RD, CA-RD (passo 1); RF-FU, CA-FU (ficha única); RF-FT, CA-FT (filtro de tipo); CA-REC (novos, derivados — ver Rastreabilidade)
+**IDs:** RF-RD, CA-RD (passo 1); RF-FU, CA-FU (ficha única); RF-FT, CA-FT (filtro de tipo); CA-REC (novos, derivados — ver Rastreabilidade); RF-REC.1 a RF-REC.6 e CA-REC.19 a CA-REC.24 (grupo de ingrediente, proposta)
 
-Este arquivo reúne três assuntos aprovados. Cada assunto repete as seções próprias.
+Este arquivo reúne três assuntos aprovados e um proposto (grupo de ingrediente, seção 4). Cada assunto repete as seções próprias.
 
 ---
 
@@ -26,7 +26,7 @@ Conferido no código e no catálogo (`catalog/catalog.json`, versão `mvp-0.8.0`
 - `src/ui/RecipesScreen.tsx`: a tela tem busca por nome e mostra três blocos de prontidão (pronta, quase pronta, bloqueada). Não há filtro de tipo, não há filtro "só as que eu tenho" e não há marca de desbloqueio.
 - Escolher uma receita abre a ficha da receita (`src/ui/recipe-sheet.tsx`), que é uma tela separada da ficha do item.
 - `src/types/player-state.ts`: o estado pessoal não tem campo de receitas desbloqueadas. Já existem inventário, utensílios possuídos, máquinas possuídas, níveis de Domínio e fazenda submarina.
-- Catálogo: 524 receitas — 106 de cozinha (`cooking`), 108 de Criação (`crafting`), 310 de processamento (`processing`).
+- Catálogo: 524 receitas — 106 de cozinha (`cooking`), 108 de Criação (`crafting`), 310 de processamento (`processing`). Conferido de novo em `mvp-0.8.1`, com os mesmos números. Depois da correção dos grupos (`refatoracao-catalogo.md`, seção 7): 516 receitas, com 302 de processamento.
 
 ## Decidido
 
@@ -88,6 +88,7 @@ Derivados das decisões acima. Não são os CA-RD originais (ver Rastreabilidade
 - Marcas manuais de receita desbloqueada por receita, no estado pessoal.
 - Nível de Domínio, fazenda submarina e máquinas possuídas, que já existem no estado pessoal.
 - O catálogo já traz o tipo e o desbloqueio de cada receita (`kind`, `unlockKind` quando informado). Onde o catálogo não informa o desbloqueio, vale a marcação manual.
+- Os ids `recipe-any-*-slime-of-replication` saem na correção dos grupos (`refatoracao-catalogo.md`, seção 7). A marcação de desbloqueio ignora esses ids (RF-REF.23). A correção vem antes desta entrega; se não vier, a leitura já ignora esses ids.
 
 ## Camadas e estado pessoal
 
@@ -98,6 +99,7 @@ Types → Config → Repository → Service → Runtime → UI. A marca é dado 
 - A classificação de prontidão já publicada sustenta Prontas, Quase prontas e Bloqueadas.
 - Cruza com a ficha única (assunto 2): se as duas entrarem, a lista de usos da ficha única herda a separação "tenho / não tenho".
 - Independente de presentes e de PM-05.
+- Depende da correção dos grupos (`refatoracao-catalogo.md`, seção 7) ou da leitura que ignora os ids removidos.
 
 ## Perguntas abertas
 
@@ -123,7 +125,8 @@ Conferido no código e no catálogo (`mvp-0.8.0`):
 - `src/service/get-item.ts`: `usesFor` monta só os usos em que o item é ingrediente, pelo nome ou como membro de grupo genérico. Não há campo com a receita que produz o item.
 - `src/types/catalog.ts`: `ItemSheet` tem `uses` e `artisanUses`; não tem a receita produtora. `RecipeSheet` é um tipo separado, da ficha da receita.
 - `src/ui/RecipesScreen.tsx`: escolher uma receita na lista abre a ficha da receita.
-- Catálogo: 1.097 itens. Contando o membro de grupo como ingrediente: 563 itens só são ingrediente, 353 só são produto, 153 são os dois e 28 não são nenhum dos dois. Há 17 itens com mais de uma receita de produção e 9 receitas cujo nome é diferente do nome do item produzido (em inglês ou em português).
+- Catálogo: 1.097 itens. Contando o membro de grupo como ingrediente: 563 itens só são ingrediente, 353 só são produto, 153 são os dois e 28 não são nenhum dos dois. Há 17 itens com mais de uma receita de produção e 9 receitas cujo nome é diferente do nome do item produzido (em inglês ou em português). Os mesmos números valem em `mvp-0.8.1`.
+- Depois da correção dos grupos (`refatoracao-catalogo.md`, seção 7), valem estes números: 393 só ingrediente, 353 só produto, 147 nos dois e 204 que não são nem ingrediente nem produto. Desses 204, 176 são membros dos grupos candidatos da Gosma e só recebem o fato de duplicação se a fonte confirmar o grupo; os outros 28 já não tinham uso. Há 15 itens com mais de uma receita de produção e 1 receita com nome diferente.
 
 ## Decidido
 
@@ -134,7 +137,7 @@ Conferido no código e no catálogo (`mvp-0.8.0`):
 
 ## Proposta
 
-Nenhuma neste assunto.
+Item membro de grupo aceito pela Gosma de Replicação mostra a linha "Pode ser duplicado na Gosma de Replicação", em texto. Essa linha não entra em "Como obter" nem em "Usos", porque a duplicação é fato de máquina, não receita (`refatoracao-catalogo.md`, seção 7). O aviso "Este item não entra em receitas..." aparece só quando o item também não tem duplicação. Este ponto é proposta. Texto proposto: "Pode ser duplicado na Gosma de Replicação." / "Can be duplicated in the Slime of Replication."
 
 ## Textos aprovados
 
@@ -159,8 +162,8 @@ Derivados das decisões acima. Não são os CA-FU originais (ver Rastreabilidade
 
 - CA-REC.9: abrir um item que só é produto mostra o bloco "Como obter" com a receita que o produz, e não mostra o bloco "Usos" vazio sem explicação.
 - CA-REC.10: abrir um item que só é ingrediente mostra o bloco "Usos" e não mostra "Como obter".
-- CA-REC.11: abrir um item que é produto e ingrediente mostra os dois blocos. Um dos 17 itens com mais de uma receita de produção mostra todas as suas receitas no bloco "Como obter", com o apoio "Este item pode ser obtido por mais de uma receita."
-- CA-REC.12: numa das 9 receitas cujo nome difere do item produzido, a ficha mostra o item e a linha "Receita" com o nome da receita.
+- CA-REC.11: abrir um item que é produto e ingrediente mostra os dois blocos. Um dos itens com mais de uma receita de produção (17 hoje; 15 depois da correção dos grupos) mostra todas as suas receitas no bloco "Como obter", com o apoio "Este item pode ser obtido por mais de uma receita."
+- CA-REC.12: na receita cujo nome difere do item produzido (`recipe-sauteed-chard`, Acelga Refogada e Acelga salteada), a ficha mostra o item e a linha "Receita" com o nome da receita. Hoje são 9 receitas com nome diferente; depois da correção dos grupos, uma.
 - CA-REC.13: na lista Receitas, escolher uma receita abre a ficha do item produzido, não uma ficha de receita. A partir de um uso na ficha do item, o clique abre a ficha do item produzido.
 - CA-REC.14: voltar da ficha do item devolve a origem: a busca, o inventário, as receitas ou a ficha anterior, conforme de onde o item foi aberto. Estoque, museu, oferta e preferência continuam editáveis na ficha única.
 
@@ -229,8 +232,8 @@ Nenhuma neste assunto.
 
 Derivados das decisões acima. Não são os CA-FT originais (ver Rastreabilidade).
 
-- CA-REC.15: abrir Receitas mostra o tipo "Todas" selecionado e os três blocos com as 524 receitas do catálogo distribuídas na prontidão de cada uma.
-- CA-REC.16: escolher "Cozinha" mostra só as 106 receitas de cozinha, ainda separadas em Prontas, Quase prontas e Bloqueadas. Escolher "Criação" mostra só as 108; "Processamento", só as 310.
+- CA-REC.15: abrir Receitas mostra o tipo "Todas" selecionado e os três blocos com as 524 receitas do catálogo (516 depois da correção dos grupos) distribuídas na prontidão de cada uma.
+- CA-REC.16: escolher "Cozinha" mostra só as 106 receitas de cozinha, ainda separadas em Prontas, Quase prontas e Bloqueadas. Escolher "Criação" mostra só as 108; "Processamento", só as 310 (302 depois da correção dos grupos).
 - CA-REC.17: busca por nome e filtro de tipo juntos restringem a mesma lista. Sem resultado, aparece "Nenhuma receita desse tipo com esse filtro."
 - CA-REC.18: fechar e reabrir Receitas volta o filtro para "Todas". A escolha do filtro não entra no estado pessoal nem na exportação.
 
@@ -253,8 +256,83 @@ Nenhuma.
 
 ---
 
+# 4. Grupo de ingrediente na ficha (proposta)
+
+**Classificação:** feature
+**Estado:** proposta. O conceito de grupo é decidido; a lista na ficha é proposta.
+**IDs:** RF-REC.1 a RF-REC.6, CA-REC.19 a CA-REC.24 (novos)
+
+## Objetivo e limite
+
+Na receita, clicar no grupo que aparece entre os ingredientes e ver todos os itens do grupo. Com a ficha única, a receita aparece na ficha do item produzido; antes dela, o mesmo vale na ficha da receita. Não depende de scrape: a lista mostra os membros que o catálogo tem. Os membros que faltam entram pela correção dos grupos (`refatoracao-catalogo.md`, seção 7).
+
+## Situação atual
+
+Conferido em `interface.md` (receitas) e no catálogo `mvp-0.8.1`:
+
+- Na receita, um ingrediente de grupo aparece com o nome do grupo e o estoque somado dos membros. Não há lista dos itens do grupo.
+- O catálogo tem 32 grupos. Qualquer Peixe tem 69 membros. Qualquer Ingrediente Comestível tem 0.
+
+## Decidido
+
+- Grupo "Qualquer…" é grupo de itens que pode ser usado em uma receita. Nunca é receita. O item cadastrado no grupo aparece nas receitas que pedem o grupo.
+
+## Proposta
+
+- Na lista de ingredientes da receita, o nome do grupo é um botão que abre a lista de todos os itens do grupo. Cada item tem ícone, nome, estoque e link para a ficha do item.
+- A lista abre na própria ficha, como bloco. Abrir um membro leva à ficha dele. Voltar devolve à ficha de origem, a do item que mostrou o grupo (CA-REC.14).
+- Exemplo: Sushi, Qualquer Peixe, Bacalhau. Na ficha do Sushi, o grupo Qualquer Peixe abre a lista com 69 itens, entre eles o Bacalhau. O Bacalhau abre a ficha dele, que mostra o Sushi em "Usos". Voltar da ficha do Bacalhau devolve à ficha do Sushi.
+
+## Textos (rascunho)
+
+| Uso | pt-BR | English |
+|---|---|---|
+| Título da lista | Itens do grupo | Group items |
+| Grupo sem membro | Nenhum item cadastrado neste grupo. | No item is registered in this group. |
+| Coluna de estoque | Estoque | Stock |
+| Nome do grupo | Texto do jogo em pt-BR, quando confirmado (ex.: Qualquer Peixe) | Nome original (ex.: Any fish) |
+
+## Requisitos (proposta)
+
+- RF-REC.1: na lista de ingredientes da receita, o nome do grupo abre a lista dos membros do grupo.
+- RF-REC.2: cada membro mostra ícone, nome no idioma atual e estoque, e abre a ficha do item.
+- RF-REC.3: voltar da ficha do membro devolve à ficha de origem, onde a lista foi aberta.
+- RF-REC.4: grupo sem membro cadastrado mostra o nome do grupo e "Nenhum item cadastrado neste grupo.", sem lista vazia e sem item inventado.
+- RF-REC.5: o nome do grupo segue o idioma. Texto do jogo em pt-BR quando confirmado; sem confirmação, inglês com aviso.
+- RF-REC.6: o Service devolve os membros e o estoque já resolvidos. A UI não monta a lista e não escolhe ícone pelo id.
+
+## Critérios de aceite (proposta)
+
+- CA-REC.19: Sushi mostra Qualquer Peixe como ingrediente. Abrir o grupo lista os 69 membros do catálogo `mvp-0.8.1`, com Bacalhau, ícone, nome, estoque e link.
+- CA-REC.20: abrir o Bacalhau a partir da lista mostra o Sushi em "Usos". Voltar da ficha do Bacalhau devolve à ficha do Sushi.
+- CA-REC.21: Qualquer Ingrediente Comestível, sem membro cadastrado, mostra o nome e "Nenhum item cadastrado neste grupo.", sem lista e sem item inventado.
+- CA-REC.22: item do grupo com estoque mostra a quantidade; item sem estoque mostra zero.
+- CA-REC.23: em pt-BR, o grupo aparece como "Qualquer Peixe"; em inglês, como "Any fish".
+- CA-REC.24: a lista é o que o catálogo tem. Ela não consulta a wiki em tempo de uso.
+
+## Dados necessários
+
+- Membros e nome de cada grupo, já publicados em `ingredientGroupMembers` e no termo do grupo.
+- Membros que faltam: correção dos grupos (`refatoracao-catalogo.md`, seção 7).
+
+## Camadas e estado pessoal
+
+Types → Config → Repository → Service → Runtime → UI. O Service monta os membros do grupo com o estoque. O Runtime repassa. A UI mostra a lista e os links. Nenhum campo novo no estado pessoal.
+
+## Dependências
+
+- Sem dependência de scrape.
+- Entra na mesma ficha do item que a ficha única (seção 2).
+- Os membros de `any-edible-ingredient` dependem da correção dos grupos.
+
+## Perguntas abertas
+
+Nenhuma.
+
+---
+
 ## Rastreabilidade
 
 Os textos completos de RF-RD.1 a RF-RD.22, CA-RD.1 a CA-RD.22, RF-FU.1 a RF-FU.21, CA-FU.1 a CA-FU.20, RF-FT.1 a RF-FT.18 e CA-FT.1 a CA-FT.22 estavam em documentos de origem que não foram encontrados nesta migração. Este arquivo preserva as decisões e os textos aprovados que esses documentos declaram, e **não inventa** o texto dos requisitos e critérios originais.
 
-Os critérios CA-REC.1 a CA-REC.18 deste arquivo são **derivados** das decisões aprovadas acima. Eles servem de critério observável até os originais serem recuperados ou substituídos. Quando os originais voltarem, eles prevalecem sobre os derivados.
+Os critérios CA-REC.1 a CA-REC.18 deste arquivo são **derivados** das decisões aprovadas acima. Os CA-REC.19 a CA-REC.24 são propostos (seção 4). Eles servem de critério observável até os originais serem recuperados ou substituídos. Quando os originais voltarem, eles prevalecem sobre os derivados.

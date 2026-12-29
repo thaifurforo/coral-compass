@@ -1,7 +1,7 @@
 # Melhorias visuais da interface
 
 **Classificação:** enhancement
-**Estado:** proposta
+**Estado:** proposta, com P-UX1 e P-UX2 decididas em 28/12/2026. Os demais itens seguem em proposta até a usuária dar ok.
 **IDs:** RF-UX, CA-UX
 
 Este módulo reúne cinco entregas separáveis. Cada uma pode entrar sozinha, em pull request próprio. A intenção foi definida pela usuária em 28/12/2026. O desenho concreto abaixo é proposta e precisa de ok.
@@ -27,14 +27,14 @@ Ordem: esta melhoria visual vem depois da fundação incremental de Tailwind e s
 
 ### Decidido
 
-Melhorar o banner de cenário genérico no topo.
+Melhorar o banner de cenário genérico no topo. Decidido em 28/12/2026 (P-UX2, mudou): o banner ganha arte nova, original, que converse com a logo, com o estilo de arte geral do jogo e com a identidade visual do aplicativo. A usuária escolhe entre opções antes de aplicar. A arte não copia arte do jogo. Altura e corte continuam no escopo. A arte pode sair como entrega separada, para não travar o resto.
 
 ### Proposta
 
 Manter uma faixa ilustrada, mais baixa e com papel claro: cenário como pano de fundo decorativo, sem texto e sem informação. Três mudanças concretas:
 
 1. Altura menor no desktop (proposta: 72px) e menor ainda no celular (proposta: 48px), para o conteúdo útil subir.
-2. Composição ancorada: manter sol e formas principais sempre visíveis por `object-position` ajustado, em vez de corte central fixo; ou trocar o arquivo por uma cena nova com coral e agulha, nas cores já aprovadas do logo (`--coral-start`, `--coral-end`, `--sky`, `--cream`).
+2. Composição ancorada: manter sol e formas principais sempre visíveis por `object-position` ajustado, em vez de corte central fixo. A arte nova (decidida) usa as cores já aprovadas do logo (`--coral-start`, `--coral-end`, `--sky`, `--cream`), é original, e é escolhida pela usuária entre opções antes de entrar no projeto.
 3. Transição suave entre o fundo do cabeçalho (`--paper`) e a faixa, sem borda dura nova.
 
 Esboço em texto:
@@ -55,15 +55,19 @@ DEPOIS
 
 - RF-UX.1: o banner continua decorativo (`alt=""`, fora da leitura de tela) e não carrega texto, botão nem informação exclusiva.
 - RF-UX.2: a altura do banner é menor que os 120px atuais nos dois tamanhos de tela, sem empurrar as abas para fora da primeira dobra no celular.
+- RF-UX.18 (proposta, P-UX2 decidida): a arte nova é original, não copia arte do jogo e só entra no projeto depois que a usuária escolhe entre as opções apresentadas.
+- RF-UX.19 (proposta, P-UX2 decidida): altura e corte continuam no escopo. A entrega da arte nova pode sair separada, em PR próprio, sem travar a altura e o corte.
 
 ### Critérios de aceite
 
 - CA-UX.1: em desktop e em celular, o banner ocupa no máximo 72px e 48px, respectivamente, e as cinco abas aparecem logo abaixo dele sem rolagem.
 - CA-UX.2: o banner não tem texto nem controle; leitor de tela não anuncia a imagem.
+- CA-UX.16 (proposta, P-UX2 decidida): antes de aplicar a arte nova, a usuária vê as opções e escolhe uma; sem essa escolha, o banner não muda.
+- CA-UX.17 (proposta, P-UX2 decidida): a arte aplicada usa a paleta aprovada do logo (`--coral-start`, `--coral-end`, `--sky`, `--cream`) e não reproduz imagem do jogo.
 
 ### Dados necessários
 
-Nenhum dado novo do catálogo. Se houver arquivo novo de cena, ele entra como asset público versionado, com a mesma paleta do design system.
+Nenhum dado novo do catálogo. A arte nova, se a usuária escolher uma, entra como asset público versionado, com a mesma paleta do design system.
 
 ### Camadas e estado pessoal
 
@@ -216,6 +220,8 @@ Só UI (`item-sheet.tsx`, `index.css`). Sem contrato novo. Se a mesma caixinha a
 
 Museu e Templo: o texto base e o de doado ou não estão muito iguais. Sugestão da usuária: interruptor (toggle), com o texto à direita.
 
+Decidido em 28/12/2026 (P-UX1): o interruptor mostra o estado e substitui o rótulo de ação. No Templo, os textos de estado são "Oferta pendente" e "Oferta concluída".
+
 ### Proposta
 
 Trocar o botão de ação por um interruptor com o estado escrito à direita, no mesmo traço das caixinhas:
@@ -271,8 +277,8 @@ Recomendação de implementação: manter botão nativo com `aria-checked` (pape
 
 ### Requisitos
 
-- RF-UX.9: Museu e cada oferta do Templo mostram um interruptor com o texto de estado à direita, em vez do botão de ação atual.
-- RF-UX.10: o texto à direita diz o estado atual (doado ou não; oferta concluída ou pendente) e muda no mesmo acionamento que grava o estado.
+- RF-UX.9 (decidido, P-UX1): Museu e cada oferta do Templo mostram um interruptor com o texto de estado à direita, em vez do botão de ação atual.
+- RF-UX.10 (decidido, P-UX1): o texto à direita diz o estado atual (doado ou não; oferta concluída ou pendente) e muda no mesmo acionamento que grava o estado.
 - RF-UX.11: o interruptor é um controle só, focável, com nome acessível que diz o que ele alterna, e estado exposto a leitor de tela.
 - RF-UX.12: alternar Museu não altera oferta do Templo, e alternar uma oferta não altera as demais, como já vale hoje.
 - RF-UX.13: item não doável e item sem oferta continuam sem interruptor, com o texto informativo atual.
@@ -284,14 +290,14 @@ Recomendação de implementação: manter botão nativo com `aria-checked` (pape
 - CA-UX.10: com o teclado, Tab chega ao interruptor, Espaço alterna, e o foco continua nele com contorno visível.
 - CA-UX.11: com o interruptor ligado, o texto à direita mantém contraste de pelo menos 4,5:1 sobre o fundo da caixinha.
 
-### Textos propostos (precisam de ok)
+### Textos (aprovados em 28/12/2026, P-UX1)
 
 | Uso | pt-BR | English | Estado |
 |---|---|---|---|
-| Estado da oferta, pendente | Oferta pendente | Offering pending | rascunho |
-| Estado da oferta, concluída | Oferta concluída | Offering completed | rascunho |
+| Estado da oferta, pendente | Oferta pendente | Offering pending | aprovado |
+| Estado da oferta, concluída | Oferta concluída | Offering completed | aprovado |
 
-Os textos de Museu reaproveitam os já publicados. Os rótulos de ação atuais ("Marcar como doado", "Marcar oferta" e pares) deixam de ser necessários se o interruptor mostrar o estado; isso também precisa de ok, porque muda texto já aprovado.
+Os textos de Museu reaproveitam os já publicados. Os rótulos de ação atuais ("Marcar como doado", "Marcar oferta" e pares) saem da tela, porque o interruptor mostra o estado (P-UX1).
 
 ### Dados necessários
 
@@ -376,15 +382,14 @@ Só UI (`item-sheet.tsx`, `index.css`). Schema pessoal e exportação não mudam
 
 - Fundação Tailwind/shadcn (`../engineering/tailwind-shadcn.md`): vem antes, mas nenhuma entrega visual depende dela para existir; cada uma pode sair só com CSS próprio.
 - Os cinco itens são independentes entre si. Banner e barra podem sair em um PR; ícones das caixinhas em outro; Museu/Templo e Preferência podem sair juntos ou separados, porque tocam bordas diferentes da ficha.
-- Textos novos de estado do Templo (seção 4) precisam de ok antes do código dessa entrega.
+- Textos novos de estado do Templo (seção 4) foram aprovados em 28/12/2026 (P-UX1). Os rótulos de ação saem da tela junto com a entrega da seção 4.
+
+## Decisões de 28/12/2026
+
+- **P-UX1 (interruptor de Museu e Templo):** o interruptor substitui os rótulos de ação e mostra o estado. Templo usa "Oferta pendente" e "Oferta concluída".
+- **P-UX2 (banner):** o banner ganha arte nova, original, que converse com a logo, o estilo de arte geral do jogo e a identidade visual do aplicativo. A usuária escolhe entre opções antes de aplicar. Altura e corte continuam no escopo. Pode sair como entrega separada (RF-UX.18, RF-UX.19, CA-UX.16, CA-UX.17). Esta resposta muda a recomendação anterior, que dizia só altura e corte.
 
 ## Perguntas abertas
-
-**P-UX1. O interruptor de Museu/Templo substitui os rótulos de ação já aprovados?**
-Hoje o botão diz a ação ("Marcar como doado", "Desmarcar doação"). A proposta troca por texto de estado à direita. **Recomendação:** substituir, porque texto de estado ao lado do interruptor é a leitura mais rápida e reaproveita os textos de Museu já publicados; para o Templo, aprovar o par rascunhado "Oferta pendente / Oferta concluída".
-
-**P-UX2. O banner ganha uma cena nova (com coral e bússola) ou só muda altura e corte da imagem atual?**
-**Recomendação:** só altura e `object-position` nesta entrega. Uma cena nova é asset de ilustração, com revisão própria, e não deve travar a limpeza do topo.
 
 **P-UX3. A data da barra superior vira texto puro ou mantém a pílula sem parecer botão?**
 **Recomendação:** texto puro com o separador atual. A pílula imita botão e rouba alinhamento; texto puro resolve os dois problemas de uma vez.
