@@ -132,7 +132,7 @@ Hoje, "Não amadurece a tempo" junta dois motivos. Na primavera dia 20, sem árv
 
 Com Classificação da Cidade F, na primavera dia 20: das 14 plantas viáveis, 9 vão para Bloqueados e 5 ficam em Ainda pode plantar (Carrot, Daisy, Peony, Potato e Turnip). Como o catálogo atual não tem custo de semente, todas as cinco mostram lucro "não informado: falta custo da semente", e a ordem cai no nome (empate por nome, RF-CAL.13). Quando o custo entrar pela ingestão, a ordem passa a ser pelo lucro. Bloqueados tem 58 itens no rank F, 38 no E, 20 no D, 1 no C e 0 no B.
 
-O nome do item em cada cartão das quatro listas de plantio é um link visível para a ficha do item (nova origem: Calendário); o cartão inteiro não é clicável. Ao voltar da ficha, o Calendário preserva a data e a posição de rolagem.
+O nome do item em cada cartão das quatro listas de plantio é um link visível para a ficha do item (nova origem: Calendário), pela navegação interna existente, sem criar URL, rota ou deep link. O cartão inteiro não é clicável. Ao voltar da ficha, o Calendário preserva a data e a posição de rolagem.
 
 Esboço em texto:
 
@@ -194,7 +194,7 @@ Bloco "Colheita" na ficha, só para item com fato de plantio:
 - RF-CAL.9: a página não diz qual cultura plantar nem calcula lucro por dia. A ordem de "Ainda pode plantar" é a do RF-CAL.13.
 - RF-CAL.10: a página lê a data e os desbloqueios do estado pessoal. A UI não calcula; o Service calcula e o Runtime repassa.
 - RF-CAL.13 (decidido, P-CAL.4): "Ainda pode plantar" ordena por lucro mínimo, do maior para o menor. Lucro "não informado" fica no fim. Empate, inclusive entre todos os não informados, por nome.
-- RF-CAL.19: nas listas "Ainda pode plantar", "Não amadurece a tempo nesta estação", "Fora desta estação" e "Bloqueados", o nome de cada item é um link visível para a ficha interna do item; o cartão inteiro não é clicável. Abrir a ficha registra Calendário como origem. Ao voltar, a mesma data e posição de rolagem do Calendário são preservadas.
+- RF-CAL.19: nas listas "Ainda pode plantar", "Não amadurece a tempo nesta estação", "Fora desta estação" e "Bloqueados", o nome de cada item é um link visível para a ficha do item. O link usa a navegação interna existente, sem criar URL, rota ou deep link; o cartão inteiro não é clicável. Abrir a ficha registra Calendário como origem. Ao voltar, a mesma data e posição de rolagem do Calendário são preservadas.
 
 (c)
 
@@ -221,7 +221,7 @@ Bloco "Colheita" na ficha, só para item com fato de plantio:
 - CA-CAL.11: Durian mostra "Produz a cada 4 dias" e nenhuma contagem de rebrota.
 - CA-CAL.12: estufa e oceano mostram "por 1 colheita", rotulado, até P-CAL.2 e P-CAL.3 serem respondidas. Nenhum cartão mostra lucro 0 quando falta dado.
 - CA-CAL.18 (decidido, P-CAL.4): "Ainda pode plantar" ordena por lucro mínimo, do maior para o menor; "não informado" no fim; empate por nome. Com o catálogo atual, sem custo da semente, a ordem é só por nome.
-- CA-CAL.25: em cada uma das quatro listas de plantio, ativar o nome do item abre a ficha interna correspondente, sem tornar o cartão inteiro clicável; ao voltar, reaparecem a mesma data e posição de rolagem do Calendário.
+- CA-CAL.25: em cada uma das quatro listas de plantio, o nome é visualmente reconhecível como link; ativá-lo abre a ficha do item pela navegação interna existente, sem URL, rota ou deep link nova e sem tornar o cartão inteiro clicável; ao voltar, reaparecem a mesma data e posição de rolagem do Calendário.
 
 (c)
 
