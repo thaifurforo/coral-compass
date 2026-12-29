@@ -1,12 +1,12 @@
 # Calendário e colheita
 
 **Classificação:** fix (entrega A); enhancement (entregas B e C)
-**Estado:** entrega A entregue pela T-50 (issue 147). A ficha (C) segue em revisão. A página nova (B) depende de rendimento e custo vindos do scrape.
-**IDs:** RF-CAL.1 a RF-CAL.12; CA-CAL.1 a CA-CAL.17. Absorve PM-04 e substitui CA-74 quando B for entregue. CA-64 também muda com B. RF-11 e CA-62 a CA-75 seguem valendo no restante.
+**Estado:** entrega A entregue pela T-50 (issue 147). B e C seguem em proposta, com decisões de 28/12/2026 (P-CAL.1, P-CAL.4 e P-SCR2). A ficha (C) está pronta para revisão. A página nova (B) depende de custo da semente vindo do scrape. A seção de aniversários (feature) depende do scrape de aniversário.
+**IDs:** RF-CAL.1 a RF-CAL.18; CA-CAL.1 a CA-CAL.24. Absorve PM-04 e substitui CA-74 quando B for entregue. CA-64 também muda com B. RF-11 e CA-62 a CA-75 seguem valendo no restante. P-CAL.2, P-CAL.3 e P-CAL.5 abertas.
 
 ## Objetivo e limite
 
-Três entregas separáveis, cada uma em pull request próprio:
+Três entregas separáveis, cada uma em pull request próprio. Acima delas, a seção "Aniversários do dia" é feature nova (ver seção própria).
 
 - **A (fix):** corrigir o dia de colheita acima de 28.
 - **B (enhancement):** página nova do calendário, com item, dia da primeira colheita, rebrotas restantes e lucro mínimo. Absorve PM-04.
@@ -55,9 +55,13 @@ Decisões da usuária em 28/12/2026:
 - Página: "Desbloqueado" acima. "Bloqueado" em caixa separada abaixo, dizendo o Town Rank que desbloqueia.
 - Página focada em: item; dia da primeira colheita se plantar hoje; quantas vezes ainda rebrota se plantar hoje (nesta estação e nas próximas, se a planta não murchar); lucro mínimo.
 - Árvore frutífera nunca morre: mostrar só a cada quantos dias produz.
-- Lucro mínimo = valor de venda do básico × quantidade que deve render, com rebrotas, menos custo da semente. Árvore: lucro estimado em 1 ano inteiro.
+- Lucro mínimo = valor de venda do básico × quantidade que deve render, com rebrotas, menos custo da semente. Árvore: ver P-CAL.1 abaixo.
+- Lucro da árvore (P-CAL.1): uma estação de fruta inteira, com a árvore madura (7 colheitas). Não depende do dia do plantio.
+- Rendimento sem fonte (P-SCR2): conta como 1 unidade no lucro mínimo, com indicação na tela de que é o mínimo suposto. O catálogo guarda o rendimento como ausente, e quem aplica o 1 é o Service. Pendência: validar com a usuária os rendimentos reais e depois atualizar os dados. Custo da semente ausente continua sem lucro calculado.
+- "Ainda pode plantar" ordena por lucro mínimo, do maior para o menor; "não informado" no fim; empate por nome (P-CAL.4). Isso substitui a proibição da CA-74 quando B for entregue.
 - PM-04 (ranking e lucro) faz parte desta melhoria. Substitui CA-74.
 - Ficha: estações de plantio e de produção, tempo até a primeira colheita, tempo até as próximas (se houver) e tipo.
+- Aniversário do NPC (estação e dia) entra na ficha do NPC (P-PN5, `npc-e-presentes.md`). A seção "Aniversários do dia" é feature nova, em proposta (ver seção própria).
 
 Interpretação a confirmar: a página deixa de mostrar tipo, estações e preço por qualidade. Esses fatos vão para a ficha (C). Isso muda CA-64.
 
@@ -103,29 +107,30 @@ Seja `H1` a primeira colheita dentro da janela, `I` o intervalo e `L` o fim da j
 
 - Preço básico: `itemPrices`, qualidade basic. Sem Crop Price.
 - Colheitas: 1 + rebrotas, pela regra acima.
-- Rendimento e custo da semente: não estão no catálogo. Sem valor, o lucro mostra "não informado" com o motivo ("falta rendimento" ou "falta custo da semente"). Nunca 0.
+- Rendimento: não está no catálogo. Sem fonte, conta 1 com indicação "mínimo suposto: rendimento não informado na fonte" (P-SCR2).
+- Custo da semente: não está no catálogo. Sem valor, o lucro mostra "não informado: falta custo da semente". Nunca 0.
 - Horizonte (proposta):
   - terra de uma estação e planta frutífera: a janela;
-  - árvore: uma estação de fruta inteira, 28 ÷ 4 = 7 colheitas, com a árvore madura (P-CAL.1);
+  - árvore: uma estação de fruta inteira, 28 ÷ 4 = 7 colheitas, com a árvore madura (P-CAL.1, decidido);
   - estufa e oceano: "por 1 colheita", rotulado, até P-CAL.2 e P-CAL.3.
 - O lucro é total, não por dia. Não é recomendação.
 
-Exemplos. Preço, dias e colheitas vêm do catálogo e das regras. Rendimento e custo são **inventados**:
+Exemplos. Preço, dias e colheitas vêm do catálogo e das regras. Rendimento 1 é a regra sem fonte (P-SCR2); custo é exemplo, não dado da fonte:
 
-- Tomate (preço básico 34), verão dia 5, 4 colheitas. Rendimento 1 e custo 10, inventados: 34 × 1 × 4 − 10 = **126**.
-- Avocado (preço básico 59), inverno dia 20, 7 colheitas. Rendimento 1 e custo 20, inventados: 59 × 1 × 7 − 20 = **393**.
-- Durian (preço básico 155), árvore, 7 colheitas pela proposta. Rendimento 1 e custo 50, inventados: 155 × 1 × 7 − 50 = **1.035**. Pela alternativa de 112 dias a partir do plantio, plantio no dia 10 daria 3 colheitas: 155 × 3 − 50 = **415**.
+- Tomate (preço básico 34), verão dia 5, 4 colheitas. Rendimento 1 e custo 10: 34 × 1 × 4 − 10 = **126**.
+- Avocado (preço básico 59), inverno dia 20, 7 colheitas. Rendimento 1 e custo 20: 59 × 1 × 7 − 20 = **393**.
+- Durian (preço básico 155), árvore, 7 colheitas pela regra decidida. Rendimento 1 e custo 50: 155 × 1 × 7 − 50 = **1.035**.
 
 Destino das inviáveis (proposta):
 
 Hoje, "Não amadurece a tempo" junta dois motivos. Na primavera dia 20, sem árvores e oceânicos, há 67 plantas: 14 viáveis, 8 não amadurecem e 45 estão fora da estação. Proposta:
 
-- **Ainda pode plantar:** desbloqueadas e viáveis. Ordem em P-CAL.4.
+- **Ainda pode plantar:** desbloqueadas e viáveis. Ordem em RF-CAL.13 (P-CAL.4, decidido).
 - **Não amadurece a tempo nesta estação:** recolhido por padrão.
 - **Fora desta estação:** recolhido por padrão.
 - **Bloqueados:** todo rank acima do jogador, no fim da página, recolhido. Mostra "Desbloqueia no Town Rank X". Rank tem precedência: semente bloqueada aparece só aqui, mesmo fora de estação.
 
-Com Town Rank F, na primavera dia 20: das 14 plantas viáveis, 9 vão para Bloqueados e 5 ficam em Ainda pode plantar (Carrot, Daisy, Peony, Potato e Turnip). Bloqueados tem 58 itens no rank F, 38 no E, 20 no D, 1 no C e 0 no B.
+Com Town Rank F, na primavera dia 20: das 14 plantas viáveis, 9 vão para Bloqueados e 5 ficam em Ainda pode plantar (Carrot, Daisy, Peony, Potato e Turnip). Como o catálogo atual não tem custo de semente, todas as cinco mostram lucro "não informado: falta custo da semente", e a ordem cai no nome (empate por nome, RF-CAL.13). Quando o custo entrar pelo scrape, a ordem passa a ser pelo lucro. Bloqueados tem 58 itens no rank F, 38 no E, 20 no D, 1 no C e 0 no B.
 
 Toque no cartão abre a ficha do item (nova origem: Calendário).
 
@@ -139,8 +144,8 @@ Dia 20 · Primavera · Ano 1 · Town Rank F                        [Editar data]
 
 Ainda pode plantar (5)
 ┌──────────────────────┐ ┌──────────────────────┐ ┌──────────────────────┐
-│ [ícone] Turnip       │ │ [ícone] Daisy        │ │ [ícone] Potato       │
-│ Colhe: primavera 24  │ │ Colhe: primavera 24  │ │ Colhe: primavera 25  │
+│ [ícone] Carrot       │ │ [ícone] Daisy        │ │ [ícone] Peony        │
+│ Colhe: primavera 27  │ │ Colhe: primavera 24  │ │ Colhe: primavera 24  │
 │ Não rebrota          │ │ Não rebrota          │ │ Não rebrota          │
 │ Lucro: não informado │ │ Lucro: não informado │ │ Lucro: não informado │
 └──────────────────────┘ └──────────────────────┘ └──────────────────────┘
@@ -154,7 +159,7 @@ CELULAR (até 600 px)
 Calendário
 Dia 20 · Primavera · Ano 1 · Rank F                        [Editar data]
 Ainda pode plantar (5)
-  [ícone] Turnip · Colhe: primavera 24 · Não rebrota · Lucro: não informado
+  [ícone] Carrot · Colhe: primavera 27 · Não rebrota · Lucro: não informado
   [ícone] Daisy  · Colhe: primavera 24 · Não rebrota · Lucro: não informado
 Não amadurece a tempo nesta estação (8)                                ▸
 Fora desta estação (45)                                                ▸
@@ -185,9 +190,10 @@ Bloco "Colheita" na ficha, só para item com fato de plantio:
 - RF-CAL.5: a página mostra, nesta ordem: Ainda pode plantar, Não amadurece a tempo nesta estação, Fora desta estação e Bloqueados.
 - RF-CAL.6: cada cartão mostra item, primeira colheita, rebrotas restantes e lucro mínimo. Árvore mostra só o intervalo de produção.
 - RF-CAL.7: semente com rank acima do jogador aparece só em Bloqueados, com o rank que desbloqueia.
-- RF-CAL.8: o lucro segue a fórmula. Falta de dado mostra "não informado" com o motivo. Nunca 0.
-- RF-CAL.9: a página não diz qual cultura plantar nem calcula lucro por dia. A ordem é P-CAL.4.
+- RF-CAL.8 (decidido, P-SCR2 e P-CAL.1): o lucro segue a fórmula. Sem rendimento na fonte, conta 1 com indicação "mínimo suposto: rendimento não informado na fonte". Sem custo da semente, mostra "não informado: falta custo da semente". Nunca 0 e nunca lucro sem custo.
+- RF-CAL.9: a página não diz qual cultura plantar nem calcula lucro por dia. A ordem de "Ainda pode plantar" é a do RF-CAL.13.
 - RF-CAL.10: a página lê a data e os desbloqueios do estado pessoal. A UI não calcula; o Service calcula e o Runtime repassa.
+- RF-CAL.13 (decidido, P-CAL.4): "Ainda pode plantar" ordena por lucro mínimo, do maior para o menor. Lucro "não informado" fica no fim. Empate, inclusive entre todos os não informados, por nome.
 
 (c)
 
@@ -207,12 +213,13 @@ Bloco "Colheita" na ficha, só para item com fato de plantio:
 
 (b)
 
-- CA-CAL.7: rank F, primavera dia 20: Ainda pode plantar mostra Carrot, Daisy, Peony, Potato e Turnip. Soybean aparece em Bloqueados com "Desbloqueia no Town Rank E".
+- CA-CAL.7: rank F, primavera dia 20: Ainda pode plantar mostra Carrot, Daisy, Peony, Potato e Turnip, nessa ordem de nome enquanto o custo da semente não estiver no catálogo. Soybean aparece em Bloqueados com "Desbloqueia no Town Rank E".
 - CA-CAL.8: Tomate, verão dia 5, mostra "Colhe: verão, dia 15", "Rebrota: 3 vezes nesta estação" e lucro não informado.
 - CA-CAL.9: Avocado, inverno dia 20, mostra "Colhe: primavera, dia 2" e "Rebrota: 6 vezes até o fim da primavera".
-- CA-CAL.10: fixture com rendimento 1 e custo 10 faz Tomate (básico 34) mostrar lucro 126. Sem custo, mostra "não informado: falta custo da semente".
+- CA-CAL.10 (P-SCR2 e P-CAL.1): fixture com rendimento 1 e custo 10 faz Tomate (básico 34) mostrar lucro 126. Sem rendimento na fonte, mostra o mesmo lucro com "mínimo suposto: rendimento não informado na fonte". Sem custo, mostra "não informado: falta custo da semente".
 - CA-CAL.11: Durian mostra "Produz a cada 4 dias" e nenhuma contagem de rebrota.
 - CA-CAL.12: estufa e oceano mostram "por 1 colheita", rotulado, até P-CAL.2 e P-CAL.3 serem respondidas. Nenhum cartão mostra lucro 0 quando falta dado.
+- CA-CAL.18 (decidido, P-CAL.4): "Ainda pode plantar" ordena por lucro mínimo, do maior para o menor; "não informado" no fim; empate por nome. Com o catálogo atual, sem custo da semente, a ordem é só por nome.
 
 (c)
 
@@ -221,6 +228,59 @@ Bloco "Colheita" na ficha, só para item com fato de plantio:
 - CA-CAL.15: item sem fato de plantio não mostra o bloco Colheita.
 - CA-CAL.16: os testes de `plantings.test.ts` (linhas 180 a 184) e `calendar.test.ts` (linhas 57 a 59) trocam o 30 pelo dia e estação de colheita, com o delta no pull request.
 - CA-CAL.17: quando B for entregue, PRD troca CA-74 por este módulo, e `domain.md` deixa de dizer que o calendário não calcula lucro.
+
+## Aniversários do dia (feature, proposta)
+
+**Classificação:** feature
+**Estado:** proposta. Depende do scrape de aniversário (RF-SCR.17) e do campo `birthday` em `CatalogNpc` (`npc-e-presentes.md`, RF-PN.20).
+**IDs:** RF-CAL.14 a RF-CAL.18; CA-CAL.19 a CA-CAL.24 (novos, proposta)
+
+### Objetivo e limite
+
+Na página do Calendário, mostrar os NPCs cujo aniversário cai na data atual do jogo. Não é agenda: não há lembrete, não há presente sugerido, não há missão nem coração. Usa a mesma data do estado pessoal que a página já lê (RF-CAL.10).
+
+### Situação atual
+
+- A página do Calendário não mostra aniversário de NPC.
+- `CatalogNpc` não tem campo de aniversário (`npc-e-presentes.md`, Situação atual).
+- A data do jogo vem do estado pessoal (dia, estação e ano), com "Editar data" em `CalendarScreen.tsx`.
+
+### Proposta
+
+- Seção "Aniversários do dia" na página do Calendário, abaixo da data e acima das listas de plantio.
+- A seção lista os NPCs cujo aniversário é a estação e o dia da data atual. Cada linha mostra ilustração representativa e nome. O nome abre a ficha do NPC (padrão de RF-PN.7).
+- Dia sem aniversário, data não informada e NPC sem dado na fonte têm texto próprio (RF-CAL.17 e RF-CAL.18).
+- Ilustração ausente mostra nome e aviso, sem imagem quebrada, como em RF-PN.19.
+- Camadas: o Service cruza a data com o aniversário e devolve a lista pronta. O Runtime repassa. A UI mostra. A UI não compara datas nem escolhe ilustração pelo id.
+
+### Requisitos (proposta)
+
+- RF-CAL.14: a página do Calendário tem a seção "Aniversários do dia", com os NPCs cujo aniversário é a estação e o dia da data atual.
+- RF-CAL.15: cada linha mostra a ilustração representativa e o nome. A ilustração tem texto alternativo com o nome; sem ilustração, mostra o nome e o aviso.
+- RF-CAL.16: tocar no nome abre a ficha do NPC; voltar devolve o Calendário com a mesma data.
+- RF-CAL.17: dia sem aniversário mostra "Nenhum aniversário hoje.". Sem data do jogo, mostra "Data não informada. Escolha o dia para ver os aniversários." e nenhum NPC.
+- RF-CAL.18: NPC sem aniversário na fonte não entra em nenhum dia. A ficha dele mostra "Não informado" (RF-PN.20). A UI não infere dia nem estação.
+
+### Critérios de aceite (proposta)
+
+- CA-CAL.19: com a data do jogo em estação e dia em que a fonte registra aniversário de um NPC, a seção mostra a ilustração, o nome e o link para a ficha dele.
+- CA-CAL.20: NPC sem ilustração no catálogo aparece com nome e aviso, sem imagem quebrada.
+- CA-CAL.21: tocar no nome abre a ficha do NPC; voltar devolve o Calendário com a mesma data.
+- CA-CAL.22: dia sem aniversário mostra "Nenhum aniversário hoje.".
+- CA-CAL.23: sem data do jogo, mostra o aviso de data não informada e nenhum NPC.
+- CA-CAL.24: NPC sem aniversário na fonte não aparece em nenhum dia, e a ficha dele mostra "Não informado".
+
+### Textos (rascunho)
+
+| Uso | pt-BR | English |
+|---|---|---|
+| Título da seção | Aniversários do dia | Birthdays today |
+| Dia sem aniversário | Nenhum aniversário hoje. | No birthday today. |
+| Sem data do jogo | Data não informada. Escolha o dia para ver os aniversários. | Date not set. Choose the day to see birthdays. |
+
+### Perguntas abertas
+
+Nenhuma.
 
 ## Dados necessários
 
@@ -231,16 +291,17 @@ Bloco "Colheita" na ficha, só para item com fato de plantio:
 | Rebrota e intervalo | `regrows` nunca nulo; intervalo em todas as 46 rebrotas; 19 fixos com intervalo 4 | Ficha (`regrowth`), prosa e tabelas | A, B, C |
 | Estações de plantio | Lista única | Ficha e tabelas | A, C |
 | Estações de produção | Não existe | Só se a fonte publicar; não inferir | C |
-| Rendimento por colheita | Não existe | Prosa (Banana: duas por colheita), não normalizado; `yieldPerHarvest` proposto | B |
+| Rendimento por colheita | Não existe | Prosa (Banana: duas por colheita), não normalizado; `yieldPerHarvest` proposto | B. Sem fonte, conta 1 com indicação (P-SCR2); pendência: validar os valores reais com a usuária e depois atualizar os dados |
 | Custo da semente | Não existe | `seed_price` nas 89 fichas; `seedCost` proposto | B |
 | Town Rank | 74 com rank; 15 oceânicos sem | Tabela e ficha | B |
+| Aniversário do NPC | Não existe em `CatalogNpc` (73 NPCs) | Página do NPC (RF-SCR.17); sem dado, "não informado" | Aniversários do dia e ficha do NPC |
 
 ## Camadas e estado pessoal
 
 - **Types:** `PlantingFact` ganha rendimento e custo com status. `PlantingRow` ganha colheita (estação, dia, anos), rebrotas e lucro, cada um nulo quando faltar dado. `SeasonId` vem da refatoração (RF-REF.2).
 - **Config:** 28 dias e 112 dias ficam em `service/calendar.ts`, junto de `CALENDAR_SEASONS`, que já guardava a ordem das estações. O horizonte da árvore vem de `growthDays` da fonte, sem constante. Não foi criado módulo em `config/`.
 - **Repository:** `catalog-load.ts` lê rendimento e custo com status. Nulo não vira zero.
-- **Service:** regra de dia, janela, rebrota e lucro. A ficha de colheita vem por `getItem`.
+- **Service:** regra de dia, janela, rebrota e lucro. A ficha de colheita vem por `getItem`. A lista de aniversários do dia cruza a data com o aniversário do NPC.
 - **Runtime:** `listPlantings` e `getItem` só repassam.
 - **UI:** `CalendarScreen` nova e bloco Colheita em `item-sheet`.
 - **Estado pessoal:** nenhum campo novo. Lê dia, estação, ano, rank, estufa e fazenda submarina já gravados. Não lê save.
@@ -248,16 +309,22 @@ Bloco "Colheita" na ficha, só para item com fato de plantio:
 ## Dependências
 
 - A não depende de nada e deve sair antes de B e C.
-- B depende de A, de rendimento e custo (scrape prévio; P-SCR2 sobre rendimento) e dos tipos da refatoração (RF-REF.2 e RF-REF.10). Sem rendimento, o lucro sai "não informado" e a página segue.
+- B depende de A, de custo da semente (scrape prévio) e dos tipos da refatoração (RF-REF.2 e RF-REF.10). Rendimento não bloqueia: sem fonte, conta 1 com indicação (P-SCR2). Sem custo, o lucro sai "não informado" e a página segue.
 - C depende de A só para o texto do dia. Tempo e tipo já existem.
 - A UI de B pode usar Tailwind e shadcn/ui quando a base estiver pronta (`../engineering/tailwind-shadcn.md`).
 - PM-05 (leitura de save): quando existir, a data pode vir do save. Não bloqueia.
 - Ao entregar B, atualizar PRD (CA-74, RF-11 e CA-64), `domain.md` e `interface.md` (Calendário e ficha).
+- Aniversários do dia depende do scrape de aniversário (RF-SCR.17) e do campo `birthday` em `CatalogNpc` (`npc-e-presentes.md`). Não depende de A, B nem C.
+- Pendência de rendimento (P-SCR2): validar com a usuária os rendimentos reais e depois atualizar os dados. Não bloqueia B.
+
+## Decisões de 28/12/2026
+
+- **P-CAL.1 (árvore, janela do lucro):** uma estação de fruta inteira, com a árvore madura (7 colheitas). Não depende do dia do plantio.
+- **P-CAL.4 (ordem de "Ainda pode plantar"):** por lucro mínimo, do maior para o menor; "não informado" no fim; empate por nome (RF-CAL.13).
+- **P-SCR2 (rendimento sem fonte):** conta 1 no lucro mínimo, com indicação na tela. O catálogo guarda o dado como ausente. Ver RF-CAL.8.
 
 ## Perguntas abertas
 
-- **P-CAL.1 — Árvore: janela do lucro.** B1: 112 dias a partir do plantio. B2: uma estação de fruta inteira, com a árvore madura. Recomendação: B2 (7 colheitas), porque não depende do dia do plantio. Pela B1, plantar no dia 1 da primavera daria zero colheitas.
 - **P-CAL.2 — Estufa e estação.** Com estufa, plantar fora da estação dela é viável? Hoje sim (linhas 207 a 212). Recomendação: confirmar na página Greenhouse durante a captura; até lá, manter o veredito atual, marcado como a confirmar.
 - **P-CAL.3 — Estufa e oceano: horizonte.** Recomendação: lucro "por 1 colheita", rotulado, até a fonte confirmar a regra.
-- **P-CAL.4 — Ordem de Ainda pode plantar.** A decisão cita ranking no PM-04; `interface.md` e a CA-74 dizem que a lista não ordena por lucro. Recomendação: lucro mínimo do maior para o menor, "não informado" no fim, empate por nome.
 - **P-CAL.5 — Estações de produção sem dado separado.** Recomendação: "não informado na fonte" até a captura separar, sem copiar o plantio.

@@ -1,7 +1,7 @@
 # Inventário e busca
 
 **Estado:** (a) entregue pela T-51 (issue 148). (b), (c) e (d) seguem em proposta: nada delas está aprovado para código.
-**IDs:** RF-INV.1 a RF-INV.21, CA-INV.1 a CA-INV.19, P-INV-1 a P-INV-9. PM-07 mantém o ID.
+**IDs:** RF-INV.1 a RF-INV.23, CA-INV.1 a CA-INV.23, P-INV-1 a P-INV-9. P-INV-1, P-INV-2 e P-INV-3 foram respondidas em 28/12/2026 (ver as seções (b) e (c)); P-INV-4 a P-INV-9 seguem abertas. PM-07 mantém o ID.
 
 Quatro entregas separáveis, nesta ordem: (a) busca sem acento; (b) preferência na lista e filtro por preferência; (c) filtros de pendentes do museu e do templo; (d) PM-07, inventário por qualidade. Cada uma pode sair em pull request próprio.
 
@@ -73,7 +73,7 @@ Nenhuma.
 
 ## (b) Preferência na lista e filtro por preferência
 
-**Classificação:** enhancement · **Estado:** proposta · **IDs:** RF-INV.5 a RF-INV.9, CA-INV.5 a CA-INV.9
+**Classificação:** enhancement · **Estado:** proposta, com P-INV-1 e P-INV-2 decididas em 28/12/2026 · **IDs:** RF-INV.5 a RF-INV.9, CA-INV.5 a CA-INV.9
 
 ### Objetivo e limite
 
@@ -88,8 +88,8 @@ Trocar vender, manter ou sem preferência direto na lista do Inventário, e filt
 
 ### Decidido
 
-- Na lista do Inventário, controle de vender, manter ou sem preferência por item. A forma ficou em aberto.
-- Filtro com Vender, Manter, Sem preferência e Todos, com seleção múltipla. Todos é único.
+- Na lista do Inventário, controle de vender, manter ou sem preferência por item. Decidido em 28/12/2026: o controle fica só no Inventário (P-INV-2). A forma (A, B ou C, abaixo) segue em proposta, com recomendação A.
+- Filtro com Vender, Manter, Sem preferência e Todos, com seleção múltipla. Todos é único. Decidido em 28/12/2026: o filtro também vale na Busca (P-INV-1).
 - Os botões da ficha precisam diferenciar o marcado (`interface-visual.md`, seção 5).
 
 ### Proposta
@@ -127,20 +127,20 @@ Abóbora   [Preferência ▾ Vender]   [−] 12 [+]
 - Modelo: `preferenceFilter: Array<'sell' | 'keep' | 'none'>` em `ItemListControls`; lista vazia equivale a Todos.
 - Não persiste e não entra na exportação, como os filtros atuais.
 
-Vale também na Busca? O bloco é compartilhado e o filtro só lê `preferences`. Ver P-INV-1.
+Vale também na Busca: decidido (P-INV-1). O bloco é compartilhado e o filtro só lê `preferences`.
 
 ### Requisitos
 
-- RF-INV.5: cada linha do Inventário mostra o grupo Vender, Manter e Sem preferência, com exatamente um marcado.
+- RF-INV.5: cada linha do Inventário mostra o grupo Vender, Manter e Sem preferência, com exatamente um marcado. Só o Inventário tem esse controle por linha (decidido, P-INV-2); a Busca mostra só o texto da preferência.
 - RF-INV.6: trocar o valor usa `applyPreference`; sem preferência grava ausência; a troca vale na hora e persiste.
 - RF-INV.7: o marcado se diferencia por preenchimento, peso e check. Rótulos atuais, sem texto novo.
-- RF-INV.8: filtro de preferência com seleção múltipla; Todos exclusivo.
+- RF-INV.8: filtro de preferência com seleção múltipla; Todos exclusivo. O filtro vale no Inventário e na Busca (decidido, P-INV-1).
 - RF-INV.9: o filtro é de sessão e não grava no estado pessoal nem no arquivo.
 
 ### Critérios de aceite
 
 - CA-INV.5: Abóbora com Vender gravada: Vender marcado com check, os outros dois não. Clicar Manter move o marcado na hora. Recarregar mantém Manter.
-- CA-INV.6: com Vender no filtro, a lista mostra só itens com Vender. Somar Sem preferência mostra os dois grupos. Desmarcar os dois volta a Todos e à lista completa.
+- CA-INV.6: com Vender no filtro, a lista mostra só itens com Vender. Somar Sem preferência mostra os dois grupos. Desmarcar os dois volta a Todos e à lista completa. O mesmo filtro funciona na Busca (P-INV-1), sem o controle por linha.
 - CA-INV.7: com Todos marcado, clicar Manter tira Todos. Clicar Todos com outros marcados deixa só Todos.
 - CA-INV.8: Vender com um tipo publicado mostra só itens que atendem aos dois.
 - CA-INV.9: no celular de 360px, o grupo ocupa a linha, cada botão tem pelo menos 40px de altura e o check continua visível.
@@ -157,20 +157,24 @@ Types: `ItemListControls.preferenceFilter`. Service: `matchesPreferenceFilter`, 
 
 A base Tailwind/shadcn é opcional: sem ela, o grupo sai com CSS próprio, como em `interface-visual.md`.
 
+### Decisões de 28/12/2026
+
+- **P-INV-1 (filtro de preferência na Busca):** sim. O filtro vale na Busca e no Inventário.
+- **P-INV-2 (controle por linha na Busca):** não. O controle por linha fica só no Inventário. A Busca segue com texto e ficha.
+
 ### Perguntas abertas
 
-- **P-INV-1.** O filtro de preferência entra na Busca? Recomendação: sim. O bloco é o mesmo e a Busca já mostra a preferência (CA-33). "Sem preferência" lista quase todo o catálogo, e isso é esperado.
-- **P-INV-2.** O controle por linha entra na Busca? Recomendação: não. A Busca lista 1.097 linhas; botões em cada uma pesam no celular. A Busca segue com texto e ficha.
+Nenhuma nesta seção.
 
 ---
 
 ## (c) Filtros de pendentes do museu e do templo
 
-**Classificação:** feature · **Estado:** proposta · **IDs:** RF-INV.10 a RF-INV.14, CA-INV.10 a CA-INV.14
+**Classificação:** feature · **Estado:** proposta, com P-INV-3 decidida em 28/12/2026 · **IDs:** RF-INV.10 a RF-INV.14 e RF-INV.22 a RF-INV.23; CA-INV.10 a CA-INV.14 e CA-INV.20 a CA-INV.23
 
 ### Objetivo e limite
 
-Mostrar o que falta no museu e no templo em todo o catálogo, não só no estoque. Não muda marcação, catálogo nem exportação.
+Mostrar o que falta no museu e no templo. Na Busca, a lista cobre todo o catálogo. No Inventário, cobre só o estoque, para lembrar o que a jogadora já tem e ainda não doou ou ofertou. Não muda marcação, catálogo nem exportação.
 
 ### Situação atual
 
@@ -185,11 +189,18 @@ Mostrar o que falta no museu e no templo em todo o catálogo, não só no estoqu
 
 Visualização que filtre itens doáveis ao museu ainda não doados, e itens ofertáveis no templo ainda não ofertados.
 
+Decidido em 28/12/2026 (P-INV-3, mudou): os dois filtros ficam na Busca e no Inventário.
+
+- Busca: mostra o catálogo inteiro, com ou sem estoque.
+- Inventário: mostra só os itens com quantidade maior que zero. Serve para lembrar o que já está em estoque e ainda não foi doado ou ofertado.
+- A tela deixa claro o alcance (RF-INV.22).
+
 ### Proposta
 
 - **Museu pendente:** item com `museumDonatable` e sem marca de doação. Hoje: 340.
 - **Templo pendente:** item que aparece em pelo menos uma oferta com marca não concluída. A marca é por oferta. Item em várias ofertas segue pendente enquanto uma delas estiver aberta e só fica concluído quando todas estiverem marcadas. Hoje: 124.
-- **Onde fica:** na Busca, com campo vazio, que já lista o catálogo inteiro. Dois filtros separados, "Museu: pendentes" e "Templo: pendentes", combinados entre si e com os demais filtros.
+- **Onde fica:** na Busca, com campo vazio, que já lista o catálogo inteiro. No Inventário, os mesmos dois filtros, com alcance só do estoque (quantidade maior que zero). Dois filtros separados, "Museu: pendentes" e "Templo: pendentes", combinados entre si e com os demais filtros.
+- **Quantidade (proposta):** o item aparece com qualquer quantidade maior que zero. A quantidade exigida pela oferta aparece como texto na linha, por exemplo "Oferta pede 8 de Ósmio". A UI não compara essa quantidade com o estoque.
 - **Contagens:** o Service calcula e devolve. A UI só mostra.
 - **Exemplos:**
   - Âmbar (Amber) é doável e não está em oferta: entra no museu pendente e fica fora do templo.
@@ -201,17 +212,23 @@ Visualização que filtre itens doáveis ao museu ainda não doados, e itens ofe
 
 - RF-INV.10: "Museu: pendentes" lista só itens doáveis sem marca de doação.
 - RF-INV.11: "Templo: pendentes" lista itens com pelo menos uma oferta não concluída.
-- RF-INV.12: os dois filtros cobrem o catálogo inteiro, com ou sem estoque.
+- RF-INV.12: na Busca, os dois filtros cobrem o catálogo inteiro, com ou sem estoque. No Inventário, cobrem só itens com quantidade maior que zero (decidido, P-INV-3).
 - RF-INV.13: os filtros combinam entre si e com nome, tipo, grupo, preferência e ordenação. Não persistem.
 - RF-INV.14: a regra de pendente é do Service. A UI não decide doação nem oferta.
+- RF-INV.22 (decidido, P-INV-3): cada tela de pendentes mostra o alcance em texto: "Mostrando todo o catálogo." na Busca e "Mostrando só itens do seu estoque." no Inventário.
+- RF-INV.23 (proposta, P-INV-3): no filtro de templo, cada linha mostra a quantidade exigida por cada oferta aberta como texto. A UI não compara com o estoque.
 
 ### Critérios de aceite
 
-- CA-INV.10: sem marcas, "Museu: pendentes" com campo vazio lista 340 itens. Marcar Âmbar como doado tira Âmbar desse filtro; sem filtro, Âmbar segue na lista com a marca de doado.
+- CA-INV.10: sem marcas, "Museu: pendentes" com campo vazio, na Busca, lista 340 itens. Marcar Âmbar como doado tira Âmbar desse filtro; sem filtro, Âmbar segue na lista com a marca de doado.
 - CA-INV.11: Manga só sai de "Templo: pendentes" depois de marcar as duas ofertas. Marcar uma só mantém Manga pendente.
 - CA-INV.12: Carpa koi aparece nos dois filtros. Marcar a doação tira só do museu.
-- CA-INV.13: Âmbar com quantidade zero aparece no filtro de museu.
+- CA-INV.13: na Busca, Âmbar com quantidade zero aparece no filtro de museu. No Inventário, o mesmo item com quantidade zero não aparece (CA-INV.21).
 - CA-INV.14: "Museu: pendentes" com Vender lista só doáveis com preferência vender e sem marca.
+- CA-INV.20 (proposta, P-INV-3): no Inventário, "Templo: pendentes" lista Manga se a quantidade for maior que zero. A linha mostra "Oferta pede 8 de Ósmio" como texto e não compara com o estoque.
+- CA-INV.21 (proposta, P-INV-3): no Inventário, "Museu: pendentes" não lista Âmbar com quantidade zero; com quantidade 4, lista.
+- CA-INV.22 (proposta, P-INV-3): na Busca, o mesmo filtro lista Âmbar com quantidade zero e mostra "Mostrando todo o catálogo."; no Inventário, mostra "Mostrando só itens do seu estoque.".
+- CA-INV.23 (proposta, P-INV-3): no Inventário, Manga com quantidade maior que zero e as duas ofertas concluídas não aparece em "Templo: pendentes".
 
 ### Dados necessários
 
@@ -219,15 +236,30 @@ Nenhum dado novo. `museumDonatable`, `templeOfferings` e `offeringRequirements` 
 
 ### Camadas e estado pessoal
 
-Service: regra de pendente e contagem, em `src/service/personal-marks.ts` ou módulo próprio. Runtime: flags de sessão em `ItemListControls`. UI: dois checkboxes no bloco de filtros. Estado pessoal e exportação não mudam.
+Service: regra de pendente e contagem, em `src/service/personal-marks.ts` ou módulo próprio. Runtime: flags de sessão em `ItemListControls`. UI: dois checkboxes no bloco de filtros, na Busca e no Inventário, com o texto de alcance. Estado pessoal e exportação não mudam.
 
 ### Dependências
 
 Marcas de museu e de templo já existem (PRD, RF-04 e RF-05). Não depende de PM-05 nem de PM-07.
 
+### Decisões de 28/12/2026
+
+- **P-INV-3 (onde ficam os filtros de pendentes):** na Busca e no Inventário. Na Busca, o catálogo inteiro; no Inventário, só o estoque. A tela deixa claro o alcance (RF-INV.12 e RF-INV.22). Esta resposta muda a recomendação anterior, que dizia só Busca.
+
+### Textos (rascunho)
+
+| Uso | pt-BR | English |
+|---|---|---|
+| Alcance na Busca | Mostrando todo o catálogo. | Showing the whole catalog. |
+| Alcance no Inventário | Mostrando só itens do seu estoque. | Showing only items in your stock. |
+| Exigência da oferta | Oferta pede {quantidade} de {qualidade}. | Offer needs {quantity} {quality}. |
+
+### Pendência futura (feature, sem requisito detalhado)
+
+Um alerta de que há item no estoque que pode ser doado ao museu ou ofertado no templo e ainda não foi marcado. Fica registrado como pendência. Não tem RF nem CA até ser aprovado.
+
 ### Perguntas abertas
 
-- **P-INV-3.** Os filtros ficam só na Busca? Recomendação: sim. No Inventário, mostrariam só o estoque e pareceriam completos.
 - **P-INV-4.** As três ofertas sem item. Recomendação: a ingestão confere na wiki se faltam itens. Até lá, essas ofertas ficam fora dos filtros e das contagens, e a tela não mostra zero pendente para elas.
 
 ---

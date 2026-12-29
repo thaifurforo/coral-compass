@@ -339,7 +339,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Limpar estado pessoal não apaga o catálogo.
 - A consulta devolve o ícone ingerido do termo. A UI não escolhe ícone pelo id e não busca a wiki.
 - Ícone com status `missing` não esconde o nome. A tela mostra o nome e o aviso de ícone ausente.
-- O ícone publicado segue a ordem jogo local, wiki oficial e anexo manual quando ainda pendente. As fontes usam `game-icon`, `wiki` e `manual-icon`. A Fandom só confere divergências. Nunca usar ilustração representativa.
+- O ícone publicado segue a ordem jogo local, wiki oficial e anexo manual quando ainda pendente. As fontes usam `game-icon`, `wiki` e `manual-icon`. A Fandom só confere divergências. Nunca usar ilustração representativa como ícone de item. A ilustração representativa do NPC é outro asset, com fonte própria (ver `features/npc-e-presentes.md`).
 - Presente de NPC vem da wiki preferida na ingestão. Entram todos os NPCs que a wiki lista com presentes. A consulta não lê a wiki durante o uso.
 - Graus publicados são só `love`, `like`, `dislike` e `hate`. Neutro ou ausente na fonte fica oculto na ficha e na aba Presentes.
 - Com escopo `wiki`, a ficha e a aba mostram todo fato publicado no catálogo. Com escopo `save-known`, só aparece fato cuja chave `npcId:itemId:grade` estiver em `known_gift_fact`.
@@ -353,7 +353,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Fatos de preço, receita, museu, templo e plantio: wiki oficial registrada na ingestão, com divergência anotada.
 - Tipo de item (campo Type da ficha): wiki oficial registrada na ingestão, com conferência na Fandom quando aplicável.
 - Grupo de ingrediente para filtro: catálogo já publicado com receitas e membros de grupo; o filtro só consulta esse vínculo.
-- Ícone de item, receita, grupo de ingrediente e utensílio: procurar primeiro no jogo local e depois na wiki oficial. Se continuar pendente, anexar imagem manualmente, com fonte `manual-icon`. Usar tipos `game-icon`, `wiki` e `manual-icon` conforme a origem. Nunca usar ilustração representativa. A Fandom só confere divergências.
+- Ícone de item, receita, grupo de ingrediente e utensílio: procurar primeiro no jogo local e depois na wiki oficial. Se continuar pendente, anexar imagem manualmente, com fonte `manual-icon`. Usar tipos `game-icon`, `wiki` e `manual-icon` conforme a origem. Nunca usar ilustração representativa como ícone. A Fandom só confere divergências.
 - Nome em pt-BR e ícone do jogo: a instalação local tem prioridade. Só demonstração do jogo comprova texto localizado. Se indisponível, usar lote manual com sugestões e campo livre ou pedir imagem, nunca ilustração representativa. A wiki oficial rege os demais fatos e a Fandom serve só para conferir divergências.
 - Nome em pt-BR aprovado editorialmente ou preservado exige fonte e referência conforme o contrato de `GameTerm`. Guia ou tradução literal não confirmam texto do jogo.
 - Presente de NPC e nome de NPC: wiki preferida `coralisland.wiki`, com divergência anotada e Fandom só para conferência. Nome de NPC e de grau em pt-BR segue o texto do jogo quando confirmado.
