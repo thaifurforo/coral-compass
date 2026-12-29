@@ -8,14 +8,14 @@
 
 Definir a captura prévia de dados e assets da wiki oficial em `.ingest/` antes da ingestão, sem alterar o catálogo publicado, rodar no aplicativo ou consultar a wiki em uso. Cobre presentes nos quatro graus (inclusive fora do catálogo e universais), namorável, aniversário e ilustração de NPC, membros dos grupos "Qualquer…" e grupos aceitos pela Gosma de Replicação, semente (vínculo, custo, loja, rank), rendimento, crescimento, rebrota, estações, preços por qualidade, museu, templo (quantidade e qualidade), assets e a explicação de por que itens ou categorias ficaram de fora.
 
-Fora: publicar dados, traduzir nomes, escolher ícone na UI, ler save/exportação pessoal, baixar a wiki inteira sem relação com as features e contornar o Cloudflare. A wiki oficial rege os fatos; a Fandom confere divergência e, só para o Gort, fornece os presentes por decisão da usuária (ver "Conferência na Fandom"); pt-BR só com texto do jogo; `.ingest/` fica fora do Git.
+Fora: publicar dados, traduzir nomes, escolher ícone na UI, ler save/exportação pessoal, baixar a wiki inteira sem relação com as features e contornar o Cloudflare. A wiki oficial rege os fatos; a Fandom confere divergência, exceto nos presentes de NPC, que seguem a regra por par em `../features/npc-e-presentes.md` (Decidido); pt-BR só com texto do jogo; `.ingest/` fica fora do Git.
 
 ## Situação atual
 
 Conferido no código e em `catalog/catalog.json` (`mvp-0.8.0`) em 28/12/2026:
 
 - Catálogo: 1.097 itens, 14 tipos, 570 vínculos item-tipo, 73 NPCs e 1.645 preferências (601 ama, 191 gosta, 340 não gosta, 513 odeia), 394 itens distintos, sem par duplicado nem grau neutro. Termos de 73 NPCs e 4 graus com `ptBrStatus: 'unconfirmed'` e `namePtBr` nulo; `CatalogNpc` é `{ id, termId }`. `GIFT_KNOWLEDGE_FROM_SAVE_ENABLED = false`; leitura de save é de outra frente de trabalho. `catalog/README.md` exclui roupa, móvel, recado e cosmético, salvo receita publicada; tradução e ícones são das issues 132 e 135–138 (outra frente).
-- Captura local (`item-wiki-ficha.json`): 1.097 páginas, 577 capturadas e 520 ausentes; das capturadas, 550 têm algum grau de presente, 5 têm o bloco `Gifting` vazio e 22 não têm o bloco; 570 tipos, 569 preços de venda, 545 `How to obtain`. O final guarda wikitext e `ficha` (tipos, infobox, preços, `unlockRequirements`, `growthTime`, `season`, `howToObtain`, `gifting`). A captura antiga guardava o HTML renderizado só no parcial `officialHtml`, e apagá-lo perdia prosa e lojas. A captura de texto de 28/12/2026 não guarda HTML (RF-SCR.3, ver Desvios). Os 89 itens de plantio têm `seed`, `seed_price` e `growth`; 46 têm `regrowth`. O HTML traz prosa e loja (Banana: rendimento de duas frutas, Sam's General Store no rank E), mas `extractOfficialFicha` não promove rendimento, loja, vínculo de semente nem tipo de página. A captura antiga usava `connectOverCDP` em `http://127.0.0.1:9222` e `/w/api.php` (sem `launch()`), partia de `catalog.items` e não tinha páginas de NPC, `Gifting`, namoráveis nem ilustração. Na VM em 28/12/2026, `coralisland.wiki/wiki/Villagers` deu HTTP 403 do Cloudflare e a Fandom `Villagers` deu 404; nada de namorável foi afirmado a partir dessa tentativa. Colisão: `Lily` lida como personagem e `Lily_(flower)` como item; o catálogo usa o override `Lily_(flower)` e a ingestão precisa validar o tipo de página.
+- Captura antiga (`item-wiki-ficha.json`, situação histórica): 1.097 páginas, 577 capturadas e 520 ausentes; das capturadas, 550 têm algum grau de presente, 5 têm o bloco `Gifting` vazio e 22 não têm o bloco; 570 tipos, 569 preços de venda, 545 `How to obtain`. O final guarda wikitext e `ficha` (tipos, infobox, preços, `unlockRequirements`, `growthTime`, `season`, `howToObtain`, `gifting`). A captura antiga guardava o HTML renderizado só no parcial `officialHtml`, e apagá-lo perdia prosa e lojas. A captura de texto de 28/12/2026 não guarda HTML (RF-SCR.3, ver Desvios). Os 89 itens de plantio têm `seed`, `seed_price` e `growth`; 46 têm `regrowth`. O HTML traz prosa e loja (Banana: rendimento de duas frutas, Sam's General Store no rank E), mas `extractOfficialFicha` não promove rendimento, loja, vínculo de semente nem tipo de página. A captura antiga usava `connectOverCDP` em `http://127.0.0.1:9222` e `/w/api.php` (sem `launch()`), partia de `catalog.items` e não tinha páginas de NPC, `Gifting`, namoráveis nem ilustração. Na VM em 28/12/2026, `coralisland.wiki/wiki/Villagers` deu HTTP 403 do Cloudflare e a Fandom `Villagers` deu 404; nada de namorável foi afirmado a partir dessa tentativa. Colisão: `Lily` lida como personagem e `Lily_(flower)` como item; o catálogo usa o override `Lily_(flower)` e a ingestão precisa validar o tipo de página.
 
 ### Medição dos presentes universais
 
@@ -48,9 +48,8 @@ Diferença, item por item (captura antiga para a nova):
 
 - **Escopo: 71 personagens distintos.** `Module:Gifted item/data` lista 72 nomes. Ratih e Judge Ross não estão no catálogo e ficam fora. Os 70 restantes estão no catálogo. Gort entra por decisão da usuária (ver Decidido), e o total é 71.
 - **Entradas duplicadas:** `krakatoa` (Krakatoa) e `miranjani` (Miranjani) são a mesma personagem que `king-krakatoa` e `princess-miranjani`. Ficam fora do escopo. Têm 16 linhas nominais próprias, das quais 6 em itens universais visíveis. A união depende da refatoração (ver Desvios).
-- **Pares:** 443 itens × 71 personagens = 31.453 pares possíveis; menos 1.149 linhas nominais do escopo; menos 333 neutros = **29.971 pares resolvidos pelo universal**, sem gravação. Com a captura antiga e o mesmo escopo, seriam 29.833. O número de 30.709, que usava 73 entradas e a captura antiga, fica superado.
-- `Almond flour` aparece como gosta para os 71 personagens do escopo (sem linha nominal).
-- `Artichoke`: Jack ama; Leah, Raj e Scott não gostam; Macy e Pablo são neutros (oculto); os outros **65** gostam.
+- **Pares:** os pares resolvidos pelo universal não são somados nesta página. A regra por par está em `../features/npc-e-presentes.md` (Decidido), e o cálculo dos pares é da ingestão (T-52, issue 149). Contagens de fonte: 443 itens com universal visível, 139 sem preferência, 333 neutros, 1.149 linhas nominais do escopo.
+- Exemplos com a regra por par (Almond flour, Artichoke, kimchi, cevada e gigante): em `../features/npc-e-presentes.md`, Decidido.
 
 ### Por que os presentes ficam de fora hoje
 
@@ -61,7 +60,7 @@ Diferença, item por item (captura antiga para a nova):
 5. **Validação e consulta.** `validate-seed.mjs`, `catalog-load.ts` e `gift-consult.ts` exigem item conhecido, grau em um dos quatro nomes e par `npcId:itemId` único; conflito de par falha na ingestão.
 6. **Categorias fora do recorte.** Roupa, móvel, recado, cosmético e outros não estão em `catalog.items`; presentes desses tipos são invisíveis nas duas pontas. A captura precisa medir a categoria, não supor.
 
-Outros limites: 527 itens sem tipo (520 páginas ausentes + 7 capturadas sem `Type`); `ingest-mvp-catalog.mjs` fixa planta frutífera em 10 dias e 4 de rebrota e árvore frutífera em 28 dias e 4 de rebrota, com 89 fatos de `growthDays`, 46 `regrows` verdadeiros e 15 sem `townRankRequired`; `PlantingFact` não tem rendimento, custo da semente, loja nem vínculo de semente, e `seasons` é texto com vírgulas.
+Outros limites: 527 itens sem tipo (520 páginas ausentes na captura antiga + 7 capturadas sem `Type`); `ingest-mvp-catalog.mjs` fixa planta frutífera em 10 dias e 4 de rebrota e árvore frutífera em 28 dias e 4 de rebrota, com 89 fatos de `growthDays`, 46 `regrows` verdadeiros e 15 sem `townRankRequired`; `PlantingFact` não tem rendimento, custo da semente, loja nem vínculo de semente, e `seasons` é texto com vírgulas.
 
 ## Fatos conferidos em 28/12/2026
 
@@ -69,7 +68,7 @@ Conferidos com `node` sobre `.ingest/wiki-pages.json` (captura de texto, 28/12/2
 
 | Fato | Origem (página, módulo ou arquivo) | Valor conferido |
 |---|---|---|
-| Data da captura de texto | `wiki-pages.json`, campo `capturedAt` | 28/12/2026 |
+| Data da captura de texto | `wiki-pages.json`, campo `capturedAt` | Execução em 28/12/2026, no horário local. O campo grava `2026-12-29` em UTC |
 | Execução dos scripts | commit 98e1fd3; `wiki-pages.json` e `assets/manifest.json`, campo `fechamento` | Texto: 3.541 planejadas e capturadas, sem ausente nem bloqueado. Imagens: 263 planejadas, 259 capturadas e 4 ausentes; `fecha: true` nos dois. Uma tentativa anterior parou com HTTP 403, como previsto (relato da execução; não há registro guardado em `.ingest/`). |
 | Arquivos iguais no worktree e no CAP | SHA-256 de `wiki-pages.json` e de `assets/manifest.json` | iguais nos dois locais |
 | Páginas de artigo | namespace 0 | 1.237; 121 são redirecionamentos e 1.116 não |
@@ -128,14 +127,14 @@ Números:
 
 - **Itens:** 559 itens oficiais com `{{Gifted item}}` (sem redirecionamento e sem `Fish Test`); 1.104 itens com categoria de presente na Fandom; **525 em comum**.
 - **Personagens:** 71 no escopo. **Takeba** não tem categoria de presente na Fandom: as três páginas que citam o nome são a própria página e subpáginas. Fica sem dado próprio na comparação. **Raina** aparece só na Fandom e não está no catálogo.
-- **Pares iguais:** 32.686 de 36.750 (70 personagens × 525 itens), **88,94%**.
-- **Pares diferentes:** 4.064. Desses, 733 vêm da regra do personagem e 3.331 da regra geral dos 48 itens listados abaixo, que afetam todos os personagens.
+- **Pares iguais:** 32.686 de 36.750 (70 personagens × 525 itens), **88,94%**. O total de 36.750 exclui Takeba, que não tem dado na Fandom, e inclui o Gort. Correspondência parcial de `fairy rose` (Miranjani, gosta e ama) conta como igual, porque um dos dois graus coincide com a regra geral.
+- **Pares diferentes:** 4.064, incluídos os 83 do Gort. Desses, 733 vêm da regra do personagem e 3.331 da regra geral dos 48 itens listados abaixo, que afetam todos os personagens.
 - **Presentes próprios na wiki oficial:** Nanda Devi 6, Olan 5, Etna 12, Slamet 5, Tahat 12, Giu 2, Gort 2 (explícitos) e Miranjani 15. Nesses personagens, a diferença concentra-se no que a Fandom lista como próprio. A Fandom lista para cada personagem quase todo item comum (522 de 525) como presente explícito, por isso essa coluna sozinha não diz nada.
 - **Miranjani:** a Fandom traz **51** itens que ela ama (categoria "Loved gift by Miranjani"). A wiki oficial tem 15 presentes próprios dela.
-- **Conflito interno da Fandom:** `fairy rose` tem mais de um grau para Miranjani nas categorias. Registrado, não resolvido.
+- **Conflito interno da Fandom:** `fairy rose` tem gosta e ama para Miranjani nas categorias. Entra na lista de conferência no jogo; o par não é publicado até a conferência (ver `../features/npc-e-presentes.md`, Decidido).
 - **Gort na Fandom:** 54 ama, 522 gosta, 215 neutro, 186 não gosta, 124 odeia (contagem de categorias de itens, sem a regra geral). A decisão da usuária está em Decidido.
 
-Regra geral diferente em 48 itens (oficial e Fandom; "sem regra" é quando a wiki oficial não informa regra geral para o item). A divergência de regra geral afeta todos os personagens que não têm presente próprio para o item.
+Regra geral diferente em 48 itens (oficial e Fandom; "sem regra" é quando a wiki oficial não informa regra geral para o item). São 16 discordantes (lista de conferência no jogo), 29 com regra geral só na Fandom (passo 3 da regra por par) e 3 com regra geral só na oficial, porque a Fandom não tem regra geral para eles (pear juice, plum jam e sea spud jam). A divergência de regra geral afeta todos os personagens que não têm presente próprio para o item.
 
 | Item | Regra geral oficial | Regra geral na Fandom |
 |---|---|---|
@@ -275,7 +274,7 @@ Diferenças por personagem (ordenadas pelo total de diferenças; "na regra do pe
 - **Página `Gifting`:** não existe. As menções nos documentos do repositório foram corrigidas para a seção `==Gifting==` e para `{{Gifted item}}`.
 - **Rendimento:** 12 frutíferas com dois e 7 com três (19 no total). O número anterior, 13 e 6, estava errado.
 - **Texto igual ao do protótipo (relato da execução):** não verificado de forma independente. O worktree e o CAP têm o mesmo `wiki-pages.json` (SHA-256); a saída do protótipo não foi guardada separadamente, então essa comparação não foi feita.
-- **Resumo `semTexto`:** o arquivo atual traz `semTexto: 0`, gerado pela versão anterior do script. Essa versão fixava o número. A versão corrigida conta e lista os títulos (5 nesta captura).
+- **Resumo `semTexto`:** o arquivo atual traz `semTexto: 0`, gerado pela primeira versão do script, que fixava o número. A versão atual conta e lista os títulos (5 nesta captura).
 - **Enumeração e 403 (correção de código):** a versão anterior congelava a lista de títulos depois da primeira conclusão, e por isso não via página nova ou removida. A versão atual refaz a enumeração a cada execução; o cursor só retoma enumeração interrompida; página removida sai do cache e do resultado. Em 403 no texto, grava os títulos pendentes como `blocked` e os namespaces ainda não enumerados como incompletos, na lista do parcial. O arquivo atual foi gerado antes dessa correção; a próxima execução o substitui.
 
 ### Proposta a partir dos fatos (não decidida)
@@ -291,9 +290,9 @@ Decisões de 28/12/2026 que afetam a captura:
 
 - Captura prévia antes da refatoração; refatoração só no recorte que fizer sentido.
 - Presentes: todos os itens dos quatro graus, validar tudo, carregar o que falta e achar categoria inteira ausente e o motivo. Preferência universal publicada para os **71 personagens do escopo** (70 do módulo presentes no catálogo, mais Gort), exceto exceção explícita do mesmo item em outro grau, inclusive neutra (precedência confirmada em `Module:Gifted item` em 28/12/2026); universal neutro oculto. Aba Presentes no padrão da Busca, com filtro namorável, ficha do NPC e ilustração; RF-PN e CA-PN proposta.
-- **Gort (decisão da usuária, 28/12/2026, só para o Gort):** os presentes gerais valem para o Gort, e os próprios dele vêm da lista da Fandom. As demais divergências entre as fontes seguem a pergunta P-PN7 em `../features/npc-e-presentes.md`.
+- **Gort (decidido em 28/12/2026, só para o Gort):** só a Fandom, nas condições do passo 5 da regra por par em `../features/npc-e-presentes.md` (Decidido). Não herda a regra oficial.
 - Calendário e colheita: lucro mínimo = valor base × rendimento, inclusive rebrota, menos custo da semente; árvore frutífera em uma estação de fruta inteira (P-CAL.1). Rendimento sem fonte conta como 1, com indicação na tela (P-SCR2). A PM-04 foi incorporada e substitui a CA-74. A ficha de colheita mostra estações de plantio e produção, tempo até a primeira e a próxima colheita e tipo.
-- Wiki oficial rege os fatos; a Fandom confere divergência, com a exceção do Gort acima; pt-BR só com texto do jogo; UI não calcula, classifica, traduz nem escolhe ícone pelo id; dado não é inventado e `.ingest/` não entra no Git.
+- Wiki oficial rege os fatos; a Fandom confere divergência, exceto presentes de NPC (regra por par em `../features/npc-e-presentes.md`, Decidido); pt-BR só com texto do jogo; UI não calcula, classifica, traduz nem escolhe ícone pelo id; dado não é inventado e `.ingest/` não entra no Git.
 - Aniversário de NPC: entra na captura das páginas de NPC, com estação, dia, status e fonte. Sem dado, "não informado".
 - Grupos "Qualquer…": conferir a lista de membros de cada grupo na wiki, com prioridade para `any-edible-ingredient` (0 membros hoje). Membro sem fonte não é inventado. A lista de grupos aceitos pela Gosma e o tempo também são conferidos na wiki.
 - Sementes não viram itens agora (P-REF2). O vínculo, o custo, a loja e o rank ficam no fato de plantio.
@@ -353,7 +352,7 @@ Proposta RF-SCR.1 a RF-SCR.18:
 - RF-SCR.12: todo campo extraído tem valor e status `informed`/`missing`, com fonte e data; rendimento, loja, custo, namorável, aniversário e ilustração não são inferidos. Sem dado, ficam `missing`, sem padrão no catálogo. O 1 do lucro mínimo é regra do Service, com indicação (P-SCR2).
 - RF-SCR.13: guardar só o inglês; pt-BR depende do `Game.locres` e da regra vigente; a captura não traduz, não cria nome editorial e não altera as issues de tradução.
 - RF-SCR.14: aplicativo e ingestão publicada não consultam a wiki em uso; a captura não lê save, exportação, inventário pessoal nem dado pessoal.
-- RF-SCR.15: registrar divergência da Fandom quando disponível; 404, bloqueio ou falha não impedem a captura oficial, que prevalece. Exceções: o Gort (Decidido) e as demais divergências, que seguem P-PN7 em `../features/npc-e-presentes.md`.
+- RF-SCR.15: registrar divergência da Fandom quando disponível; 404, bloqueio ou falha não impedem a captura oficial, que prevalece. Exceção: presentes de NPC, pela regra por par em `../features/npc-e-presentes.md` (Decidido).
 - RF-SCR.16: `.ingest/` e relatórios não contêm cookie, token, chave AES, DLL Oodle, caminho local, nome de usuário nem dado pessoal; o `.gitignore` cobre `.ingest/`.
 - RF-SCR.17 (decidido): ler o aniversário de cada NPC nas páginas de NPC, com estação e dia, status e fonte. Sem dado, fica `missing` e o aplicativo mostra "não informado". Nenhum dia é inferido.
 - RF-SCR.18 (decidido): conferir na wiki a lista de membros de cada grupo "Qualquer…", com prioridade para `any-edible-ingredient`, e a lista de grupos aceitos pela Gosma de Replicação, com o tempo. Membro sem fonte não entra.
@@ -366,7 +365,7 @@ Proposta CA-SCR.1 a CA-SCR.19:
 - CA-SCR.2: a execução captura `Gifting` e todas as páginas de NPC; o bruto preserva quatro graus, neutro e universais; a saída publica o fato universal dos graus visíveis por item e grau e não exibe universal neutro.
 - CA-SCR.3: por NPC, o relatório mostra namorável e ilustração encontrados, ausentes ou bloqueados; sem página capturada, o campo fica desconhecido e nenhuma lista de namoráveis é afirmada com a wiki bloqueada.
 - CA-SCR.4: itens de presente fora do catálogo aparecem no relatório com tipo ou `sem tipo`, grau, NPCs, título e motivo; categoria inteira fora é nomeada com a causa apurada.
-- CA-SCR.5: as 520 páginas ausentes e as 27 capturadas sem grau de presente (22 sem o bloco `Gifting` e 5 com o bloco vazio) ficam classificadas por motivo; após nova execução, cada uma fica capturada, ausente na API ou bloqueada, nunca ficha vazia silenciosa.
+- CA-SCR.5: na captura antiga (situação histórica), as 520 páginas ausentes e as 27 capturadas sem grau de presente (22 sem o bloco `Gifting` e 5 com o bloco vazio) ficaram classificadas por motivo. Na captura de 28/12/2026, os 517 itens do catálogo sem página oficial de mesmo nome ficam classificados por motivo; após nova execução, cada um fica capturado, ausente na API ou bloqueado, nunca ficha vazia silenciosa.
 - CA-SCR.6: retomar no meio de um lote não refaz páginas salvas nem corrompe o parcial; mudar a data não descarta cache válido; só falta, falha ou desatualizado é buscado.
 - CA-SCR.7: teste com HTTP 403 interrompe, mantém o parcial, grava os títulos pendentes como `blocked` e os namespaces incompletos (em lista), mostra mensagem em português, sem contorno nem retentativa agressiva.
 - CA-SCR.8: o caso `Lily` resolve `Lily_(flower)` como item e a página de personagem como NPC; tipo divergente vira `mismatch` no manifesto.
@@ -375,9 +374,9 @@ Proposta CA-SCR.1 a CA-SCR.19:
 - CA-SCR.11: a captura não altera `catalog/catalog.json`; os 73 NPCs, 1.645 preferências e nomes em pt-BR continuam iguais; `.gitignore` impede `.ingest/` no diff.
 - CA-SCR.12: na VM com Cloudflare, o relatório registra HTTP 403, motivo e captura pulada; a captura real só ocorre na máquina da usuária após abrir o Chrome e passar pela verificação.
 - CA-SCR.13: relatórios separam bruto de campo normalizado e não contêm cookie, token, chave, DLL, caminho local, nome de usuário ou dado pessoal.
-- CA-SCR.14: a conferência da Fandom, quando responder, registra divergência sem trocar o valor oficial, salvo a decisão do Gort; 404 ou falha não interrompe a captura oficial.
+- CA-SCR.14: a conferência da Fandom, quando responder, registra divergência sem trocar o valor oficial, salvo nos presentes de NPC, pela regra por par em `../features/npc-e-presentes.md` (Decidido); 404 ou falha não interrompe a captura oficial.
 - CA-SCR.15: toda linha da matriz tem veredito conferido contra catálogo e captura local (existe no catálogo, já capturado, só bruto ou ausente); campo só em prosa/wikitext não é declarado capturado.
-- CA-SCR.16: pela regra proposta com o escopo de 71 personagens, `Almond flour` (gosta = universal, sem outro grau) aparece como gosta para os 71; `Artichoke` (gosta = universal; Jack ama, Leah/Raj/Scott não gostam, Macy/Pablo neutro) aparece como gosta para os outros 65, mantém as exceções explícitas e oculta Macy/Pablo. A precedência da exceção foi conferida em `Module:Gifted item` (28/12/2026). Divergência: o módulo lista 72 nomes, Ratih e Judge Ross ficam fora do catálogo e Gort entra pela decisão da usuária (ver "Desvios").
+- CA-SCR.16: pela regra por par (`../features/npc-e-presentes.md`, Decidido), `Almond flour` (regra geral gosta nas duas fontes, sem grau próprio na oficial) aparece como gosta para os personagens do escopo; `Artichoke` mantém as exceções explícitas da oficial (Jack ama, Leah, Raj e Scott não gostam, Macy e Pablo neutros e ocultos) e segue a regra geral nos demais. A precedência da exceção foi conferida em `Module:Gifted item` (28/12/2026). Divergência: o módulo lista 72 nomes, Ratih e Judge Ross ficam fora do catálogo e Gort entra pela decisão da usuária (ver "Desvios").
 - CA-SCR.17 (decidido): para cada NPC capturado, o aniversário fica informado (estação e dia, com fonte) ou `missing`. NPC sem fonte não recebe data, e a ficha mostra "não informado".
 - CA-SCR.18 (decidido): a lista de membros de `any-edible-ingredient` é conferida na wiki. Se a fonte não confirmar membro, o grupo segue sem membro, e nenhum item entra sem fonte.
 - CA-SCR.19: duas execuções seguidas: a segunda refaz a enumeração; página nova entra, página removida sai, e página com cache válido não é buscada de novo. Coberto por `scripts/wiki-capture-texto.test.mjs`.
@@ -399,7 +398,7 @@ Proposta CA-SCR.1 a CA-SCR.19:
 | Aniversário do NPC | estação e dia, status e fonte (novo) | Não existe em `CatalogNpc` | Sim: `birthday` em 91 páginas; 9 de 73 sem data | Página do NPC; sem dado, `missing` e "não informado" na ficha |
 | Membros de grupo "Qualquer…" e grupos aceitos pela Gosma | `ingredientGroupMembers` e fato de máquina (novo) | 32 grupos; `any-edible-ingredient` com 0 membros; Gosma sem fato | Sim: `Edible ingredients` com 368 páginas (366 no catálogo); lista da Gosma em `Cultivation artisan` | Wiki, com prioridade para `any-edible-ingredient`; sem fonte não entra |
 | Nome do NPC em pt-BR | `terms.namePtBr`, `ptBrStatus` | Campo existe; 73 NPCs e 4 graus `unconfirmed` | Só inglês; sem confirmação | `Game.locres`, fora da wiki; não traduzir |
-| Tipo do item | `itemTypes`, `itemTypeMembers` | Sim: 14 tipos, 570 vínculos; 527 sem tipo | Sim para 570 itens; limitado às 577 fichas e 520 faltantes | Campo `Type`; também item novo fora do catálogo |
+| Tipo do item | `itemTypes`, `itemTypeMembers` | Sim: 14 tipos, 570 vínculos; 527 sem tipo | Sim para 570 itens; limitado às 577 fichas e 520 faltantes (captura antiga) | Campo `Type`; também item novo fora do catálogo |
 | Estações de plantio e produção | `plantingFacts.seasons` | Texto: 89 fatos, 10 combinações, nenhum nulo; não separa produção | Parcial: tabelas e `season` das 89 fichas | Ficha e tabelas; produção só se publicada; não inferir |
 | Tempo até a primeira colheita | `growthDays` | Sim: 89 de 89 informados | Sim: `growth` nas 89 páginas, igual aos 89 fatos; conferir por colheita | Ficha (`growth`) e tabelas; conferir os 89 |
 | Rebrota e intervalo | `regrows`, `regrowIntervalDays` | Sim: 46 verdadeiros com intervalo, 43 falsos | Sim: `regrowth` em 46 páginas, igual aos 46 fatos | Ficha (`regrowth`), prosa, tabelas; conferir por colheita |
@@ -424,7 +423,7 @@ Não pedem captura nova: preços, museu, templo (quantidade e qualidade já exis
 
 ## Dependências
 
-- Depende da usuária abrir o Chrome real, passar pelo Cloudflare e manter a sessão; sem isso a captura oficial fica bloqueada e a VM só registra o bloqueio. Depende da wiki oficial disponível e da conta de alvos fechar. A Fandom é conferência; a falha dela não bloqueia a captura oficial, mas o Gort depende da Fandom por decisão da usuária.
+- Depende da usuária abrir o Chrome real, passar pelo Cloudflare e manter a sessão; sem isso a captura oficial fica bloqueada e a VM só registra o bloqueio. Depende da wiki oficial disponível e da conta de alvos fechar. A Fandom é conferência; a falha dela não bloqueia a captura oficial. Nos presentes, o Gort depende da Fandom pela regra por par (`../features/npc-e-presentes.md`, Decidido).
 - Alimenta a refatoração mínima em [`refatoracao-catalogo.md`](./refatoracao-catalogo.md) e as features de NPC, calendário, ficha e inventário. [`npc-e-presentes.md`](../features/npc-e-presentes.md) já referencia esta captura para completar os presentes.
 - Issues 132 e 135–138, de traduções e ícones, estão em andamento por outra frente de trabalho; risco de conflito em `catalog/catalog.json`, `catalog/icons/`, termos/pt-BR e pipeline de ícones. Esta captura não edita esses arquivos nem duplica a auditoria; assets novos ficam em `.ingest/assets/` até a ingestão coordenada.
 - PM-05 e PM-14, de leitura de save, ficam com outra frente de trabalho; `GIFT_KNOWLEDGE_FROM_SAVE_ENABLED` continua falso e `save-known` sem fatos. Produção e preview seguem `.catalog/cicd.md`; esta captura não publica nem altera catálogo ou release.

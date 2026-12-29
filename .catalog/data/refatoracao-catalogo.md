@@ -39,7 +39,7 @@ Conferido em `catalog/catalog.json` (`mvp-0.8.0`: 1.097 itens, 73 NPCs, 1.645 pr
 - `ingest-npc-gifts.mjs` monta um mapa por `npcId:itemId` e lança erro em grau conflitante. `validate-seed.mjs` e `catalog-load.ts` recusam par duplicado. Hoje há 0 duplicatas em 1.645.
 - Recontagem da captura local (`.ingest/item-wiki-ficha.json`, 1.097 páginas, 577 capturadas, 550 com algum grau de presente), em 28/12/2026:
   - universal: gosta 381, não gosta 58, odeia 4, ama 0, neutro 71 (oculto);
-  - 443 itens nos graus visíveis, todos em `catalog.items`; nenhum com universal visível em mais de um grau;
+  - 443 itens nos graus visíveis, todos em `catalog.items` (origem: os 441 da captura antiga, mais `polyphemus-moth` e `silver-arowana`, que a captura de 28/12/2026 incluiu); nenhum com universal visível em mais de um grau;
   - 139 desses 443 não têm nenhuma preferência no catálogo;
   - 261 dos 381 universais de gosta citam algum NPC em outro grau ou como neutro (45 dos 58 de não gosta; 1 dos 4 de odeia);
   - 333 exceções neutras em itens com universal visível, hoje descartadas;
@@ -164,7 +164,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 **Efeito no Service** (`gift-consult.ts`): função pura de resolução por par, na ordem acima; neutro nunca sai. `getNpcGifts` devolve `items` (próprios) e `universalItems` (recolhidos) em cada grupo. `giftPreferencesForItem` devolve os pares explícitos (exceções) e `giftUniversal`. `listGiftNpcs` não muda. A UI só mostra.
 
-**Números com o escopo de 71 personagens:** 443 itens × 71 personagens = 31.453 pares possíveis, menos 1.149 nominais do escopo e menos 333 neutros = **29.971 pares resolvidos pelo universal**, sem gravação. Com a captura antiga (441 itens) e o mesmo escopo, seriam 29.833. Artichoke: Jack ama; Leah, Raj e Scott não gostam; Macy e Pablo ocultos; os outros 65 gostam. Almond flour: gosta para os 71.
+**Escopo e exemplos:** o escopo é de 71 personagens (ver a lista de risco abaixo). Os pares resolvidos pelo universal não são calculados nem publicados como total aqui: a regra por par está em [`../features/npc-e-presentes.md`](../features/npc-e-presentes.md) (Decidido), e o cálculo dos pares é da ingestão (T-52, issue 149). Os exemplos Almond flour, Artichoke, kimchi, cevada e gigante estão na mesma seção.
 
 **Risco:**
 
@@ -173,7 +173,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 - Conflito com `catalog/catalog.json` e a versão nas issues 132 e 135–138.
 - A ficha do NPC recebe 381 universais em gosta; por isso o bloco é recolhido.
 
-**Prova:** `giftPreferences` com as 1.645 linhas de antes, 73 NPCs e 0 duplicatas. Com arrays universais vazios, `getNpcGifts` e `giftPreferencesForItem` dão o resultado de hoje para os 73 NPCs e 1.097 itens. Com dados, a contagem resolvida pelo universal bate em 29.971 no escopo de 71; a precedência passa em Artichoke e Almond flour; neutro nunca aparece na saída.
+**Prova:** `giftPreferences` com as 1.645 linhas de antes, 73 NPCs e 0 duplicatas. Com arrays universais vazios, `getNpcGifts` e `giftPreferencesForItem` dão o resultado de hoje para os 73 NPCs e 1.097 itens. Com dados, a precedência passa nos exemplos de `npc-e-presentes.md` (Decidido), e a contagem de pares resolvidos pelo universal é conferida na ingestão (T-52, issue 149); neutro nunca aparece na saída.
 
 ### 4. NPC: namorável, ilustração e aniversário
 
@@ -237,7 +237,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 ### 7. Grupos "Qualquer…" e receitas da Gosma de Replicação (fix, entrega própria)
 
-**Classificação:** fix. **Estado:** proposta. O conceito de grupo é decidido; a remoção das receitas e o fato de duplicação são proposta.
+**Classificação:** fix. **Estado:** a remoção das 8 receitas foi aprovada pela usuária (T-55, issue 157). O restante desta seção (fato de duplicação, conferência dos membros e script) segue proposta. O conceito de grupo é decidido.
 
 **Situação** (`mvp-0.8.1`, conferido por script em 28/12/2026):
 
@@ -257,7 +257,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 **Proposta:**
 
-1. Remover as 8 receitas `recipe-any-*-slime-of-replication`, seus termos de receita, seus ícones de receita e os 195 usos artesanais derivados delas. Resultado: 524 para 516 receitas, e 310 para 302 de processamento. Cozinha (106) e Criação (108) não mudam.
+1. Remover as 8 receitas `recipe-any-*-slime-of-replication` (aprovado pela usuária, T-55, issue 157), seus termos de receita, seus ícones de receita e os 195 usos artesanais derivados delas. Resultado: 524 para 516 receitas, e 310 para 302 de processamento. Cozinha (106) e Criação (108) não mudam.
 2. Duplicação como fato de máquina: a Gosma de Replicação tem a lista de grupos aceitos (a wiki confirma 6 dos 8 candidatos pelo nome; `any-bar` é inferido de "metais" e precisa ser confirmado; `any-monster-essence` não aparece na página), quantidade 2 e tempo conforme a fonte (a wiki não dá tabela de tempo, só diz que depende do preço). O Service resolve o fato: na ficha de cada item membro desses grupos, a linha "Pode ser duplicado na Gosma de Replicação"; na ficha da Gosma, a lista de grupos aceitos. O fato não cria receita e não entra em "Como obter" nem em "Usos". A quantidade 2 hoje é premissa do script; ela precisa vir da fonte.
 3. Membros: conferir cada grupo na wiki (RF-REF.26 e RF-SCR.18), com prioridade para `any-edible-ingredient`. Membro sem fonte não entra.
 4. Script: `scripts/ingest-processamento.mjs` cria as 8 receitas e grava `CATALOG_VERSION = 'mvp-0.6.0'`. Rodá-lo sem ajuste recria as receitas e regride a versão do manifesto. A entrega ajusta o script ou não o roda. A versão sobe no mesmo PR, como nas demais mudanças de catálogo.
@@ -374,7 +374,7 @@ Proposta CA-REF.1 a CA-REF.19 (CA-REF.20 a CA-REF.24 estão na seção 7):
 - CA-REF.11: o diff não altera arquivos das issues 132 e 135–138, exceto na seção 7, coordenada com elas, e na proposta 6, feita depois delas; o PR registra a coordenação de versão e assets com a outra frente.
 - CA-REF.12: a UI não tem cálculo de preço, classificação de namorável, tradução, escolha de ilustração por id nem semente por nome.
 - CA-REF.13: cada mudança de contrato tem prova no PR: relatório de migração com contagens, golden antes e depois, deltas e `validate-seed` passando. Campo inválido falha com a mensagem de catálogo inválido e não inventa item.
-- CA-REF.14: os 443 itens universais (381 gosta, 58 não gosta, 4 odeia) são publicados; os 139 sem preferência passam a aparecer; o universal resolve 29.971 pares no escopo de 71 personagens; Artichoke mostra Jack em ama, Leah, Raj e Scott em não gosta, Macy e Pablo ocultos e 65 em gosta; Almond flour em gosta para os 71; o universal neutro (71) não aparece. A contagem usa o escopo de 71 personagens, não 73 fixo.
+- CA-REF.14: os 443 itens universais (381 gosta, 58 não gosta, 4 odeia) são publicados; os 139 sem preferência passam a aparecer; o universal segue a regra por par de `npc-e-presentes.md` (Decidido), com os exemplos de Artichoke (Jack ama, Leah, Raj e Scott não gostam, Macy e Pablo ocultos) e de Almond flour; o universal neutro não aparece. A contagem usa o escopo de 71 personagens, não 73 fixo.
 - CA-REF.15: `knownGiftFacts` com `ben:almond-flour:like` resolve o par; chave de neutro do mesmo item não aparece; nenhuma chave curinga é aceita.
 - CA-REF.16: as 516 receitas que restam não têm grupo como resultado. 515 têm `termId` nulo e mostram nome e ícone do item produzido; `recipe-sauteed-chard` mantém o seu nome, e a ficha mostra o item e a receita. O golden de nome e ícone não muda para essas 516.
 - CA-REF.17: loader e `validate-seed` recusam receita sem item produzido. Não existe campo de grupo como resultado, e a ficha de Âmbar não mostra nenhuma receita da Gosma.
@@ -392,7 +392,7 @@ Sem captura nova. A parte universal vem da captura local existente; o resto, da 
 | Versão exata | `manifest.catalogVersion` e versão do build | Catálogo e `app.ts` | Catálogo inválido; sem fallback |
 | Presentes nominais | 1.645 pares e pares novos | `Gifting`, NPCs, catálogo | Conflito vai ao relatório; não sobrescrever |
 | Universal por item | 443 itens (381, 58, 4); 139 sem preferência | Captura de 28/12/2026; precedência em `Module:Gifted item` | Sem universal, nada muda no item |
-| Exceções neutras | 329 em itens com universal | Captura local | Sem exceção, o NPC neutro veria o universal (erro) |
+| Exceções neutras | 333 em itens com universal (origem: captura de 28/12/2026) | Captura local | Sem exceção, o NPC neutro veria o universal (erro) |
 | NPC: namorável, ilustração e aniversário | Fato com fonte; asset com URL, fonte e tipo; aniversário com estação e dia | Página do NPC (bloqueada na VM) | `dateable: null`; `missing`, sem caminho; aniversário `missing`, mostrado como "não informado" |
 | NPC: nome pt-BR | Texto do jogo | `Game.locres` | Inglês com aviso |
 | Semente, custo, loja, rendimento | Vínculo por id, `seed_price`, `Shop availability`, rendimento | Ficha (`seed`), página da semente e do item | `null`/`missing` no catálogo; sem vínculo, motivo; sem rendimento, o lucro usa 1 com indicação (P-SCR2) |

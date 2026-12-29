@@ -46,10 +46,8 @@ export async function executarCapturaTexto({ raiz, page, chamar, config, agora, 
     return { final, removidas }
   } catch (erro) {
     if (erro instanceof BloqueioCloudflareError) {
-      const titulos = estado.enumeracao.concluida ? titulosDaEnumeracao(estado.enumeracao) : []
-      const pendentes = titulos.length
-        ? titulosPendentes(titulos, estado.paginas, { agora, idadeMaximaDias: config.idadeMaximaDias, ausentes: estado.ausentes })
-        : []
+      const titulos = titulosDaEnumeracao(estado.enumeracao)
+      const pendentes = titulosPendentes(titulos, estado.paginas, { agora, idadeMaximaDias: config.idadeMaximaDias, ausentes: estado.ausentes })
       estado.bloqueio = registrarBloqueio({
         http: erro.http,
         pagina: erro.pagina,

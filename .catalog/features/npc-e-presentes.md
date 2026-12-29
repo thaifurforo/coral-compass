@@ -2,7 +2,7 @@
 
 **Classificação:** enhancement
 **Estado:** proposta, com decisões de 28/12/2026. Os requisitos que seguem exatamente uma decisão estão marcados como decidido no texto; o restante é proposta até a usuária dar ok.
-**IDs:** RF-PN.1 a RF-PN.20, CA-PN.1 a CA-PN.18 (proposta; RF-PN.7, RF-PN.20 e RF-PN.6 seguem decisões); RF-PRE, CA-PRE (novos, proposta — completude dos presentes); P-PN1, P-PN4, P-PN5 e P-PRE1 respondidas em 28/12/2026; P-PN2, P-PN3, P-PN6 e P-PN7 abertas
+**IDs:** RF-PN.1 a RF-PN.20, CA-PN.1 a CA-PN.18 (proposta; RF-PN.7, RF-PN.20 e RF-PN.6 seguem decisões); RF-PRE, CA-PRE (novos, proposta — completude dos presentes); P-PN1, P-PN4, P-PN5, P-PN7 e P-PRE1 respondidas em 28/12/2026; P-PN2, P-PN3 e P-PN6 abertas
 
 ## Objetivo e limite
 
@@ -30,7 +30,7 @@ Causa principal encontrada na captura local: a ingestão descarta a preferência
 - Na captura de 28/12/2026 há **443 itens** com preferência universal nos graus visíveis — 381 em gosta (`like`), 58 em não gosta (`dislike`), 4 em odeia (`hate`) e 0 em ama (`love`). (A captura antiga dava 441; a diferença são `polyphemus-moth` e `silver-arowana`, que não estavam capturados antes. Ver `scrape-previo.md`.) São itens que a wiki declara para todos os NPCs (com as exceções explícitas do item, ver RF-PRE), mas que hoje não aparecem para ninguém por causa desse descarte.
 - Destes 443, **139 não têm nenhuma preferência no catálogo hoje**. Os demais têm só os fatos explícitos por NPC já publicados; falta a parte universal.
 - A regra "só entra presente cujo item já está no catálogo" continua como causa secundária: item fora do catálogo fica invisível nas duas telas.
-- Outros **547 itens do catálogo não têm nenhum grau de presente capturado**: 520 cuja página não foi capturada, 22 com página capturada sem o bloco `Gifting` e 5 com o bloco vazio. Para esses itens, a captura local não registra quem gosta ou não gosta — a resposta só vem com a ingestão da captura prévia (entrega b).
+- Outros **547 itens do catálogo não têm nenhum grau de presente capturado** na captura antiga (situação histórica): 520 cuja página não foi capturada, 22 com página capturada sem o bloco `Gifting` e 5 com o bloco vazio. Na captura de 28/12/2026, **517 itens do catálogo não têm página oficial de mesmo nome**; é o que resta desse problema, e a regra por par (Decidido) cobre esses itens pela Fandom. A resposta só vem com a ingestão da captura prévia (entrega b).
 
 Na captura de 28/12/2026, o campo `dateable` foi lido em 91 páginas de personagem. No catálogo, 30 entradas têm `Yes`, mas são 29 pessoas (Miranjani e Princess Miranjani são uma só); a wiki também marca `Raina` como namorável, e ela não está no catálogo. Nenhuma página traz `No`: campo vazio é desconhecido, não "não" (RF-PN.6).
 
@@ -50,6 +50,37 @@ Intenção aprovada, continua valendo:
 - Ilustração representativa do NPC na aba Presentes, na ficha do NPC e dentro do bloco Presentes de NPC da ficha do item.
 - Os quatro graus entram: ama, gosta, não gosta, odeia. O grau neutro continua oculto, como já é a regra vigente.
 - Validar tudo o que está na lista de presentes dos NPCs na wiki, carregar o que falta para o catálogo e exibir. Descobrir se há categoria inteira de item que não estava sendo listada, e por quê.
+
+### Fonte dos presentes, por par personagem × item (P-PN7, decidido em 28/12/2026)
+
+A usuária respondeu "ok conforme recomendação". A regra vale só para presentes e é aplicada a cada par personagem × item, nesta ordem:
+
+1. Grau próprio do personagem informado na wiki oficial: vale a oficial.
+2. A oficial só tem a regra geral do item, ou nada, e a Fandom informa grau próprio do personagem: vale a Fandom. Na Fandom, "grau próprio" é um grau do personagem diferente da regra geral da Fandom para o item. A Fandom lista quase todo personagem em quase todo item (522 de 525 para o Gort), por isso uma listagem igual à regra geral não conta como próprio. Quando a Fandom não tem regra geral para o item, qualquer grau listado para o personagem conta como próprio.
+3. A oficial não informa regra geral do item (por exemplo, os kimchis): vale a regra geral da Fandom.
+4. As duas têm regra geral e discordam (cevada, trigo, soja): vale a oficial, e o par entra na lista de conferência no jogo.
+5. Gort: só a Fandom. Vale o grau que a Fandom lista para ele; se ela não lista, vale a regra geral da Fandom; sem nenhuma das duas, fica sem informação. Não herda a regra oficial.
+
+Quando as duas regras gerais coincidem e não há grau próprio, vale a regra geral oficial, que a Fandom confirma.
+
+Regras ligadas:
+
+- Cada fato guarda a fonte (`oficial` ou `fandom`) e se é grau próprio ou regra geral.
+- Neutro continua oculto, mas anula o geral: se o grau escolhido for neutro, o par não recebe a regra geral.
+- Conflito interno da Fandom: `fairy rose` tem gosta e ama para Miranjani. Entra na lista de conferência; até a conferência, o par não é publicado (proposta da recomendação).
+- Lista de conferência no jogo: os 16 itens com regra geral discordante entre as fontes, mais `fairy rose` × Miranjani. Os 16 são amaranth, barley, barley beer, beer, coffee, daffodil, green tea, helixpur blossom honey, large gesha coffee, mango, marinethorn blossom honey, papaya juice, petalia honey, pickled eggplant, soybean e wheat.
+- Os 48 itens com regra geral diferente entre as fontes são: 16 discordantes (lista de conferência), 29 com regra só na Fandom (passo 3) e 3 com regra só na oficial, porque a Fandom não tem regra geral para eles (pear juice, plum jam e sea spud jam). A tabela está em `../data/scrape-previo.md`.
+- Item sem página oficial de mesmo nome segue os passos 2 e 3, porque a oficial não informa nada sobre ele. São 517 itens do catálogo nessa situação, dos quais 415 têm presente na Fandom. É a maior mudança desta regra. A captura não confirma se a ausência é real para todos; `catalog/README.md` confirma só para `Amber`. Conferir antes de publicar.
+- Gort fica sem informação em 153 itens do catálogo: 150 sem nenhum dado de presente na Fandom e 3 (pear juice, plum jam e sea spud jam) em que a Fandom não lista Gort nem tem regra geral.
+- Cada fato publicado guarda a fonte. Ícone, nome e tipo não mudam com esta regra.
+
+Exemplos com dado das duas fontes:
+
+- **Almond flour:** oficial e Fandom dão regra geral gosta, sem grau próprio na oficial. Vale gosta para todos os personagens do escopo; Gort gosta pela Fandom (passo 5).
+- **Artichoke:** regra geral gosta nas duas. Oficial: Jack ama, Leah, Raj e Scott não gostam, Macy e Pablo são neutros (passo 1; neutros ocultos). Os demais gostam pela regra geral oficial. Gort gosta pela Fandom (passo 5).
+- **Artichoke kimchi (kimchi):** oficial não tem regra geral; Fandom dá gosta. Oficial: Anne, Jack e Lily amam, e Aaliyah odeia (passo 1). Os demais gostam pela regra geral da Fandom (passo 3). Gort gosta pela Fandom (passo 5).
+- **Barley (cevada):** oficial dá gosta; Fandom dá não gosta. As regras discordam (passo 4): vale gosta para os personagens do escopo, e o par entra na lista de conferência. Gort não gosta, pela Fandom (passo 5).
+- **Giant isopod (gigante):** sem página oficial de mesmo nome (ver a regra sobre item sem página). Fandom dá regra geral não gosta. Agung e Miranjani odeiam, por grau próprio da Fandom diferente da regra geral (passo 2). Os demais não gostam (passo 3). Gort não gosta (passo 5).
 
 Regras que continuam valendo:
 
@@ -111,8 +142,8 @@ Duas entregas, nesta ordem:
 
 - Causa principal (ver Situação atual): a ingestão descarta o token `universal` em `SKIP_NPC_TOKENS`. A entrega (a) publica essas preferências a partir da captura já existente.
 - Escopo conferido na captura: 443 itens nos graus visíveis (gosta 381, não gosta 58, odeia 4, ama 0); 139 deles não têm nenhuma preferência no catálogo hoje.
-- Regra da preferência universal (proposta): ela vale para **os 71 personagens do escopo**, exceto os que o próprio item cita explicitamente em outro grau — **inclusive em neutro**. A citação explícita prevalece sobre a universal. Essa precedência foi conferida em `Module:Gifted item` (28/12/2026). O módulo lista 72 nomes; Ratih e Judge Ross ficam fora por não estarem no catálogo; Gort entra por decisão da usuária (ver Decidido). Ver `scrape-previo.md`, Desvios.
-- Exemplo: `Almond flour` aparece como "gosta" para os 71 personagens do escopo, salvo algum que o item cite explicitamente em outro grau. `Artichoke` aparece como "gosta" para 65 personagens; Jack ama, Leah, Raj e Scott não gostam, e Macy e Pablo ficam neutros e ocultos.
+- Regra da preferência universal (decidido, P-PN7; ver Decidido): ela vale para **os 71 personagens do escopo**, exceto os que o próprio item cita explicitamente em outro grau — **inclusive em neutro**. A citação explícita prevalece sobre a universal. Essa precedência foi conferida em `Module:Gifted item` (28/12/2026). O módulo lista 72 nomes; Ratih e Judge Ross ficam fora por não estarem no catálogo; Gort entra por decisão da usuária. Ver `scrape-previo.md`, Desvios.
+- Exemplos com regra por par: ver Decidido, "Exemplos com dado das duas fontes". Os valores de Almond flour e Artichoke são os de lá.
 - O Service resolve a expansão e a precedência; a UI não expande "universal", não classifica e não aplica exceção. O escopo wiki / save-known continua valendo sobre o resultado (RF-PN.13).
 
 **Entrega (b) — completar com a captura prévia**
@@ -193,12 +224,12 @@ Proposta CA-PN.1 a CA-PN.17:
 
 Proposta nova CA-PRE:
 
-- CA-PRE.1 (entrega a): `Almond flour` aparece como "gosta" para todos os 73 NPCs na ficha de cada NPC e como resumo "Todos gostam, exceto …" na ficha do item, sem depender de nova captura. Se algum NPC for citado pelo item em outro grau, esse NPC sai do resumo e aparece só no grau explícito dele.
+- CA-PRE.1 (entrega a): `Almond flour` aparece como "gosta" para os 71 personagens do escopo na ficha de cada NPC e como resumo "Todos gostam, exceto …" na ficha do item, sem depender de nova captura. Se algum NPC for citado pelo item em outro grau, esse NPC sai do resumo e aparece só no grau explícito dele.
 - CA-PRE.2 (entrega a): os 443 itens universais dos graus visíveis (gosta 381, não gosta 58, odeia 4, ama 0) aparecem para os 71 personagens do escopo, ressalvadas as exceções explícitas; os 139 que hoje não têm preferência nenhuma passam a aparecer. Nenhum fato universal é aplicado à UI pela tela: quem expande é o Service (RF-PRE.3).
-- CA-PRE.3 (entrega b, completude): para um NPC conferido na captura nova, cada item dos quatro graus aparece na aba Presentes e na ficha do item no mesmo grau da captura — inclusive item que hoje não aparece por não estar no catálogo, depois de ingerido. Os 520 itens sem página capturada e os 27 sem grau nenhum estão cobertos por essa conferência.
+- CA-PRE.3 (entrega b, completude): para um NPC conferido na captura nova, cada item dos quatro graus aparece na aba Presentes e na ficha do item no mesmo grau da captura — inclusive item que hoje não aparece por não estar no catálogo, depois de ingerido. Os 517 itens do catálogo sem página oficial de mesmo nome estão cobertos por essa conferência.
 - CA-PRE.4: o relatório de faltantes fecha a conta: itens da captura nos quatro graus = itens publicados no catálogo + itens listados como faltantes, por tipo e por grau, com a causa de cada ausência (a principal é o descarte de `universal`). Faltante continua fora das telas até a ingestão, sem ser inventado; sem fechar essa conta, a completude final não é declarada.
 - CA-PRE.5: um item listado pela wiki só como neutro para um NPC não aparece com grau na aba Presentes nem na ficha do item desse NPC. Se houver preferência universal para o mesmo item, esse NPC entra só na lista de exceções do resumo, sem linha de grau.
-- CA-PRE.6 (efeito na tela, decidido — P-PRE1): na ficha de um NPC, dentro do grau "gosta", os presentes próprios vêm antes dos universais, e os universais ficam recolhidos até abrir. Na ficha de um item universal, aparece uma linha-resumo "Todos gostam, exceto …" em vez de 73 linhas; as exceções continuam individuais e clicáveis.
+- CA-PRE.6 (efeito na tela, decidido — P-PRE1): na ficha de um NPC, dentro do grau "gosta", os presentes próprios vêm antes dos universais, e os universais ficam recolhidos até abrir. Na ficha de um item universal, aparece uma linha-resumo "Todos gostam, exceto …" em vez de 71 linhas; as exceções continuam individuais e clicáveis.
 
 ## Textos (proposta / rascunho)
 
@@ -232,7 +263,7 @@ Permanecem os textos já aprovados de Presentes: Gifts, Configurações, os dois
 - Fato namorável, aniversário (estação e dia) e ilustração representativa por NPC, ingeridos da ficha do personagem na wiki preferida, com a fonte registrada; a ilustração como asset versionado no catálogo. O aniversário vem também da captura das páginas de NPC (`../data/scrape-previo.md`, RF-SCR.17).
 - A lista completa de presentes por NPC e grau, a partir da captura prévia em `../data/scrape-previo.md`, com os itens que faltam no catálogo e o relatório por tipo e grau (RF-PRE.7).
 - Os fatos universais já capturados (443 itens nos graus visíveis), para a entrega (a) sem nova captura. Hoje a ingestão os descarta em `SKIP_NPC_TOKENS` (`scripts/wiki-npc-gift-utils.mjs`); a entrega (a) passa a registrá-los para o Service expandir.
-- Os 520 itens do catálogo sem página capturada e os 27 com página capturada e sem grau nenhum, para a entrega (b).
+- Os 517 itens do catálogo sem página oficial de mesmo nome, para a entrega (b); os 520 e os 27 da captura antiga são situação histórica.
 - Hoje `CatalogNpc` não tem nenhum dos campos novos (namorável, ilustração e aniversário), e a ingestão leu só o campo Gifting das fichas de item.
 
 ## Camadas e estado pessoal
@@ -254,7 +285,8 @@ Types → Config → Repository → Service → Runtime → UI. O fato namoráve
 - **P-PN4 (NPC sem o fato de namorável):** aparece só em Todos. O filtro tem três opções, e "Sem informação" não é opção (RF-PN.6, CA-PN.4).
 - **P-PN5 (conteúdo da ficha do NPC):** ilustração, nome, tag de namorável, presentes e aniversário (estação e dia, ou "Não informado"). A frase que excluía aniversário saiu. Moradia e outros fatos continuam fora; cada um seria feature nova.
 - **P-PRE1 (universais):** presentes próprios primeiro e os que valem para todos recolhidos na ficha do NPC; na ficha do item, "Todos gostam, exceto …" (RF-PRE.8, RF-PRE.9).
-- **Gort (presentes, 28/12/2026, só para o Gort):** os presentes gerais valem para o Gort, e os próprios dele vêm da lista da Fandom. Para os demais personagens, a divergência entre as fontes segue P-PN7.
+- **Gort (presentes, 28/12/2026, só para o Gort):** só a Fandom, nas condições do passo 5 de "Fonte dos presentes" em Decidido. Não herda a regra oficial.
+- **P-PN7 (fonte dos presentes, 28/12/2026, ok conforme recomendação):** a regra por par está em Decidido. Vale só para presentes.
 
 ## Perguntas abertas
 
@@ -272,16 +304,3 @@ Recomendação: sim, três opções, como em RF-PN.3.
 
 A ilustração representativa foi pedida em 28/12/2026 e substitui a proposta anterior de deixar o NPC só com o nome. Proposta: é a arte principal do personagem na ficha da wiki preferida, registrada na ingestão com o arquivo de origem; se a página tiver mais de uma imagem (retrato, corpo inteiro, por exemplo), a captura registra qual foi escolhida. A mesma ilustração vale para a lista de Presentes, a ficha do NPC e o bloco Presentes de NPC da ficha do item.
 Recomendação: arte principal da ficha do personagem, a mesma nos três lugares, com a escolha registrada na captura.
-
-**P-PN7. Quando a wiki oficial e a Fandom divergem sobre um presente, qual fonte vale?**
-
-A regra atual diz que a Fandom só confere divergência, e a wiki oficial prevalece. A usuária decidiu, em 28/12/2026, que o Gort usa a lista da Fandom (ver Decidido). Para os demais, a conferência mostra 4.064 pares diferentes: 733 vêm de presente próprio do personagem e 3.331 da regra geral de 48 itens (`scrape-previo.md`, "Conferência na Fandom").
-
-Recomendação, em ordem:
-
-1. A oficial prevalece quando informa um grau próprio para o personagem ou para o item.
-2. Quando a oficial só tem a regra geral do item e a Fandom traz um grau próprio para o personagem, usa-se o da Fandom, com fonte registrada.
-3. Item cuja regra geral a oficial não informa (`sem regra`, como os kimchis) usa a regra geral da Fandom, com fonte registrada.
-4. O resto fica com a oficial.
-
-Essa recomendação muda a regra "a Fandom só confere divergência" que está em `AGENTS.md`, `.catalog/architecture.md`, `.catalog/domain.md`, `.catalog/tech-solution.md`, `.catalog/interface.md` e `catalog/README.md`. Esses arquivos não foram alterados nesta rodada; se a usuária aprovar, a mudança entra junto com a decisão.

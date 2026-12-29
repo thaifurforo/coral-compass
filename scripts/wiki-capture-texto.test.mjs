@@ -127,7 +127,7 @@ test('nova execução refaz a enumeração: página nova entra, removida sai e c
     assert.equal(final.fechamento.fecha, true)
   }))
 
-test('403 na enumeração grava o cursor e os namespaces incompletos, e a nova execução retoma sem repetir o concluído', () =>
+test('403 na enumeração grava o cursor, os títulos já listados como blocked e os namespaces incompletos; a nova execução retoma sem repetir o concluído', () =>
   comDiretorio(async (raiz) => {
     const wiki = criarWiki([pagina(0, 'A'), pagina(0, 'B'), pagina(0, 'C'), pagina(10, 'D'), pagina(14, 'E')])
     wiki.registro.bloquearNaChamada = 3
@@ -136,7 +136,11 @@ test('403 na enumeração grava o cursor e os namespaces incompletos, e a nova e
     const parcial = lerParcial(raiz)
     assert.equal(parcial.enumeracao.namespaces[0].concluido, true)
     assert.equal(parcial.bloqueio.http, 403)
-    assert.deepEqual(parcial.bloqueio.titulos, [])
+    assert.deepEqual(parcial.bloqueio.titulos, [
+      { titulo: 'A', status: 'blocked' },
+      { titulo: 'B', status: 'blocked' },
+      { titulo: 'C', status: 'blocked' },
+    ])
     assert.deepEqual(parcial.bloqueio.namespacesIncompletos, [10, 14, 828])
     assert.equal(existsSync(join(raiz, ARQUIVO_FINAL)), false)
 

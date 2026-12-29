@@ -198,7 +198,7 @@ Quando o critério pede conferir um fato na ficha de `coralisland.wiki` e o ambi
 
 A ingestão local com Chrome e sessão real continua sendo o caminho quando alguém estiver na própria máquina, passar pela verificação do Cloudflare e ler a wiki nessa sessão. Fetch, navegador sem essa sessão e a própria VM não substituem essa leitura.
 
-A regra de fonte do catálogo publicado não muda. O dado publicado continua sendo o da wiki oficial, com a URL registrada. Quando o Cloudflare bloquear a VM, a captura desse dado acontece fora da VM. A Fandom só confere divergência e não troca a fonte publicada.
+A regra de fonte do catálogo publicado não muda. O dado publicado continua sendo o da wiki oficial, com a URL registrada. Quando o Cloudflare bloquear a VM, a captura desse dado acontece fora da VM. A Fandom só confere divergência e não troca a fonte publicada, exceto nos presentes de NPC (regra por par em `features/npc-e-presentes.md`, Decidido).
 
 ## GitHub Flow, issue, labels e release
 

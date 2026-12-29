@@ -354,9 +354,9 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Tipo de item (campo Type da ficha): wiki oficial registrada na ingestão, com conferência na Fandom quando aplicável.
 - Grupo de ingrediente para filtro: catálogo já publicado com receitas e membros de grupo; o filtro só consulta esse vínculo.
 - Ícone de item, receita, grupo de ingrediente e utensílio: procurar primeiro no jogo local e depois na wiki oficial. Se continuar pendente, anexar imagem manualmente, com fonte `manual-icon`. Usar tipos `game-icon`, `wiki` e `manual-icon` conforme a origem. Nunca usar ilustração representativa como ícone. A Fandom só confere divergências.
-- Nome em pt-BR e ícone do jogo: a instalação local tem prioridade. Só demonstração do jogo comprova texto localizado. Se indisponível, usar lote manual com sugestões e campo livre ou pedir imagem, nunca ilustração representativa. A wiki oficial rege os demais fatos e a Fandom serve só para conferir divergências.
+- Nome em pt-BR e ícone do jogo: a instalação local tem prioridade. Só demonstração do jogo comprova texto localizado. Se indisponível, usar lote manual com sugestões e campo livre ou pedir imagem, nunca ilustração representativa. A wiki oficial rege os demais fatos e a Fandom serve só para conferir divergências, exceto nos presentes de NPC (regra por par em `features/npc-e-presentes.md`, Decidido).
 - Nome em pt-BR aprovado editorialmente ou preservado exige fonte e referência conforme o contrato de `GameTerm`. Guia ou tradução literal não confirmam texto do jogo.
-- Presente de NPC e nome de NPC: wiki preferida `coralisland.wiki`, com divergência anotada e Fandom só para conferência. Nome de NPC e de grau em pt-BR segue o texto do jogo quando confirmado.
+- Presente de NPC: regra por par personagem × item em `features/npc-e-presentes.md` (Decidido), com fonte por fato. Nome de NPC: wiki preferida `coralisland.wiki`, com divergência anotada e Fandom só para conferência. Nome de NPC e de grau em pt-BR segue o texto do jogo quando confirmado.
 
 ### Estado pessoal
 - Navegador da jogadora e arquivo de exportação.
