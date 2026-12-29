@@ -12,7 +12,7 @@ Limite: documentação e proposta. Não altera código, catálogo, PRD nem roadm
 
 ## Situação atual
 
-Conferido em `catalog/catalog.json` (`mvp-0.8.0`: 1.097 itens, 73 NPCs, 1.645 preferências, 89 fatos de plantio) e no código em 28/12/2026.
+Conferido em `catalog/catalog.json` (`mvp-0.8.0`: 1.097 itens, 73 NPCs, 1.645 preferências, 89 fatos de plantio) e no código em 28/12/2026. A [T-49](scrape-previo.md#conferência-da-t-49-29122026) uniu os cadastros duplicados em 29/12/2026: `mvp-0.8.5` tem 71 NPCs e as mesmas 1.645 preferências.
 
 ### 1. `seasons` como texto
 
@@ -50,7 +50,7 @@ Conferido em `catalog/catalog.json` (`mvp-0.8.0`: 1.097 itens, 73 NPCs, 1.645 pr
 ### 5. Campos de NPC
 
 - `CatalogNpc` é `{ id, termId }`. Não há namorável nem ilustração. `readNpcs` ignora campos extras e `gift-consult.ts` entrega só id e nome.
-- Os 73 NPCs têm nome em pt-BR não confirmado. A captura de 28/12/2026 tem 91 páginas de personagem; 73 entradas do catálogo resolvem para 71 páginas (`Krakatoa` e `Miranjani` não têm página própria). Namorável na wiki: 30 entradas no catálogo, 29 pessoas (Miranjani e Princess Miranjani são uma só); `Raina` é namorável e não está no catálogo. Nenhuma página traz `dateable = No`.
+- Na versão histórica `mvp-0.8.0`, os 73 NPCs tinham nome em pt-BR não confirmado. A captura de 28/12/2026 tem 91 páginas de personagem; os 71 NPCs atuais resolvem para 71 páginas. Dessas, 29 têm `dateable = Yes`; `Raina` também é namorável e não está no catálogo. Nenhuma página traz `dateable = No`.
 
 ### 6. Semente ligada ao produto
 
@@ -178,7 +178,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 - `gift-consult.ts` devolve fato e ilustração resolvidos em `NpcListEntry`, na ficha do NPC e no bloco da ficha do item.
 - O asset fica em diretório próprio, fora de `icons` e de `catalog/icons/`. O formato é combinado com o pipeline das issues 135–138.
 - **Risco:** médio. Conflito provável com as issues 132 e 135–138. NPC sem fato fica em Todos e fora dos dois recortes estreitos. Ilustração ausente não vira imagem quebrada.
-- **Prova:** os 73 NPCs, ids, termos, nomes e preferências iguais. Fixture com `dateable` verdadeiro, falso e nulo, e com ilustração informada e ausente, faz ida e volta no loader. Fonte ou caminho inválido é recusado. Nenhuma linha de tradução ou ícone muda.
+- **Prova:** os 71 NPCs, ids, termos, nomes e preferências iguais. Fixture com `dateable` verdadeiro, falso e nulo, e com ilustração informada e ausente, faz ida e volta no loader. Fonte ou caminho inválido é recusado. Nenhuma linha de tradução ou ícone muda.
 
 ### 5. Semente ligada ao produto e dados de plantio
 
@@ -338,7 +338,7 @@ Proposta RF-REF.1 a RF-REF.22:
 - RF-REF.10: `PlantingFact` ganha vínculo explícito com semente, custo, lojas, rendimento e status, por id vindo da captura.
 - RF-REF.11: nomes de semente e loja seguem a regra de termo do jogo; loja usa termo de lugar.
 - RF-REF.12: a ingestão lê crescimento e rebrota capturados; `missing` quando faltar.
-- RF-REF.13: ids e fatos existentes (1.097 itens, 73 NPCs, 1.645 preferências, 89 fatos, receitas, grupos, ofertas e ícones) permanecem iguais, salvo deltas declarados.
+- RF-REF.13: ids e fatos existentes (1.097 itens, 71 NPCs, 1.645 preferências, 89 fatos, receitas, grupos, ofertas e ícones) permanecem iguais, salvo deltas declarados.
 - RF-REF.14: estado pessoal, exportação, armazenamento e leitura de save não mudam; `GIFT_KNOWLEDGE_FROM_SAVE_ENABLED` segue falso.
 - RF-REF.15: camadas mantidas (Types, Config, Repository, Service, Runtime, UI); traduções e ícones das issues 132 e 135–138 não são duplicados.
 - RF-REF.16: guardar fatos gerais por item e grau e aplicar a [regra por par](../features/npc-e-presentes.md#decidido). O Service expande o resultado. Na ficha do item a parte geral é um resumo; na ficha do NPC, fica recolhida.
@@ -363,7 +363,7 @@ Proposta CA-REF.1 a CA-REF.19 (CA-REF.20 a CA-REF.24 estão na seção 7):
 - CA-REF.6: fixture com `dateable` verdadeiro, falso e nulo, ilustração informada e ausente, e aniversário informado e ausente, faz ida e volta; fonte ou caminho inválido é recusado; `missing` não gera caminho quebrado.
 - CA-REF.7: para os 89 produtos, o relatório mostra a semente por id ou motivo. Banana resolve `Banana seedling`, 800, Sam's General Store, rank E e rendimento 2. No catálogo, não informado fica `null` ou `missing`, nunca 1 ou 0; o 1 do lucro mínimo é do Service e sai com indicação (P-SCR2).
 - CA-REF.8: campos antigos dos 89 fatos iguais; golden de `listPlantings` ignorando campos novos é idêntico; a ingestão não usa 10/4 nem 28/4 quando há dado capturado.
-- CA-REF.9: 1.097 itens, 73 NPCs, 1.645 preferências, 89 fatos, receitas, grupos e ofertas mantêm ids e nomes; diffs se limitam aos deltas declarados.
+- CA-REF.9: 1.097 itens, 71 NPCs, 1.645 preferências, 89 fatos, receitas, grupos e ofertas mantêm ids e nomes; diffs se limitam aos deltas declarados.
 - CA-REF.10: `schemaVersion` 2, exportação e armazenamento passam sem mudança; `GIFT_KNOWLEDGE_FROM_SAVE_ENABLED` segue falso; nenhum módulo lê save.
 - CA-REF.11: o diff não altera arquivos das issues 132 e 135–138, exceto na seção 7, coordenada com elas, e na proposta 6, feita depois delas; o PR registra a coordenação de versão e assets com a outra frente.
 - CA-REF.12: a UI não tem cálculo de preço, classificação de namorável, tradução, escolha de ilustração por id nem semente por nome.

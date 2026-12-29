@@ -8,11 +8,6 @@ const PNG_SIGNATURE = Buffer.from('89504e470d0a1a0a', 'hex')
 const PNG_END = Buffer.from('0000000049454e44ae426082', 'hex')
 const REPORT_PATH = '.ingest/audit-catalog.json'
 const BATCH_PATH = '.ingest/review-batch.md'
-const NPC_MERGE_ISSUE = 'https://github.com/thaifurforo/coral-compass/issues/144'
-const DUPLICATE_NPCS = new Map([
-  ['krakatoa', 'king-krakatoa'],
-  ['miranjani', 'princess-miranjani'],
-])
 const CONTEXT = {
   item: 'Busca, ficha do item e Inventário',
   recipe: 'Receitas: lista e ficha',
@@ -351,20 +346,6 @@ export function auditCatalog(catalog, catalogRoot) {
     || entry.reason === 'evidencia-insuficiente' && entry.field === 'ptBrStatus')
   const translationReview = translationGaps.map((gap) => {
     const kind = gap.termKind
-    const counterpart = kind === 'npc' && terms.get(DUPLICATE_NPCS.get(gap.id))
-    const duplicate = gap.ptBrStatus === 'unconfirmed' && counterpart?.kind === 'npc'
-      && counterpart.ptBrStatus === 'confirmed' && !ptBrIssue(counterpart, sources)
-    const sourceIds = [gap.sourceId, gap.ptBrSourceId]
-    const attemptedSources = []
-    const target = describeTarget(kind, gap.id, gap.id, [])
-    let reason = REVIEW_REASON[gap.reason]
-    if (duplicate) {
-      const proofId = counterpart.ptBrSourceId ?? counterpart.sourceId
-      sourceIds.push(proofId)
-      attemptedSources.push(`${sourceLabel(proofId)} — “${counterpart.namePtBr}” confirmado para o cadastro com título.`)
-      reason = `Cadastro duplicado. A conferência na tela registrou “${counterpart.namePtBr}” para “${counterpart.nameEn}”. A unificação está na issue #144.`
-      target.links.push({ kind: 'npc', id: counterpart.id, name: counterpart.nameEn })
-    }
     return {
       key: translationKey(kind, gap.id, gap.nameEn),
       id: gap.id,
@@ -372,11 +353,10 @@ export function auditCatalog(catalog, catalogRoot) {
       ...(kind === 'unlock' && { termId: gap.id }),
       original: gap.nameEn ?? gap.id,
       candidate: gap.namePtBr,
-      ...target,
-      registeredSources: sourceIds.filter(hasText).map(sourceLabel),
-      attemptedSources,
-      reason,
-      ...(duplicate && { issue: NPC_MERGE_ISSUE, recommended: counterpart.namePtBr }),
+      ...describeTarget(kind, gap.id, gap.id, []),
+      registeredSources: [gap.sourceId, gap.ptBrSourceId].filter(hasText).map(sourceLabel),
+      attemptedSources: [],
+      reason: REVIEW_REASON[gap.reason],
     }
   })
   for (const [original, recipeIds] of unlocks) {
@@ -451,7 +431,7 @@ export function buildReviewBatch(audit, revision) {
       requests.set(target.key, sameRequest)
     }
     const pending = orderedValues(requests).map((matches) => {
-      const { key, kind, id, original, localized, issue, recommended } = matches[0]
+      const { key, kind, id, original, localized } = matches[0]
       const candidates = uniqueSorted(matches.map((match) => match.candidate)
         .filter((candidate) => hasText(candidate) && candidate !== original))
       const adjustment = matches.find((match) => match.adjustment)?.adjustment
@@ -475,17 +455,12 @@ export function buildReviewBatch(audit, revision) {
         const file = `${kind}-${encodeURIComponent(id)}.png`
         entry.attachment = `Salve em .ingest/review-attachments/${file} e informe abaixo a tela do jogo ou a página do arquivo na wiki oficial.`
       } else {
-        if (issue) entry.issue = issue
         const context = entry.context.find((line) => line === CONTEXT[kind]) ?? entry.context[0]
         entry.suggestions = [
-          ...(recommended ? [`Recomendado: usar “${recommended}”, já confirmado na tela, ao unificar o cadastro em “${context}”.`] : []),
-          recommended ? `Manter “${original}” provisoriamente até concluir a unificação.`
-            : `Manter “${original}” provisoriamente enquanto o texto em pt-BR não for demonstrado.`,
+          `Manter “${original}” provisoriamente enquanto o texto em pt-BR não for demonstrado.`,
           ...candidates.map((candidate) => `Revisar “${candidate}”, texto registrado ainda não confirmado para este contexto.`),
-          ...(!recommended ? [
-            `Usar o texto que o jogo em pt-BR mostrar em “${context}”, com uma captura da tela.`,
-            'Se o jogo não trouxer um texto para esse contexto, propor uma versão editorial para aprovação no campo livre.',
-          ] : []),
+          `Usar o texto que o jogo em pt-BR mostrar em “${context}”, com uma captura da tela.`,
+          'Se o jogo não trouxer um texto para esse contexto, propor uma versão editorial para aprovação no campo livre.',
         ]
       }
       return entry
@@ -513,8 +488,7 @@ export function renderReviewBatch(batch) {
   if (adjustments.length > 0) lines.push(`- Pendências de ícones que são ajustes internos: ${adjustments.length}.`)
   if (batch.entries.length === 0) lines.push('', 'Nenhuma pendência.')
   const sections = [
-    ['Traduções para responder', batch.entries.filter((entry) => entry.suggestions && !entry.issue)],
-    ['Traduções encaminhadas para unificação', batch.entries.filter((entry) => entry.issue)],
+    ['Traduções para responder', batch.entries.filter((entry) => entry.suggestions)],
     ['Ícones para anexar', batch.entries.filter((entry) => entry.attachment)],
     ['Ajustes internos de ícones', adjustments],
   ]
@@ -533,7 +507,6 @@ export function renderReviewBatch(batch) {
       if (entry.links.length > 0) lines.push(`- Vínculos: ${entry.links.map(({ name, id }) => `${name} (${id})`).join('; ')}`)
       if (entry.attachment) lines.push(`- Anexo: ${entry.attachment}`, '- Origem da imagem: _____')
       if (entry.adjustment) lines.push(`- Ajuste interno: ${entry.adjustment}`)
-      if (entry.issue) lines.push(`- Acompanhe na [issue #144](${entry.issue}). A resposta aqui é opcional.`)
       if (entry.suggestions) {
         lines.push('', ...entry.suggestions.map((suggestion) => `- [ ] ${suggestion}`),
           '- Outro texto ou observação: _____', '- Evidência (tela do jogo ou referência da decisão editorial): _____')

@@ -73,7 +73,7 @@ test('exportar, limpar e importar restaura marcações, inventário e idioma', a
   }
   expect(afterClear.language).toBe('pt-BR')
   expect(afterClear.personalState.inventory).toEqual({})
-  expect(afterClear.catalogVersion).toBe('mvp-0.8.4')
+  expect(afterClear.catalogVersion).toBe('mvp-0.8.5')
 
   const imported = importPlayerState(exported.file.contents, { personalStorage: storage })
   expect(imported.ok).toBe(true)
@@ -95,7 +95,49 @@ test('exportar, limpar e importar restaura marcações, inventário e idioma', a
   }
   expect(restored.personalState).toEqual(savedState)
   expect(restored.language).toBe('en')
-  expect(restored.catalogVersion).toBe('mvp-0.8.4')
+  expect(restored.catalogVersion).toBe('mvp-0.8.5')
+})
+
+test('importa presentes conhecidos com ids antigos e grava somente os ids atuais', () => {
+  const storage = createMemoryPersonalStorage()
+  const state = {
+    ...savedState,
+    knownGiftFacts: ['miranjani:archer:like', 'princess-miranjani:archer:like', 'krakatoa:cockle:love'],
+  }
+  const expected = { ...state, knownGiftFacts: ['princess-miranjani:archer:like', 'king-krakatoa:cockle:love'] }
+
+  expect(importPlayerState(JSON.stringify(state), { personalStorage: storage })).toMatchObject({
+    ok: true,
+    personalState: expected,
+  })
+  expect(JSON.parse(storage.getItem(PERSONAL_STORAGE_KEY) ?? 'null')).toEqual(expected)
+})
+
+test('T-49: exporta ids atuais após ler estado antigo do navegador', () => {
+  const storage = createMemoryPersonalStorage({
+    [PERSONAL_STORAGE_KEY]: JSON.stringify({ ...savedState, knownGiftFacts: ['krakatoa:cockle:love', 'miranjani:archer:like'] }),
+  })
+  const exported = exportPlayerState({ personalStorage: storage })
+  expect(exported.ok).toBe(true)
+  if (!exported.ok) return
+  expect(JSON.parse(exported.file.contents).knownGiftFacts).toEqual(['king-krakatoa:cockle:love', 'princess-miranjani:archer:like'])
+})
+
+test('T-49: array de presentes inválido é descartado na importação', () => {
+  const storage = createMemoryPersonalStorage()
+  const imported = importPlayerState(JSON.stringify({ ...savedState, knownGiftFacts: ['krakatoa:cockle:love', 1] }), { personalStorage: storage })
+  expect(imported.ok).toBe(true)
+  if (!imported.ok) return
+  expect(imported.personalState.knownGiftFacts).toEqual([])
+})
+
+test('T-49: importação preserva chaves desconhecidas e malformadas', () => {
+  const storage = createMemoryPersonalStorage()
+  const knownGiftFacts = ['npc-novo:item-novo:love', 'krakatoa::love', 'miranjani:archer:neutral']
+  const imported = importPlayerState(JSON.stringify({ ...savedState, knownGiftFacts }), { personalStorage: storage })
+  expect(imported.ok).toBe(true)
+  if (!imported.ok) return
+  expect(imported.personalState.knownGiftFacts).toEqual(knownGiftFacts)
 })
 
 test('arquivo do schema 1 importa sem apagar inventário e marcações', async () => {
@@ -185,7 +227,7 @@ test('limpar o estado pessoal volta o idioma a pt-BR e o catálogo permanece', a
   if (!started.ok) {
     return
   }
-  expect(started.catalogVersion).toBe('mvp-0.8.4')
+  expect(started.catalogVersion).toBe('mvp-0.8.5')
   expect(started.language).toBe('pt-BR')
   expect(started.personalState.museumMarks).toEqual({})
 })

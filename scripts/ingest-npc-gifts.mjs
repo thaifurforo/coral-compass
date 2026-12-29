@@ -8,6 +8,7 @@ import {
   giftGradeTermId,
   GIFT_GRADES,
   resolveItemWikiTitle,
+  resolveNpcName,
   wikiSourceIdForItem,
 } from './wiki-npc-gift-utils.mjs'
 
@@ -17,7 +18,7 @@ const catalogPath = join(root, 'catalog', 'catalog.json')
 const fichaPath = join(root, '.ingest', 'item-wiki-ficha.json')
 const entriesPath = join(root, '.ingest', 'game-locres', 'entries.json')
 const CAPTURED_AT = '2026-12-27'
-const CATALOG_VERSION = 'mvp-0.8.0'
+const CATALOG_VERSION = 'mvp-0.8.5'
 
 function wikiUrl(title) {
   return `https://coralisland.wiki/wiki/${encodeURIComponent(title.replace(/ /g, '_')).replace(/%2F/g, '/')}`
@@ -58,11 +59,15 @@ const groupsBefore = JSON.stringify(catalog.ingredientGroups)
 const itemTypesBefore = JSON.stringify(catalog.itemTypes)
 const itemTypeMembersBefore = JSON.stringify(catalog.itemTypeMembers)
 
+const replacedNpcIds = new Set(catalog.terms
+  .filter((term) => term.kind === 'npc' && resolveNpcName(term.nameEn) !== term.nameEn)
+  .map((term) => term.id))
 catalog.terms = catalog.terms.filter((term) => term.kind !== 'npc' && term.kind !== 'gift-grade')
 catalog.npcs = []
 catalog.giftPreferences = []
 catalog.fieldTraces = (catalog.fieldTraces ?? []).filter(
-  (trace) => trace.fieldName !== 'giftPreference' && trace.entityKind !== 'giftPreference',
+  (trace) => trace.fieldName !== 'giftPreference' && trace.entityKind !== 'giftPreference'
+    && !(trace.entityKind === 'term' && replacedNpcIds.has(trace.entityId)),
 )
 
 const itemIds = new Set(catalog.items.map((item) => item.id))
@@ -172,12 +177,14 @@ for (const [npcId, nameEn] of [...npcNames.entries()].sort((left, right) => left
     })
     termsById.set(npcId, catalog.terms[catalog.terms.length - 1])
     reservedTermIds.add(npcId)
-    catalog.fieldTraces.push({
-      entityKind: 'term',
-      entityId: npcId,
-      fieldName: 'nameEn',
-      sourceId: officialWikiSource,
-    })
+    if (!hasTrace(catalog.fieldTraces, 'term', npcId, 'nameEn')) {
+      catalog.fieldTraces.push({
+        entityKind: 'term',
+        entityId: npcId,
+        fieldName: 'nameEn',
+        sourceId: officialWikiSource,
+      })
+    }
   }
   npcs.push({ id: npcId, termId: npcId })
 }

@@ -26,6 +26,11 @@ const UNAVAILABLE_MESSAGE =
 const INVALID_MESSAGE =
   'O estado pessoal gravado está inválido. O catálogo continua disponível.'
 
+const GIFT_NPC_ID_ALIASES = new Map([
+  ['krakatoa', 'king-krakatoa'],
+  ['miranjani', 'princess-miranjani'],
+])
+
 function persistError(code: PersonalStateError['code'], message: string): PersonalStateError {
   return { code, message }
 }
@@ -84,7 +89,22 @@ function readKnownGiftFacts(value: unknown): string[] {
   if (!Array.isArray(value) || value.some((entry) => typeof entry !== 'string')) {
     return []
   }
-  return [...value]
+  const knownFacts: string[] = []
+  const mergedFacts = new Set<string>()
+  for (const key of value as string[]) {
+    const match = /^(krakatoa|king-krakatoa|miranjani|princess-miranjani):([a-z0-9]+(?:-[a-z0-9]+)*):(love|like|dislike|hate)$/.exec(key)
+    if (!match) {
+      knownFacts.push(key)
+      continue
+    }
+    const [, npcId, itemId, grade] = match
+    const currentKey = `${GIFT_NPC_ID_ALIASES.get(npcId) ?? npcId}:${itemId}:${grade}`
+    if (!mergedFacts.has(currentKey)) {
+      mergedFacts.add(currentKey)
+      knownFacts.push(currentKey)
+    }
+  }
+  return knownFacts
 }
 
 function readPreferenceRecord(value: unknown): Record<string, 'sell' | 'keep'> | null {

@@ -294,7 +294,7 @@ Nenhuma.
 | Rendimento por colheita | Não existe | Prosa da wiki em 19 frutíferas (12 com 2, 7 com 3); 70 sem fonte; `yieldPerHarvest` proposto | B. Sem fonte, conta 1 com indicação (P-SCR2); pendência: validar os valores reais com a usuária e depois atualizar os dados |
 | Custo da semente | Não existe | `seed_price` nas 89 fichas; `seedCost` proposto | B |
 | Classificação da Cidade | 74 com rank; 15 oceânicos sem | Tabela e ficha | B |
-| Aniversário do NPC | Não existe em `CatalogNpc` (73 NPCs) | Página do NPC (RF-SCR.17), capturada; 9 de 73 sem data, "não informado" | Aniversários do dia e ficha do NPC |
+| Aniversário do NPC | Não existe em `CatalogNpc` (71 NPCs) | Página do NPC (RF-SCR.17), capturada; 9 de 71 sem data, "não informado" | Aniversários do dia e ficha do NPC |
 
 ## Camadas e estado pessoal
 
