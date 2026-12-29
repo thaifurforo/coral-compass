@@ -189,6 +189,21 @@ test('Tab e Shift+Tab revelam o foco atrás do aviso', async ({ page }) => {
   await expectVisibleAlert(page, alert, settings)
 })
 
+test('Enter revela controle já focado após rolagem sob o aviso', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 420 })
+  const alert = await showPersistenceAlert(page)
+  const settings = page.getByRole('button', { name: 'Configurações', exact: true })
+  const exportButton = page.getByRole('button', { name: 'Exportar', exact: true })
+  await exportButton.focus()
+  await page.keyboard.press('Shift+Tab')
+  await expect(settings).toBeFocused()
+  expect((await partiallyCover(settings)).partial).toBe(true)
+
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('heading', { name: 'Configurações', exact: true })).toBeVisible()
+  await expectVisibleAlert(page, alert, settings)
+})
+
 test.describe('aviso a 200% de zoom em 320 × 300', () => {
   // Metade da janela CSS com escala de dispositivo 2 mantém a captura em 320 × 300.
   test.use({ viewport: { width: 160, height: 150 }, deviceScaleFactor: 2 })
