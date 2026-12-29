@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "catalogVersion": "mvp-0.8.4",
+    "catalogVersion": "mvp-0.8.5",
     "generatedAt": "2026-12-28",
     "notes": "Catálogo com NPCs e preferências de presente pelo campo Gifting da ficha em coralisland.wiki, tipos de item, itens de consulta e crafting, receitas do menu Criação e receitas de processamento. Grupos de ingrediente de mvp-0.6.1 preservados. Grau neutro não entra. Só entra presente cujo item já está no catálogo. Nomes em pt-BR confirmados pelo Game.locres quando disponível."
   },
@@ -25916,14 +25916,6 @@
       "ptBrReference": "NPCName:Kira"
     },
     {
-      "id": "krakatoa",
-      "kind": "npc",
-      "nameEn": "Krakatoa",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
       "id": "leah",
       "kind": "npc",
       "nameEn": "Leah",
@@ -25992,14 +25984,6 @@
       "sourceId": "wiki-official-gifts",
       "ptBrSourceId": "npc-preserved-name",
       "ptBrReference": "NPCName:Millie"
-    },
-    {
-      "id": "miranjani",
-      "kind": "npc",
-      "nameEn": "Miranjani",
-      "namePtBr": null,
-      "ptBrStatus": "unconfirmed",
-      "sourceId": "wiki-official-gifts"
     },
     {
       "id": "nina",
@@ -104344,12 +104328,6 @@
     },
     {
       "entityKind": "term",
-      "entityId": "krakatoa",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
-      "entityKind": "term",
       "entityId": "leah",
       "fieldName": "nameEn",
       "sourceId": "wiki-official-gifts"
@@ -104392,7 +104370,7 @@
     },
     {
       "entityKind": "term",
-      "entityId": "miranjani",
+      "entityId": "princess-miranjani",
       "fieldName": "nameEn",
       "sourceId": "wiki-official-gifts"
     },
@@ -104429,12 +104407,6 @@
     {
       "entityKind": "term",
       "entityId": "paul",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
-      "entityKind": "term",
-      "entityId": "princess-miranjani",
       "fieldName": "nameEn",
       "sourceId": "wiki-official-gifts"
     },
@@ -104770,19 +104742,7 @@
     },
     {
       "entityKind": "term",
-      "entityId": "king-krakatoa",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
-      "entityKind": "term",
       "entityId": "kira",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
-      "entityKind": "term",
-      "entityId": "krakatoa",
       "fieldName": "nameEn",
       "sourceId": "wiki-official-gifts"
     },
@@ -104830,12 +104790,6 @@
     },
     {
       "entityKind": "term",
-      "entityId": "miranjani",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
-      "entityKind": "term",
       "entityId": "nina",
       "fieldName": "nameEn",
       "sourceId": "wiki-official-gifts"
@@ -104867,12 +104821,6 @@
     {
       "entityKind": "term",
       "entityId": "paul",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
-      "entityKind": "term",
-      "entityId": "princess-miranjani",
       "fieldName": "nameEn",
       "sourceId": "wiki-official-gifts"
     },
@@ -105208,19 +105156,7 @@
     },
     {
       "entityKind": "term",
-      "entityId": "king-krakatoa",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
-      "entityKind": "term",
       "entityId": "kira",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
-      "entityKind": "term",
-      "entityId": "krakatoa",
       "fieldName": "nameEn",
       "sourceId": "wiki-official-gifts"
     },
@@ -105268,12 +105204,6 @@
     },
     {
       "entityKind": "term",
-      "entityId": "miranjani",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
-      "entityKind": "term",
       "entityId": "nina",
       "fieldName": "nameEn",
       "sourceId": "wiki-official-gifts"
@@ -105305,12 +105235,6 @@
     {
       "entityKind": "term",
       "entityId": "paul",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
-      "entityKind": "term",
-      "entityId": "princess-miranjani",
       "fieldName": "nameEn",
       "sourceId": "wiki-official-gifts"
     },
@@ -105646,19 +105570,7 @@
     },
     {
       "entityKind": "term",
-      "entityId": "king-krakatoa",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
-      "entityKind": "term",
       "entityId": "kira",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
-      "entityKind": "term",
-      "entityId": "krakatoa",
       "fieldName": "nameEn",
       "sourceId": "wiki-official-gifts"
     },
@@ -105706,12 +105618,6 @@
     },
     {
       "entityKind": "term",
-      "entityId": "miranjani",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
-      "entityKind": "term",
       "entityId": "nina",
       "fieldName": "nameEn",
       "sourceId": "wiki-official-gifts"
@@ -105743,12 +105649,6 @@
     {
       "entityKind": "term",
       "entityId": "paul",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-official-gifts"
-    },
-    {
-      "entityKind": "term",
-      "entityId": "princess-miranjani",
       "fieldName": "nameEn",
       "sourceId": "wiki-official-gifts"
     },
@@ -116548,10 +116448,6 @@
       "termId": "kira"
     },
     {
-      "id": "krakatoa",
-      "termId": "krakatoa"
-    },
-    {
       "id": "leah",
       "termId": "leah"
     },
@@ -116578,10 +116474,6 @@
     {
       "id": "millie",
       "termId": "millie"
-    },
-    {
-      "id": "miranjani",
-      "termId": "miranjani"
     },
     {
       "id": "nina",
@@ -120867,9 +120759,45 @@
     },
     {
       "npcId": "king-krakatoa",
+      "itemId": "clam-shell",
+      "grade": "love",
+      "sourceId": "wiki-clam-shell"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "cockle",
+      "grade": "love",
+      "sourceId": "wiki-cockle"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "flame-scallop",
+      "grade": "love",
+      "sourceId": "wiki-flame-scallop"
+    },
+    {
+      "npcId": "king-krakatoa",
       "itemId": "goldglow-jam",
       "grade": "like",
       "sourceId": "wiki-goldglow-jam"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "junonia-shell",
+      "grade": "love",
+      "sourceId": "wiki-junonia-shell"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "murex",
+      "grade": "love",
+      "sourceId": "wiki-murex"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "purple-cowry-shell",
+      "grade": "love",
+      "sourceId": "wiki-purple-cowry-shell"
     },
     {
       "npcId": "king-krakatoa",
@@ -120894,6 +120822,12 @@
       "itemId": "sproutfruit-jam",
       "grade": "like",
       "sourceId": "wiki-sproutfruit-jam"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "sunray-venus-shell",
+      "grade": "love",
+      "sourceId": "wiki-sunray-venus-shell"
     },
     {
       "npcId": "kira",
@@ -120924,48 +120858,6 @@
       "itemId": "violet",
       "grade": "hate",
       "sourceId": "wiki-violet"
-    },
-    {
-      "npcId": "krakatoa",
-      "itemId": "clam-shell",
-      "grade": "love",
-      "sourceId": "wiki-clam-shell"
-    },
-    {
-      "npcId": "krakatoa",
-      "itemId": "cockle",
-      "grade": "love",
-      "sourceId": "wiki-cockle"
-    },
-    {
-      "npcId": "krakatoa",
-      "itemId": "flame-scallop",
-      "grade": "love",
-      "sourceId": "wiki-flame-scallop"
-    },
-    {
-      "npcId": "krakatoa",
-      "itemId": "junonia-shell",
-      "grade": "love",
-      "sourceId": "wiki-junonia-shell"
-    },
-    {
-      "npcId": "krakatoa",
-      "itemId": "murex",
-      "grade": "love",
-      "sourceId": "wiki-murex"
-    },
-    {
-      "npcId": "krakatoa",
-      "itemId": "purple-cowry-shell",
-      "grade": "love",
-      "sourceId": "wiki-purple-cowry-shell"
-    },
-    {
-      "npcId": "krakatoa",
-      "itemId": "sunray-venus-shell",
-      "grade": "love",
-      "sourceId": "wiki-sunray-venus-shell"
     },
     {
       "npcId": "leah",
@@ -122882,60 +122774,6 @@
       "sourceId": "wiki-veggie-ramen"
     },
     {
-      "npcId": "miranjani",
-      "itemId": "arapaima",
-      "grade": "like",
-      "sourceId": "wiki-arapaima"
-    },
-    {
-      "npcId": "miranjani",
-      "itemId": "archer",
-      "grade": "like",
-      "sourceId": "wiki-archer"
-    },
-    {
-      "npcId": "miranjani",
-      "itemId": "clam-shell",
-      "grade": "love",
-      "sourceId": "wiki-clam-shell"
-    },
-    {
-      "npcId": "miranjani",
-      "itemId": "cockle",
-      "grade": "love",
-      "sourceId": "wiki-cockle"
-    },
-    {
-      "npcId": "miranjani",
-      "itemId": "flame-scallop",
-      "grade": "love",
-      "sourceId": "wiki-flame-scallop"
-    },
-    {
-      "npcId": "miranjani",
-      "itemId": "junonia-shell",
-      "grade": "love",
-      "sourceId": "wiki-junonia-shell"
-    },
-    {
-      "npcId": "miranjani",
-      "itemId": "murex",
-      "grade": "love",
-      "sourceId": "wiki-murex"
-    },
-    {
-      "npcId": "miranjani",
-      "itemId": "purple-cowry-shell",
-      "grade": "love",
-      "sourceId": "wiki-purple-cowry-shell"
-    },
-    {
-      "npcId": "miranjani",
-      "itemId": "sunray-venus-shell",
-      "grade": "love",
-      "sourceId": "wiki-sunray-venus-shell"
-    },
-    {
       "npcId": "nina",
       "itemId": "apple-juice",
       "grade": "love",
@@ -123921,9 +123759,33 @@
     },
     {
       "npcId": "princess-miranjani",
+      "itemId": "arapaima",
+      "grade": "like",
+      "sourceId": "wiki-arapaima"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "archer",
+      "grade": "like",
+      "sourceId": "wiki-archer"
+    },
+    {
+      "npcId": "princess-miranjani",
       "itemId": "black-beauty-eggplant",
       "grade": "love",
       "sourceId": "wiki-black-beauty-eggplant"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "clam-shell",
+      "grade": "love",
+      "sourceId": "wiki-clam-shell"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "cockle",
+      "grade": "love",
+      "sourceId": "wiki-cockle"
     },
     {
       "npcId": "princess-miranjani",
@@ -123939,9 +123801,21 @@
     },
     {
       "npcId": "princess-miranjani",
+      "itemId": "flame-scallop",
+      "grade": "love",
+      "sourceId": "wiki-flame-scallop"
+    },
+    {
+      "npcId": "princess-miranjani",
       "itemId": "goldglow-jam",
       "grade": "love",
       "sourceId": "wiki-goldglow-jam"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "junonia-shell",
+      "grade": "love",
+      "sourceId": "wiki-junonia-shell"
     },
     {
       "npcId": "princess-miranjani",
@@ -123957,9 +123831,21 @@
     },
     {
       "npcId": "princess-miranjani",
+      "itemId": "murex",
+      "grade": "love",
+      "sourceId": "wiki-murex"
+    },
+    {
+      "npcId": "princess-miranjani",
       "itemId": "olive-jam",
       "grade": "love",
       "sourceId": "wiki-olive-jam"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "purple-cowry-shell",
+      "grade": "love",
+      "sourceId": "wiki-purple-cowry-shell"
     },
     {
       "npcId": "princess-miranjani",
@@ -123984,6 +123870,12 @@
       "itemId": "sproutfruit-jam",
       "grade": "love",
       "sourceId": "wiki-sproutfruit-jam"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "sunray-venus-shell",
+      "grade": "love",
+      "sourceId": "wiki-sunray-venus-shell"
     },
     {
       "npcId": "queen-nanda-devi",

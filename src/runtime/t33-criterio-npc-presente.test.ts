@@ -95,11 +95,10 @@ test('CA-PM-06a.9 feliz: Runtime avisa só o NPC pendente, não o preservado nem
   }
 
   const ben = started.catalog.terms.find((term) => term.id === 'ben')
-  const pendingNpc = started.catalog.terms.find((term) => term.id === 'krakatoa')
+  const pendingNpc = { id: 'npc-example', kind: 'npc', nameEn: 'Example NPC', namePtBr: null, ptBrStatus: 'unconfirmed', sourceId: 'wiki-official-gifts' } as const
   const love = started.catalog.terms.find((term) => term.id === 'gift-grade-love')
   const turnip = started.catalog.terms.find((term) => term.id === 'turnip')
   expect(ben).toBeTruthy()
-  expect(pendingNpc).toBeTruthy()
   expect(love).toBeTruthy()
   expect(turnip).toBeTruthy()
 
@@ -107,8 +106,8 @@ test('CA-PM-06a.9 feliz: Runtime avisa só o NPC pendente, não o preservado nem
   expect(benName.text).toBe('Ben')
   expect(displayNameWarningVisible(benName)).toBe(false)
 
-  const pendingName = resolveTermDisplayName(pendingNpc!, 'pt-BR')
-  expect(pendingName.text).toBe('Krakatoa')
+  const pendingName = resolveTermDisplayName(pendingNpc, 'pt-BR')
+  expect(pendingName.text).toBe('Example NPC')
   expect(displayNameWarningVisible(pendingName)).toBe(true)
 
   const loveName = resolveTermDisplayName(love!, 'pt-BR')

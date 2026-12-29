@@ -175,17 +175,17 @@ test('RF-PM-06a.11 e CA-PM-06a.8 falha: Runtime não mostra grau neutro nem univ
 test('RF-PM-06a.13 e CA-PM-06a.9 feliz: Runtime avisa só o NPC pendente, não o preservado nem o grau confirmado', async () => {
   const { started } = await startSeed()
   const benTerm = started.catalog.terms.find((entry) => entry.id === 'ben')
-  const pendingTerm = started.catalog.terms.find((entry) => entry.id === 'krakatoa')
+  const pendingTerm = { id: 'npc-example', kind: 'npc', nameEn: 'Example NPC', namePtBr: null, ptBrStatus: 'unconfirmed', sourceId: 'wiki-official-gifts' } as const
   const loveTerm = started.catalog.terms.find((entry) => entry.id === 'gift-grade-love')
   const bananaTerm = started.catalog.terms.find((entry) => entry.id === 'banana')
-  expect(benTerm && pendingTerm && loveTerm && bananaTerm).toBeTruthy()
+  expect(benTerm && loveTerm && bananaTerm).toBeTruthy()
 
   const benName = resolveTermDisplayName(benTerm!, 'pt-BR')
   expect(benName.text).toBe('Ben')
   expect(displayNameWarningVisible(benName)).toBe(false)
 
-  const pendingName = resolveTermDisplayName(pendingTerm!, 'pt-BR')
-  expect(pendingName.text).toBe('Krakatoa')
+  const pendingName = resolveTermDisplayName(pendingTerm, 'pt-BR')
+  expect(pendingName.text).toBe('Example NPC')
   expect(displayNameWarningVisible(pendingName)).toBe(true)
 
   const loveName = resolveTermDisplayName(loveTerm!, 'pt-BR')

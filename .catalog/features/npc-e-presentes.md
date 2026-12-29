@@ -12,15 +12,15 @@ A captura prévia dos dados da wiki que sustenta a completude fica em `../data/s
 
 ## Situação atual
 
-Conferido no código e no catálogo (`catalog/catalog.json`, versão `mvp-0.8.0`):
+Conferido no código e no catálogo (`catalog/catalog.json`, versão `mvp-0.8.5`):
 
 - `src/ui/GiftsScreen.tsx`: a aba Presentes usa um `select` com os NPCs e o placeholder "Escolha um NPC". Não há busca por nome, não há filtro namorável e os NPCs não ficam listados à vista. Depois da escolha, mostra os grupos por grau, só com itens do catálogo; grupo vazio fica oculto; item em estoque aparece em cor plena e fora de estoque em cinza. Clicar no item abre a ficha do item, e voltar devolve Presentes com o NPC ainda escolhido.
 - `src/ui/item-sheet.tsx`: no bloco Presentes de NPC, cada linha é só texto "nome · grau". O nome não é botão, não há tag namorável e não há ilustração do NPC.
 - `src/service/gift-consult.ts`: `listGiftNpcs` devolve só id e nome já resolvido, sem busca, sem filtro, sem fato namorável e sem ilustração. `getNpcGifts` e `giftPreferencesForItem` ignoram qualquer preferência cujo item não esteja no catálogo e qualquer grau fora dos quatro nomeados.
 - `src/types/catalog.ts`: `CatalogNpc` é só `{ id, termId }`. Não há campo namorável nem campo de imagem. `GiftPreferenceGrade` é `'love' | 'like' | 'dislike' | 'hate'` — quatro graus, sem neutro.
 - `src/config/gift.ts`: `GIFT_KNOWLEDGE_FROM_SAVE_ENABLED` é `false`. Com o escopo "só presentes conhecidos", a tela mostra o aviso de leitura de save e nenhuma preferência.
-- Catálogo: 73 NPCs e 1.645 preferências de presente — 601 ama (`love`), 191 gosta (`like`), 340 não gosta (`dislike`), 513 odeia (`hate`). Os 394 itens distintos das preferências estão todos no catálogo. As notas do catálogo registram a regra da ingestão: grau neutro não entra, e só entra presente cujo item já está no catálogo.
-- Os 73 nomes de NPC estão com nome em português não confirmado (`namePtBr` nulo nos 73 termos).
+- Catálogo: 71 NPCs e 1.645 preferências de presente — 601 ama (`love`), 191 gosta (`like`), 340 não gosta (`dislike`), 513 odeia (`hate`). Os 394 itens distintos das preferências estão todos no catálogo. As notas do catálogo registram a regra da ingestão: grau neutro não entra, e só entra presente cujo item já está no catálogo.
+- Os nomes em pt-BR são 4 confirmados na tela e 67 preservados com a grafia original.
 - Não há ficha do NPC aberta pela aba nem pelo bloco da ficha do item. O único destino hoje é a ficha do item.
 
 ### Completude dos presentes hoje
@@ -32,9 +32,11 @@ Causa principal encontrada na captura local: a ingestão descarta a preferência
 - A regra "só entra presente cujo item já está no catálogo" continua como causa secundária: item fora do catálogo fica invisível nas duas telas.
 - Na captura antiga, 547 itens não tinham grau capturado. Na de 28/12/2026, **517 itens não têm página oficial de mesmo nome**. A [conferência de títulos e tabelas](../data/scrape-previo.md#conferência-dos-517-itens-sem-página-de-mesmo-nome) registrou quais têm evidência oficial.
 
-Na captura de 28/12/2026, o campo `dateable` foi lido em 91 páginas de personagem. No catálogo, 30 entradas têm `Yes`, mas são 29 pessoas (Miranjani e Princess Miranjani são uma só); a wiki também marca `Raina` como namorável, e ela não está no catálogo. Nenhuma página traz `No`: campo vazio é desconhecido, não "não" (RF-PN.6).
+Na captura de 28/12/2026, o campo `dateable` foi lido em 91 páginas de personagem. São 29 personagens publicados com `Yes`; a wiki também marca `Raina` como namorável, e ela não está no catálogo. Nenhuma página traz `No`: campo vazio é desconhecido, não "não" (RF-PN.6).
 
 ## Decidido
+
+Em 29/12/2026, a [T-49](https://github.com/thaifurforo/coral-compass/issues/144) reuniu os cadastros de Krakatoa e Miranjani em `king-krakatoa` (12 preferências) e `princess-miranjani` (20). A ingestão equipara só esses dois pares de nomes. O Repository lê as chaves antigas de presente conhecido como chaves dos ids atuais, inclusive na importação. A [captura oficial](../data/scrape-previo.md#conferência-da-t-49-29122026) registra a evidência.
 
 Intenção aprovada no pedido de 28/12/2026. Decisões de 28/12/2026 (a usuária respondeu as perguntas abaixo):
 
@@ -258,7 +260,7 @@ Proposta nova RF-PRE (completude em duas entregas):
 
 Proposta CA-PN.1 a CA-PN.17:
 
-- CA-PN.1: abrir Presentes com o campo vazio mostra todos os NPCs publicados (73 no catálogo atual), sem exigir o `select` como único caminho. Se a entrega (b) publicar NPC novo, a lista o inclui — a contagem é a do catálogo publicado, não um número fixo.
+- CA-PN.1: abrir Presentes com o campo vazio mostra todos os NPCs publicados (71 no catálogo atual), sem exigir o `select` como único caminho. Se a entrega (b) publicar NPC novo, a lista o inclui — a contagem é a do catálogo publicado, não um número fixo.
 - CA-PN.2: a primeira letra já filtra. Buscar "ben" e "Ben" encontra o mesmo NPC. Nome em português confirmado encontra o mesmo id que o inglês.
 - CA-PN.3: o filtro Todos mostra namorável e não namorável. O recorte namorável esconde o não namorável. O recorte não namorável esconde o namorável.
 - CA-PN.4 (decidido, P-PN4): NPC sem o fato na fonte aparece com Todos e não aparece nos dois recortes estreitos.
@@ -271,7 +273,7 @@ Proposta CA-PN.1 a CA-PN.17:
 - CA-PN.11: o fato namorável confere com a wiki preferida depois da ingestão. Divergência da Fandom fica na ingestão e não troca a tag. A tela não inventa namorável.
 - CA-PN.12: nome de NPC segue o idioma, com texto do jogo em português quando confirmado. Sem confirmação, inglês e aviso.
 - CA-PN.13: esta melhoria não lê save e não altera museu, oferta nem quantidade.
-- CA-PN.14: abrir Presentes com o campo vazio mostra cada NPC publicado (73 no catálogo atual) com ilustração e nome; NPC sem ilustração no catálogo aparece com nome e aviso, sem imagem quebrada. As preferências universais da entrega (a) não mudam esta lista: ela é de NPCs, e nenhum NPC é duplicado por ter fato universal.
+- CA-PN.14: abrir Presentes com o campo vazio mostra cada NPC publicado (71 no catálogo atual) com ilustração e nome; NPC sem ilustração no catálogo aparece com nome e aviso, sem imagem quebrada. As preferências universais da entrega (a) não mudam esta lista: ela é de NPCs, e nenhum NPC é duplicado por ter fato universal.
 - CA-PN.15: a ficha de Ben mostra a ilustração de Ben ao lado do nome; NPC sem ilustração mantém nome e grupos.
 - CA-PN.16: na ficha da Banana, no bloco Presentes de NPC, nas linhas individuais, Ben e Leah aparecem com a ilustração ao lado do nome; clicar na ilustração ou no nome abre a ficha do NPC; tag e grau não mudam; o leitor de tela não repete o nome no controle. Se a Banana tiver preferência universal, o resumo "Todos …, exceto …" (RF-PRE.9) não vira controle clicável por NPC; só as exceções listadas abrem ficha.
 - CA-PN.17: a ilustração confere com a wiki preferida depois da ingestão; divergência da Fandom fica na ingestão e não troca a ilustração; a tela não inventa ilustração.

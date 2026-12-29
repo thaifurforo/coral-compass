@@ -1,6 +1,6 @@
 # Catálogo do MVP
 
-Versão: `mvp-0.8.4`
+Versão: `mvp-0.8.5`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26. Os tipos de item foram relidos nessa wiki em 2026-12-27. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. Ícones seguem a ordem jogo local, wiki oficial e anexo manual quando ainda pendentes. As fontes são `game-icon`, `wiki` e `manual-icon`. O arquivo publicado fica em `catalog/icons/`. Item, receita ou termo sem arquivo fica com `iconStatus` `missing`. Ilustração representativa não é usada.
 
@@ -71,7 +71,6 @@ Chaves especiais do jogo: Sprinkler I e Sprinkler II usam `SprinklerI` e `Sprink
 
 ## O que ficou de fora
 
-- Nome em pt-BR de `krakatoa` e `miranjani`. Os dois ficam `unconfirmed`, porque são cadastros duplicados de King Krakatoa e Princess Miranjani. A união está na [issue #144](https://github.com/thaifurforo/coral-compass/issues/144).
 - Receita da Yogurt machine. A wiki preferida marca a máquina como removida; o item da máquina entra no catálogo.
 - Receitas da Seed maker. A Fandom marca a máquina como removida ou indisponível em 1.0.
 - Receitas que a Fandom lista e a página Crafting de `coralisland.wiki` omite, inclusive espantalhos extras, Auto harvest, Seed maker e baús de DLC.
@@ -141,7 +140,7 @@ Os grupos são Any gem (Qualquer gema), Any bar (Qualquer barra), Any kelp (Qual
 
 Outros 67 NPCs têm nome próprio sem título e mantêm a grafia original, com `preserved-name`, fonte `npc-preserved-name` e a chave ou a página de referência em `ptBrReference`. Esse estado não afirma que o nome foi conferido na tela.
 
-O catálogo tem 1667 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name`, 7 `editorial-approved` e 2 `unconfirmed`. Os pendentes são `krakatoa` e `miranjani`, tratados na [issue #144](https://github.com/thaifurforo/coral-compass/issues/144).
+O catálogo tem 1.667 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name`, 7 `editorial-approved` e nenhum `unconfirmed`. Em 29/12/2026, a [T-49](https://github.com/thaifurforo/coral-compass/issues/144) reuniu os cadastros duplicados de Rei Krakatoa e Princesa Miranjani. Ficaram 71 NPCs e 1.645 preferências de presente. Veja a [conferência na wiki oficial](../.catalog/data/scrape-previo.md#conferência-da-t-49-29122026).
 
 Cada termo com `ptBrSourceId` tem um só rastro `namePtBr` em `fieldTraces`, com essa mesma fonte. O rastro anterior foi substituído, porque o domínio aceita um rastro por campo.
 
@@ -166,11 +165,18 @@ O Calendário usa “Classificação da Cidade” e “Fazenda subaquática libe
 
 ## Auditoria de traduções e ícones
 
-Execute `npm run audit:catalog` ou `node scripts/audit-catalog.mjs`. O comando lê o catálogo e os ícones locais, imprime os totais e grava `.ingest/audit-catalog.json` com ordem estável. A auditoria funciona sem rede e o relatório fica fora do Git.
+Execute `npm run audit:catalog` ou `node scripts/audit-catalog.mjs`. O comando lê o catálogo e os ícones locais, imprime os totais e grava `.ingest/audit-catalog.json` (relatório técnico) e `.ingest/review-batch.md` (lote para responder). Os dois arquivos têm ordem estável e ficam fora do Git. A auditoria funciona sem rede e não depende da extração local do jogo.
 
-Cada lacuna identifica a entidade, o campo e o motivo. O relatório distingue tradução sem confirmação, inglês registrado para revalidação, evidência insuficiente e fonte ausente. Para ícones, distingue a ausência de imagem no catálogo de um arquivo ausente ou inválido. A verificação local dos PNGs confere a assinatura, as dimensões, a integridade dos blocos e se os dados de imagem descomprimem no tamanho que o cabeçalho declara. Os desbloqueios de texto livre são agrupados pelo original e trazem os IDs das receitas. Para uma receita sem ícone próprio com produto no catálogo, o relatório registra o vínculo com o produto para reaproveitar sua imagem.
+Cada lacuna identifica a entidade, o campo e o motivo e separa as fontes cadastradas das tentativas e resultados registrados. O relatório distingue tradução sem confirmação, inglês comprovado, evidência insuficiente e fonte ausente. Para ícones, distingue a ausência de imagem no catálogo de um arquivo ausente ou inválido. A verificação local dos PNGs confere a assinatura, as dimensões, a integridade dos blocos e se os dados de imagem descomprimem no tamanho que o cabeçalho declara. Os desbloqueios pendentes são agrupados pelo original e trazem os vínculos e os candidatos divergentes. Se uma receita não tiver PNG utilizável e o produto já tiver, o lote registra um ajuste interno de vínculo. Se os dois não tiverem PNG utilizável, o lote pede um só anexo para o produto.
 
-Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.4`, há 18 alvos de imagem, sendo 11 itens e 7 grupos, nenhuma receita sem ícone e 2 termos `unconfirmed`. Nenhum desbloqueio fica pendente como `texto-a-localizar`. Os 72 registros de inglês continuam listados em `englishReview`, porque a auditoria conta todo `game-shows-english`, inclusive o já conferido na tela.
+Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.5`, há 18 alvos de imagem, sendo 11 itens e 7 grupos, nenhuma receita sem ícone e nenhuma tradução pendente. `englishReview` conta todo `game-shows-english`: os 72 atuais foram comprovados na tela em pt-BR e não requerem tradução nem decisão da mantenedora.
+
+### Como responder ao lote local
+
+1. Abra `.ingest/review-batch.md`. Salve uma cópia em `.ingest/review-batch-respondido.md`, pois o comando sobrescreve o modelo a cada execução.
+2. Em cada tradução, marque uma opção ou escreva no campo livre. Para um texto oficial, informe a tela do jogo em pt-BR e anexe a captura em `.ingest/review-attachments/`. Se for uma proposta editorial, identifique-a como sugestão. Nomes preservados e aprovações válidas ficam fora do lote.
+3. Na seção de ícones para anexar, salve o PNG da imagem do próprio jogo ou da wiki oficial com o nome indicado, em `.ingest/review-attachments/`. Preencha a origem com a tela do jogo ou o endereço da página do arquivo. Para grupos, envie a imagem específica do grupo; se não houver, deixe em branco. Ajustes internos não pedem resposta nem anexo.
+4. Compartilhe a cópia e os anexos em privado com quem fará a próxima revisão. O lote respondido e os anexos ficam fora do Git. A auditoria não aplica as respostas ao catálogo.
 
 ## Ícones recuperados
 
@@ -218,4 +224,4 @@ O efeito de cada ingestão sobre os nomes em pt-BR varia:
 - `scripts/ingest-beach-shells.mjs` grava nas 7 conchas e em Ground beetle o nome e o estado que o mapeador encontra na captura, mesmo que já exista um nome publicado.
 - `scripts/ingest-mvp-catalog.mjs` recria o catálogo inteiro, com todos os termos `unconfirmed`, e não restaura nomes nem recria os termos `unlock`.
 
-Essas ingestões gravam direto em `catalog/catalog.json`, com a versão fixa de cada script, menor que a publicada. Antes de publicar, confira a versão, a data e as notas do manifesto e revise o diff.
+Essas ingestões gravam direto em `catalog/catalog.json`, com a versão fixa de cada script. Antes de publicar, confira a versão, a data e as notas do manifesto e revise o diff.

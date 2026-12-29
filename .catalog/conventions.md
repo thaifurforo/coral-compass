@@ -8,7 +8,7 @@
 
 ## Issues
 
-Toda issue nova nasce no Project [Coral Compass](https://github.com/users/thaifurforo/projects/4) e com um épico (milestone) vigente em [project-tracking.md](project-tracking.md). Se nenhum épico existente servir, crie o milestone no GitHub e atualize o tracking antes de abrir a issue.
+Toda issue nova nasce no Project [Coral Compass](https://github.com/users/thaifurforo/projects/4) e com um épico (milestone) vigente em [project-tracking.md](project-tracking.md). Use o objetivo da entrega antes do tipo da tarefa: iniciativa, onda, jornada e release podem ser épicos finalizáveis. Documentação, Ajustes e fixes e Melhorias e dívidas técnicas são perpétuos. Se nenhum épico existente servir, crie o milestone no GitHub e atualize o tracking antes de abrir a issue.
 
 O pull request fecha a issue. O pull request não entra no Project e não recebe milestone.
 

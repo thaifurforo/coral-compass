@@ -263,7 +263,9 @@ A regra de fonte do catálogo publicado não muda. O dado publicado continua sen
 
 ## GitHub Flow, issue, labels e release
 
-Cada issue nova nasce no Project `Coral Compass` e com um épico (milestone) vigente em [project-tracking.md](project-tracking.md). A lista de épicos não é fechada; recorte novo de produto ou épico perpétuo exige milestone no GitHub e atualização do tracking antes da issue.
+Cada issue nova nasce no Project `Coral Compass` e com um épico (milestone) vigente em [project-tracking.md](project-tracking.md). A lista de épicos não é fechada; iniciativa, onda, jornada ou release finalizável pode criar milestone próprio. Épico perpétuo só recebe trabalho recorrente que não pertença a uma entrega finalizável. Novos milestones exigem atualização do tracking antes da primeira issue.
+
+Depois da entrega da última issue de um épico finalizável, o agente confere o escopo aprovado, a ausência de trabalho pendente registrado e o estado das issues. Se tudo estiver concluído, atualiza o tracking e fecha o milestone no GitHub. Essa operação é manual pelo agente e não automatiza o fechamento antecipado. Ao reabrir uma tarefa, criar uma issue para trabalho aprovado na mesma entrega ou mover trabalho aprovado para o épico, o agente reabre o milestone antes de vincular a issue. O fechamento não cria release; release continua automática no merge em `main`. Épicos perpétuos não fecham.
 
 Cada pull request:
 

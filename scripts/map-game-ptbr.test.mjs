@@ -95,8 +95,8 @@ test('Murex mantém a exceção revisada fora do inventário', () => {
 })
 
 test('NPC com título fica para revisão', () => {
-  assert.equal(mapTermFromGameText({ kind: 'npc', nameEn: 'King Krakatoa' }, [
-    { ns: 'NPCName', key: 'KingKrakatoa', en: 'King Krakatoa', pt: 'Rei Krakatoa' },
+  assert.equal(mapTermFromGameText({ kind: 'npc', nameEn: 'King Example' }, [
+    { ns: 'NPCName', key: 'KingExample', en: 'King Example', pt: 'Rei Exemplo' },
   ]), null)
 })
 
@@ -179,13 +179,13 @@ test('receita prefere o texto de receita e só usa o do inventário na falta del
 test('todo título conhecido fica para revisão, sem confundir nome que só começa igual', () => {
   const map = (nameEn) =>
     mapTermFromGameText({ kind: 'npc', nameEn }, [{ ns: 'NPCName', key: nameEn, en: nameEn, pt: `${nameEn} pt` }])
-  for (const nameEn of ['Chieftain', 'King Krakatoa', 'Princess Miranjani', 'Queen Nanda Devi']) {
+  for (const nameEn of ['Chieftain', 'King Example', 'Princess Miranjani', 'Queen Nanda Devi']) {
     assert.equal(map(nameEn), null, nameEn)
   }
   assert.equal(map('Kingsley').namePtBr, 'Kingsley pt')
 })
 
-test('captura divergente preserva o catálogo, inclusive os desbloqueios editoriais, e só os dois apelidos vão para revisão', () => {
+test('captura divergente preserva o catálogo, inclusive os desbloqueios editoriais, e não reabre a revisão', () => {
   const catalog = JSON.parse(readFileSync(join(here, '..', 'catalog', 'catalog.json'), 'utf8'))
   const namespaces = {
     recipe: 'DT_CookingRecipes', npc: 'NPCName', 'item-type': 'ItemCategory', 'gift-grade': 'DT_GiftReaction',
@@ -200,10 +200,7 @@ test('captura divergente preserva o catálogo, inclusive os desbloqueios editori
 
   const report = collectGamePtBrReview(catalog, divergent)
   assert.deepEqual(report.candidates, [])
-  assert.deepEqual(
-    report.review.map((row) => [row.termId, row.reason]),
-    [['krakatoa', 'apelido'], ['miranjani', 'apelido']],
-  )
+  assert.deepEqual(report.review, [])
 })
 
 test('a lista de nomes revisados permanece íntegra', () => {
@@ -288,8 +285,8 @@ test('o relatório separa candidatos, conflitos, ambiguidades, títulos e apelid
       term('milk', 'item', 'Milk'),
       term('nada', 'item', 'Nothing'),
       term('alice', 'npc', 'Alice'),
-      term('krakatoa', 'npc', 'Krakatoa'),
-      term('king-krakatoa', 'npc', 'King Krakatoa'),
+      term('example', 'npc', 'Example'),
+      term('king-example', 'npc', 'King Example'),
       term('any-egg', 'ingredient-group', 'Any egg'),
     ],
   }
@@ -300,8 +297,8 @@ test('o relatório separa candidatos, conflitos, ambiguidades, títulos e apelid
     radish,
     { ...radish, pt: 'Nabo-redondo' },
     { ns: 'NPCName', key: 'Alice', en: 'Alice', pt: null },
-    { ns: 'NPCName', key: 'Krakatoa', en: 'Krakatoa', pt: 'Krakatoa' },
-    { ns: 'NPCName', key: 'KingKrakatoa', en: 'King Krakatoa', pt: 'Rei Krakatoa' },
+    { ns: 'NPCName', key: 'Example', en: 'Example', pt: 'Example' },
+    { ns: 'NPCName', key: 'KingExample', en: 'King Example', pt: 'Rei Exemplo' },
   ]
   assert.deepEqual(applyGamePtBr(catalog, captured, '2026-12-28').terms, catalog.terms, 'o conflito não impede a aplicação')
   const report = collectGamePtBrReview(catalog, captured)
@@ -316,8 +313,8 @@ test('o relatório separa candidatos, conflitos, ambiguidades, títulos e apelid
     banana: 'campo-vazio',
     milk: 'outro-contexto',
     nada: 'sem-ocorrencia',
-    krakatoa: 'apelido',
-    'king-krakatoa': 'titulo',
+    example: 'apelido',
+    'king-example': 'titulo',
     'any-egg': 'sem-ocorrencia',
   })
   assert.deepEqual(report.review.find((row) => row.termId === 'radish').occurrences.map((row) => row.pt), ['Rabanete', 'Nabo-redondo'])

@@ -4,6 +4,12 @@ import { resolveWikiTitleForItem } from './item-wiki-title-overrides.mjs'
 export const GIFT_GRADES = ['love', 'like', 'dislike', 'hate']
 
 const SKIP_NPC_TOKENS = new Set(['universal', 'everyone', 'all', 'every villager', 'every character'])
+const NPC_NAME_ALIASES = new Map([
+  ['krakatoa', 'King Krakatoa'],
+  ['king krakatoa', 'King Krakatoa'],
+  ['miranjani', 'Princess Miranjani'],
+  ['princess miranjani', 'Princess Miranjani'],
+])
 
 function fold(value) {
   return String(value).trim().replace(/['’]/g, "'").toLocaleLowerCase('en')
@@ -14,8 +20,13 @@ export function isSkippableNpcToken(name) {
   return folded === '' || SKIP_NPC_TOKENS.has(folded)
 }
 
-export function resolveNpcId(nameEn, reservedTermIds = new Set()) {
+export function resolveNpcName(nameEn) {
   const cleaned = String(nameEn || '').trim()
+  return NPC_NAME_ALIASES.get(fold(cleaned)) ?? cleaned
+}
+
+export function resolveNpcId(nameEn, reservedTermIds = new Set()) {
+  const cleaned = resolveNpcName(nameEn)
   if (!cleaned || isSkippableNpcToken(cleaned)) {
     return null
   }
@@ -85,7 +96,7 @@ export function collectGiftPreferencesFromGifting({
       }
       rows.push({
         npcId,
-        npcNameEn: String(rawName).trim(),
+        npcNameEn: resolveNpcName(rawName),
         itemId,
         grade,
         sourceId: wikiSourceId,
