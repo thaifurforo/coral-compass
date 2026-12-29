@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import {
-  getRecipe,
   listRecipeReadiness,
   searchRecipes,
   type RecipeReadinessEntry,
@@ -9,8 +8,8 @@ import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { GameName } from './GameName.tsx'
-import { ItemSheetScreen } from './item-sheet.tsx'
-import { RecipeSheetScreen } from './recipe-sheet.tsx'
+import { useSheetStack } from './sheet-stack.ts'
+import { SheetStackView } from './sheet-stack-view.tsx'
 
 type RecipesScreenProps = {
   language: UiLanguage
@@ -156,74 +155,27 @@ function filterEntries(
 export function RecipesScreen({ language, started, onStartedChange }: RecipesScreenProps) {
   const text = copy[language]
   const [query, setQuery] = useState('')
-  const [selectedRecipeId, setSelectedRecipeId] = useState<string | null>(null)
-  const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
-  const [itemRecipeId, setItemRecipeId] = useState<string | null>(null)
+  const sheets = useSheetStack()
   const search = searchRecipes({ query, language })
   const readiness = listRecipeReadiness({ language })
   const allowedIds = search.status === 'results' ? new Set(search.hits.map((hit) => hit.id)) : null
   const ready = filterEntries(readiness.ready, allowedIds)
   const almost = filterEntries(readiness.almost, allowedIds)
   const blocked = filterEntries(readiness.blocked, allowedIds)
-  const selected =
-    selectedRecipeId && search.status !== 'no-result'
-      ? getRecipe({ recipeId: selectedRecipeId, language })
-      : null
 
-  if (selectedItemId && itemRecipeId) {
+  if (sheets.top) {
     return (
-      <RecipeSheetScreen
-        recipeId={itemRecipeId}
+      <SheetStackView
+        stack={sheets.stack}
         language={language}
         started={started}
         onStartedChange={onStartedChange}
-        onBack={() => setItemRecipeId(null)}
-        onOpenItem={setSelectedItemId}
+        rootLabel={text.recipesBack}
+        onOpenItem={sheets.openItem}
+        onOpenRecipe={sheets.openRecipe}
+        onBack={sheets.back}
+        onToggleGroupRow={sheets.toggleGroupRow}
       />
-    )
-  }
-
-  if (selectedItemId) {
-    return (
-      <ItemSheetScreen
-        itemId={selectedItemId}
-        language={language}
-        started={started}
-        onStartedChange={onStartedChange}
-        onBack={() => {
-          setSelectedItemId(null)
-          setItemRecipeId(null)
-        }}
-        onOpenRecipe={setItemRecipeId}
-        backLabel={text.backToRecipe}
-      />
-    )
-  }
-
-  if (selectedRecipeId && selected?.ok) {
-    return (
-      <RecipeSheetScreen
-        recipeId={selectedRecipeId}
-        language={language}
-        started={started}
-        onStartedChange={onStartedChange}
-        onBack={() => setSelectedRecipeId(null)}
-        onOpenItem={setSelectedItemId}
-        backLabel={text.recipesBack}
-      />
-    )
-  }
-
-  if (selectedRecipeId && selected && !selected.ok) {
-    return (
-      <section>
-        <div className="personal-actions">
-          <button className="button" type="button" onClick={() => setSelectedRecipeId(null)}>
-            {text.recipesBack}
-          </button>
-        </div>
-        <p className="alert">{text.recipeNotFound}</p>
-      </section>
     )
   }
 
@@ -248,16 +200,14 @@ export function RecipesScreen({ language, started, onStartedChange }: RecipesScr
             const next = event.target.value
             setQuery(next)
             const result = searchRecipes({ query: next, language })
-            if (result.status === 'no-result') {
-              setSelectedRecipeId(null)
-              return
-            }
+            const root = sheets.stack[0]
             if (
-              selectedRecipeId &&
-              result.status === 'results' &&
-              !result.hits.some((hit) => hit.id === selectedRecipeId)
+              result.status === 'no-result' ||
+              (result.status === 'results' &&
+                root?.kind === 'recipe' &&
+                !result.hits.some((hit) => hit.id === root.id))
             ) {
-              setSelectedRecipeId(null)
+              sheets.clear()
             }
           }}
         />
@@ -276,7 +226,7 @@ export function RecipesScreen({ language, started, onStartedChange }: RecipesScr
             language={language}
             emptyText={text.recipesNoneReady}
             showMissing={false}
-            onOpen={setSelectedRecipeId}
+            onOpen={sheets.openRecipe}
           />
           <RecipeBlock
             title={text.recipesAlmost}
@@ -284,7 +234,7 @@ export function RecipesScreen({ language, started, onStartedChange }: RecipesScr
             entries={almost}
             language={language}
             showMissing
-            onOpen={setSelectedRecipeId}
+            onOpen={sheets.openRecipe}
           />
           <RecipeBlock
             title={text.recipesBlocked}
@@ -292,7 +242,7 @@ export function RecipesScreen({ language, started, onStartedChange }: RecipesScr
             entries={blocked}
             language={language}
             showMissing
-            onOpen={setSelectedRecipeId}
+            onOpen={sheets.openRecipe}
           />
         </>
       )}

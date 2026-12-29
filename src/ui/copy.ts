@@ -112,9 +112,11 @@ export const copy = {
     recipeMachine: 'Máquina',
     recipeProcessingTime: 'Tempo',
     recipeUnlock: 'Desbloqueio',
-    recipeNotFound: 'A receita não está no catálogo.',
     recipeSheetIconHint:
       'O ícone da receita, dos ingredientes e do utensílio é o ícone do jogo, disponível nas wikis.',
+    groupItemsTitle: 'Itens do grupo',
+    groupItemsEmpty: 'Nenhum item cadastrado neste grupo.',
+    groupItemStock: 'Estoque',
     inventoryTitle: 'Inventário',
     inventoryHint:
       'Com o campo vazio, a lista mostra só o que está no estoque. Busque pelo nome e informe a quantidade, sem separar qualidade.',
@@ -294,9 +296,11 @@ export const copy = {
     recipeMachine: 'Machine',
     recipeProcessingTime: 'Time',
     recipeUnlock: 'Unlock',
-    recipeNotFound: 'The recipe is not in the catalog.',
     recipeSheetIconHint:
       'The recipe, ingredient and utensil icons are the game icons available on the wikis.',
+    groupItemsTitle: 'Group items',
+    groupItemsEmpty: 'No item is registered in this group.',
+    groupItemStock: 'Stock',
     inventoryTitle: 'Inventory',
     inventoryHint:
       'With the field empty, the list shows only what is in stock. Search by name and enter the quantity, without separating quality.',

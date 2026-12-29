@@ -2,9 +2,9 @@
 
 **Classificação:** enhancement
 **Estado:** aprovado
-**IDs:** RF-RD, CA-RD (passo 1); RF-FU, CA-FU (ficha única); RF-FT, CA-FT (filtro de tipo); CA-REC (novos, derivados — ver Rastreabilidade); RF-REC.1 a RF-REC.6 e CA-REC.19 a CA-REC.24 (grupo de ingrediente, proposta)
+**IDs:** RF-RD, CA-RD (passo 1); RF-FU, CA-FU (ficha única); RF-FT, CA-FT (filtro de tipo); CA-REC (novos, derivados — ver Rastreabilidade); RF-REC.1 a RF-REC.6 e CA-REC.19 a CA-REC.24 (grupo de ingrediente, entregue pela T-54, issue 156)
 
-Este arquivo reúne três assuntos aprovados e um proposto (grupo de ingrediente, seção 4). Cada assunto repete as seções próprias.
+Este arquivo reúne três assuntos aprovados e um entregue pela T-54 (grupo de ingrediente, seção 4). Cada assunto repete as seções próprias.
 
 ---
 
@@ -256,11 +256,11 @@ Nenhuma.
 
 ---
 
-# 4. Grupo de ingrediente na ficha (proposta)
+# 4. Grupo de ingrediente na ficha (entregue pela T-54)
 
 **Classificação:** feature
-**Estado:** proposta. O conceito de grupo é decidido; a lista na ficha é proposta.
-**IDs:** RF-REC.1 a RF-REC.6, CA-REC.19 a CA-REC.24 (novos)
+**Estado:** entregue pela T-54 (issue 156), na ficha da receita, conforme esta seção aprovada pela usuária em 28/12/2026.
+**IDs:** RF-REC.1 a RF-REC.6, CA-REC.19 a CA-REC.24
 
 ## Objetivo e limite
 
@@ -270,20 +270,20 @@ Na receita, clicar no grupo que aparece entre os ingredientes e ver todos os ite
 
 Conferido em `interface.md` (receitas) e no catálogo `mvp-0.8.1`:
 
-- Na receita, um ingrediente de grupo aparece com o nome do grupo e o estoque somado dos membros. Não há lista dos itens do grupo.
+- Antes da T-54, na receita, um ingrediente de grupo aparecia com o nome do grupo e o estoque somado dos membros, sem lista dos itens. Depois da T-54, o nome do grupo abre a lista.
 - O catálogo tem 32 grupos. Qualquer Peixe tem 69 membros. Qualquer Ingrediente Comestível tem 0.
 
 ## Decidido
 
 - Grupo "Qualquer…" é grupo de itens que pode ser usado em uma receita. Nunca é receita. O item cadastrado no grupo aparece nas receitas que pedem o grupo.
 
-## Proposta
+## Entregue
 
 - Na lista de ingredientes da receita, o nome do grupo é um botão que abre a lista de todos os itens do grupo. Cada item tem ícone, nome, estoque e link para a ficha do item.
 - A lista abre na própria ficha, como bloco. Abrir um membro leva à ficha dele. Voltar devolve à ficha de origem, a do item que mostrou o grupo (CA-REC.14).
 - Exemplo: Sushi, Qualquer Peixe, Bacalhau. Na ficha do Sushi, o grupo Qualquer Peixe abre a lista com 69 itens, entre eles o Bacalhau. O Bacalhau abre a ficha dele, que mostra o Sushi em "Usos". Voltar da ficha do Bacalhau devolve à ficha do Sushi.
 
-## Textos (rascunho)
+## Textos
 
 | Uso | pt-BR | English |
 |---|---|---|
@@ -292,7 +292,7 @@ Conferido em `interface.md` (receitas) e no catálogo `mvp-0.8.1`:
 | Coluna de estoque | Estoque | Stock |
 | Nome do grupo | Texto do jogo em pt-BR, quando confirmado (ex.: Qualquer Peixe) | Nome original (ex.: Any fish) |
 
-## Requisitos (proposta)
+## Requisitos
 
 - RF-REC.1: na lista de ingredientes da receita, o nome do grupo abre a lista dos membros do grupo.
 - RF-REC.2: cada membro mostra ícone, nome no idioma atual e estoque, e abre a ficha do item.
@@ -301,7 +301,7 @@ Conferido em `interface.md` (receitas) e no catálogo `mvp-0.8.1`:
 - RF-REC.5: o nome do grupo segue o idioma. Texto do jogo em pt-BR quando confirmado; sem confirmação, inglês com aviso.
 - RF-REC.6: o Service devolve os membros e o estoque já resolvidos. A UI não monta a lista e não escolhe ícone pelo id.
 
-## Critérios de aceite (proposta)
+## Critérios de aceite
 
 - CA-REC.19: Sushi mostra Qualquer Peixe como ingrediente. Abrir o grupo lista os 69 membros do catálogo `mvp-0.8.1`, com Bacalhau, ícone, nome, estoque e link.
 - CA-REC.20: abrir o Bacalhau a partir da lista mostra o Sushi em "Usos". Voltar da ficha do Bacalhau devolve à ficha do Sushi.
@@ -335,4 +335,4 @@ Nenhuma.
 
 Os textos completos de RF-RD.1 a RF-RD.22, CA-RD.1 a CA-RD.22, RF-FU.1 a RF-FU.21, CA-FU.1 a CA-FU.20, RF-FT.1 a RF-FT.18 e CA-FT.1 a CA-FT.22 estavam em documentos de origem que não foram encontrados nesta migração. Este arquivo preserva as decisões e os textos aprovados que esses documentos declaram, e **não inventa** o texto dos requisitos e critérios originais.
 
-Os critérios CA-REC.1 a CA-REC.18 deste arquivo são **derivados** das decisões aprovadas acima. Os CA-REC.19 a CA-REC.24 são propostos (seção 4). Eles servem de critério observável até os originais serem recuperados ou substituídos. Quando os originais voltarem, eles prevalecem sobre os derivados.
+Os critérios CA-REC.1 a CA-REC.18 deste arquivo são **derivados** das decisões aprovadas acima. Os CA-REC.19 a CA-REC.24 são da seção 4 e estão entregues pela T-54. Eles servem de critério observável até os originais serem recuperados ou substituídos. Quando os originais voltarem, eles prevalecem sobre os derivados.

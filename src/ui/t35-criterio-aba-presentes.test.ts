@@ -141,9 +141,10 @@ test('RF-PM-06a.9 limite: a UI não calcula estoque; usa a marca devolvida', () 
 test('RF-PM-06a.10 e CA-PM-06a.7 feliz: escolher o item da lista abre a ficha', () => {
   const gifts = source('GiftsScreen.tsx')
   expect(gifts).toContain('onOpen(item.itemId)')
-  expect(gifts).toContain('<ItemSheetScreen')
-  expect(gifts).toContain('itemId={selectedItemId}')
-  expect(gifts).toContain('backLabel={text.backToGifts}')
+  expect(gifts).toContain('onOpen={sheets.openItem}')
+  expect(source('sheet-stack-view.tsx')).toContain('<ItemSheetScreen')
+  expect(source('sheet-stack-view.tsx')).toContain('itemId={top.id}')
+  expect(gifts).toContain('rootLabel={text.backToGifts}')
 })
 
 test('RF-PM-06a.10 e RF-PM-06a.21 falha: o voltar da ficha de Presentes não devolve Busca', () => {
@@ -154,10 +155,10 @@ test('RF-PM-06a.10 e RF-PM-06a.21 falha: o voltar da ficha de Presentes não dev
   expect(copy.en.backToGifts).not.toBe(copy.en.backToSearch)
 })
 
-test('RF-PM-06a.21 e CA-PM-06a.7 limite: voltar limpa a ficha e devolve Presentes', () => {
+test('RF-PM-06a.21 e CA-PM-06a.7 limite: voltar tira a ficha do topo e, sem ficha, devolve Presentes', () => {
   const gifts = source('GiftsScreen.tsx')
-  expect(gifts).toMatch(/onBack=\{\(\) => \{\s*setSelectedItemId\(null\)/)
-  expect(gifts).toContain("if (selectedItemId)")
+  expect(gifts).toContain('onBack={sheets.back}')
+  expect(gifts).toContain('if (sheets.top)')
   expect(copy['pt-BR'].backToGifts.length).toBeGreaterThan(0)
   expect(copy.en.backToGifts.length).toBeGreaterThan(0)
 })

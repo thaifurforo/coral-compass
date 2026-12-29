@@ -14,9 +14,9 @@ import { copy } from './copy.ts'
 import { ItemListControlsPanel } from './ItemListControlsPanel.tsx'
 import type { UiLanguage } from './date-summary.ts'
 import { listFiltersActive, searchEmptyListMessage } from './item-list-ui.ts'
-import { ItemSheetScreen } from './item-sheet.tsx'
 import { QuantityField } from './QuantityField.tsx'
-import { RecipeSheetScreen } from './recipe-sheet.tsx'
+import { useSheetStack } from './sheet-stack.ts'
+import { SheetStackView } from './sheet-stack-view.tsx'
 
 function EmptyIllustration() {
   return (
@@ -128,9 +128,7 @@ export function SearchScreen({
   const text = copy[language]
   const [query, setQuery] = useState('')
   const [listControls, setListControlsState] = useState<ItemListControls>(() => getItemListControls())
-  const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
-  const [openRecipeId, setOpenRecipeId] = useState<string | null>(null)
-  const [recipeItemId, setRecipeItemId] = useState<string | null>(null)
+  const sheets = useSheetStack()
   const typeOptions = useMemo(() => listItemTypeFilterOptions(language), [language])
   const groupOptions = useMemo(() => listIngredientGroupFilterOptions(language), [language])
 
@@ -140,46 +138,18 @@ export function SearchScreen({
 
   const result = searchItems({ query, language, listControls })
 
-  if (recipeItemId && openRecipeId) {
+  if (sheets.top) {
     return (
-      <ItemSheetScreen
-        itemId={recipeItemId}
+      <SheetStackView
+        stack={sheets.stack}
         language={language}
         started={started}
         onStartedChange={onStartedChange}
-        onBack={() => setRecipeItemId(null)}
-        onOpenRecipe={setOpenRecipeId}
-        backLabel={text.backToRecipe}
-      />
-    )
-  }
-
-  if (selectedItemId && openRecipeId) {
-    return (
-      <RecipeSheetScreen
-        recipeId={openRecipeId}
-        language={language}
-        started={started}
-        onStartedChange={onStartedChange}
-        onBack={() => setOpenRecipeId(null)}
-        onOpenItem={setRecipeItemId}
-      />
-    )
-  }
-
-  if (selectedItemId) {
-    return (
-      <ItemSheetScreen
-        itemId={selectedItemId}
-        language={language}
-        started={started}
-        onStartedChange={onStartedChange}
-        onBack={() => {
-          setSelectedItemId(null)
-          setOpenRecipeId(null)
-          setRecipeItemId(null)
-        }}
-        onOpenRecipe={setOpenRecipeId}
+        rootLabel={text.backToSearch}
+        onOpenItem={sheets.openItem}
+        onOpenRecipe={sheets.openRecipe}
+        onBack={sheets.back}
+        onToggleGroupRow={sheets.toggleGroupRow}
       />
     )
   }
@@ -229,7 +199,7 @@ export function SearchScreen({
               hit={hit}
               language={language}
               selected={false}
-              onSelect={setSelectedItemId}
+              onSelect={sheets.openItem}
               started={started}
               onStartedChange={onStartedChange}
             />

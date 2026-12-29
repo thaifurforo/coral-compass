@@ -88,7 +88,7 @@ export function sellValueForListSort(catalog: CatalogDocument, itemId: string): 
   return typeof price.amount === 'number' ? price.amount : null
 }
 
-function compareAlphabeticOrder(
+export function compareAlphabeticOrder(
   left: { itemId: string; displayName: DisplayName },
   right: { itemId: string; displayName: DisplayName },
 ): number {

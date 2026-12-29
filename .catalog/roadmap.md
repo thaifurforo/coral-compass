@@ -21,7 +21,7 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 |---|---|---|---|---|
 | Captura prévia de dados e assets (inclui aniversário do NPC e membros dos grupos "Qualquer…") | data | captura feita em 28/12/2026; ingestão pendente | Chrome com sessão real na wiki | [scrape-previo.md](./data/scrape-previo.md) |
 | Refatoração do domínio e do catálogo | chore | proposta | ingestão da captura prévia, exceto o fato universal de presente | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
-| Correção dos grupos "Qualquer…" e das receitas da Gosma de Replicação | fix | proposta | coordenação com as issues 136, 137, 138 e 144; ingestão para os membros, os grupos aceitos pela Gosma e o tempo (a remoção das 8 receitas não depende dele); antes de Receitas desbloqueadas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md), seção 7 |
+| Correção dos grupos "Qualquer…" e das receitas da Gosma de Replicação | fix | remoção das 8 receitas aprovada (T-55, issue 157); o resto é proposta | coordenação com as issues 136, 137, 138 e 144; ingestão para os membros e os grupos aceitos pela Gosma (a wiki não informa tabela de tempo; a remoção das 8 receitas não depende da ingestão); antes de Receitas desbloqueadas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md), seção 7 |
 | Receita como forma de obter o item, sem nome nem ícone duplicados | chore | proposta | correção dos grupos; issues 132 e 135–138 concluídas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
 | Validar rendimentos reais das culturas com a usuária | data | pendência | ingestão da captura prévia; depois, atualizar os dados (P-SCR2) | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
 
@@ -32,7 +32,6 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 | Receitas desbloqueadas, marcação manual | feature | aprovado | correção dos grupos (ou leitura que ignora os ids removidos) | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
 | Ficha única do item | enhancement | aprovado | — | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
 | Filtro de tipo na aba Receitas | enhancement | aprovado | — | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
-| Lista dos itens de um grupo "Qualquer…" na ficha | feature | proposta | sem captura nova; membros que faltam vêm da correção dos grupos | [receitas-e-ficha.md](./features/receitas-e-ficha.md), seção 4 |
 
 ### 3. Inventário e busca
 
@@ -80,7 +79,7 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 É uma proposta. Itens da mesma linha podem andar em paralelo, respeitando os arquivos em comum.
 
 1. Presentes que valem para todos os NPCs; ingestão da captura prévia (com aniversário e membros dos grupos).
-2. Correção dos grupos "Qualquer…" e da Gosma, coordenada com as issues 136–138 e 144 e antes de Receitas desbloqueadas; receita como forma de obter o item, de preferência antes da ficha única; receitas e ficha do item, com a lista do grupo; preferência e filtros de pendentes; refatoração do catálogo, só no recorte que o scrape justificar.
+2. Correção dos grupos "Qualquer…" e da Gosma, coordenada com as issues 136–138 e 144 e antes de Receitas desbloqueadas; receita como forma de obter o item, de preferência antes da ficha única; receitas e ficha do item, com a lista do grupo; preferência e filtros de pendentes; refatoração do catálogo, só no recorte que a captura justificar.
 3. Demais presentes e itens que faltam; validação dos rendimentos com a usuária; base com Tailwind e shadcn/ui; arte do banner, quando a usuária escolher.
 4. Lista e ficha de NPC, seguidas dos aniversários do dia; página nova do calendário e dados de colheita; interface visual; alerta de pendência do estoque, depois dos filtros de pendentes.
 5. PM-07, depois de acertar com PM-05 como a quantidade é gravada.
@@ -99,3 +98,4 @@ PM-03, PM-06b, PM-08, PM-09 e PM-11, além de conta online e da migração do ar
 - PM-13: estado visual dos botões de doação e de oferta.
 - Correção do dia de colheita acima de 28, com estação e ano seguinte (T-50, issue 147).
 - Busca sem acentuação (T-51): a busca de item, de estoque e de receita ignora acento, no nome em inglês e no pt-BR resolvido.
+- Lista dos itens de um grupo "Qualquer…" na ficha da receita (T-54, issue 156): clicar no grupo na receita abre os itens do grupo, com estoque e link para a ficha de cada item.

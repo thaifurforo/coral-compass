@@ -2,6 +2,7 @@ import {
   getRecipe as getRecipeFromCatalog,
   listRecipeReadiness as listRecipeReadinessFromCatalog,
   searchRecipes as searchCatalogRecipes,
+  type RecipeGroupMemberView,
   type RecipeReadinessEntry,
   type RecipeReadinessList,
   type RecipeSheet,
@@ -11,6 +12,7 @@ import type { AppLanguage, RecipeSearchHit, RecipeSearchResult } from '../types/
 import { currentAppSession } from './app-session.ts'
 
 export type {
+  RecipeGroupMemberView,
   RecipeReadinessEntry,
   RecipeReadinessList,
   RecipeSearchHit,
