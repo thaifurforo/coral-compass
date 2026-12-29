@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
+import { copy } from '../src/ui/copy.ts'
 import {
   gotoTab,
   openApp,
+  openPersonalState,
   openSettings,
   PLAYER_STATE_STORAGE_KEY,
   resetPlayerState,
@@ -25,6 +27,23 @@ async function fillStorage(page: Page) {
     Storage.prototype.setItem = () => {
       throw new DOMException('cheio', 'QuotaExceededError')
     }
+  })
+}
+
+async function visibleTexts(page: Page) {
+  return page.evaluate(() => {
+    const texts = new Set<string>()
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+    while (walker.nextNode()) {
+      texts.add(walker.currentNode.textContent?.trim() ?? '')
+    }
+    const attributes = ['aria-label', 'alt', 'title', 'placeholder']
+    for (const element of document.body.querySelectorAll('*')) {
+      for (const attribute of attributes) {
+        texts.add(element.getAttribute(attribute)?.trim() ?? '')
+      }
+    }
+    return [...texts].filter(Boolean)
   })
 }
 
@@ -126,5 +145,78 @@ test.describe('idioma', () => {
 
     await chooseLanguage(page, 'en')
     await expect(page.getByRole('alert')).toHaveText('The catalog could not be loaded. No items were made up.')
+  })
+
+  test('telas e rótulos acessíveis não mostram texto da interface do outro idioma', async ({ page }) => {
+    const other = { 'pt-BR': 'en', en: 'pt-BR' } as const
+    for (const language of ['pt-BR', 'en'] as const) {
+      await chooseLanguage(page, language)
+      const current = new Set<string>(Object.values(copy[language]))
+      const foreign: string[] = Object.values(copy[other[language]]).filter((value) => !current.has(value))
+      const foreignPrefixes = (['gameIconAlt', 'quantity', 'masteryLevel', 'recipesMissing'] as const).map(
+        (key) => `${copy[other[language]][key]} `,
+      )
+      const expectNoForeignText = async (screen: string) => {
+        const shown = await visibleTexts(page)
+        expect(shown.length, screen).toBeGreaterThan(0)
+        expect(
+          shown.filter((value) => foreign.includes(value) || foreignPrefixes.some((prefix) => value.startsWith(prefix))),
+          `${language}: ${screen}`,
+        ).toEqual([])
+      }
+
+      for (const tab of ['busca', 'presentes', 'receitas', 'inventario', 'calendario'] as const) {
+        await gotoTab(page, tab, language)
+        await expectNoForeignText(tab)
+      }
+      await gotoTab(page, 'busca', language)
+      await searchItem(page, 'Turnip')
+      await page.locator('.search-hit-row:has(#search-quantity-turnip) .search-result').click()
+      await expectNoForeignText('ficha do item')
+      await gotoTab(page, 'receitas', language)
+      await page.locator('#recipe-name').fill('Bee house')
+      await page.locator('.recipe-row').first().click()
+      await expectNoForeignText('ficha da receita')
+      await openSettings(page, language)
+      await expectNoForeignText('configurações')
+      await page.getByRole('button', { name: copy[language].export, exact: true }).click()
+      await page.getByRole('button', { name: copy[language].clearState, exact: true }).click()
+      await expectNoForeignText('estado pessoal')
+    }
+  })
+
+  test('data recusada é anunciada no idioma da tela e mantém o último valor válido', async ({ page }) => {
+    const messages = { 'pt-BR': 'Dia precisa ser um inteiro de 1 a 28.', en: 'Day must be an integer from 1 to 28.' }
+    await gotoTab(page, 'calendario')
+    await page.locator('#calendar-day').fill('28')
+    await page.locator('#calendar-year').fill('1')
+    await page.locator('.calendar-form button[type="submit"]').click()
+    await expect(page.getByRole('alert')).toHaveCount(0)
+
+    for (const language of ['pt-BR', 'en'] as const) {
+      await chooseLanguage(page, language)
+      await page.locator('#calendar-day').fill('29')
+      await page.locator('.calendar-form button[type="submit"]').click()
+      await expect(page.getByRole('alert')).toHaveText(messages[language])
+      await expect(page.locator('#calendar-day')).toHaveValue('28')
+      expect(await storedState(page)).toMatchObject({ language, day: 28, year: 1 })
+    }
+  })
+
+  test('arquivo inválido é anunciado, acompanha o idioma e mantém o estado pessoal', async ({ page }) => {
+    await setTurnipQuantityFromSearch(page, '3')
+    const before = await storedState(page)
+    await openPersonalState(page)
+    await page.locator('#personal-import').setInputFiles({
+      name: 'invalido.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from('{'),
+    })
+    await expect(page.getByRole('alert')).toHaveText('Arquivo inválido. O estado atual foi mantido.')
+    expect(await storedState(page)).toEqual(before)
+
+    await chooseLanguage(page, 'en')
+    await expect(page.getByRole('alert')).toHaveText('Invalid file. The current state was kept.')
+    expect(await storedState(page)).toEqual({ ...before, language: 'en' })
   })
 })

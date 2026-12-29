@@ -146,3 +146,32 @@ test('a mensagem de estação inválida usa os nomes do catálogo no idioma pedi
   expect(message('pt-BR')).toBe('Estação precisa ser Primavera, Verão, Outono ou Inverno.')
   expect(message('en')).toBe('Season must be Spring, Summer, Fall or Winter.')
 })
+
+test('a recusa de cada campo do calendário segue o idioma pedido', () => {
+  const rejections = [
+    [{ day: 29 }, 'Dia precisa ser um inteiro de 1 a 28.', 'Day must be an integer from 1 to 28.'],
+    [{ year: 0 }, 'Ano precisa ser um inteiro maior ou igual a 1.', 'Year must be an integer greater than or equal to 1.'],
+    [
+      { townRank: 'Z' },
+      'Town Rank precisa ser um rank usado pela fonte para liberar semente.',
+      'Town Rank must be a rank used by the source to unlock a seed.',
+    ],
+  ] as const
+
+  for (const [change, pt, en] of rejections) {
+    for (const [language, message] of [['pt-BR', pt], ['en', en]] as const) {
+      const result = validateCalendarInput({ ...validInput, ...change }, catalog, language)
+      expect(result.ok ? null : result.error.message).toBe(message)
+    }
+  }
+})
+
+test('sem termo de estação no catálogo, a recusa usa o nome original nos dois idiomas', () => {
+  const message = (language: 'pt-BR' | 'en') => {
+    const result = validateCalendarInput({ ...validInput, season: '' }, catalog, language)
+    return result.ok ? null : result.error.message
+  }
+
+  expect(message('pt-BR')).toBe('Estação precisa ser Spring, Summer, Fall ou Winter.')
+  expect(message('en')).toBe('Season must be Spring, Summer, Fall or Winter.')
+})
