@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { loadCatalog } from './catalog-load.ts'
+import type { CatalogDocument } from '../types/catalog.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const seedRoot = join(here, '..', '..', 'catalog')
@@ -15,7 +16,7 @@ test('a carga do semente devolve itens e os 9 utensílios do catálogo', async (
     return
   }
 
-  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.1')
+  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.2')
   expect(loaded.catalog.items.map((item) => item.id)).toEqual(
     expect.arrayContaining(['turnip', 'cauliflower', 'shrimp', 'sake', 'fish-soup']),
   )
@@ -95,4 +96,49 @@ test('a carga do catálogo ampliado não confere cada arquivo de ícone', async 
 
   expect(loaded.catalog.items.map((item) => item.id)).toContain('banana')
   expect(loaded.catalog.items.length).toBeGreaterThan(5)
+})
+
+async function loadChanged(change: (catalog: CatalogDocument) => void) {
+  const catalog = JSON.parse(await createFileCatalogReader(seedRoot).readCatalogText()) as CatalogDocument
+  change(catalog)
+  return loadCatalog({ readCatalogText: async () => JSON.stringify(catalog) })
+}
+
+test('a carga mantém o texto original e o termo do desbloqueio compartilhado', async () => {
+  const loaded = await loadCatalog(createFileCatalogReader(seedRoot))
+  const recipes = loaded.ok ? loaded.catalog.recipes : []
+
+  expect(recipes.find((recipe) => recipe.id === 'recipe-auto-seed')).toMatchObject({
+    unlockKind: 'lab',
+    unlockText: 'Lings Lab',
+    unlockTermId: 'unlock-lings-lab',
+  })
+  expect(recipes.find((recipe) => recipe.id === 'recipe-bee-house')?.unlockTermId).toBeUndefined()
+})
+
+test('a carga recusa termo de desbloqueio vazio, inexistente ou de outro tipo e aceita receita sem o campo', async () => {
+  const withTerm = (unlockTermId: unknown) =>
+    loadChanged((catalog) => {
+      Object.assign(catalog.recipes.find((recipe) => recipe.id === 'recipe-auto-seed') ?? {}, { unlockTermId })
+    })
+
+  for (const invalid of ['', 7, 'unlock-inexistente', 'turnip']) {
+    const loaded = await withTerm(invalid)
+    expect(loaded.ok ? 'carregou' : loaded.error.code, String(invalid)).toBe('invalid')
+  }
+  expect((await withTerm(undefined)).ok).toBe(true)
+})
+
+test('a falha da carga informa se foi leitura, conteúdo ou versão', async () => {
+  const unreadable = await loadCatalog({ readCatalogText: () => Promise.reject(new Error('sem rede')) })
+  const invalid = await loadCatalog({ readCatalogText: async () => '{' })
+  const version = await loadChanged((catalog) => {
+    catalog.manifest.catalogVersion = 'outra'
+  })
+
+  expect([unreadable, invalid, version].map((loaded) => (loaded.ok ? null : loaded.error.code))).toEqual([
+    'unreadable',
+    'invalid',
+    'version-mismatch',
+  ])
 })

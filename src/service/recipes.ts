@@ -17,6 +17,7 @@ import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 import { compareAlphabeticOrder } from './item-list.ts'
 import { normalizeSearchText, termMatchesSearch } from './search-text.ts'
+import { resolveUnlockName } from './unlock-name.ts'
 
 const MIN_SEARCH_LENGTH = 2
 const ALMOST_MISSING_LIMIT = 2
@@ -99,6 +100,7 @@ export type RecipeReadinessEntry = {
   id: string
   displayName: DisplayName
   icon: ResolvedGameIcon
+  unlockName: DisplayName | null
   missing: RecipeMissing[]
 }
 
@@ -388,31 +390,6 @@ function recipeKind(recipe: CatalogRecipe): RecipeKind {
   return 'cooking'
 }
 
-function unlockDisplayName(
-  catalog: CatalogDocument,
-  recipe: CatalogRecipe,
-  language: AppLanguage,
-): DisplayName {
-  if (recipe.unlockKind === 'mastery' && recipe.unlockMasteryId) {
-    const masteryName = displayForTerm(catalog, masteryTermId(catalog, recipe.unlockMasteryId), language)
-    const level = recipe.unlockLevel ?? ''
-    return {
-      text: `${masteryName.text} ${level}`.trim(),
-      language,
-      ptBrConfirmed: masteryName.ptBrConfirmed,
-      ptBrResolved: masteryName.ptBrResolved,
-    }
-  }
-
-  const text = recipe.unlockText?.trim() || recipe.unlockKind || ''
-  return {
-    text,
-    language,
-    ptBrConfirmed: false,
-    ptBrResolved: false,
-  }
-}
-
 function craftUnlocked(recipe: CatalogRecipe, personalState: PlayerState): boolean {
   const kind = recipe.unlockKind
   if (!kind || kind === 'initially') {
@@ -500,13 +477,8 @@ export function getRecipe(input: {
           icon: resolveGameIcon(machineTermId(input.catalog, recipe.machineId), input.catalog.icons),
         }
       : null
-  const unlock =
-    kind === 'crafting'
-      ? {
-          kind: recipe.unlockKind ?? 'initially',
-          displayName: unlockDisplayName(input.catalog, recipe, input.language),
-        }
-      : null
+  const unlockName = resolveUnlockName(input.catalog, recipe, input.language)
+  const unlock = unlockName ? { kind: recipe.unlockKind ?? 'initially', displayName: unlockName } : null
 
   return {
     ok: true,
@@ -553,6 +525,7 @@ export function listRecipeReadiness(input: {
       kind === 'cooking' && Boolean(recipe.utensilId) && !ownedUtensils.has(recipe.utensilId ?? '')
     const machineMissing =
       kind === 'processing' && Boolean(recipe.machineId) && !ownedMachines.has(recipe.machineId ?? '')
+    const unlockName = resolveUnlockName(input.catalog, recipe, input.language)
     const unlockMissing = kind === 'crafting' && !craftUnlocked(recipe, input.personalState)
 
     const missing: RecipeMissing[] = [...missingIngredients]
@@ -572,10 +545,10 @@ export function listRecipeReadiness(input: {
         icon: resolveGameIcon(termId, input.catalog.icons),
       })
     }
-    if (unlockMissing) {
+    if (unlockMissing && unlockName) {
       missing.push({
         kind: recipe.unlockKind === 'mastery' ? 'mastery' : 'unlock',
-        displayName: unlockDisplayName(input.catalog, recipe, input.language),
+        displayName: unlockName,
         icon: recipe.unlockKind === 'mastery' && recipe.unlockMasteryId
           ? resolveGameIcon(masteryTermId(input.catalog, recipe.unlockMasteryId), input.catalog.icons)
           : { status: 'missing' },
@@ -587,6 +560,7 @@ export function listRecipeReadiness(input: {
       id: recipe.id,
       displayName: displayForTerm(input.catalog, recipe.termId, input.language),
       icon: resolveGameIcon(recipe.termId, input.catalog.icons),
+      unlockName,
       missing,
     }
 

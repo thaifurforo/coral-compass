@@ -135,7 +135,7 @@ export function GiftsScreen({ language, started, onStartedChange }: GiftsScreenP
       </div>
 
       {npcId && giftsResult && !giftsResult.ok ? (
-        <p className="alert">{giftsResult.error.message}</p>
+        <p className="alert">{text.giftNpcMissing}</p>
       ) : null}
 
       {giftsResult?.ok && giftsResult.gifts.giftSaveReadingNotice ? (

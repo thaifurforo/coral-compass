@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "catalogVersion": "mvp-0.8.1",
+    "catalogVersion": "mvp-0.8.2",
     "generatedAt": "2026-12-28",
     "notes": "Catálogo com NPCs e preferências de presente pelo campo Gifting da ficha em coralisland.wiki, tipos de item, itens de consulta e crafting, receitas do menu Criação e receitas de processamento. Grupos de ingrediente de mvp-0.6.1 preservados. Grau neutro não entra. Só entra presente cujo item já está no catálogo. Nomes em pt-BR confirmados pelo Game.locres quando disponível."
   },
@@ -26113,6 +26113,62 @@
       "sourceId": "wiki-official-gifts",
       "ptBrSourceId": "npc-preserved-name",
       "ptBrReference": "NPCName:Zoe"
+    },
+    {
+      "id": "unlock-started-with",
+      "kind": "unlock",
+      "nameEn": "Started with",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "id": "unlock-lings-lab",
+      "kind": "unlock",
+      "nameEn": "Lings Lab",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "id": "unlock-oracles-chamber",
+      "kind": "unlock",
+      "nameEn": "Develop at Oracle's Chamber, after unlocking underwater farming.",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "id": "unlock-underwater-farm",
+      "kind": "unlock",
+      "nameEn": "Unlock underwater farm",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "id": "unlock-harvest-bronze-kelp",
+      "kind": "unlock",
+      "nameEn": "harvest a Bronze kelp",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "id": "unlock-mine-bronze-ore",
+      "kind": "unlock",
+      "nameEn": "mine a Bronze ore",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "id": "unlock-song-of-the-sea",
+      "kind": "unlock",
+      "nameEn": "Complete Song of the Sea quest",
+      "namePtBr": null,
+      "ptBrStatus": "unconfirmed",
+      "sourceId": "wiki-crafting"
     }
   ],
   "items": [
@@ -49478,7 +49534,8 @@
       "unlockKind": "harvest",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "harvest a Bronze kelp"
+      "unlockText": "harvest a Bronze kelp",
+      "unlockTermId": "unlock-harvest-bronze-kelp"
     },
     {
       "id": "recipe-furnace",
@@ -49490,7 +49547,8 @@
       "unlockKind": "mine",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "mine a Bronze ore"
+      "unlockText": "mine a Bronze ore",
+      "unlockTermId": "unlock-mine-bronze-ore"
     },
     {
       "id": "recipe-kiln",
@@ -49658,7 +49716,8 @@
       "unlockKind": "initially",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Started with"
+      "unlockText": "Started with",
+      "unlockTermId": "unlock-started-with"
     },
     {
       "id": "recipe-makeshift-floor-tile",
@@ -49682,7 +49741,8 @@
       "unlockKind": "initially",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Started with"
+      "unlockText": "Started with",
+      "unlockTermId": "unlock-started-with"
     },
     {
       "id": "recipe-makeshift-path",
@@ -49694,7 +49754,8 @@
       "unlockKind": "initially",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Started with"
+      "unlockText": "Started with",
+      "unlockTermId": "unlock-started-with"
     },
     {
       "id": "recipe-makeshift-sign",
@@ -49706,7 +49767,8 @@
       "unlockKind": "initially",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Started with"
+      "unlockText": "Started with",
+      "unlockTermId": "unlock-started-with"
     },
     {
       "id": "recipe-scrap-arch",
@@ -49826,7 +49888,8 @@
       "unlockKind": "initially",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Started with"
+      "unlockText": "Started with",
+      "unlockTermId": "unlock-started-with"
     },
     {
       "id": "recipe-stone-sign",
@@ -49862,7 +49925,8 @@
       "unlockKind": "initially",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Started with"
+      "unlockText": "Started with",
+      "unlockTermId": "unlock-started-with"
     },
     {
       "id": "recipe-wood-sign",
@@ -49934,7 +49998,8 @@
       "unlockKind": "initially",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Started with"
+      "unlockText": "Started with",
+      "unlockTermId": "unlock-started-with"
     },
     {
       "id": "recipe-scrap-chest",
@@ -50090,7 +50155,8 @@
       "unlockKind": "lab",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Lings Lab"
+      "unlockText": "Lings Lab",
+      "unlockTermId": "unlock-lings-lab"
     },
     {
       "id": "recipe-auto-sfh",
@@ -50102,7 +50168,8 @@
       "unlockKind": "lab",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Lings Lab"
+      "unlockText": "Lings Lab",
+      "unlockTermId": "unlock-lings-lab"
     },
     {
       "id": "recipe-auto-seed",
@@ -50114,7 +50181,8 @@
       "unlockKind": "lab",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Lings Lab"
+      "unlockText": "Lings Lab",
+      "unlockTermId": "unlock-lings-lab"
     },
     {
       "id": "recipe-makeshift-scarecrow",
@@ -50126,7 +50194,8 @@
       "unlockKind": "initially",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Started with"
+      "unlockText": "Started with",
+      "unlockTermId": "unlock-started-with"
     },
     {
       "id": "recipe-ordinary-scarecrow",
@@ -50186,7 +50255,8 @@
       "unlockKind": "ocean-farm",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming."
+      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming.",
+      "unlockTermId": "unlock-oracles-chamber"
     },
     {
       "id": "recipe-lumina-sprinkler-ii",
@@ -50198,7 +50268,8 @@
       "unlockKind": "ocean-farm",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming."
+      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming.",
+      "unlockTermId": "unlock-oracles-chamber"
     },
     {
       "id": "recipe-lumina-sprinkler-iii",
@@ -50210,7 +50281,8 @@
       "unlockKind": "ocean-farm",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming."
+      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming.",
+      "unlockTermId": "unlock-oracles-chamber"
     },
     {
       "id": "recipe-anemone-auto-fertilizer",
@@ -50222,7 +50294,8 @@
       "unlockKind": "ocean-farm",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming."
+      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming.",
+      "unlockTermId": "unlock-oracles-chamber"
     },
     {
       "id": "recipe-anemone-auto-seed",
@@ -50234,7 +50307,8 @@
       "unlockKind": "ocean-farm",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming."
+      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming.",
+      "unlockTermId": "unlock-oracles-chamber"
     },
     {
       "id": "recipe-anemone-auto-harvest",
@@ -50246,7 +50320,8 @@
       "unlockKind": "ocean-farm",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming."
+      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming.",
+      "unlockTermId": "unlock-oracles-chamber"
     },
     {
       "id": "recipe-anemone-auto-sfh",
@@ -50258,7 +50333,8 @@
       "unlockKind": "ocean-farm",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming."
+      "unlockText": "Develop at Oracle's Chamber, after unlocking underwater farming.",
+      "unlockTermId": "unlock-oracles-chamber"
     },
     {
       "id": "recipe-ball-of-goop",
@@ -50606,7 +50682,8 @@
       "unlockKind": "ocean-farm",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Unlock underwater farm"
+      "unlockText": "Unlock underwater farm",
+      "unlockTermId": "unlock-underwater-farm"
     },
     {
       "id": "recipe-weather-conch",
@@ -50618,7 +50695,8 @@
       "unlockKind": "quest",
       "unlockMasteryId": null,
       "unlockLevel": null,
-      "unlockText": "Complete Song of the Sea quest"
+      "unlockText": "Complete Song of the Sea quest",
+      "unlockTermId": "unlock-song-of-the-sea"
     },
     {
       "id": "recipe-aging-barrel",
@@ -108450,6 +108528,48 @@
       "entityId": "zoe",
       "fieldName": "namePtBr",
       "sourceId": "npc-preserved-name"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unlock-started-with",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unlock-lings-lab",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unlock-oracles-chamber",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unlock-underwater-farm",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unlock-harvest-bronze-kelp",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unlock-mine-bronze-ore",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-crafting"
+    },
+    {
+      "entityKind": "term",
+      "entityId": "unlock-song-of-the-sea",
+      "fieldName": "nameEn",
+      "sourceId": "wiki-crafting"
     }
   ],
   "divergences": [

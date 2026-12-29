@@ -173,6 +173,16 @@ export const copy = {
     clearConfirmText:
       'Limpar o estado apaga marcações, inventário e idioma deste navegador. O catálogo permanece.',
     invalidImport: 'Arquivo inválido. O estado atual foi mantido.',
+    personalQuotaExceeded:
+      'Não foi possível gravar o estado pessoal porque o armazenamento do navegador está cheio. O catálogo continua disponível.',
+    personalUnavailable:
+      'O armazenamento do navegador não está disponível. O catálogo continua disponível.',
+    personalInvalidDocument: 'O estado pessoal gravado está inválido. O catálogo continua disponível.',
+    personalWriteFailed: 'Não foi possível salvar a alteração. O estado atual foi mantido.',
+    catalogUnreadable: 'Não foi possível carregar o catálogo. Os itens não foram inventados.',
+    catalogInvalid: 'O catálogo está inválido. Os itens não foram inventados.',
+    catalogVersionMismatch: 'A versão do catálogo não é a esperada. Os itens não foram inventados.',
+    giftNpcMissing: 'O NPC não está no catálogo.',
     back: 'Voltar',
     tabsNav: 'Seções da consulta',
   },
@@ -347,6 +357,15 @@ export const copy = {
     clearConfirmText:
       'Clearing the state removes marks, inventory and language from this browser. The catalog stays.',
     invalidImport: 'Invalid file. The current state was kept.',
+    personalQuotaExceeded:
+      'The personal state could not be saved because the browser storage is full. The catalog is still available.',
+    personalUnavailable: 'The browser storage is not available. The catalog is still available.',
+    personalInvalidDocument: 'The saved personal state is invalid. The catalog is still available.',
+    personalWriteFailed: 'The change could not be saved. The current state was kept.',
+    catalogUnreadable: 'The catalog could not be loaded. No items were made up.',
+    catalogInvalid: 'The catalog is invalid. No items were made up.',
+    catalogVersionMismatch: 'The catalog version is not the expected one. No items were made up.',
+    giftNpcMissing: 'The NPC is not in the catalog.',
     back: 'Back',
     tabsNav: 'Lookup sections',
   },

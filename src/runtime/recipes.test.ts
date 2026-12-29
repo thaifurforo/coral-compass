@@ -4,7 +4,9 @@ import { expect, test } from 'vitest'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
 import { rememberAppSession } from './app-session.ts'
+import { getRecipe as getRecipeDetail } from './get-recipe.ts'
 import { setInventoryQuantity, setMachineOwned, setMasteryLevel, setUtensilOwned } from './inventory.ts'
+import { setLanguage } from './language.ts'
 import { getRecipe, listRecipeReadiness, searchRecipes } from './recipes.ts'
 import { startApp } from './start-app.ts'
 
@@ -313,4 +315,136 @@ test('sem catálogo carregado a busca de receita não inventa resultado', async 
   const result = searchRecipes({ query: 'Fish soup', language: 'pt-BR' })
 
   expect(result.hits).toEqual([])
+})
+
+const SHARED_UNLOCKS: Record<string, string[]> = {
+  'Started with': [
+    'recipe-makeshift-chest',
+    'recipe-makeshift-fence',
+    'recipe-makeshift-gate',
+    'recipe-makeshift-path',
+    'recipe-makeshift-scarecrow',
+    'recipe-makeshift-sign',
+    'recipe-stone-path',
+    'recipe-wood-path',
+  ],
+  'Lings Lab': ['recipe-auto-fertilizer', 'recipe-auto-seed', 'recipe-auto-sfh'],
+  "Develop at Oracle's Chamber, after unlocking underwater farming.": [
+    'recipe-anemone-auto-fertilizer',
+    'recipe-anemone-auto-harvest',
+    'recipe-anemone-auto-seed',
+    'recipe-anemone-auto-sfh',
+    'recipe-lumina-sprinkler-i',
+    'recipe-lumina-sprinkler-ii',
+    'recipe-lumina-sprinkler-iii',
+  ],
+  'Unlock underwater farm': ['recipe-solar-core'],
+  'harvest a Bronze kelp': ['recipe-extractor'],
+  'mine a Bronze ore': ['recipe-furnace'],
+  'Complete Song of the Sea quest': ['recipe-weather-conch'],
+}
+
+test('T-46: os 7 textos de desbloqueio apontam para um termo só e cobrem as 22 receitas', async () => {
+  const { started } = await startSeed()
+  if (!started.ok) {
+    return
+  }
+  const terms = new Map(started.catalog.terms.map((term) => [term.id, term]))
+  const linked: Record<string, string[]> = {}
+  const termIds = new Set<string>()
+  for (const recipe of started.catalog.recipes) {
+    if (!recipe.unlockTermId) {
+      continue
+    }
+    const term = terms.get(recipe.unlockTermId)
+    expect([term?.kind, term?.nameEn, recipe.kind]).toEqual(['unlock', recipe.unlockText, 'crafting'])
+    termIds.add(recipe.unlockTermId)
+    ;(linked[recipe.unlockText ?? ''] ??= []).push(recipe.id)
+  }
+  for (const ids of Object.values(linked)) {
+    ids.sort()
+  }
+
+  expect(linked).toEqual(SHARED_UNLOCKS)
+  expect(termIds.size).toBe(7)
+  expect(Object.values(linked).flat()).toHaveLength(22)
+})
+
+test('T-46: lista e ficha mostram o mesmo desbloqueio em toda receita, nos dois idiomas', async () => {
+  const { started } = await startSeed()
+  if (!started.ok) {
+    return
+  }
+
+  for (const language of ['pt-BR', 'en'] as const) {
+    const entries = Object.values(listRecipeReadiness({ language })).flat()
+    expect(entries).toHaveLength(started.catalog.recipes.length)
+    for (const list of entries) {
+      const sheet = getRecipe({ recipeId: list.id, language })
+      const detail = getRecipeDetail({ recipeId: list.id, language })
+      if (!sheet.ok || !detail.ok) {
+        throw new Error(`ficha ausente: ${list.id}`)
+      }
+      expect(list.unlockName?.text).toBe(detail.recipe.unlockName?.text)
+      expect(list.unlockName).toEqual(detail.recipe.unlockName)
+      expect(list.unlockName).toEqual(sheet.recipe.unlock?.displayName ?? null)
+      const missing = list.missing.find((entry) => entry.kind === 'unlock' || entry.kind === 'mastery')
+      if (missing) {
+        expect(missing.displayName).toEqual(list.unlockName)
+      }
+    }
+    expect(entries.filter((entry) => entry.unlockName)).toHaveLength(108)
+  }
+})
+
+test('T-46: texto sem confirmação mostra o original com aviso e Domínio continua com o nível', async () => {
+  await startSeed()
+  const names = (language: 'pt-BR' | 'en') =>
+    new Map(Object.values(listRecipeReadiness({ language })).flat().map((entry) => [entry.id, entry.unlockName]))
+  const pt = names('pt-BR')
+  const en = names('en')
+
+  for (const [text, ids] of Object.entries(SHARED_UNLOCKS)) {
+    for (const id of ids) {
+      expect(pt.get(id)).toEqual({ text, language: 'pt-BR', ptBrConfirmed: false, ptBrResolved: false })
+      expect(en.get(id)?.text).toBe(text)
+    }
+  }
+  expect(pt.get('recipe-bee-house')).toEqual({ text: 'Captura 3', language: 'pt-BR', ptBrConfirmed: true, ptBrResolved: true })
+  expect(en.get('recipe-bee-house')?.text).toBe('Catching 3')
+  expect(pt.get('recipe-fish-soup')).toBeNull()
+})
+
+test('T-46: trocar o idioma muda o desbloqueio mostrado e mantém estado pessoal e classificação', async () => {
+  const { started, storage } = await startSeed()
+  if (!started.ok) {
+    return
+  }
+  const written = setInventoryQuantity({ itemId: 'wood', quantity: 50 }, { started, personalStorage: storage })
+  if (!written.ok) {
+    throw new Error('quantidade recusada')
+  }
+  const { catalog } = started
+  const before = structuredClone(written.started.personalState)
+  const remember = (personalState: typeof before) =>
+    rememberAppSession({ catalog, language: personalState.language, personalState })
+  const shown = () => {
+    const list = listRecipeReadiness()
+    const beeHouse = list.almost.find((entry) => entry.id === 'recipe-bee-house')
+    const ids = Object.fromEntries(Object.entries(list).map(([key, entries]) => [key, entries.map((entry) => entry.id)]))
+    return { unlock: beeHouse?.unlockName?.text, ids }
+  }
+
+  remember(before)
+  const pt = shown()
+  const switched = setLanguage(before, { language: 'en' }, { personalStorage: storage }).personalState
+  remember(switched)
+  const en = shown()
+  const back = setLanguage(switched, { language: 'pt-BR' }, { personalStorage: storage }).personalState
+  remember(back)
+
+  expect([pt.unlock, en.unlock, shown().unlock]).toEqual(['Captura 3', 'Catching 3', 'Captura 3'])
+  expect(en.ids).toEqual(pt.ids)
+  expect(switched).toEqual({ ...before, language: 'en' })
+  expect(back).toEqual(before)
 })

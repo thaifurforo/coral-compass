@@ -185,7 +185,7 @@ test('todo título conhecido fica para revisão, sem confundir nome que só come
   assert.equal(map('Kingsley').namePtBr, 'Kingsley pt')
 })
 
-test('captura divergente não muda o catálogo publicado e só os dois apelidos vão para revisão', () => {
+test('captura divergente não muda o catálogo publicado e só os dois apelidos e os desbloqueios vão para revisão', () => {
   const catalog = JSON.parse(readFileSync(join(here, '..', 'catalog', 'catalog.json'), 'utf8'))
   const namespaces = {
     recipe: 'DT_CookingRecipes', npc: 'NPCName', 'item-type': 'ItemCategory', 'gift-grade': 'DT_GiftReaction',
@@ -200,7 +200,12 @@ test('captura divergente não muda o catálogo publicado e só os dois apelidos 
 
   const report = collectGamePtBrReview(catalog, divergent)
   assert.deepEqual(report.candidates, [])
-  assert.deepEqual(report.review.map((row) => [row.termId, row.reason]), [['krakatoa', 'apelido'], ['miranjani', 'apelido']])
+  const isUnlock = (row) => row.kind === 'unlock'
+  assert.deepEqual(
+    report.review.filter((row) => !isUnlock(row)).map((row) => [row.termId, row.reason]),
+    [['krakatoa', 'apelido'], ['miranjani', 'apelido']],
+  )
+  assert.deepEqual(report.review.filter(isUnlock).map((row) => row.reason), Array(7).fill('outro-contexto'))
 })
 
 test('a lista de nomes revisados permanece íntegra', () => {
@@ -432,6 +437,38 @@ for (const [script, { helpers, kept }] of Object.entries(REINGESTIONS)) {
     assert.deepEqual(output.fieldTraces.filter((entry) => entry.entityId === kept.id && entry.fieldName === 'namePtBr'), [trace])
   })
 }
+
+test('ingest-criacao.mjs mantém o termo do desbloqueio enquanto o original for o mesmo', (t) => {
+  const project = makeProject(t, ['ingest-criacao.mjs'])
+  const unlock = term('unlock-lings-lab', 'unlock', 'Lings Lab')
+  const recipe = (id) => ({
+    id: `recipe-${id}`, termId: `recipe-${id}`, kind: 'crafting', outputItemId: id, outputQuantity: 1,
+    unlockKind: 'lab', unlockText: 'Lings Lab', unlockTermId: unlock.id,
+  })
+  project.write('catalog/catalog.json', {
+    ...sampleCatalog(),
+    terms: [term('same', 'item', 'Same'), term('changed', 'item', 'Changed'), term('banana', 'item', 'Banana'), unlock],
+    items: ['same', 'changed', 'banana'].map((id) => ({ id, termId: id })),
+    icons: [], itemPrices: [], ingredientGroups: [], ingredientGroupMembers: [], recipeIngredients: [],
+    recipes: [recipe('same'), recipe('changed')],
+    fieldTraces: [],
+  })
+  project.write('.ingest/game-locres/entries.json', [])
+  project.write('.ingest/crafting-wiki.json', {
+    recipes: [['Same', 'Lings Lab'], ['Changed', 'Farming level 1']].map(([name, source]) => ({
+      name, ingredientText: 'Banana × 1', ingredients: ['Banana'], source,
+    })),
+  })
+
+  const result = project.run('ingest-criacao.mjs')
+  assert.equal(result.status, 0, result.stderr)
+  const output = project.read('catalog/catalog.json')
+  assert.deepEqual(output.terms.find((entry) => entry.id === unlock.id), unlock)
+  assert.deepEqual(output.recipes.map((entry) => [entry.id, entry.unlockText, entry.unlockTermId]), [
+    ['recipe-same', 'Lings Lab', unlock.id],
+    ['recipe-changed', 'Farming level 1', undefined],
+  ])
+})
 
 test('ingest-processamento.mjs nomeia a receita de grupo pelo grupo e mantém nomes publicados', (t) => {
   const project = makeProject(t, ['ingest-processamento.mjs'])
