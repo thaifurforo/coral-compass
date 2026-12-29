@@ -197,7 +197,7 @@ Proposta nova CA-PRE:
 - CA-PRE.3 (entrega b, completude): para um NPC conferido na captura nova, cada item dos quatro graus aparece na aba Presentes e na ficha do item no mesmo grau da captura — inclusive item que hoje não aparece por não estar no catálogo, depois de ingerido. Os 520 itens sem página capturada e os 27 sem grau nenhum estão cobertos por essa conferência.
 - CA-PRE.4: o relatório de faltantes fecha a conta: itens da captura nos quatro graus = itens publicados no catálogo + itens listados como faltantes, por tipo e por grau, com a causa de cada ausência (a principal é o descarte de `universal`). Faltante continua fora das telas até a ingestão, sem ser inventado; sem fechar essa conta, a completude final não é declarada.
 - CA-PRE.5: um item listado pela wiki só como neutro para um NPC não aparece com grau na aba Presentes nem na ficha do item desse NPC. Se houver preferência universal para o mesmo item, esse NPC entra só na lista de exceções do resumo, sem linha de grau.
-- CA-PRE.6 (efeito na tela, proposta — ver P-PRE1): na ficha de um NPC, dentro do grau "gosta", os presentes próprios vêm antes dos universais, e os universais ficam recolhidos até abrir. Na ficha de um item universal, aparece uma linha-resumo "Todos gostam, exceto …" em vez de 73 linhas; as exceções continuam individuais e clicáveis.
+- CA-PRE.6 (efeito na tela, decidido — P-PRE1): na ficha de um NPC, dentro do grau "gosta", os presentes próprios vêm antes dos universais, e os universais ficam recolhidos até abrir. Na ficha de um item universal, aparece uma linha-resumo "Todos gostam, exceto …" em vez de 73 linhas; as exceções continuam individuais e clicáveis.
 
 ## Textos (proposta / rascunho)
 
@@ -270,4 +270,3 @@ Recomendação: sim, três opções, como em RF-PN.3.
 
 A ilustração representativa foi pedida em 28/12/2026 e substitui a proposta anterior de deixar o NPC só com o nome. Proposta: é a arte principal do personagem na ficha da wiki preferida, registrada na ingestão com o arquivo de origem; se a página tiver mais de uma imagem (retrato, corpo inteiro, por exemplo), a captura registra qual foi escolhida. A mesma ilustração vale para a lista de Presentes, a ficha do NPC e o bloco Presentes de NPC da ficha do item.
 Recomendação: arte principal da ficha do personagem, a mesma nos três lugares, com a escolha registrada na captura.
-

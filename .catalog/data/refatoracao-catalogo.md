@@ -72,7 +72,7 @@ Decisões da usuária em 28/12/2026 que afetam este módulo:
 - Traduções e ícones são de outra frente de trabalho. Nome em pt-BR só com texto do jogo confirmado. O catálogo não consulta a wiki em tempo de uso.
 - Grupo "Qualquer…" é grupo de itens que pode ser usado em uma receita. Nunca é receita. O item cadastrado no grupo aparece nas receitas que pedem o grupo.
 - Sementes não viram itens agora (P-REF2). O vínculo, o custo, a loja e o rank ficam no fato de plantio.
-- A Gosma de Replicação duplica o item colocado (P-REF4, pelo texto do jogo). Por isso as 8 receitas genéricas saem (seção 7), e P-REF5 deixa de ter objeto.
+- As 8 receitas com nome de grupo contradizem essa decisão. O texto do jogo diz que a Gosma de Replicação duplica itens, o que responde P-REF4 como dado, não como decisão da usuária. A remoção é a proposta da seção 7; com ela, P-REF5 deixa de ter objeto.
 - Rendimento sem fonte conta como 1 no lucro mínimo, com indicação na tela. O catálogo guarda o dado como ausente (P-SCR2, em `scrape-previo.md`).
 
 ## Proposta
@@ -216,7 +216,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 - Hoje, as 524 receitas apontam para item existente. 516 (sem as 8 da Gosma) têm termo próprio com o mesmo nome em inglês do item.
 - Dessas 516, uma diverge em pt-BR: `recipe-sauteed-chard` é "Acelga Refogada" e o item é "Acelga salteada".
 - Em 105 das 516, o ícone da receita é outro arquivo com conteúdo idêntico ao do item. Nas outras, o caminho já é o mesmo ou o ícone falta nos dois.
-- 8 receitas da Slime of Replication são genéricas (`any-gem`, `any-fossil`, `any-artifact`, `any-ore`, `any-bar`, `any-monster-essence`, `any-kelp`, `any-kelp-essence`). Cada uma recebe um grupo e aponta para um único item, como `any-gem` para `amber`, embora `outputGroupId` já guarde o grupo. Em 28/12/2026 decidiu-se remover essas 8 receitas (seção 7).
+- 8 receitas da Slime of Replication são genéricas (`any-gem`, `any-fossil`, `any-artifact`, `any-ore`, `any-bar`, `any-monster-essence`, `any-kelp`, `any-kelp-essence`). Cada uma recebe um grupo e aponta para um único item, como `any-gem` para `amber`, embora `outputGroupId` já guarde o grupo. A seção 7 propõe remover essas 8 receitas.
 - `artisanUses` tem 845 linhas: 649 repetem uma receita de máquina comum, 195 vêm das 8 genéricas e 1 não tem receita (`lily-flower` para `lily-honey`). `lily` e `lily-flower` são itens separados e parecem o mesmo item cadastrado duas vezes; conferir na wiki antes de remover um deles. Sem as 8 receitas, restam 650 linhas (649 comuns e a de `lily-flower`).
 
 **Contrato:**
@@ -224,7 +224,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 - `CatalogRecipe.termId` vira `string | null`. `null` significa que nome e ícone são os do item produzido. Mantém termo próprio só a receita cujo nome difere do item em inglês ou em pt-BR, hoje `recipe-sauteed-chard`. Assim a ficha única continua mostrando o item e o nome da receita (CA-REC.12). Se o texto do jogo mostrar que os dois nomes são o mesmo, o termo da receita sai. O ícone da `recipe-sauteed-chard` também é o do item.
 - `CatalogRecipe.outputItemId` continua `string`. Cada receita tem exatamente um item produzido. `outputGroupId` sai do contrato, porque toda receita passa a produzir um item. A Gosma de Replicação não produz receita de grupo: a duplicação é fato de máquina (seção 7).
 - `kind`, utensílio, máquina, tempo, desbloqueio, quantidade e ingredientes não mudam.
-- **Os ids das 524 receitas não mudam.** A marcação de receita desbloqueada vai gravar esses ids no estado pessoal.
+- **Os ids das 516 receitas que restam não mudam.** A marcação de receita desbloqueada vai gravar esses ids no estado pessoal.
 - `artisanUses` sai do catálogo. O Service deriva o uso artesanal das receitas de máquina.
 - O tipo do item (`itemTypes`) continua dizendo o que ele é. A forma de obter é derivada no Service a partir de `recipes` e `plantingFacts`, sem campo gravado.
 
@@ -257,7 +257,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 **Proposta:**
 
 1. Remover as 8 receitas `recipe-any-*-slime-of-replication`, seus termos de receita, seus ícones de receita e os 195 usos artesanais derivados delas. Resultado: 524 para 516 receitas, e 310 para 302 de processamento. Cozinha (106) e Criação (108) não mudam.
-2. Duplicação como fato de máquina: a Gosma de Replicação tem a lista de grupos aceitos (os 8 acima), quantidade 2 e tempo conforme a fonte. O Service resolve o fato: na ficha de cada item membro desses grupos, a linha "Pode ser duplicado na Gosma de Replicação"; na ficha da Gosma, a lista de grupos aceitos. O fato não cria receita e não entra em "Como obter" nem em "Usos". A quantidade 2 hoje é premissa do script; ela precisa vir da fonte.
+2. Duplicação como fato de máquina: a Gosma de Replicação tem a lista de grupos aceitos (os 8 acima são candidatos, a conferir na fonte), quantidade 2 e tempo conforme a fonte. O Service resolve o fato: na ficha de cada item membro desses grupos, a linha "Pode ser duplicado na Gosma de Replicação"; na ficha da Gosma, a lista de grupos aceitos. O fato não cria receita e não entra em "Como obter" nem em "Usos". A quantidade 2 hoje é premissa do script; ela precisa vir da fonte.
 3. Membros: conferir cada grupo na wiki (RF-REF.26 e RF-SCR.18), com prioridade para `any-edible-ingredient`. Membro sem fonte não entra.
 4. Script: `scripts/ingest-processamento.mjs` cria as 8 receitas e grava `CATALOG_VERSION = 'mvp-0.6.0'`. Rodá-lo sem ajuste recria as receitas e regride a versão do manifesto. A entrega ajusta o script ou não o roda. A versão sobe no mesmo PR, como nas demais mudanças de catálogo.
 5. Os números que mudam em `features/receitas-e-ficha.md` valem depois desta entrega, e estão indicados lá.
@@ -274,8 +274,8 @@ giftNeutralExceptions?: GiftNeutralException[]
 **Critérios de aceite (proposta):**
 
 - CA-REF.20: o catálogo da entrega tem 516 receitas, 302 de processamento, nenhum id `recipe-any-*-slime-of-replication`, e a versão nova no manifesto e no JSON. `validate-seed` passa.
-- CA-REF.21: a ficha de cada item membro dos 8 grupos (por exemplo, Âmbar) mostra "Pode ser duplicado na Gosma de Replicação" e nenhuma receita da Gosma.
-- CA-REF.22: a ficha da Gosma de Replicação mostra os 8 grupos aceitos e continua com a receita de Criação própria.
+- CA-REF.21: a ficha de cada item membro de um grupo que a fonte confirma como aceito (por exemplo, Âmbar, se `any-gem` for confirmado) mostra "Pode ser duplicado na Gosma de Replicação" e nenhuma receita da Gosma.
+- CA-REF.22: a ficha da Gosma de Replicação mostra os grupos aceitos que a fonte confirma e continua com a receita de Criação própria.
 - CA-REF.23: as contagens de `features/receitas-e-ficha.md` batem depois da entrega: 516 receitas, 302 de processamento, 15 itens com mais de uma receita de produção, 1 receita com nome diferente e as categorias de uso indicadas lá.
 - CA-REF.24: `any-edible-ingredient` segue sem membro enquanto a wiki não confirmar. Nenhum membro entra sem fonte, e a tela mostra o grupo como sem membro cadastrado.
 
@@ -288,7 +288,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 - Vem antes de Receitas desbloqueadas, ou a leitura ignora os ids removidos (RF-REF.23).
 - Coordena com as issues 136, 137, 138 e 144. Vem antes da proposta 6.
-- Os membros dependem do scrape (RF-SCR.18). A remoção e o fato de duplicação não dependem.
+- Os membros, os grupos aceitos e o tempo dependem do scrape (RF-SCR.18). A remoção das 8 receitas não depende.
 
 **Risco:** médio-baixo. Remove dados publicados que nenhuma receita de cozinha usa. Toca a aba Receitas (8 linhas somem) e a ficha dos 195 itens, que trocam o uso fixo pelo fato de duplicação.
 
@@ -308,7 +308,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 - **Unicidade explícita por par:** não criar segundo grau para o mesmo par. A exceção neutra só suprime o universal.
 - **Preços:** `itemPrices` com fato informado ou ausente; cálculo no Service; sem preço calculado no JSON; RF-02 e Crop Price intactos.
 - **Estado pessoal e save:** `schemaVersion`, exportação, armazenamento, `knownGiftFacts`, escopo, PM-05, PM-07 e PM-14 não mudam.
-- **Traduções e ícones:** sem tocar nas issues 132 e 135–138, no mapa pt-BR, em `Game.locres`, em `catalog/icons/`, no array `icons` ou na auditoria. A seção 7 e a proposta 6 removem termos e ícones de receita duplicados, só depois dessas issues.
+- **Traduções e ícones:** sem tocar nas issues 132 e 135–138, no mapa pt-BR, em `Game.locres`, em `catalog/icons/`, no array `icons` ou na auditoria. A seção 7 remove os termos das 8 receitas, coordenada com essas issues. A proposta 6 remove termos e ícones duplicados de receita, só depois delas.
 - **Receitas:** só a proposta 6 e a seção 7. Não fundir item e receita em um registro, não criar campo único de tipo e não trocar os ids das receitas que restam.
 - **Grupos, máquinas, Domínios, ofertas e templo:** sem mudança de contrato. A seção 7 corrige só os membros e tira as 8 receitas; o grupo continua grupo.
 - **UI e framework:** sem Tailwind, shadcn/ui, banner ou telas novas.
@@ -353,7 +353,8 @@ Proposta RF-REF.1 a RF-REF.22:
 - RF-REF.20: os ids das receitas que restam são preservados; os 8 ids da Gosma saem pela RF-REF.23.
 - RF-REF.21: `artisanUses` sai do catálogo e o Service deriva o uso artesanal das receitas de máquina; `lily-flower` é conferido antes.
 - RF-REF.22: a forma de obter é derivada no Service e separada do tipo do item; sem dado, aparece como não informado.
-- RF-REF.23 a RF-REF.27: correção dos grupos e das receitas da Gosma, na seção 7.
+
+RF-REF.23 a RF-REF.27, da correção dos grupos e das receitas da Gosma, estão na seção 7.
 
 ## Critérios de aceite
 
@@ -369,7 +370,7 @@ Proposta CA-REF.1 a CA-REF.19 (CA-REF.20 a CA-REF.24 estão na seção 7):
 - CA-REF.8: campos antigos dos 89 fatos iguais; golden de `listPlantings` ignorando campos novos é idêntico; a ingestão não usa 10/4 nem 28/4 quando há dado capturado.
 - CA-REF.9: 1.097 itens, 73 NPCs, 1.645 preferências, 89 fatos, receitas, grupos e ofertas mantêm ids e nomes; diffs se limitam aos deltas declarados.
 - CA-REF.10: `schemaVersion` 2, exportação e armazenamento passam sem mudança; `GIFT_KNOWLEDGE_FROM_SAVE_ENABLED` segue falso; nenhum módulo lê save.
-- CA-REF.11: o diff não altera arquivos das issues 132 e 135–138, exceto na seção 7 e na proposta 6, feitas depois delas; o PR registra a coordenação de versão e assets com a outra frente.
+- CA-REF.11: o diff não altera arquivos das issues 132 e 135–138, exceto na seção 7, coordenada com elas, e na proposta 6, feita depois delas; o PR registra a coordenação de versão e assets com a outra frente.
 - CA-REF.12: a UI não tem cálculo de preço, classificação de namorável, tradução, escolha de ilustração por id nem semente por nome.
 - CA-REF.13: cada mudança de contrato tem prova no PR: relatório de migração com contagens, golden antes e depois, deltas e `validate-seed` passando. Campo inválido falha com a mensagem de catálogo inválido e não inventa item.
 - CA-REF.14: os 441 itens universais (381 gosta, 57 não gosta, 3 odeia) são publicados; os 137 sem preferência passam a aparecer; o universal resolve 30.709 pares; Artichoke mostra Jack em ama, Leah, Raj e Scott em não gosta, Macy e Pablo ocultos e 67 em gosta; Almond flour em gosta para os 73 NPCs; o universal neutro (71) não aparece. A contagem usa os NPCs publicados, não 73 fixo.
@@ -415,8 +416,8 @@ Estado pessoal (inventário, preferências, museu, ofertas, escopo e `knownGiftF
 ## Decisões de 28/12/2026
 
 - **P-REF2 (sementes):** as 89 sementes não viram itens agora. A recomendação de manter o vínculo, o custo, a loja e o rank no fato de plantio, com termo de semente e termo de lugar, fica como proposta.
-- **P-REF4 (Gosma de Replicação):** a Gosma devolve uma cópia do item colocado, o mesmo item duplicado, conforme o texto do jogo. A receita genérica sai (seção 7).
-- **P-REF5 (receita genérica na aba Receitas):** sem receita genérica, a pergunta deixa de existir. CA-REC.13 vale sem exceção.
+- **P-REF4 (Gosma de Replicação):** respondida pelo texto do jogo, não pela usuária: a Gosma duplica o item. Grupos aceitos, quantidade e tempo exato seguem a conferir na wiki.
+- **P-REF5 (receita genérica na aba Receitas):** grupo não é receita, então a pergunta deixa de existir quando a seção 7 for entregue. CA-REC.13 vale sem exceção.
 
 ## Perguntas abertas
 
@@ -427,4 +428,3 @@ Recomendação: mostrar o calculado, com o mesmo arredondamento e sem Crop Price
 **P-REF3.** A Busca deve ganhar um filtro por forma de obter (plantio, cozinha, Criação, máquina)?
 
 Recomendação: não agora. 508 dos 1.097 itens ficariam como não informado. Reavaliar quando a captura trouxer coleta, pesca, criação de animais e compra.
-

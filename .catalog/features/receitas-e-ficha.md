@@ -137,11 +137,13 @@ Conferido no código e no catálogo (`mvp-0.8.0`):
 
 ## Proposta
 
-Nenhuma neste assunto.
-
-Item membro de grupo da Gosma de Replicação mostra a linha "Pode ser duplicado na Gosma de Replicação", em texto. Essa linha não entra em "Como obter" nem em "Usos", porque a duplicação é fato de máquina, não receita (`refatoracao-catalogo.md`, seção 7). O aviso "Este item não entra em receitas..." aparece só quando o item também não tem duplicação. Este ponto é proposta.
+Item membro de grupo aceito pela Gosma de Replicação mostra a linha "Pode ser duplicado na Gosma de Replicação", em texto. Essa linha não entra em "Como obter" nem em "Usos", porque a duplicação é fato de máquina, não receita (`refatoracao-catalogo.md`, seção 7). O aviso "Este item não entra em receitas..." aparece só quando o item também não tem duplicação. Este ponto é proposta.
 
 ## Textos aprovados
+
+| Uso | pt-BR | English |
+|---|---|---|
+| Bloco da receita que produz o item | Como obter | How to obtain |
 | Bloco das receitas que usam o item | Usos | Uses |
 | Apoio da ficha de produto | Esta ficha mostra o item e a receita que o produz. | This sheet shows the item and the recipe that produces it. |
 | Nome da receita, quando difere do item | Receita | Recipe |
@@ -263,7 +265,7 @@ Nenhuma.
 
 ## Objetivo e limite
 
-Na ficha do item, abrir o grupo de um ingrediente e ver todos os itens do grupo. Não depende de scrape: a lista mostra os membros que o catálogo tem. Os membros que faltam entram pela correção dos grupos (`refatoracao-catalogo.md`, seção 7).
+Na receita, clicar no grupo que aparece entre os ingredientes e ver todos os itens do grupo. Com a ficha única, a receita aparece na ficha do item produzido; antes dela, o mesmo vale na ficha da receita. Não depende de scrape: a lista mostra os membros que o catálogo tem. Os membros que faltam entram pela correção dos grupos (`refatoracao-catalogo.md`, seção 7).
 
 ## Situação atual
 
@@ -278,7 +280,7 @@ Conferido em `interface.md` (receitas) e no catálogo `mvp-0.8.1`:
 
 ## Proposta
 
-- Na ficha do item, o nome de um grupo de ingrediente abre a lista de todos os itens do grupo. Cada item tem ícone, nome, estoque e link para a ficha do item.
+- Na lista de ingredientes da receita, o nome do grupo é um botão que abre a lista de todos os itens do grupo. Cada item tem ícone, nome, estoque e link para a ficha do item.
 - A lista abre na própria ficha, como bloco. Abrir um membro leva à ficha dele. Voltar devolve à ficha de origem, a do item que mostrou o grupo (CA-REC.14).
 - Exemplo: Sushi, Qualquer Peixe, Bacalhau. Na ficha do Sushi, o grupo Qualquer Peixe abre a lista com 69 itens, entre eles o Bacalhau. O Bacalhau abre a ficha dele, que mostra o Sushi em "Usos". Voltar da ficha do Bacalhau devolve à ficha do Sushi.
 
@@ -293,7 +295,7 @@ Conferido em `interface.md` (receitas) e no catálogo `mvp-0.8.1`:
 
 ## Requisitos (proposta)
 
-- RF-REC.1: na ficha do item, o nome de um grupo de ingrediente abre a lista dos membros do grupo.
+- RF-REC.1: na lista de ingredientes da receita, o nome do grupo abre a lista dos membros do grupo.
 - RF-REC.2: cada membro mostra ícone, nome no idioma atual e estoque, e abre a ficha do item.
 - RF-REC.3: voltar da ficha do membro devolve à ficha de origem, onde a lista foi aberta.
 - RF-REC.4: grupo sem membro cadastrado mostra o nome do grupo e "Nenhum item cadastrado neste grupo.", sem lista vazia e sem item inventado.
@@ -335,4 +337,3 @@ Nenhuma.
 Os textos completos de RF-RD.1 a RF-RD.22, CA-RD.1 a CA-RD.22, RF-FU.1 a RF-FU.21, CA-FU.1 a CA-FU.20, RF-FT.1 a RF-FT.18 e CA-FT.1 a CA-FT.22 estavam em documentos de origem que não foram encontrados nesta migração. Este arquivo preserva as decisões e os textos aprovados que esses documentos declaram, e **não inventa** o texto dos requisitos e critérios originais.
 
 Os critérios CA-REC.1 a CA-REC.18 deste arquivo são **derivados** das decisões aprovadas acima. Os CA-REC.19 a CA-REC.24 são propostos (seção 4). Eles servem de critério observável até os originais serem recuperados ou substituídos. Quando os originais voltarem, eles prevalecem sobre os derivados.
-

@@ -396,4 +396,3 @@ Só UI (`item-sheet.tsx`, `index.css`). Schema pessoal e exportação não mudam
 
 **P-UX4. Os ícones das caixinhas desenham objeto (presente, prédio, pote) ou só formas geométricas?**
 **Recomendação:** objeto em traço fino, na linha dos ícones de aba que já existem. Forma geométrica sozinha não distingue "Museu" de "Templo" sem ler o título.
-
