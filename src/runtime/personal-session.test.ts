@@ -5,7 +5,9 @@ import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
 import { currentAppSession } from './app-session.ts'
 import { getCalendarForm, setCalendar } from './calendar.ts'
-import { setInventoryQuantity, setUtensilOwned } from './inventory.ts'
+import { setInventoryQuantity, setMachineOwned, setMasteryLevel, setUtensilOwned } from './inventory.ts'
+import { setGiftScope } from './gift-settings.ts'
+import { setMuseumDonated, setOfferingCompleted, setPreference } from './personal-marks.ts'
 import { clearPlayerState, exportPlayerState, importPlayerState, setLanguage, startApp } from './start-app.ts'
 
 const catalogReader = createFileCatalogReader(fileURLToPath(new URL('../../catalog', import.meta.url)))
@@ -106,4 +108,81 @@ test('exportar mantém o erro de leitura e não substitui os bytes gravados, mes
   expect(exportPlayerState(options)).toMatchObject({ ok: false, error: { code: 'unavailable' } })
   options.personalStorage.getItem = read
   expect(storage.getItem(PERSONAL_STORAGE_KEY)).toBe(saved)
+})
+
+test.each([
+  'estoque', 'utensílio', 'máquina', 'Domínio', 'museu', 'oferta', 'preferência', 'presentes', 'idioma', 'data',
+] as const)('%s preserva outra alteração nas duas ordens', async (path) => {
+  for (const first of [true, false]) {
+    const { started, options, writeOptions, storage } = await openSession()
+    const change = () => {
+      switch (path) {
+        case 'estoque': return setInventoryQuantity({ itemId: 'shrimp', quantity: 2 }, writeOptions)
+        case 'utensílio': return setUtensilOwned({ utensilId: 'pot', owned: true }, writeOptions)
+        case 'máquina': return setMachineOwned({ machineId: 'furnace', owned: true }, writeOptions)
+        case 'Domínio': return setMasteryLevel({ masteryId: 'farming', level: 2 }, writeOptions)
+        case 'museu': return setMuseumDonated({ itemId: 'shrimp', donated: true }, writeOptions)
+        case 'oferta': return setOfferingCompleted({ offeringId: 'spring-sesajen', completed: true }, writeOptions)
+        case 'preferência': return setPreference({ itemId: 'shrimp', preference: 'sell' }, writeOptions)
+        case 'presentes': return setGiftScope('save-known', writeOptions)
+        case 'idioma': return setLanguage(started.personalState, { language: 'en' }, options)
+        case 'data': return setCalendar(date, 'pt-BR')
+      }
+    }
+    const anchor = () => setInventoryQuantity({ itemId: 'turnip', quantity: 4 }, writeOptions)
+    const expected = {
+      estoque: { inventory: { turnip: 4, shrimp: 2 } },
+      utensílio: { ownedUtensils: ['pot'] },
+      máquina: { ownedMachines: ['furnace'] },
+      Domínio: { masteryLevels: { farming: 2 } },
+      museu: { museumMarks: { shrimp: true } },
+      oferta: { offeringMarks: { 'spring-sesajen': true } },
+      preferência: { preferences: { shrimp: 'sell' } },
+      presentes: { giftScope: 'save-known' },
+      idioma: { language: 'en' },
+      data: { day: 12, year: 2 },
+    }[path]
+    if (first) { change(); expect(anchor().ok).toBe(true) } else { expect(anchor().ok).toBe(true); change() }
+    expect(currentAppSession()?.personalState).toMatchObject(expected)
+    expect(currentAppSession()?.personalState.inventory.turnip).toBe(4)
+    expect(JSON.parse(storage.getItem(PERSONAL_STORAGE_KEY)!)).toMatchObject(expected)
+    expect(JSON.parse(storage.getItem(PERSONAL_STORAGE_KEY)!).inventory.turnip).toBe(4)
+  }
+})
+
+test.each(['importação', 'limpeza'] as const)('%s recusada preserva alteração pendente', async (action) => {
+  const { started, options, storage } = await openSession(1)
+  expect(setCalendar(date, 'pt-BR')).toMatchObject({ ok: true, persistenceError: { code: 'quota-exceeded' } })
+  options.personalStorage.setItem = () => { throw new DOMException('Cota', 'QuotaExceededError') }
+  const result = action === 'importação'
+    ? importPlayerState(JSON.stringify(started.personalState), options)
+    : clearPlayerState(options)
+  expect(result).toMatchObject({ ok: false, error: { code: 'quota-exceeded' } })
+  expect(currentAppSession()?.personalState.day).toBe(12)
+  expect(storage.getItem(PERSONAL_STORAGE_KEY)).toBeNull()
+})
+
+test.each(['pt-BR', 'en'] as const)('exportação sem falha coincide com armazenamento em %s', async (language) => {
+  const { started, options, storage } = await openSession()
+  expect(setLanguage(started.personalState, { language }, options).persistenceError).toBeNull()
+  expect(setCalendar(date, language).ok).toBe(true)
+  const exported = exportPlayerState(options)
+  const stored = exportPlayerState({ personalStorage: storage })
+  assert(exported.ok)
+  assert(stored.ok)
+  expect(exported.file).toEqual(stored.file)
+  expect(JSON.parse(exported.file.contents)).toEqual(JSON.parse(storage.getItem(PERSONAL_STORAGE_KEY)!))
+})
+
+test.each(['pt-BR', 'en'] as const)('exportação inclui todo o estado visível após recusa em %s', async (language) => {
+  const { started, options } = await openSession(3)
+  expect(setLanguage(started.personalState, { language }, options).persistenceError).toBeNull()
+  expect(setCalendar(date, language).ok).toBe(true)
+  expect(setCalendar({ ...date, day: 20 }, language)).toMatchObject({
+    ok: true, persistenceError: { code: 'quota-exceeded' },
+  })
+  const exported = exportPlayerState(options)
+  assert(exported.ok)
+  expect(JSON.parse(exported.file.contents)).toEqual(currentAppSession()?.personalState)
+  expect(JSON.parse(exported.file.contents)).toMatchObject({ language, day: 20 })
 })
