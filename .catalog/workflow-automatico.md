@@ -47,6 +47,64 @@ Cada papel abaixo é uma sessão própria. Review, testes unitários, testes fun
 
 O implementador pode rodar lint, typecheck e os testes já existentes para não abrir pull request quebrado. Essa execução é higiene. O autor de testes independente confirma ou amplia a suíte e registra a evidência por SHA; não repete execução determinística já comprovada no mesmo SHA, salvo falha/instabilidade ou evidência insuficiente.
 
+### Seleção e alternância de modelos
+
+O modelo muda conforme o tipo de tarefa. Este documento define as faixas e as regras. Os modelos de cada faixa ficam só no arquivo local de configuração, porque dependem das contas e das cotas de quem executa o ciclo.
+
+| Faixa | Tarefas e papéis | Capacidade esperada | Sem cota em nenhuma opção |
+|---|---|---|---|
+| `busca` | Busca, leitura e conferência simples, em apoio a qualquer papel | Modelo leve; gratuito quando atender | Usar a faixa `implementacao-revisao` |
+| `testes-qa` | Autor de testes e QA, incluindo E2E | Modelo intermediário, que opere ferramentas e navegador | Usar a faixa `implementacao-revisao` |
+| `implementacao-revisao` | Especificação, planejamento, implementação, revisão e documentação | Modelo forte em código e julgamento | Esperar a cota e avisar a usuária |
+| `dificil` | Ambiguidade, risco alto ou resultado insuficiente nas outras faixas | Modelo de maior capacidade | Esperar a cota e avisar a usuária |
+
+O orquestrador usa o modelo da conversa em que o ciclo roda e não segue essa tabela.
+
+#### Arquivo local
+
+A configuração fica em `.agents/modelos.yaml`, na raiz do checkout principal do repositório. A pasta `.agents/` não é versionada. O arquivo não existe em outras worktrees; nelas, o orquestrador lê o do checkout principal, que é o primeiro caminho de `git worktree list`.
+
+```yaml
+versao: 1
+tarefas:
+  busca:
+    modelos:
+      - conta-a/modelo-leve
+      - conta-b/modelo-leve
+  testes-qa:
+    modelos:
+      - conta-a/modelo-intermediario
+      - conta-b/modelo-intermediario
+  implementacao-revisao:
+    modelos:
+      - conta-a/modelo-forte
+      - conta-b/modelo-forte
+    sem-cota: esperar
+  dificil:
+    modelos:
+      - conta-b/modelo-de-maior-capacidade
+      - conta-a/modelo-forte
+    sem-cota: esperar
+```
+
+- A ordem da lista é a prioridade definida pela usuária. Ela parte do modelo gratuito ou mais barato que atenda à faixa e pode ser diferente em `dificil`.
+- As alternativas devem incluir contas diferentes, para que o fim de uma cota não pare o ciclo.
+- O arquivo não guarda chave, token nem outra credencial.
+- Para as tarefas deste repositório, ele prevalece sobre a configuração geral da ferramenta de agentes.
+- Se o arquivo não existir ou não tiver a faixa, o orquestrador escolhe o modelo disponível de menor custo que atenda ao papel, registra a escolha e propõe à usuária criar ou completar o arquivo. A falta dele não bloqueia o ciclo.
+
+#### Alternância
+
+1. O orquestrador começa pelo primeiro modelo da faixa.
+2. Se a cota acabar ou o modelo ficar indisponível, ele confere o que a sessão interrompida já alterou e abre outra com o modelo seguinte. A sessão nova recebe só o contexto permitido em [Isolamento](#isolamento).
+3. A conta sem cota não é tentada de novo no mesmo ciclo, salvo se a cota voltar.
+4. Resultado errado ou incompleto não se resolve com outro modelo da mesma faixa. A tarefa sobe para `dificil`.
+5. Com `sem-cota: esperar`, o ciclo para nessa tarefa e avisa a usuária. Não se troca por um modelo sem capacidade comprovada.
+
+Trocar de modelo não dispensa gate, evidência nem sessão independente. Quem revisa ou testa continua em sessão diferente de quem implementou, mesmo que o modelo seja o mesmo. Levantamento feito na faixa `busca` é ponto de partida e precisa ser conferido no código antes de virar decisão.
+
+Modelo gratuito pode usar os dados enviados. Ele só recebe conteúdo público deste repositório, nunca segredo, save nem dado pessoal.
+
 ### Matriz aprovada de custo e evidência
 
 O custo é medido por papel e por execução: tokens de entrada e saída, quando disponíveis, e custo monetário informado pelo serviço; CI registra minutos de runner e custo faturado quando disponível. Não converter tokens em dinheiro com uma tarifa presumida. Separar custo inicial (desenho, configuração e validação), manutenção (por período ou mudança) e custo recorrente (por execução). Contabilizar criação, testes e revisão, CI, falhas/repetições e trabalho residual; não lançar economia por uma sessão necessária que foi apenas deslocada.
