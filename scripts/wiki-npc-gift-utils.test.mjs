@@ -97,3 +97,26 @@ test('ingestão une grafias da mesma ficha e recusa conflito de grau entre elas'
   assert.equal(conflict.status, 1)
   assert.match(conflict.stderr, /Conflito de grau para princess-miranjani e cockle: love versus like/)
 })
+
+test('T-49: segunda ingestão conserva ids canônicos e personagem de nome parecido', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'coral-npc-gifts-repeat-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  for (const dir of ['scripts', 'catalog', '.ingest']) mkdirSync(join(root, dir))
+  for (const file of [
+    'ingest-npc-gifts.mjs', 'wiki-npc-gift-utils.mjs', 'wiki-item-type-utils.mjs',
+    'item-wiki-title-overrides.mjs', 'map-game-ptbr.mjs', 'validate-seed.mjs',
+  ]) copyFileSync(new URL(file, import.meta.url), join(root, 'scripts', file))
+  const catalogPath = join(root, 'catalog', 'catalog.json')
+  writeFileSync(catalogPath, JSON.stringify({ terms: [], items: [{ id: 'cockle' }], sources: [] }))
+  writeFileSync(join(root, '.ingest', 'item-wiki-ficha.json'), JSON.stringify({
+    items: [{ itemId: 'cockle', wikiTitle: 'Cockle', gifting: { love: ['Krakatoa', 'Princess Miranjani', 'Jovem Krakatoa'] } }],
+  }))
+  const run = () => spawnSync(process.execPath, [join(root, 'scripts', 'ingest-npc-gifts.mjs')], { encoding: 'utf8' })
+  assert.equal(run().status, 0)
+  const first = JSON.parse(readFileSync(catalogPath, 'utf8'))
+  assert.equal(run().status, 0)
+  const second = JSON.parse(readFileSync(catalogPath, 'utf8'))
+  assert.deepEqual(second.npcs.map(({ id }) => id).sort(), ['jovem-krakatoa', 'king-krakatoa', 'princess-miranjani'])
+  assert.deepEqual(second.giftPreferences, first.giftPreferences)
+  assert.deepEqual(second.npcs, first.npcs)
+})

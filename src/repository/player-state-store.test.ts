@@ -71,6 +71,16 @@ test('a leitura reúne os ids antigos de presente sem alterar chaves desconhecid
   })
 })
 
+test('T-49: leitura do navegador descarta array de presentes com elemento inválido', () => {
+  const storage = createMemoryPersonalStorage({
+    [PERSONAL_STORAGE_KEY]: JSON.stringify({ ...savedState, knownGiftFacts: ['miranjani:archer:like', 1] }),
+  })
+  const result = createPersonalStateRepository(storage).read()
+  expect(result.ok).toBe(true)
+  if (!result.ok) return
+  expect(result.document?.knownGiftFacts).toEqual([])
+})
+
 test('estado do schema 1 gravado no navegador é lido com máquinas vazias e Domínio não informado', () => {
   const schema1 = {
     schemaVersion: 1,
