@@ -55,10 +55,14 @@ O modelo muda conforme o tipo de tarefa. Este documento define as faixas e as re
 |---|---|---|---|
 | `busca` | Busca, leitura e conferência simples, em apoio a qualquer papel | Modelo leve; gratuito quando atender | Usar a faixa `implementacao-revisao`; sem opção nela, esperar e avisar a usuária |
 | `testes-qa` | Autor de testes e QA, incluindo E2E | Modelo intermediário, que opere ferramentas e navegador | Usar a faixa `implementacao-revisao`; sem opção nela, esperar e avisar a usuária |
-| `implementacao-revisao` | Especificação, planejamento, implementação, revisão e documentação | Modelo forte em código e julgamento | Esperar e avisar a usuária |
+| `planejamento` | Especificação e planejamento, incluindo pesquisa para definir escopo e critérios | Modelo forte em planejamento e julgamento | Esperar e avisar a usuária |
+| `implementacao-revisao` | Implementação e revisão de escopo normal | Modelo intermediário em código e julgamento | Esperar e avisar a usuária |
+| `implementacao-revisao-simples` | Implementação e revisão de mudanças simples, inclusive documentais de baixo risco | Modelo leve; gratuito para conteúdo público quando atender aos critérios do papel | Usar `implementacao-revisao`; sem opção nela, esperar e avisar a usuária |
 | `dificil` | Ambiguidade, risco alto ou resultado insuficiente nas outras faixas | Modelo de maior capacidade | Esperar e avisar a usuária |
 
-A tabela vale com ou sem arquivo local, e o arquivo não muda a última coluna. "Sem opção disponível" inclui cota esgotada, modelo fora do ar e modelo sem capacidade para o papel.
+A tabela vale com ou sem arquivo local, e o arquivo não muda a última coluna. “Sem opção disponível” inclui cota esgotada, modelo fora do ar e modelo sem capacidade para o papel.
+
+Escolher a faixa pelo papel e pelo risco. Uma mudança documental complexa não entra automaticamente na faixa simples. A escolha do modelo para planejar não determina o modelo que implementa ou revisa. A implementação e a revisão continuam em sessões independentes.
 
 Todo candidato precisa ter a capacidade mínima e passar nos casos de referência do **papel original** da tarefa. Isso vale para o primeiro da lista, para cada troca, para a mudança de faixa e para a escolha sem arquivo local. Um modelo usado em QA, por exemplo, atende aos casos de QA mesmo quando vem da faixa `implementacao-revisao`. Candidato que não atende é pulado, com o motivo registrado.
 
@@ -79,10 +83,18 @@ tarefas:
     modelos:
       - conta-a/modelo-intermediario
       - conta-b/modelo-intermediario
-  implementacao-revisao:
+  planejamento:
     modelos:
       - conta-a/modelo-forte
       - conta-b/modelo-forte
+  implementacao-revisao:
+    modelos:
+      - conta-a/modelo-intermediario
+      - conta-b/modelo-intermediario
+  implementacao-revisao-simples:
+    modelos:
+      - conta-a/modelo-leve
+      - conta-b/modelo-leve
   dificil:
     modelos:
       - conta-b/modelo-de-maior-capacidade
