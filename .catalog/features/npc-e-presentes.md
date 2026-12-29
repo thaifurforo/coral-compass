@@ -2,7 +2,7 @@
 
 **Classificação:** enhancement
 **Estado:** proposta, com decisões de 28/12/2026. Os requisitos que seguem exatamente uma decisão estão marcados como decidido no texto; o restante é proposta até a usuária dar ok.
-**IDs:** RF-PN.1 a RF-PN.20, CA-PN.1 a CA-PN.18 (proposta; RF-PN.7, RF-PN.20 e RF-PN.6 seguem decisões); RF-PRE, CA-PRE (novos, proposta — completude dos presentes); P-PN1, P-PN4, P-PN5, P-PN7 e P-PRE1 respondidas em 28/12/2026; P-PN2, P-PN3 e P-PN6 abertas
+**IDs:** RF-PN.1 a RF-PN.20, CA-PN.1 a CA-PN.18 (proposta; RF-PN.7, RF-PN.20 e RF-PN.6 seguem decisões); RF-PRE, CA-PRE (novos, proposta — completude dos presentes); P-PN1, P-PN4, P-PN5, P-PN7 e P-PRE1 respondidas em 28/12/2026; P-PN2, P-PN3, P-PN6 e P-PRE2 abertas
 
 ## Objetivo e limite
 
@@ -48,25 +48,25 @@ Intenção aprovada, continua valendo:
 - Lista de Presentes no padrão da Busca: todos os NPCs visíveis, busca pelo nome, filtro namorável ou não.
 - Na ficha do item, tag só no NPC namorável, ao lado do nome, e link para a página do NPC.
 - Ilustração representativa do NPC na aba Presentes, na ficha do NPC e dentro do bloco Presentes de NPC da ficha do item.
-- Os quatro graus entram: ama, gosta, não gosta, odeia. O grau neutro continua oculto, como já é a regra vigente.
+- Os quatro graus visíveis são ama, gosta, não gosta e odeia. A visibilidade segue o resultado da regra por par.
 - Validar tudo o que está na lista de presentes dos NPCs na wiki, carregar o que falta para o catálogo e exibir. Descobrir se há categoria inteira de item que não estava sendo listada, e por quê.
 
 ### Regra por par de presente
 
 **P-PN7, decidido em 28/12/2026.** Para cada par personagem × item, pare no primeiro caso atendido:
 
-1. **Gort:** use o grau próprio da Fandom; na falta dele, a regra geral da Fandom; na falta dos dois, sem informação.
-2. **Grau próprio na wiki oficial:** use esse grau.
-3. **Grau próprio na Fandom:** use esse grau. É próprio se difere da regra geral da Fandom para o item ou se ela não tem regra geral.
-4. **Regra geral na wiki oficial:** use esse grau. Se a regra geral da Fandom discordar, inclua o item na lista de conferência no jogo.
-5. **Regra geral na Fandom:** use esse grau.
-6. **Sem informação.**
+- **(a) Gort:** use o grau próprio da Fandom; na falta dele, a regra geral da Fandom; na falta dos dois, sem informação.
+- **(b) Grau próprio na wiki oficial:** leia a ficha do item (`{{Gifted item}}`) e a seção `Gifts` da página do personagem. Se ambas derem graus diferentes por item para o mesmo par, deixe o par sem informação publicada e inclua-o na lista de conferência no jogo. Fora desse conflito, use o grau por item quando houver. Na falta dele, vale o grau do grupo da página do personagem se o item for membro e a linha não o excluir.
+- **(c) Grau próprio na Fandom:** use esse grau. É próprio se difere da regra geral da Fandom para o item ou se ela não tem regra geral.
+- **(d) Regra geral na wiki oficial:** use esse grau. Se a regra geral da Fandom discordar, inclua o item na lista de conferência no jogo.
+- **(e) Regra geral na Fandom:** use esse grau.
+- **(f) Sem informação.**
 
-Neutro encerra a busca em qualquer passo e fica oculto. O modelo guarda a fonte e se o grau é próprio ou geral, mesmo quando os graus coincidem.
+Se o grau selecionado for neutro, ele encerra a busca e fica oculto. O modelo guarda a fonte e se o grau é próprio ou geral, mesmo quando os graus coincidem.
 
 Título diferente não é ausência. Antes de recorrer à Fandom por ausência na oficial, confira redirecionamentos, `title` do infobox, sufixos entre parênteses, overrides em `scripts/item-wiki-title-overrides.mjs`, tipo da ficha e tabelas oficiais. A [conferência dos 517](../data/scrape-previo.md#conferência-dos-517-itens-sem-página-de-mesmo-nome) registra o resultado.
 
-A oficial informa grau próprio em dois lugares: na ficha do item (`{{Gifted item}}`) e na seção `Gifts` da página do personagem. A ingestão lê os dois antes de recorrer à Fandom. Proposta, ainda não decidida pela usuária: linha de grupo na página do personagem, como "All gems", vale para os itens do grupo sem grau próprio mais específico; se ficha e página do personagem discordarem, o par vai para conferência e não é publicado.
+A decisão de 28/12/2026 sobre o passo (b) usa os mesmos `ingredientGroups` e `ingredientGroupMembers` das receitas para linhas de grupo como `All gems`. A ingestão respeita as exceções escritas na linha. Não há segundo cadastro de grupos.
 
 Proposta para conflito interno da Fandom: `Fairy rose` tem gosta e ama para Miranjani. Registrar para conferência e não publicar o par até resolver. As divergências gerais conhecidas estão na [comparação das fontes](../data/scrape-previo.md#conferência-na-fandom-28122026).
 
@@ -77,7 +77,8 @@ Exemplos conferidos na captura de 28/12/2026:
 - **Artichoke kimchi:** a oficial não tem geral. Na oficial, Anne, Jack e Lily amam; Aaliyah odeia. Ben e Gort gostam pela geral da Fandom.
 - **Barley × Ben e Gort:** geral oficial gosta e geral da Fandom não gosta. Ben gosta; o item vai para conferência. Gort não gosta.
 - **Giant isopod:** aparece na lista oficial `Critter`, sem ficha própria. As tabelas oficiais de Agung e Princess Miranjani dizem que eles odeiam; a de Queen Nanda Devi diz que ela não gosta. A Fandom traz geral não gosta e confirma os graus de Agung e Miranjani. Ben e Gort não gostam pela geral da Fandom.
-- **Beer × Archie:** a ficha oficial tem geral neutro; a Fandom dá odeia para Archie, diferente da sua geral gosta. Resultado: odeia. A tabela oficial de Archie também lista Beer em `Hate`.
+- **Beer × Archie:** odeia pelo passo (b). A seção `Gifts` de Archie lista Beer em `Hate`, apesar do geral neutro na ficha de Beer. A Fandom confirma o grau próprio.
+- **Amaranth × Eva:** gosta pelo passo (c). A ficha oficial dá geral gosta e não cita Eva; a tabela de Eva não lista Amaranth, que é grão e não faz parte de `any-vegetable`. Na Fandom, `Liked gift by Eva` é próprio porque a geral é `Item universally disliked`. O próprio da Fandom prevalece sobre a geral oficial, mesmo com o mesmo grau final.
 - **Pear juice × Gort:** sem informação. A Fandom não informa grau próprio nem geral.
 - **Pear juice × Ben:** gosta, só pela geral oficial. Nenhuma fonte dá grau próprio; a Fandom não tem geral.
 
@@ -87,6 +88,55 @@ Regras que continuam valendo:
 - Persistência pelo Repository. Regra no Service. A UI não decide se o NPC é namorável, não escolhe a ilustração pelo id e não monta o destino do link pelo id.
 - A ilustração representativa do NPC é asset do jogo vindo da wiki preferida na ingestão, como o ícone do jogo. A consulta não lê a wiki. Sem ilustração no catálogo, o nome continua visível e a tela avisa.
 - O escopo wiki / save-known permanece. Esta melhoria não lê save.
+
+## Grupos na captura oficial
+
+Conferência das 74 páginas com linhas na seção `Gifts` em 28/12/2026. A conta é por página, inclusive variantes `Teen`. Lê a coluna do presente; ícone e descrição ajudam a distinguir item de grupo. Ingredientes de receita em outra coluna não contam. Uma página pode citar vários grupos.
+
+### Grupos existentes
+
+Os membros vêm de `ingredientGroupMembers`. Os nomes oficiais abaixo identificam a linha de presente. O total inclui as linhas com exceção.
+
+| Linha ou variantes | Páginas | Grupo de membros |
+|---|---:|---|
+| `All Artifact(s)`; `All gems` / `Gems` | 4; 13 | `any-artifact`; `any-gem` |
+| `All Fish` / `Fish`; `All bugs` / `All insects`; `All Clams` | 20; 4; 1 | `any-fish`; `any-insect`; `any-clam` |
+| `All/Any fruits`; `All/Any vegetables`; `All flowers` / `Flowers` | 17; 19; 2 | `any-fruit`; `any-vegetable`; `any-flower` |
+| `All Eggs`; `All Milk(s)`; `All mushroom(s)` | 22; 24; 17 | `any-egg`; `any-milk`; `any-mushroom` |
+| `All Cheese`; `All Mayonnaise`; `All Flour` / `Flour`; `Honey` | 2; 2; 2; 3 | `any-cheese`; `any-mayonnaise`; `any-flour`; `any-honey` |
+| `Metal ores` / `Raw Ores` / `Minerals` com ícone de minério; `Metal bars` | 3; 4 | `any-ore`; `any-bar` |
+| `Kelps`; `All Kelp essences` / `Kelp essences` / `Bottled kelps` | 1; 8 | `any-kelp`; `any-kelp-essence` (o segundo conjunto traz ícones de essências) |
+| `Oil (made from coconut/canola)` | 1 | Recorte de `any-oil`: óleo de coco e de canola. Conferir os membros antes de usar: o catálogo não tem óleo de coco. |
+
+**Exceções escritas:** Lily e Ling excluem Coconut, Mango e Banana de frutas. Pablo exclui Coconut, Apple, Lemon e Olive de frutas, e Turnips, Rice, Cotton, Barley, Soybeans, Grass e Wheat de vegetais. Leah exclui Lettuce, Tomato e Beet de vegetais. Scott exclui Tea leaf, Amaranth, Okra e Turnip. Eva exclui os vegetais de que gosta; resolver pela lista própria dela. A exclusão retira o item daquela linha, sem atribuir um grau. Yuri exclui flores de `Universal Decent Gifts`; ver abaixo.
+
+### Linhas sem grupo equivalente
+
+As fontes de membros são candidatas. Onde a captura só traz tabela, rótulo ou ícone, a lista precisa de confirmação. Uma categoria parcial não autoriza completar os membros por semelhança de nome.
+
+| Linha ou variantes | Páginas | Origem candidata dos membros |
+|---|---:|---|
+| `Wine` / `All wine`; `All Ocean Wine` / `Underwater Wine`; `Land Wine` | 17; 2; 1 | `Artisan products`, recorte de vinho da lista do barril. Nos recortes, conferir a origem terrestre ou oceânica do ingrediente. A captura não traz categoria própria de vinhos com membros. |
+| `All jams` / `Any Jams`; `All fruit jams` / `Fruit jam` | 3; 2 | `Jams`; cruzar com `Fruits` pelo ingrediente da receita para o recorte de frutas. |
+| `Juice`; `Fruit juice`; `All Mead` / `Mead`; `Kimchi`; `Pickled items` / `Pickled (item) green` | 3; 2; 3; 4; 2 | `Juices` (e `Fruits` para o recorte); `Meads`; `Kimchis`; `Pickles`. Conferir produtos omitidos nas categorias e se `green` restringe o grupo de Pablo. |
+| `Any Beer`; `All alcohols`; `All coffee`; `All Yogurt` | 2; 1; 1; 4 | `Drinks`, receitas do barril e `Luwak products`; para iogurte, `Artisan products` e variantes da tabela, sem categoria própria capturada. |
+| `All Cookings` / `All Dish` / `Any cooked food`; `All food`; `All Dried Snacks` | 14; 1; 1 | `Cooked dishes`; `Food` (confirmar o alcance); lista do `Dehydrator` (confirmar se cobre o recorte inteiro). |
+| `All Artisan Goods`; `All Land Artisan`; `All Ocean Artisan` | 2; 1; 12 | `Artisan products`; nas duas últimas, conferir a origem dos ingredientes na receita. |
+| `All Land Crops`; `All Ocean/Underwater Crops`; `All Underwater Vegetables` | 4; 10; 2 | `Crops` e `Ocean crops`; cruzar com `Vegetables` para o último. Etna cita os dois primeiros recortes, em linhas distintas. |
+| `All Land Flowers`; `All Underwater Flower(s)`; `All Land Fruits`; `All fruit trees` / `All fruit tree fruits` | 3; 3; 4; 2 | `Flower` e `Fruits` com o contexto terra/oceano; `Fruit tree` e categorias `Sapling crops` e `Seedling crops` para distinguir frutos de árvores, frutos de outras plantas e as próprias árvores. |
+| `Land Honey`; `Any Underwater Honey` | 1; 1 | `Honeys`, cruzando o ingrediente da receita com a origem da flor. |
+| `All Seashells` / `All Shells` / `Shells`; `Beach gatherables` / `Beach scavengeables`; `All gatherable items` / `All Scavangeables` | 11; 2; 2 | `Shells`, `Beach scavengeables` e `Scavengeables`, respectivamente. Conferir os limites: Emma usa ícone de mexilhão para `All Shells`; `any-sea-scavengeable` tem alcance maior que `Shells`. |
+| `All Ocean Critter`; `All Jellyfish`; `All Seahorse`; `Any water creature` | 3; 1; 1; 1 | Lista em `Critter`, com habitat e recorte de espécie. Confirmar se `Any water creature` também inclui peixes e coletáveis. |
+| `Animal products`; `Truffles`; `All Grains`; `Peppers` | 1; 2; 1; 2 | `Animal products` e exemplos na linha de Gong; `Pig products`; `Grains`; `Vegetables` e exemplos da linha para pimentas. |
+| `All explosives`; `Fish Bait`; `All traps`; `All seeds` / `Seeds` | 8; 12; 1; 5 | Listas de `Combat`, `Fishing` e Criação, com ícones das variantes quando há. `Seeds` só tem `Wild seeds` na captura; conferir as demais nas fichas de plantio. `any-tree-seed` cobre só sementes de árvores. |
+| `All Cloth`; `All Human Clothing`; `All Scarecrow`; `Fences`; `Fertilizer`; `All Garbage` | 1; 1; 1; 2; 2; 1 | `Cloths`, lojas e tabelas de Criação, `Produce Quality` e lista do `Recycling Center`. Conferir os limites de cada linha. |
+| `All geode`; `Nodes`; `Dinosaur bones`; `Minerals` sem ícone em Luke | 1; 1; 2; 1 | Listas oficiais de geodos e nódulos; conferir o escopo dos ossos em `Fossil`. Em Luke, a descrição repete `minerals`; não delimita se são minérios, gemas ou ambos. |
+
+**Linhas gerais:** `Universal Love(d)` (66 páginas), `Universal Like(d)` (12), `Universal Decent Gifts` (52, mais Yuri com exceção explícita), `Universal Neutral Gifts` (74), `Universal Dislike(d)` (74), `Universal Bad Gifts` (62) e `Universal Hate(d)` (9). São referências à geral, sem grau próprio. `Decent gifts` de Millie também precisa ser ligado à geral, e não a um grupo de itens. Em Yuri, preserve o recorte sem flores nessa linha; a própria página tem uma linha de flores com grau próprio.
+
+**Grafias para mapear na ingestão:** `Bok coy` → `Bok choy`; `Brussels sprouts` de Aaliyah → ficha `Brussel sprouts`; `Lion Fish` → `Lionfish`; `Sauteed chards` → `Sauteed chard`; `Chocolate chip muffin` → `Chocolate chip muffins`; `Moon Cake` → `Mooncake`; `Fried tempe` → `Fried tempeh`; `Sunny side-up` / `Sunny-side-up` → `Sunny-side-up eggs`; `Pineapple upside down-cake` → `Pineapple upside-down cake`; `Float Critter Scent` → `Floating critter scent`; `Crawling Critter Trap` → `Crawler trap` (ícone homônimo); `Compass` → `Ancient compass` (ícone da linha). Confirmar `Floating Critter Trap` × `Float trap`, `Black Honey`, `Mermoo Milk`, `Warp Sesajen`, `Black rose`, `Deepvoid Ink` e as variantes de `Pearl` antes de ligar a IDs. Usar coluna, ícone e tipo, inclusive quando rótulo e ícone divergem, como `Beer` na página de Archie.
+
+**Proposta — P-PRE2:** aprovar novos IDs em `ingredientGroups` para os conjuntos sem equivalente, com membros rastreáveis em `ingredientGroupMembers` vindos das categorias oficiais e das listas que confirmem os recortes. Quais IDs novos devem ser criados? O modelo precisa distinguir grupos exclusivos de presentes dos grupos de receitas, guardar a fonte dos membros e registrar, por linha de `Gifts`, personagem, grupo, grau, fonte e exceções por item. Grupos exclusivos de presentes não entram em receitas nem no filtro Grupo, inclusive na conta de itens sem grupo. Até a aprovação, a linha sem grupo ou sem membros confirmados não gera grau próprio por grupo. Os demais fatos do par continuam sujeitos à [regra por par](#regra-por-par-de-presente).
 
 ## Proposta
 
@@ -155,7 +205,7 @@ Duas entregas, nesta ordem:
 
 - A captura oficial tem 381 fatos gerais em "gosta", 58 em "não gosta" e 4 em "odeia". O total por personagem é calculado na ingestão.
 - Na ficha do NPC, dentro de cada grau: primeiro os presentes **próprios** do NPC; depois, recolhidos, os que **valem para todos**. Abrir o recolhido mostra esses itens com a mesma regra de estoque e de abertura da ficha do item.
-- Na ficha do item, preferência universal vira o resumo "Todos gostam, exceto …" no grau correspondente, em vez de uma linha por NPC. As exceções explícitas continuam listadas individualmente, com o seu grau. Fato neutro explícito só entra na lista de exceções, sem grau exibido — o neutro continua oculto.
+- Na ficha do item, preferência universal vira o resumo "Todos gostam, exceto …" no grau correspondente. As exceções com grau visível têm linha própria. Se a regra por par selecionar neutro e houver um resumo geral visível que inclua o personagem no escopo, o personagem entra só na lista de exceções, sem linha de grau.
 - Referência visual (preferência da usuária, 28/12/2026): o modelo da Fandom em `Template:Gift prefs`, com os itens próprios de cada grau e um bloco recolhido de presentes que valem para todos. Rótulos pt-BR propostos como texto de interface, a aprovar: "Todos gostam, exceto …" (gosta), "Todos não gostam, exceto …" (não gosta) e "Todos odeiam, exceto …" (odeia). São textos da interface, não nomes do jogo.
 
 ## Requisitos
@@ -225,7 +275,7 @@ Proposta nova CA-PRE:
 - CA-PRE.2 (entrega a): os 443 itens com fato geral oficial visível, incluindo os 139 sem preferência publicada hoje, são avaliados no escopo de 71 personagens. Os exemplos de Decidido conferem em grau, fonte, natureza e visibilidade. O Service expande o resultado de RF-PRE.3.
 - CA-PRE.3 (entrega b): a aba Presentes e a ficha do item mostram os graus visíveis resolvidos por RF-PRE.3. O relatório cobre os seis candidatos, os dois descartes e a conferência dos 517.
 - CA-PRE.4: o relatório de faltantes fecha a conta: itens da captura nos quatro graus = itens publicados no catálogo + itens listados como faltantes, por tipo e por grau, com a causa de cada ausência (a principal é o descarte de `universal`). Faltante continua fora das telas até a ingestão, sem ser inventado; sem fechar essa conta, a completude final não é declarada.
-- CA-PRE.5: um item listado pela wiki só como neutro para um NPC não aparece com grau na aba Presentes nem na ficha do item desse NPC. Se houver preferência universal para o mesmo item, esse NPC entra só na lista de exceções do resumo, sem linha de grau.
+- CA-PRE.5: quando RF-PRE.3 selecionar neutro para um par, o par não aparece com grau em Presentes nem na ficha do item. Se houver resumo geral visível para o item no escopo do NPC, ele entra só entre as exceções. Confira `Artichoke × Macy` (neutro selecionado) e `Beer × Archie` (odeia selecionado, com geral oficial neutro).
 - CA-PRE.6 (efeito na tela, decidido — P-PRE1): na ficha de um NPC, dentro do grau "gosta", os presentes próprios vêm antes dos universais, e os universais ficam recolhidos até abrir. Na ficha de um item universal, aparece uma linha-resumo "Todos gostam, exceto …" em vez de 71 linhas; as exceções continuam individuais e clicáveis.
 
 ## Textos (proposta / rascunho)

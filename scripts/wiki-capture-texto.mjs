@@ -4,6 +4,7 @@ import {
   NAMESPACES_TEXTO,
   contarStatuses,
   continuacaoDaResposta,
+  dadosDePaginaValidos,
   fechamento,
   lote,
   mesclarPaginasApi,
@@ -121,8 +122,8 @@ async function buscarLote({ page, chamar, config, titulos }) {
   } while (continuacao)
   for (const titulo of titulos) {
     const pagina = acumulado[titulo]
-    if (pagina ? typeof pagina.wikitext !== 'string' : !ausentes.has(titulo)) {
-      throw new Error(`Resposta inválida da API da wiki: falta a página ou o texto de "${titulo}".`)
+    if (pagina ? !dadosDePaginaValidos(pagina) : !ausentes.has(titulo)) {
+      throw new Error(`Resposta inválida da API da wiki: página ou revisão incompleta para "${titulo}".`)
     }
   }
   return acumulado

@@ -24,7 +24,7 @@ Recontado com o mesmo método sobre duas capturas: a de 28/12/2026 (`.ingest/wik
 Captura nova (vigente):
 
 - 443 itens do catálogo com universal visível: gosta 381, não gosta 58, odeia 4, ama 0. Desses, 139 não têm nenhuma preferência no catálogo.
-- Universal neutro: 71 itens do catálogo (oculto). O total de 73 páginas inclui Feather e Gesha coffee bean, que não são itens do catálogo.
+- Universal neutro na ficha oficial: 71 itens do catálogo. O total de 73 páginas inclui Feather e Gesha coffee bean, que não são itens do catálogo. A visibilidade depende do grau selecionado pela regra por par.
 - Linhas nominais nesses itens: 1.155, das quais 1.149 são de personagens do escopo (ver abaixo).
 - Exceções neutras nomeadas: 333. Itens de gosta com alguma exceção, contando o neutro: 261. Itens de não gosta com exceção: 45 de 58; de odeia: 1 de 4.
 - Fora do catálogo, com universal visível, e por isso não contados: Failed dish, Large starlet milk, Small starlet milk e Wild seeds.
@@ -77,7 +77,7 @@ Conferidos com `node` sobre `.ingest/wiki-pages.json` (captura de texto, 28/12/2
 | Módulos | namespace 828 | 84, incluindo `Module:Gifted item` e `Module:Gifted item/data` |
 | Wiki inteira em texto | soma dos quatro namespaces | 3.541 páginas; 5 com texto vazio, todas capturadas (linha abaixo) |
 | Páginas com texto vazio | campo `wikitext` igual a "" | 5: `Game Map` (0), `Salmet` (0), `Template:Caught by category table` (10), `Category:Locations` (14) e `Module:Calendar crops/doc` (828). Existem na fonte, vazias, e ficam capturadas. O arquivo atual traz `semTexto: 0`, da versão anterior do script; a conta certa é 5. |
-| HTML renderizado | campos de cada página | nenhum; só `wikitext`, `categories`, `timestamp` e `revid` (desvio de RF-SCR.3, ver Desvios) |
+| HTML renderizado | campos de conteúdo da captura | nenhum; texto bruto, categorias e metadados (`pageid`, `revid` e `timestamp`) (desvio de RF-SCR.3, ver Desvios) |
 | Páginas de personagem | `{{Infobox character` fora de comentário | 91; com o texto bruto seriam 92, porque `Dateable Character's Recommend` tem o infobox só dentro de `<!-- -->` |
 | Personagens do catálogo com página | 73 entradas de `catalog.npcs` | 71 páginas distintas: `King Krakatoa` serve a `Krakatoa` e `Princess Miranjani` serve a `Miranjani`; essas duas entradas não têm página própria |
 | Ilustrações de personagem | `assets/manifest.json` e extração do infobox | 263 pares personagem e arquivo, 263 chaves distintas; 259 arquivos capturados e 4 sem arquivo na resposta da API: `Etna full portrait.png`, `Lele icon.png`, `Raina icon.png` e `Tahat full portrait.png` |
@@ -121,15 +121,25 @@ A comparação usa a categoria da wiki com o nome do grupo (o script `analyze-wi
 
 ### Conferência dos 517 itens sem página de mesmo nome
 
-Conferência local em Node.js sobre `wiki-pages.json` e os 1.097 itens do catálogo. Foram comparados títulos com caixa e espaços normalizados, redirecionamentos, `title` do infobox, sufixos entre parênteses, overrides e variantes de grafia. Só ficha do tipo item foi aceita. O override de `Lily (flower)` resolve uma colisão com um título existente, fora desta fila.
+Conferência local em Node.js sobre `wiki-pages.json` e os 1.097 itens do catálogo. A fila tem 517 IDs sem título igual após normalizar caixa, espaços e sublinhados. Para ficha alternativa, conferimos redirecionamentos, título do infobox, sufixos, overrides e grafias, exigindo identidade compatível com o tipo e o contexto. Para tabela, conferimos nomes de células e links e aceitamos variantes quando o ícone e a linha identificam o item. Comentários ficam de fora. A [evidência por ID](scrape-previo-itens.csv) registra o tipo e os grupos publicados, a página oficial e a linha encontrada.
 
-- **2 têm ficha sob outro título:** `Gold fish` → `Goldfish` (peixe) e `Brussel sprout` → `Brussel sprouts` (coletável). As duas fichas têm `{{Gifted item}}`.
-- **371 aparecem em tabelas da captura, sem ficha própria:** 370 em células com o nome e um por link (`Sprinkler I`, em `Quest`). Exemplos: `Amber` em `Gem`, `Ancient battery` em `Artifact` e `Giant isopod` em `Critter`.
-- **144 não foram encontrados por título ou nas tabelas examinadas.** A contagem usa o texto capturado; ela não comprova ausência de toda menção nem de linhas geradas por predefinições.
+- **0 fichas sob outro título confirmadas** para os 517 IDs.
+- **378 itens com evidência em tabela:** 373 por célula ou link compatível e 5 identificados pelos ícones nas linhas de `Slamet`, `King Krakatoa` e `Tahat` (armadilha rasteira, aroma de animais aquáticos flutuantes e três tamanhos de isca). Entre os 373 estão `Gold fish` na lista de artefatos, `Giant clam` na tabela `Types` de `Clam (group)` e `Sprinkler I` por link em `Quest`.
+- **139 sem ficha ou tabela confirmada**, incluindo `brussel-sprout`, que tem uso em receita confirmado. A contagem cobre as evidências examinadas no texto capturado. Não comprova ausência de menção em prosa ou de linhas geradas por predefinições.
+
+| ID do catálogo | Evidência |
+|---|---|
+| `gold-fish` | `Gold fish` (Peixe de ouro): `any-artifact`, doável, preço único 97. A tabela `Artifact` traz `Gold fish`, o ícone `A Gold Fish.png` e 97. |
+| `goldfish` | `Goldfish` (Peixinho-dourado): tipo `fish`, `any-fish`, preço básico 70 e qualidades. Tem ficha oficial própria de peixe; já estava fora da fila. |
+| `brussel-sprout` | `Brussel sprout` (Couve-de-bruxelas): ingrediente e uso artesanal no Pote de Conserva para `pickled-brussel-sprouts`, com ícone próprio. Não tem tipo, grupo, oferta nem grau de presente publicado. A receita na página `Pickled brussel sprouts` usa `items = Brussel sprout`. |
+| `brussel-sprouts` | `Brussel sprouts` (Couve-de-bruxelas): tipo `scavengeable`, grupos `any-vegetable` e `any-organic`, oferta `winter-sesajen`, uso na composteira e cinco preferências publicadas. A ficha oficial é a do plural. Aaliyah usa a grafia `Brussels sprouts` na sua tabela. |
+| `lily` e `lily-flower` | Ambos se referem à ficha `Lily (flower)` e estão fora da fila. `lily` guarda plantio, grupos, venda e qualidade; `lily-flower` guarda presentes, uso artesanal, ícone e tipo. `Lily` sem sufixo é personagem. |
+
+Proposta: conferir no jogo se `brussel-sprout` e `brussel-sprouts` são o mesmo item antes de unificar IDs ou transferir fatos. A unificação de `lily` e `lily-flower` também permanece proposta.
 
 Há dados de presentes nas tabelas oficiais. Pelo menos 41 itens da fila aparecem pelo nome em seções `Gifts` de personagens. Por exemplo, Agung e Princess Miranjani odeiam `Giant isopod`. `Universal Gifts` traz regras gerais por grupo; `Gem`, `Artifact`, `Fossil` e `Fish` também trazem regras ou exceções na prosa. A ingestão precisa conferir a aplicabilidade desses dados por par. A revisão de 2023 de `Universal Gifts`, por exemplo, diverge da ficha oficial de `Barley`. Os 415 itens da fila com dado na Fandom não são 415 ausências oficiais. Vale a [regra por par](../features/npc-e-presentes.md#regra-por-par-de-presente).
 
-Na captura, 74 páginas de personagem têm itens na seção `Gifts`, inclusive as de gigantes como Giu, Etna, Olan e Queen Nanda Devi. A de Takeba não lista itens, e a de Gort não tem a seção. A comparação com a Fandom registrada abaixo leu só as fichas de item, não essas tabelas. Por isso, ela não mede tudo o que a oficial informa, e os totais de divergência podem mudar na ingestão.
+Na captura, 74 páginas de personagem têm linhas na seção `Gifts`, inclusive as de gigantes como Giu, Etna, Olan e Queen Nanda Devi. A de Takeba não lista itens. Gort não tem seção `Gifts` ativa: ela só existe dentro de comentário. O [levantamento de grupos](../features/npc-e-presentes.md#grupos-na-captura-oficial) cobre essas 74 páginas. A comparação com a Fandom abaixo leu só as fichas de item; os totais de divergência podem mudar na ingestão.
 
 ### Conferência na Fandom (28/12/2026)
 
@@ -282,7 +292,7 @@ Takeba fica fora da tabela e da soma: não tem categoria nominal de presente na 
 - **P-SCR1 (escopo da captura de texto):** a captura de texto cobriu a wiki inteira (3.541 páginas). Foi escolha de execução, feita depois da autorização do scrape e contra a recomendação de capturar só a união necessária. Não é decisão da usuária. As ilustrações ficaram só em personagens. O custo da captura de texto frente à união de alvos não ficou gravado; a comparação não é verificável no `.ingest/`.
 - **Página de personagem:** 92 no texto bruto e 91 fora de comentário. O manifesto de imagens tinha 272 entradas por causa da página `Dateable Character's Recommend`, que repetia cinco arquivos e tinha o infobox só em comentário. Sem ela, são 263 pares.
 - **Imagens ausentes:** o manifesto antigo marcou 8 entradas como ausentes. Duas (`Denali portrait.png` e `Princess Miranjani portrait.png`) existem sob a grafia com sublinhado (`Denali_portrait.png` e `Princess_Miranjani_portrait.png`), que a mesma execução capturou. O protótipo indexava a resposta pela grafia normalizada; quando as duas grafias estavam no mesmo lote, a chave com espaço se perdia. A captura nova normaliza as chaves antes de consultar. Ficam 4 sem arquivo na API.
-- **Lista de personagens (RF-SCR.4, CA-SCR.16):** `Module:Gifted item/data` lista 72 nomes. `Ratih` e `Judge Ross` estão na lista e fora do catálogo; `Ratih` tem página com a frase "does not have gifting preferences" e `Judge Ross` não tem infobox. `Gort` está no catálogo e fora da lista; a seção `Gifts` dele está comentada. Ele entra por decisão da usuária. Escopo: 71 personagens.
+- **Lista de personagens (RF-SCR.4, CA-SCR.16):** `Module:Gifted item/data` lista 72 nomes. `Ratih` e `Judge Ross` estão na lista e fora do catálogo; `Ratih` tem página com a frase "does not have gifting preferences" e `Judge Ross` não tem infobox. `Gort` está no catálogo e fora da lista. Ele não tem seção `Gifts` ativa: ela só existe dentro de comentário. Ele entra por decisão da usuária. Escopo: 71 personagens.
 - **`Krakatoa` e `Miranjani`:** entradas do catálogo duplicadas de `King Krakatoa` e `Princess Miranjani` (sem página própria). Ficam fora do escopo de 71 até a união, cuja decisão é da refatoração. A duplicata de `Miranjani` é a da issue 144. Para `Krakatoa`, a conferência é a mesma.
 - **Página `Gifting`:** não existe. As menções nos documentos do repositório foram corrigidas para a seção `==Gifting==` e para `{{Gifted item}}`.
 - **Rendimento:** 12 frutíferas com dois e 7 com três (19 no total). O número anterior, 13 e 6, estava errado.
@@ -401,10 +411,10 @@ Proposta CA-SCR.1 a CA-SCR.19:
 |---|---|---|---|---|
 | Presentes explícitos: ama, gosta, não gosta, odeia | par `npcId` + `itemId` + grau | Sim: 1.645 pares únicos, 73 NPCs, 394 itens; sem neutro | Sim: 561 páginas com `Gifted item` (captura de 28/12/2026); a captura antiga tinha 550 das 577 com algum grau, só do catálogo | Seções `Gifting` dos itens e `Gifts` dos NPCs, pela regra por par |
 | Preferência universal visível | fato por item e grau (novo) | Não existe | Sim: 443 itens da captura nova (381 gosta, 58 não gosta, 4 odeia); 139 sem preferência | Captura de 28/12/2026, sem captura nova; precedência conferida em `Module:Gifted item` |
-| Exceções de item universal | `giftPreferences` e exceção neutra (novo, oculta) | Não há universal nem exceção neutra | Sim: 261 no gosta com exceção, contando o neutro; 333 exceções neutras nomeadas | Captura de 28/12/2026; neutra só suprime o universal, não exibe |
+| Exceções de item universal | `giftPreferences` e exceção neutra (proposta) | Não há universal nem exceção neutra | Sim: 261 no gosta com exceção, contando o neutro; 333 exceções neutras nomeadas | Aplicar a regra por par antes de montar o resumo e as exceções |
 | Itens fora do catálogo como presente | item, termo e tipo | Não existem em `items` | Oito páginas: seis itens candidatos e duas páginas de teste descartadas | Seções `Gifting` e `Gifts`; relatório de faltantes |
 | Lista completa de NPCs | `npcs`, termos `npc` | Sim: 73 entradas, 71 personagens distintos, pt-BR não confirmado | Sim: 91 páginas de personagem; 73 entradas do catálogo em 71 páginas | Páginas de personagem e `Module:Gifted item/data`; NPC novo no manifesto |
-| Grau neutro e universal neutro | não publicado | Não, por decisão | Bruto: `parseGifting` lê `neutral`; 71 universais neutros de itens do catálogo (73 páginas com Feather e Gesha coffee bean) | Manter no bruto e reportar; neutro continua oculto |
+| Grau neutro e universal neutro | sem grau visível quando selecionado | Não hoje | Bruto: `parseGifting` lê `neutral`; 71 universais neutros de itens do catálogo (73 páginas com Feather e Gesha coffee bean) | Preservar no bruto e aplicar a regra por par antes de decidir a visibilidade |
 | Filtro e tag de namorável | `dateable` | Não; `CatalogNpc` só tem `id` e `termId` | Sim: `dateable` em 91 páginas (30 com `Yes`, nenhum com `No`) | Infobox do NPC; sem fato, desconhecido, fora dos recortes |
 | Ilustração do NPC | asset, caminho, status, fonte | Não; só ícone do jogo | Sim: 263 pares personagem e arquivo; 259 arquivos capturados e 4 sem arquivo na API | Imagem da página do NPC; validar e ingerir com fonte |
 | Aniversário do NPC | estação e dia, status e fonte (novo) | Não existe em `CatalogNpc` | Sim: `birthday` em 91 páginas; 9 de 73 sem data | Página do NPC; sem dado, `missing` e "não informado" na ficha |

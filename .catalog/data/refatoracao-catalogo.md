@@ -38,7 +38,7 @@ Conferido em `catalog/catalog.json` (`mvp-0.8.0`: 1.097 itens, 73 NPCs, 1.645 pr
 - `scripts/wiki-npc-gift-utils.mjs`: `SKIP_NPC_TOKENS` contém `universal`, `everyone`, `all`, `every villager` e `every character`. `resolveNpcId` devolve nulo para eles, e a preferência universal é descartada. A coleta usa só os quatro graus nomeados, então `neutral` some.
 - `ingest-npc-gifts.mjs` monta um mapa por `npcId:itemId` e lança erro em grau conflitante. `validate-seed.mjs` e `catalog-load.ts` recusam par duplicado. Hoje há 0 duplicatas em 1.645.
 - Recontagem da captura local (`.ingest/item-wiki-ficha.json`, 1.097 páginas, 577 capturadas, 550 com algum grau de presente), em 28/12/2026:
-  - universal: gosta 381, não gosta 58, odeia 4, ama 0, neutro 71 (oculto);
+  - universal na fonte: gosta 381, não gosta 58, odeia 4, ama 0, neutro 71;
   - 443 itens nos graus visíveis, todos em `catalog.items` (origem: os 441 da captura antiga, mais `polyphemus-moth` e `silver-arowana`, que a captura de 28/12/2026 incluiu); nenhum com universal visível em mais de um grau;
   - 139 desses 443 não têm nenhuma preferência no catálogo;
   - 261 dos 381 universais de gosta citam algum NPC em outro grau ou como neutro (45 dos 58 de não gosta; 1 dos 4 de odeia);
@@ -66,7 +66,7 @@ Conferido em `catalog/catalog.json` (`mvp-0.8.0`: 1.097 itens, 73 NPCs, 1.645 pr
 Decisões da usuária em 28/12/2026 que afetam este módulo:
 
 - Captura prévia antes; refatoração só no recorte que a captura justificar.
-- Presentes: todos os itens dos quatro graus aparecem, com validação, carga do que falta e explicação das ausências. O grau neutro continua oculto.
+- Presentes: todos os itens com um dos quatro graus visíveis selecionado pela regra por par aparecem, com validação, carga do que falta e explicação das ausências.
 - Calendário e colheita: lucro mínimo = base × rendimento, com rebrota, menos custo da semente; árvore frutífera em uma estação de fruta inteira, com a árvore madura (P-CAL.1). A PM-04 foi incorporada a esta melhoria e substitui a CA-74. A ficha de colheita mostra estações de plantio e produção, tempo até as colheitas e tipo. Isso exige semente, rendimento e estações tipados.
 - Estado pessoal e save: PM-14 depende da PM-05 e fica para depois da leitura de save, que é de outra frente de trabalho. `GIFT_KNOWLEDGE_FROM_SAVE_ENABLED` segue falso.
 - Item e receita: a usuária aceitou incluir a proposta 6 neste módulo. Os requisitos dela ainda aguardam ok.
@@ -120,6 +120,8 @@ Ficam: o loader manual, a versão exata, a unicidade explícita por par, o catá
 **Feature:** presentes nos quatro graus, lista de NPCs, ficha do NPC e bloco de presentes da ficha do item.
 
 **Ideia:** a ingestão aplica a [regra por par](../features/npc-e-presentes.md#decidido). Guarde fatos gerais com seu escopo e registre os pares que precisam de resultado próprio, fonte distinta ou exclusão. O Service expande sem gravar uma cópia do fato geral para cada personagem.
+
+Linhas de grupo reutilizam `ingredientGroups` e `ingredientGroupMembers`. O [levantamento da captura](../features/npc-e-presentes.md#grupos-na-captura-oficial) registra os mapeamentos e a proposta P-PRE2 para grupos exclusivos de presentes.
 
 **Tipos (`src/types/catalog.ts`):**
 
@@ -330,7 +332,7 @@ Proposta RF-REF.1 a RF-REF.22:
 - RF-REF.4: um resolvedor puro de preço no Service, usado pela ficha e pelo calendário, com a RF-02; o catálogo não grava preço calculado.
 - RF-REF.5: a diferença nos 68 fatos é declarada e aceita conforme P-REF1; os 21 completos não mudam.
 - RF-REF.6: versão exata e `?v=` mantidos; toda publicação atualiza código, constante, manifesto e JSON juntos; manifesto divergente não carrega.
-- RF-REF.7: unicidade explícita por par e quatro graus nomeados mantidos em ingestão, `validate-seed` e loader; neutro oculto; par repetido ou conflito falha com registro.
+- RF-REF.7: unicidade por par e quatro graus visíveis. O loader e `validate-seed` recusam par repetido. A ingestão registra conflitos e define a visibilidade pela [regra por par](../features/npc-e-presentes.md#regra-por-par-de-presente).
 - RF-REF.8: `CatalogNpc` ganha `dateable` (`boolean | null`), ilustração resolvida e `birthday` (estação e dia, ou ausente); `null` e ausente são desconhecidos; ilustração ausente não vira caminho quebrado.
 - RF-REF.9: o Service entrega namorável, ilustração e aniversário para lista, ficha do NPC e ficha do item, e o aniversário para a seção "Aniversários do dia"; a UI não escolhe ilustração pelo id nem decide namorável; o asset tem caminho próprio e fonte.
 - RF-REF.10: `PlantingFact` ganha vínculo explícito com semente, custo, lojas, rendimento e status, por id vindo da captura.

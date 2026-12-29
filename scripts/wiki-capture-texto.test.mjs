@@ -131,6 +131,57 @@ test('lote sem revisão não marca ausência nem apaga a última versão da pág
     assert.deepEqual(lerFinal(raiz), final)
   }))
 
+for (const [campo, valor] of [
+  ['pageid', 0],
+  ['revid', undefined],
+  ['timestamp', 'inválido'],
+  ['timestamp', '7'],
+  ['timestamp', '2026-02-30T00:00:00Z'],
+]) {
+  test(`lote com ${campo} inválido (${valor}) preserva o cache e a captura final`, () =>
+    comDiretorio(async (raiz) => {
+      const wiki = criarWiki([pagina(0, 'A')])
+      await executarCapturaTexto({ raiz, page: null, chamar: wiki.chamar, config: CONFIG, agora: AGORA })
+      const final = lerFinal(raiz)
+      async function chamar(page, parametros) {
+        const resposta = await wiki.chamar(page, parametros)
+        if (parametros.prop) {
+          const [pagina] = resposta.query.pages
+          const alvo = campo === 'pageid' ? pagina : pagina.revisions[0]
+          alvo[campo] = valor
+        }
+        return resposta
+      }
+      await assert.rejects(
+        executarCapturaTexto({ raiz, page: null, chamar, config: { ...CONFIG, idadeMaximaDias: 0 }, agora: '2026-12-29' }),
+        /Resposta inválida da API da wiki/,
+      )
+      assert.deepEqual(lerParcial(raiz).paginas, final.pages)
+      assert.deepEqual(lerParcial(raiz).ausentes, {})
+      assert.deepEqual(lerFinal(raiz), final)
+    }))
+}
+
+test('valida a revisão depois de juntar as continuações do lote', () =>
+  comDiretorio(async (raiz) => {
+    const wiki = criarWiki([pagina(0, 'A')])
+    async function chamar(page, parametros) {
+      const resposta = await wiki.chamar(page, parametros)
+      if (parametros.prop && !parametros.clcontinue) {
+        const [pagina] = resposta.query.pages
+        delete pagina.revisions
+        pagina.categories = [{ title: 'Category:A' }]
+        resposta.continue = { clcontinue: '1|Category:B', continue: '||' }
+      }
+      return resposta
+    }
+    const { final } = await executarCapturaTexto({ raiz, page: null, chamar, config: CONFIG, agora: AGORA })
+    assert.equal(final.pages.A.pageid, 1)
+    assert.equal(final.pages.A.revid, 1)
+    assert.equal(final.pages.A.timestamp, '2026-12-01T00:00:00Z')
+    assert.deepEqual(final.pages.A.categories, ['Category:A'])
+  }))
+
 test('execução completa fecha, grava o final em disco e não deixa temporário', () =>
   comDiretorio(async (raiz) => {
     const wiki = criarWiki([

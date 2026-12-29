@@ -120,10 +120,10 @@ export function mesclarPaginasApi(acumulado, paginas) {
     const atual = acumulado[pagina.title] ?? {
       ns: pagina.ns,
       title: pagina.title,
-      pageid: pagina.pageid,
       redirect: Boolean(pagina.redirect),
       categories: [],
     }
+    atual.pageid = pagina.pageid ?? atual.pageid
     const revisao = pagina.revisions?.[0]
     if (typeof revisao?.slots?.main?.content === 'string') {
       atual.wikitext = revisao.slots.main.content
@@ -156,14 +156,25 @@ export function dentroDaIdade(capturadoEm, { agora, idadeMaximaDias }) {
   return diasEntre(capturadoEm, agora) <= idadeMaximaDias
 }
 
+function timestampDeRevisaoValido(timestamp) {
+  if (typeof timestamp !== 'string' || !Number.isFinite(Date.parse(timestamp))) {
+    return false
+  }
+  const iso = new Date(timestamp).toISOString()
+  return timestamp === iso || timestamp === iso.replace(/\.000Z$/, 'Z')
+}
+
+export function dadosDePaginaValidos(pagina) {
+  return Boolean(pagina) &&
+    Number.isInteger(pagina.ns) && Array.isArray(pagina.categories) &&
+    Number.isSafeInteger(pagina.pageid) && pagina.pageid > 0 &&
+    Number.isSafeInteger(pagina.revid) && pagina.revid > 0 &&
+    timestampDeRevisaoValido(pagina.timestamp) &&
+    typeof pagina.wikitext === 'string'
+}
+
 export function paginaValida(pagina, { agora, idadeMaximaDias }) {
-  if (!pagina || typeof pagina.wikitext !== 'string' || !Array.isArray(pagina.categories)) {
-    return false
-  }
-  if (typeof pagina.ns !== 'number') {
-    return false
-  }
-  return dentroDaIdade(pagina.capturadoEm, { agora, idadeMaximaDias })
+  return dadosDePaginaValidos(pagina) && dentroDaIdade(pagina.capturadoEm, { agora, idadeMaximaDias })
 }
 
 export function titulosPendentes(titulos, paginas, { agora, idadeMaximaDias, ausentes = {} }) {

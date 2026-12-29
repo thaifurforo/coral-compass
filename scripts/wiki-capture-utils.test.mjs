@@ -67,13 +67,15 @@ test('retoma o namespace do cursor salvo e pula o que já está concluído', () 
 })
 
 test('não refaz página válida e busca só falta, falha ou página velha', () => {
+  const revisao = { pageid: 1, revid: 9, timestamp: '2026-12-01T00:00:00Z' }
   const paginas = {
-    Valida: { ns: 0, title: 'Valida', wikitext: 'x', categories: [], capturadoEm: AGORA },
-    Velha: { ns: 0, title: 'Velha', wikitext: 'x', categories: [], capturadoEm: '2026-10-01' },
+    Valida: { ...revisao, ns: 0, title: 'Valida', wikitext: 'x', categories: [], capturadoEm: AGORA },
+    Velha: { ...revisao, ns: 0, title: 'Velha', wikitext: 'x', categories: [], capturadoEm: '2026-10-01' },
+    SemRevisao: { ns: 0, title: 'SemRevisao', wikitext: 'x', categories: [], capturadoEm: AGORA },
     Quebrada: { ns: 0, title: 'Quebrada', categories: [], capturadoEm: AGORA },
   }
-  const pendentes = titulosPendentes(['Valida', 'Velha', 'Quebrada', 'Nova'], paginas, { agora: AGORA, idadeMaximaDias: 30, ausentes: {} })
-  assert.deepEqual(pendentes, ['Velha', 'Quebrada', 'Nova'])
+  const pendentes = titulosPendentes(['Valida', 'Velha', 'SemRevisao', 'Quebrada', 'Nova'], paginas, { agora: AGORA, idadeMaximaDias: 30, ausentes: {} })
+  assert.deepEqual(pendentes, ['Velha', 'SemRevisao', 'Quebrada', 'Nova'])
 })
 
 test('página ausente recente não é buscada de novo; ausente antiga volta à fila', () => {

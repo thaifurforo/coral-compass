@@ -296,7 +296,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 ## Relacionamentos
 
 - Um `GameTerm` nomeia um item, receita, utensílio, oferta, altar, grupo de ingrediente, tipo de item, qualidade, estação, rank, máquina, Domínio, local, NPC, grau de presente ou desbloqueio compartilhado.
-- Um `Npc` tem termo próprio. `gift_preference` liga `npc_id`, `item_id` e `grade`. Só entram itens que já existem em `item`. Preferência neutra ou não publicada na fonte não entra no catálogo.
+- Um `Npc` tem termo próprio. `gift_preference` liga `npc_id`, `item_id` e `grade`. Só entram itens que já existem em `item`. O resultado da regra por par define o que fica visível na consulta.
 - Um `GameIcon` pertence ao termo de item, receita, grupo de ingrediente, utensílio ou máquina. O caminho só existe quando `icon_status` for `informed`.
 - Um item pode ter preços por qualidade, usos artesanais, fato de plantio, marca de museu e preferência.
 - Uma receita tem ingredientes. O ingrediente aponta para um item ou para um grupo. Alternativas compartilham `alternative_key`.
@@ -341,7 +341,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Ícone com status `missing` não esconde o nome. A tela mostra o nome e o aviso de ícone ausente.
 - O ícone publicado segue a ordem jogo local, wiki oficial e anexo manual quando ainda pendente. As fontes usam `game-icon`, `wiki` e `manual-icon`. A Fandom só confere divergências. Nunca usar ilustração representativa como ícone de item. A ilustração representativa do NPC é outro asset, com fonte própria (ver `features/npc-e-presentes.md`).
 - A ingestão escolhe a fonte de presentes pela [regra por par](features/npc-e-presentes.md#regra-por-par-de-presente), no escopo de personagens definido na feature. A consulta não lê a wiki durante o uso.
-- Graus publicados são só `love`, `like`, `dislike` e `hate`. Neutro ou ausente na fonte fica oculto na ficha e na aba Presentes.
+- Graus visíveis são `love`, `like`, `dislike` e `hate`. Se a regra por par selecionar neutro ou resultar em sem informação, a ficha e a aba Presentes não exibem grau para o par.
 - Com escopo `wiki`, a ficha e a aba mostram todo fato publicado no catálogo. Com escopo `save-known`, só aparece fato cuja chave `npcId:itemId:grade` estiver em `known_gift_fact`.
 - Nesta release não há leitura de save. Se a jogadora escolher `save-known` sem fatos conhecidos, a consulta não inventa conhecimento: devolve listas vazias de presente e o aviso aprovado de que a leitura de save ainda não está nesta versão. A leitura completa de save, com interruptor no mesmo painel, é release posterior; quando existir, o save poderá preencher `known_gift_fact` sem preencher museu, oferta nem o restante do inventário.
 - Na aba Presentes, item com quantidade maior que zero no inventário resolve para aparência em estoque; quantidade zero ou ausente resolve para fora de estoque. A UI não calcula estoque; o Service devolve a marca.
