@@ -15,6 +15,7 @@ import { defaultGiftPersonalFields } from './gift-consult.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
+import { compareAlphabeticOrder } from './item-list.ts'
 import { normalizeSearchText, termMatchesSearch } from './search-text.ts'
 import { resolveUnlockName } from './unlock-name.ts'
 
@@ -33,14 +34,23 @@ export type RecipeNamedRef = {
   ownedQuantity: number
 }
 
+export type RecipeGroupMemberView = {
+  itemId: string
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+  ownedQuantity: number
+}
+
 export type RecipeIngredientView = {
   kind: RecipeIngredientKind
   quantity: number
   displayName: DisplayName
   icon: ResolvedGameIcon
   itemId: string | null
+  groupId: string | null
   ownedQuantity: number
   alternatives?: RecipeNamedRef[]
+  members?: RecipeGroupMemberView[]
 }
 
 export type RecipeUtensilView = {
@@ -231,6 +241,26 @@ function groupStock(catalog: CatalogDocument, groupId: string, personalState: Pl
     .reduce((sum, member) => sum + stockOf(personalState, member.itemId), 0)
 }
 
+function groupMembers(
+  catalog: CatalogDocument,
+  groupId: string,
+  language: AppLanguage,
+  personalState: PlayerState,
+): RecipeGroupMemberView[] {
+  return catalog.ingredientGroupMembers
+    .filter((member) => member.groupId === groupId)
+    .map((member) => {
+      const termId = itemTermId(catalog, member.itemId)
+      return {
+        itemId: member.itemId,
+        displayName: displayForTerm(catalog, termId, language),
+        icon: resolveGameIcon(termId, catalog.icons),
+        ownedQuantity: stockOf(personalState, member.itemId),
+      }
+    })
+    .sort(compareAlphabeticOrder)
+}
+
 function rowFulfilled(
   catalog: CatalogDocument,
   row: CatalogRecipeIngredient,
@@ -259,6 +289,7 @@ function slotView(
   slot: IngredientSlot,
   language: AppLanguage,
   personalState: PlayerState,
+  withMembers: boolean,
 ): RecipeIngredientView {
   if (slot.rows.length > 1 || slot.rows[0]?.alternativeKey) {
     const alternatives = slot.rows.map((row) => {
@@ -291,6 +322,7 @@ function slotView(
       ),
       icon: alternatives[0]?.icon ?? { status: 'missing' },
       itemId: null,
+      groupId: null,
       ownedQuantity: alternatives.reduce((sum, entry) => sum + entry.ownedQuantity, 0),
       alternatives,
     }
@@ -312,7 +344,9 @@ function slotView(
       displayName: named.displayName,
       icon: named.icon,
       itemId: null,
+      groupId: row.groupId,
       ownedQuantity: named.ownedQuantity,
+      ...(withMembers ? { members: groupMembers(catalog, row.groupId, language, personalState) } : {}),
     }
   }
 
@@ -331,6 +365,7 @@ function slotView(
     displayName: named.displayName,
     icon: named.icon,
     itemId: named.itemId,
+    groupId: null,
     ownedQuantity: named.ownedQuantity,
   }
 }
@@ -341,7 +376,7 @@ function missingFromSlot(
   language: AppLanguage,
   personalState: PlayerState,
 ): RecipeMissing {
-  const view = slotView(catalog, slot, language, personalState)
+  const view = slotView(catalog, slot, language, personalState, false)
   return {
     kind: 'ingredient',
     displayName: view.displayName,
@@ -457,7 +492,7 @@ export function getRecipe(input: {
       outputItemId: recipe.outputItemId,
       ownedQuantity: stockOf(input.personalState ?? emptyStock(), recipe.outputItemId),
       ingredients: slotsForRecipe(input.catalog, recipe.id).map((slot) =>
-        slotView(input.catalog, slot, input.language, input.personalState ?? emptyStock()),
+        slotView(input.catalog, slot, input.language, input.personalState ?? emptyStock(), true),
       ),
       utensil,
       machine,

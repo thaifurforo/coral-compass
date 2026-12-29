@@ -4,8 +4,8 @@ import type { StartedApp } from '../runtime/start-app.ts'
 import type { NpcGiftListItem } from '../types/catalog.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
-import { ItemSheetScreen } from './item-sheet.tsx'
-import { RecipeSheetScreen } from './recipe-sheet.tsx'
+import { useSheetStack } from './sheet-stack.ts'
+import { SheetStackView } from './sheet-stack-view.tsx'
 
 type GiftsScreenProps = {
   language: UiLanguage
@@ -85,53 +85,22 @@ export function GiftsScreen({ language, started, onStartedChange }: GiftsScreenP
   const text = copy[language]
   const npcs = useMemo(() => listGiftNpcs(language), [language])
   const [npcId, setNpcId] = useState('')
-  const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
-  const [openRecipeId, setOpenRecipeId] = useState<string | null>(null)
-  const [recipeItemId, setRecipeItemId] = useState<string | null>(null)
+  const sheets = useSheetStack()
 
   const giftsResult = npcId ? getNpcGifts({ npcId, language }) : null
 
-  if (recipeItemId && openRecipeId) {
+  if (sheets.top) {
     return (
-      <ItemSheetScreen
-        itemId={recipeItemId}
+      <SheetStackView
+        stack={sheets.stack}
         language={language}
         started={started}
         onStartedChange={onStartedChange}
-        onBack={() => setRecipeItemId(null)}
-        onOpenRecipe={setOpenRecipeId}
-        backLabel={text.backToRecipe}
-      />
-    )
-  }
-
-  if (selectedItemId && openRecipeId) {
-    return (
-      <RecipeSheetScreen
-        recipeId={openRecipeId}
-        language={language}
-        started={started}
-        onStartedChange={onStartedChange}
-        onBack={() => setOpenRecipeId(null)}
-        onOpenItem={setRecipeItemId}
-      />
-    )
-  }
-
-  if (selectedItemId) {
-    return (
-      <ItemSheetScreen
-        itemId={selectedItemId}
-        language={language}
-        started={started}
-        onStartedChange={onStartedChange}
-        onBack={() => {
-          setSelectedItemId(null)
-          setOpenRecipeId(null)
-          setRecipeItemId(null)
-        }}
-        onOpenRecipe={setOpenRecipeId}
-        backLabel={text.backToGifts}
+        rootLabel={text.backToGifts}
+        onOpenItem={sheets.openItem}
+        onOpenRecipe={sheets.openRecipe}
+        onBack={sheets.back}
+        onToggleGroupRow={sheets.toggleGroupRow}
       />
     )
   }
@@ -189,7 +158,7 @@ export function GiftsScreen({ language, started, onStartedChange }: GiftsScreenP
                     key={item.itemId}
                     item={item}
                     language={language}
-                    onOpen={setSelectedItemId}
+                    onOpen={sheets.openItem}
                   />
                 ))}
               </ul>
