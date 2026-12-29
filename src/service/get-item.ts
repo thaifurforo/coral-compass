@@ -81,7 +81,7 @@ function pricesFor(
   item: CatalogItem,
   language: AppLanguage,
 ): ItemPriceRow[] {
-  if (!item.sellable) {
+  if (item.sellable === false) {
     if (!item.hasQuality) {
       return [{ quality: 'single', qualityName: null, amount: null, amountStatus: 'not-sellable' }]
     }

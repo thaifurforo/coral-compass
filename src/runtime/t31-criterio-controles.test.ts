@@ -50,9 +50,10 @@ function savedState(): PlayerState {
 
 async function startSeed(
   catalogReader: CatalogReader = createFileCatalogReader(seedRoot),
+  state: PlayerState = savedState(),
 ): Promise<Extract<Awaited<ReturnType<typeof startApp>>, { ok: true }>> {
   const storage = createMemoryPersonalStorage()
-  expect(persistPersonalState(savedState(), { personalStorage: storage })).toEqual({ ok: true })
+  expect(persistPersonalState(state, { personalStorage: storage })).toEqual({ ok: true })
   const started = await startApp({ catalogReader, personalStorage: storage })
   expect(started.ok).toBe(true)
   if (!started.ok) {
@@ -235,14 +236,21 @@ test('CA-PM-01.9: as seis ordenações do Runtime mudam a lista da Busca e do In
   expect(searchQuantity).toEqual(['amber', 'turnip', 'banana', 'shrimp'])
 })
 
-test('CA-PM-01.9 falha: geleia sem preço fica por último no valor crescente e no decrescente', async () => {
-  const started = await startSeed()
-  setItemListControls({ sort: 'sell-value-asc', typeFilter: 'all', groupFilter: 'all' })
-  const asc = listInventory(started, 'pt-BR').map((entry) => entry.itemId)
-  setItemListControls({ sort: 'sell-value-desc' })
-  const desc = listInventory(started, 'pt-BR').map((entry) => entry.itemId)
-  expect(asc.at(-1)).toBe('apple-jam')
-  expect(desc.at(-1)).toBe('apple-jam')
+test('CA-PM-01.9: geleia entra na ordenação e prensa sem preço continua no fim', async () => {
+  const state = savedState()
+  state.inventory['cheese-press'] = 1
+  const started = await startSeed(undefined, state)
+  setItemListControls({ typeFilter: 'all', groupFilter: 'all' })
+  for (const language of ['pt-BR', 'en'] as const) {
+    setItemListControls({ sort: 'sell-value-asc' })
+    const asc = listInventory(started, language).map((entry) => entry.itemId)
+    setItemListControls({ sort: 'sell-value-desc' })
+    const desc = listInventory(started, language).map((entry) => entry.itemId)
+    expect(asc.at(-1)).toBe('cheese-press')
+    expect(desc.at(-1)).toBe('cheese-press')
+    expect(asc.indexOf('apple-jam')).toBeGreaterThan(asc.indexOf('turnip'))
+    expect(desc.indexOf('apple-jam')).toBeLessThan(desc.indexOf('turnip'))
+  }
 })
 
 test('CA-PM-01.10: busca nabo com tipo Vegetable e grupo Any vegetable combina no Runtime', async () => {

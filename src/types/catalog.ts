@@ -55,7 +55,7 @@ export type ResolvedGameIcon =
 export type CatalogItem = {
   id: string
   termId: string
-  sellable: boolean
+  sellable: boolean | null
   hasQuality: boolean
   museumDonatable: boolean
 }
@@ -320,7 +320,7 @@ export type ItemSheet = {
   id: string
   displayName: DisplayName
   icon: ResolvedGameIcon
-  sellable: boolean
+  sellable: boolean | null
   hasQuality: boolean
   prices: ItemPriceRow[]
   uses: ItemRecipeUse[]

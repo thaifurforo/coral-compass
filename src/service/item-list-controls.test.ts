@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { defaultGiftPersonalFields } from './gift-consult.ts'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
 import type {
@@ -10,7 +10,7 @@ import type {
 } from '../types/catalog.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { listInventory } from './inventory.ts'
-import { DEFAULT_ITEM_LIST_CONTROLS, sellValueForListSort } from './item-list.ts'
+import { DEFAULT_ITEM_LIST_CONTROLS, sellValueForListSort, sortItemListRows } from './item-list.ts'
 import { serializePlayerStateExport } from './personal-file.ts'
 import { searchItems } from './search-items.ts'
 
@@ -212,6 +212,26 @@ function catalogFixture(): CatalogDocument {
     offeringRequirements: [],
   }
 }
+
+test('ordenação por venda resolve cada item uma vez e preserva empates e ausências', () => {
+  const catalog = catalogFixture()
+  catalog.itemPrices.push(price('banana', 35))
+  const names = { turnip: 'C', banana: 'B', shrimp: 'A', relic: 'D' }
+  const rows = Object.entries(names).map(([itemId, text]) => ({
+    itemId, quantity: 0, displayName: { text, language: 'en' as const, ptBrConfirmed: false, ptBrResolved: false },
+  }))
+  const findItem = vi.spyOn(catalog.items, 'find')
+  const findPrice = vi.spyOn(catalog.itemPrices, 'find')
+  const asc = ['banana', 'turnip', 'shrimp', 'relic']
+  const desc = ['shrimp', 'banana', 'turnip', 'relic']
+  for (const [direction, expected] of [['sell-value-asc', asc], ['sell-value-desc', desc]] as const) {
+    findItem.mockClear()
+    findPrice.mockClear()
+    expect(sortItemListRows(rows, direction, catalog).map(({ itemId }) => itemId)).toEqual(expected)
+    expect(findItem.mock.calls.length).toBeLessThanOrEqual(rows.length)
+    expect(findPrice.mock.calls.length).toBeLessThanOrEqual(rows.length)
+  }
+})
 
 function personalState(inventory: Record<string, number> = {}): PlayerState {
   return {

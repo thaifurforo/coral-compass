@@ -10,6 +10,15 @@ const here = dirname(fileURLToPath(import.meta.url))
 const catalogRoot = join(here, '..', 'catalog')
 const catalogPath = join(catalogRoot, 'catalog.json')
 
+test('recusa item vendável sem preço e item de venda proibida com preço', () => {
+  const catalog = loadCatalog(catalogPath)
+  catalog.items.find((item) => item.id === 'turnip').sellable = false
+  catalog.items.find((item) => item.id === 'keg').sellable = true
+  const errors = validateSeed(catalog, catalogRoot)
+  assert.ok(errors.includes('Item vendável sem preço informado: keg.'))
+  assert.ok(errors.includes('Item com preço informado precisa ser vendável: turnip.'))
+})
+
 test('recusa nome pt-BR repetido entre itens', () => {
   const catalog = loadCatalog(catalogPath)
   catalog.terms.find((term) => term.id === 'turnip').namePtBr = 'Lírio'
@@ -102,7 +111,7 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.6')
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.7')
   assert.equal(catalog.items.length, 1095)
   for (const id of required) {
     assert.equal(items.has(id), true, id)

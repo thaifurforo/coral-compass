@@ -1,7 +1,7 @@
 import { dirname, join } from 'node:path'
 import { defaultGiftPersonalFields } from './gift-consult.ts'
 import { fileURLToPath } from 'node:url'
-import { expect, test } from 'vitest'
+import { assert, expect, test } from 'vitest'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import type {
   CatalogDocument,
@@ -394,26 +394,32 @@ test('CA-08: item sem qualidade mostra o preço único', () => {
 test('CA-09: item não vendável mostra a condição e não inventa preço', () => {
   const result = getItem({ catalog: catalogFixture(), itemId: 'relic', language: 'en' })
 
-  expect(result.ok).toBe(true)
-  if (!result.ok) {
-    return
-  }
+  assert(result.ok, 'A ficha da relíquia deve ser obtida.')
 
   expect(result.item.sellable).toBe(false)
-  expect(result.item.prices.every((row) => row.amount === null)).toBe(true)
-  expect(result.item.prices.every((row) => row.amountStatus === 'not-sellable')).toBe(true)
+  expect(result.item.prices).toEqual([
+    { quality: 'single', qualityName: null, amount: null, amountStatus: 'not-sellable' },
+  ])
 })
 
 test('CA-10: a ficha não aplica Crop Price', () => {
   const result = getItem({ catalog: catalogFixture(), itemId: 'turnip', language: 'en' })
 
-  expect(result.ok).toBe(true)
-  if (!result.ok) {
-    return
-  }
+  assert(result.ok, 'A ficha do nabo deve ser obtida.')
 
   expect(result.item.prices.map((row) => row.amount)).toEqual([40, 46, 52, 60, 80])
   expect(JSON.stringify(result.item).toLowerCase()).not.toContain('crop price')
+})
+
+test('CA-10: a ficha não aplica Crop Price ao calcular preços a partir do básico', () => {
+  const catalog = catalogFixture()
+  catalog.itemPrices = catalog.itemPrices.filter((row) => row.itemId !== 'turnip' || row.quality === 'basic')
+  const result = getItem({ catalog, itemId: 'turnip', language: 'en' })
+
+  assert(result.ok, 'A ficha do nabo com apenas o básico deve ser obtida.')
+  expect(result.item.prices.map(({ amount, amountStatus }) => [amount, amountStatus])).toEqual([
+    [40, 'informed'], [46, 'calculated'], [52, 'calculated'], [60, 'calculated'], [80, 'calculated'],
+  ])
 })
 
 test('CA-11: a ficha lista receita de cozinha que pede o item pelo nome', () => {

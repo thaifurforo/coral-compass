@@ -1,6 +1,6 @@
 # Catálogo do MVP
 
-Versão: `mvp-0.8.6`
+Versão: `mvp-0.8.7`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26. Os tipos de item foram relidos nessa wiki em 2026-12-27. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. Ícones seguem a ordem jogo local, wiki oficial e anexo manual quando ainda pendentes. As fontes são `game-icon`, `wiki` e `manual-icon`. O arquivo publicado fica em `catalog/icons/`. Item, receita ou termo sem arquivo fica com `iconStatus` `missing`. Ilustração representativa não é usada.
 
@@ -40,7 +40,7 @@ A conferência ao vivo desses fatos, quando o gate pede abrir a ficha em `corali
 
 ## O que entrou
 
-O catálogo publicado tem 1.095 itens, 14 tipos de item, 569 vínculos item–tipo pelo campo Type da ficha, 108 receitas do menu Criação e 310 receitas de processamento. Em 29/12/2026, a [T-61](https://github.com/thaifurforo/coral-compass/issues/171) reuniu `lily-flower` em `lily` e `brussel-sprout` em `brussel-sprouts`. O ícone do Lírio vem de `Lily (flower)` e a personagem Lily permanece em Presentes. A ficha `Brussel sprouts` informa preço 30; o preço continua sem publicação no catálogo desta versão.
+O catálogo publicado tem 1.095 itens, 14 tipos de item, 569 vínculos item-tipo pelo campo Type da ficha, 108 receitas do menu Criação e 310 receitas de processamento. Em 29/12/2026, a [T-61](https://github.com/thaifurforo/coral-compass/issues/171) reuniu `lily-flower` em `lily` e `brussel-sprout` em `brussel-sprouts`. O ícone do Lírio vem de `Lily (flower)` e a personagem Lily permanece em Presentes. A [T-64](https://github.com/thaifurforo/coral-compass/issues/177) publicou o preço básico de 30 da ficha `Brussel sprouts`.
 
 Os tipos vêm do campo Type da ficha em `coralisland.wiki`. Item sem Type publicado fica sem tipo. Um item pode ter mais de um tipo quando a ficha publica mais de um valor. Os grupos de ingrediente publicados em `mvp-0.6.1` permanecem sem republicação nesta versão. Nome de tipo em pt-BR só entra confirmado quando a fonte for o texto do jogo. Os 14 tipos foram confirmados na conferência na tela.
 
@@ -61,7 +61,7 @@ Os tipos vêm do campo Type da ficha em `coralisland.wiki`. Item sem Type public
 - receitas de Dehydrator, Slime of transmutation, Slime of replication, Solar panel e Mushroom log incluídas no catálogo, com revisão da fonte oficial pendente quando a wiki não tem página ou tabela
 - Slime of replication publicado por grupo, com rendimento 2 e tempo ausente, porque a tabela da Fandom varia o tempo por item
 - uso artesanal na ficha do item, agora derivado da mesma fonte das receitas de processamento
-- preço de venda só quando a página do item em `coralisland.wiki` informa o valor
+- preço de venda informado na ficha do item ou em tabela nominal de venda em `coralisland.wiki`
 - 7 conchas de praia com preço de venda: Cockle, Clam shell, Flame scallop, Junonia shell, Murex, Purple cowry shell e Sunray venus shell
 - o nome de Ground beetle no inventário do jogo: Carabídeo
 
@@ -82,8 +82,50 @@ Chaves especiais do jogo: Sprinkler I e Sprinkler II usam `SprinklerI` e `Sprink
 - Roupa, móvel, recado e cosmético que nenhuma receita publicada pede.
 - Os demais nomes de `DT_InventoryItems` fora do recorte de consulta e crafting.
 - Ícone sem arquivo próprio na wiki. A lista atual, com o motivo de cada pendência, está em [Ícones pendentes](#ícones-pendentes).
-- Preço de venda ausente na fonte. Item sem preço na página da wiki fica sem preço publicado.
+- Preço de venda ausente na fonte. Veja [preços ainda não informados](#preços-ainda-não-informados).
 - Crop Price e Fish Price. O preço publicado é o preço base da wiki, sem o bônus de habilidade.
+
+## Preços de venda em `mvp-0.8.7`
+
+A T-64 usou `.ingest/wiki-pages.json`, captura da wiki oficial de 28/12/2026 (29/12 em UTC). A captura antiga `.ingest/item-wiki-ficha.json` foi consultada como alternativa para títulos ausentes e não forneceu valores adicionais. Foram preservados os preços dos 469 itens já publicados. Dos 626 sem preço, 459 ganharam 1.843 valores informados; agora são 928 itens com preço. A ficha nominal prevalece quando diverge da tabela: 208 itens já publicados coincidem com a evidência principal disponível, sem divergência. O relatório registra diferenças em tabelas secundárias para 24 itens, entre eles Butter (135 na ficha, 130 em `Artisan Equipment`) e Peyek (115 na ficha, 112 em `Insect`).
+
+| Origem do novo preço | Itens |
+|---|---:|
+| Ficha `Infobox item` | 265 |
+| Ficha `Infobox food` | 105 |
+| Ficha `Infobox scavenge` | 37 |
+| `Forageable`, tabela Ocean Forageable | 27 |
+| `Monster Loot`, coluna Sell Price | 14 |
+| `Artisan Equipment`, preço do produto nominal | 9 |
+| `Insect`, tabela de insetos | 1 |
+| `Recycling Center`, coluna Sell price | 1 |
+
+Em 432 dos 459 itens, `hasQuality` tem evidência: `diff_quality = 1`, preços explícitos por qualidade, o modelo `Infobox food` com a regra descrita em `Cooking`, ou tabela que informa as qualidades ou o preço básico do produto. Uma tabela nominal com coluna de preço básico complementa a ficha sem indicação de qualidade quando os dois valores coincidem. Só três itens passaram de preço único para básico por essa regra: Cotton cloth (210), Gourmet salt (40) e Llama yarn (1.165). Na tabela `Artisan Equipment`, `Cloth` é o produto de Cotton no Loom e usa `Cloth.png`; a ficha Cotton cloth identifica o mesmo insumo, máquina, tempo de 12 h e preço. Os 27 itens restantes mostram só o valor informado: 9 recursos, Maple syrup, Nutty sap, Resin, 14 espólios e Flyer. A tabela `Insect` identifica Cecropia caterpillar: o nome tem um `t` a mais, mas o arquivo da mesma linha traz a grafia correta. Nenhum dos 89 itens do Calendário recebeu preço novo nesta ingestão.
+
+Nos 105 pratos novos, a ingestão reproduz os 420 preços que `Infobox food` exibe via `Template:Sell prices` (`type=Food`) quando o parâmetro da qualidade não está preenchido. O modelo capturado informa os fatores 1,15 / 1,25 / 1,50 / 2,00 e usa `round0` (metade para longe de zero). Um parâmetro explícito prevalece. São valores da exibição oficial, gravados como `informed` conforme a CA-06, com a ficha como fonte e o modelo no rastro `sellPriceFromFoodTemplate`. A tabela `Insect` confirma os cinco valores de Bug jerky e Spider tempura. Fish soup era o único prato já publicado com ficha `Infobox food`: 260 / 299 / 325 / 390 / 520, todos preservados. Nenhum prato já publicado tinha só o básico ou prata divergente.
+
+Para os demais itens com qualidade e apenas o básico no catálogo, as fichas que exibem valores por qualidade usam o ramo padrão de `Template:Sell prices`: 1,15 / 1,30 / 1,50 / 2,00, iguais à RF-02. Foram conferidas 108 fichas `Infobox item` (68 anteriores e 40 novas) e 37 `Infobox scavenge` (todas novas), sem divergência. O catálogo mantém esses valores implícitos: o Service reproduz o que a ficha já exibe. Quando a ficha não informa uma qualidade, a ingestão aceita o valor explícito da tabela nominal, registra divergências e deixa sem valor informado a qualidade em que só as tabelas discordam. Com `diff_quality = 1` e `sell` vazio ou `?`, a qualidade é preservada; uma tabela sem indicação de qualidade não fornece preço básico.
+
+A coluna genérica `Item Price` de `Artisan Equipment` fica como preço único sem evidência nominal de qualidade. Seis produtos mantêm o básico porque o texto do jogo tem variantes com sufixos `-a` a `-d`: Fermented buffalo cheese wheel (`item_41355`), Fermented goat cheese wheel (`item_41178`), Large century ostrich egg (`item_41359`), Large ostrich mayonnaise (`item_41337`), Syrup (`item_41028`) e Wool cloth (`item_42011`). A página oficial [Lady Lavanna](https://coralisland.wiki/wiki/Lady_Lavanna), revisão `27182` da captura, também pede Fermented buffalo cheese wheel, Large century ostrich egg e Large ostrich mayonnaise em ósmio.
+
+### Preços ainda não informados
+
+Os 167 itens abaixo têm `sellable: null`. A captura não confirma venda proibida para nenhum dos itens deste lote. Em particular, `sell = 999` comentado nas fichas de quatro máquinas não é preço publicado. Valores de compra, de ingrediente e fórmulas gerais de preço de grupo também não viram fatos de venda nominais. As imagens de Stone arch e Hedge fence em `Outdoor Decor` aparecem em linhas com outros nomes; sem confirmação do vínculo, os preços dessas linhas ficaram de fora.
+
+- **5 fichas sem preço:** Ball of goop, Cheese press, Dehydrator, Mason jar e Mayonnaise machine.
+- **1 ficha com valor `?`:** Keg.
+- **6 páginas descritivas sem ficha de preço:** Explosive I, Explosive II, Explosive III, Vortexanator I, Vortexanator II e Vortexanator III.
+
+<details>
+<summary>155 itens sem ficha correspondente ou preço nominal nas fontes locais</summary>
+
+Anemone auto fertilizer, Anemone auto harvest, Anemone auto seed, Anemone auto SFH, Arame chips, Auto fertilizer, Auto seed, Auto SFH, Bait meat, Black trumpet chips, Blue oyster, Candied tree seed, Coral cap chips, Crawler trap, Crawling critter scent, Decoy, Dried amber pen shell, Dried bay scallop, Dried belon oyster, Dried black sea urchin, Dried blood clam, Dried blue mussel, Dried blue oyster, Dried calico scallop, Dried cherrystone clam, Dried duck mussel, Dried eastern oyster, Dried geoduck, Dried gooseneck barnacle, Dried green lip mussel, Dried green sea urchin, Dried heart urchin, Dried horse mussel, Dried jackknife clam, Dried king scallop, Dried kumamoto oyster, Dried mediterranean scallop, Dried olympia oyster, Dried pacific oyster, Dried patagonian scallop, Dried purple urchin, Dried quahog, Dried queen scallop, Dried razor clam, Dried red sea urchin, Dried steamer clam, Dried zebra mussel.
+
+Fertilizer I, Fertilizer II, Fertilizer III, Flash I, Flash II, Flash III, Float trap, Floating critter scent, Flower bouquet, Flying insect scent, Flying insect trap, Giant clam, Glue trap, Goat yogurt, Ground insect scent, Ground insect trap, Hay arch, Hay chest, Hay fence, Hay floor tile, Hay gate, Hay sign, Hedge fence, Hedge gate, Hydro I, Hydro II, Hydro III, Kombu chips, Large buffalo milk, Large fish bait, Lumina sprinkler II, Lumina sprinkler III, Mahogany seeds, Mahogany tree, Makeshift arch, Makeshift chest, Makeshift fence, Makeshift floor tile, Makeshift gate, Makeshift path, Makeshift scarecrow, Makeshift sign, Maple seeds, Maple tree, Matsutake chips, Medium fish bait, Morel chips, Mushroom log, Mushroom tree seeds, Oak seeds, Oak tree, Ordinary scarecrow.
+
+Pickled bluecole, Pickled labu, Pickled marinip, Pickled pink coralcap, Pickled pumpkin, Pickled red reefbud, Pickled spring sealeaf, Pickled sweet potato, Pickled twinshade sealeaf, Pickled wasabi, Pine cone, Pine tree, Poplar seeds, Poplar tree, Rope, Sap, Scrap arch, Scrap chest, Scrap fence, Scrap floor tile, Scrap gate, Scrap sign, Scuba snack, Sea grapes chips, Sea lettuce chips, Sea mushroom chips, Seaweed chips, Seed maker, Shiitake chips, Shock trap, Slime of replication, Slime of transmutation, Slime trap, Small fish bait, Solar fragment, Solar panel, Spikes, Spring trap, Sprinkler I, Sprinkler II, Sprinkler III, Stone arch, Stone chest, Stone fence, Stone floor tile, Stone gate, Stone path, Stone sign, Wood floor tile, Wood path, Wood sign, Wooden arch, Wooden chest, Wooden fence, Wooden gate, Yogurt machine.
+
+</details>
 
 ## Divergências
 
@@ -169,7 +211,7 @@ Execute `npm run audit:catalog` ou `node scripts/audit-catalog.mjs`. O comando l
 
 Cada lacuna identifica a entidade, o campo e o motivo e separa as fontes cadastradas das tentativas e resultados registrados. O relatório distingue tradução sem confirmação, inglês comprovado, evidência insuficiente e fonte ausente. Para ícones, distingue a ausência de imagem no catálogo de um arquivo ausente ou inválido. A verificação local dos PNGs confere a assinatura, as dimensões, a integridade dos blocos e se os dados de imagem descomprimem no tamanho que o cabeçalho declara. Os desbloqueios pendentes são agrupados pelo original e trazem os vínculos e os candidatos divergentes. Se uma receita não tiver PNG utilizável e o produto já tiver, o lote registra um ajuste interno de vínculo. Se os dois não tiverem PNG utilizável, o lote pede um só anexo para o produto.
 
-Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.6`, há 18 alvos de imagem, sendo 11 itens e 7 grupos, nenhuma receita sem ícone e nenhuma tradução pendente. `englishReview` conta todo `game-shows-english`: os 72 atuais foram comprovados na tela em pt-BR e não requerem tradução nem decisão da mantenedora.
+Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.7`, há 18 alvos de imagem, sendo 11 itens e 7 grupos, nenhuma receita sem ícone e nenhuma tradução pendente. `englishReview` conta todo `game-shows-english`: os 72 atuais foram comprovados na tela em pt-BR e não requerem tradução nem decisão da mantenedora.
 
 ### Como responder ao lote local
 
@@ -213,6 +255,12 @@ Na Fandom, os arquivos dos 42 produtos redirecionam para `Seafood jerky.png`. El
 | Any gem, Any Fossil, Any Artifact, Any bar, Any kelp, Any kelp essence e Any Organic | 7 grupos | A wiki não tem imagem do grupo. Imagem de um membro não representa o grupo | Tela da receita no jogo |
 
 ## Ingestão
+
+A ingestão de preços roda sem rede e exige uma cópia existente do catálogo. O relatório separa valores acrescentados, divergências com preços publicados, divergências de tabelas secundárias e lacunas por motivo. A reexecução sobre a cópia já atualizada preserva o catálogo.
+
+```bash
+node scripts/ingest-item-prices.mjs --catalog <cópia.json> --pages .ingest/wiki-pages.json --older .ingest/item-wiki-ficha.json --report .ingest/item-prices-report.json
+```
 
 A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-crafting.mjs`, fora da interface. A ingestão das receitas do menu Criação fica em `scripts/ingest-criacao.mjs`. A ingestão das receitas de processamento fica em `scripts/ingest-processamento.mjs`. A ingestão das conchas de praia fica em `scripts/ingest-beach-shells.mjs`. A ingestão dos tipos de item fica em `scripts/fetch-item-type-scrape.mjs` e `scripts/ingest-item-types.mjs`. O scrape da wiki oficial usa o Chrome real com sessão local e `connectOverCDP`, como está em [AGENTS.md](../AGENTS.md). A ingestão seguinte lê só `.ingest/`. O scrape grava em `.ingest/item-wiki-ficha.json` o wikitext e os campos da ficha oficial — Type, preço de venda, restore, unlock, growth time, season, How to obtain e Gifting — mesmo quando o catálogo publicado ainda não usa esses campos. A leitura local do jogo fica em `scripts/extract-game-locres.py` e grava só em `.ingest/`. `node scripts/apply-game-ptbr.mjs --catalog <cópia> --captured-at <AAAA-MM-DD>` trabalha em uma cópia existente e recusa o catálogo publicado. O comando não muda versão, data nem notas e não promove termo pendente. Ele grava em `.ingest/game-ptbr-review.json` as sugestões, os casos para revisão e os conflitos da captura. A extração pede o pak, a chave AES e a DLL Oodle da máquina; esses valores não entram no repositório.
 
