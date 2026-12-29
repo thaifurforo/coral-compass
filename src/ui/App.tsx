@@ -443,16 +443,7 @@ export function App() {
             language={language}
             onCalendarApplied={({ personalState, persistenceError }) => {
               if (persistenceError) setPersistenceAttempt((attempt) => attempt + 1)
-              setStarted((current) => {
-                if (!current?.ok) {
-                  return current
-                }
-                return {
-                  ...current,
-                  personalState,
-                  persistenceError,
-                }
-              })
+              handleStartedChange({ ...started, personalState, persistenceError })
             }}
           />
         )}
