@@ -1,6 +1,6 @@
 # Catálogo do MVP
 
-Versão: `mvp-0.8.7`
+Versão: `mvp-0.8.8`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26. Os tipos de item foram relidos nessa wiki em 2026-12-27. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. Ícones seguem a ordem jogo local, wiki oficial e anexo manual quando ainda pendentes. As fontes são `game-icon`, `wiki` e `manual-icon`. O arquivo publicado fica em `catalog/icons/`. Item, receita ou termo sem arquivo fica com `iconStatus` `missing`. Ilustração representativa não é usada.
 
@@ -40,7 +40,7 @@ A conferência ao vivo desses fatos, quando o gate pede abrir a ficha em `corali
 
 ## O que entrou
 
-O catálogo publicado tem 1.095 itens, 14 tipos de item, 569 vínculos item-tipo pelo campo Type da ficha, 108 receitas do menu Criação e 310 receitas de processamento. Em 29/12/2026, a [T-61](https://github.com/thaifurforo/coral-compass/issues/171) reuniu `lily-flower` em `lily` e `brussel-sprout` em `brussel-sprouts`. O ícone do Lírio vem de `Lily (flower)` e a personagem Lily permanece em Presentes. A [T-64](https://github.com/thaifurforo/coral-compass/issues/177) publicou o preço básico de 30 da ficha `Brussel sprouts`.
+O catálogo publicado tem 1.095 itens, 14 tipos de item, 569 vínculos item-tipo pelo campo Type da ficha e 516 receitas: 106 de cozinha, 108 de Criação e 302 de processamento. Em 29/12/2026, a [T-61](https://github.com/thaifurforo/coral-compass/issues/171) reuniu `lily-flower` em `lily` e `brussel-sprout` em `brussel-sprouts`. O ícone do Lírio vem de `Lily (flower)` e a personagem Lily permanece em Presentes. A [T-64](https://github.com/thaifurforo/coral-compass/issues/177) publicou o preço básico de 30 da ficha `Brussel sprouts`.
 
 Os tipos vêm do campo Type da ficha em `coralisland.wiki`. Item sem Type publicado fica sem tipo. Um item pode ter mais de um tipo quando a ficha publica mais de um valor. Os grupos de ingrediente publicados em `mvp-0.6.1` permanecem sem republicação nesta versão. Nome de tipo em pt-BR só entra confirmado quando a fonte for o texto do jogo. Os 14 tipos foram confirmados na conferência na tela.
 
@@ -58,12 +58,13 @@ Os tipos vêm do campo Type da ficha em `coralisland.wiki`. Item sem Type public
 - 108 receitas do menu Criação, com rendimento, ingredientes e desbloqueio
 - 228 receitas artesanais convertidas a partir dos usos já publicados, com quantidade, rendimento e tempo da página Artisan product
 - receitas de Furnace, Kiln, Extractor, Recycling machine e Compost bin lidas em `coralisland.wiki`
-- receitas de Dehydrator, Slime of transmutation, Slime of replication, Solar panel e Mushroom log incluídas no catálogo, com revisão da fonte oficial pendente quando a wiki não tem página ou tabela
-- Slime of replication publicado por grupo, com rendimento 2 e tempo ausente, porque a tabela da Fandom varia o tempo por item
-- uso artesanal na ficha do item, agora derivado da mesma fonte das receitas de processamento
+- receitas de Dehydrator, Slime of transmutation, Solar panel e Mushroom log incluídas no catálogo, com revisão da fonte oficial pendente quando a wiki não tem página ou tabela
+- 649 usos artesanais na ficha do item, derivados da mesma fonte das receitas de processamento
 - preço de venda informado na ficha do item ou em tabela nominal de venda em `coralisland.wiki`
 - 7 conchas de praia com preço de venda: Cockle, Clam shell, Flame scallop, Junonia shell, Murex, Purple cowry shell e Sunray venus shell
 - o nome de Ground beetle no inventário do jogo: Carabídeo
+
+A [T-55](https://github.com/thaifurforo/coral-compass/issues/157) removeu as oito receitas de grupo da Gosma de Replicação e os 195 usos artesanais derivados. A máquina e sua receita de Criação permanecem, assim como os grupos de ingrediente e seus membros. A duplicação como fato da máquina fica para outra entrega.
 
 O semente permanece: Turnip, Cauliflower, Shrimp, Sake, Fish soup e os 9 utensílios. No texto do jogo, esses nomes em pt-BR são Nabo, Couve-flor, Camarão, Saquê, Sopa de peixe, Conjunto de Temperos, Faca de Chef, Tigela de Cerâmica, Grelha, Liquidificador, Panela, Frigideira de ferro, Forno e Frigideira.
 
@@ -169,20 +170,20 @@ A conferência foi feita em 2026-12-28, na versão 1.4-1252 do jogo, com o idiom
 | Categoria | Nome em pt-BR (`confirmed`) | Jogo mostra o inglês (`game-shows-english`) | Total |
 |---|---:|---:|---:|
 | Item | 0 | 38 | 38 |
-| Receita | 4 | 28 | 32 |
+| Receita | 0 | 28 | 28 |
 | Tipo de item | 14 | 0 | 14 |
 | Nível da cidade | 0 | 5 | 5 |
 | Grupo de ingrediente | 4 | 0 | 4 |
 | Grau de presente | 4 | 0 | 4 |
 | NPC com título | 4 | 0 | 4 |
 | Qualidade | 0 | 1 | 1 |
-| Total | 30 | 72 | 102 |
+| Total | 26 | 72 | 98 |
 
-Os grupos são Any gem (Qualquer gema), Any bar (Qualquer barra), Any kelp (Qualquer alga) e Any kelp essence (Qualquer essência de alga). As quatro receitas de Slime of replication que produzem esses grupos usam o mesmo nome, porque no jogo a receita e o que ela produz são a mesma coisa. Os NPCs com título são Chieftain (Chefe), King Krakatoa (Rei Krakatoa), Princess Miranjani (Princesa Miranjani) e Queen Nanda Devi (Rainha Nanda Devi).
+Os grupos são Any gem (Qualquer gema), Any bar (Qualquer barra), Any kelp (Qualquer alga) e Any kelp essence (Qualquer essência de alga). Os NPCs com título são Chieftain (Chefe), King Krakatoa (Rei Krakatoa), Princess Miranjani (Princesa Miranjani) e Queen Nanda Devi (Rainha Nanda Devi).
 
 Outros 67 NPCs têm nome próprio sem título e mantêm a grafia original, com `preserved-name`, fonte `npc-preserved-name` e a chave ou a página de referência em `ptBrReference`. Esse estado não afirma que o nome foi conferido na tela.
 
-O catálogo tem 1.665 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name`, 7 `editorial-approved` e nenhum `unconfirmed`. Em 29/12/2026, a [T-49](https://github.com/thaifurforo/coral-compass/issues/144) reuniu os cadastros duplicados de Rei Krakatoa e Princesa Miranjani. Ficaram 71 NPCs e 1.645 preferências de presente. Veja a [conferência na wiki oficial](../.catalog/data/scrape-previo.md#conferência-da-t-49-29122026).
+O catálogo tem 1.657 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name`, 7 `editorial-approved` e nenhum `unconfirmed`. Em 29/12/2026, a [T-49](https://github.com/thaifurforo/coral-compass/issues/144) reuniu os cadastros duplicados de Rei Krakatoa e Princesa Miranjani. Ficaram 71 NPCs e 1.645 preferências de presente. Veja a [conferência na wiki oficial](../.catalog/data/scrape-previo.md#conferência-da-t-49-29122026).
 
 Cada termo com `ptBrSourceId` tem um só rastro `namePtBr` em `fieldTraces`, com essa mesma fonte. O rastro anterior foi substituído, porque o domínio aceita um rastro por campo.
 
@@ -211,7 +212,7 @@ Execute `npm run audit:catalog` ou `node scripts/audit-catalog.mjs`. O comando l
 
 Cada lacuna identifica a entidade, o campo e o motivo e separa as fontes cadastradas das tentativas e resultados registrados. O relatório distingue tradução sem confirmação, inglês comprovado, evidência insuficiente e fonte ausente. Para ícones, distingue a ausência de imagem no catálogo de um arquivo ausente ou inválido e identifica cabeçalho PNG truncado. Antes de descomprimir, a verificação local confere a assinatura, as dimensões e a combinação de tipo de cor e profundidade do PNG. O teto é de 1.024 pixels por lado, o dobro dos 512 pixels do maior PNG publicado em `mvp-0.8.7`. A verificação também confere a integridade dos blocos e se os dados de imagem descomprimem no tamanho que o cabeçalho declara. Os desbloqueios pendentes são agrupados pelo original e trazem os vínculos e os candidatos divergentes. Se uma receita não tiver PNG utilizável e o produto já tiver, o lote registra um ajuste interno de vínculo. Se os dois não tiverem PNG utilizável, o lote pede um só anexo para o produto.
 
-Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.7`, há 18 alvos de imagem, sendo 11 itens e 7 grupos, nenhuma receita sem ícone e nenhuma tradução pendente. `englishReview` conta todo `game-shows-english`: os 72 atuais foram comprovados na tela em pt-BR e não requerem tradução nem decisão da mantenedora.
+Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.8`, há 18 alvos de imagem, sendo 11 itens e 7 grupos, nenhuma receita sem ícone e nenhuma tradução pendente. `englishReview` conta todo `game-shows-english`: os 72 atuais foram comprovados na tela em pt-BR e não requerem tradução nem decisão da mantenedora.
 
 ### Como responder ao lote local
 
@@ -224,7 +225,7 @@ Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. 
 
 A ingestão fica em `scripts/ingest-catalog-icons.mjs` e não acessa a rede. Os candidatos ficam no próprio script, com o termo, o endereço do arquivo na wiki e a evidência do vínculo quando o título do arquivo não é o nome do termo. A imagem de cada candidato é lida de `.ingest/icons/<imagem>.png`, em que `<imagem>` é o termo ou o nome do desenho dividido por vários termos, salva antes pela sessão do Chrome em 128 × 128, ou de `catalog/icons/`, se já publicada. O comando recusa imagem ilegível, referência malformada, vínculo sem comprovação e arquivo com o nome de outro termo, grava as pendências em `.ingest/icon-pending.json` e não muda versão, data nem notas. Executar de novo não altera o catálogo.
 
-Receita e item produzido contam como um só pedido e apontam para o mesmo arquivo. A fonte de cada imagem é a página do arquivo em `coralisland.wiki`, no registro `wiki-<imagem>-file`. Quando a referência do candidato muda, a fonte muda junto. Na validação, receita e produto precisam ambos ter ícone de mesmo conteúdo ou ambos estar sem ícone. Receita que produz um grupo fica fora dessa regra. Um grupo não pode usar a imagem de um item.
+Receita e item produzido contam como um só pedido e apontam para o mesmo arquivo. A fonte de cada imagem é a página do arquivo em `coralisland.wiki`, no registro `wiki-<imagem>-file`. Quando a referência do candidato muda, a fonte muda junto. Na validação, receita e produto precisam ambos ter ícone de mesmo conteúdo ou ambos estar sem ícone. Grupos podem ser ingredientes, sem virar nome ou resultado de receita. Um grupo não pode usar a imagem de um item.
 
 Em `mvp-0.8.2` havia 130 registros `missing`: os 83 alvos do inventário inicial, 70 itens e 13 grupos, e as 47 receitas que esses itens produzem. Nenhum outro tipo de termo tem registro de ícone. Entraram 24 imagens, para 59 itens e 6 grupos, e as 47 receitas passaram a usar a imagem do produto. Restam 18 registros `missing`: 11 itens e 7 grupos.
 
@@ -268,8 +269,8 @@ O efeito de cada ingestão sobre os nomes em pt-BR varia:
 
 - `scripts/ingest-criacao.mjs`, `scripts/ingest-item-types.mjs` e `scripts/ingest-npc-gifts.mjs` recriam termos e restauram a decisão de idioma já publicada quando o id, o tipo de termo e o nome em inglês são os mesmos. Termo novo entra como `unconfirmed` até a revisão. `scripts/ingest-criacao.mjs` também mantém `unlockTermId` quando a receita continua com o mesmo `unlockText`; com outro texto, a receita fica sem o termo até a revisão.
 - `scripts/ingest-consulta-crafting.mjs` não recria termo existente. Termo novo entra como `unconfirmed`.
-- `scripts/ingest-processamento.mjs` mantém os termos existentes. Só receita com nome `unconfirmed` pode receber o nome, o estado e a fonte do grupo ou do item que produz, se ele já tiver nome `confirmed` ou `game-shows-english`.
+- `scripts/ingest-processamento.mjs` mantém o manifesto e os termos existentes. Só receita com nome `unconfirmed` pode receber o nome, o estado e a fonte do item que produz, se ele já tiver nome `confirmed` ou `game-shows-english`.
 - `scripts/ingest-beach-shells.mjs` grava nas 7 conchas e em Ground beetle o nome e o estado que o mapeador encontra na captura, mesmo que já exista um nome publicado.
 - `scripts/ingest-mvp-catalog.mjs` recria o catálogo inteiro, com todos os termos `unconfirmed`, e não restaura nomes nem recria os termos `unlock`.
 
-Essas ingestões gravam direto em `catalog/catalog.json`, com a versão fixa de cada script. Antes de publicar, confira a versão, a data e as notas do manifesto e revise o diff.
+Essas ingestões gravam direto em `catalog/catalog.json`. Algumas usam uma versão fixa. Antes de publicar, confira a versão, a data e as notas do manifesto e revise o diff.

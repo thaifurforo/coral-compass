@@ -18,13 +18,6 @@ import { startApp, type StartedApp } from './start-app.ts'
 const here = dirname(fileURLToPath(import.meta.url))
 const seedRoot = join(here, '..', '..', 'catalog')
 
-const REPLICATION_GROUPS = [
-  ['any-gem', 'Any gem', 'Qualquer gema', 'amber'],
-  ['any-bar', 'Any bar', 'Qualquer barra', 'bronze-bar'],
-  ['any-kelp', 'Any kelp', 'Qualquer alga', 'bronze-kelp'],
-  ['any-kelp-essence', 'Any kelp essence', 'Qualquer essência de alga', 'bronze-kelp-essence'],
-] as const
-
 let catalog: CatalogDocument
 let session: StartedApp
 
@@ -190,29 +183,24 @@ test('T-45 feliz: todos os tipos do filtro aparecem em português, com o origina
   expect(en.get('artisan-equipment')).toBe('Artisan equipment')
 })
 
-test('T-45 feliz: receita da Slime of replication mostra o nome do grupo e é encontrada por ele', () => {
-  for (const [groupId, english, portuguese] of REPLICATION_GROUPS) {
-    const recipeId = `recipe-${groupId}-slime-of-replication`
-    expect(recipeName(recipeId, 'pt-BR')).toEqual({ text: portuguese, warning: false })
-    expect(recipeName(recipeId, 'en')).toEqual({ text: english, warning: false })
-    for (const language of ['pt-BR', 'en'] as const) {
-      const hit = searchRecipes({ query: portuguese.toUpperCase(), language }).hits.find((entry) => entry.id === recipeId)
-      expect(hit?.displayName.text).toBe(language === 'en' ? english : portuguese)
-    }
+test('T-45 feliz: a receita de Sushi mantém seu nome na busca e localiza o grupo na ficha', () => {
+  for (const language of ['pt-BR', 'en'] as const) {
+    const hit = searchRecipes({ query: 'SUSHI', language }).hits.find((entry) => entry.id === 'recipe-sushi')
+    expect(shown(hit?.displayName)).toEqual({ text: 'Sushi', warning: false })
+    const sheet = getRecipe({ recipeId: 'recipe-sushi', language })
+    expect(sheet.ok && shown(sheet.recipe.ingredients.find((ingredient) => ingredient.kind === 'group')?.displayName))
+      .toEqual({ text: language === 'en' ? 'Any fish' : 'Qualquer Peixe', warning: false })
   }
 })
 
-test('T-45 falha: o nome de um item do grupo não traz nem nomeia a receita do grupo', () => {
-  for (const [groupId, , portuguese, itemId] of REPLICATION_GROUPS) {
-    const recipeId = `recipe-${groupId}-slime-of-replication`
-    const memberName = itemName(itemId, 'pt-BR')?.text ?? ''
-    expect(memberName).not.toBe('')
-    expect(searchRecipes({ query: memberName, language: 'pt-BR' }).hits.map((hit) => hit.id)).not.toContain(recipeId)
+test('T-45 limite: o nome do ingrediente não encontra nem nomeia a receita de Sushi', () => {
+  const memberName = itemName('cod', 'pt-BR')?.text ?? ''
+  expect(memberName).toBe('Bacalhau')
+  expect(searchRecipes({ query: memberName, language: 'pt-BR' }).hits.map((hit) => hit.id)).not.toContain('recipe-sushi')
 
-    const sheet = getItem({ itemId, language: 'pt-BR' })
-    const use = sheet.ok ? sheet.item.uses.find((entry) => entry.recipeId === recipeId) : undefined
-    expect([use?.recipeName.text, use?.groupName?.text]).toEqual([portuguese, portuguese])
-  }
+  const sheet = getItem({ itemId: 'cod', language: 'pt-BR' })
+  const use = sheet.ok ? sheet.item.uses.find((entry) => entry.recipeId === 'recipe-sushi') : undefined
+  expect([use?.recipeName.text, use?.groupName?.text]).toEqual(['Sushi', 'Qualquer Peixe'])
 })
 
 test('T-45 feliz: graus de presente aparecem com o texto do jogo na aba e na ficha', () => {

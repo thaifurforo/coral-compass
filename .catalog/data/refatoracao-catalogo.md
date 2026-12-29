@@ -73,7 +73,7 @@ Decisões da usuária em 28/12/2026 que afetam este módulo:
 - Traduções e ícones são de outra frente de trabalho. Nome em pt-BR só com texto do jogo confirmado. O catálogo não consulta a wiki em tempo de uso.
 - Grupo "Qualquer…" é grupo de itens que pode ser usado em uma receita. Nunca é receita. O item cadastrado no grupo aparece nas receitas que pedem o grupo.
 - Sementes não viram itens agora (P-REF2). O vínculo, o custo, a loja e o rank ficam no fato de plantio.
-- As 8 receitas com nome de grupo contradizem essa decisão. O texto do jogo diz que a Gosma de Replicação duplica itens, o que responde P-REF4 como dado, não como decisão da usuária. A remoção é a proposta da seção 7; com ela, P-REF5 deixa de ter objeto.
+- As 8 receitas com nome de grupo contradiziam essa decisão. O texto do jogo diz que a Gosma de Replicação duplica itens, o que responde P-REF4 como dado, não como decisão da usuária. A T-55 removeu essas receitas (seção 7) e resolveu P-REF5.
 - Rendimento sem fonte conta como 1 no lucro mínimo, com indicação na tela. O catálogo guarda o dado como ausente (P-SCR2, em `scrape-previo.md`).
 
 ## Proposta
@@ -205,16 +205,15 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 **Por que não um registro único com um campo "tipo":**
 
-- Um item pode ter mais de uma receita. São 17 hoje e 15 sem as receitas da Gosma (seção 7); `resin` tem três.
+- Um item pode ter mais de uma receita. São 15 após a T-55 (seção 7); `resin` tem três.
 - "O que é" e "como se obtém" são perguntas diferentes. 24 itens (20 `resource` e 4 `scavengeable`) também aparecem como saída de alguma receita. Um campo só perderia uma das respostas.
 
-**Situação atual** (`mvp-0.8.1`):
+**Situação atual** (`mvp-0.8.8`):
 
-- Hoje, as 524 receitas apontam para item existente. 516 (sem as 8 da Gosma) têm termo próprio com o mesmo nome em inglês do item.
+- As 516 receitas apontam para item existente e têm termo próprio com o mesmo nome em inglês do item.
 - Dessas 516, uma diverge em pt-BR: `recipe-sauteed-chard` é "Acelga Refogada" e o item é "Acelga salteada".
 - Em 105 das 516, o ícone da receita é outro arquivo com conteúdo idêntico ao do item. Nas outras, o caminho já é o mesmo ou o ícone falta nos dois.
-- 8 receitas da Slime of Replication são genéricas (`any-gem`, `any-fossil`, `any-artifact`, `any-ore`, `any-bar`, `any-monster-essence`, `any-kelp`, `any-kelp-essence`). Cada uma recebe um grupo e aponta para um único item, como `any-gem` para `amber`, embora `outputGroupId` já guarde o grupo. A seção 7 propõe remover essas 8 receitas.
-- Na versão histórica `mvp-0.8.1`, `artisanUses` tinha 845 linhas: 649 repetiam uma receita de máquina comum, 195 vinham das 8 genéricas e 1 repetia, sob `lily-flower`, o uso de `lily` para produzir `lily-honey`. A T-61 removeu essa repetição. Após a remoção das 8 receitas, restarão 649 usos de receitas comuns.
+- Na versão histórica `mvp-0.8.1`, `artisanUses` tinha 845 linhas: 649 repetiam uma receita de máquina comum, 195 vinham das 8 genéricas e 1 repetia, sob `lily-flower`, o uso de `lily` para produzir `lily-honey`. A T-61 removeu a repetição e a T-55 removeu os 195 usos das genéricas. Restam 649 usos de receitas comuns.
 
 **Contrato:**
 
@@ -225,7 +224,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 - `artisanUses` sai do catálogo. O Service deriva o uso artesanal das receitas de máquina.
 - O tipo do item (`itemTypes`) continua dizendo o que ele é. A forma de obter é derivada no Service a partir de `recipes` e `plantingFacts`, sem campo gravado.
 
-**Limite dos dados:** 500 itens têm receita de produção e 89 têm plantio, sem sobreposição. Os outros 508 não têm forma de obter conhecida no catálogo. Coleta, pesca, criação de animais e compra dependem de `How to obtain`, da captura. Até lá, aparecem como não informado. Esses números não mudam com a remoção das 8 receitas da seção 7, porque elas só davam saída a itens fora dos 500.
+**Limite dos dados:** 500 itens têm receita de produção e 89 têm plantio, sem sobreposição. Os outros 506 não têm forma de obter conhecida no catálogo. Coleta, pesca, criação de animais e compra dependem de `How to obtain`, da captura. Até lá, aparecem como não informado.
 
 **Risco:** médio-alto. Toca ingestão, loader, `get-item`, `get-recipe`, `recipes`, Busca e fichas, e remove termos e ícones que as issues 132 e 135–138 estão alterando. Por isso, só começa depois delas. As 195 linhas das genéricas saem com as receitas (seção 7). O delta é declarado, não é equivalência.
 
@@ -233,14 +232,14 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 ### 7. Grupos "Qualquer…" e receitas da Gosma de Replicação (fix, entrega própria)
 
-**Classificação:** fix. **Estado:** a remoção das 8 receitas foi aprovada pela usuária (T-55, issue 157). O restante desta seção (fato de duplicação, conferência dos membros e script) segue proposta. O conceito de grupo é decidido.
+**Classificação:** fix. **Estado:** a [T-55 (issue 157)](https://github.com/thaifurforo/coral-compass/issues/157) removeu as 8 receitas e ajustou a ingestão em `mvp-0.8.8`. O fato de duplicação e a conferência dos membros seguem como proposta.
 
-**Situação** (`mvp-0.8.1`, conferido por script em 28/12/2026):
+**Situação** (`mvp-0.8.8`):
 
 - São 32 grupos. `recipe-sushi` pede o grupo `any-fish` (Qualquer Peixe), com 69 membros, entre eles `cod` (Bacalhau). Por isso a ficha do Bacalhau já mostra o Sushi.
 - `any-edible-ingredient` (Qualquer Ingrediente Comestível) tem 0 membros e é usado só por `recipe-stone-soup`. A wiki lista 368 páginas em `Edible ingredients`, e 366 estão no catálogo; a lista é candidata, não membro aprovado.
-- 13 grupos não têm ícone: `any-sea-scavengeable`, `any-tree-seed`, `any-flower`, `any-dried-scavengeable`, `any-ore`, `any-gem`, `any-fossil`, `any-artifact`, `any-bar`, `any-kelp`, `any-kelp-essence`, `any-monster-essence` e `any-organic`. Os ícones seguem com as issues 135–138.
-- Oito receitas `recipe-any-*-slime-of-replication` foram criadas por `scripts/ingest-processamento.mjs` (lista `replicationGroups`). Cada uma tem o nome do grupo como nome da receita, um item fixo como resultado (o primeiro membro), quantidade 2 e tempo ausente. Os grupos e os itens fixos são: `any-gem` (Âmbar), `any-fossil` (Quadril de brontossauro), `any-artifact` (Bateria antiga), `any-ore` (Minério de bronze), `any-bar` (Barra de bronze), `any-monster-essence` (Essência de monstro), `any-kelp` (Alga de bronze) e `any-kelp-essence` (Essência de alga de bronze).
+- 7 grupos não têm ícone: `any-gem`, `any-fossil`, `any-artifact`, `any-bar`, `any-kelp`, `any-kelp-essence` e `any-organic`.
+- Até `mvp-0.8.7`, `scripts/ingest-processamento.mjs` criava oito receitas `recipe-any-*-slime-of-replication` com nome de grupo, o primeiro membro como resultado fixo, quantidade 2 e tempo ausente. Os grupos e os itens fixos eram: `any-gem` (Âmbar), `any-fossil` (Quadril de brontossauro), `any-artifact` (Bateria antiga), `any-ore` (Minério de bronze), `any-bar` (Barra de bronze), `any-monster-essence` (Essência de monstro), `any-kelp` (Alga de bronze) e `any-kelp-essence` (Essência de alga de bronze).
 - O texto do jogo, na descrição do item, diz: "Esta Gosma de Replicação pode duplicar itens. É só esperar uns três dias." Logo, o resultado é o mesmo item, duplicado. Isso não é receita.
 - A Gosma de Replicação tem receita própria de Criação (`recipe-slime-of-replication`), que fica.
 - Sete dos oito grupos perdem o uso em receita com a remoção: `any-gem`, `any-fossil`, `any-artifact`, `any-bar`, `any-monster-essence`, `any-kelp` e `any-kelp-essence`. `any-ore` segue usado por outra receita. Os grupos continuam existindo.
@@ -251,16 +250,17 @@ giftNeutralExceptions?: GiftNeutralException[]
 - Membros de grupo: a captura prévia confere a lista de cada grupo na wiki, com prioridade para `any-edible-ingredient`. Membro sem fonte não é inventado.
 - A lista de grupos aceitos pela Gosma foi conferida na wiki em 28/12/2026 (6 de 8 pelo nome; `any-bar` por inferência, a confirmar); o tempo não tem fonte numérica.
 
+**Entregue na T-55:**
+
+- As 8 receitas saíram com 8 termos, 8 ícones de receita, 8 ingredientes, 24 rastros, 195 usos artesanais e 1 fonte sem referência restante. Os 8 ícones apontavam para arquivos compartilhados com os itens, que continuam no catálogo. São 516 receitas (302 de processamento) e 649 usos artesanais; Cozinha (106), Criação (108), grupos e membros permanecem.
+- `scripts/ingest-processamento.mjs` preserva o manifesto e deixou de criar as receitas de grupo. `validate-seed` rejeita grupo como resultado ou nome de receita. O estado pessoal ainda não tem marca de receita; `knownGiftFacts` registra preferências de presente por `npcId:itemId:grade`.
+
 **Proposta:**
 
-1. Remover as 8 receitas `recipe-any-*-slime-of-replication` (aprovado pela usuária, T-55, issue 157), seus termos de receita, seus ícones de receita e os 195 usos artesanais derivados delas. Resultado: 524 para 516 receitas, e 310 para 302 de processamento. Cozinha (106) e Criação (108) não mudam.
-2. Duplicação como fato de máquina: a Gosma de Replicação tem a lista de grupos aceitos (a wiki confirma 6 dos 8 candidatos pelo nome; `any-bar` é inferido de "metais" e precisa ser confirmado; `any-monster-essence` não aparece na página), quantidade 2 e tempo conforme a fonte (a wiki não dá tabela de tempo, só diz que depende do preço). O Service resolve o fato: na ficha de cada item membro desses grupos, a linha "Pode ser duplicado na Gosma de Replicação"; na ficha da Gosma, a lista de grupos aceitos. O fato não cria receita e não entra em "Como obter" nem em "Usos". A quantidade 2 hoje é premissa do script; ela precisa vir da fonte.
-3. Membros: conferir cada grupo na wiki (RF-REF.26 e RF-SCR.18), com prioridade para `any-edible-ingredient`. Membro sem fonte não entra.
-4. Script: `scripts/ingest-processamento.mjs` cria as 8 receitas e grava `CATALOG_VERSION = 'mvp-0.6.0'`. Rodá-lo sem ajuste recria as receitas e regride a versão do manifesto. A entrega ajusta o script ou não o roda. A versão sobe no mesmo PR, como nas demais mudanças de catálogo.
-5. Os números que mudam em `features/receitas-e-ficha.md` valem depois desta entrega, e estão indicados lá.
-6. Os ícones dos 13 grupos e dos grupos da Gosma seguem com as issues 135–138. Esta seção não toca em ícone.
+1. Duplicação como fato de máquina: a Gosma de Replicação tem a lista de grupos aceitos (a wiki confirma 6 dos 8 candidatos pelo nome; `any-bar` é inferido de "metais" e precisa ser confirmado; `any-monster-essence` não aparece na página), quantidade e tempo conforme a fonte (a wiki não dá tabela de tempo, só diz que depende do preço). O Service resolve o fato: na ficha de cada item membro desses grupos, a linha "Pode ser duplicado na Gosma de Replicação"; na ficha da Gosma, a lista de grupos aceitos. O fato não cria receita e não entra em "Como obter" nem em "Usos".
+2. Membros: conferir cada grupo na wiki (RF-REF.26 e RF-SCR.18), com prioridade para `any-edible-ingredient`. Membro sem fonte não entra.
 
-**Requisitos (proposta):**
+**Requisitos (RF-REF.23, RF-REF.24 e RF-REF.27 atendidos pela T-55):**
 
 - RF-REF.23: os 8 ids `recipe-any-*-slime-of-replication` saem de `recipes`, junto com seus termos, ícones e usos artesanais derivados. A leitura de marcas de receita desbloqueada ignora esses ids, se já existirem no estado pessoal. A correção vem antes de Receitas desbloqueadas; se não vier, a leitura ignora esses ids.
 - RF-REF.24: grupo "Qualquer…" é grupo de ingrediente. O catálogo não grava receita com nome de grupo como resultado.
@@ -268,7 +268,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 - RF-REF.26: a lista de membros de cada grupo vem da conferência com a wiki, com prioridade para `any-edible-ingredient`. Membro sem fonte não entra. Grupo sem membro aparece como grupo sem membro cadastrado.
 - RF-REF.27: o script de processamento não recria as 8 receitas e não grava versão antiga.
 
-**Critérios de aceite (proposta):**
+**Critérios de aceite (CA-REF.20 e CA-REF.23 verificados na T-55):**
 
 - CA-REF.20: o catálogo da entrega tem 516 receitas, 302 de processamento, nenhum id `recipe-any-*-slime-of-replication`, e a versão nova no manifesto e no JSON. `validate-seed` passa.
 - CA-REF.21: a ficha de cada item membro de um grupo que a fonte confirma como aceito (por exemplo, Âmbar, se `any-gem` for confirmado) mostra "Pode ser duplicado na Gosma de Replicação" e nenhuma receita da Gosma.
@@ -279,7 +279,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 **Dados necessários:**
 
 - Lista de grupos aceitos pela Gosma: conferida na wiki em 28/12/2026 (6 dos 8 candidatos pelo nome; `any-bar` por inferência, a confirmar). Tempo: a wiki não dá tabela, só diz que depende do preço. Sem fonte numérica, o fato não aparece.
-- Quantidade 2: fonte. Até conferir, é premissa do script e não aparece como fato.
+- Quantidade: o rendimento 2 era premissa do script antigo. A quantidade precisa de fonte antes de entrar como fato.
 
 **Dependências:**
 
@@ -392,7 +392,7 @@ Sem captura nova. A parte universal vem da captura local existente; o resto, da 
 | NPC: namorável, ilustração e aniversário | Fato com fonte; asset com URL, fonte e tipo; aniversário com estação e dia | Página do NPC (bloqueada na VM) | `dateable: null`; `missing`, sem caminho; aniversário `missing`, mostrado como "não informado" |
 | NPC: nome pt-BR | Texto do jogo | `Game.locres` | Inglês com aviso |
 | Semente, custo, loja, rendimento | Vínculo por id, `seed_price`, `Shop availability`, rendimento | Ficha (`seed`), página da semente e do item | `null`/`missing` no catálogo; sem vínculo, motivo; sem rendimento, o lucro usa 1 com indicação (P-SCR2) |
-| Receita como forma de obter | 516 receitas depois da seção 7 (524 hoje), 89 plantios; `How to obtain` para coleta, pesca e compra | Catálogo; captura para o resto | Forma de obter não informada |
+| Receita como forma de obter | 516 receitas em `mvp-0.8.8`, 89 plantios; `How to obtain` para coleta, pesca e compra | Catálogo; captura para o resto | Forma de obter não informada |
 | Grupos "Qualquer…": membros e grupos aceitos pela Gosma | 32 grupos; `any-edible-ingredient` com 0 membros; tempo da Gosma | Wiki, com prioridade para `any-edible-ingredient` (RF-SCR.18) | Membro sem fonte não entra; fato da Gosma só com fonte |
 
 A captura não lê save nem exportação pessoal.
@@ -414,7 +414,7 @@ Estado pessoal (inventário, preferências, museu, ofertas, escopo e `knownGiftF
 
 - **P-REF2 (sementes):** as 89 sementes não viram itens agora. A recomendação de manter o vínculo, o custo, a loja e o rank no fato de plantio, com termo de semente e termo de lugar, fica como proposta.
 - **P-REF4 (Gosma de Replicação):** respondida pelo texto do jogo, não pela usuária: a Gosma duplica o item. A lista de grupos aceitos foi conferida na wiki (7 de 8); quantidade e tempo exato seguem a conferir na fonte.
-- **P-REF5 (receita genérica na aba Receitas):** grupo não é receita, então a pergunta deixa de existir quando a seção 7 for entregue. CA-REC.13 vale sem exceção.
+- **P-REF5 (receita genérica na aba Receitas):** resolvida na T-55. Grupo não é receita, e CA-REC.13 vale sem exceção.
 
 ## Decisão da T-62
 

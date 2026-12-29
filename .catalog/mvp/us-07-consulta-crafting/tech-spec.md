@@ -65,7 +65,7 @@ O catálogo passa a publicar item de consulta e crafting, receita `crafting` com
 **Descrição:** Publicar receitas de processamento com máquina, quantidade, rendimento e tempo quando a fonte tiver.
 **Critérios de aceite relacionados:** CA-12, CA-16, CA-93
 **Where:** `catalog/`, `scripts/`
-**Done when:** cada receita de processamento aponta para máquina; Slime of replication entra por grupo; uso artesanal na ficha continua.
+**Done when:** cada receita de processamento aponta para máquina e o uso artesanal na ficha continua. A T-55 retirou as receitas de grupo da Gosma de Replicação; a máquina e a receita de Criação permanecem.
 **Gate:** teste do catálogo e conferência de Furnace, Mason jar e Dehydrator
 **Depends:** T-17
 **Reuses:** usos artesanais de T-15
