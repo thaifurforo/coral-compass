@@ -174,7 +174,7 @@ export function RecipesScreen({ language, started, onStartedChange }: RecipesScr
         onOpenItem={sheets.openItem}
         onOpenRecipe={sheets.openRecipe}
         onBack={sheets.back}
-        onToggleGroup={sheets.toggleGroup}
+        onToggleGroupRow={sheets.toggleGroupRow}
       />
     )
   }

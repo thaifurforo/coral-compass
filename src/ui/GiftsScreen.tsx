@@ -100,7 +100,7 @@ export function GiftsScreen({ language, started, onStartedChange }: GiftsScreenP
         onOpenItem={sheets.openItem}
         onOpenRecipe={sheets.openRecipe}
         onBack={sheets.back}
-        onToggleGroup={sheets.toggleGroup}
+        onToggleGroupRow={sheets.toggleGroupRow}
       />
     )
   }

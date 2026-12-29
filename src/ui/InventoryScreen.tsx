@@ -161,7 +161,7 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
         onOpenItem={sheets.openItem}
         onOpenRecipe={sheets.openRecipe}
         onBack={sheets.back}
-        onToggleGroup={sheets.toggleGroup}
+        onToggleGroupRow={sheets.toggleGroupRow}
       />
     )
   }

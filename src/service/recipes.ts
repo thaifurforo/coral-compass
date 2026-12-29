@@ -289,6 +289,7 @@ function slotView(
   slot: IngredientSlot,
   language: AppLanguage,
   personalState: PlayerState,
+  withMembers: boolean,
 ): RecipeIngredientView {
   if (slot.rows.length > 1 || slot.rows[0]?.alternativeKey) {
     const alternatives = slot.rows.map((row) => {
@@ -345,7 +346,7 @@ function slotView(
       itemId: null,
       groupId: row.groupId,
       ownedQuantity: named.ownedQuantity,
-      members: groupMembers(catalog, row.groupId, language, personalState),
+      ...(withMembers ? { members: groupMembers(catalog, row.groupId, language, personalState) } : {}),
     }
   }
 
@@ -375,7 +376,7 @@ function missingFromSlot(
   language: AppLanguage,
   personalState: PlayerState,
 ): RecipeMissing {
-  const view = slotView(catalog, slot, language, personalState)
+  const view = slotView(catalog, slot, language, personalState, false)
   return {
     kind: 'ingredient',
     displayName: view.displayName,
@@ -491,7 +492,7 @@ export function getRecipe(input: {
       outputItemId: recipe.outputItemId,
       ownedQuantity: stockOf(input.personalState ?? emptyStock(), recipe.outputItemId),
       ingredients: slotsForRecipe(input.catalog, recipe.id).map((slot) =>
-        slotView(input.catalog, slot, input.language, input.personalState ?? emptyStock()),
+        slotView(input.catalog, slot, input.language, input.personalState ?? emptyStock(), true),
       ),
       utensil,
       machine,

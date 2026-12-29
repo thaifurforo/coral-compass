@@ -14,7 +14,7 @@ type SheetStackViewProps = {
   onOpenItem: (itemId: string) => void
   onOpenRecipe: (recipeId: string) => void
   onBack: () => void
-  onToggleGroup: (groupId: string) => void
+  onToggleGroupRow: (row: number) => void
 }
 
 export function SheetStackView({
@@ -26,7 +26,7 @@ export function SheetStackView({
   onOpenItem,
   onOpenRecipe,
   onBack,
-  onToggleGroup,
+  onToggleGroupRow,
 }: SheetStackViewProps) {
   const top = topSheet(stack)
   if (!top) {
@@ -65,8 +65,8 @@ export function SheetStackView({
       onStartedChange={onStartedChange}
       onBack={onBack}
       onOpenItem={onOpenItem}
-      openGroupId={top.openGroupId}
-      onToggleGroup={onToggleGroup}
+      openRow={top.openRow}
+      onToggleGroupRow={onToggleGroupRow}
       backLabel={backLabel}
     />
   )

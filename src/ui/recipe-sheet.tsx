@@ -150,8 +150,8 @@ export function RecipeSheetScreen({
   onStartedChange,
   onBack,
   onOpenItem,
-  openGroupId,
-  onToggleGroup,
+  openRow,
+  onToggleGroupRow,
   backLabel,
 }: {
   recipeId: string
@@ -160,8 +160,8 @@ export function RecipeSheetScreen({
   onStartedChange: (started: StartedApp) => void
   onBack: () => void
   onOpenItem?: (itemId: string) => void
-  openGroupId: string | null
-  onToggleGroup: (groupId: string) => void
+  openRow: number | null
+  onToggleGroupRow: (row: number) => void
   backLabel?: string
 }) {
   const text = copy[language]
@@ -225,7 +225,7 @@ export function RecipeSheetScreen({
         {recipe.ingredients.map((ingredient, index) => {
           const groupId = ingredient.groupId
           const groupListId = `recipe-group-items-${recipe.id}-${index}`
-          const groupOpen = groupId !== null && openGroupId === groupId
+          const groupOpen = groupId !== null && openRow === index
 
           return (
             <li key={`${ingredient.kind}-${ingredient.displayName.text}-${index}`} className="ingredient-row">
@@ -242,7 +242,7 @@ export function RecipeSheetScreen({
                       type="button"
                       aria-expanded={groupOpen}
                       aria-controls={groupListId}
-                      onClick={() => onToggleGroup(groupId)}
+                      onClick={() => onToggleGroupRow(index)}
                     >
                       {ingredient.displayName.text}
                     </button>

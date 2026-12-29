@@ -149,7 +149,7 @@ export function SearchScreen({
         onOpenItem={sheets.openItem}
         onOpenRecipe={sheets.openRecipe}
         onBack={sheets.back}
-        onToggleGroup={sheets.toggleGroup}
+        onToggleGroupRow={sheets.toggleGroupRow}
       />
     )
   }

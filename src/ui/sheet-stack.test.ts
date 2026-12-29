@@ -4,7 +4,7 @@ import {
   pushItem,
   pushRecipe,
   sheetBackLabel,
-  toggleGroup,
+  toggleGroupRow,
   topSheet,
   type SheetStack,
 } from './sheet-stack.ts'
@@ -15,7 +15,7 @@ test('abrir uma ficha põe a nova no topo e mantém as de baixo', () => {
   const stack = pushItem(pushRecipe([], 'recipe-sushi'), 'cod')
 
   expect(stack).toEqual([
-    { kind: 'recipe', id: 'recipe-sushi', openGroupId: null },
+    { kind: 'recipe', id: 'recipe-sushi', openRow: null },
     { kind: 'item', id: 'cod' },
   ])
   expect(topSheet(stack)).toEqual({ kind: 'item', id: 'cod' })
@@ -24,66 +24,68 @@ test('abrir uma ficha põe a nova no topo e mantém as de baixo', () => {
 test('voltar tira só a ficha do topo', () => {
   const stack: SheetStack = [
     { kind: 'item', id: 'rice' },
-    { kind: 'recipe', id: 'recipe-sushi', openGroupId: 'any-fish' },
+    { kind: 'recipe', id: 'recipe-sushi', openRow: 2 },
     { kind: 'item', id: 'cod' },
   ]
 
   expect(popSheet(stack)).toEqual([
     { kind: 'item', id: 'rice' },
-    { kind: 'recipe', id: 'recipe-sushi', openGroupId: 'any-fish' },
+    { kind: 'recipe', id: 'recipe-sushi', openRow: 2 },
   ])
   expect(popSheet([])).toEqual([])
   expect(topSheet([])).toBeNull()
 })
 
-test('reabrir a mesma receita por outro caminho começa com o grupo fechado e não mexe na anterior', () => {
-  const first = toggleGroup(pushRecipe([], 'recipe-sushi'), 'any-fish')
+test('reabrir a mesma receita por outro caminho começa com a lista fechada e não mexe na anterior', () => {
+  const first = toggleGroupRow(pushRecipe([], 'recipe-sushi'), 2)
   const second = pushRecipe(pushItem(first, 'cod'), 'recipe-sushi')
 
-  expect(second[0]).toEqual({ kind: 'recipe', id: 'recipe-sushi', openGroupId: 'any-fish' })
-  expect(second[2]).toEqual({ kind: 'recipe', id: 'recipe-sushi', openGroupId: null })
+  expect(second[0]).toEqual({ kind: 'recipe', id: 'recipe-sushi', openRow: 2 })
+  expect(second[2]).toEqual({ kind: 'recipe', id: 'recipe-sushi', openRow: null })
 })
 
-test('alternar grupo mexe só na receita do topo e abre ou fecha o mesmo grupo', () => {
+test('alternar a linha mexe só na receita do topo e abre ou fecha a mesma linha', () => {
   const stack: SheetStack = [
-    { kind: 'recipe', id: 'recipe-sushi', openGroupId: 'any-fish' },
+    { kind: 'recipe', id: 'recipe-sushi', openRow: 2 },
     { kind: 'item', id: 'cod' },
-    { kind: 'recipe', id: 'recipe-sushi', openGroupId: null },
+    { kind: 'recipe', id: 'recipe-sushi', openRow: null },
   ]
 
-  const opened = toggleGroup(stack, 'any-fish')
-  expect(opened[2]).toEqual({ kind: 'recipe', id: 'recipe-sushi', openGroupId: 'any-fish' })
-  expect(opened[0]).toEqual({ kind: 'recipe', id: 'recipe-sushi', openGroupId: 'any-fish' })
+  const opened = toggleGroupRow(stack, 3)
+  expect(opened[2]).toEqual({ kind: 'recipe', id: 'recipe-sushi', openRow: 3 })
+  expect(opened[0]).toEqual({ kind: 'recipe', id: 'recipe-sushi', openRow: 2 })
 
-  const closed = toggleGroup(opened, 'any-fish')
-  expect(closed[2]).toEqual({ kind: 'recipe', id: 'recipe-sushi', openGroupId: null })
+  const closed = toggleGroupRow(opened, 3)
+  expect(closed[2]).toEqual({ kind: 'recipe', id: 'recipe-sushi', openRow: null })
+  expect(closed[0]).toEqual({ kind: 'recipe', id: 'recipe-sushi', openRow: 2 })
 })
 
-test('trocar para outro grupo da mesma receita substitui o aberto', () => {
-  const stack: SheetStack = [{ kind: 'recipe', id: 'recipe-x', openGroupId: 'any-fish' }]
+test('duas linhas do mesmo grupo na mesma receita são listas independentes', () => {
+  const tart: SheetStack = [{ kind: 'recipe', id: 'recipe-fruit-tart', openRow: null }]
 
-  expect(toggleGroup(stack, 'any-vegetable')).toEqual([
-    { kind: 'recipe', id: 'recipe-x', openGroupId: 'any-vegetable' },
-  ])
+  const firstOpen = toggleGroupRow(tart, 2)
+  expect(firstOpen).toEqual([{ kind: 'recipe', id: 'recipe-fruit-tart', openRow: 2 }])
+
+  expect(toggleGroupRow(firstOpen, 3)).toEqual([{ kind: 'recipe', id: 'recipe-fruit-tart', openRow: 3 }])
 })
 
-test('alternar grupo com ficha de item no topo ou pilha vazia não muda nada', () => {
+test('alternar linha com ficha de item no topo ou pilha vazia não muda nada', () => {
   const onItem: SheetStack = [{ kind: 'item', id: 'cod' }]
 
-  expect(toggleGroup(onItem, 'any-fish')).toEqual(onItem)
-  expect(toggleGroup([], 'any-fish')).toEqual([])
+  expect(toggleGroupRow(onItem, 2)).toEqual(onItem)
+  expect(toggleGroupRow([], 2)).toEqual([])
 })
 
 test('o rótulo de voltar segue a ficha de baixo na pilha', () => {
   const onRecipeAboveRecipe: SheetStack = [
-    { kind: 'recipe', id: 'recipe-sushi', openGroupId: null },
+    { kind: 'recipe', id: 'recipe-sushi', openRow: null },
     { kind: 'item', id: 'cod' },
   ]
   expect(sheetBackLabel(onRecipeAboveRecipe, labels)).toBe('Voltar à receita')
 
   const recipeAboveItem: SheetStack = [
     { kind: 'item', id: 'rice' },
-    { kind: 'recipe', id: 'recipe-sushi', openGroupId: null },
+    { kind: 'recipe', id: 'recipe-sushi', openRow: null },
   ]
   expect(sheetBackLabel(recipeAboveItem, labels)).toBe('Voltar à ficha')
 
@@ -92,6 +94,6 @@ test('o rótulo de voltar segue a ficha de baixo na pilha', () => {
 })
 
 test('a ficha da raiz usa o rótulo atual da tela', () => {
-  const rootRecipe: SheetStack = [{ kind: 'recipe', id: 'recipe-sushi', openGroupId: null }]
+  const rootRecipe: SheetStack = [{ kind: 'recipe', id: 'recipe-sushi', openRow: null }]
   expect(sheetBackLabel(rootRecipe, { ...labels, root: 'Voltar às receitas' })).toBe('Voltar às receitas')
 })
