@@ -35,7 +35,6 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
-| Busca sem acentuação | enhancement | proposta | — | [inventario-e-busca.md](./features/inventario-e-busca.md) |
 | Preferência na lista e filtro por preferência | enhancement | proposta | — | [inventario-e-busca.md](./features/inventario-e-busca.md) |
 | Filtros de pendentes do museu e do templo | feature | proposta | — | [inventario-e-busca.md](./features/inventario-e-busca.md) |
 | PM-07 — Inventário por qualidade | feature | proposta | acordo com PM-05 sobre a quantidade gravada | [inventario-e-busca.md](./features/inventario-e-busca.md) |
@@ -74,7 +73,7 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 É uma proposta. Itens da mesma linha podem andar em paralelo, respeitando os arquivos em comum.
 
-1. Busca sem acentuação; presentes que valem para todos os NPCs; scrape prévio.
+1. Presentes que valem para todos os NPCs; scrape prévio.
 2. Receita como forma de obter o item, de preferência antes da ficha única; receitas e ficha do item; preferência e filtros de pendentes; refatoração do catálogo, só no recorte que o scrape justificar.
 3. Demais presentes e itens que faltam; base com Tailwind e shadcn/ui.
 4. Lista e ficha de NPC; página nova do calendário e dados de colheita; interface visual.
@@ -93,3 +92,4 @@ PM-03, PM-06b, PM-08, PM-09 e PM-11, além de conta online e da migração do ar
 - PM-06a: presentes de NPC, com a aba Presentes e o bloco na ficha do item.
 - PM-13: estado visual dos botões de doação e de oferta.
 - Correção do dia de colheita acima de 28, com estação e ano seguinte (T-50, issue 147).
+- Busca sem acentuação (T-51): a busca de item, de estoque e de receita ignora acento, no nome em inglês e no pt-BR resolvido.
