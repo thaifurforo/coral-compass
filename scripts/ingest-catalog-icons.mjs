@@ -115,14 +115,14 @@ function reuseIconOf(icons, targetTermId) {
     : null
 }
 
-function candidateIssue(candidate, term, terms, icons) {
+function candidateIssue(candidate, term, terms, icons, sources) {
   if (!['wiki', 'game', 'manual', 'reuse'].includes(candidate.origin)) return 'origem-invalida'
   if (candidate.origin === 'reuse') {
     if (!candidate.evidence) return 'vinculo-nao-comprovado'
     if (!candidate.targetTermId) return 'referencia-invalida'
     const icon = reuseIconOf(icons, candidate.targetTermId)
     if (!icon) return 'imagem-reaproveitada-ausente'
-    if (String(icon.sourceId).startsWith('manual-icon-')
+    if (sources.get(icon.sourceId)?.kind === 'manual-icon'
       && (term.kind !== 'ingredient-group' || !MANUAL_ICON_TERMS.has(term.id))) return 'origem-invalida'
     return null
   }
@@ -154,6 +154,7 @@ export function resolveIconCandidates(catalog, candidates) {
   const terms = new Map(catalog.terms.map((term) => [term.id, term]))
   const items = new Map(catalog.items.map((item) => [item.id, item]))
   const icons = new Map(catalog.icons.map((icon) => [icon.termId, icon]))
+  const sources = new Map(catalog.sources.map((source) => [source.id, source]))
   const isMissing = (termId) => icons.get(termId)?.iconStatus !== 'informed'
 
   const productTermIds = new Map()
@@ -185,7 +186,7 @@ export function resolveIconCandidates(catalog, candidates) {
       pending.push({ termId, reason: 'termo-desconhecido' })
       continue
     }
-    const checked = options.map((candidate) => ({ candidate, issue: candidateIssue(candidate, term, catalog.terms, icons) }))
+    const checked = options.map((candidate) => ({ candidate, issue: candidateIssue(candidate, term, catalog.terms, icons, sources) }))
     const valid = checked.filter((entry) => !entry.issue).map((entry) => entry.candidate)
     const images = valid.filter((candidate) => candidate.origin !== 'reuse')
     const reused = valid.filter((candidate) => candidate.origin === 'reuse')

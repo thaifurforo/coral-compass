@@ -221,8 +221,9 @@ test('reuso não copia fonte manual-icon para termo fora dos cinco grupos', () =
   catalog.ingredientGroups.push({ id: 'any-bar', termId: 'any-bar' })
   catalog.icons.push(
     { termId: 'maple-tree', iconStatus: 'missing', sourceId: 'wiki-maple-tree' },
-    { termId: 'any-bar', assetPath: 'icons/any-bar.png', iconStatus: 'informed', sourceId: 'manual-icon-any-bar' },
+    { termId: 'any-bar', assetPath: 'icons/any-bar.png', iconStatus: 'informed', sourceId: 'composicao-any-bar' },
   )
+  catalog.sources.push({ id: 'composicao-any-bar', name: 'Any bar', kind: 'manual-icon' })
   const evidence = 'A mantenedora aprovou usar o ícone.'
   const result = resolveIconCandidates(catalog, [
     { termId: 'maple-tree', origin: 'reuse', targetTermId: 'any-bar', reference: evidence, evidence },

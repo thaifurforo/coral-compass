@@ -72,7 +72,7 @@ export const copy = {
     itemMissing: 'O item não está no catálogo.',
     recipeMissing: 'A receita não está no catálogo.',
     recipeIconHint:
-      'O ícone da receita, dos ingredientes e do utensílio é o ícone do jogo, o mesmo disponível nas wikis.',
+      'O ícone da receita, dos ingredientes e do utensílio é o ícone do jogo, com fonte registrada no catálogo.',
     itemSheetIconHint: 'Este é o ícone do jogo, disponível na wiki.',
     useOpensRecipe: 'Abre a receita',
     ptBrUnconfirmed: 'Texto em pt-BR não confirmado. A tela mostra o nome em inglês.',
@@ -257,7 +257,7 @@ export const copy = {
     itemMissing: 'The item is not in the catalog.',
     recipeMissing: 'The recipe is not in the catalog.',
     recipeIconHint:
-      'The recipe, ingredient and utensil icons are the game icons, the same ones available on the wikis.',
+      'The recipe, ingredient and utensil icons are game icons with a source registered in the catalog.',
     itemSheetIconHint: 'This is the game icon, available on the wiki.',
     useOpensRecipe: 'Opens the recipe',
     ptBrUnconfirmed: 'The pt-BR text is not confirmed. The screen shows the English name.',
