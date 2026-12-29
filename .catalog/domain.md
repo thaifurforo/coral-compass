@@ -380,6 +380,14 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Nome em pt-BR aprovado editorialmente ou preservado exige fonte e referência conforme o contrato de `GameTerm`. Guia ou tradução literal não confirmam texto do jogo.
 - Presente de NPC: regra por par personagem × item em `features/npc-e-presentes.md` (Decidido), com fonte por fato. Nome de NPC: wiki preferida `coralisland.wiki`, com divergência anotada e Fandom só para conferência. Nome de NPC e de grau em pt-BR segue o texto do jogo quando confirmado.
 
+### Consulta complementar: Coral Guide
+
+Use o [Coral Guide](https://coral.guide/) como fonte alternativa para pesquisar e conferir dados de Coral Island. Se houver divergência, registre o campo, os valores e os links das fontes consultadas. O guia não substitui a wiki oficial como fonte dos fatos publicados nem altera as regras de conferência e as exceções vigentes da Fandom.
+
+Para consultar em Português (Brasil), abra **My Guide → Menu → Settings**, selecione **brazilian portuguese** em **Language** e clique em **Save**. A opção localiza nomes de itens e outras referências do jogo. Os menus, botões e demais textos da interface do guia continuam em inglês.
+
+Para nomes em pt-BR, os arquivos do jogo e a validação direta da mantenedora no jogo têm precedência sobre o guia. O nome encontrado no Coral Guide é uma pista de pesquisa e, sozinho, não confirma o texto do jogo para publicação no Coral Compass.
+
 ### Estado pessoal
 - Navegador da jogadora e arquivo de exportação.
 - Esse estado não é fonte do catálogo e não entra no repositório.
