@@ -17,7 +17,7 @@ function isCatalogPath(path) {
     && path.split('/').every((part) => part && part !== '.' && part !== '..')
 }
 
-function hasPngStructure(bytes) {
+export function hasPngStructure(bytes) {
   if (bytes.length < 45
     || !bytes.subarray(0, 8).equals(PNG_SIGNATURE)
     || bytes.readUInt32BE(8) !== 13

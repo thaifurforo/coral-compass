@@ -60,7 +60,7 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.2')
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.3')
   assert.equal(catalog.items.length, 1097)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
@@ -397,6 +397,22 @@ test('falha quando um ícone informado não tem arquivo', () => {
   catalog.icons[0].assetPath = 'icons/arquivo-ausente.webp'
   const errors = validateSeed(catalog, catalogRoot)
   assert.equal(errors.some((error) => error.includes('arquivo local')), true)
+})
+
+test('falha quando a receita fica sem o ícone do item que produz', () => {
+  const catalog = loadCatalog(catalogPath)
+  const icon = catalog.icons.find((entry) => entry.termId === 'recipe-glue-trap')
+  icon.iconStatus = 'missing'
+  delete icon.assetPath
+  const errors = validateSeed(catalog, catalogRoot)
+  assert.deepEqual(errors, ['A receita recipe-glue-trap precisa do mesmo ícone do item que produz.'])
+})
+
+test('falha quando um grupo usa o ícone de um item', () => {
+  const catalog = loadCatalog(catalogPath)
+  catalog.icons.find((entry) => entry.termId === 'any-flower').assetPath = 'icons/daisy.png'
+  const errors = validateSeed(catalog, catalogRoot)
+  assert.deepEqual(errors, ['O grupo any-flower não pode usar o ícone de um item.'])
 })
 
 test('falha quando um nome pt-BR confirmado não aponta para fonte do jogo', () => {

@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "catalogVersion": "mvp-0.8.2",
+    "catalogVersion": "mvp-0.8.3",
     "generatedAt": "2026-12-28",
     "notes": "Catálogo com NPCs e preferências de presente pelo campo Gifting da ficha em coralisland.wiki, tipos de item, itens de consulta e crafting, receitas do menu Criação e receitas de processamento. Grupos de ingrediente de mvp-0.6.1 preservados. Grau neutro não entra. Só entra presente cujo item já está no catálogo. Nomes em pt-BR confirmados pelo Game.locres quando disponível."
   },
@@ -11411,6 +11411,167 @@
       "name": "Nomes próprios de NPCs preservados",
       "kind": "preserved-name",
       "capturedAt": "2026-12-26"
+    },
+    {
+      "id": "wiki-black-sea-urchin-file",
+      "name": "Black sea urchin icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Black_urchin_sea.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-decoy-file",
+      "name": "Decoy icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:349Chicken_Decoy_trap.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-glue-trap-file",
+      "name": "Glue trap icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:417Glue_trap.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-goat-yogurt-file",
+      "name": "Goat yogurt icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Goat_yoghurt.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-large-buffalo-milk-file",
+      "name": "Large buffalo milk icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Buffalo_Milk_L.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-large-ostrich-mayonnaise-file",
+      "name": "Large ostrich mayonnaise icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Large_ostritch_mayonnaise.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-mahogany-seeds-file",
+      "name": "Mahogany seeds icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Mahogany_seeds.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-mushroom-tree-seeds-file",
+      "name": "Mushroom tree seeds icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Mushroom_tree_seed.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-pickled-red-reefbud-file",
+      "name": "Pickled red reefbud icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Red_reefbud_pickles.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-pickled-spring-sealeaf-file",
+      "name": "Pickled spring sealeaf icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Spring_sealeaf_pickles.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-pickled-twinshade-sealeaf-file",
+      "name": "Pickled twinshade sealeaf icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Twinshade_sealeaf_pickles.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-poplar-seeds-file",
+      "name": "Poplar seeds icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Poplar_seeds.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-shock-trap-file",
+      "name": "Shock trap icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:452Shock_trap.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-slime-trap-file",
+      "name": "Slime trap icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:471Slime_trap.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-spring-trap-file",
+      "name": "Spring trap icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:506Spring_trap.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-any-sea-scavengeable-file",
+      "name": "Any sea scavengeable icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Any_sea_scavengeable.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-any-tree-seed-file",
+      "name": "Any tree seed icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Any_tree_seed.webp",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-any-flower-file",
+      "name": "Any flower icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Any_flower.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-any-dried-scavengeable-file",
+      "name": "Any Dried Scavengeables icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Dried_scavengeable.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-any-ore-file",
+      "name": "Any ore icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Any_ore.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-any-monster-essence-file",
+      "name": "Any Monster Essence icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Any_monster_essence.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-large-century-ostrich-egg-file",
+      "name": "Large century ostrich egg icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Large_ostritch_century_egg.png",
+      "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-pickled-bluecole-file",
+      "name": "Pickled bluecole icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:Bluecole_pickles.png",
+      "capturedAt": "2026-12-28"
     }
   ],
   "terms": [
@@ -71831,8 +71992,9 @@
     },
     {
       "termId": "pickled-bluecole",
-      "iconStatus": "missing",
-      "sourceId": "wiki-pickled-bluecole"
+      "assetPath": "icons/pickled-bluecole.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-pickled-bluecole-file"
     },
     {
       "termId": "bok-choy-kimchi",
@@ -72318,8 +72480,9 @@
     },
     {
       "termId": "pickled-red-reefbud",
-      "iconStatus": "missing",
-      "sourceId": "wiki-pickled-red-reefbud"
+      "assetPath": "icons/pickled-red-reefbud.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-pickled-red-reefbud-file"
     },
     {
       "termId": "rose-mead",
@@ -72365,8 +72528,9 @@
     },
     {
       "termId": "pickled-spring-sealeaf",
-      "iconStatus": "missing",
-      "sourceId": "wiki-pickled-spring-sealeaf"
+      "assetPath": "icons/pickled-spring-sealeaf.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-pickled-spring-sealeaf-file"
     },
     {
       "termId": "sunflower-mead",
@@ -72435,8 +72599,9 @@
     },
     {
       "termId": "pickled-twinshade-sealeaf",
-      "iconStatus": "missing",
-      "sourceId": "wiki-pickled-twinshade-sealeaf"
+      "assetPath": "icons/pickled-twinshade-sealeaf.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-pickled-twinshade-sealeaf-file"
     },
     {
       "termId": "violet-mead",
@@ -73418,8 +73583,9 @@
     },
     {
       "termId": "large-buffalo-milk",
-      "iconStatus": "missing",
-      "sourceId": "wiki-large-buffalo-milk"
+      "assetPath": "icons/large-buffalo-milk.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-large-buffalo-milk-file"
     },
     {
       "termId": "fermented-buffalo-cheese-wheel",
@@ -73429,13 +73595,15 @@
     },
     {
       "termId": "large-century-ostrich-egg",
-      "iconStatus": "missing",
-      "sourceId": "wiki-large-century-ostrich-egg"
+      "assetPath": "icons/large-century-ostrich-egg.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-large-century-ostrich-egg-file"
     },
     {
       "termId": "large-ostrich-mayonnaise",
-      "iconStatus": "missing",
-      "sourceId": "wiki-large-ostrich-mayonnaise"
+      "assetPath": "icons/large-ostrich-mayonnaise.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-large-ostrich-mayonnaise-file"
     },
     {
       "termId": "large-starlet-egg",
@@ -74284,8 +74452,9 @@
     },
     {
       "termId": "black-sea-urchin",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/black-sea-urchin.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-black-sea-urchin-file"
     },
     {
       "termId": "black-trumpet-chips",
@@ -74377,8 +74546,9 @@
     },
     {
       "termId": "decoy",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/decoy.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-decoy-file"
     },
     {
       "termId": "dehydrator",
@@ -74662,13 +74832,15 @@
     },
     {
       "termId": "glue-trap",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/glue-trap.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-glue-trap-file"
     },
     {
       "termId": "goat-yogurt",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/goat-yogurt.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-goat-yogurt-file"
     },
     {
       "termId": "gold-kelp",
@@ -75067,8 +75239,9 @@
     },
     {
       "termId": "shock-trap",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/shock-trap.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-shock-trap-file"
     },
     {
       "termId": "silver-kelp",
@@ -75096,8 +75269,9 @@
     },
     {
       "termId": "slime-trap",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/slime-trap.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-slime-trap-file"
     },
     {
       "termId": "small-fish-bait",
@@ -75131,8 +75305,9 @@
     },
     {
       "termId": "spring-trap",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/spring-trap.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-spring-trap-file"
     },
     {
       "termId": "sprinkler-i",
@@ -75634,8 +75809,9 @@
     },
     {
       "termId": "any-sea-scavengeable",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/any-sea-scavengeable.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-any-sea-scavengeable-file"
     },
     {
       "termId": "recipe-flash-i",
@@ -75771,23 +75947,27 @@
     },
     {
       "termId": "any-tree-seed",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/any-tree-seed.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-any-tree-seed-file"
     },
     {
       "termId": "poplar-seeds",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/poplar-seeds.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-poplar-seeds-file"
     },
     {
       "termId": "mahogany-seeds",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/mahogany-seeds.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-mahogany-seeds-file"
     },
     {
       "termId": "mushroom-tree-seeds",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/mushroom-tree-seeds.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-mushroom-tree-seeds-file"
     },
     {
       "termId": "recipe-candied-tree-seed",
@@ -75803,8 +75983,9 @@
     },
     {
       "termId": "any-flower",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/any-flower.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-any-flower-file"
     },
     {
       "termId": "recipe-crawling-critter-scent",
@@ -75868,8 +76049,9 @@
     },
     {
       "termId": "any-dried-scavengeable",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/any-dried-scavengeable.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-any-dried-scavengeable-file"
     },
     {
       "termId": "recipe-float-trap",
@@ -75915,33 +76097,39 @@
     },
     {
       "termId": "any-ore",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/any-ore.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-any-ore-file"
     },
     {
       "termId": "recipe-slime-trap",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/slime-trap.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-slime-trap-file"
     },
     {
       "termId": "recipe-decoy",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/decoy.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-decoy-file"
     },
     {
       "termId": "recipe-spring-trap",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/spring-trap.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-spring-trap-file"
     },
     {
       "termId": "recipe-glue-trap",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/glue-trap.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-glue-trap-file"
     },
     {
       "termId": "recipe-shock-trap",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/shock-trap.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-shock-trap-file"
     },
     {
       "termId": "recipe-spikes",
@@ -76017,8 +76205,9 @@
     },
     {
       "termId": "any-monster-essence",
-      "iconStatus": "missing",
-      "sourceId": "fandom-slime-of-replication"
+      "assetPath": "icons/any-monster-essence.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-any-monster-essence-file"
     },
     {
       "termId": "any-organic",

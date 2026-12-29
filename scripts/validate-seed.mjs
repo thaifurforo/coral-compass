@@ -92,6 +92,21 @@ export function validateSeed(catalog, catalogRoot) {
     }
   }
 
+  const icons = new Map((catalog.icons ?? []).map((icon) => [icon.termId, icon]))
+  const itemTermIds = new Map((catalog.items ?? []).map((item) => [item.id, item.termId]))
+  const itemAssets = new Set([...itemTermIds.values()].map((termId) => icons.get(termId)?.assetPath).filter(Boolean))
+  for (const recipe of catalog.recipes ?? []) {
+    const productIcon = icons.get(itemTermIds.get(recipe.outputItemId))
+    if (productIcon?.iconStatus === 'informed' && icons.get(recipe.termId)?.iconStatus === 'missing') {
+      errors.push(`A receita ${recipe.id} precisa do mesmo ícone do item que produz.`)
+    }
+  }
+  for (const group of catalog.ingredientGroups ?? []) {
+    if (itemAssets.has(icons.get(group.termId)?.assetPath)) {
+      errors.push(`O grupo ${group.id} não pode usar o ícone de um item.`)
+    }
+  }
+
   for (const term of catalog.terms ?? []) {
     if (!term.sourceId || !sources.has(term.sourceId)) {
       errors.push(`O termo ${term.id} precisa de fonte.`)
