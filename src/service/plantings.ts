@@ -19,6 +19,7 @@ import { resolveGameIcon } from './game-icon.ts'
 import {
   CALENDAR_SEASONS,
   DAYS_PER_SEASON,
+  DAYS_PER_YEAR,
   hasValidCalendar,
   normalizeSeason,
   normalizeTownRank,
@@ -26,8 +27,6 @@ import {
   resolveTownRankName,
   townRankIndex,
 } from './calendar.ts'
-
-const DAYS_PER_YEAR = DAYS_PER_SEASON * CALENDAR_SEASONS.length
 
 type SeasonRef = {
   season: CalendarSeasonId
@@ -53,6 +52,14 @@ const ptSeasonPreposition: Record<CalendarSeasonId, string> = {
 
 function ptSeason(ref: SeasonRef): string {
   return `${ptSeasonPreposition[ref.season]} ${ref.name}`
+}
+
+function countPt(days: number): string {
+  return days === 1 ? '1 dia' : `${days} dias`
+}
+
+function countEn(days: number): string {
+  return days === 1 ? '1 day' : `${days} days`
 }
 
 function joinList(items: string[], conjunction: string): string {
@@ -86,7 +93,7 @@ const copy = {
     harvestVerb: 'colhe',
     matureVerb: 'amadurece',
     harvest: ({ verb, sow, sowDay, growth, harvest, harvestDay, years }: HarvestText) =>
-      `Plantio ${ptSeason(sow)}, dia ${sowDay}, com ${growth} dias: ${verb} ${ptSeason(harvest)}, dia ${harvestDay}${years > 0 ? ', no ano seguinte' : ''}.`,
+      `Plantio ${ptSeason(sow)}, dia ${sowDay}, com ${countPt(growth)}: ${verb} ${ptSeason(harvest)}, dia ${harvestDay}${years > 0 ? ', no ano seguinte' : ''}.`,
     dieBeforeHarvest: 'A planta morre antes da colheita.',
     wrongSeason: (seasons: SeasonRef[]) => `Esta cultura só cresce ${joinList(seasons.map(ptSeason), 'e')}.`,
     greenhouse:
@@ -94,13 +101,13 @@ const copy = {
     twoSeason: 'Cultura de duas estações: a colheita cabe nas duas estações.',
     fruitPlantWindow: 'A planta frutífera morre quando a janela das duas estações acaba, salvo na estufa.',
     fruitTree: (growth: number) =>
-      `Árvore frutífera leva ${growth} dias para amadurecer, não morre fora de estação e só frutifica na estação dela.`,
+      `Árvore frutífera leva ${countPt(growth)} para amadurecer, não morre fora de estação e só frutifica na estação dela.`,
     fruitTreeOffSeason: 'Fora da estação dela, a árvore não frutifica.',
     ocean: 'Cultura oceânica não depende da estação e só pode ser plantada na fazenda submarina.',
     noRegrow: 'Não rebrota.',
     regrow: (interval: number | null) =>
-      interval == null ? 'Rebrota.' : `Rebrota a cada ${interval} dias.`,
-    growth: (days: number) => `${days} dias até a primeira colheita.`,
+      interval == null ? 'Rebrota.' : interval === 1 ? 'Rebrota a cada dia.' : `Rebrota a cada ${interval} dias.`,
+    growth: (days: number) => `${countPt(days)} até a primeira colheita.`,
     seasons: (labels: string) => `Estações: ${labels}.`,
     price: (quality: string, amount: number | null) =>
       amount == null ? `${quality}: não informado na fonte.` : `${quality}: ${amount}.`,
@@ -113,19 +120,20 @@ const copy = {
     harvestVerb: 'harvests',
     matureVerb: 'matures',
     harvest: ({ verb, sow, sowDay, growth, harvest, harvestDay, years }: HarvestText) =>
-      `Planting in ${sow.name}, day ${sowDay}, with ${growth} days: ${verb} in ${harvest.name}, day ${harvestDay}${years > 0 ? ', in the following year' : ''}.`,
+      `Planting in ${sow.name}, day ${sowDay}, with ${countEn(growth)}: ${verb} in ${harvest.name}, day ${harvestDay}${years > 0 ? ', in the following year' : ''}.`,
     dieBeforeHarvest: 'The plant dies before harvest.',
     wrongSeason: (seasons: SeasonRef[]) => `This crop only grows in ${joinList(seasons.map((ref) => ref.name), 'and')}.`,
     greenhouse: 'With the greenhouse unlocked, a land crop is not treated as dead at the season turn.',
     twoSeason: 'Two-season crop: the harvest fits within both seasons.',
     fruitPlantWindow: 'A fruit plant dies when its two-season window ends, except in the greenhouse.',
     fruitTree: (growth: number) =>
-      `A fruit tree takes ${growth} days to mature, does not die off-season and only fruits in its season.`,
+      `A fruit tree takes ${countEn(growth)} to mature, does not die off-season and only fruits in its season.`,
     fruitTreeOffSeason: 'Outside its season, the tree does not fruit.',
     ocean: 'An ocean crop does not depend on the season and can only be planted on the ocean farm.',
     noRegrow: 'Does not regrow.',
-    regrow: (interval: number | null) => (interval == null ? 'Regrows.' : `Regrows every ${interval} days.`),
-    growth: (days: number) => `${days} days until first harvest.`,
+    regrow: (interval: number | null) =>
+      interval == null ? 'Regrows.' : interval === 1 ? 'Regrows every day.' : `Regrows every ${interval} days.`,
+    growth: (days: number) => `${countEn(days)} until first harvest.`,
     seasons: (labels: string) => `Seasons: ${labels}.`,
     price: (quality: string, amount: number | null) =>
       amount == null ? `${quality}: not informed in the source.` : `${quality}: ${amount}.`,
@@ -166,9 +174,18 @@ function harvestOf(season: CalendarSeasonId, day: number, growthDays: number): P
   }
 }
 
-function plantingHarvest(state: PlayerState, growthDays: number | null): PlantingHarvest | null {
+function plantingHarvest(
+  state: PlayerState,
+  cropKind: string,
+  seasons: CalendarSeasonId[],
+  growthDays: number | null,
+): PlantingHarvest | null {
   const season = normalizeSeason(state.season)
   if (season == null || state.day == null || growthDays == null) {
+    return null
+  }
+  const landOrPlant = cropKind === 'land' || cropKind === 'fruit-plant'
+  if (landOrPlant && !state.greenhouseUnlocked && !seasons.includes(season)) {
     return null
   }
   return harvestOf(season, state.day, growthDays)
@@ -244,12 +261,11 @@ function evaluatePlanting(
   const day = state.day ?? 0
   const cropKind = String(fact.cropKind)
 
-  if (cropKind === 'ocean') {
-    return { viable: true, reason: text.ocean }
-  }
-
   const growth = fact.growthDays
   if (growth == null) {
+    if (cropKind === 'ocean') {
+      return { viable: true, reason: `${text.ocean} ${text.missingGrowth}` }
+    }
     return { viable: false, reason: text.missingGrowth }
   }
 
@@ -272,6 +288,10 @@ function evaluatePlanting(
     years: harvest.years,
   })
   const inSeason = seasons.includes(current)
+
+  if (cropKind === 'ocean') {
+    return { viable: true, reason: `${text.ocean} ${harvestLine}` }
+  }
 
   if (cropKind === 'fruit-tree') {
     const extra = seasons.includes(harvest.season) ? '' : ` ${text.fruitTreeOffSeason}`
@@ -338,7 +358,7 @@ function toRow(
     cropKind,
     cropKindLabel,
     growthDays: fact.growthDays,
-    harvest: plantingHarvest(state, fact.growthDays),
+    harvest: plantingHarvest(state, cropKind, seasons, fact.growthDays),
     regrows: fact.regrows,
     regrowIntervalDays: fact.regrowIntervalDays,
     seasons,

@@ -435,7 +435,6 @@ test('duas estações erradas listam as estações do catálogo em ordem do ano'
   expect(en.row?.reason).toBe('This crop only grows in Spring and Winter.')
 })
 
-
 test('rebrota nula mostra não informado na fonte e nunca não rebrota', () => {
   const listed = listFact(plantingFact({ itemId: 'sem-dado', regrows: null }))
 
@@ -499,5 +498,124 @@ test('a regra nova muda o veredito de 84 das 8.288 combinações do catálogo pu
   expect(combinacoes).toBe(8288)
   expect(mudancas).toHaveLength(84)
   expect([...new Set(mudancas)].sort()).toEqual(['avocado', 'lychee', 'snake-fruit', 'snowdrop'])
+})
+
+test('estufa fora da estação segue viável e mostra a data de colheita', () => {
+  const cauliflower = listFact(plantingFact({ itemId: 'cauliflower', growthDays: 10 }), {
+    season: 'winter',
+    day: 3,
+    greenhouseUnlocked: true,
+  })
+
+  expect(cauliflower.viable).toBe(true)
+  expect(cauliflower.row?.harvest).toEqual({ season: 'winter', day: 13, years: 0 })
+  expect(cauliflower.row?.reason).toContain('Plantio no Inverno, dia 3, com 10 dias: colhe no Inverno, dia 13.')
+})
+
+test('cultura oceânica some enquanto a fazenda submarina estiver desligada', () => {
+  const listed = listPlantings(
+    { ...catalog, plantingFacts: [plantingFact({ itemId: 'alga', cropKind: 'ocean' })] },
+    state({ season: 'winter', day: 3 }),
+    'pt-BR',
+  )
+
+  expect(listed.viable).toEqual([])
+  expect(listed.unviable).toEqual([])
+})
+
+test('cultura oceânica com a fazenda liberada é viável em qualquer estação, com a data', () => {
+  const seasons: CalendarSeasonId[] = ['spring', 'summer', 'fall', 'winter']
+
+  for (const season of seasons) {
+    const alga = listFact(
+      plantingFact({ itemId: 'alga', cropKind: 'ocean', growthDays: 10, seasons: 'spring' }),
+      { season, day: 3, oceanFarmUnlocked: true },
+    )
+
+    expect(alga.viable).toBe(true)
+    expect(alga.row?.harvest).toEqual({ season, day: 13, years: 0 })
+  }
+})
+
+test('cultura oceânica mostra o motivo com a data de colheita, em pt-BR e en', () => {
+  const alga = plantingFact({ itemId: 'alga', cropKind: 'ocean', growthDays: 10, seasons: 'spring' })
+
+  expect(listFact(alga, { season: 'winter', day: 3, oceanFarmUnlocked: true }).row?.reason).toBe(
+    'Cultura oceânica não depende da estação e só pode ser plantada na fazenda submarina. Plantio no Inverno, dia 3, com 10 dias: colhe no Inverno, dia 13.',
+  )
+  expect(listFact(alga, { season: 'winter', day: 3, oceanFarmUnlocked: true }, 'en').row?.reason).toBe(
+    'An ocean crop does not depend on the season and can only be planted on the ocean farm. Planting in Winter, day 3, with 10 days: harvests in Winter, day 13.',
+  )
+})
+
+test('cultura oceânica sem dias de crescimento segue viável e avisa a falta', () => {
+  const alga = listFact(plantingFact({ itemId: 'alga', cropKind: 'ocean', growthDays: null }), {
+    oceanFarmUnlocked: true,
+  })
+
+  expect(alga.viable).toBe(true)
+  expect(alga.row?.harvest).toBeNull()
+  expect(alga.row?.reason).toBe(
+    'Cultura oceânica não depende da estação e só pode ser plantada na fazenda submarina. Dias até a primeira colheita: não informado na fonte.',
+  )
+})
+
+test('duas estações: offset mais crescimento igual a 56 é viável e 57 não', () => {
+  const fato = plantingFact({ itemId: 'duas-estacoes', growthDays: 8, seasons: 'winter,spring' })
+  const no56 = listFact(fato, { season: 'spring', day: 20 })
+  const no57 = listFact(fato, { season: 'spring', day: 21 })
+
+  expect(no56.viable).toBe(true)
+  expect(no56.row?.harvest).toEqual({ season: 'spring', day: 28, years: 0 })
+  expect(no57.viable).toBe(false)
+  expect(no57.row?.harvest).toEqual({ season: 'summer', day: 1, years: 0 })
+  expect(no57.row?.reason).toContain('A planta morre antes da colheita.')
+})
+
+test('inverno dia 28 com 4 dias, em winter,spring, colhe na primavera do ano seguinte', () => {
+  const listed = listFact(plantingFact({ itemId: 'cruza-ano', growthDays: 4, seasons: 'winter,spring' }), {
+    season: 'winter',
+    day: 28,
+  })
+
+  expect(listed.viable).toBe(true)
+  expect(listed.row?.harvest).toEqual({ season: 'spring', day: 4, years: 1 })
+  expect(listed.row?.reason).toContain('colhe na Primavera, dia 4, no ano seguinte.')
+})
+
+test('cultura fora da estação não tem dia de colheita, mas a árvore mantém o seu', () => {
+  const cauliflower = listFact(plantingFact({ itemId: 'cauliflower', growthDays: 10 }), {
+    season: 'winter',
+    day: 3,
+  })
+  const durian = listFact(
+    plantingFact({ itemId: 'durian', cropKind: 'fruit-tree', growthDays: 28, seasons: 'spring' }),
+    { season: 'winter', day: 10 },
+  )
+
+  expect(cauliflower.viable).toBe(false)
+  expect(cauliflower.row?.harvest).toBeNull()
+  expect(cauliflower.row?.reason).toBe('Esta cultura só cresce na Primavera.')
+  expect(durian.row?.harvest).toEqual({ season: 'spring', day: 10, years: 1 })
+})
+
+test('rebrota nula em inglês mostra not informed e nunca does not regrow', () => {
+  const listed = listFact(plantingFact({ itemId: 'sem-dado', regrows: null }), {}, 'en')
+
+  expect(listed.row?.facts).toContain('Regrowth: not informed in the source.')
+  expect(listed.row?.facts).not.toContain('Does not regrow.')
+})
+
+test('um dia de crescimento e uma rebrota de um dia usam o singular', () => {
+  const fato = plantingFact({ itemId: 'um-dia', growthDays: 1, regrows: true, regrowIntervalDays: 1 })
+  const pt = listFact(fato, { day: 3 })
+  const en = listFact(fato, { day: 3 }, 'en')
+
+  expect(pt.row?.reason).toBe('Plantio na Primavera, dia 3, com 1 dia: colhe na Primavera, dia 4.')
+  expect(pt.row?.facts).toContain('1 dia até a primeira colheita.')
+  expect(pt.row?.facts).toContain('Rebrota a cada dia.')
+  expect(en.row?.reason).toBe('Planting in Spring, day 3, with 1 day: harvests in Spring, day 4.')
+  expect(en.row?.facts).toContain('1 day until first harvest.')
+  expect(en.row?.facts).toContain('Regrows every day.')
 })
 

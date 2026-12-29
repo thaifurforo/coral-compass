@@ -14,6 +14,8 @@ export const CALENDAR_SEASONS: CalendarSeasonId[] = ['spring', 'summer', 'fall',
 
 export const DAYS_PER_SEASON = 28
 
+export const DAYS_PER_YEAR = DAYS_PER_SEASON * CALENDAR_SEASONS.length
+
 export const TOWN_RANK_ORDER = ['F', 'E', 'D', 'C', 'B', 'A', 'S'] as const
 
 const SEASON_FALLBACK: Record<CalendarSeasonId, string> = {
