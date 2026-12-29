@@ -7,6 +7,40 @@ import { catalogRootFromFile, loadCatalog, ptBrIssue } from './validate-seed.mjs
 const PNG_SIGNATURE = Buffer.from('89504e470d0a1a0a', 'hex')
 const PNG_END = Buffer.from('0000000049454e44ae426082', 'hex')
 const REPORT_PATH = '.ingest/audit-catalog.json'
+const BATCH_PATH = '.ingest/review-batch.md'
+const NPC_MERGE_ISSUE = 'https://github.com/thaifurforo/coral-compass/issues/144'
+const DUPLICATE_NPCS = new Map([
+  ['krakatoa', 'king-krakatoa'],
+  ['miranjani', 'princess-miranjani'],
+])
+const CONTEXT = {
+  item: 'Busca, ficha do item e Inventário',
+  recipe: 'Receitas: lista e ficha',
+  'ingredient-group': 'Ingredientes e produtos na ficha de receita; filtro por grupo na Busca e no Inventário',
+  npc: 'Presentes: seleção de personagem e ficha de preferências',
+  unlock: 'Receitas: condição de desbloqueio na lista e na ficha',
+  utensil: 'Receitas de cozinha e utensílios no Inventário',
+  altar: 'Templo: altar na ficha do item',
+  offering: 'Templo: oferta na ficha do item',
+  'item-type': 'Ficha do item e filtro por tipo na Busca e no Inventário',
+  quality: 'Qualidade e preço na ficha do item',
+  season: 'Calendário e ficha da cultura',
+  'town-rank': 'Calendário e requisitos de plantio',
+  machine: 'Receitas de processamento e máquinas no Inventário',
+  mastery: 'Desbloqueio de receitas e níveis de Domínio no Inventário',
+  place: 'Local informado na ficha do item',
+  'gift-grade': 'Presentes: grau de preferência na ficha do item e na consulta',
+  icon: 'Ícone associado ao termo no catálogo',
+}
+const REVIEW_REASON = {
+  'traducao-nao-confirmada': 'O catálogo não tem texto em pt-BR confirmado ou aprovado para este termo.',
+  'evidencia-insuficiente': 'A evidência registrada não confirma o texto no contexto indicado.',
+  'texto-a-localizar': 'A condição de desbloqueio ainda aparece com o texto original da fonte.',
+  'icone-ausente': 'O catálogo não tem um ícone próprio verificável para este alvo.',
+  'arquivo-ausente': 'O arquivo PNG registrado não foi encontrado.',
+  'arquivo-invalido': 'O arquivo registrado não é um PNG válido no catálogo.',
+  'fonte-ausente': 'A origem do ícone não está registrada corretamente.',
+}
 
 function hasText(value) {
   return typeof value === 'string' && value.trim() !== ''
@@ -93,6 +127,14 @@ function orderedValues(records) {
   return [...records.keys()].sort().map((key) => records.get(key))
 }
 
+function uniqueSorted(values) {
+  return [...new Set(values)].sort()
+}
+
+function reviewLinks(links) {
+  return orderedValues(new Map(links.map((link) => [JSON.stringify(link), link])))
+}
+
 export function auditCatalog(catalog, catalogRoot) {
   const sources = new Map((catalog.sources ?? []).map((source) => [source.id, source]))
   const terms = new Map((catalog.terms ?? []).map((term) => [term.id, term]))
@@ -105,6 +147,7 @@ export function auditCatalog(catalog, catalogRoot) {
   const unlocks = new Map()
   const checkedFiles = new Map()
   const auditedIconTerms = new Set()
+  const iconReviewTargets = new Set()
 
   function addGap(kind, id, field, reason, context) {
     gaps.set(JSON.stringify([kind, id, field]), { kind, id, field, reason, ...context })
@@ -119,7 +162,7 @@ export function auditCatalog(catalog, catalogRoot) {
     }
 
     if (ptBrStatus === 'game-shows-english') {
-      const reason = ptBrIssue(term, sources) ? 'evidencia-insuficiente' : 'ingles-a-revalidar'
+      const reason = ptBrIssue(term, sources) ? 'evidencia-insuficiente' : 'ingles-comprovado'
       addGap('term', id, 'ptBrStatus', reason, { ...context, namePtBr })
     } else if (ptBrStatus === 'unconfirmed' || !hasText(namePtBr)) {
       addGap('term', id, 'namePtBr', 'traducao-nao-confirmada', context)
@@ -139,8 +182,9 @@ export function auditCatalog(catalog, catalogRoot) {
     return checkedFiles.get(assetPath)
   }
 
-  function auditIcon(kind, { id, termId }, issue) {
+  function auditIcon(kind, { id, termId }, issue, product) {
     auditedIconTerms.add(termId)
+    iconReviewTargets.add(product?.termId ?? termId)
     const icon = icons.get(termId)
     const sourceId = icon?.sourceId
     const context = {
@@ -166,12 +210,13 @@ export function auditCatalog(catalog, catalogRoot) {
 
   for (const recipe of recipes.values()) {
     const issue = iconIssue(recipe.termId)
-    const linksToItem = issue && items.has(recipe.outputItemId)
-    if (linksToItem) {
+    const product = issue && !recipe.outputGroupId && items.get(recipe.outputItemId)
+    if (product) {
       links.set(recipe.id, { recipeId: recipe.id, itemId: recipe.outputItemId })
     }
-    if (!linksToItem || icons.get(recipe.termId)?.iconStatus === 'informed') {
-      auditIcon('recipe', recipe, issue)
+    // O pedido de imagem da receita vinculada é avaliado junto do produto.
+    if (!product || icons.get(recipe.termId)?.iconStatus === 'informed') {
+      auditIcon('recipe', recipe, issue, product)
     }
 
     if (recipe.unlockKind !== 'mastery' && hasText(recipe.unlockText)) {
@@ -199,6 +244,108 @@ export function auditCatalog(catalog, catalogRoot) {
   }
 
   const entries = orderedValues(gaps)
+  function sourceLabel(id) {
+    const source = sources.get(id)
+    if (!source) return `Fonte sem registro: ${id}`
+    const name = source.name ?? source.id
+    if (source.id.startsWith('fandom-') || source.url?.includes('.fandom.com/')) return `Fandom, só para conferência: ${name}`
+    return source.kind === 'wiki' ? `Wiki oficial: ${name}` : name
+  }
+
+  function recipeLink(id) {
+    const recipe = recipes.get(id)
+    return { kind: 'recipe', id, name: terms.get(recipe?.termId)?.nameEn ?? id }
+  }
+
+  function describeTarget(kind, id, termId, recipeIds) {
+    const associatedRecipes = [...recipeIds]
+    for (const recipe of recipes.values()) {
+      if (termId != null && (recipe.termId === termId || recipe.unlockTermId === termId)
+        || kind === 'item' && recipe.outputItemId === id && !recipe.outputGroupId
+        || kind === 'ingredient-group' && recipe.outputGroupId === id
+        || kind === 'utensil' && recipe.utensilId === id || kind === 'machine' && recipe.machineId === id
+        || kind === 'mastery' && recipe.unlockMasteryId === id) associatedRecipes.push(recipe.id)
+    }
+    for (const ingredient of catalog.recipeIngredients ?? []) {
+      if (kind === 'item' && ingredient.itemId === id || kind === 'ingredient-group' && ingredient.groupId === id) {
+        associatedRecipes.push(ingredient.recipeId)
+      }
+    }
+    const context = [CONTEXT[kind] ?? 'Termo no catálogo']
+    if (kind === 'npc') {
+      const count = (catalog.giftPreferences ?? []).filter((preference) => preference.npcId === id).length
+      context.push(`Preferências de presente neste cadastro: ${count}.`)
+    }
+    return { context, links: uniqueSorted(associatedRecipes).map(recipeLink) }
+  }
+
+  const iconGaps = entries.filter((entry) => entry.field === 'assetPath'
+    || entry.kind !== 'term' && entry.field === 'sourceId')
+  const iconReview = iconGaps.map((gap) => {
+    const linkedItem = gap.kind === 'recipe' ? items.get(links.get(gap.id)?.itemId) : undefined
+    const kind = linkedItem ? 'item' : gap.kind
+    const id = linkedItem?.id ?? gap.id
+    const termId = linkedItem?.termId ?? gap.termId
+    const term = terms.get(termId)
+    const target = describeTarget(kind, id, termId, gap.kind === 'recipe' ? [gap.id] : [])
+    const sourceId = gap.sourceId ?? icons.get(termId)?.sourceId
+    if (kind === 'ingredient-group') target.context = ['Ficha de receita, nos vínculos do grupo']
+    return {
+      key: `icon:${termId}`,
+      id,
+      kind,
+      original: term?.nameEn ?? gap.nameEn ?? id,
+      localized: term && !ptBrIssue(term, sources) ? term.namePtBr : undefined,
+      ...target,
+      attemptedSources: ['Arquivos locais do catálogo', ...[sourceId].filter(hasText).map(sourceLabel)],
+      reason: REVIEW_REASON[gap.reason],
+    }
+  })
+
+  const translationGaps = entries.filter((entry) => entry.field === 'namePtBr'
+    || entry.reason === 'evidencia-insuficiente' && entry.field === 'ptBrStatus')
+  const translationReview = translationGaps.map((gap) => {
+    const kind = gap.termKind
+    const counterpart = kind === 'npc' && terms.get(DUPLICATE_NPCS.get(gap.id))
+    const duplicate = gap.ptBrStatus === 'unconfirmed' && counterpart?.kind === 'npc'
+      && counterpart.ptBrStatus === 'confirmed' && !ptBrIssue(counterpart, sources)
+    const sourceIds = [gap.sourceId, gap.ptBrSourceId]
+    const target = describeTarget(kind, gap.id, gap.id, [])
+    let reason = REVIEW_REASON[gap.reason]
+    if (duplicate) {
+      sourceIds.push(counterpart.ptBrSourceId ?? counterpart.sourceId)
+      reason = `Cadastro duplicado. A conferência na tela registrou “${counterpart.namePtBr}” para “${counterpart.nameEn}”. A unificação está na issue #144.`
+      target.links.push({ kind: 'npc', id: counterpart.id, name: counterpart.nameEn })
+    }
+    return {
+      key: `term:${gap.id}`,
+      id: gap.id,
+      kind,
+      original: gap.nameEn ?? gap.id,
+      candidate: gap.namePtBr,
+      ...target,
+      attemptedSources: ['Registros de idioma do catálogo', ...sourceIds.filter(hasText).map(sourceLabel)],
+      reason,
+      ...(duplicate && { issue: NPC_MERGE_ISSUE }),
+    }
+  })
+  let standaloneUnlocks = 0
+  for (const [original, recipeIds] of unlocks) {
+    const boundIds = new Set(recipeIds.map((id) => recipes.get(id).unlockTermId))
+    const matching = translationReview.filter((target) =>
+      target.kind === 'unlock' && target.original === original && boundIds.has(target.id))
+    if (matching.length === 1) {
+      matching[0].links.push(...recipeIds.map(recipeLink))
+    } else {
+      standaloneUnlocks += 1
+      translationReview.push({
+        key: `unlock:${original}`, id: original, kind: 'unlock', original, context: [CONTEXT.unlock],
+        links: recipeIds.map(recipeLink), attemptedSources: ['Texto original de desbloqueio nas receitas do catálogo'],
+        reason: REVIEW_REASON['texto-a-localizar'],
+      })
+    }
+  }
+
   const countIconFiles = (kind) => entries.filter((entry) =>
     entry.kind === kind && entry.field === 'assetPath').length
   const itemIcons = countIconFiles('item')
@@ -206,6 +353,10 @@ export function auditCatalog(catalog, catalogRoot) {
   return {
     gaps: entries,
     links: orderedValues(links),
+    review: {
+      translations: { assessed: terms.size + standaloneUnlocks, targets: translationReview },
+      icons: { assessed: iconReviewTargets.size, targets: iconReview },
+    },
     totals: {
       unconfirmed: entries.filter((entry) => entry.reason === 'traducao-nao-confirmada').length,
       englishReview: entries.filter((entry) => entry.field === 'ptBrStatus').length,
@@ -224,12 +375,105 @@ export function auditCatalog(catalog, catalogRoot) {
   }
 }
 
+export function buildReviewBatch(audit, revision) {
+  const entries = []
+  const totals = {}
+  for (const [category, { assessed, targets }] of Object.entries(audit.review)) {
+    const requests = new Map()
+    for (const target of targets) {
+      const sameRequest = requests.get(target.key) ?? []
+      sameRequest.push(target)
+      requests.set(target.key, sameRequest)
+    }
+    const pending = orderedValues(requests).map((matches) => {
+      const { key, kind, id, original, localized, candidate, issue } = matches[0]
+      const entry = {
+        key, category, kind, id, original,
+        ...(hasText(localized) && localized !== original && { localized }),
+        context: uniqueSorted(matches.flatMap((match) => match.context)),
+        attemptedSources: uniqueSorted(matches.flatMap((match) => match.attemptedSources)),
+        reason: uniqueSorted(matches.map((match) => match.reason)).join(' '),
+        links: reviewLinks(matches.flatMap((match) => match.links)),
+      }
+      if (category === 'icons') {
+        const file = `${kind}-${encodeURIComponent(id)}.png`
+        entry.attachment = `Salve em .ingest/review-attachments/${file} e informe abaixo a tela do jogo ou a página do arquivo na wiki oficial.`
+      } else if (issue) {
+        entry.issue = issue
+      } else {
+        entry.suggestions = [
+          `Manter “${original}” provisoriamente enquanto o texto em pt-BR não for demonstrado.`,
+          ...(hasText(candidate) && candidate !== original
+            ? [`Revisar “${candidate}”, texto registrado ainda não confirmado para este contexto.`] : []),
+          `Usar o texto que o jogo em pt-BR mostrar em “${entry.context[0]}”, com uma captura da tela.`,
+          'Se o jogo não trouxer um texto para esse contexto, propor uma versão editorial para aprovação no campo livre.',
+        ]
+      }
+      return entry
+    })
+    entries.push(...pending)
+    totals[category] = {
+      assessed,
+      resolved: assessed - pending.length,
+      pending: pending.length,
+      duplicateRequests: pending.length - new Set(pending.map(({ key }) => key)).size,
+    }
+  }
+  return { revision, entries, totals }
+}
+
+export function renderReviewBatch(batch) {
+  const lines = [
+    '# Revisão do catálogo: traduções e ícones', '', `Revisão: ${batch.revision}`, '',
+    'Responda em uma cópia local deste arquivo. Uma nova auditoria regrava este modelo.', '',
+    'Opções de tradução são sugestões. Só uma demonstração do jogo comprova o texto oficial.',
+    'Para ícones, envie a imagem do próprio jogo ou da wiki oficial. Não envie ilustração parecida nem use um item como ícone do grupo.', '',
+    '## Balanço', '',
+  ]
+  for (const [category, title] of [['translations', 'Traduções'], ['icons', 'Ícones']]) {
+    const { assessed, resolved, pending, duplicateRequests } = batch.totals[category]
+    lines.push(`- ${title}: ${assessed} no total, ${resolved} com resolução, ${pending} pendentes, ${duplicateRequests} pedidos repetidos.`)
+  }
+  if (batch.entries.length === 0) lines.push('', 'Nenhuma pendência.')
+  const sections = [
+    ['Traduções para responder', batch.entries.filter((entry) => entry.suggestions)],
+    ['Traduções encaminhadas para unificação', batch.entries.filter((entry) => entry.issue)],
+    ['Ícones para anexar', batch.entries.filter((entry) => entry.attachment)],
+  ]
+  for (const [title, entries] of sections) {
+    if (entries.length === 0) continue
+    lines.push('', `## ${title}`)
+    for (const entry of entries) {
+      lines.push('', `### ${entry.original}`, '',
+        `- ID: \`${entry.id}\` · Chave: \`${entry.key}\``,
+        `- Onde aparece no guia: ${entry.context.join(' / ')}`,
+        `- Fontes verificadas ou registradas: ${entry.attemptedSources.join('; ')}`,
+        `- Motivo: ${entry.reason}`)
+      if (entry.localized) lines.push(`- Nome em pt-BR no guia: ${entry.localized}`)
+      if (entry.links.length > 0) lines.push(`- Vínculos: ${entry.links.map(({ name, id }) => `${name} (${id})`).join('; ')}`)
+      if (entry.attachment) lines.push(`- Anexo: ${entry.attachment}`, '- Origem da imagem: _____')
+      if (entry.issue) lines.push(`- Acompanhe na [issue #144](${entry.issue}). Não é preciso responder aqui.`)
+      if (entry.suggestions) {
+        lines.push('', ...entry.suggestions.map((suggestion) => `- [ ] ${suggestion}`),
+          '- Outro texto ou observação: _____', '- Evidência (tela do jogo ou referência da decisão editorial): _____')
+      }
+    }
+  }
+  return `${lines.join('\n')}\n`
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const catalogPath = fileURLToPath(new URL('../catalog/catalog.json', import.meta.url))
   const reportPath = fileURLToPath(new URL(`../${REPORT_PATH}`, import.meta.url))
-  const report = auditCatalog(loadCatalog(catalogPath), catalogRootFromFile(catalogPath))
+  const batchPath = fileURLToPath(new URL(`../${BATCH_PATH}`, import.meta.url))
+  const catalog = loadCatalog(catalogPath)
+  const report = auditCatalog(catalog, catalogRootFromFile(catalogPath))
+  const batch = buildReviewBatch(report, catalog.manifest.catalogVersion)
   mkdirSync(dirname(reportPath), { recursive: true })
+  mkdirSync(join(dirname(batchPath), 'review-attachments'), { recursive: true })
   writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`)
+  writeFileSync(batchPath, renderReviewBatch(batch))
   console.log(`Relatório local em ${REPORT_PATH}`)
+  console.log(`Lote de revisão em ${BATCH_PATH}`)
   console.log(JSON.stringify(report.totals, null, 2))
 }
