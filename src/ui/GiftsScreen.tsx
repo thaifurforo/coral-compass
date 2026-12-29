@@ -4,7 +4,8 @@ import type { StartedApp } from '../runtime/start-app.ts'
 import type { NpcGiftListItem } from '../types/catalog.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
-import { useSheetStack } from './sheet-stack.ts'
+import { sheetControlKey } from './sheet-stack.ts'
+import { useSheetStack } from './use-sheet-stack.ts'
 import { SheetStackView } from './sheet-stack-view.tsx'
 
 type GiftsScreenProps = {
@@ -37,10 +38,12 @@ function GiftItemButton({
   item,
   language,
   onOpen,
+  controlKey,
 }: {
   item: NpcGiftListItem
   language: UiLanguage
-  onOpen: (itemId: string) => void
+  onOpen: (itemId: string, controlKey: string) => void
+  controlKey: string
 }) {
   const text = copy[language]
   const stockClass =
@@ -51,7 +54,8 @@ function GiftItemButton({
       <button
         className={`gift-item-button search-result ${stockClass}`}
         type="button"
-        onClick={() => onOpen(item.itemId)}
+        data-sheet-control={controlKey}
+        onClick={() => onOpen(item.itemId, controlKey)}
       >
         <GiftItemIcon item={item} language={language} />
         <span className="search-result-body">
@@ -159,6 +163,7 @@ export function GiftsScreen({ language, started, onStartedChange }: GiftsScreenP
                     item={item}
                     language={language}
                     onOpen={sheets.openItem}
+                    controlKey={sheetControlKey('gift', group.grade, item.itemId)}
                   />
                 ))}
               </ul>

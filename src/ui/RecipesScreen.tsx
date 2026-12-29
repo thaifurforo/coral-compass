@@ -8,7 +8,8 @@ import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { GameName } from './GameName.tsx'
-import { useSheetStack } from './sheet-stack.ts'
+import { sheetControlKey } from './sheet-stack.ts'
+import { useSheetStack } from './use-sheet-stack.ts'
 import { SheetStackView } from './sheet-stack-view.tsx'
 
 type RecipesScreenProps = {
@@ -77,14 +78,20 @@ function RecipeRow({
   entry: RecipeReadinessEntry
   language: UiLanguage
   showMissing: boolean
-  onOpen: (recipeId: string) => void
+  onOpen: (recipeId: string, controlKey: string) => void
 }) {
   const text = copy[language]
   const missing = showMissing ? missingLabel(entry, language) : null
+  const controlKey = sheetControlKey('recipe', entry.id)
 
   return (
     <li>
-      <button className="recipe-row" type="button" onClick={() => onOpen(entry.id)}>
+      <button
+        className="recipe-row"
+        type="button"
+        data-sheet-control={controlKey}
+        onClick={() => onOpen(entry.id, controlKey)}
+      >
         <RecipeIcon
           path={entry.icon.status === 'informed' ? entry.icon.path : null}
           name={entry.displayName.text}
@@ -119,7 +126,7 @@ function RecipeBlock({
   language: UiLanguage
   emptyText?: string
   showMissing: boolean
-  onOpen: (recipeId: string) => void
+  onOpen: (recipeId: string, controlKey: string) => void
 }) {
   return (
     <section className={`recipe-block recipe-block-${tone}`}>

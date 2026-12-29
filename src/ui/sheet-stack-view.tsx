@@ -11,8 +11,8 @@ type SheetStackViewProps = {
   started: StartedApp
   onStartedChange: (started: StartedApp) => void
   rootLabel: string
-  onOpenItem: (itemId: string) => void
-  onOpenRecipe: (recipeId: string) => void
+  onOpenItem: (itemId: string, controlKey: string) => void
+  onOpenRecipe: (recipeId: string, controlKey: string) => void
   onBack: () => void
   onToggleGroupRow: (row: number) => void
 }

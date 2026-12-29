@@ -15,7 +15,8 @@ import { ItemListControlsPanel } from './ItemListControlsPanel.tsx'
 import type { UiLanguage } from './date-summary.ts'
 import { listFiltersActive, searchEmptyListMessage } from './item-list-ui.ts'
 import { QuantityField } from './QuantityField.tsx'
-import { useSheetStack } from './sheet-stack.ts'
+import { sheetControlKey } from './sheet-stack.ts'
+import { useSheetStack } from './use-sheet-stack.ts'
 import { SheetStackView } from './sheet-stack-view.tsx'
 
 function EmptyIllustration() {
@@ -64,13 +65,14 @@ function SearchHitRow({
   hit: ItemSearchHit
   language: UiLanguage
   selected: boolean
-  onSelect: (itemId: string) => void
+  onSelect: (itemId: string, controlKey: string) => void
   started: StartedApp
   onStartedChange: (started: StartedApp) => void
 }) {
   const text = copy[language]
   const preference = preferenceLabel(hit.preference, language)
   const inputId = `search-quantity-${hit.id}`
+  const controlKey = sheetControlKey('search', hit.id)
 
   return (
     <li className="search-hit-row">
@@ -78,7 +80,8 @@ function SearchHitRow({
         className="search-result"
         type="button"
         aria-pressed={selected}
-        onClick={() => onSelect(hit.id)}
+        data-sheet-control={controlKey}
+        onClick={() => onSelect(hit.id, controlKey)}
       >
         {hit.icon.status === 'informed' ? (
           <img

@@ -99,3 +99,4 @@ PM-03, PM-06b, PM-08, PM-09 e PM-11, além de conta online e da migração do ar
 - Correção do dia de colheita acima de 28, com estação e ano seguinte (T-50, issue 147).
 - Busca sem acentuação (T-51): a busca de item, de estoque e de receita ignora acento, no nome em inglês e no pt-BR resolvido.
 - Lista dos itens de um grupo "Qualquer…" na ficha da receita (T-54, issue 156): clicar no grupo na receita abre os itens do grupo, com estoque e link para a ficha de cada item.
+- Voltar de uma ficha ao mesmo ponto da tela (T-58, issue 164): a rolagem e o foco voltam ao controle que abriu a ficha, em Busca, Receitas, Inventário e Presentes, em desktop e em 360 px.

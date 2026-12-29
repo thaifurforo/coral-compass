@@ -3,6 +3,7 @@ import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { QuantityField } from './QuantityField.tsx'
+import { sheetControlKey } from './sheet-stack.ts'
 
 function CatalogIcon({
   icon,
@@ -27,11 +28,13 @@ function ItemNameLink({
   name,
   language,
   onOpenItem,
+  controlKey,
 }: {
   itemId: string | null
   name: string
   language: UiLanguage
-  onOpenItem?: (itemId: string) => void
+  onOpenItem?: (itemId: string, controlKey: string) => void
+  controlKey: string
 }) {
   const text = copy[language]
   if (!itemId || !onOpenItem) {
@@ -42,7 +45,8 @@ function ItemNameLink({
     <button
       className="sheet-link"
       type="button"
-      onClick={() => onOpenItem(itemId)}
+      data-sheet-control={controlKey}
+      onClick={() => onOpenItem(itemId, controlKey)}
       aria-label={`${name}. ${text.openItemSheet}`}
     >
       {name}
@@ -95,12 +99,14 @@ export function RecipeGroupItems({
   members,
   language,
   onOpenItem,
+  controlKeyPrefix,
 }: {
   id: string
   open: boolean
   members: RecipeGroupMemberView[]
   language: UiLanguage
-  onOpenItem?: (itemId: string) => void
+  onOpenItem?: (itemId: string, controlKey: string) => void
+  controlKeyPrefix: string
 }) {
   const text = copy[language]
 
@@ -122,6 +128,7 @@ export function RecipeGroupItems({
                       name={member.displayName.text}
                       language={language}
                       onOpenItem={onOpenItem}
+                      controlKey={sheetControlKey(controlKeyPrefix, member.itemId)}
                     />
                     <p className="body-text">
                       {text.groupItemStock}: {member.ownedQuantity}
@@ -159,7 +166,7 @@ export function RecipeSheetScreen({
   started: StartedApp
   onStartedChange: (started: StartedApp) => void
   onBack: () => void
-  onOpenItem?: (itemId: string) => void
+  onOpenItem?: (itemId: string, controlKey: string) => void
   openRow: number | null
   onToggleGroupRow: (row: number) => void
   backLabel?: string
@@ -173,7 +180,7 @@ export function RecipeSheetScreen({
         <button className="button" type="button" onClick={onBack}>
           {backLabel ?? text.backToItem}
         </button>
-        <p className="alert">{text.recipeMissing}</p>
+        <p className="alert" data-sheet-title>{text.recipeMissing}</p>
       </section>
     )
   }
@@ -194,12 +201,13 @@ export function RecipeSheetScreen({
       <div className="sheet-heading">
         <CatalogIcon icon={recipe.icon} name={recipe.displayName.text} language={language} />
         <div>
-          <h1>
+          <h1 data-sheet-title>
             <ItemNameLink
               itemId={recipe.outputItemId}
               name={recipe.displayName.text}
               language={language}
               onOpenItem={onOpenItem}
+              controlKey="output"
             />
           </h1>
           {language === 'pt-BR' && !recipe.displayName.ptBrResolved ? (
@@ -252,6 +260,7 @@ export function RecipeSheetScreen({
                       name={ingredient.displayName.text}
                       language={language}
                       onOpenItem={onOpenItem}
+                      controlKey={sheetControlKey('ingredient', index)}
                     />
                   )}
                   <span>· {ingredient.quantity}</span>
@@ -277,6 +286,7 @@ export function RecipeSheetScreen({
                             name={alternative.displayName.text}
                             language={language}
                             onOpenItem={onOpenItem}
+                      controlKey={sheetControlKey('alternative', index, alternative.id)}
                           />
                           {language === 'pt-BR' && !alternative.displayName.ptBrResolved ? (
                             <span className="alert">{text.ptBrUnconfirmed}</span>
@@ -312,6 +322,7 @@ export function RecipeSheetScreen({
                     members={ingredient.members ?? []}
                     language={language}
                     onOpenItem={onOpenItem}
+                    controlKeyPrefix={sheetControlKey('ingredient', index, 'member')}
                   />
                 ) : null}
               </div>
