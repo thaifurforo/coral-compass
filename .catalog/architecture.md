@@ -100,6 +100,8 @@ A referência do ícone aponta para o arquivo publicado com o catálogo. Quando 
 
 No GitHub Pages, o aplicativo, o catálogo e os ícones ficam sob `/coral-compass/`. `import.meta.env.BASE_URL` entra em Config. Repository e Service montam o caminho do catálogo a partir dessa base. A UI não concatena `/catalog` nem `/coral-compass/`.
 
+As operações de gravação aplicam cada alteração ao estado pessoal mais recente da sessão do Runtime, compartilhado pelo Calendário e pelas demais consultas. `started` é o retrato para renderização. Se a gravação falhar, data e idioma continuam visíveis, com aviso, e a próxima gravação aceita inclui essas alterações pendentes. Os demais controles mantêm o valor anterior se a gravação for recusada. Importar ou limpar substitui todo o estado da sessão quando a gravação é aceita.
+
 ### `startApp`
 Entrada: nenhuma.
 Saída: idioma, estado pessoal, versão do catálogo.
@@ -107,7 +109,7 @@ Erro: catálogo ausente, inválido ou de outra versão, com `code` `unreadable`,
 
 ### `setLanguage`
 Entrada: `{ language: "pt-BR" | "en" }`
-Saída: idioma gravado.
+Saída: idioma aplicado, com erro de persistência caso a gravação seja recusada.
 A troca não altera ids, marcações nem quantidades.
 
 ### `searchItems`
@@ -182,6 +184,7 @@ Marcar museu não conclui oferta. Concluir oferta não marca museu.
 ### `exportPlayerState`
 Saída: arquivo JSON com `schemaVersion` 2, idioma, data, desbloqueios, inventário, utensílios, máquinas, níveis de Domínio, museu, ofertas, preferências de vender ou manter, `giftScope` e `knownGiftFacts`.
 O catálogo e os arquivos de ícone não entram no arquivo.
+Enquanto houver alteração visível pendente de gravação, o arquivo usa o estado da sessão. A exportação continua devolvendo o erro de leitura quando o armazenamento estiver ilegível e nunca grava no armazenamento.
 
 ### `importPlayerState`
 Entrada: arquivo escolhido pela jogadora.

@@ -1,7 +1,8 @@
 import { resolveDisplayName } from '../service/display-name.ts'
 import type { AppLanguage, DisplayName, GameTerm } from '../types/catalog.ts'
 import type { PersonalStateError, PlayerState } from '../types/player-state.ts'
-import { persistPersonalState, type PersonalStateRuntimeOptions } from './personal-state.ts'
+import { personalStateSession } from './app-session.ts'
+import { writePersonalChange, type PersonalStateRuntimeOptions } from './personal-state.ts'
 
 export type { DisplayName }
 
@@ -20,10 +21,12 @@ export function isAppLanguage(value: string): value is AppLanguage {
 }
 
 export function setLanguage(
-  current: PlayerState,
+  fallback: PlayerState,
   input: SetLanguageInput,
   options: PersonalStateRuntimeOptions = {},
 ): SetLanguageResult {
+  const session = personalStateSession(options)
+  const current = session?.personalState ?? fallback
   const personalState: PlayerState = {
     ...current,
     language: input.language,
@@ -35,7 +38,7 @@ export function setLanguage(
     offeringMarks: { ...current.offeringMarks },
     preferences: { ...current.preferences },
   }
-  const written = persistPersonalState(personalState, options)
+  const written = writePersonalChange(personalState, options, { session, keepWhenRejected: true })
 
   return {
     language: input.language,
