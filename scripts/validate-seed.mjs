@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 const STARTING_UTENSILS = [
@@ -57,6 +57,14 @@ export function hasNpcTitle(name) {
   return /^(?:Chieftain|King|Queen|Princess)\b/i.test(name.trim())
 }
 
+function sameImage(catalogRoot, assetPath, otherPath) {
+  if (assetPath === otherPath) return true
+  const [file, other] = [assetPath, otherPath].map((path) => join(catalogRoot, path))
+  return existsSync(file) && existsSync(other)
+    && statSync(file).size === statSync(other).size
+    && readFileSync(file).equals(readFileSync(other))
+}
+
 export function validateSeed(catalog, catalogRoot) {
   const errors = []
   const version = catalog?.manifest?.catalogVersion
@@ -89,6 +97,29 @@ export function validateSeed(catalog, catalogRoot) {
     }
     if (!icon.assetPath || !existsSync(join(catalogRoot, icon.assetPath))) {
       errors.push(`Ícone informado de ${icon.termId} precisa de arquivo local.`)
+    }
+  }
+
+  const icons = new Map((catalog.icons ?? []).map((icon) => [icon.termId, icon]))
+  const itemTermIds = new Map((catalog.items ?? []).map((item) => [item.id, item.termId]))
+  const itemAssets = new Set([...itemTermIds.values()].map((termId) => icons.get(termId)?.assetPath).filter(Boolean))
+  for (const recipe of catalog.recipes ?? []) {
+    if (recipe.outputGroupId) continue
+    const productIcon = icons.get(itemTermIds.get(recipe.outputItemId))
+    const recipeIcon = icons.get(recipe.termId)
+    if (!productIcon) continue
+    const matches = productIcon.iconStatus === 'informed' && productIcon.assetPath
+      ? recipeIcon?.iconStatus === 'informed' && recipeIcon.assetPath
+        && sameImage(catalogRoot, recipeIcon.assetPath, productIcon.assetPath)
+      : recipeIcon
+    if (!matches) {
+      errors.push(`A receita ${recipe.id} precisa do mesmo ícone do item que produz.`)
+    }
+  }
+  for (const group of catalog.ingredientGroups ?? []) {
+    const groupAsset = icons.get(group.termId)?.assetPath
+    if (groupAsset && [...itemAssets].some((asset) => sameImage(catalogRoot, groupAsset, asset))) {
+      errors.push(`O grupo ${group.id} não pode usar o ícone de um item.`)
     }
   }
 
