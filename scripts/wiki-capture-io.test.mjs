@@ -49,6 +49,27 @@ test('erro da API é reportado sem retentativa', async () => {
   assert.equal(pagina.chamadas.length, 1)
 })
 
+test('HTTP 200 sem dados da consulta não vira sucesso', async () => {
+  for (const parametros of [
+    { list: 'allpages', apnamespace: 0 },
+    { prop: 'info|revisions|categories', titles: 'Alice' },
+    { prop: 'imageinfo', titles: 'File:Alice.png' },
+  ]) {
+    const pagina = paginaFalsa([{ status: 200, texto: '{}' }])
+    await assert.rejects(() => chamarApi(pagina, { action: 'query', ...parametros }, 0), /Resposta inválida da API da wiki/)
+  }
+})
+
+test('imageinfo distingue um arquivo ausente de metadados incompletos', async () => {
+  const parametros = { action: 'query', prop: 'imageinfo', titles: 'File:Alice.png' }
+  const incompleta = paginaFalsa([{ status: 200, texto: '{"query":{"pages":[{"title":"File:Alice.png"}]}}' }])
+  await assert.rejects(() => chamarApi(incompleta, parametros, 0), /Resposta inválida da API da wiki/)
+
+  const ausente = paginaFalsa([{ status: 200, texto: '{"query":{"pages":[{"title":"File:Alice.png","missing":true}]}}' }])
+  const dados = await chamarApi(ausente, parametros, 0)
+  assert.equal(dados.query.pages[0].missing, true)
+})
+
 test('imagem com 403 vira bloqueio com a URL e sem retentativa', async () => {
   const pagina = paginaFalsa([{ status: 403, tipo: 'text/html', base64: '' }])
   await assert.rejects(

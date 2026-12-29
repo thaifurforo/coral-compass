@@ -54,7 +54,7 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
-| Presentes que valem para todos os NPCs, hoje descartados na ingestão (T-52, issue 149) | fix | aprovado | issue 144 concluída; fato universal no catálogo | [npc-e-presentes.md](./features/npc-e-presentes.md) |
+| Preferências gerais de presentes, hoje descartadas na ingestão (T-52, issue 149) | fix | aprovado | merge da #144 em `main`; regra de fontes no PR #160; #135 já concluída | [npc-e-presentes.md](./features/npc-e-presentes.md) |
 | Demais presentes e itens que faltam no catálogo | data | proposta | ingestão da captura prévia | [npc-e-presentes.md](./features/npc-e-presentes.md) |
 | Lista, busca e filtro de NPC, ficha do NPC, ilustrações e aniversário | feature | proposta; P-PN1, P-PN4 e P-PN5 decididas | ingestão da captura prévia (ilustração e aniversário) | [npc-e-presentes.md](./features/npc-e-presentes.md) |
 
@@ -62,7 +62,7 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
-| Base incremental com Tailwind e shadcn/ui | chore | proposta | — | [tailwind-shadcn.md](./engineering/tailwind-shadcn.md) |
+| Base incremental com Tailwind e shadcn/ui | chore | proposta | ingestão da captura prévia e eventual refatoração do catálogo | [tailwind-shadcn.md](./engineering/tailwind-shadcn.md) |
 | Banner (altura e corte), barra superior, ícones, Museu/Templo e preferência | enhancement | proposta; P-UX1 decidida | base com Tailwind e shadcn/ui | [interface-visual.md](./features/interface-visual.md) |
 | Arte nova do banner, escolhida pela usuária entre opções | enhancement | proposta; P-UX2 decidida | escolha da usuária; pode sair separada da altura e do corte | [interface-visual.md](./features/interface-visual.md), seção 1 |
 
@@ -78,7 +78,7 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 É uma proposta. Itens da mesma linha podem andar em paralelo, respeitando os arquivos em comum.
 
-1. Presentes que valem para todos os NPCs; ingestão da captura prévia (com aniversário e membros dos grupos).
+1. Preferências gerais de presentes após a #144; ingestão da captura prévia (com aniversário e membros dos grupos).
 2. Correção dos grupos "Qualquer…" e da Gosma, coordenada com as issues 136–138 e 144 e antes de Receitas desbloqueadas; receita como forma de obter o item, de preferência antes da ficha única; receitas e ficha do item, com a lista do grupo; preferência e filtros de pendentes; refatoração do catálogo, só no recorte que a captura justificar.
 3. Demais presentes e itens que faltam; validação dos rendimentos com a usuária; base com Tailwind e shadcn/ui; arte do banner, quando a usuária escolher.
 4. Lista e ficha de NPC, seguidas dos aniversários do dia; página nova do calendário e dados de colheita; interface visual; alerta de pendência do estoque, depois dos filtros de pendentes.

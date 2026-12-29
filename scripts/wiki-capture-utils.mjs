@@ -125,8 +125,8 @@ export function mesclarPaginasApi(acumulado, paginas) {
       categories: [],
     }
     const revisao = pagina.revisions?.[0]
-    if (revisao) {
-      atual.wikitext = revisao.slots?.main?.content ?? ''
+    if (typeof revisao?.slots?.main?.content === 'string') {
+      atual.wikitext = revisao.slots.main.content
       atual.timestamp = revisao.timestamp
       atual.revid = revisao.revid
     }
@@ -288,10 +288,16 @@ export function caminhoAsset(nome) {
 
 export function indexarImageinfo(query, pedidos) {
   const aliases = new Map()
-  for (const entrada of [...(query?.normalized ?? []), ...(query?.redirects ?? [])]) {
-    aliases.set(chaveArquivo(entrada.from), chaveArquivo(entrada.to))
+  for (const campo of ['normalized', 'redirects']) {
+    const entradas = query[campo] ?? []
+    if (!Array.isArray(entradas) || entradas.some((entrada) => !entrada?.from || !entrada?.to)) {
+      throw new Error('Resposta inválida da API da wiki: aliases de imagem inválidos.')
+    }
+    for (const entrada of entradas) {
+      aliases.set(chaveArquivo(entrada.from), chaveArquivo(entrada.to))
+    }
   }
-  const paginas = new Map((query?.pages ?? []).map((pagina) => [chaveArquivo(pagina.title), pagina]))
+  const paginas = new Map(query.pages.map((pagina) => [chaveArquivo(pagina.title), pagina]))
 
   const resultado = new Map()
   for (const pedido of pedidos) {
@@ -301,7 +307,10 @@ export function indexarImageinfo(query, pedidos) {
       alvo = aliases.get(alvo)
     }
     const pagina = paginas.get(alvo)
-    const info = pagina && pagina.missing !== true ? pagina.imageinfo?.[0] : null
+    if (!pagina) {
+      throw new Error(`Resposta inválida da API da wiki: falta o resultado de imagem para "${pedido}".`)
+    }
+    const info = pagina.missing !== true ? pagina.imageinfo?.[0] : null
     resultado.set(chave, info ? { ...info, arquivoResolvido: alvo } : null)
   }
   return resultado

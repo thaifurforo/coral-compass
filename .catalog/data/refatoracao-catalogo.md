@@ -44,7 +44,7 @@ Conferido em `catalog/catalog.json` (`mvp-0.8.0`: 1.097 itens, 73 NPCs, 1.645 pr
   - 261 dos 381 universais de gosta citam algum NPC em outro grau ou como neutro (45 dos 58 de não gosta; 1 dos 4 de odeia);
   - 333 exceções neutras em itens com universal visível, hoje descartadas;
   - 1.155 pares nominais já publicados pertencem a esses 443 itens; nenhum repete o grau do universal;
-  - os 73 nomes do `Gifting` existem como termos de NPC.
+  - os 73 registros de NPC do catálogo têm termo associado.
 - `.catalog/domain.md` declara chave `(npc_id, item_id, grade)`; a aplicação exige `(npc_id, item_id)`. A aplicação é a regra que protege a tela; a divergência é de documentação.
 
 ### 5. Campos de NPC
@@ -119,21 +119,14 @@ Ficam: o loader manual, a versão exata, a unicidade explícita por par, o catá
 
 **Feature:** presentes nos quatro graus, lista de NPCs, ficha do NPC e bloco de presentes da ficha do item.
 
-**Ideia:** um fato universal por item e grau, sem gravar um par por NPC. As exceções explícitas, inclusive as neutras, são gravadas, porque sem elas a tela mostraria errado. O Service expande.
-
-**Precedência (confirmada em `Module:Gifted item` em 28/12/2026; a lista de personagens do universal precisa de decisão, ver Risco)**, para um NPC e um item:
-
-1. grau nomeado explícito do par → esse grau;
-2. neutro explícito do par → nada é exibido;
-3. universal do item → grau universal;
-4. senão → nada.
+**Ideia:** a ingestão aplica a [regra por par](../features/npc-e-presentes.md#decidido). Guarde fatos gerais com seu escopo e registre os pares que precisam de resultado próprio, fonte distinta ou exclusão. O Service expande sem gravar uma cópia do fato geral para cada personagem.
 
 **Tipos (`src/types/catalog.ts`):**
 
 ```ts
 export type GiftUniversalPreference = {
   itemId: string
-  grade: GiftPreferenceGrade
+  grade: GiftPreferenceGrade | 'neutral'
   sourceId: string
 }
 
@@ -141,6 +134,7 @@ export type GiftNeutralException = {
   npcId: string
   itemId: string
   sourceId: string
+  kind: 'own' | 'general'
 }
 
 // CatalogDocument
@@ -151,29 +145,27 @@ giftNeutralExceptions?: GiftNeutralException[]
 // ItemSheet: giftUniversal: { grade: GiftPreferenceGrade; gradeName: DisplayName } | null
 ```
 
-`giftPreferences` não muda (1.645 linhas). `GiftPreferenceGrade` continua com quatro graus.
+`GiftPreferenceGrade` continua com quatro graus visíveis. Os registros por par também guardam `sourceId` e `kind: 'own' | 'general'`. A representação do escopo e das exclusões deve preservar o resultado da regra por par.
 
 **Efeito na ingestão** (`wiki-npc-gift-utils.mjs` e `ingest-npc-gifts.mjs`):
 
-- Os cinco tokens de `SKIP_NPC_TOKENS` viram fato universal no grau nomeado. Universal neutro fica no bruto e no relatório, sem publicação.
-- Neutro nominal vira exceção só se o item tem universal visível. Os demais vão ao relatório.
-- Erro se um item tem universal em mais de um grau visível, ou se um par tem neutro e grau nomeado.
+- Os cinco tokens de `SKIP_NPC_TOKENS` identificam fatos gerais. Preserve todos os graus no bruto e aplique a [regra por par](../features/npc-e-presentes.md#decidido) antes de montar a saída.
+- O relatório registra divergências, pares excluídos e deltas em relação ao catálogo anterior.
 - `fieldTraces` de `giftPreference` por item continuam. A versão sobe.
 
-**Efeito na validação** (`validate-seed.mjs` e `catalog-load.ts`): universal com item, grau nomeado e fonte, no máximo um por item. Neutro com NPC, item e fonte, sem repetir par de `giftPreferences`, e só com universal no item. Par explícito com o mesmo grau do universal é recusado, porque não é exceção (0 casos hoje). Em catálogo antigo, os arrays novos carregam como `[]`.
+**Efeito na validação** (`validate-seed.mjs` e `catalog-load.ts`): validar item, fonte, natureza e escopo. Cada par tem no máximo um resultado. Um grau próprio pode coincidir com o geral. Em catálogo antigo, os arrays novos carregam como `[]`.
 
-**Efeito no Service** (`gift-consult.ts`): função pura de resolução por par, na ordem acima; neutro nunca sai. `getNpcGifts` devolve `items` (próprios) e `universalItems` (recolhidos) em cada grupo. `giftPreferencesForItem` devolve os pares explícitos (exceções) e `giftUniversal`. `listGiftNpcs` não muda. A UI só mostra.
+**Efeito no Service** (`gift-consult.ts`): expandir os fatos já selecionados pela ingestão, conforme a [regra por par](../features/npc-e-presentes.md#decidido). `getNpcGifts` devolve `items` (próprios) e `universalItems` (recolhidos) em cada grupo. `giftPreferencesForItem` devolve as exceções e `giftUniversal`. A UI recebe o resultado.
 
-**Escopo e exemplos:** o escopo é de 71 personagens (ver a lista de risco abaixo). Os pares resolvidos pelo universal não são calculados nem publicados como total aqui: a regra por par está em [`../features/npc-e-presentes.md`](../features/npc-e-presentes.md) (Decidido), e o cálculo dos pares é da ingestão (T-52, issue 149). Os exemplos Almond flour, Artichoke, kimchi, cevada e gigante estão na mesma seção.
+**Escopo e exemplos:** 71 personagens. A ingestão calcula as contagens por personagem (T-52, issue 149). Ver os exemplos em [Decidido](../features/npc-e-presentes.md#decidido).
 
 **Risco:**
 
-- "Todos os NPCs publicados" pode incluir NPC que o módulo da wiki não lista como presenteável. Em 28/12/2026, `Module:Gifted item/data` lista 72 nomes: `Ratih` e `Judge Ross` estão na lista e fora do catálogo, e ficam fora do escopo; `Gort` está no catálogo e fora da lista, e a usuária decidiu que ele entra (ver `scrape-previo.md`, Desvios).
+- O resumo geral considera o escopo e as exclusões da [regra por par](../features/npc-e-presentes.md#decidido). A lista do módulo oficial consta em [`scrape-previo.md`, Desvios](./scrape-previo.md#desvios).
 - A ingestão depende de `.ingest/`, fora do Git. O JSON versionado é a fonte.
-- Conflito com `catalog/catalog.json` e a versão nas issues 132 e 135–138.
-- A ficha do NPC recebe 381 universais em gosta; por isso o bloco é recolhido.
+- T-52 aguarda o merge da #144 em `main`, que une personagens e preferências duplicados. A #135 já foi concluída.
 
-**Prova:** `giftPreferences` com as 1.645 linhas de antes, 73 NPCs e 0 duplicatas. Com arrays universais vazios, `getNpcGifts` e `giftPreferencesForItem` dão o resultado de hoje para os 73 NPCs e 1.097 itens. Com dados, a precedência passa nos exemplos de `npc-e-presentes.md` (Decidido), e a contagem de pares resolvidos pelo universal é conferida na ingestão (T-52, issue 149); neutro nunca aparece na saída.
+**Prova:** o catálogo antigo continua legível, com 1.645 pares e sem duplicatas. Na nova ingestão, conferir os exemplos de [Decidido](../features/npc-e-presentes.md#decidido), as contagens e os deltas depois da #144.
 
 ### 4. NPC: namorável, ilustração e aniversário
 
@@ -318,7 +310,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 ### Ordem
 
-0. **Presentes universais e exceções (proposta 3).** Não depende da captura nova nem de P-SCR1 ou P-SCR2. Depende só da precedência, já conferida em `Module:Gifted item` (28/12/2026); a lista de personagens do universal já tem a decisão sobre o Gort (ver `scrape-previo.md`, Desvios), e o escopo é de 71 personagens. Pode ser o primeiro PR de catálogo, com versão própria, coordenado com as issues 132 e 135–138.
+0. **Presentes gerais e exceções (proposta 3, T-52).** Usa as capturas locais, sem nova captura. Aguarda o merge da #144 em `main`. A regra de fontes entra com o PR #160; a #135 já foi concluída.
 1. Ingestão da captura prévia de 28/12/2026 em [`scrape-previo.md`](./scrape-previo.md) e aprovação do relatório. Sem ela, NPC, semente, loja e rendimento não têm dado.
 2. `seasons` e resolvedor de preço, juntos ou separados, cada um com migração e versão.
 3. Campos de NPC e de plantio, cada um com migração e versão.
@@ -347,7 +339,7 @@ Proposta RF-REF.1 a RF-REF.22:
 - RF-REF.13: ids e fatos existentes (1.097 itens, 73 NPCs, 1.645 preferências, 89 fatos, receitas, grupos, ofertas e ícones) permanecem iguais, salvo deltas declarados.
 - RF-REF.14: estado pessoal, exportação, armazenamento e leitura de save não mudam; `GIFT_KNOWLEDGE_FROM_SAVE_ENABLED` segue falso.
 - RF-REF.15: camadas mantidas (Types, Config, Repository, Service, Runtime, UI); traduções e ícones das issues 132 e 135–138 não são duplicados.
-- RF-REF.16: fato universal por item e grau, expandido pelo Service para todos os NPCs publicados, com precedência explícito > neutro > universal; neutro nunca é exibido; o catálogo não grava um par por NPC; na ficha do item o universal é resumo; na ficha do NPC, é recolhido.
+- RF-REF.16: guardar fatos gerais por item e grau e aplicar a [regra por par](../features/npc-e-presentes.md#decidido). O Service expande o resultado. Na ficha do item a parte geral é um resumo; na ficha do NPC, fica recolhida.
 - RF-REF.17: `knownGiftFacts` continua com chave `npcId:itemId:grade` do par resolvido, sem curinga e sem mudança de schema.
 - RF-REF.18: a receita sem nome próprio usa nome e ícone do item produzido; mantém termo próprio só a que tem nome diferente do item (hoje `recipe-sauteed-chard`).
 - RF-REF.19: cada receita tem exatamente um item produzido (`outputItemId`, string). `outputGroupId` sai do contrato; nenhuma receita produz grupo.
@@ -365,7 +357,7 @@ Proposta CA-REF.1 a CA-REF.19 (CA-REF.20 a CA-REF.24 estão na seção 7):
 - CA-REF.2: o resolvedor reproduz `getItem` nos 1.097 itens; `Basic 50` vira 58, 65, 75 e 100; nenhum Crop Price.
 - CA-REF.3: nos 89 fatos, os 21 completos ficam idênticos; os 68 mudam só nas superiores, com `basic` intacto; uma única implementação do cálculo.
 - CA-REF.4: loader recusa manifesto com versão diferente; repositório busca `?v=` com `no-cache`; o catálogo do mesmo PR tem a versão esperada.
-- CA-REF.5: par repetido, com graus diferentes ou com neutro e grau nomeado, é recusado na ingestão, em `validate-seed` e no loader; 73 NPCs e 1.645 pares iguais.
+- CA-REF.5: a ingestão, `validate-seed` e o loader recusam pares repetidos na saída. A migração registra as diferenças em relação ao catálogo anterior.
 - CA-REF.6: fixture com `dateable` verdadeiro, falso e nulo, ilustração informada e ausente, e aniversário informado e ausente, faz ida e volta; fonte ou caminho inválido é recusado; `missing` não gera caminho quebrado.
 - CA-REF.7: para os 89 produtos, o relatório mostra a semente por id ou motivo. Banana resolve `Banana seedling`, 800, Sam's General Store, rank E e rendimento 2. No catálogo, não informado fica `null` ou `missing`, nunca 1 ou 0; o 1 do lucro mínimo é do Service e sai com indicação (P-SCR2).
 - CA-REF.8: campos antigos dos 89 fatos iguais; golden de `listPlantings` ignorando campos novos é idêntico; a ingestão não usa 10/4 nem 28/4 quando há dado capturado.
@@ -374,7 +366,7 @@ Proposta CA-REF.1 a CA-REF.19 (CA-REF.20 a CA-REF.24 estão na seção 7):
 - CA-REF.11: o diff não altera arquivos das issues 132 e 135–138, exceto na seção 7, coordenada com elas, e na proposta 6, feita depois delas; o PR registra a coordenação de versão e assets com a outra frente.
 - CA-REF.12: a UI não tem cálculo de preço, classificação de namorável, tradução, escolha de ilustração por id nem semente por nome.
 - CA-REF.13: cada mudança de contrato tem prova no PR: relatório de migração com contagens, golden antes e depois, deltas e `validate-seed` passando. Campo inválido falha com a mensagem de catálogo inválido e não inventa item.
-- CA-REF.14: os 443 itens universais (381 gosta, 58 não gosta, 4 odeia) são publicados; os 139 sem preferência passam a aparecer; o universal segue a regra por par de `npc-e-presentes.md` (Decidido), com os exemplos de Artichoke (Jack ama, Leah, Raj e Scott não gostam, Macy e Pablo ocultos) e de Almond flour; o universal neutro não aparece. A contagem usa o escopo de 71 personagens, não 73 fixo.
+- CA-REF.14: avaliar os 443 itens com fato geral oficial visível, incluindo os 139 sem preferência publicada hoje. Os exemplos da [regra por par](../features/npc-e-presentes.md#decidido) conferem. A ingestão calcula as contagens dos 71 personagens após a #144.
 - CA-REF.15: `knownGiftFacts` com `ben:almond-flour:like` resolve o par; chave de neutro do mesmo item não aparece; nenhuma chave curinga é aceita.
 - CA-REF.16: as 516 receitas que restam não têm grupo como resultado. 515 têm `termId` nulo e mostram nome e ícone do item produzido; `recipe-sauteed-chard` mantém o seu nome, e a ficha mostra o item e a receita. O golden de nome e ícone não muda para essas 516.
 - CA-REF.17: loader e `validate-seed` recusam receita sem item produzido. Não existe campo de grupo como resultado, e a ficha de Âmbar não mostra nenhuma receita da Gosma.
@@ -390,8 +382,8 @@ Sem captura nova. A parte universal vem da captura local existente; o resto, da 
 | `seasons` em lista | Estações dos 89 fatos e, se houver, de produção | Ficha, tabelas, catálogo | `null`; não inventar |
 | Preço compartilhado | `itemPrices` (1.529 linhas; 272 ausentes) | Catálogo e ficha | `missing`; cálculo só com `basic` |
 | Versão exata | `manifest.catalogVersion` e versão do build | Catálogo e `app.ts` | Catálogo inválido; sem fallback |
-| Presentes nominais | 1.645 pares e pares novos | `Gifting`, NPCs, catálogo | Conflito vai ao relatório; não sobrescrever |
-| Universal por item | 443 itens (381, 58, 4); 139 sem preferência | Captura de 28/12/2026; precedência em `Module:Gifted item` | Sem universal, nada muda no item |
+| Presentes nominais | Pares existentes e novos | Seções `Gifting` dos itens, `Gifts` dos NPCs e Fandom | Aplicar a regra por par |
+| Geral por item | 443 fatos oficiais visíveis (381, 58, 4); 139 sem preferência publicada | Captura de 28/12/2026 | Aplicar a regra por par |
 | Exceções neutras | 333 em itens com universal (origem: captura de 28/12/2026) | Captura local | Sem exceção, o NPC neutro veria o universal (erro) |
 | NPC: namorável, ilustração e aniversário | Fato com fonte; asset com URL, fonte e tipo; aniversário com estação e dia | Página do NPC (bloqueada na VM) | `dateable: null`; `missing`, sem caminho; aniversário `missing`, mostrado como "não informado" |
 | NPC: nome pt-BR | Texto do jogo | `Game.locres` | Inglês com aviso |

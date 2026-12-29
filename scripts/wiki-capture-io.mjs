@@ -35,6 +35,49 @@ export function lerJsonSeExistir(caminho) {
   return existsSync(caminho) ? JSON.parse(readFileSync(caminho, 'utf8')) : null
 }
 
+function temTitulo(pagina) {
+  return typeof pagina?.title === 'string' && pagina.title.trim() !== ''
+}
+
+function metadadosDeImagemValidos(pagina) {
+  if (pagina.missing === true) {
+    return true
+  }
+  const info = Array.isArray(pagina.imageinfo) ? pagina.imageinfo[0] : null
+  return typeof info?.url === 'string' && info.url !== '' &&
+    Number.isInteger(info.width) && Number.isInteger(info.height) &&
+    typeof info.mime === 'string' && typeof info.sha1 === 'string'
+}
+
+function validarRespostaApi(dados, parametros) {
+  const imagens = parametros.prop === 'imageinfo'
+  const lista = parametros.list === 'allpages'
+  const campo = lista ? 'allpages' : 'pages'
+  const resultados = dados?.query?.[campo]
+  const continuacao = dados?.continue
+  const cursores = lista ? ['apcontinue'] : imagens ? ['iicontinue'] : ['clcontinue', 'rvcontinue']
+  const continuacaoValida = continuacao === undefined || (
+    cursores.some((cursor) => typeof continuacao?.[cursor] === 'string' && continuacao[cursor] !== '') &&
+    typeof continuacao.continue === 'string'
+  )
+  const resultadosValidos = lista || parametros.prop
+    ? Array.isArray(resultados) && resultados.every(temTitulo) && (lista || resultados.length > 0)
+    : Boolean(dados?.query)
+
+  if (!resultadosValidos || !continuacaoValida) {
+    throw new Error(`Resposta inválida da API da wiki para ${descreverRequisicao(parametros)}.`)
+  }
+  if (imagens && !resultados.every(metadadosDeImagemValidos)) {
+    throw new Error('Resposta inválida da API da wiki: faltam informações de imagem.')
+  }
+  if (parametros.prop && !imagens && resultados.some((pagina) => (
+    !Number.isInteger(pagina.ns) ||
+    (pagina.categories !== undefined && (!Array.isArray(pagina.categories) || !pagina.categories.every(temTitulo)))
+  ))) {
+    throw new Error('Resposta inválida da API da wiki: página sem namespace ou com categorias inválidas.')
+  }
+}
+
 export async function chamarApi(page, parametros, pausaMs) {
   const consulta = new URLSearchParams({ format: 'json', formatversion: '2', ...parametros }).toString()
   for (let tentativa = 1; ; tentativa += 1) {
@@ -55,6 +98,7 @@ export async function chamarApi(page, parametros, pausaMs) {
       throw new Error(`A API da wiki recusou ${descreverRequisicao(parametros)}: ${dados.error.code}.`)
     }
     if (dados) {
+      validarRespostaApi(dados, parametros)
       await sleep(pausaMs)
       return dados
     }

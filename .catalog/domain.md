@@ -340,7 +340,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - A consulta devolve o ícone ingerido do termo. A UI não escolhe ícone pelo id e não busca a wiki.
 - Ícone com status `missing` não esconde o nome. A tela mostra o nome e o aviso de ícone ausente.
 - O ícone publicado segue a ordem jogo local, wiki oficial e anexo manual quando ainda pendente. As fontes usam `game-icon`, `wiki` e `manual-icon`. A Fandom só confere divergências. Nunca usar ilustração representativa como ícone de item. A ilustração representativa do NPC é outro asset, com fonte própria (ver `features/npc-e-presentes.md`).
-- Presente de NPC vem da wiki preferida na ingestão. Entram todos os NPCs que a wiki lista com presentes. A consulta não lê a wiki durante o uso.
+- A ingestão escolhe a fonte de presentes pela [regra por par](features/npc-e-presentes.md#regra-por-par-de-presente), no escopo de personagens definido na feature. A consulta não lê a wiki durante o uso.
 - Graus publicados são só `love`, `like`, `dislike` e `hate`. Neutro ou ausente na fonte fica oculto na ficha e na aba Presentes.
 - Com escopo `wiki`, a ficha e a aba mostram todo fato publicado no catálogo. Com escopo `save-known`, só aparece fato cuja chave `npcId:itemId:grade` estiver em `known_gift_fact`.
 - Nesta release não há leitura de save. Se a jogadora escolher `save-known` sem fatos conhecidos, a consulta não inventa conhecimento: devolve listas vazias de presente e o aviso aprovado de que a leitura de save ainda não está nesta versão. A leitura completa de save, com interruptor no mesmo painel, é release posterior; quando existir, o save poderá preencher `known_gift_fact` sem preencher museu, oferta nem o restante do inventário.

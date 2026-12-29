@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { BloqueioCloudflareError } from './wiki-capture-utils.mjs'
+import { chamarApi } from './wiki-capture-io.mjs'
 import { ARQUIVO_FINAL, ARQUIVO_PARCIAL, executarCapturaTexto } from './wiki-capture-texto.mjs'
 
 const AGORA = '2026-12-28'
@@ -84,6 +85,51 @@ function lerParcial(raiz) {
 function temporarios(raiz) {
   return readdirSync(raiz).filter((nome) => nome.endsWith('.tmp'))
 }
+
+test('enumeração incompleta com HTTP 200 mantém o cursor, o cache e a última captura válida', () =>
+  comDiretorio(async (raiz) => {
+    const wiki = criarWiki(['A', 'B', 'C'].map((titulo) => pagina(0, titulo)))
+    await executarCapturaTexto({ raiz, page: null, chamar: wiki.chamar, config: CONFIG, agora: AGORA })
+    const final = lerFinal(raiz)
+    const page = {
+      async evaluate(_ler, url) {
+        const parametros = new URLSearchParams(url.split('?')[1])
+        return {
+          status: 200,
+          texto: parametros.has('apcontinue')
+            ? '{}'
+            : '{"query":{"allpages":[{"title":"A"}]},"continue":{"apcontinue":"B","continue":"-||"}}',
+        }
+      },
+    }
+    await assert.rejects(
+      executarCapturaTexto({ raiz, page, chamar: chamarApi, config: CONFIG, agora: AGORA }),
+      /Resposta inválida da API da wiki/,
+    )
+    assert.deepEqual(lerParcial(raiz).enumeracao.namespaces[0], {
+      concluido: false, continuacao: { apcontinue: 'B', continue: '-||' }, titulos: ['A'],
+    })
+    assert.deepEqual(Object.keys(lerParcial(raiz).paginas), ['A', 'B', 'C'])
+    assert.deepEqual(lerFinal(raiz), final)
+  }))
+
+test('lote sem revisão não marca ausência nem apaga a última versão da página', () =>
+  comDiretorio(async (raiz) => {
+    const wiki = criarWiki([pagina(0, 'A'), pagina(0, 'B')])
+    await executarCapturaTexto({ raiz, page: null, chamar: wiki.chamar, config: CONFIG, agora: AGORA })
+    const final = lerFinal(raiz)
+    wiki.mapa.delete('B')
+    const chamar = (page, parametros) => parametros.list
+      ? wiki.chamar(page, parametros)
+      : { query: { pages: [{ ns: 0, title: 'A', pageid: 1 }] } }
+    await assert.rejects(
+      executarCapturaTexto({ raiz, page: null, chamar, config: { ...CONFIG, idadeMaximaDias: 0 }, agora: '2026-12-29' }),
+      /Resposta inválida da API da wiki/,
+    )
+    assert.deepEqual(lerParcial(raiz).ausentes, {})
+    assert.deepEqual(lerParcial(raiz).paginas, final.pages)
+    assert.deepEqual(lerFinal(raiz), final)
+  }))
 
 test('execução completa fecha, grava o final em disco e não deixa temporário', () =>
   comDiretorio(async (raiz) => {

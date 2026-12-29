@@ -56,7 +56,7 @@ Diferença, item por item (captura antiga para a nova):
 1. **Causa principal comprovada — universal descartado.** `scripts/wiki-npc-gift-utils.mjs` tem `SKIP_NPC_TOKENS = ['universal', 'everyone', 'all', 'every villager', 'every character']`; `resolveNpcId` devolve nulo para eles, descartando a preferência universal dos 443 itens visíveis (441 na captura antiga) e deixando 139 sem preferência. `collectGiftPreferencesFromGifting` devolve `[]` sem `gifting` ou quando `!itemIds.has(itemId)`.
 2. **Neutro descartado.** `parseGifting` lê `neutral`, mas `GIFT_GRADES = ['love', 'like', 'dislike', 'hate']` só aceita os quatro graus nomeados.
 3. **Recorte de catálogo.** `fetch-item-type-scrape.mjs` e `ingest-npc-gifts.mjs` percorrem só `catalog.items`; item fora do catálogo não é capturado nem ingerido.
-4. **Sem páginas de NPC nem `Gifting`.** A ingestão lê só o campo `Gifting` do item e grava `{ id, termId }` para NPC, sem namorável nem ilustração; o que só existe nas outras páginas não é visto.
+4. **Páginas de NPC fora da ingestão atual.** A ingestão lê só a seção `Gifting` dos itens e grava `{ id, termId }` para NPC, sem namorável nem ilustração. O que só aparece nas páginas de NPC fica de fora.
 5. **Validação e consulta.** `validate-seed.mjs`, `catalog-load.ts` e `gift-consult.ts` exigem item conhecido, grau em um dos quatro nomes e par `npcId:itemId` único; conflito de par falha na ingestão.
 6. **Categorias fora do recorte.** Roupa, móvel, recado, cosmético e outros não estão em `catalog.items`; presentes desses tipos são invisíveis nas duas pontas. A captura precisa medir a categoria, não supor.
 
@@ -86,13 +86,13 @@ Conferidos com `node` sobre `.ingest/wiki-pages.json` (captura de texto, 28/12/2
 | Namoráveis do catálogo | campo `dateable` | 30 entradas, 29 pessoas distintas (Miranjani e Princess Miranjani são a mesma página); 43 entradas sem o campo |
 | Namorável fora do catálogo | `Raina` | `dateable = Yes`; `Raina` não está em `catalog.npcs` |
 | Valores de `dateable` | 91 páginas de personagem | só `Yes` ou campo ausente (61 páginas); nenhuma traz `No` |
-| Precedência de presente | `Module:Gifted item`, função `parseCharacters` | a exceção explícita vence o universal, inclusive a neutra. O módulo mostra o universal só para personagens sem grau explícito (lista `noDupe`) |
+| Comportamento do módulo oficial | `Module:Gifted item`, função `parseCharacters` | o módulo aplica seu geral aos personagens sem grau explícito. A união com a Fandom segue a [regra por par](../features/npc-e-presentes.md#regra-por-par-de-presente) |
 | Almond flour | `{{Gifted item}}` em `Almond flour` | `like = universal`, sem outro grau; zero linhas em `giftPreferences` |
 | Artichoke | `{{Gifted item}}` em `Artichoke` | `love = Jack`; `like = universal`; `neutral = Macy; Pablo`; `dislike = Leah; Raj; Scott`; as quatro linhas com NPC estão no catálogo |
 | Página `Gifting` | título de página | não existe. `==Gifting==` é seção de 566 páginas; `{{Gifted item}}` está em 561, das quais 559 sem contar `Fish Test`. Os módulos capturados não citam `Gifting` |
 | Presentes fora do catálogo | páginas com `{{Gifted item}}` cujo nome não é item do catálogo | 8: Feather, Gesha coffee bean, Large starlet milk e Small starlet milk (`Animal product`); Failed dish (`food`); Wild seeds (`Seed`); Fish Test/Red snapper e Fish Test/Snakehead (páginas de teste, descartadas) |
 | Categoria inteira fora | tipos dos 6 itens válidos | `Animal product` já tem 24 itens no catálogo; `Seed` não é tipo do catálogo (sementes não viram itens, P-REF2); `food` não é tipo do catálogo |
-| Itens do catálogo sem página de mesmo nome | título comparado sem redirecionamento | 517 de 1.097; o motivo não foi apurado |
+| Itens do catálogo sem página de mesmo nome | título normalizado | 517 de 1.097; ver a conferência abaixo |
 | Lily | `Lily` (infobox `character`) e `Lily (flower)` (infobox `item`, `\|title = Lily`) | a página do item é `Lily (flower)`; semente `Lily seeds`, `seed_price = 60`, rank D |
 | Lírio no catálogo | `catalog.json` | `lily`: plantio, grupos `any-flower` e `any-organic`, venda e qualidade. `lily-flower`: preferências de Charles e Yuri (odeia), uso artesanal (abelheira, mel de lírio), ícone e tipo. As duas entradas usam a mesma página |
 | Gosma de Replicação | `Cultivation artisan`, seção "Slime of Replication" | aceita gemas (`gem`), artefatos (`artifact`), fósseis (`fossils`), minérios (`ore`), metais (`metals`), alga (`kelp`) e essência de alga (`Kelp Essences`); o tempo depende do preço do item e o mais raro demora mais; não há tabela |
@@ -119,6 +119,18 @@ A comparação usa a categoria da wiki com o nome do grupo (o script `analyze-wi
 - `any-fruit`, `any-honey`, `any-egg`, `any-coconut`, `any-flour`, `any-cheese`, `any-oil` e `any-mayonnaise`: batem.
 - Os demais grupos (`any-insect`, `any-sea-scavengeable`, `any-organic` e outros) não têm categoria mapeada no script e ficaram sem comparação.
 
+### Conferência dos 517 itens sem página de mesmo nome
+
+Conferência local em Node.js sobre `wiki-pages.json` e os 1.097 itens do catálogo. Foram comparados títulos com caixa e espaços normalizados, redirecionamentos, `title` do infobox, sufixos entre parênteses, overrides e variantes de grafia. Só ficha do tipo item foi aceita. O override de `Lily (flower)` resolve uma colisão com um título existente, fora desta fila.
+
+- **2 têm ficha sob outro título:** `Gold fish` → `Goldfish` (peixe) e `Brussel sprout` → `Brussel sprouts` (coletável). As duas fichas têm `{{Gifted item}}`.
+- **371 aparecem em tabelas da captura, sem ficha própria:** 370 em células com o nome e um por link (`Sprinkler I`, em `Quest`). Exemplos: `Amber` em `Gem`, `Ancient battery` em `Artifact` e `Giant isopod` em `Critter`.
+- **144 não foram encontrados por título ou nas tabelas examinadas.** A contagem usa o texto capturado; ela não comprova ausência de toda menção nem de linhas geradas por predefinições.
+
+Há dados de presentes nas tabelas oficiais. Pelo menos 41 itens da fila aparecem pelo nome em seções `Gifts` de personagens. Por exemplo, Agung e Princess Miranjani odeiam `Giant isopod`. `Universal Gifts` traz regras gerais por grupo; `Gem`, `Artifact`, `Fossil` e `Fish` também trazem regras ou exceções na prosa. A ingestão precisa conferir a aplicabilidade desses dados por par. A revisão de 2023 de `Universal Gifts`, por exemplo, diverge da ficha oficial de `Barley`. Os 415 itens da fila com dado na Fandom não são 415 ausências oficiais. Vale a [regra por par](../features/npc-e-presentes.md#regra-por-par-de-presente).
+
+Na captura, 74 páginas de personagem têm itens na seção `Gifts`, inclusive as de gigantes como Giu, Etna, Olan e Queen Nanda Devi. A de Takeba não lista itens, e a de Gort não tem a seção. A comparação com a Fandom registrada abaixo leu só as fichas de item, não essas tabelas. Por isso, ela não mede tudo o que a oficial informa, e os totais de divergência podem mudar na ingestão.
+
 ### Conferência na Fandom (28/12/2026)
 
 Pedida pela usuária. O script `compare-fandom-gifts.mjs` (protótipo em `.ingest/`, fora do repositório) lê o cache local `.ingest/fandom-gift-categories.json`, sem rede, e a captura oficial `wiki-pages.json`. Compara com `catalog/catalog.json` do worktree (já com a issue 144) e grava `.ingest/fandom-gift-diff.json`. As categorias da Fandom são "Loved / Liked / Neutral / Disliked / Hated gift by <personagem>" e "Item universally <grau>".
@@ -128,13 +140,13 @@ Números:
 - **Itens:** 559 itens oficiais com `{{Gifted item}}` (sem redirecionamento e sem `Fish Test`); 1.104 itens com categoria de presente na Fandom; **525 em comum**.
 - **Personagens:** 71 no escopo. **Takeba** não tem categoria de presente na Fandom: as três páginas que citam o nome são a própria página e subpáginas. Fica sem dado próprio na comparação. **Raina** aparece só na Fandom e não está no catálogo.
 - **Pares iguais:** 32.686 de 36.750 (70 personagens × 525 itens), **88,94%**. O total de 36.750 exclui Takeba, que não tem dado na Fandom, e inclui o Gort. Correspondência parcial de `fairy rose` (Miranjani, gosta e ama) conta como igual, porque um dos dois graus coincide com a regra geral.
-- **Pares diferentes:** 4.064, incluídos os 83 do Gort. Desses, 733 vêm da regra do personagem e 3.331 da regra geral dos 48 itens listados abaixo, que afetam todos os personagens.
+- **Pares diferentes:** 4.064, incluídos os 83 do Gort. Desses, 733 vêm da regra do personagem e 3.331 da regra geral dos 48 itens abaixo, na comparação dos 70 personagens.
 - **Presentes próprios na wiki oficial:** Nanda Devi 6, Olan 5, Etna 12, Slamet 5, Tahat 12, Giu 2, Gort 2 (explícitos) e Miranjani 15. Nesses personagens, a diferença concentra-se no que a Fandom lista como próprio. A Fandom lista para cada personagem quase todo item comum (522 de 525) como presente explícito, por isso essa coluna sozinha não diz nada.
 - **Miranjani:** a Fandom traz **51** itens que ela ama (categoria "Loved gift by Miranjani"). A wiki oficial tem 15 presentes próprios dela.
-- **Conflito interno da Fandom:** `fairy rose` tem gosta e ama para Miranjani nas categorias. Entra na lista de conferência no jogo; o par não é publicado até a conferência (ver `../features/npc-e-presentes.md`, Decidido).
+- **Conflito interno da Fandom:** `fairy rose` tem gosta e ama para Miranjani nas categorias. Ver a proposta em [Decidido](../features/npc-e-presentes.md#decidido).
 - **Gort na Fandom:** 54 ama, 522 gosta, 215 neutro, 186 não gosta, 124 odeia (contagem de categorias de itens, sem a regra geral). A decisão da usuária está em Decidido.
 
-Regra geral diferente em 48 itens (oficial e Fandom; "sem regra" é quando a wiki oficial não informa regra geral para o item). São 16 discordantes (lista de conferência no jogo), 29 com regra geral só na Fandom (passo 3 da regra por par) e 3 com regra geral só na oficial, porque a Fandom não tem regra geral para eles (pear juice, plum jam e sea spud jam). A divergência de regra geral afeta todos os personagens que não têm presente próprio para o item.
+Regra geral diferente em 48 itens: 16 com graus discordantes, 29 com regra só na Fandom e 3 com regra só na oficial. São números da comparação entre `{{Gifted item}}` e as categorias da Fandom. A publicação segue a [regra por par](../features/npc-e-presentes.md#decidido).
 
 | Item | Regra geral oficial | Regra geral na Fandom |
 |---|---|---|
@@ -252,7 +264,6 @@ Diferenças por personagem (ordenadas pelo total de diferenças; "na regra do pe
 | Millie | 33 | 476 | 49 | 1 |
 | Randy | 33 | 476 | 49 | 2 |
 | Surya | 8 | 476 | 49 | 1 |
-| Takeba (sem dado na Fandom) | 1 | 476 | 49 | 1 |
 | Valentina | 12 | 476 | 49 | 1 |
 | Wataru | 12 | 476 | 49 | 1 |
 | Anne | 32 | 477 | 48 | 1 |
@@ -263,13 +274,15 @@ Diferenças por personagem (ordenadas pelo total de diferenças; "na regra do pe
 | Wakuu | 8 | 478 | 47 | 0 |
 | Nina | 22 | 479 | 46 | 0 |
 
+Takeba fica fora da tabela e da soma: não tem categoria nominal de presente na Fandom.
+
 ### Desvios
 
 - **RF-SCR.3 (HTML renderizado):** não foi guardado na captura de 28/12/2026. As páginas têm só wikitext e metadados. Módulos e predefinições foram guardados como wikitext. O requisito pede HTML; é desvio dele.
 - **P-SCR1 (escopo da captura de texto):** a captura de texto cobriu a wiki inteira (3.541 páginas). Foi escolha de execução, feita depois da autorização do scrape e contra a recomendação de capturar só a união necessária. Não é decisão da usuária. As ilustrações ficaram só em personagens. O custo da captura de texto frente à união de alvos não ficou gravado; a comparação não é verificável no `.ingest/`.
 - **Página de personagem:** 92 no texto bruto e 91 fora de comentário. O manifesto de imagens tinha 272 entradas por causa da página `Dateable Character's Recommend`, que repetia cinco arquivos e tinha o infobox só em comentário. Sem ela, são 263 pares.
 - **Imagens ausentes:** o manifesto antigo marcou 8 entradas como ausentes. Duas (`Denali portrait.png` e `Princess Miranjani portrait.png`) existem sob a grafia com sublinhado (`Denali_portrait.png` e `Princess_Miranjani_portrait.png`), que a mesma execução capturou. O protótipo indexava a resposta pela grafia normalizada; quando as duas grafias estavam no mesmo lote, a chave com espaço se perdia. A captura nova normaliza as chaves antes de consultar. Ficam 4 sem arquivo na API.
-- **Precedência e lista de personagens (RF-SCR.4, CA-SCR.16):** `Module:Gifted item/data` lista 72 nomes. `Ratih` e `Judge Ross` estão na lista e fora do catálogo; `Ratih` tem página com a frase "does not have gifting preferences" e `Judge Ross` não tem infobox. `Gort` está no catálogo e fora da lista, sem seção `Gifting` na página; a usuária decidiu que ele entra (Decidido). Escopo: 71 personagens.
+- **Lista de personagens (RF-SCR.4, CA-SCR.16):** `Module:Gifted item/data` lista 72 nomes. `Ratih` e `Judge Ross` estão na lista e fora do catálogo; `Ratih` tem página com a frase "does not have gifting preferences" e `Judge Ross` não tem infobox. `Gort` está no catálogo e fora da lista; a seção `Gifts` dele está comentada. Ele entra por decisão da usuária. Escopo: 71 personagens.
 - **`Krakatoa` e `Miranjani`:** entradas do catálogo duplicadas de `King Krakatoa` e `Princess Miranjani` (sem página própria). Ficam fora do escopo de 71 até a união, cuja decisão é da refatoração. A duplicata de `Miranjani` é a da issue 144. Para `Krakatoa`, a conferência é a mesma.
 - **Página `Gifting`:** não existe. As menções nos documentos do repositório foram corrigidas para a seção `==Gifting==` e para `{{Gifted item}}`.
 - **Rendimento:** 12 frutíferas com dois e 7 com três (19 no total). O número anterior, 13 e 6, estava errado.
@@ -289,8 +302,7 @@ Diferenças por personagem (ordenadas pelo total de diferenças; "na regra do pe
 Decisões de 28/12/2026 que afetam a captura:
 
 - Captura prévia antes da refatoração; refatoração só no recorte que fizer sentido.
-- Presentes: todos os itens dos quatro graus, validar tudo, carregar o que falta e achar categoria inteira ausente e o motivo. Preferência universal publicada para os **71 personagens do escopo** (70 do módulo presentes no catálogo, mais Gort), exceto exceção explícita do mesmo item em outro grau, inclusive neutra (precedência confirmada em `Module:Gifted item` em 28/12/2026); universal neutro oculto. Aba Presentes no padrão da Busca, com filtro namorável, ficha do NPC e ilustração; RF-PN e CA-PN proposta.
-- **Gort (decidido em 28/12/2026, só para o Gort):** só a Fandom, nas condições do passo 5 da regra por par em `../features/npc-e-presentes.md` (Decidido). Não herda a regra oficial.
+- Presentes: validar os quatro graus, carregar o que falta e apontar ausências com evidência. O escopo tem 71 personagens (70 do módulo presentes no catálogo, mais Gort) e segue a [regra por par](../features/npc-e-presentes.md#decidido). Aba Presentes no padrão da Busca, com filtro namorável, ficha do NPC e ilustração; RF-PN e CA-PN proposta.
 - Calendário e colheita: lucro mínimo = valor base × rendimento, inclusive rebrota, menos custo da semente; árvore frutífera em uma estação de fruta inteira (P-CAL.1). Rendimento sem fonte conta como 1, com indicação na tela (P-SCR2). A PM-04 foi incorporada e substitui a CA-74. A ficha de colheita mostra estações de plantio e produção, tempo até a primeira e a próxima colheita e tipo.
 - Wiki oficial rege os fatos; a Fandom confere divergência, exceto presentes de NPC (regra por par em `../features/npc-e-presentes.md`, Decidido); pt-BR só com texto do jogo; UI não calcula, classifica, traduz nem escolhe ícone pelo id; dado não é inventado e `.ingest/` não entra no Git.
 - Aniversário de NPC: entra na captura das páginas de NPC, com estação, dia, status e fonte. Sem dado, "não informado".
@@ -322,7 +334,7 @@ Fora do Git; a captura não altera `catalog/catalog.json`, `catalog/icons/` nem 
 
 ### Manifesto, lotes, Cloudflare e Chrome real
 
-O manifesto nasce antes da primeira requisição com catálogo, nomes dos quatro graus em `Gifting` e NPCs, NPCs encontrados, 89 produtos com sementes e assets. Cada alvo tem origem (`catalog`, `gifting-page`, `npc-page`, `gift-*`, `planting`, `asset`), título resolvido com redirecionamento, tipo esperado, status (`planned`, `captured`, `missing-page`, `mismatch`, `blocked`, `skipped`), campos, URL, data e erro; fecha em `planejados = capturados + ausentes + bloqueados + ignorados`, com motivo explícito. Página sem ficha, campo não publicado e universal não viram lista vazia silenciosa.
+O manifesto nasce antes da primeira requisição com catálogo, presentes nas seções `Gifting` dos itens e `Gifts` dos NPCs, personagens, 89 produtos com sementes e assets. Cada alvo tem origem, título resolvido com redirecionamento, tipo esperado, status (`planned`, `captured`, `missing-page`, `mismatch`, `blocked`, `skipped`), campos, URL, data e erro. Fecha em `planejados = capturados + ausentes + bloqueados + ignorados`, com motivo explícito.
 
 Lotes usam `connectOverCDP` e `/w/api.php` (`action=query`, `prop=revisions`, `action=parse`, `prop=text`), sem `launch()` nem HTTP direto à wiki: 40 títulos e pausa de 700 ms, configuráveis; erro transitório tem tentativa limitada crescente. Parcial atômico após cada lote; a retomada valida o esquema por página e usa o título canônico; mudar a data não apaga página válida e só se refaz o que falta, falhou ou está velho. A enumeração de títulos é refeita a cada execução; o cursor só retoma enumeração interrompida, e página que sumiu da wiki sai do cache e do resultado. Título ausente vira `missing-page` com motivo; redirecionamento é resolvido e registrado. Tipo é validado por infobox e tipo declarado; colisão usa o override e, se persistir, vira `mismatch`. HTTP 403 do Cloudflare interrompe lote e execução: preserva o parcial, marca os títulos pendentes como `blocked` (com HTTP 403, página e horário) e os namespaces não enumerados como incompletos, e mostra mensagem em português pedindo verificação no Chrome; sem retentativa agressiva nem contorno; na VM, registra o motivo e pula a captura ao vivo.
 
@@ -338,10 +350,10 @@ O relatório de faltantes cruza a união dos presentes e universais com o catál
 
 Proposta RF-SCR.1 a RF-SCR.18:
 
-- RF-SCR.1: montar antes da primeira requisição o manifesto com catálogo, `Gifting`, NPCs, itens dos quatro graus (inclusive fora do catálogo), plantio e sementes dos 89 fatos, páginas faltantes e assets.
+- RF-SCR.1: montar antes da primeira requisição o manifesto com catálogo, seções de presentes de itens e NPCs, itens dos quatro graus (inclusive fora do catálogo), plantio e sementes dos 89 fatos, páginas faltantes e assets.
 - RF-SCR.2: ler a wiki oficial pelo Chrome real com sessão aberta, via `connectOverCDP` e `/w/api.php`; sem `launch()`, HTTP direto à wiki nem contorno do Cloudflare; Fandom só por requisição comum.
 - RF-SCR.3: guardar wikitext, URL, data e tipo de página em `.ingest/`, fora do Git; não alterar arquivo versionado do catálogo. O HTML renderizado foi pedido aqui e não foi guardado em 28/12/2026 (desvio, ver Desvios).
-- RF-SCR.4: ler `Gifting`, todas as páginas de NPC e todos os itens das listas, inclusive fora do catálogo; o bruto preserva quatro graus, neutro e universais. Publicar o fato universal dos três graus visíveis por item e grau: vale para os 71 personagens do escopo, exceto exceção explícita do mesmo item em outro grau, inclusive neutra; universal neutro fica oculto. Gort entra por decisão da usuária (Decidido). Precedência da exceção conferida em `Module:Gifted item` (28/12/2026); divergência vai para relatório.
+- RF-SCR.4: ler as seções `Gifting` dos itens e `Gifts` das páginas de NPC e conferir os itens das listas, inclusive fora do catálogo. O bruto preserva todos os graus e fatos gerais. A publicação segue a [regra por par](../features/npc-e-presentes.md#decidido).
 - RF-SCR.5: validar tipo de página; colisão de título, redirecionamento e tipo divergente viram `mismatch` no manifesto, sem personagem ingerido como item nem o contrário.
 - RF-SCR.6: lotes configuráveis (padrão 40 e 700 ms), parcial atômico por lote e retomada sem refazer página válida; a enumeração é refeita a cada execução e página removida sai do resultado; mudar a data não apaga cache válido; ausência, falha e bloqueio têm motivo.
 - RF-SCR.7: HTTP 403 do Cloudflare interrompe, preserva o parcial, marca os títulos pendentes como `blocked` (com HTTP, página e horário) e os namespaces não enumerados como incompletos, e mostra mensagem em português; na VM, registra o bloqueio e pula a captura ao vivo.
@@ -361,11 +373,11 @@ Proposta RF-SCR.1 a RF-SCR.18:
 
 Proposta CA-SCR.1 a CA-SCR.19:
 
-- CA-SCR.1: o manifesto lista todos os alvos da união com origem e tipo, fecha sem alvo órfão e inclui itens fora do catálogo citados em `Gifting` ou em página de NPC, não só os 1.097 atuais.
-- CA-SCR.2: a execução captura `Gifting` e todas as páginas de NPC; o bruto preserva quatro graus, neutro e universais; a saída publica o fato universal dos graus visíveis por item e grau e não exibe universal neutro.
+- CA-SCR.1: o manifesto fecha sem alvo órfão. Cada alvo tem origem e tipo, inclusive itens fora do catálogo citados nas seções de presentes.
+- CA-SCR.2: a captura preserva as seções `Gifting` dos itens e `Gifts` dos NPCs, todos os graus e fatos gerais. A saída segue RF-SCR.4.
 - CA-SCR.3: por NPC, o relatório mostra namorável e ilustração encontrados, ausentes ou bloqueados; sem página capturada, o campo fica desconhecido e nenhuma lista de namoráveis é afirmada com a wiki bloqueada.
 - CA-SCR.4: itens de presente fora do catálogo aparecem no relatório com tipo ou `sem tipo`, grau, NPCs, título e motivo; categoria inteira fora é nomeada com a causa apurada.
-- CA-SCR.5: na captura antiga (situação histórica), as 520 páginas ausentes e as 27 capturadas sem grau de presente (22 sem o bloco `Gifting` e 5 com o bloco vazio) ficaram classificadas por motivo. Na captura de 28/12/2026, os 517 itens do catálogo sem página oficial de mesmo nome ficam classificados por motivo; após nova execução, cada um fica capturado, ausente na API ou bloqueado, nunca ficha vazia silenciosa.
+- CA-SCR.5: a conferência de 28/12/2026 classifica os 517 itens sem página de mesmo nome. Captura inválida não vira ficha vazia nem ausência confirmada.
 - CA-SCR.6: retomar no meio de um lote não refaz páginas salvas nem corrompe o parcial; mudar a data não descarta cache válido; só falta, falha ou desatualizado é buscado.
 - CA-SCR.7: teste com HTTP 403 interrompe, mantém o parcial, grava os títulos pendentes como `blocked` e os namespaces incompletos (em lista), mostra mensagem em português, sem contorno nem retentativa agressiva.
 - CA-SCR.8: o caso `Lily` resolve `Lily_(flower)` como item e a página de personagem como NPC; tipo divergente vira `mismatch` no manifesto.
@@ -376,7 +388,7 @@ Proposta CA-SCR.1 a CA-SCR.19:
 - CA-SCR.13: relatórios separam bruto de campo normalizado e não contêm cookie, token, chave, DLL, caminho local, nome de usuário ou dado pessoal.
 - CA-SCR.14: a conferência da Fandom, quando responder, registra divergência sem trocar o valor oficial, salvo nos presentes de NPC, pela regra por par em `../features/npc-e-presentes.md` (Decidido); 404 ou falha não interrompe a captura oficial.
 - CA-SCR.15: toda linha da matriz tem veredito conferido contra catálogo e captura local (existe no catálogo, já capturado, só bruto ou ausente); campo só em prosa/wikitext não é declarado capturado.
-- CA-SCR.16: pela regra por par (`../features/npc-e-presentes.md`, Decidido), `Almond flour` (regra geral gosta nas duas fontes, sem grau próprio na oficial) aparece como gosta para os personagens do escopo; `Artichoke` mantém as exceções explícitas da oficial (Jack ama, Leah, Raj e Scott não gostam, Macy e Pablo neutros e ocultos) e segue a regra geral nos demais. A precedência da exceção foi conferida em `Module:Gifted item` (28/12/2026). Divergência: o módulo lista 72 nomes, Ratih e Judge Ross ficam fora do catálogo e Gort entra pela decisão da usuária (ver "Desvios").
+- CA-SCR.16: os exemplos e o registro de divergências da [regra por par](../features/npc-e-presentes.md#decidido) conferem na ingestão.
 - CA-SCR.17 (decidido): para cada NPC capturado, o aniversário fica informado (estação e dia, com fonte) ou `missing`. NPC sem fonte não recebe data, e a ficha mostra "não informado".
 - CA-SCR.18 (decidido): a lista de membros de `any-edible-ingredient` é conferida na wiki. Se a fonte não confirmar membro, o grupo segue sem membro, e nenhum item entra sem fonte.
 - CA-SCR.19: duas execuções seguidas: a segunda refaz a enumeração; página nova entra, página removida sai, e página com cache válido não é buscada de novo. Coberto por `scripts/wiki-capture-texto.test.mjs`.
@@ -387,11 +399,11 @@ Proposta CA-SCR.1 a CA-SCR.19:
 
 | Feature/uso | Campo | Existe no catálogo? | Já capturado? | Fonte e observação |
 |---|---|---|---|---|
-| Presentes explícitos: ama, gosta, não gosta, odeia | par `npcId` + `itemId` + grau | Sim: 1.645 pares únicos, 73 NPCs, 394 itens; sem neutro | Sim: 561 páginas com `Gifted item` (captura de 28/12/2026); a captura antiga tinha 550 das 577 com algum grau, só do catálogo | `Gifting`, páginas de NPC e campo `Gifting` do item; união sem filtro |
+| Presentes explícitos: ama, gosta, não gosta, odeia | par `npcId` + `itemId` + grau | Sim: 1.645 pares únicos, 73 NPCs, 394 itens; sem neutro | Sim: 561 páginas com `Gifted item` (captura de 28/12/2026); a captura antiga tinha 550 das 577 com algum grau, só do catálogo | Seções `Gifting` dos itens e `Gifts` dos NPCs, pela regra por par |
 | Preferência universal visível | fato por item e grau (novo) | Não existe | Sim: 443 itens da captura nova (381 gosta, 58 não gosta, 4 odeia); 139 sem preferência | Captura de 28/12/2026, sem captura nova; precedência conferida em `Module:Gifted item` |
 | Exceções de item universal | `giftPreferences` e exceção neutra (novo, oculta) | Não há universal nem exceção neutra | Sim: 261 no gosta com exceção, contando o neutro; 333 exceções neutras nomeadas | Captura de 28/12/2026; neutra só suprime o universal, não exibe |
-| Itens fora do catálogo como presente | item, termo e tipo | Não existem em `items` | Sim: 8 páginas com `{{Gifted item}}` fora do catálogo (captura de 28/12/2026) | `Gifting` e páginas de NPC; relatório de faltantes |
-| Lista completa de NPCs | `npcs`, termos `npc` | Sim: 73 entradas, 71 personagens distintos, pt-BR não confirmado | Sim: 91 páginas de personagem; 73 entradas do catálogo em 71 páginas | `Gifting` e páginas de personagem; NPC novo no manifesto |
+| Itens fora do catálogo como presente | item, termo e tipo | Não existem em `items` | Oito páginas: seis itens candidatos e duas páginas de teste descartadas | Seções `Gifting` e `Gifts`; relatório de faltantes |
+| Lista completa de NPCs | `npcs`, termos `npc` | Sim: 73 entradas, 71 personagens distintos, pt-BR não confirmado | Sim: 91 páginas de personagem; 73 entradas do catálogo em 71 páginas | Páginas de personagem e `Module:Gifted item/data`; NPC novo no manifesto |
 | Grau neutro e universal neutro | não publicado | Não, por decisão | Bruto: `parseGifting` lê `neutral`; 71 universais neutros de itens do catálogo (73 páginas com Feather e Gesha coffee bean) | Manter no bruto e reportar; neutro continua oculto |
 | Filtro e tag de namorável | `dateable` | Não; `CatalogNpc` só tem `id` e `termId` | Sim: `dateable` em 91 páginas (30 com `Yes`, nenhum com `No`) | Infobox do NPC; sem fato, desconhecido, fora dos recortes |
 | Ilustração do NPC | asset, caminho, status, fonte | Não; só ícone do jogo | Sim: 263 pares personagem e arquivo; 259 arquivos capturados e 4 sem arquivo na API | Imagem da página do NPC; validar e ingerir com fonte |

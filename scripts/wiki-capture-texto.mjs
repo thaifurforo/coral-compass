@@ -35,12 +35,15 @@ export async function executarCapturaTexto({ raiz, page, chamar, config, agora, 
   try {
     await enumerar({ estado, page, chamar, config, salvar, log })
     const titulos = titulosDaEnumeracao(estado.enumeracao)
+    if (titulos.length === 0) {
+      throw new Error('Resposta inválida da API da wiki: a enumeração não trouxe nenhum título.')
+    }
+    await capturarTextos({ estado, page, chamar, config, agora, titulos, salvar, log })
     const removidas = podarCache(estado, titulos)
     if (removidas.length > 0) {
       log(`${removidas.length} página(s) sumiram da enumeração e saem do cache: ${removidas.join(', ')}`)
     }
     salvar()
-    await capturarTextos({ estado, page, chamar, config, agora, titulos, salvar, log })
     const final = montarFinal({ estado, titulos, agora, idadeMaximaDias: config.idadeMaximaDias })
     gravarJson(finalPath, final)
     return { final, removidas }
@@ -74,7 +77,7 @@ async function enumerar({ estado, page, chamar, config, salvar, log }) {
         parametrosComContinuacao({ action: 'query', list: 'allpages', apnamespace: ns, aplimit: 500 }, continuacao),
         config.pausaMs,
       )
-      for (const item of dados.query?.allpages ?? []) {
+      for (const item of dados.query.allpages) {
         registro.titulos.push(item.title)
       }
       continuacao = continuacaoDaResposta(dados)
@@ -89,7 +92,8 @@ async function enumerar({ estado, page, chamar, config, salvar, log }) {
 }
 
 async function buscarLote({ page, chamar, config, titulos }) {
-  const acumulado = {}
+  const acumulado = Object.create(null)
+  const ausentes = new Set()
   let continuacao = null
   do {
     const dados = await chamar(
@@ -107,9 +111,20 @@ async function buscarLote({ page, chamar, config, titulos }) {
       ),
       config.pausaMs,
     )
-    mesclarPaginasApi(acumulado, dados.query?.pages ?? [])
+    for (const pagina of dados.query.pages) {
+      if (pagina.missing === true) {
+        ausentes.add(pagina.title)
+      }
+    }
+    mesclarPaginasApi(acumulado, dados.query.pages)
     continuacao = continuacaoDaResposta(dados)
   } while (continuacao)
+  for (const titulo of titulos) {
+    const pagina = acumulado[titulo]
+    if (pagina ? typeof pagina.wikitext !== 'string' : !ausentes.has(titulo)) {
+      throw new Error(`Resposta inválida da API da wiki: falta a página ou o texto de "${titulo}".`)
+    }
+  }
   return acumulado
 }
 
@@ -126,12 +141,12 @@ async function capturarTextos({ estado, page, chamar, config, agora, titulos, sa
     const acumulado = await buscarLote({ page, chamar, config, titulos: grupo })
     for (const titulo of grupo) {
       const pagina = acumulado[titulo]
-      if (pagina && typeof pagina.wikitext === 'string') {
+      if (pagina) {
         estado.paginas[titulo] = { ...pagina, capturadoEm: agora }
         delete estado.ausentes[titulo]
       } else {
         delete estado.paginas[titulo]
-        estado.ausentes[titulo] = { motivo: 'título sem página na resposta da API', capturadoEm: agora }
+        estado.ausentes[titulo] = { motivo: 'página marcada como ausente na resposta da API', capturadoEm: agora }
       }
     }
     feitos += grupo.length
