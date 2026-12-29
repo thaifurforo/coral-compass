@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import type { CatalogDocument } from '../src/types/catalog.ts'
 import { gotoTab, openApp, resetPlayerState } from './support.ts'
 
 async function openSushi(page: Page) {
@@ -38,7 +39,7 @@ test.describe('itens do grupo na ficha da receita', () => {
     await expect(list.getByRole('button', { name: 'Bacalhau. Abre a ficha do item' })).toBeVisible()
   })
 
-  test('grupo sem membro mostra a frase própria, sem lista', async ({ page }) => {
+  test('Sopa de pedra mostra os dois leites de estelita no grupo de ingredientes comestíveis', async ({ page }) => {
     await gotoTab(page, 'receitas')
     await page.locator('#recipe-name').fill('Stone soup')
     await page.locator('.recipe-row').filter({ hasText: 'Sopa de pedra' }).first().click()
@@ -47,12 +48,20 @@ test.describe('itens do grupo na ficha da receita', () => {
     await group.click()
     const listId = await group.getAttribute('aria-controls')
     const list = page.locator(`#${listId}`)
-    await expect(list).toContainText('Nenhum item cadastrado neste grupo.')
-    await expect(list.locator('ul')).toHaveCount(0)
-    await expect(list.locator('li')).toHaveCount(0)
+    await expect(list.locator('li')).toHaveCount(2)
+    await expect(list.locator('li').nth(0)).toContainText('Large starlet milk')
+    await expect(list.locator('li').nth(1)).toContainText('Small starlet milk')
   })
 
   test('grupo sem membro em inglês mostra o título e a frase em inglês', async ({ page }) => {
+    await page.route('**/catalog/catalog.json*', async (route) => {
+      const response = await route.fetch()
+      const catalog = await response.json() as CatalogDocument
+      catalog.ingredientGroupMembers = catalog.ingredientGroupMembers.filter(({ groupId }) => groupId !== 'any-edible-ingredient')
+      await route.fulfill({ response, json: catalog })
+    })
+    await page.reload()
+    await openApp(page)
     await page.locator('#language-select').selectOption('en')
     await gotoTab(page, 'receitas', 'en')
     await page.locator('#recipe-name').fill('Stone soup')

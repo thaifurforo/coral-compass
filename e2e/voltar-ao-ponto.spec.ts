@@ -566,19 +566,22 @@ for (const viewport of viewports) {
       await expectScrollY(page, sheetY)
     })
 
-    test('trocar de aba e de idioma não move a tela nem leva o foco para a ficha', async ({ page }) => {
+    test('trocar de idioma mantém o item em vista; trocar de aba não leva o foco para a ficha', async ({ page }) => {
       await gotoTab(page, 'busca')
       const language = page.locator('#language-select')
       await language.focus()
-      const row = page.locator('.search-hit-row').nth(20)
-      await row.scrollIntoViewIfNeeded()
-      const y = await scrollY(page)
+      const row = page.locator('.search-hit-row').filter({ has: page.locator('#search-quantity-aged-gesha-coffee') })
+      await row.evaluate((item) => item.scrollIntoView({ block: 'start' }))
+      await expect(row).toBeInViewport()
+      const top = await row.evaluate((item) => item.getBoundingClientRect().top)
 
       await language.selectOption('en')
       await expect(language).toBeFocused()
       await expect(page.getByRole('heading', { name: 'Search item', level: 1 })).toBeVisible()
       await expect(page.locator('[data-sheet-title]')).toHaveCount(0)
-      await expectScrollY(page, y)
+      await expect(row).toBeInViewport()
+      await expect.poll(async () => Math.abs(await row.evaluate((item) => item.getBoundingClientRect().top) - top))
+        .toBeLessThanOrEqual(SCROLL_TOLERANCE)
 
       await gotoTab(page, 'receitas', 'en')
       await expect(page.getByRole('navigation', { name: 'Lookup sections' }).getByRole('button', { name: 'Recipes', exact: true })).toBeFocused()
