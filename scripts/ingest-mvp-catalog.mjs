@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { canonicalMergedItemName, wikiTitleOverrideForItem } from './item-wiki-title-overrides.mjs'
+import { canonicalMergedItemName, isMergedItemId, wikiTitleOverrideForItem } from './item-wiki-title-overrides.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..')
@@ -602,9 +602,11 @@ for (const row of artisan.rows) {
     sourceId: addItemSource(inputName),
   })
   const machineTermId = slug(machineName)
-  const key = `${input.id}:${machineTermId}:${product.id}`
-  if (artisanUseKeys.has(key)) continue
-  artisanUseKeys.add(key)
+  if (isMergedItemId(input.id) || isMergedItemId(product.id)) {
+    const key = `${input.id}:${machineTermId}:${product.id}`
+    if (artisanUseKeys.has(key)) continue
+    artisanUseKeys.add(key)
+  }
   artisanUses.push({
     itemId: input.id,
     machineTermId,
@@ -990,8 +992,13 @@ fieldTraces.push({
 const ingredientGroups = [...usedGroups].map((id) => ({ id, termId: id }))
 const ingredientGroupMembers = []
 for (const groupId of usedGroups) {
-  const itemIds = new Set((groupMembers[groupId] || []).map((name) => slug(canonicalName(name))))
-  for (const itemId of itemIds) {
+  const mergedMembers = new Set()
+  for (const name of groupMembers[groupId] || []) {
+    const itemId = slug(canonicalName(name))
+    if (isMergedItemId(itemId)) {
+      if (mergedMembers.has(itemId)) continue
+      mergedMembers.add(itemId)
+    }
     if (catalogItems.some((item) => item.id === itemId)) {
       ingredientGroupMembers.push({ groupId, itemId })
     }

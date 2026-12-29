@@ -111,14 +111,20 @@ export function validateSeed(catalog, catalogRoot) {
   for (const [itemId, termId] of itemTermIds) {
     const name = terms.get(termId)?.namePtBr
     if (hasText(name)) {
-      if (itemsByPtBrName.has(name)) {
-        errors.push(`Nome pt-BR de item repetido: ${name} (${itemsByPtBrName.get(name)}, ${itemId}).`)
+      const key = name.trim().toLocaleLowerCase('pt-BR').normalize('NFC')
+      if (itemsByPtBrName.has(key)) {
+        errors.push(`Nome pt-BR de item repetido: ${name} (${itemsByPtBrName.get(key)}, ${itemId}).`)
       } else {
-        itemsByPtBrName.set(name, itemId)
+        itemsByPtBrName.set(key, itemId)
       }
     }
     const icon = icons.get(termId)
-    if (icon?.iconStatus === 'informed' && npcTitles.has(wikiTitleFromOfficialUrl(sources.get(icon.sourceId)?.url))) {
+    if (icon?.iconStatus !== 'informed') continue
+    const source = sources.get(icon.sourceId)
+    const wikiTitle = wikiTitleFromOfficialUrl(source?.url)
+    if (source?.kind === 'wiki' && !wikiTitle) {
+      errors.push(`A fonte wiki do ícone do item ${itemId} precisa apontar para coralisland.wiki.`)
+    } else if (npcTitles.has(wikiTitle)) {
       errors.push(`O ícone do item ${itemId} não pode vir da página de um NPC.`)
     }
   }

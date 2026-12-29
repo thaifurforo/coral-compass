@@ -35,8 +35,6 @@ const ITEM_ID_ALIASES = new Map([
   ['lily-flower', 'lily'],
   ['brussel-sprout', 'brussel-sprouts'],
 ])
-const MERGED_NPC_IDS = new Set([...GIFT_NPC_ID_ALIASES.keys(), ...GIFT_NPC_ID_ALIASES.values()])
-const MERGED_ITEM_IDS = new Set([...ITEM_ID_ALIASES.keys(), ...ITEM_ID_ALIASES.values()])
 
 function persistError(code: PersonalStateError['code'], message: string): PersonalStateError {
   return { code, message }
@@ -96,22 +94,19 @@ function readKnownGiftFacts(value: unknown): string[] {
   if (!Array.isArray(value) || value.some((entry) => typeof entry !== 'string')) {
     return []
   }
-  const knownFacts: string[] = []
-  const mergedFacts = new Set<string>()
-  for (const key of value as string[]) {
+  const seen = new Map<string, 'legacy' | 'current'>()
+  return (value as string[]).flatMap((key) => {
     const match = /^([a-z0-9]+(?:-[a-z0-9]+)*):([a-z0-9]+(?:-[a-z0-9]+)*):(love|like|dislike|hate)$/.exec(key)
-    if (!match || (!MERGED_NPC_IDS.has(match[1]) && !MERGED_ITEM_IDS.has(match[2]))) {
-      knownFacts.push(key)
-      continue
-    }
+    if (!match) return [key]
     const [, npcId, itemId, grade] = match
     const currentKey = `${GIFT_NPC_ID_ALIASES.get(npcId) ?? npcId}:${ITEM_ID_ALIASES.get(itemId) ?? itemId}:${grade}`
-    if (!mergedFacts.has(currentKey)) {
-      mergedFacts.add(currentKey)
-      knownFacts.push(currentKey)
-    }
-  }
-  return knownFacts
+    const previous = seen.get(currentKey)
+    const version = currentKey === key ? 'current' : 'legacy'
+    if (version === 'legacy' && previous) return []
+    seen.set(currentKey, version)
+    // O primeiro registro atual pode já ter sido emitido no lugar da chave antiga.
+    return previous === 'legacy' ? [] : [currentKey]
+  })
 }
 
 function readPreferenceRecord(value: unknown): Record<string, 'sell' | 'keep'> | null {
@@ -192,7 +187,7 @@ function readSharedPlayerFields(parsed: Record<string, unknown>): Omit<
   for (const [oldId, currentId] of ITEM_ID_ALIASES) {
     if (Object.hasOwn(inventory, oldId)) {
       const quantity = (inventory[currentId] ?? 0) + inventory[oldId]
-      if (!Number.isInteger(quantity)) {
+      if (!Number.isSafeInteger(quantity)) {
         return null
       }
       inventory[currentId] = quantity

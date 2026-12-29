@@ -71,6 +71,21 @@ test('a leitura reúne os ids antigos de presente sem alterar chaves desconhecid
   })
 })
 
+test('a leitura só deduplica chaves de presente que receberam uma conversão de id', () => {
+  const kept = ['charles:lily:hate', 'aaliyah:brussel-sprouts:hate', 'king-krakatoa:cockle:love']
+  const current = 'yuri:lily:hate'
+  const storage = createMemoryPersonalStorage({
+    [PERSONAL_STORAGE_KEY]: JSON.stringify({
+      ...savedState,
+      knownGiftFacts: [...kept, current, ...kept, current, 'yuri:lily-flower:hate'],
+    }),
+  })
+  expect(createPersonalStateRepository(storage).read()).toEqual({
+    ok: true,
+    document: { ...savedState, knownGiftFacts: [...kept, current, ...kept, current] },
+  })
+})
+
 test('T-49: leitura do navegador descarta array de presentes com elemento inválido', () => {
   const storage = createMemoryPersonalStorage({
     [PERSONAL_STORAGE_KEY]: JSON.stringify({ ...savedState, knownGiftFacts: ['miranjani:archer:like', 1] }),
@@ -133,6 +148,24 @@ test('a leitura reúne itens antigos sem perder estoque, preferências ou marca�
       knownGiftFacts: ['charles:lily:hate', 'king-krakatoa:brussel-sprouts:love', 'yuri:lily-flower:neutral'],
     },
   })
+})
+
+test('a leitura aceita a soma até o maior inteiro seguro e recusa acima dele', () => {
+  const storage = createMemoryPersonalStorage()
+  const repository = createPersonalStateRepository(storage)
+  const lily = Number.MAX_SAFE_INTEGER - 1
+  for (const oldQuantity of [1, 2]) {
+    storage.setItem(PERSONAL_STORAGE_KEY, JSON.stringify({
+      ...savedState,
+      inventory: { lily, 'lily-flower': oldQuantity },
+    }))
+    const result = repository.read()
+    if (oldQuantity === 1) {
+      expect(result).toMatchObject({ ok: true, document: { inventory: { lily: Number.MAX_SAFE_INTEGER } } })
+    } else {
+      expect(result).toMatchObject({ ok: false, error: { code: 'invalid-document' } })
+    }
+  }
 })
 
 test('quota estourada devolve erro explícito e preserva o documento anterior', () => {

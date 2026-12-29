@@ -122,6 +122,56 @@ test('importa presentes conhecidos com ids antigos e grava somente os ids atuais
   expect(JSON.parse(storage.getItem(PERSONAL_STORAGE_KEY) ?? 'null')).toEqual(expected)
 })
 
+test('T-61: leitura e importação preservam cada combinação de ids e exportam ids atuais', () => {
+  for (const [oldId, currentId] of [['lily-flower', 'lily'], ['brussel-sprout', 'brussel-sprouts']] as const) {
+    for (const scenario of ['antigo', 'atual', 'iguais', 'divergentes'] as const) {
+      const oldPresent = scenario !== 'atual'
+      const currentPresent = scenario !== 'antigo'
+      const state = {
+        ...savedState,
+        inventory: { ...(oldPresent ? { [oldId]: 3 } : {}), ...(currentPresent ? { [currentId]: 2 } : {}) },
+        preferences: { ...(oldPresent ? { [oldId]: 'sell' } : {}), ...(currentPresent ? { [currentId]: scenario === 'divergentes' ? 'keep' : 'sell' } : {}) },
+        museumMarks: { ...(oldPresent ? { [oldId]: true } : {}), ...(currentPresent ? { [currentId]: false } : {}) },
+        knownGiftFacts: [`krakatoa:${oldPresent ? oldId : currentId}:love`, `king-krakatoa:${currentId}:love`],
+      }
+      const expected = {
+        inventory: { [currentId]: (oldPresent ? 3 : 0) + (currentPresent ? 2 : 0) },
+        preferences: { [currentId]: scenario === 'divergentes' ? 'keep' : 'sell' },
+        museumMarks: { [currentId]: oldPresent },
+        knownGiftFacts: [`king-krakatoa:${currentId}:love`],
+      }
+      for (const method of ['navegador', 'importação'] as const) {
+        const storage = createMemoryPersonalStorage(method === 'navegador' ? { [PERSONAL_STORAGE_KEY]: JSON.stringify(state) } : {})
+        if (method === 'importação') {
+          expect(importPlayerState(JSON.stringify(state), { personalStorage: storage }).ok, `${oldId} ${scenario}`).toBe(true)
+        }
+        const exported = exportPlayerState({ personalStorage: storage })
+        expect(exported.ok, `${oldId} ${scenario} ${method}`).toBe(true)
+        if (!exported.ok) throw new Error('exportação falhou')
+        expect(JSON.parse(exported.file.contents), `${oldId} ${scenario} ${method}`).toMatchObject(expected)
+      }
+    }
+  }
+})
+
+test.each([
+  ['lily-flower', 'lily', 'navegador'], ['lily-flower', 'lily', 'importação'],
+  ['brussel-sprout', 'brussel-sprouts', 'navegador'], ['brussel-sprout', 'brussel-sprouts', 'importação'],
+] as const)('T-61: soma no limite não perde unidades (%s, %s, %s)', (oldId, currentId, method) => {
+  for (const amount of [Number.MAX_SAFE_INTEGER - 1, Number.MAX_SAFE_INTEGER]) {
+    const state = { ...savedState, inventory: { [currentId]: amount, [oldId]: 2 } }
+    const storage = createMemoryPersonalStorage(method === 'navegador' ? { [PERSONAL_STORAGE_KEY]: JSON.stringify(state) } : {})
+    if (method === 'importação') {
+      const imported = importPlayerState(JSON.stringify(state), { personalStorage: storage })
+      if (!imported.ok) continue
+    }
+    const exported = exportPlayerState({ personalStorage: storage })
+    if (!exported.ok) continue
+    const quantity = JSON.parse(exported.file.contents).inventory[currentId] as number
+    expect(BigInt(quantity), `${oldId} ${amount} ${method}`).toBe(BigInt(amount) + 2n)
+  }
+})
+
 test.each([-1, 0.5, Number.MAX_VALUE])('importação recusa soma inválida ou quantidade antiga inválida (%s)', (amount) => {
   const storage = createMemoryPersonalStorage()
   const state = { ...savedState, inventory: { lily: Number.MAX_VALUE, 'lily-flower': amount } }

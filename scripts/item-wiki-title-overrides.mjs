@@ -10,6 +10,7 @@ const MERGED_ITEM_IDS = new Map([
   ['lily-flower', 'lily'],
   ['brussel-sprout', 'brussel-sprouts'],
 ])
+const KEPT_ITEM_IDS = new Set(MERGED_ITEM_IDS.values())
 
 const MERGED_ITEM_NAMES = new Map([
   ['lily', 'Lily'],
@@ -20,6 +21,10 @@ const MERGED_ITEM_NAMES = new Map([
 export function canonicalMergedItemName(name) {
   const id = slug(name)
   return MERGED_ITEM_NAMES.get(MERGED_ITEM_IDS.get(id) ?? id) ?? name
+}
+
+export function isMergedItemId(id) {
+  return KEPT_ITEM_IDS.has(id)
 }
 
 export function canonicalItemWikiRows(rows, pages = []) {
@@ -33,9 +38,14 @@ export function canonicalItemWikiRows(rows, pages = []) {
     }
   }
   for (const [itemId, title] of OVERRIDES_BY_ITEM_ID) {
-    if (byItemId.has(itemId)) continue
+    const row = byItemId.get(itemId)
+    if (row?.types?.length || row?.officialTypes?.length) continue
     const page = pages.find((entry) => entry.wikiTitle === title && entry.officialCaptured && entry.ficha)
-    if (page) byItemId.set(itemId, { ...page.ficha, itemId, wikiTitle: title, officialCaptured: true })
+    if (page && !row) {
+      byItemId.set(itemId, { ...page.ficha, itemId, wikiTitle: title, officialCaptured: true })
+    } else if (page?.ficha.types?.length) {
+      byItemId.set(itemId, { ...row, types: page.ficha.types, officialCaptured: true })
+    }
   }
   return byItemId
 }

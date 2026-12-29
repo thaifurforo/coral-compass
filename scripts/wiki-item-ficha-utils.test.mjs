@@ -40,6 +40,38 @@ test('capturas antigas usam a ficha da flor e mantêm os presentes nos itens reu
   assert.deepEqual(gifts, [['aaliyah', 'brussel-sprouts', 'hate'], ['charles', 'lily', 'hate'], ['yuri', 'lily', 'hate']])
 })
 
+test('T-61: reingestão de tipos antigos mantém os itens reunidos e a ficha da flor', (t) => {
+  const { root, write, read, run } = ingestFixture(t)
+  copyFileSync(new URL('../catalog/catalog.json', import.meta.url), join(root, 'catalog', 'catalog.json'))
+  write('item-type-wiki.json', { entries: [
+    { itemId: 'lily', wikiTitle: 'Lily', officialTypes: ['Human'] },
+    { itemId: 'lily-flower', wikiTitle: 'Lily_(flower)', officialTypes: ['Flower'] },
+    { itemId: 'brussel-sprouts', wikiTitle: 'Brussel_sprouts', officialTypes: ['Scavengeable'] },
+  ] })
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    run('ingest-item-types.mjs')
+    const catalog = read('catalog/catalog.json')
+    assert.deepEqual(catalog.itemTypeMembers.map(({ itemId, typeId }) => [itemId, typeId]), [
+      ['brussel-sprouts', 'scavengeable'], ['lily', 'flower'],
+    ])
+    assert.ok(catalog.items.every(({ id }) => !['lily-flower', 'brussel-sprout'].includes(id)))
+    assert.equal(catalog.icons.find(({ termId }) => termId === 'lily').assetPath, 'icons/lily-flower.png')
+  }
+})
+
+test('T-61: resumo da flor sem tipos usa a ficha capturada', (t) => {
+  const { write, read, run } = ingestFixture(t)
+  write('item-wiki-ficha.json', {
+    items: [{ itemId: 'lily', wikiTitle: 'Lily_(flower)', types: [], officialCaptured: false }],
+    pages: [{ wikiTitle: 'Lily_(flower)', ficha: { types: ['Flower'] }, officialCaptured: true }],
+  })
+  run('convert-item-wiki-ficha-to-type-scrape.mjs', '.ingest/item-wiki-ficha.json')
+  const entries = read('.ingest/item-type-wiki.json').entries
+  assert.equal(entries.length, 1)
+  assert.deepEqual(entries[0].officialTypes, ['Flower'])
+  assert.equal(entries[0].officialCaptured, true)
+})
+
 test('ingestão de processamento mantém a receita da conserva com o ingrediente reunido', (t) => {
   const { root, write, read, run } = ingestFixture(t)
   copyFileSync(new URL('../catalog/catalog.json', import.meta.url), join(root, 'catalog', 'catalog.json'))
@@ -68,11 +100,13 @@ test('ingestão inicial reúne as grafias de grupo e não usa o arquivo da perso
   write('guardians.json', { offerings: [] })
   write('groups-and-guardians.json', Object.fromEntries(['Any_egg', 'Any_cheese', 'Any_butter', 'Any_flour', 'Any_oil', 'Any_mayonnaise', 'Any_coconut', 'Any_honey'].map((name) => [name, { names: [] }])))
   write('cooking-cdp.clean.json', { recipes: [] })
-  write('groups.json', { vegetables: ['Brussel sprout', 'Brussel sprouts'], fruits: [] })
+  write('groups.json', { vegetables: ['Brussel sprout', 'Brussel sprouts', 'Turnip', 'Turnip'], fruits: [] })
   write('crops.clean.json', { rows: [{ name: 'Lily', season: 'Summer crops', rank: 'D', growth: '9 days', sell: '149' }] })
   write('artisan.json', { rows: [
     { section: 'Bee house', productText: 'Lily honey', ings: ['Lily (flower)'] },
     { section: 'Bee house', productText: 'Lily honey', ings: ['Lily'] },
+    { section: 'Mason jar', productText: 'Pickled turnip', ings: ['Turnip'] },
+    { section: 'Mason jar', productText: 'Pickled turnip', ings: ['Turnip'] },
   ] })
   writeFileSync(join(root, 'catalog', 'icons', 'lily.png'), 'retrato antigo')
   copyFileSync(new URL('../catalog/icons/lily-flower.png', import.meta.url), join(root, 'catalog', 'icons', 'lily-flower.png'))
@@ -82,8 +116,12 @@ test('ingestão inicial reúne as grafias de grupo e não usa o arquivo da perso
   const icon = catalog.icons.find(({ termId }) => termId === 'lily')
   assert.equal(icon.assetPath, 'icons/lily-flower.png')
   assert.equal(catalog.sources.find(({ id }) => id === icon.sourceId).url, 'https://coralisland.wiki/wiki/Lily_(flower)')
-  assert.deepEqual(catalog.ingredientGroupMembers, [{ groupId: 'any-vegetable', itemId: 'brussel-sprouts' }])
-  assert.deepEqual(catalog.artisanUses.map(({ itemId }) => itemId), ['lily'])
+  assert.deepEqual(catalog.ingredientGroupMembers, [
+    { groupId: 'any-vegetable', itemId: 'brussel-sprouts' },
+    { groupId: 'any-vegetable', itemId: 'turnip' },
+    { groupId: 'any-vegetable', itemId: 'turnip' },
+  ])
+  assert.deepEqual(catalog.artisanUses.map(({ itemId }) => itemId), ['lily', 'turnip', 'turnip'])
 })
 
 test('ingestões de consulta e Criação preservam o item e as quantidades das grafias antigas', (t) => {
