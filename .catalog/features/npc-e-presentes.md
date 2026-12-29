@@ -72,13 +72,13 @@ A decisão de 28/12/2026 sobre o passo (b) usa os mesmos `ingredientGroups` e `i
 
 ### Decisões de execução da T-52 (#149)
 
-As decisões abaixo foram tomadas na execução da entrega (a), aplicando P-PN7 e P-PRE1. A usuária ainda será consultada sobre a conferência no jogo e sobre os textos.
+As decisões abaixo foram tomadas na execução da entrega (a), aplicando P-PN7 e P-PRE1. A usuária aprovou os textos novos em 29/12/2026; a conferência no jogo continua pendente.
 
 - A precedência por item da oficial continua valendo. Na falta de fato por item, graus contraditórios de grupos com membros confirmados bloqueiam o par e vão para conferência; não se escolhe uma categoria por prioridade. Linhas de identidade ambígua ou de alcance incerto vão para conferência sem veto aos passos (c)–(e). A linha de Kimchi de Jack não substitui as fichas oficiais que confirmam diretamente os produtos.
 - O conflito interno de `Fairy rose × Princess Miranjani` na Fandom deixa o par sem informação publicada quando a precedência alcança a Fandom.
 - `Artichoke × Ben` e a ficha de `Almond flour` foram retificados pela evidência das tabelas e dos membros de grupo. `Ball of goop` verifica a frase sem exceção.
 - Para `Beer`, a única geral visível é a de Gort. Ela aparece em linha individual. Neutros, bloqueios e ausência ficam apenas entre as exclusões de um resumo aplicável, sem linha nem grau.
-- Os rascunhos de texto abaixo foram implementados para conferência; os graus nas linhas continuam usando os nomes do jogo.
+- Os textos novos de universais abaixo foram aprovados em 29/12/2026; os graus nas linhas continuam usando os nomes do jogo.
 
 As fontes, revisões, pendências e contagens finais estão na [conferência da T-52](../data/conferencia-t52-presentes.md).
 
@@ -228,7 +228,7 @@ Duas entregas, nesta ordem:
 - A captura oficial tem 381 fatos gerais em "gosta", 58 em "não gosta" e 4 em "odeia". O total por personagem é calculado na ingestão.
 - Na ficha do NPC, dentro de cada grau: primeiro os presentes **próprios** do NPC; depois, recolhidos, os que **valem para todos**. Abrir o recolhido mostra esses itens com a mesma regra de estoque e de abertura da ficha do item.
 - Na ficha do item, preferência universal vira o resumo "Todos gostam, exceto …" no grau correspondente. As exceções com grau visível têm linha própria. Se a regra por par selecionar neutro e houver um resumo geral visível que inclua o personagem no escopo, o personagem entra só na lista de exceções, sem linha de grau.
-- Referência visual (preferência da usuária, 28/12/2026): o modelo da Fandom em `Template:Gift prefs`, com os itens próprios de cada grau e um bloco recolhido de presentes que valem para todos. Rótulos pt-BR propostos como texto de interface, a aprovar: "Todos gostam, exceto …" (gosta), "Todos não gostam, exceto …" (não gosta) e "Todos odeiam, exceto …" (odeia). São textos da interface, não nomes do jogo.
+- Referência visual (preferência da usuária, 28/12/2026): o modelo da Fandom em `Template:Gift prefs`, com os itens próprios de cada grau e um bloco recolhido de presentes que valem para todos. Rótulos pt-BR aprovados como texto de interface em 29/12/2026: "Todos amam", "Todos gostam", "Todos não gostam" e "Todos odeiam", com ", exceto …" quando houver exclusões. São textos da interface, não nomes do jogo.
 
 ## Requisitos
 
@@ -323,9 +323,9 @@ Proposta nova CA-PRE:
 | Ficha do NPC sem presentes visíveis | Nenhum presente publicado para este NPC com o filtro atual. | No gift is published for this NPC with the current filter. | rascunho |
 | Texto alternativo da ilustração | Ilustração do NPC: {nome} | NPC illustration: {name} | rascunho |
 | Ilustração ausente | A ilustração não está no catálogo. | The illustration is not in the catalog. | rascunho; segue o padrão de "O ícone não está no catálogo." |
-| Separação dos universais | Que valem para todos (N) | That apply to everyone (N) | rascunho implementado; aguarda aprovação do texto |
-| Resumo universal na ficha do item | Todos amam / Todos gostam / Todos não gostam / Todos odeiam | Everyone loves it / Everyone likes it / Everyone dislikes it / Everyone hates it | rascunho implementado; aguarda aprovação do texto |
-| Complemento quando houver exclusões | , exceto {nomes} | , except {names} | rascunho implementado; lista no idioma da tela |
+| Separação dos universais | Que valem para todos (N) | That apply to everyone (N) | aprovado em 29/12/2026 |
+| Resumo universal na ficha do item | Todos amam / Todos gostam / Todos não gostam / Todos odeiam | Everyone loves it / Everyone likes it / Everyone dislikes it / Everyone hates it | aprovado em 29/12/2026 |
+| Complemento quando houver exclusões | , exceto {nomes} | , except {names} | aprovado em 29/12/2026; lista no idioma da tela |
 
 Permanecem os textos já aprovados de Presentes: Gifts, Configurações, os dois escopos, o pedido de leitura desta versão, Voltar aos presentes.
 
