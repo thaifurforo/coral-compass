@@ -3,7 +3,7 @@ import { setInventoryQuantity } from '../runtime/inventory.ts'
 import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
-import { reportWriteError } from './personal-write.ts'
+import { useReportWriteError } from './personal-write.ts'
 import { quantityAfterStep, quantityFromDraft, quantityFromInput } from './quantity.ts'
 
 type QuantityFieldProps = {
@@ -28,6 +28,7 @@ export function QuantityField({
   onZero,
 }: QuantityFieldProps) {
   const text = copy[language]
+  const reportWriteError = useReportWriteError()
   const [draft, setDraft] = useState<string | null>(null)
   const [quantityError, setQuantityError] = useState(false)
   const increaseButton = useRef<HTMLButtonElement>(null)
@@ -38,7 +39,7 @@ export function QuantityField({
     const result = setInventoryQuantity({ itemId, quantity: nextQuantity }, { started })
 
     if (!result.ok) {
-      if (reportWriteError(result.error, started, onStartedChange)) {
+      if (reportWriteError(result.error)) {
         setQuantityError(true)
       }
       setDraft(null)

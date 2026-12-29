@@ -20,6 +20,7 @@ export function useSheetStack() {
       const title = sheetTitle()
       if (title) {
         window.scrollTo(0, sheetTopOffset(title))
+        if (document.querySelector('.persistence-alert')) revealFocusTarget(title)
         focusTitle(title)
       }
     } else if (transition.kind === 'back') {
@@ -81,5 +82,16 @@ export function revealFocusTarget(target: HTMLElement) {
   const { clientHeight, clientWidth } = document.documentElement
   if (top < 0 || bottom > clientHeight || left < 0 || right > clientWidth) {
     target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
+
+  const alert = document.querySelector('.persistence-alert')
+  if (alert) {
+    const bounds = target.getBoundingClientRect()
+    const clearance = alert.getBoundingClientRect().bottom + 4
+    if (bounds.top < clearance) {
+      window.scrollBy(0, Math.floor(bounds.top - clearance))
+    } else if (bounds.bottom > clientHeight - 4) {
+      window.scrollBy(0, Math.ceil(bounds.bottom - clientHeight + 4))
+    }
   }
 }

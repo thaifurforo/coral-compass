@@ -5,7 +5,7 @@ import type { GiftScope } from '../types/player-state.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { personalErrorText } from './error-text.ts'
-import { reportWriteError } from './personal-write.ts'
+import { useReportWriteError } from './personal-write.ts'
 
 type SettingsScreenProps = {
   language: UiLanguage
@@ -24,6 +24,7 @@ export function SettingsScreen({
 }: SettingsScreenProps) {
   const text = copy[language]
   const [validationError, setValidationError] = useState<{ message: string } | null>(null)
+  const reportWriteError = useReportWriteError()
 
   function chooseScope(next: GiftScope) {
     if (next === giftScope) {
@@ -31,7 +32,7 @@ export function SettingsScreen({
     }
     const result = setGiftScope(next, { started })
     if (!result.ok) {
-      setValidationError(reportWriteError(result.error, started, onStartedChange))
+      setValidationError(reportWriteError(result.error))
       return
     }
     setValidationError(null)

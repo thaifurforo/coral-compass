@@ -75,10 +75,11 @@ test('gravar idioma também grava a data pendente e limpa o aviso', async () => 
 
 test('importar e limpar substituem o documento em vez de reaplicar a data pendente', async () => {
   const { options, saved, stored } = await afterFailedCalendarWrite()
-  const imported = importPlayerState(saved!, options)
+  const replacement = { ...JSON.parse(saved!), day: 17 }
+  const imported = importPlayerState(JSON.stringify(replacement), options)
   assert(imported.ok)
-  expect(imported.personalState.day).toBe(12)
-  expect(JSON.parse(stored()!)).toEqual(JSON.parse(saved!))
+  expect(imported.personalState.day).toBe(17)
+  expect(JSON.parse(stored()!)).toEqual(replacement)
 
   const cleared = clearPlayerState(options)
   assert(cleared.ok)

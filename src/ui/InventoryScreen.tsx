@@ -23,7 +23,7 @@ import { ItemListControlsPanel } from './ItemListControlsPanel.tsx'
 import { inventoryEmptyListMessage, listFiltersActive } from './item-list-ui.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { personalErrorText } from './error-text.ts'
-import { reportWriteError } from './personal-write.ts'
+import { useReportWriteError } from './personal-write.ts'
 import { QuantityField } from './QuantityField.tsx'
 import { sheetControlKey } from './sheet-stack.ts'
 import { focusTitle, revealFocusTarget, screenTitle, useSheetStack } from './use-sheet-stack.ts'
@@ -74,6 +74,7 @@ function GameIcon({
 }
 
 export function InventoryScreen({ started, language, onStartedChange }: InventoryScreenProps) {
+  const reportWriteError = useReportWriteError()
   const text = copy[language]
   const [query, setQuery] = useState('')
   const [listControls, setListControlsState] = useState<ItemListControls>(() => getItemListControls())
@@ -146,7 +147,7 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
   function toggleUtensil(utensilId: string, owned: boolean) {
     const result = setUtensilOwned({ utensilId, owned: !owned }, { started })
     if (!result.ok) {
-      setValidationError(reportWriteError(result.error, started, onStartedChange))
+      setValidationError(reportWriteError(result.error))
       return
     }
     setValidationError(null)
@@ -156,7 +157,7 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
   function toggleMachine(machineId: string, owned: boolean) {
     const result = setMachineOwned({ machineId, owned: !owned }, { started })
     if (!result.ok) {
-      setValidationError(reportWriteError(result.error, started, onStartedChange))
+      setValidationError(reportWriteError(result.error))
       return
     }
     setValidationError(null)
@@ -171,7 +172,7 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
     )
 
     if (!result.ok) {
-      if (reportWriteError(result.error, started, onStartedChange)) {
+      if (reportWriteError(result.error)) {
         setMasteryError(true)
       }
       setValidationError(null)

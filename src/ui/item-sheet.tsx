@@ -9,7 +9,7 @@ import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { personalErrorText } from './error-text.ts'
-import { reportWriteError } from './personal-write.ts'
+import { useReportWriteError } from './personal-write.ts'
 import { MarkStateButton } from './MarkStateButton.tsx'
 import { QuantityField } from './QuantityField.tsx'
 import { sheetControlKey } from './sheet-stack.ts'
@@ -80,11 +80,12 @@ export function ItemSheetScreen({
 }) {
   const text = copy[language]
   const [validationError, setValidationError] = useState<{ message: string } | null>(null)
+  const reportWriteError = useReportWriteError()
   const result = getItem({ itemId, language })
 
   function applyWrite(next: ReturnType<typeof setPreference>) {
     if (!next.ok) {
-      setValidationError(reportWriteError(next.error, started, onStartedChange))
+      setValidationError(reportWriteError(next.error))
       return
     }
     setValidationError(null)

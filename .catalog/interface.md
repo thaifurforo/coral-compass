@@ -266,6 +266,8 @@ Carregamento do catálogo é local e curto. Mesmo assim, a abertura não pode pa
 
 Textos de botão, estado, mensagem e rótulo acessível acompanham o idioma. Erro de gravação e de carga do catálogo é escolhido pelo código do erro, não pela mensagem interna. A interface não traduz nomes do jogo. O catálogo resolve os nomes conforme domínio: o jogo local precede a wiki oficial, e só demonstração do jogo comprova texto localizado. Quando faltar comprovação, a coleta usa lote manual com sugestões e campo livre ou pede imagem. Nunca usa ilustração representativa. A Fandom só confere divergência. Nomes editoriais aprovados e preservados aparecem apenas com a referência registrada exigida pelo contrato.
 
+O aviso de falha de gravação aparece uma vez, permanece no topo da janela durante a rolagem e é anunciado a cada nova falha. A validação de quantidade continua junto ao campo.
+
 ## 9. Gate de arquitetura
 
 | Impacto | Sim ou não | Detalhe |

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { rememberAppSession } from '../runtime/app-session.ts'
 import { getCalendarForm, rememberCalendarSession } from '../runtime/calendar.ts'
 import { publicAssetUrl } from '../runtime/public-assets.ts'
@@ -22,10 +22,12 @@ import { dateSummaryText, type UiLanguage } from './date-summary.ts'
 import { catalogErrorText, personalErrorText } from './error-text.ts'
 import { GiftsScreen } from './GiftsScreen.tsx'
 import { InventoryScreen } from './InventoryScreen.tsx'
+import { PersistenceErrorContext } from './personal-write.ts'
 import { RecipesScreen } from './RecipesScreen.tsx'
 import { SearchScreen } from './search-screen.tsx'
 import { SettingsScreen } from './SettingsScreen.tsx'
 import { TAB_ORDER, tabLabel, type TabId } from './tabs.ts'
+import { revealFocusTarget } from './use-sheet-stack.ts'
 
 function TabIcon({ id }: { id: TabId }) {
   if (id === 'busca') {
@@ -94,6 +96,7 @@ export function App() {
   const [personalOpen, setPersonalOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [personalError, setPersonalError] = useState<PersonalStateError | null>(null)
+  const [persistenceAttempt, setPersistenceAttempt] = useState(0)
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false)
 
   useEffect(() => {
@@ -109,9 +112,11 @@ export function App() {
 
   const text = copy[language]
   const personalState = started?.ok ? started.personalState : null
-  const persistenceError = started?.ok ? started.persistenceError : null
+  const persistenceError = started?.ok ? started.persistenceError
+    : personalOpen && (personalError?.code === 'quota-exceeded' || personalError?.code === 'unavailable')
+      ? personalError
+      : null
   const calendarForm = started?.ok ? getCalendarForm(language) : null
-  const calendarVisible = tab === 'calendario' && !personalOpen && !settingsOpen
   const dateText = dateSummaryText(
     {
       day: personalState?.day ?? null,
@@ -120,6 +125,13 @@ export function App() {
     },
     language,
   )
+
+  useLayoutEffect(() => {
+    const active = document.activeElement
+    if (persistenceError && active instanceof HTMLElement && active !== document.body) {
+      revealFocusTarget(active)
+    }
+  }, [persistenceError, persistenceAttempt, language])
 
   function chooseLanguage(next: string) {
     if (!isAppLanguage(next)) {
@@ -130,6 +142,7 @@ export function App() {
       return
     }
     const switched = persistLanguage(started.personalState, { language: next })
+    if (switched.persistenceError) setPersistenceAttempt((attempt) => attempt + 1)
     rememberCalendarSession(started.catalog, switched.personalState)
     rememberAppSession({
       catalog: started.catalog,
@@ -166,24 +179,27 @@ export function App() {
   }
 
   function handleStartedChange(next: StartedApp) {
-    if (next.personalState !== personalState) {
-      rememberCalendarSession(next.catalog, next.personalState)
-      rememberAppSession({
-        catalog: next.catalog,
-        language: next.language,
-        personalState: next.personalState,
-      })
-    }
+    rememberCalendarSession(next.catalog, next.personalState)
+    rememberAppSession({
+      catalog: next.catalog,
+      language: next.language,
+      personalState: next.personalState,
+    })
     setStarted(next)
   }
 
+  function handlePersistenceError(error: PersonalStateError) {
+    setStarted((current) => current?.ok ? { ...current, persistenceError: error } : current)
+    setPersistenceAttempt((attempt) => attempt + 1)
+  }
+
   function handlePersonalWriteError(error: PersonalStateError) {
-    if (error.code === 'invalid-file' || !started?.ok) {
+    if (error.code === 'invalid-file') {
       setPersonalError(error)
       return
     }
-    setPersonalError(null)
-    setStarted((current) => current?.ok ? { ...current, persistenceError: error } : current)
+    setPersonalError(started?.ok ? null : error)
+    handlePersistenceError(error)
   }
 
   function handleDownloadCopy() {
@@ -225,8 +241,17 @@ export function App() {
     setClearConfirmOpen(false)
   }
 
-  return (
-    <div className="app-shell">
+  const app = (
+    <div className="app-shell" onFocusCapture={(event) => {
+      if (persistenceError && event.target instanceof HTMLElement) revealFocusTarget(event.target)
+    }}>
+      {persistenceError ? (
+        <div className="status-state persistence-alert">
+          <p key={persistenceAttempt} className="alert" role="alert">
+            {personalErrorText(persistenceError, language)}
+          </p>
+        </div>
+      ) : null}
       <header className="site-header">
         <div className="brand">
           <img className="brand-mark" src={publicAssetUrl('logo-mark.png')} alt="" />
@@ -300,13 +325,6 @@ export function App() {
       </nav>
 
       <main className="content">
-        {persistenceError && !calendarVisible ? (
-          <section className="status-state">
-            <p className="alert" role="alert">
-              {personalErrorText(persistenceError, language)}
-            </p>
-          </section>
-        ) : null}
         {!started ? (
           <section className="status-state">
             <p className="body-text">{text.catalogLoading}</p>
@@ -412,8 +430,8 @@ export function App() {
         ) : (
           <CalendarScreen
             language={language}
-            persistenceError={started.persistenceError}
             onCalendarApplied={({ personalState, persistenceError }) => {
+              if (persistenceError) setPersistenceAttempt((attempt) => attempt + 1)
               setStarted((current) => {
                 if (!current?.ok) {
                   return current
@@ -430,4 +448,6 @@ export function App() {
       </main>
     </div>
   )
+
+  return <PersistenceErrorContext value={handlePersistenceError}>{app}</PersistenceErrorContext>
 }
