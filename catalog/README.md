@@ -1,6 +1,6 @@
 # Catálogo do MVP
 
-Versão: `mvp-0.8.1`
+Versão: `mvp-0.8.2`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26. Os tipos de item foram relidos nessa wiki em 2026-12-27. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. Ícones seguem a ordem jogo local, wiki oficial e anexo manual quando ainda pendentes. As fontes são `game-icon`, `wiki` e `manual-icon`. O arquivo publicado fica em `catalog/icons/`. Item, receita ou termo sem arquivo fica com `iconStatus` `missing`. Ilustração representativa não é usada.
 
@@ -141,9 +141,28 @@ Os grupos são Any gem (Qualquer gema), Any bar (Qualquer barra), Any kelp (Qual
 
 Outros 67 NPCs têm nome próprio sem título e mantêm a grafia original, com `preserved-name`, fonte `npc-preserved-name` e a chave ou a página de referência em `ptBrReference`. Esse estado não afirma que o nome foi conferido na tela.
 
-Com isso, o catálogo tem 1667 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name` e 2 `unconfirmed`. Os dois pendentes são `krakatoa` e `miranjani`, tratados na [issue #144](https://github.com/thaifurforo/coral-compass/issues/144).
+Com isso, o catálogo tem 1667 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name` e 9 `unconfirmed`. Os pendentes são `krakatoa` e `miranjani`, tratados na [issue #144](https://github.com/thaifurforo/coral-compass/issues/144), e os 7 [desbloqueios compartilhados](#desbloqueios-compartilhados).
 
 Cada termo com `ptBrSourceId` tem um só rastro `namePtBr` em `fieldTraces`, com essa mesma fonte. O rastro anterior foi substituído, porque o domínio aceita um rastro por campo.
+
+## Desbloqueios compartilhados
+
+Receita do menu Criação cujo desbloqueio não é um nível de Domínio aponta para um termo do tipo `unlock` em `unlockTermId`. O campo é opcional. `unlockText` continua com o original da fonte, e o `nameEn` do termo precisa ser igual a ele. O nível de Domínio continua em `unlockMasteryId` e `unlockLevel`, sem esse termo.
+
+Os 7 textos vêm da tabela Crafting de `coralisland.wiki` e nenhum foi demonstrado na tela do jogo. Todos ficam `unconfirmed`: em pt-BR, o aplicativo mostra o original e o aviso. A presença do texto no arquivo do jogo não serve de confirmação.
+
+| Termo | Original | Receitas |
+|---|---|---:|
+| `unlock-started-with` | Started with | 8 |
+| `unlock-lings-lab` | Lings Lab | 3 |
+| `unlock-oracles-chamber` | Develop at Oracle's Chamber, after unlocking underwater farming. | 7 |
+| `unlock-underwater-farm` | Unlock underwater farm | 1 |
+| `unlock-harvest-bronze-kelp` | harvest a Bronze kelp | 1 |
+| `unlock-mine-bronze-ore` | mine a Bronze ore | 1 |
+| `unlock-song-of-the-sea` | Complete Song of the Sea quest | 1 |
+| Total | | 22 |
+
+O nome Town Rank, no rótulo e nos avisos do Calendário, também continua em inglês nos dois idiomas até a conferência na tela. Ele fica nos textos da interface e não tem termo no catálogo.
 
 ## Auditoria de traduções e ícones
 
@@ -151,7 +170,7 @@ Execute `npm run audit:catalog` ou `node scripts/audit-catalog.mjs`. O comando l
 
 Cada lacuna identifica a entidade, o campo e o motivo. O relatório distingue tradução sem confirmação, inglês registrado para revalidação, evidência insuficiente e fonte ausente. Para ícones, distingue a ausência de imagem no catálogo de um arquivo ausente ou inválido. A verificação local dos PNGs confere a assinatura, as dimensões, a presença de dados de imagem e a integridade dos blocos. Os desbloqueios de texto livre são agrupados pelo original e trazem os IDs das receitas. Para uma receita sem ícone próprio com produto no catálogo, o relatório registra o vínculo com o produto para reaproveitar sua imagem.
 
-Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.1`, restam 2 termos sem confirmação. Os 72 registros de inglês continuam listados em `englishReview`, porque a auditoria conta todo `game-shows-english`, inclusive o já conferido na tela.
+Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.2`, há 9 termos sem confirmação, contando os 7 de desbloqueio. Os desbloqueios continuam também agrupados pelo original, como `texto-a-localizar`. Os 72 registros de inglês continuam listados em `englishReview`, porque a auditoria conta todo `game-shows-english`, inclusive o já conferido na tela.
 
 ## Ingestão
 
@@ -159,7 +178,7 @@ A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-cr
 
 O efeito de cada ingestão sobre os nomes em pt-BR varia:
 
-- `scripts/ingest-criacao.mjs`, `scripts/ingest-item-types.mjs` e `scripts/ingest-npc-gifts.mjs` recriam termos e restauram a decisão de idioma já publicada quando o id, o tipo de termo e o nome em inglês são os mesmos. Termo novo entra como `unconfirmed` até a revisão.
+- `scripts/ingest-criacao.mjs`, `scripts/ingest-item-types.mjs` e `scripts/ingest-npc-gifts.mjs` recriam termos e restauram a decisão de idioma já publicada quando o id, o tipo de termo e o nome em inglês são os mesmos. Termo novo entra como `unconfirmed` até a revisão. `scripts/ingest-criacao.mjs` também mantém `unlockTermId` quando a receita continua com o mesmo `unlockText`; com outro texto, a receita fica sem o termo até a revisão.
 - `scripts/ingest-consulta-crafting.mjs` não recria termo existente. Termo novo entra como `unconfirmed`.
 - `scripts/ingest-processamento.mjs` mantém os termos existentes. Receita ainda sem nome confirmado recebe o nome, o estado e a fonte do grupo ou do item que produz, se ele já tiver nome `confirmed` ou `game-shows-english`.
 - `scripts/ingest-beach-shells.mjs` grava nas 7 conchas e em Ground beetle o nome e o estado que o mapeador encontra na captura, mesmo que já exista um nome publicado.

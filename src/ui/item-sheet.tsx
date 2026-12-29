@@ -8,6 +8,7 @@ import {
 import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
+import { personalErrorText, type WriteError } from './error-text.ts'
 import { MarkStateButton } from './MarkStateButton.tsx'
 import { QuantityField } from './QuantityField.tsx'
 
@@ -72,12 +73,12 @@ export function ItemSheetScreen({
   backLabel?: string
 }) {
   const text = copy[language]
-  const [persistError, setPersistError] = useState<string | null>(null)
+  const [persistError, setPersistError] = useState<WriteError | null>(null)
   const result = getItem({ itemId, language })
 
   function applyWrite(next: ReturnType<typeof setPreference>) {
     if (!next.ok) {
-      setPersistError(next.error.message)
+      setPersistError(next.error)
       return
     }
     setPersistError(null)
@@ -114,7 +115,7 @@ export function ItemSheetScreen({
         </div>
       </div>
 
-      {persistError ? <p className="alert">{persistError}</p> : null}
+      {persistError ? <p className="alert" role="alert">{personalErrorText(persistError, language)}</p> : null}
 
       <section className="sheet-block">
         <h2>{text.stockTitle}</h2>

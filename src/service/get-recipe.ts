@@ -11,6 +11,7 @@ import type {
 import type { PlayerState } from '../types/player-state.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
+import { resolveUnlockName } from './unlock-name.ts'
 
 export const UNKNOWN_RECIPE_MESSAGE = 'A receita não está no catálogo.'
 
@@ -116,30 +117,6 @@ export function getRecipe(input: {
   const machine = recipe.machineId
     ? input.catalog.machines.find((entry) => entry.id === recipe.machineId)
     : undefined
-  let unlockName = null
-  if (recipe.kind === 'crafting') {
-    if (recipe.unlockKind === 'mastery' && recipe.unlockMasteryId) {
-      const mastery = input.catalog.masteries.find((entry) => entry.id === recipe.unlockMasteryId)
-      const masteryName = displayForTerm(
-        input.catalog,
-        mastery?.termId ?? recipe.unlockMasteryId,
-        input.language,
-      )
-      unlockName = {
-        text: `${masteryName.text} ${recipe.unlockLevel ?? ''}`.trim(),
-        language: input.language,
-        ptBrConfirmed: masteryName.ptBrConfirmed,
-        ptBrResolved: masteryName.ptBrResolved,
-      }
-    } else {
-      unlockName = {
-        text: recipe.unlockText?.trim() || recipe.unlockKind || '',
-        language: input.language,
-        ptBrConfirmed: false,
-        ptBrResolved: false,
-      }
-    }
-  }
 
   return {
     ok: true,
@@ -161,7 +138,7 @@ export function getRecipe(input: {
         recipe.kind === 'processing'
           ? (recipe.processingTimeStatus ?? (recipe.processingTime ? 'informed' : 'missing'))
           : null,
-      unlockName,
+      unlockName: resolveUnlockName(input.catalog, recipe, input.language),
     },
   }
 }

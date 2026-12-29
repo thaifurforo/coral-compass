@@ -59,3 +59,14 @@ test('os textos de museu, templo e preferência acompanham o idioma da interface
   expect(copy.en.museumCanDonate).toBe('This item can be donated to the museum.')
   expect(copy.en.templeNone).toBe('This item is not used in a temple offering.')
 })
+
+test('texto igual nos dois idiomas é intencional ou segue listado como pendência', () => {
+  const intentional = ['portuguese', 'english', 'giftNpcLabel']
+  const pendingGameText = ['calendarRank']
+  const keys = Object.keys(copy.en) as Array<keyof typeof copy.en>
+
+  expect(Object.keys(copy['pt-BR']).sort()).toEqual([...keys].sort())
+  expect(keys.filter((key) => copy.en[key] === copy['pt-BR'][key]).sort()).toEqual(
+    [...intentional, ...pendingGameText].sort(),
+  )
+})

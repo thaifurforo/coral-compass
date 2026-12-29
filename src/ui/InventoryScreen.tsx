@@ -22,6 +22,7 @@ import { copy } from './copy.ts'
 import { ItemListControlsPanel } from './ItemListControlsPanel.tsx'
 import { inventoryEmptyListMessage, listFiltersActive } from './item-list-ui.ts'
 import type { UiLanguage } from './date-summary.ts'
+import { personalErrorText, type WriteError } from './error-text.ts'
 import { ItemSheetScreen } from './item-sheet.tsx'
 import { QuantityField } from './QuantityField.tsx'
 import { RecipeSheetScreen } from './recipe-sheet.tsx'
@@ -82,8 +83,8 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
   const machines = useMemo(() => listMachines(started, language), [started, language])
   const masteries = useMemo(() => listMasteries(started, language), [started, language])
   const [masteryDrafts, setMasteryDrafts] = useState<Record<string, string>>({})
-  const [masteryError, setMasteryError] = useState<string | null>(null)
-  const [persistError, setPersistError] = useState<string | null>(null)
+  const [masteryError, setMasteryError] = useState(false)
+  const [persistError, setPersistError] = useState<WriteError | null>(null)
 
   const unconfirmedItems = language === 'pt-BR' && items.some((item) => !item.displayName.ptBrResolved)
   const unconfirmedUtensils =
@@ -103,7 +104,7 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
   function toggleUtensil(utensilId: string, owned: boolean) {
     const result = setUtensilOwned({ utensilId, owned: !owned }, { started })
     if (!result.ok) {
-      setPersistError(result.error.message)
+      setPersistError(result.error)
       return
     }
     setPersistError(null)
@@ -113,7 +114,7 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
   function toggleMachine(machineId: string, owned: boolean) {
     const result = setMachineOwned({ machineId, owned: !owned }, { started })
     if (!result.ok) {
-      setPersistError(result.error.message)
+      setPersistError(result.error)
       return
     }
     setPersistError(null)
@@ -129,9 +130,9 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
 
     if (!result.ok) {
       if ('code' in result.error) {
-        setPersistError(result.error.message)
+        setPersistError(result.error)
       } else {
-        setMasteryError(text.invalidMasteryLevel)
+        setMasteryError(true)
         setPersistError(null)
       }
       setMasteryDrafts((current) => ({
@@ -141,7 +142,7 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
       return
     }
 
-    setMasteryError(null)
+    setMasteryError(false)
     setPersistError(null)
     setMasteryDrafts((current) => {
       const next = { ...current }
@@ -210,8 +211,8 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
         </div>
       </div>
 
-      {persistError ? <p className="alert">{persistError}</p> : null}
-      {masteryError ? <p className="alert">{masteryError}</p> : null}
+      {persistError ? <p className="alert" role="alert">{personalErrorText(persistError, language)}</p> : null}
+      {masteryError ? <p className="alert" role="alert">{text.invalidMasteryLevel}</p> : null}
       {unconfirmedItems ? <p className="alert">{text.unconfirmedPtBr}</p> : null}
 
       <div className="field search-field">

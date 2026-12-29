@@ -122,6 +122,14 @@ export function validateSeed(catalog, catalogRoot) {
     }
   }
 
+  for (const recipe of catalog.recipes ?? []) {
+    if (recipe.unlockTermId == null) continue
+    const term = terms.get(recipe.unlockTermId)
+    if (term?.kind !== 'unlock' || term.nameEn !== recipe.unlockText || recipe.unlockKind === 'mastery') {
+      errors.push(`O desbloqueio de ${recipe.id} precisa de um termo unlock com o mesmo original e não vale para Domínio.`)
+    }
+  }
+
   const npcIds = new Set((catalog.npcs ?? []).map((npc) => npc.id))
   for (const entry of catalog.npcs ?? []) {
     if (!terms.has(entry.termId)) {

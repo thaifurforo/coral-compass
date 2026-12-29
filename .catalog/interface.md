@@ -248,6 +248,7 @@ Carregamento do catálogo é local e curto. Mesmo assim, a abertura não pode pa
 - Todo campo tem rótulo visível.
 - Aba ativa usa `aria-current="page"`.
 - Ícone do jogo tem texto alternativo com o nome exibido. Ícone só decorativo fica oculto para leitor de tela.
+- Erro que surge depois de uma ação usa `role="alert"`, para o leitor de tela anunciar a mudança.
 - Foco visível em campo, botão, aba e resultado.
 - A ordem do teclado segue cabeçalho, abas e conteúdo.
 - A interface funciona em desktop e celular, com cinco abas na faixa de navegação.
@@ -255,7 +256,7 @@ Carregamento do catálogo é local e curto. Mesmo assim, a abertura não pode pa
 
 ## 8. Idioma na interface
 
-Textos de botão, estado e mensagem acompanham o idioma. A interface não traduz nomes do jogo. O catálogo resolve os nomes conforme domínio: o jogo local precede a wiki oficial, e só demonstração do jogo comprova texto localizado. Quando faltar comprovação, a coleta usa lote manual com sugestões e campo livre ou pede imagem. Nunca usa ilustração representativa. A Fandom só confere divergência. Nomes editoriais aprovados e preservados aparecem apenas com a referência registrada exigida pelo contrato.
+Textos de botão, estado, mensagem e rótulo acessível acompanham o idioma. Erro de gravação e de carga do catálogo é escolhido pelo código do erro, não pela mensagem interna. A interface não traduz nomes do jogo. O catálogo resolve os nomes conforme domínio: o jogo local precede a wiki oficial, e só demonstração do jogo comprova texto localizado. Quando faltar comprovação, a coleta usa lote manual com sugestões e campo livre ou pede imagem. Nunca usa ilustração representativa. A Fandom só confere divergência. Nomes editoriais aprovados e preservados aparecem apenas com a referência registrada exigida pelo contrato.
 
 ## 9. Gate de arquitetura
 

@@ -3,6 +3,7 @@ import { setInventoryQuantity } from '../runtime/inventory.ts'
 import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
+import { personalErrorText, type WriteError } from './error-text.ts'
 import { quantityAfterStep, quantityFromDraft, quantityFromInput } from './quantity.ts'
 
 type QuantityFieldProps = {
@@ -26,8 +27,8 @@ export function QuantityField({
 }: QuantityFieldProps) {
   const text = copy[language]
   const [draft, setDraft] = useState<string | null>(null)
-  const [quantityError, setQuantityError] = useState<string | null>(null)
-  const [persistError, setPersistError] = useState<string | null>(null)
+  const [quantityError, setQuantityError] = useState(false)
+  const [persistError, setPersistError] = useState<WriteError | null>(null)
   const value = draft ?? String(quantity)
   const displayedQuantity = quantityFromDraft(draft, quantity)
 
@@ -36,16 +37,16 @@ export function QuantityField({
 
     if (!result.ok) {
       if ('code' in result.error) {
-        setPersistError(result.error.message)
+        setPersistError(result.error)
       } else {
-        setQuantityError(text.invalidQuantity)
+        setQuantityError(true)
         setPersistError(null)
       }
       setDraft(String(quantity))
       return false
     }
 
-    setQuantityError(null)
+    setQuantityError(false)
     setPersistError(null)
     setDraft(null)
     onStartedChange(result.started)
@@ -62,8 +63,8 @@ export function QuantityField({
 
   return (
     <div className="field quantity-field">
-      {persistError ? <p className="alert">{persistError}</p> : null}
-      {quantityError ? <p className="alert">{quantityError}</p> : null}
+      {persistError ? <p className="alert" role="alert">{personalErrorText(persistError, language)}</p> : null}
+      {quantityError ? <p className="alert" role="alert">{text.invalidQuantity}</p> : null}
       <label htmlFor={inputId}>{text.quantity}</label>
       <div className="quantity-controls">
         <button

@@ -125,6 +125,7 @@ export type CatalogRecipe = {
   unlockMasteryId?: string | null
   unlockLevel?: number | null
   unlockText?: string | null
+  unlockTermId?: string
 }
 
 export type RecipeIngredient = {
@@ -437,7 +438,10 @@ export type ItemListControls = {
   sort: ItemListSort
 }
 
+export type CatalogLoadErrorCode = 'unreadable' | 'invalid' | 'version-mismatch'
+
 export type CatalogLoadError = {
+  code: CatalogLoadErrorCode
   message: string
   items: []
 }
