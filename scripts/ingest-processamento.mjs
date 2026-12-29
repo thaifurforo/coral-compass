@@ -310,6 +310,7 @@ function publishRecipe(catalog, recipe, ingredients, sourceId) {
 
 function resolveIngredient(catalog, name, sourceId) {
   const group = catalog.ingredientGroups.find((entry) => {
+    if (entry.giftOnly) return false
     const term = catalog.terms.find((item) => item.id === entry.termId)
     return term && fold(term.nameEn) === fold(name)
   })

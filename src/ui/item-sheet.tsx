@@ -322,7 +322,10 @@ export function ItemSheetScreen({
             {item.giftSaveReadingNotice.message}
           </p>
         ) : null}
-        {item.giftPreferences.length === 0 && !item.giftSaveReadingNotice ? (
+        {item.giftUniversal ? (
+          <p className="body-text">{item.giftUniversal.message}</p>
+        ) : null}
+        {item.giftPreferences.length === 0 && !item.giftUniversal && !item.giftSaveReadingNotice ? (
           <p className="body-text">{text.giftPreferencesEmpty}</p>
         ) : null}
         {item.giftPreferences.length > 0 ? (

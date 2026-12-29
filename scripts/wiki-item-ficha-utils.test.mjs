@@ -29,7 +29,7 @@ function assertMergedItems(catalog) {
   assert.equal(catalog.icons.find(({ termId }) => termId === 'lily').assetPath, 'icons/lily-flower.png')
 }
 
-test('capturas antigas usam a ficha da flor e mantêm os presentes nos itens reunidos', (t) => {
+test('capturas antigas de tipo usam a ficha da flor e os itens reunidos', (t) => {
   const { root, write, read, run } = ingestFixture(t)
   const info = (itemId, wikiTitle, types, hate) => ({ itemId, wikiTitle, types, gifting: { hate }, officialCaptured: true })
   write('item-wiki-ficha.json', { items: [
@@ -43,11 +43,7 @@ test('capturas antigas usam a ficha da flor e mantêm os presentes nos itens reu
     run('convert-item-wiki-ficha-to-type-scrape.mjs', '.ingest/item-wiki-ficha.json')
     const types = read('.ingest/item-type-wiki.json').entries.map(({ itemId, officialTypes }) => [itemId, officialTypes])
     assert.deepEqual(types, [['lily', ['Flower']], ['brussel-sprouts', ['Scavengeable']]])
-    run('ingest-npc-gifts.mjs')
-    const catalog = read('catalog/catalog.json')
-    assertMergedItems(catalog)
-    const gifts = catalog.giftPreferences.map(({ npcId, itemId, grade }) => [npcId, itemId, grade])
-    assert.deepEqual(gifts, [['aaliyah', 'brussel-sprouts', 'hate'], ['charles', 'lily', 'hate'], ['yuri', 'lily', 'hate']])
+    assertMergedItems(read('catalog/catalog.json'))
   }
 })
 
@@ -83,16 +79,24 @@ test('T-61: resumo da flor sem tipos usa a ficha capturada', (t) => {
   assert.equal(entries[0].officialCaptured, true)
 })
 
-test('T-61: resumo da flor sem presentes usa a ficha capturada', (t) => {
+test('T-61: a ingestão de presentes usa a ficha da flor e não a página da personagem', (t) => {
   const { root, write, read, run } = ingestFixture(t)
-  write('item-wiki-ficha.json', {
-    items: [{ itemId: 'lily', wikiTitle: 'Lily_(flower)', types: ['Flower'], gifting: null, officialCaptured: true }],
-    pages: [{ wikiTitle: 'Lily_(flower)', ficha: { types: ['Flower'], gifting: { hate: ['Charles', 'Yuri'] } }, officialCaptured: true }],
+  const page = (wikitext) => ({ ns: 0, revid: 1, categories: [], wikitext })
+  write('wiki-pages.json', {
+    capturedAt: '2026-12-29',
+    pages: {
+      'Module:Gifted item': { ns: 828, wikitext: "local order = {'love', 'like', 'neutral', 'dislike', 'hate'}" },
+      'Module:Gifted item/data': { ns: 828, wikitext: "return {'Aaliyah', 'Ben', 'Charles', 'Yuri'}" },
+      Lily: page('{{Infobox character}}\n{{Gifted item|hate=Ben}}'),
+      'Lily (flower)': page('{{Infobox item}}\n{{Gifted item|hate=Charles; Yuri}}'),
+      'Brussel sprouts': page('{{Infobox item}}\n{{Gifted item|hate=Aaliyah}}'),
+    },
   })
+  write('fandom-gift-categories.json', {})
   copyFileSync(new URL('../catalog/catalog.json', import.meta.url), join(root, 'catalog', 'catalog.json'))
   run('ingest-npc-gifts.mjs')
   const gifts = read('catalog/catalog.json').giftPreferences.map(({ npcId, itemId, grade }) => [npcId, itemId, grade])
-  assert.deepEqual(gifts, [['charles', 'lily', 'hate'], ['yuri', 'lily', 'hate']])
+  assert.deepEqual(gifts, [['aaliyah', 'brussel-sprouts', 'hate'], ['charles', 'lily', 'hate'], ['yuri', 'lily', 'hate']])
 })
 
 test('ingestão de processamento mantém a receita da conserva com o ingrediente reunido', (t) => {

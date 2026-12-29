@@ -1,6 +1,6 @@
 # Catálogo do MVP
 
-Versão: `mvp-0.8.8`
+Versão: `mvp-0.8.9`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26. Os tipos de item foram relidos nessa wiki em 2026-12-27. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. Ícones seguem a ordem jogo local, wiki oficial e anexo manual quando ainda pendentes. As fontes são `game-icon`, `wiki` e `manual-icon`. O arquivo publicado fica em `catalog/icons/`. Item, receita ou termo sem arquivo fica com `iconStatus` `missing`. Ilustração representativa não é usada.
 
@@ -183,7 +183,9 @@ Os grupos são Any gem (Qualquer gema), Any bar (Qualquer barra), Any kelp (Qual
 
 Outros 67 NPCs têm nome próprio sem título e mantêm a grafia original, com `preserved-name`, fonte `npc-preserved-name` e a chave ou a página de referência em `ptBrReference`. Esse estado não afirma que o nome foi conferido na tela.
 
-O catálogo tem 1.657 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name`, 7 `editorial-approved` e nenhum `unconfirmed`. Em 29/12/2026, a [T-49](https://github.com/thaifurforo/coral-compass/issues/144) reuniu os cadastros duplicados de Rei Krakatoa e Princesa Miranjani. Ficaram 71 NPCs e 1.645 preferências de presente. Veja a [conferência na wiki oficial](../.catalog/data/scrape-previo.md#conferência-da-t-49-29122026).
+O catálogo tem 1.657 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name`, 7 `editorial-approved` e nenhum `unconfirmed`. Com a T-52, há **55.922 pares de presente visíveis para 71 NPCs**, entre próprios e gerais. Os números por passo e as pendências constam na [conferência da T-52](../.catalog/data/conferencia-t52-presentes.md).
+
+Em 29/12/2026, a [T-49](https://github.com/thaifurforo/coral-compass/issues/144) reuniu os cadastros duplicados de Rei Krakatoa e Princesa Miranjani. O catálogo daquela entrega ficou com 71 NPCs e 1.645 preferências de presente. Veja a [conferência na wiki oficial](../.catalog/data/scrape-previo.md#conferência-da-t-49-29122026).
 
 Cada termo com `ptBrSourceId` tem um só rastro `namePtBr` em `fieldTraces`, com essa mesma fonte. O rastro anterior foi substituído, porque o domínio aceita um rastro por campo.
 
@@ -267,7 +269,7 @@ A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-cr
 
 O efeito de cada ingestão sobre os nomes em pt-BR varia:
 
-- `scripts/ingest-criacao.mjs`, `scripts/ingest-item-types.mjs` e `scripts/ingest-npc-gifts.mjs` recriam termos e restauram a decisão de idioma já publicada quando o id, o tipo de termo e o nome em inglês são os mesmos. Termo novo entra como `unconfirmed` até a revisão. `scripts/ingest-criacao.mjs` também mantém `unlockTermId` quando a receita continua com o mesmo `unlockText`; com outro texto, a receita fica sem o termo até a revisão.
+- `scripts/ingest-criacao.mjs` e `scripts/ingest-item-types.mjs` recriam termos e restauram a decisão de idioma já publicada quando o id, o tipo de termo e o nome em inglês são os mesmos. Termo novo entra como `unconfirmed` até a revisão. `scripts/ingest-criacao.mjs` também mantém `unlockTermId` quando a receita continua com o mesmo `unlockText`; com outro texto, a receita fica sem o termo até a revisão. `scripts/ingest-npc-gifts.mjs` preserva diretamente os termos e usa as [capturas locais da T-52](../.catalog/data/conferencia-t52-presentes.md#reprodução-offline).
 - `scripts/ingest-consulta-crafting.mjs` não recria termo existente. Termo novo entra como `unconfirmed`.
 - `scripts/ingest-processamento.mjs` mantém o manifesto e os termos existentes. Só receita com nome `unconfirmed` pode receber o nome, o estado e a fonte do item que produz, se ele já tiver nome `confirmed` ou `game-shows-english`.
 - `scripts/ingest-beach-shells.mjs` grava nas 7 conchas e em Ground beetle o nome e o estado que o mapeador encontra na captura, mesmo que já exista um nome publicado.

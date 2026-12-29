@@ -107,7 +107,7 @@ export function resolveIconCandidates(catalog, candidates) {
   }
 
   const requests = new Map()
-  for (const { termId } of [...catalog.items, ...catalog.ingredientGroups]) {
+  for (const { termId } of [...catalog.items, ...catalog.ingredientGroups.filter((group) => !group.giftOnly)]) {
     if (isMissing(termId)) requests.set(termId, [])
   }
   for (const candidate of candidates) {

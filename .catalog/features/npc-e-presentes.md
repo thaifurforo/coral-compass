@@ -10,7 +10,7 @@ A aba Presentes segue o padrão da Busca, com lista de NPCs, busca, filtro namor
 
 A captura prévia dos dados da wiki que sustenta a completude fica em `../data/scrape-previo.md`. Este módulo só referencia essa captura; ela não é repetida aqui.
 
-## Situação atual
+## Situação antes da T-52
 
 Conferido no código e no catálogo (`catalog/catalog.json`, versão `mvp-0.8.5`):
 
@@ -70,16 +70,28 @@ Título diferente não é ausência. Antes de recorrer à Fandom por ausência n
 
 A decisão de 28/12/2026 sobre o passo (b) usa os mesmos `ingredientGroups` e `ingredientGroupMembers` das receitas para linhas de grupo como `All gems`. A ingestão respeita as exceções escritas na linha. Não há segundo cadastro de grupos.
 
-Proposta para conflito interno da Fandom: `Fairy rose` tem gosta e ama para Miranjani. Registrar para conferência e não publicar o par até resolver. As divergências gerais conhecidas estão na [comparação das fontes](../data/scrape-previo.md#conferência-na-fandom-28122026).
+### Decisões de execução da T-52 (#149)
+
+As decisões abaixo foram tomadas na execução da entrega (a), aplicando P-PN7 e P-PRE1. A usuária aprovou os textos novos em 29/12/2026; a conferência no jogo continua pendente.
+
+- A precedência por item da oficial continua valendo. Na falta de fato por item, graus contraditórios de grupos com membros confirmados bloqueiam o par e vão para conferência; não se escolhe uma categoria por prioridade. Linhas de identidade ambígua ou de alcance incerto vão para conferência sem veto aos passos (c)–(e). A linha de Kimchi de Jack não substitui as fichas oficiais que confirmam diretamente os produtos.
+- O conflito interno de `Fairy rose × Princess Miranjani` na Fandom deixa o par sem informação publicada quando a precedência alcança a Fandom.
+- `Artichoke × Ben` e a ficha de `Almond flour` foram retificados pela evidência das tabelas e dos membros de grupo. `Ball of goop` verifica a frase sem exceção.
+- Para `Beer`, a única geral visível é a de Gort. Ela aparece em linha individual. Neutros, bloqueios e ausência ficam apenas entre as exclusões de um resumo aplicável, sem linha nem grau.
+- Os textos novos de universais abaixo foram aprovados em 29/12/2026; os graus nas linhas continuam usando os nomes do jogo.
+
+As fontes, revisões, pendências e contagens finais estão na [conferência da T-52](../data/conferencia-t52-presentes.md).
 
 Exemplos conferidos na captura de 28/12/2026:
 
-- **Almond flour × Ben e Gort:** as duas fontes têm geral gosta. Ben gosta pela geral oficial; Gort gosta pela geral da Fandom.
-- **Artichoke:** geral gosta nas duas. Na oficial, Jack ama; Leah, Raj e Scott não gostam; Macy e Pablo são neutros e ficam ocultos. Ben gosta pela geral oficial; Gort gosta pela geral da Fandom.
+- **Almond flour:** as duas fontes têm geral gosta. Ben gosta pela geral oficial; Gort gosta pela geral da Fandom. Emily odeia (`All Flour`), Sunny não gosta (`Flour`) e Olan é neutro (`All Land Artisan`, pela cadeia de Almond); os três são exceções. Aaliyah e Alice têm próprio gosta (`All Artisan Goods`), no mesmo grau do resumo.
+- **Ball of goop:** geral gosta para todo o elenco publicado, sem exceções.
+- **Artichoke:** geral gosta nas duas. Na oficial, Jack ama; Leah, Raj e Scott não gostam; Macy e Pablo são neutros e ficam ocultos. Ben gosta pelo próprio oficial `All Vegetables`; Gort gosta pela geral da Fandom.
 - **Artichoke kimchi:** a oficial não tem geral. Na oficial, Anne, Jack e Lily amam; Aaliyah odeia. Ben e Gort gostam pela geral da Fandom.
 - **Barley × Ben e Gort:** geral oficial gosta e geral da Fandom não gosta. Ben gosta; o item vai para conferência. Gort não gosta.
 - **Giant isopod:** aparece na lista oficial `Critter`, sem ficha própria. As tabelas oficiais de Agung e Princess Miranjani dizem que eles odeiam; a de Queen Nanda Devi diz que ela não gosta. A Fandom traz geral não gosta e confirma os graus de Agung e Miranjani. Ben e Gort não gostam pela geral da Fandom.
-- **Beer × Archie:** odeia pelo passo (c). Na Fandom, `Hated gift by Archie` é próprio, porque a geral é gosta. A ficha oficial de Beer só dá geral neutro. A seção `Gifts` de Archie tem uma linha `Beer` em `Hate`, com ingrediente e máquina de Beer, mas com o ícone de `Aged Beer`. A identidade da linha vai para conferência e não conta como grau próprio oficial até ser confirmada.
+- **Beer × Archie:** odeia, próprio da Fandom pelo passo (c). A seção `Gifts` de Archie tem uma linha `Beer` em `Hate`, com ingrediente e máquina de Beer e ícone de `Aged Beer`. Essa identidade fica em conferência sem vetar o próprio da Fandom. A ficha oficial dá apenas a geral neutra.
+- **Kiracha sauce × King Krakatoa:** odeia, próprio oficial pelo passo (b). A linha `Kiracha` tem o ícone `Kiracha_sauce.png`, a descrição de condimento picante e `Mason jar` com `Hot pepper`, como a ficha e a receita de `Kiracha sauce`.
 - **Amaranth × Eva:** gosta pelo passo (c). A ficha oficial dá geral gosta e não cita Eva; a tabela de Eva não lista Amaranth, que é grão e não faz parte de `any-vegetable`. Na Fandom, `Liked gift by Eva` é próprio porque a geral é `Item universally disliked`. O próprio da Fandom prevalece sobre a geral oficial, mesmo com o mesmo grau final.
 - **Pear juice × Gort:** sem informação. A Fandom não informa grau próprio nem geral.
 - **Pear juice × Ben:** gosta, só pela geral oficial. Nenhuma fonte dá grau próprio; a Fandom não tem geral.
@@ -146,7 +158,7 @@ As fontes de membros são candidatas. Onde a captura só traz tabela, rótulo ou
 - Só entra grupo com membros confirmados nas categorias ou listas oficiais. A ingestão guarda a fonte dos membros e, por linha de `Gifts`, personagem, grupo, grau, fonte e exceções.
 - Linha ambígua, como `Any water creature` e `Minerals` de Luke, não gera grau e vai para uma lista a decidir com a usuária. Os demais fatos do par seguem a [regra por par](#regra-por-par-de-presente).
 
-O nome do campo da marca e os ids dos grupos ficam para a implementação (T-52, issue 149).
+Na T-52, a marca é `giftOnly: true`; os novos ids começam em `gift-`. Os grupos anteriores mantêm seus ids e membros.
 
 ## Proposta
 
@@ -216,7 +228,7 @@ Duas entregas, nesta ordem:
 - A captura oficial tem 381 fatos gerais em "gosta", 58 em "não gosta" e 4 em "odeia". O total por personagem é calculado na ingestão.
 - Na ficha do NPC, dentro de cada grau: primeiro os presentes **próprios** do NPC; depois, recolhidos, os que **valem para todos**. Abrir o recolhido mostra esses itens com a mesma regra de estoque e de abertura da ficha do item.
 - Na ficha do item, preferência universal vira o resumo "Todos gostam, exceto …" no grau correspondente. As exceções com grau visível têm linha própria. Se a regra por par selecionar neutro e houver um resumo geral visível que inclua o personagem no escopo, o personagem entra só na lista de exceções, sem linha de grau.
-- Referência visual (preferência da usuária, 28/12/2026): o modelo da Fandom em `Template:Gift prefs`, com os itens próprios de cada grau e um bloco recolhido de presentes que valem para todos. Rótulos pt-BR propostos como texto de interface, a aprovar: "Todos gostam, exceto …" (gosta), "Todos não gostam, exceto …" (não gosta) e "Todos odeiam, exceto …" (odeia). São textos da interface, não nomes do jogo.
+- Referência visual (preferência da usuária, 28/12/2026): o modelo da Fandom em `Template:Gift prefs`, com os itens próprios de cada grau e um bloco recolhido de presentes que valem para todos. Rótulos pt-BR aprovados como texto de interface em 29/12/2026: "Todos amam", "Todos gostam", "Todos não gostam" e "Todos odeiam", com ", exceto …" quando houver exclusões. São textos da interface, não nomes do jogo.
 
 ## Requisitos
 
@@ -281,14 +293,15 @@ Proposta CA-PN.1 a CA-PN.17:
 
 Proposta nova CA-PRE:
 
-- CA-PRE.1 (entrega a): `Almond flour` segue o exemplo de [Decidido](#regra-por-par-de-presente) na ficha de cada NPC e aparece como "Todos gostam" na ficha do item, sem depender de nova captura.
+- CA-PRE.1 (entrega a, exemplo retificado na execução): `Almond flour` aparece como “Todos gostam, exceto Emily, Olan e Sunny”; `Ball of goop` aparece como “Todos gostam”. Ambos usam a captura existente.
 - CA-PRE.2 (entrega a): os 443 itens com fato geral oficial visível, incluindo os 139 sem preferência publicada hoje, são avaliados no escopo de 71 personagens. Os exemplos de Decidido conferem em grau, fonte, natureza e visibilidade. O Service expande o resultado de RF-PRE.3.
 - CA-PRE.3 (entrega b): a aba Presentes e a ficha do item mostram os graus visíveis resolvidos por RF-PRE.3. O relatório cobre os seis candidatos, os dois descartes e a conferência dos 517.
 - CA-PRE.4: o relatório de faltantes fecha a conta: itens da captura nos quatro graus = itens publicados no catálogo + itens listados como faltantes, por tipo e por grau, com a causa de cada ausência (a principal é o descarte de `universal`). Faltante continua fora das telas até a ingestão, sem ser inventado; sem fechar essa conta, a completude final não é declarada.
-- CA-PRE.5: quando RF-PRE.3 selecionar neutro para um par, o par não aparece com grau em Presentes nem na ficha do item. Se houver resumo geral visível para o item no escopo do NPC, ele entra só entre as exceções. Confira `Artichoke × Macy` (neutro selecionado) e `Beer × Archie` (odeia selecionado, com geral oficial neutro).
+- CA-PRE.5: quando RF-PRE.3 selecionar neutro para um par, o par não aparece com grau em Presentes nem na ficha do item. Se houver resumo geral visível para o item no escopo do NPC, ele entra só entre as exceções. Confira `Artichoke × Macy` e `Almond flour × Olan` (neutros) e `Beer × Archie` (odeia pela Fandom; identidade da linha oficial em conferência).
 - CA-PRE.6 (efeito na tela, decidido — P-PRE1): na ficha de um NPC, dentro do grau "gosta", os presentes próprios vêm antes dos universais, e os universais ficam recolhidos até abrir. Na ficha de um item universal, aparece uma linha-resumo "Todos gostam, exceto …" em vez de 71 linhas; as exceções continuam individuais e clicáveis.
+  - A entrega (a) aplica essa ordem à aba Presentes existente. Ao voltar da ficha do item, a seção continua aberta com foco no item que a abriu e retorno à posição anterior. O destino clicável das linhas de NPC da ficha do item depende da entrega da ficha do NPC (P-PN1).
 
-## Textos (proposta / rascunho)
+## Textos
 
 "Namorável" no pedido da usuária ainda **não** está confirmado como texto do jogo. Enquanto isso, a proposta usa rótulo de interface e deixa a pergunta aberta. Dateable em inglês é o termo da wiki, também não confirmado como texto do jogo.
 
@@ -310,8 +323,9 @@ Proposta nova CA-PRE:
 | Ficha do NPC sem presentes visíveis | Nenhum presente publicado para este NPC com o filtro atual. | No gift is published for this NPC with the current filter. | rascunho |
 | Texto alternativo da ilustração | Ilustração do NPC: {nome} | NPC illustration: {name} | rascunho |
 | Ilustração ausente | A ilustração não está no catálogo. | The illustration is not in the catalog. | rascunho; segue o padrão de "O ícone não está no catálogo." |
-| Separação dos universais na ficha do NPC | Que valem para todos | That apply to everyone | rascunho; P-PRE1 decidida |
-| Resumo universal na ficha do item, exemplo em "gosta" | Todos gostam, exceto … | Everyone likes it, except … | rascunho; uma forma por grau; P-PRE1 decidida |
+| Separação dos universais | Que valem para todos (N) | That apply to everyone (N) | aprovado em 29/12/2026 |
+| Resumo universal na ficha do item | Todos amam / Todos gostam / Todos não gostam / Todos odeiam | Everyone loves it / Everyone likes it / Everyone dislikes it / Everyone hates it | aprovado em 29/12/2026 |
+| Complemento quando houver exclusões | , exceto {nomes} | , except {names} | aprovado em 29/12/2026; lista no idioma da tela |
 
 Permanecem os textos já aprovados de Presentes: Gifts, Configurações, os dois escopos, o pedido de leitura desta versão, Voltar aos presentes.
 
@@ -319,7 +333,7 @@ Permanecem os textos já aprovados de Presentes: Gifts, Configurações, os dois
 
 - Fato namorável, aniversário (estação e dia) e ilustração representativa por NPC, ingeridos da ficha do personagem na wiki preferida, com a fonte registrada; a ilustração como asset versionado no catálogo. O aniversário vem também da captura das páginas de NPC (`../data/scrape-previo.md`, RF-SCR.17).
 - A lista completa de presentes por NPC e grau, a partir da captura prévia em `../data/scrape-previo.md`, com os itens que faltam no catálogo e o relatório por tipo e grau (RF-PRE.7).
-- Os fatos universais já capturados (443 itens nos graus visíveis), para a entrega (a) sem nova captura. Hoje a ingestão os descarta em `SKIP_NPC_TOKENS` (`scripts/wiki-npc-gift-utils.mjs`); a entrega (a) passa a registrá-los para o Service expandir.
+- Os fatos universais já capturados (443 itens nos graus visíveis), usados pela entrega (a) sem nova captura. A ingestão os registra no catálogo para o Service expandir.
 - Os 517 itens do catálogo sem página oficial de mesmo nome, para a entrega (b); os 520 e os 27 da captura antiga são situação histórica.
 - Hoje `CatalogNpc` não tem nenhum dos campos novos (namorável, ilustração e aniversário), e a ingestão leu só o campo Gifting das fichas de item.
 

@@ -28,7 +28,8 @@ type CatalogJson = {
   }>
   items: Array<{ id: string; termId: string }>
   npcs?: Array<{ id: string; termId: string }>
-  giftPreferences?: Array<{ npcId: string; itemId: string; grade: string; sourceId: string }>
+  giftPreferences?: Array<{ npcId: string; itemId: string; grade?: string; sourceId?: string }>
+  giftUniversalPreferences?: Array<{ itemId: string; grade: string; sourceId: string }>
   fieldTraces: Array<{
     entityKind: string
     entityId: string
@@ -57,7 +58,7 @@ function namesByGrade(itemId: string): Record<string, string[]> {
   const npcs = new Map((published.npcs ?? []).map((npc) => [npc.id, npc]))
   const grouped: Record<string, string[]> = { love: [], like: [], dislike: [], hate: [] }
   for (const row of published.giftPreferences ?? []) {
-    if (row.itemId !== itemId) {
+    if (row.itemId !== itemId || row.grade === undefined || row.sourceId !== `gift-oficial-${itemId}`) {
       continue
     }
     const term = terms.get(npcs.get(row.npcId)?.termId ?? '')
@@ -93,8 +94,8 @@ test('CA-PM-06a.2 feliz: a carga publica NPCs e preferências na versão esperad
     return
   }
 
-  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.8')
-  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.8')
+  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.9')
+  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.9')
   expect(loaded.catalog.npcs?.length).toBeGreaterThan(0)
   expect(loaded.catalog.giftPreferences?.length).toBeGreaterThan(0)
 })
@@ -115,61 +116,35 @@ test('RF-PM-06a.1 e CA-PM-06a.2 feliz: banana e nabo publicam os graus nomeados 
   })).toEqual([])
 })
 
-test('RF-PM-06a.2 feliz: cada preferência publicada aponta para coralisland.wiki', () => {
+test('cada fato de presente publicado aponta para uma das fontes da regra por par', () => {
   const sources = new Map(published.sources.map((source) => [source.id, source]))
   expect(published.giftPreferences?.length).toBeGreaterThan(0)
-  for (const row of published.giftPreferences ?? []) {
-    const source = sources.get(row.sourceId)
-    expect(source, `${row.npcId}:${row.itemId}`).toBeTruthy()
+  for (const row of [...(published.giftPreferences ?? []), ...(published.giftUniversalPreferences ?? [])]) {
+    if (row.grade === undefined) continue
+    const source = sources.get(row.sourceId ?? '')
+    expect(source, row.itemId).toBeTruthy()
     expect(source?.kind, row.sourceId).toBe('wiki')
-    expect(source?.url?.startsWith('https://coralisland.wiki/'), row.sourceId).toBe(true)
-    expect(source?.url?.includes('fandom.com'), row.sourceId).toBe(false)
+    expect(source?.url, row.sourceId).toMatch(/^https:\/\/(?:coralisland\.wiki|coralisland\.fandom\.com)\//)
   }
 })
 
-test('RF-PM-06a.2 falha: Fandom não é fonte da preferência publicada', () => {
+test('a Fandom fornece os próprios declarados de Gort e de Eva quando a oficial não tem próprio', () => {
   const sources = new Map(published.sources.map((source) => [source.id, source]))
   const fandomGift = (published.giftPreferences ?? []).filter((row) => {
-    const url = sources.get(row.sourceId)?.url ?? ''
+    const url = sources.get(row.sourceId ?? '')?.url ?? ''
     return url.includes('fandom.com')
   })
-  expect(fandomGift).toEqual([])
+  expect(fandomGift).toEqual(expect.arrayContaining([
+    expect.objectContaining({ npcId: 'gort', itemId: 'arapaima', grade: 'like' }),
+    expect.objectContaining({ npcId: 'eva', itemId: 'amaranth', grade: 'like' }),
+  ]))
 })
 
-test('CA-PM-06a.2 limite: divergência amostrada da Fandom, se houver, precisa de nota', () => {
-  const fandomNamed: Array<{ itemId: string; expected: Partial<Record<GiftPreferenceGrade, string[]>> }> = [
-    { itemId: 'banana', expected: { love: ['Ben'], dislike: ['Leah', 'Macy'], hate: ['Connor', 'Nina', 'Walter'] } },
-    { itemId: 'turnip', expected: { like: ['Aaliyah', 'Eva', 'Scott'], dislike: ['Raj', 'Sam'] } },
-    { itemId: 'cauliflower', expected: { love: ['Betty'], dislike: ['Eva', 'Leah', 'Raj', 'Scott'] } },
-    {
-      itemId: 'shrimp',
-      expected: { like: ['Bree', 'Eleanor'], hate: ['Alice', 'Chaem', 'Leah', 'Millie', 'Paul', 'Randy', 'Suki'] },
-    },
-    {
-      itemId: 'sake',
-      expected: {
-        love: ['Connor', 'Walter'],
-        hate: ['Archie', 'Dippa', 'Jim', 'Oliver', 'Theo', 'Valentina', 'Zoe'],
-      },
-    },
-    { itemId: 'fish-soup', expected: { hate: ['Joko'] } },
-    { itemId: 'hay', expected: {} },
-  ]
-
-  const unnoted: string[] = []
-  for (const sample of fandomNamed) {
-    const mismatches = namedGradesMatch(sample.itemId, sample.expected)
-    if (mismatches.length === 0) {
-      continue
-    }
-    const note = published.wikiDivergences?.find(
-      (entry) => entry.itemId === sample.itemId && entry.fieldName === 'giftPreference',
-    )
-    if (!note) {
-      unnoted.push(...mismatches)
-    }
-  }
-  expect(unnoted).toEqual([])
+test('a divergência de Barley preserva as duas gerais em escopos distintos', () => {
+  expect(published.giftUniversalPreferences?.filter((row) => row.itemId === 'barley')).toEqual([
+    { itemId: 'barley', grade: 'like', sourceId: 'gift-oficial-barley', excludedNpcIds: ['gort'] },
+    { itemId: 'barley', grade: 'dislike', sourceId: 'gift-fandom-barley', npcIds: ['gort'] },
+  ])
 })
 
 test('RF-PM-06a.3 e CA-PM-06a.3 feliz: todo NPC publicado tem presente nomeado', () => {
@@ -203,29 +178,23 @@ test('CA-PM-06a.3 limite: colisão de termo publica lily-npc e preserva o item l
   expect((published.giftPreferences ?? []).some((row) => row.npcId === 'lily-npc')).toBe(true)
 })
 
-test('RF-PM-06a.11 e CA-PM-06a.8 feliz: só entram ama, gosta, não gosta e odeia', () => {
+test('o catálogo também guarda neutros e bloqueios para resolver a visibilidade', () => {
   const grades = new Set((published.giftPreferences ?? []).map((row) => row.grade))
-  expect([...grades].sort()).toEqual(['dislike', 'hate', 'like', 'love'])
-  expect(grades.has('neutral')).toBe(false)
+  expect(grades).toEqual(new Set(['dislike', 'hate', 'like', 'love', 'neutral', undefined]))
 })
 
-test('RF-PM-06a.11 e CA-PM-06a.8 falha: neutro e universal da conferência não viram preferência', () => {
-  const cauliflower = published.giftPreferences ?? []
-  expect(cauliflower.some((row) => row.itemId === 'cauliflower' && (row.npcId === 'macy' || row.npcId === 'pablo'))).toBe(
-    false,
-  )
-  expect(
-    (published.giftPreferences ?? []).some((row) => row.itemId === 'shrimp' && (row.npcId === 'jim' || row.npcId === 'theo')),
-  ).toBe(false)
-  expect((published.giftPreferences ?? []).some((row) => row.itemId === 'banana' && row.grade === 'like')).toBe(false)
-  expect((published.giftPreferences ?? []).some((row) => row.itemId === 'turnip' && row.grade === 'love')).toBe(false)
+test('CA-PRE.5: neutros da Couve-flor sobrepõem sua geral gosta', () => {
+  const exceptions = published.giftPreferences?.filter((row) =>
+    row.itemId === 'cauliflower' && ['macy', 'pablo'].includes(row.npcId))
+  expect(exceptions?.map(({ npcId, grade }) => [npcId, grade])).toEqual([['macy', 'neutral'], ['pablo', 'neutral']])
+  expect(published.giftUniversalPreferences?.some((row) => row.itemId === 'cauliflower' && row.grade === 'like')).toBe(true)
 })
 
-test('RF-PM-06a.11 limite: item sem grau nomeado fica sem rastro de presente', () => {
+test('item com só grau geral tem rastro de presente', () => {
   const hayTraces = published.fieldTraces.filter(
     (trace) => trace.entityId === 'hay' && trace.fieldName === 'giftPreference',
   )
-  expect(hayTraces).toEqual([])
+  expect(hayTraces).toHaveLength(1)
   const itemsWithGift = new Set((published.giftPreferences ?? []).map((row) => row.itemId))
   expect(itemsWithGift.has('hay')).toBe(false)
   expect(itemsWithGift.has('aging-barrel')).toBe(false)
@@ -257,6 +226,7 @@ test('RF-PM-06a.12 limite: a carga aceita catálogo sem preferências', async ()
   const catalog = clonePublished()
   catalog.npcs = []
   catalog.giftPreferences = []
+  delete catalog.giftUniversalPreferences
   const loaded = await loadCatalog(readerOf(catalog))
   expect(loaded.ok).toBe(true)
   if (!loaded.ok) {
@@ -404,6 +374,7 @@ test('RF-PM-06a.3 limite: npcs e giftPreferences ausentes carregam vazios e não
   const catalog = clonePublished()
   delete catalog.npcs
   delete catalog.giftPreferences
+  delete catalog.giftUniversalPreferences
   const loaded = await loadCatalog(readerOf(catalog))
   expect(loaded.ok).toBe(true)
   if (!loaded.ok) {

@@ -16,7 +16,7 @@ test('a carga do semente devolve itens e os 9 utensílios do catálogo', async (
     return
   }
 
-  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.8')
+  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.9')
   expect(loaded.catalog.items.map((item) => item.id)).toEqual(
     expect.arrayContaining(['turnip', 'cauliflower', 'shrimp', 'sake', 'fish-soup']),
   )

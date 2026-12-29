@@ -62,7 +62,11 @@ function informedAsset(icon) {
   return icon?.iconStatus === 'informed' ? icon.assetPath || null : null
 }
 
-export function validateSeed(catalog, catalogRoot) {
+function hasOnlyKeys(row, keys) {
+  return Object.keys(row).every((key) => keys.includes(key))
+}
+
+export function validateSeed(catalog, catalogRoot, { expectedVersion } = {}) {
   const errors = []
   const imageSizes = new Map()
   const imageBytes = new Map()
@@ -176,6 +180,14 @@ export function validateSeed(catalog, catalogRoot) {
     }
   }
   for (const group of catalog.ingredientGroups ?? []) {
+    if ((group.giftOnly !== undefined && group.giftOnly !== true)
+      || ((!group.giftOnly || group.termId !== undefined) && terms.get(group.termId)?.kind !== 'ingredient-group')) {
+      errors.push(`O grupo ${group.id} precisa de termo de grupo (opcional só para presentes).`)
+    }
+    if (group.giftOnly === true && ((catalog.recipeIngredients ?? []).some(({ groupId }) => groupId === group.id)
+      || (catalog.recipes ?? []).some(({ outputItemId }) => outputItemId === group.id))) {
+      errors.push(`Grupo só de presentes em receita: ${group.id}.`)
+    }
     const groupAsset = icons.get(group.termId)?.assetPath
     if (groupAsset && [...itemAssets].some((asset) => sameImage(groupAsset, asset))) {
       errors.push(`O grupo ${group.id} não pode usar o ícone de um item.`)
@@ -197,6 +209,19 @@ export function validateSeed(catalog, catalogRoot) {
   }
 
   const itemIds = new Set((catalog.items ?? []).map((item) => item.id))
+  const groupIds = new Set((catalog.ingredientGroups ?? []).map(({ id }) => id))
+  const groupMembers = new Set()
+  if (catalog.ingredientGroupMembers !== undefined && !Array.isArray(catalog.ingredientGroupMembers)) {
+    errors.push('A lista de membros de grupo é inválida.')
+  }
+  for (const member of Array.isArray(catalog.ingredientGroupMembers) ? catalog.ingredientGroupMembers : []) {
+    const { groupId, itemId } = member ?? {}
+    const key = `${groupId}:${itemId}`
+    if (groupMembers.has(key) || !groupIds.has(groupId) || !itemIds.has(itemId)) {
+      errors.push(`Membro de grupo duplicado ou desconhecido: ${groupId}/${itemId}.`)
+    }
+    groupMembers.add(key)
+  }
   const pricesByItem = Object.groupBy(catalog.itemPrices ?? [], (row) => row.itemId)
   for (const item of catalog.items ?? []) {
     const rows = pricesByItem[item.id] ?? []
@@ -238,24 +263,73 @@ export function validateSeed(catalog, catalogRoot) {
     }
   }
   const giftPairs = new Set()
-  for (const row of catalog.giftPreferences ?? []) {
+  const giftGrades = ['love', 'like', 'neutral', 'dislike', 'hate']
+  const legacy = expectedVersion === 'mvp-0.8.8' && version === expectedVersion
+  if (catalog.giftPreferences !== undefined && !Array.isArray(catalog.giftPreferences)) {
+    errors.push('A lista de presentes por par é inválida.')
+  }
+  for (const row of Array.isArray(catalog.giftPreferences) ? catalog.giftPreferences : []) {
+    if (!row || typeof row !== 'object' || Array.isArray(row)) {
+      errors.push('Registro de presente por par inválido.')
+      continue
+    }
     if (!npcIds.has(row.npcId)) {
       errors.push(`Preferência de presente com NPC desconhecido: ${row.npcId}.`)
     }
     if (!itemIds.has(row.itemId)) {
       errors.push(`Preferência de presente com item fora do catálogo: ${row.itemId}.`)
     }
-    if (!['love', 'like', 'dislike', 'hate'].includes(row.grade)) {
-      errors.push(`Grau de presente inválido: ${row.npcId}/${row.itemId} = ${row.grade}.`)
-    }
-    if (!row.sourceId || !sources.has(row.sourceId)) {
-      errors.push(`Preferência ${row.npcId}/${row.itemId} precisa de fonte.`)
+    if (!Object.hasOwn(row, 'grade')) {
+      if (typeof row.reason !== 'string' || !row.reason.trim() || !hasOnlyKeys(row, ['npcId', 'itemId', 'reason'])) {
+        errors.push(`Bloqueio de presente inválido: ${row.npcId}/${row.itemId}.`)
+      }
+    } else {
+      if (!hasOnlyKeys(row, ['npcId', 'itemId', 'sourceId', 'kind', 'grade'])) {
+        errors.push(`Chaves incompatíveis na preferência ${row.npcId}/${row.itemId}.`)
+      }
+      if (!giftGrades.includes(row.grade)) {
+        errors.push(`Grau de presente inválido: ${row.npcId}/${row.itemId} = ${row.grade}.`)
+      }
+      if (!sources.has(row.sourceId)) {
+        errors.push(`Preferência ${row.npcId}/${row.itemId} precisa de fonte.`)
+      }
+      if (!['own', 'general'].includes(row.kind) && !(legacy && !Object.hasOwn(row, 'kind'))) {
+        errors.push(`Natureza de presente inválida: ${row.npcId}/${row.itemId}.`)
+      }
     }
     const pair = `${row.npcId}:${row.itemId}`
     if (giftPairs.has(pair)) {
       errors.push(`Preferência duplicada para ${pair}.`)
     }
     giftPairs.add(pair)
+  }
+
+  if (catalog.giftUniversalPreferences !== undefined && !Array.isArray(catalog.giftUniversalPreferences)) {
+    errors.push('A lista de presentes gerais é inválida.')
+  }
+  const generalPairs = new Set()
+  for (const row of Array.isArray(catalog.giftUniversalPreferences) ? catalog.giftUniversalPreferences : []) {
+    if (!row || !itemIds.has(row.itemId) || !giftGrades.includes(row.grade) || !sources.has(row.sourceId)) {
+      errors.push(`Presente geral com item, grau ou fonte inválidos: ${row?.itemId}.`)
+      continue
+    }
+    const includes = Object.hasOwn(row, 'npcIds')
+    const excludes = Object.hasOwn(row, 'excludedNpcIds')
+    const ids = includes ? row.npcIds : row.excludedNpcIds
+    if (!hasOnlyKeys(row, ['itemId', 'grade', 'sourceId', 'npcIds', 'excludedNpcIds']) || (includes && excludes)
+      || ((includes || excludes) && (!Array.isArray(ids) || !ids.length
+        || new Set(ids).size !== ids.length || ids.some((id) => !npcIds.has(id))))) {
+      errors.push(`Escopo de presente geral inválido: ${row.itemId}.`)
+      continue
+    }
+    const excluded = new Set(row.excludedNpcIds)
+    const scope = row.npcIds ?? [...npcIds].filter((id) => !excluded.has(id))
+    if (!scope.length) errors.push(`Escopo de presente geral inválido: ${row.itemId}.`)
+    for (const id of scope) {
+      const pair = `${id}:${row.itemId}`
+      if (generalPairs.has(pair)) errors.push(`Geral sobreposta para ${pair}.`)
+      generalPairs.add(pair)
+    }
   }
 
   return errors
