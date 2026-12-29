@@ -328,8 +328,8 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Craft do menu Criação com requisito de Domínio só libera quando o nível informado for maior ou igual ao pedido. Nível não informado não libera.
 - Craft com desbloqueio inicial conta como liberado. Fazenda submarina já registrada no MVP cobre o requisito de fazenda submarina. Laboratório, missão, DLC e amizade aparecem na ficha e não entram como prontos enquanto o MVP não registrar esse desbloqueio.
 - Sem rendimento informado na fonte, a receita não entra no catálogo.
-- Dia de colheita: plantio no dia `D` com `N` dias de crescimento colhe no dia `D+N`. Cultura de uma estação é viável quando `D+N <= 28`.
-- Cultura de duas estações segue viável na segunda estação. Estufa impede tratar cultura de terra como morta na virada. Árvore frutífera amadurece em 28 dias, não morre fora de estação e só frutifica na estação dela. Cultura oceânica só entra com a fazenda submarina liberada.
+- Dia de colheita: plantio no dia `D` com `N` dias de crescimento cai no dia `D+N`, contando a partir do início da estação de plantio, com 28 dias por estação. Passando de 28, cai na estação seguinte, no dia `D+N−28`. Cultura de uma estação é viável quando `D+N <= 28`.
+- Cultura de duas estações segue viável na segunda estação, desde que a colheita caiba nas duas. Estufa impede tratar cultura de terra como morta na virada. Árvore frutífera amadurece em 28 dias, não morre fora de estação e só frutifica na estação dela. Cultura oceânica só entra com a fazenda submarina liberada.
 - Town Rank abaixo do exigido marca a semente como bloqueada e não a remove da lista.
 - O calendário não calcula lucro.
 - Importação inválida não altera o estado atual.
