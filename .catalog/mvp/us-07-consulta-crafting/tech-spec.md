@@ -19,7 +19,7 @@ O catálogo passa a publicar item de consulta e crafting, receita `crafting` com
 |---|---|---|
 | Recorte de consulta e crafting | Todos os nomes de `DT_InventoryItems` | Escolha aprovada: recurso, minério, espólio, máquina e o que a receita pede; roupa, móvel, recado e cosmético ficam de fora |
 | `processing` separado de `crafting` | Um único kind com máquina opcional | Menu Criação é instantâneo e pede desbloqueio; máquina processa depois e pede posse |
-| Domínio no estado, sem rastreador de missão | Registrar laboratório, missão, DLC e amizade | O MVP já registra fazenda submarina; o restante aparece na ficha |
+| Domínio no estado, sem rastreador de missão | Registrar laboratório, missão, DLC e amizade | O MVP já registra fazenda subaquática; o restante aparece na ficha |
 | Schema 2 com migração do schema 1 | Recusar arquivo antigo | Exportação anterior não pode perder inventário e marcações |
 | Busca no inventário | Listar o catálogo inteiro | O catálogo ampliado precisa continuar usável no celular |
 

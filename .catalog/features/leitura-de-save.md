@@ -201,7 +201,7 @@ O save preenche as marcas de receita. Release própria, depois do passo 1 e depo
 ## Decidido
 
 - O save preenche as marcas de cozinha e as marcas manuais de laboratório, colheita, mina e missão.
-- O save não preenche Domínio, fazenda submarina nem máquina.
+- O save não preenche Domínio, fazenda subaquática nem máquina.
 - A sincronização sobrescreve a marca feita à mão das receitas que o save preenche.
 - A primeira leitura pede confirmação.
 - Receita fora do catálogo é ignorada.

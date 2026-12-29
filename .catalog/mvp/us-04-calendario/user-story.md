@@ -12,7 +12,7 @@ para não plantar cultura que não amadurece antes da virada.
 
 ## Critérios de aceite
 
-- **CA-55 a CA-61:** dia de 1 a 28, estação, ano, Town Rank, estufa e fazenda submarina. Valor fora da faixa é recusado e o último válido permanece.
+- **CA-55 a CA-61:** dia de 1 a 28, estação, ano, Classificação da Cidade, estufa e fazenda subaquática. Valor fora da faixa é recusado e o último válido permanece.
 - **CA-62 a CA-75:** fatos de plantio, cultura oceânica só com a fazenda liberada, regra D+N, estufa, árvore, planta frutífera, separação do que não amadurece e ausência de lucro.
 - **KPI-04:** no dia 20, cultura de 10 dias exclusiva da estação é inviável, e cultura de 4 dias da mesma estação é viável.
 - Sem data válida, o calendário pede a data e não lista plantio.

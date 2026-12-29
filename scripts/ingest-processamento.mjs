@@ -695,7 +695,7 @@ const withPtBr = applyGamePtBr(catalog, entries, CAPTURED_AT)
 const termsById = new Map(withPtBr.terms.map((term) => [term.id, term]))
 for (const recipe of withPtBr.recipes.filter((entry) => entry.kind === 'processing')) {
   const recipeTerm = termsById.get(recipe.termId)
-  if (!recipeTerm || recipeTerm.ptBrStatus === 'confirmed' || recipeTerm.ptBrStatus === 'game-shows-english') {
+  if (!recipeTerm || recipeTerm.ptBrStatus !== 'unconfirmed') {
     continue
   }
   const productTerm =

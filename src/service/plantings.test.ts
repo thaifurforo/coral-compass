@@ -267,7 +267,7 @@ test('rank abaixo do exigido marca a semente como bloqueada e não a remove', ()
 
   expect(cauliflower).toBeDefined()
   expect(cauliflower?.seedLocked).toBe(true)
-  expect(cauliflower?.seedLockedLabel).toBe('Semente ainda bloqueada pelo Town Rank.')
+  expect(cauliflower?.seedLockedLabel).toBe('Semente ainda bloqueada pela Classificação da Cidade.')
 })
 
 function plantingFact(overrides: Partial<PlantingFact>): PlantingFact {
@@ -512,7 +512,7 @@ test('estufa fora da estação segue viável e mostra a data de colheita', () =>
   expect(cauliflower.row?.reason).toContain('Plantio no Inverno, dia 3, com 10 dias: colhe no Inverno, dia 13.')
 })
 
-test('cultura oceânica some enquanto a fazenda submarina estiver desligada', () => {
+test('cultura oceânica some enquanto a fazenda subaquática estiver desligada', () => {
   const listed = listPlantings(
     { ...catalog, plantingFacts: [plantingFact({ itemId: 'alga', cropKind: 'ocean' })] },
     state({ season: 'winter', day: 3 }),
@@ -541,7 +541,7 @@ test('cultura oceânica mostra o motivo com a data de colheita, em pt-BR e en', 
   const alga = plantingFact({ itemId: 'alga', cropKind: 'ocean', growthDays: 10, seasons: 'spring' })
 
   expect(listFact(alga, { season: 'winter', day: 3, oceanFarmUnlocked: true }).row?.reason).toBe(
-    'Cultura oceânica não depende da estação e só pode ser plantada na fazenda submarina. Plantio no Inverno, dia 3, com 10 dias: colhe no Inverno, dia 13.',
+    'Cultura oceânica não depende da estação e só pode ser plantada na fazenda subaquática. Plantio no Inverno, dia 3, com 10 dias: colhe no Inverno, dia 13.',
   )
   expect(listFact(alga, { season: 'winter', day: 3, oceanFarmUnlocked: true }, 'en').row?.reason).toBe(
     'An ocean crop does not depend on the season and can only be planted on the ocean farm. Planting in Winter, day 3, with 10 days: harvests in Winter, day 13.',
@@ -556,7 +556,7 @@ test('cultura oceânica sem dias de crescimento segue viável e avisa a falta', 
   expect(alga.viable).toBe(true)
   expect(alga.row?.harvest).toBeNull()
   expect(alga.row?.reason).toBe(
-    'Cultura oceânica não depende da estação e só pode ser plantada na fazenda submarina. Dias até a primeira colheita: não informado na fonte.',
+    'Cultura oceânica não depende da estação e só pode ser plantada na fazenda subaquática. Dias até a primeira colheita: não informado na fonte.',
   )
 })
 

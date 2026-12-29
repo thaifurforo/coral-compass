@@ -122,7 +122,7 @@ test('estação, rank e desbloqueios válidos são aceitos', () => {
   expect(result.calendar.oceanFarmUnlocked).toBe(true)
 })
 
-test('o catálogo publicado oferece Town Rank de F a B', async () => {
+test('o catálogo publicado oferece os níveis F a B da Classificação da Cidade', async () => {
   const loaded = await loadCatalog(createFileCatalogReader(catalogRoot))
 
   expect(loaded.ok).toBe(true)
@@ -153,8 +153,13 @@ test('a recusa de cada campo do calendário segue o idioma pedido', () => {
     [{ year: 0 }, 'Ano precisa ser um inteiro maior ou igual a 1.', 'Year must be an integer greater than or equal to 1.'],
     [
       { townRank: 'Z' },
-      'Town Rank precisa ser um rank usado pela fonte para liberar semente.',
+      'Selecione um nível válido da Classificação da Cidade para verificar quais sementes estão disponíveis.',
       'Town Rank must be a rank used by the source to unlock a seed.',
+    ],
+    [
+      { oceanFarmUnlocked: null },
+      'Fazenda subaquática precisa ser marcada como liberada ou não liberada.',
+      'Ocean farm must be marked as unlocked or locked.',
     ],
   ] as const
 

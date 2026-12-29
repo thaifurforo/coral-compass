@@ -68,7 +68,7 @@ O semente cobre o conjunto pedido pelo PRD antes de ampliar a ingestão:
 - Shrimp, como membro de Any fish, para o KPI-03
 - Um item doável no museu
 - Uma cultura de 4 dias e uma de 10 dias da mesma estação, para o exemplo do dia 20
-- Qualidade, estação e Town Rank usados por esse conjunto
+- Qualidade, estação e Classificação da Cidade usados por esse conjunto
 
 Nome em pt-BR só entra como confirmado quando a fonte for o texto do jogo. Ícone entra com arquivo local e URL da wiki. Fixture inventado não substitui esse semente.
 
