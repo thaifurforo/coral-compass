@@ -26,7 +26,9 @@ export function buildItemListIndexes(catalog: CatalogDocument): ItemListIndexes 
   }
 
   const groupsByItem = new Map<string, Set<string>>()
+  const giftOnlyIds = new Set(catalog.ingredientGroups.filter((group) => group.giftOnly).map(({ id }) => id))
   for (const member of catalog.ingredientGroupMembers) {
+    if (giftOnlyIds.has(member.groupId)) continue
     let groups = groupsByItem.get(member.itemId)
     if (!groups) {
       groups = new Set()

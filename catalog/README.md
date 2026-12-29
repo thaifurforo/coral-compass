@@ -1,6 +1,6 @@
 # Catálogo do MVP
 
-Versão: `mvp-0.8.9`
+Versão: `mvp-0.9.0`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26. Os tipos de item foram relidos nessa wiki em 2026-12-27. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. Ícones seguem a ordem jogo local, wiki oficial e anexo manual quando ainda pendentes. As fontes são `game-icon`, `wiki` e `manual-icon`. Os cinco grupos Any bar, Any gem, Any kelp, Any kelp essence e Any Organic são a única exceção `manual-icon`: a imagem agrupa ícones reais do jogo em uma só, com auxílio de IA apenas como conveniência de edição; nada foi gerado pela IA e a montagem poderia ter sido feita em editor de imagens. As imagens de conservas e dos grupos Any Artifact e Any Fossil vieram da Fandom ou do lote revisado e são registradas como extraídas do jogo (`game-icon`). O arquivo publicado fica em `catalog/icons/`. Item, receita ou termo sem arquivo fica com `iconStatus` `missing`. Ilustração representativa não é usada.
 
@@ -183,7 +183,9 @@ Os grupos são Any gem (Qualquer gema), Any bar (Qualquer barra), Any kelp (Qual
 
 Outros 67 NPCs têm nome próprio sem título e mantêm a grafia original, com `preserved-name`, fonte `npc-preserved-name` e a chave ou a página de referência em `ptBrReference`. Esse estado não afirma que o nome foi conferido na tela.
 
-O catálogo tem 1.657 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name`, 7 `editorial-approved` e nenhum `unconfirmed`. Em 29/12/2026, a [T-49](https://github.com/thaifurforo/coral-compass/issues/144) reuniu os cadastros duplicados de Rei Krakatoa e Princesa Miranjani. Ficaram 71 NPCs e 1.645 preferências de presente. Veja a [conferência na wiki oficial](../.catalog/data/scrape-previo.md#conferência-da-t-49-29122026).
+O catálogo tem 1.657 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name`, 7 `editorial-approved` e nenhum `unconfirmed`. Com a T-52, há **55.922 pares de presente visíveis para 71 NPCs**, entre próprios e gerais. Os números por passo e as pendências constam na [conferência da T-52](../.catalog/data/conferencia-t52-presentes.md).
+
+Em 29/12/2026, a [T-49](https://github.com/thaifurforo/coral-compass/issues/144) reuniu os cadastros duplicados de Rei Krakatoa e Princesa Miranjani. O catálogo daquela entrega ficou com 71 NPCs e 1.645 preferências de presente. Veja a [conferência na wiki oficial](../.catalog/data/scrape-previo.md#conferência-da-t-49-29122026).
 
 Cada termo com `ptBrSourceId` tem um só rastro `namePtBr` em `fieldTraces`, com essa mesma fonte. O rastro anterior foi substituído, porque o domínio aceita um rastro por campo.
 
@@ -212,7 +214,7 @@ Execute `npm run audit:catalog` ou `node scripts/audit-catalog.mjs`. O comando l
 
 Cada lacuna identifica a entidade, o campo e o motivo e separa as fontes cadastradas das tentativas e resultados registrados. O relatório distingue tradução sem confirmação, inglês comprovado, evidência insuficiente e fonte ausente. Para ícones, distingue a ausência de imagem no catálogo de um arquivo ausente ou inválido e identifica cabeçalho PNG truncado. Antes de descomprimir, a verificação local confere a assinatura, as dimensões e a combinação de tipo de cor e profundidade do PNG. O teto é de 1.024 pixels por lado, o dobro dos 512 pixels do maior PNG publicado em `mvp-0.8.7`. A verificação também confere a integridade dos blocos e se os dados de imagem descomprimem no tamanho que o cabeçalho declara. Os desbloqueios pendentes são agrupados pelo original e trazem os vínculos e os candidatos divergentes. Se uma receita não tiver PNG utilizável e o produto já tiver, o lote registra um ajuste interno de vínculo. Se os dois não tiverem PNG utilizável, o lote pede um só anexo para o produto.
 
-Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.9`, não há alvo de imagem pendente, receita sem ícone nem tradução pendente. `englishReview` conta todo `game-shows-english`: os 72 atuais foram comprovados na tela em pt-BR e não requerem tradução nem decisão da mantenedora.
+Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.9.0`, não há alvo de imagem pendente, receita sem ícone nem tradução pendente. `englishReview` conta todo `game-shows-english`: os 72 atuais foram comprovados na tela em pt-BR e não requerem tradução nem decisão da mantenedora.
 
 ### Como responder ao lote local
 
@@ -227,7 +229,7 @@ A ingestão fica em `scripts/ingest-catalog-icons.mjs` e não acessa a rede. Os 
 
 Receita e item produzido contam como um só pedido e apontam para o mesmo arquivo. A fonte de cada imagem `wiki` é a página do arquivo em `coralisland.wiki`, no registro `wiki-<imagem>-file`. Imagem `game` usa `game-icon-<imagem>`, extraída do jogo e sem URL; imagem `manual` usa `manual-icon-<imagem>`, com a exceção registrada. Quando a referência do candidato muda, a fonte muda junto. Reuso não cria arquivo nem fonte: copia `assetPath` e `sourceId` do ícone já publicado. Na validação, receita e produto precisam ambos ter ícone de mesmo conteúdo ou ambos estar sem ícone. Grupos podem ser ingredientes, sem virar nome ou resultado de receita. Um grupo não pode usar a imagem de um item.
 
-Em `mvp-0.8.2` havia 130 registros `missing`: os 83 alvos do inventário inicial, 70 itens e 13 grupos, e as 47 receitas que esses itens produzem. Nenhum outro tipo de termo tem registro de ícone. Entraram 24 imagens, para 59 itens e 6 grupos, e as 47 receitas passaram a usar a imagem do produto. Em `mvp-0.8.9`, os 18 registros `missing` que restavam foram incorporados pelo lote revisado em 2026-12-29. Não há registro `missing`.
+Em `mvp-0.8.2` havia 130 registros `missing`: os 83 alvos do inventário inicial, 70 itens e 13 grupos, e as 47 receitas que esses itens produzem. Nenhum outro tipo de termo tem registro de ícone. Entraram 24 imagens, para 59 itens e 6 grupos, e as 47 receitas passaram a usar a imagem do produto. Em `mvp-0.9.0`, os 18 registros `missing` que restavam foram incorporados pelo lote revisado em 2026-12-29. Não há registro `missing`.
 
 - Itens: Decoy, Glue trap, Shock trap, Slime trap, Spring trap, Poplar seeds, Mahogany seeds, Mushroom tree seeds, Large buffalo milk, Large ostrich mayonnaise, Large century ostrich egg, Black sea urchin, Goat yogurt, Pickled bluecole, Pickled red reefbud, Pickled spring sealeaf, Pickled twinshade sealeaf e os 42 [produtos do Dehydrator](#produtos-do-dehydrator).
 - Grupos: Any sea scavengeable, Any tree seed, Any flower, Any ore, Any Monster Essence e Any Dried Scavengeables. A página Lake Temple liga `Dried_scavengeable.png` ao ingrediente Any dried scavengeable. O desenho é o mesmo pote de `221Seafood_jerky.png`, que a página Artisan Equipment chama de Dried Snack; o vínculo com o grupo vem da página, não do desenho.
@@ -268,7 +270,7 @@ A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-cr
 
 O efeito de cada ingestão sobre os nomes em pt-BR varia:
 
-- `scripts/ingest-criacao.mjs`, `scripts/ingest-item-types.mjs` e `scripts/ingest-npc-gifts.mjs` recriam termos e restauram a decisão de idioma já publicada quando o id, o tipo de termo e o nome em inglês são os mesmos. Termo novo entra como `unconfirmed` até a revisão. `scripts/ingest-criacao.mjs` também mantém `unlockTermId` quando a receita continua com o mesmo `unlockText`; com outro texto, a receita fica sem o termo até a revisão.
+- `scripts/ingest-criacao.mjs` e `scripts/ingest-item-types.mjs` recriam termos e restauram a decisão de idioma já publicada quando o id, o tipo de termo e o nome em inglês são os mesmos. Termo novo entra como `unconfirmed` até a revisão. `scripts/ingest-criacao.mjs` também mantém `unlockTermId` quando a receita continua com o mesmo `unlockText`; com outro texto, a receita fica sem o termo até a revisão. `scripts/ingest-npc-gifts.mjs` preserva diretamente os termos e usa as [capturas locais da T-52](../.catalog/data/conferencia-t52-presentes.md#reprodução-offline).
 - `scripts/ingest-consulta-crafting.mjs` não recria termo existente. Termo novo entra como `unconfirmed`.
 - `scripts/ingest-processamento.mjs` mantém o manifesto e os termos existentes. Só receita com nome `unconfirmed` pode receber o nome, o estado e a fonte do item que produz, se ele já tiver nome `confirmed` ou `game-shows-english`.
 - `scripts/ingest-beach-shells.mjs` grava nas 7 conchas e em Ground beetle o nome e o estado que o mapeador encontra na captura, mesmo que já exista um nome publicado.

@@ -117,7 +117,7 @@ Ficam: o loader manual, a versão exata, a unicidade explícita por par, o catá
 - **Delta dos testes:** a cobertura do Calendário passa a exigir igualdade com a ficha nas 89 culturas em ambos os idiomas; a jornada existente confere os preços do Lírio e o aviso único no cartão. Arredondamento, `single`, `not-sellable` e ausência de `basic` mantêm a regra da ficha.
 - **Prova:** a comparação com `9cb15bb` cobre os 1.095 itens de `mvp-0.8.7` nos dois idiomas. Nos 89 fatos: os 21 preços completos ficam idênticos; 68 mudam só nas quatro qualidades superiores, com `basic` intacto. `Basic 50` vira 58, 65, 75 e 100. Uma única implementação de `calculatedFromBasic` no código.
 
-### 3. Presentes: fato universal e exceções explícitas (novo)
+### 3. Presentes: fato universal e exceções explícitas (T-52)
 
 **Feature:** presentes nos quatro graus, lista de NPCs, ficha do NPC e bloco de presentes da ficha do item.
 
@@ -127,37 +127,19 @@ Linhas de grupo reutilizam `ingredientGroups` e `ingredientGroupMembers`. O [lev
 
 **Tipos (`src/types/catalog.ts`):**
 
-```ts
-export type GiftUniversalPreference = {
-  itemId: string
-  grade: GiftPreferenceGrade | 'neutral'
-  sourceId: string
-}
-
-export type GiftNeutralException = {
-  npcId: string
-  itemId: string
-  sourceId: string
-  kind: 'own' | 'general'
-}
-
-// CatalogDocument
-giftUniversalPreferences?: GiftUniversalPreference[]
-giftNeutralExceptions?: GiftNeutralException[]
-
-// NpcGiftGroup: universalItems: NpcGiftListItem[]
-// ItemSheet: giftUniversal: { grade: GiftPreferenceGrade; gradeName: DisplayName } | null
-```
-
-`GiftPreferenceGrade` continua com quatro graus visíveis. Os registros por par também guardam `sourceId` e `kind: 'own' | 'general'`. A representação do escopo e das exclusões deve preservar o resultado da regra por par.
+- `giftUniversalPreferences`: `itemId`, `grade`, `sourceId` e, opcionalmente, `npcIds` ou `excludedNpcIds`. Sem seletor, vale para todo o elenco. Os escopos de fatos gerais do mesmo item são disjuntos.
+- `giftPreferences`: `npcId`, `itemId`, `grade`, `sourceId` e `kind: 'own' | 'general'`. Um fato próprio de mesmo grau continua próprio. Um bloqueio tem só `npcId`, `itemId` e `reason`; não é um fato publicado.
+- `neutral` é grau de catálogo e pode ocorrer nos dois arrays. `GiftPreferenceGrade` continua com os quatro graus visíveis.
+- `ingredientGroups[].giftOnly` marca os grupos que não são usados por receitas nem pelos filtros da Busca e do Inventário. Só nesses grupos o `termId` é opcional.
+- `NpcGiftGroup` leva `universalItems` além de `items`. `ItemSheet.giftUniversal` leva grau, nome do grau, nomes excluídos e frase resolvida, ou `null`.
 
 **Efeito na ingestão** (`wiki-npc-gift-utils.mjs` e `ingest-npc-gifts.mjs`):
 
 - Os cinco tokens de `SKIP_NPC_TOKENS` identificam fatos gerais. Preserve todos os graus no bruto e aplique a [regra por par](../features/npc-e-presentes.md#decidido) antes de montar a saída.
 - O relatório registra divergências, pares excluídos e deltas em relação ao catálogo anterior.
-- `fieldTraces` de `giftPreference` por item continuam. A versão sobe.
+- `fieldTraces` de `giftPreference` por item continuam. Cada preferência publicada aponta para uma página, com data da captura e revisão quando conhecida. O catálogo sobe para `mvp-0.8.9`.
 
-**Efeito na validação** (`validate-seed.mjs` e `catalog-load.ts`): validar item, fonte, natureza e escopo. Cada par tem no máximo um resultado. Um grau próprio pode coincidir com o geral. Em catálogo antigo, os arrays novos carregam como `[]`.
+**Efeito na validação** (`validate-seed.mjs` e `catalog-load.ts`): validar item, fonte, natureza, escopo, chaves de cada variante e vínculos únicos dos grupos. Cada par tem no máximo um resultado geral e uma entrada por par, que o substitui. Na versão anterior, selecionada explicitamente, o array geral ausente carrega como `[]` e a linha sem `kind` equivale a própria.
 
 **Efeito no Service** (`gift-consult.ts`): expandir os fatos já selecionados pela ingestão, conforme a [regra por par](../features/npc-e-presentes.md#decidido). `getNpcGifts` devolve `items` (próprios) e `universalItems` (recolhidos) em cada grupo. `giftPreferencesForItem` devolve as exceções e `giftUniversal`. A UI recebe o resultado.
 
@@ -167,9 +149,9 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 - O resumo geral considera o escopo e as exclusões da [regra por par](../features/npc-e-presentes.md#decidido). A lista do módulo oficial consta em [`scrape-previo.md`, Desvios](./scrape-previo.md#desvios).
 - A ingestão depende de `.ingest/`, fora do Git. O JSON versionado é a fonte.
-- T-52 aguarda o merge da #144 em `main`, que une personagens e preferências duplicados. A #135 já foi concluída.
+- A ingestão foi executada depois da #144, que uniu personagens e preferências duplicados. A #135 já foi concluída.
 
-**Prova:** o catálogo antigo continua legível, com 1.645 pares e sem duplicatas. Na nova ingestão, conferir os exemplos de [Decidido](../features/npc-e-presentes.md#decidido), as contagens e os deltas depois da #144.
+**Resultado:** 1.458 registros gerais e 9.201 registros por par, incluindo neutros e bloqueios. As [contagens e a conferência](conferencia-t52-presentes.md) documentam os 55.922 pares visíveis e o delta dos 1.645 pares anteriores. `knownGiftFacts` permanece com a chave `npcId:itemId:grade`.
 
 ### 4. NPC: namorável, ilustração e aniversário
 
@@ -314,7 +296,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 ### Ordem
 
-0. **Presentes gerais e exceções (proposta 3, T-52).** Usa as capturas locais, sem nova captura. Aguarda o merge da #144 em `main`. A regra de fontes entra com o PR #160; a #135 já foi concluída.
+0. **Presentes gerais e exceções (proposta 3, T-52).** Usa as capturas locais após a #144 e o PR #160. A [conferência da T-52](conferencia-t52-presentes.md) registra o resultado.
 1. Ingestão da captura prévia de 28/12/2026 em [`scrape-previo.md`](./scrape-previo.md) e aprovação do relatório. Sem ela, NPC, semente, loja e rendimento não têm dado.
 2. `seasons`, com migração e versão. Resolvedor de preço entregue separadamente pela T-62, sem migração.
 3. Campos de NPC e de plantio, cada um com migração e versão.

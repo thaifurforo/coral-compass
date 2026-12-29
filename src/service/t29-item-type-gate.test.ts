@@ -23,7 +23,7 @@ type CatalogJson = {
     ptBrSourceId?: string
   }>
   items: Array<{ id: string; termId: string }>
-  ingredientGroups: Array<{ id: string }>
+  ingredientGroups: Array<{ id: string; giftOnly?: true }>
   ingredientGroupMembers: Array<{ groupId: string; itemId: string }>
   itemTypes: Array<{ id: string; termId: string }>
   itemTypeMembers: Array<{ itemId: string; typeId: string }>
@@ -48,8 +48,9 @@ function typesOf(catalog: CatalogJson, itemId: string): string[] {
 }
 
 function groupsOf(catalog: CatalogJson, itemId: string): string[] {
+  const giftOnly = new Set(catalog.ingredientGroups.filter((group) => group.giftOnly).map(({ id }) => id))
   return catalog.ingredientGroupMembers
-    .filter((member) => member.itemId === itemId)
+    .filter((member) => member.itemId === itemId && !giftOnly.has(member.groupId))
     .map((member) => member.groupId)
     .sort()
 }
@@ -87,8 +88,8 @@ test('a versão do catálogo sobe em relação a mvp-0.6.1', async () => {
     return
   }
 
-  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.9')
-  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.9')
+  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.9.0')
+  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.9.0')
   expect(loaded.catalog.manifest.catalogVersion > 'mvp-0.6.1').toBe(true)
 })
 
@@ -128,7 +129,7 @@ test('cada vínculo de tipo publicado tem fonte da ficha', () => {
 test('grupos de ingrediente de Nabo, Banana e Camarão continuam os de mvp-0.6.1', () => {
   const catalog = loadPublished()
 
-  expect(catalog.ingredientGroups).toHaveLength(32)
+  expect(catalog.ingredientGroups.filter((group) => !group.giftOnly)).toHaveLength(32)
   expect(groupsOf(catalog, 'turnip')).toEqual(['any-organic', 'any-vegetable'])
   expect(groupsOf(catalog, 'banana')).toEqual(['any-fruit', 'any-organic'])
   expect(groupsOf(catalog, 'shrimp')).toEqual(['any-fish', 'any-organic'])

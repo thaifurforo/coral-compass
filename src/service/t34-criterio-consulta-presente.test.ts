@@ -163,8 +163,9 @@ test('RF-PM-06a.1 e CA-PM-06a.1 feliz: a ficha devolve NPC e grau publicados da 
   const byGrade = (grade: GiftPreferenceGrade) =>
     banana.item.giftPreferences.filter((row) => row.grade === grade).map((row) => row.npcId).sort()
 
-  expect(byGrade('love')).toEqual(['ben'])
+  expect(byGrade('love')).toEqual(['ben', 'princess-miranjani'])
   expect(byGrade('like')).toEqual([])
+  expect(banana.item.giftUniversal?.grade).toBe('like')
   expect(byGrade('dislike')).toEqual(['leah', 'macy'])
   expect(byGrade('hate')).toEqual(['connor', 'nina', 'walter'])
   expect(banana.item.giftPreferences.every((row) => ['love', 'like', 'dislike', 'hate'].includes(row.grade))).toBe(

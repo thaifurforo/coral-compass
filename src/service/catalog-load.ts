@@ -1,6 +1,7 @@
 import { EXPECTED_CATALOG_VERSION } from '../config/app.ts'
 import type {
   ArtisanUse,
+  CatalogGiftGrade,
   CatalogDocument,
   CatalogItem,
   CatalogLoadError,
@@ -14,7 +15,7 @@ import type {
   CropKind,
   GameIcon,
   GiftPreference,
-  GiftPreferenceGrade,
+  GiftUniversalPreference,
   IngredientGroup,
   IngredientGroupMember,
   ItemType,
@@ -40,7 +41,7 @@ const failure = (message: string, code: CatalogLoadErrorCode = 'invalid'): Catal
 
 const CROP_KINDS: CropKind[] = ['land', 'fruit-plant', 'fruit-tree', 'ocean']
 const RECIPE_KINDS: RecipeKind[] = ['cooking', 'crafting', 'processing']
-const GIFT_GRADES: GiftPreferenceGrade[] = ['love', 'like', 'dislike', 'hate']
+const GIFT_GRADES = new Set<unknown>(['love', 'like', 'neutral', 'dislike', 'hate'])
 const UNLOCK_KINDS: UnlockKind[] = [
   'mastery',
   'initially',
@@ -368,10 +369,16 @@ function readIngredientGroups(value: unknown): IngredientGroup[] | null {
     }
     const id = asString(entry.id)
     const termId = asString(entry.termId)
-    if (!id || !termId) {
+    if (!id || (entry.termId !== undefined && !termId)) {
       return null
     }
-    groups.push({ id, termId })
+    if (entry.giftOnly === true) {
+      groups.push({ id, giftOnly: true, ...(termId ? { termId } : {}) })
+    } else if (entry.giftOnly === undefined && termId) {
+      groups.push({ id, termId })
+    } else {
+      return null
+    }
   }
   return groups
 }
@@ -439,7 +446,11 @@ function readNpcs(value: unknown): CatalogNpc[] | null {
   return npcs
 }
 
-function readGiftPreferences(value: unknown): GiftPreference[] | null {
+function hasOnlyKeys(entry: Record<string, unknown>, keys: string[]): boolean {
+  return Object.keys(entry).every((key) => keys.includes(key))
+}
+
+function readGiftPreferences(value: unknown, legacy: boolean): GiftPreference[] | null {
   if (value === undefined) {
     return []
   }
@@ -454,17 +465,49 @@ function readGiftPreferences(value: unknown): GiftPreference[] | null {
     }
     const npcId = asString(entry.npcId)
     const itemId = asString(entry.itemId)
-    const grade = asString(entry.grade)
+    const grade = entry.grade
     const sourceId = asString(entry.sourceId)
-    if (!npcId || !itemId || !grade || !sourceId || !GIFT_GRADES.includes(grade as GiftPreferenceGrade)) {
+    const kind = entry.kind === 'own' || entry.kind === 'general' ? entry.kind : undefined
+    if (!npcId || !itemId) {
       return null
     }
-    preferences.push({
-      npcId,
-      itemId,
-      grade: grade as GiftPreferenceGrade,
-      sourceId,
-    })
+    if (!Object.hasOwn(entry, 'grade')) {
+      const reason = asString(entry.reason)
+      if (!reason || !hasOnlyKeys(entry, ['npcId', 'itemId', 'reason'])) return null
+      preferences.push({ npcId, itemId, grade: null, reason })
+    } else {
+      if (!sourceId || !GIFT_GRADES.has(grade) || !hasOnlyKeys(entry, ['npcId', 'itemId', 'sourceId', 'kind', 'grade'])
+        || (!kind && !(legacy && !Object.hasOwn(entry, 'kind')))) return null
+      preferences.push({ npcId, itemId, grade: grade as CatalogGiftGrade, sourceId, ...(kind ? { kind } : {}) })
+    }
+  }
+  return preferences
+}
+
+function isNpcIdList(value: unknown): value is string[] {
+  return Array.isArray(value) && value.length > 0 && value.every((id) => asString(id) !== null)
+    && new Set(value).size === value.length
+}
+
+function readGiftUniversalPreferences(value: unknown): GiftUniversalPreference[] | null {
+  if (value === undefined) return []
+  if (!Array.isArray(value)) return null
+  const preferences: GiftUniversalPreference[] = []
+  for (const entry of value) {
+    if (!isRecord(entry) || !hasOnlyKeys(entry, ['itemId', 'grade', 'sourceId', 'npcIds', 'excludedNpcIds'])) return null
+    const itemId = asString(entry.itemId)
+    const sourceId = asString(entry.sourceId)
+    if (!itemId || !sourceId || !GIFT_GRADES.has(entry.grade)) return null
+    const common = { itemId, sourceId, grade: entry.grade as CatalogGiftGrade }
+    if (Object.hasOwn(entry, 'npcIds')) {
+      if (Object.hasOwn(entry, 'excludedNpcIds') || !isNpcIdList(entry.npcIds)) return null
+      preferences.push({ ...common, npcIds: entry.npcIds })
+    } else if (Object.hasOwn(entry, 'excludedNpcIds')) {
+      if (!isNpcIdList(entry.excludedNpcIds)) return null
+      preferences.push({ ...common, excludedNpcIds: entry.excludedNpcIds })
+    } else {
+      preferences.push(common)
+    }
   }
   return preferences
 }
@@ -660,7 +703,7 @@ function readPlantingFacts(value: unknown): PlantingFact[] | null {
   return facts
 }
 
-export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadResult> {
+export async function loadCatalog(reader: CatalogReader, expectedVersion = EXPECTED_CATALOG_VERSION): Promise<CatalogLoadResult> {
   let raw: string
   try {
     raw = await reader.readCatalogText()
@@ -685,7 +728,7 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
     return failure('O catálogo está inválido. Os itens não foram inventados.')
   }
 
-  if (catalogVersion !== EXPECTED_CATALOG_VERSION) {
+  if (catalogVersion !== expectedVersion) {
     return failure('A versão do catálogo não é a esperada. Os itens não foram inventados.', 'version-mismatch')
   }
 
@@ -711,7 +754,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   const itemTypes = readItemTypes(parsed.itemTypes)
   const itemTypeMembers = readItemTypeMembers(parsed.itemTypeMembers)
   const npcs = readNpcs(parsed.npcs)
-  const giftPreferences = readGiftPreferences(parsed.giftPreferences)
+  const giftPreferences = readGiftPreferences(parsed.giftPreferences, expectedVersion === 'mvp-0.8.8')
+  const giftUniversalPreferences = readGiftUniversalPreferences(parsed.giftUniversalPreferences)
   const artisanUses = readArtisanUses(parsed.artisanUses)
   const templeOfferings = readTempleOfferings(parsed.templeOfferings)
   const offeringRequirements = readOfferingRequirements(parsed.offeringRequirements)
@@ -730,6 +774,7 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
     !itemTypeMembers ||
     !npcs ||
     !giftPreferences ||
+    !giftUniversalPreferences ||
     !artisanUses ||
     !templeOfferings ||
     !offeringRequirements
@@ -752,6 +797,15 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   const typeIds = new Set(itemTypes.map((type) => type.id))
   const npcIds = new Set(npcs.map((npc) => npc.id))
   const sourceIds = new Set((parsed.sources as Array<{ id: string }>).map((source) => source.id))
+  const groupIds = new Set(ingredientGroups.map(({ id }) => id))
+  const groupMembers = new Set<string>()
+  for (const { groupId, itemId } of ingredientGroupMembers) {
+    const key = `${groupId}:${itemId}`
+    if (groupMembers.has(key) || !groupIds.has(groupId) || !itemIds.has(itemId)) {
+      return failure('O catálogo está inválido. Os itens não foram inventados.')
+    }
+    groupMembers.add(key)
+  }
   const wikiDivergences = readWikiDivergences(parsed.wikiDivergences, itemIds, sourceIds)
   if (wikiDivergences === null) {
     return failure('O catálogo está inválido. Os itens não foram inventados.')
@@ -785,7 +839,8 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
 
   const giftPairs = new Set<string>()
   for (const preference of giftPreferences) {
-    if (!npcIds.has(preference.npcId) || !itemIds.has(preference.itemId) || !sourceIds.has(preference.sourceId)) {
+    if (!npcIds.has(preference.npcId) || !itemIds.has(preference.itemId)
+      || (preference.grade !== null && !sourceIds.has(preference.sourceId))) {
       return failure('O catálogo está inválido. Os itens não foram inventados.')
     }
     const pairKey = `${preference.npcId}:${preference.itemId}`
@@ -793,6 +848,26 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       return failure('O catálogo está inválido. Os itens não foram inventados.')
     }
     giftPairs.add(pairKey)
+  }
+
+  const generalPairs = new Set<string>()
+  for (const general of giftUniversalPreferences) {
+    const excluded = new Set(general.excludedNpcIds)
+    const scope = general.npcIds ?? [...npcIds].filter((id) => !excluded.has(id))
+    if (!itemIds.has(general.itemId) || !sourceIds.has(general.sourceId) || !scope.length
+      || [...scope, ...excluded].some((id) => !npcIds.has(id))) {
+      return failure('O catálogo está inválido. Os itens não foram inventados.')
+    }
+    for (const npcId of scope) {
+      const key = `${npcId}:${general.itemId}`
+      if (generalPairs.has(key)) return failure('O catálogo está inválido. Os itens não foram inventados.')
+      generalPairs.add(key)
+    }
+  }
+  const giftOnlyIds = new Set(ingredientGroups.filter((group) => group.giftOnly).map(({ id }) => id))
+  if (recipeIngredients.some(({ groupId }) => groupId !== null && giftOnlyIds.has(groupId))
+    || recipes.some(({ outputItemId }) => giftOnlyIds.has(outputItemId))) {
+    return failure('O catálogo está inválido. Os itens não foram inventados.')
   }
 
   return {
@@ -821,6 +896,7 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
       itemTypeMembers,
       npcs,
       giftPreferences,
+      giftUniversalPreferences,
       artisanUses,
       templeOfferings,
       offeringRequirements,

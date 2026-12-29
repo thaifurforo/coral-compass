@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { getNpcGifts, listGiftNpcs } from '../runtime/get-npc-gifts.ts'
 import type { StartedApp } from '../runtime/start-app.ts'
-import type { NpcGiftListItem } from '../types/catalog.ts'
+import type { GiftPreferenceGrade, NpcGiftListItem } from '../types/catalog.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { sheetControlKey } from './sheet-stack.ts'
@@ -27,6 +27,7 @@ function GiftItemIcon({
       <img
         className="game-icon"
         src={item.icon.path}
+        loading="lazy"
         alt={`${text.gameIconAlt} ${item.displayName.text}`}
       />
     )
@@ -89,9 +90,10 @@ export function GiftsScreen({ language, started, onStartedChange }: GiftsScreenP
   const text = copy[language]
   const npcs = useMemo(() => listGiftNpcs(language), [language])
   const [npcId, setNpcId] = useState('')
+  const [openGenerals, setOpenGenerals] = useState<GiftPreferenceGrade[]>([])
   const sheets = useSheetStack()
 
-  const giftsResult = npcId ? getNpcGifts({ npcId, language }) : null
+  const giftsResult = !sheets.top && npcId ? getNpcGifts({ npcId, language }) : null
 
   if (sheets.top) {
     return (
@@ -124,7 +126,10 @@ export function GiftsScreen({ language, started, onStartedChange }: GiftsScreenP
         <select
           id="gift-npc"
           value={npcId}
-          onChange={(event) => setNpcId(event.target.value)}
+          onChange={(event) => {
+            setNpcId(event.target.value)
+            setOpenGenerals([])
+          }}
         >
           <option value="">{text.giftNpcPlaceholder}</option>
           {npcs.map((npc) => (
@@ -150,25 +155,57 @@ export function GiftsScreen({ language, started, onStartedChange }: GiftsScreenP
 
       {giftsResult?.ok && giftsResult.gifts.groups.length > 0 ? (
         <div className="gift-groups">
-          {giftsResult.gifts.groups.map((group) => (
-            <section className="gift-group" key={group.grade}>
-              <h2>{group.gradeName.text}</h2>
-              {language === 'pt-BR' && !group.gradeName.ptBrResolved ? (
-                <p className="alert">{text.ptBrUnconfirmed}</p>
-              ) : null}
-              <ul className="gift-item-list">
-                {group.items.map((item) => (
-                  <GiftItemButton
-                    key={item.itemId}
-                    item={item}
-                    language={language}
-                    onOpen={sheets.openItem}
-                    controlKey={sheetControlKey('gift', group.grade, item.itemId)}
-                  />
-                ))}
-              </ul>
-            </section>
-          ))}
+          {giftsResult.gifts.groups.map((group) => {
+            const isOpen = openGenerals.includes(group.grade)
+            return (
+              <section className="gift-group" key={group.grade}>
+                <h2>{group.gradeName.text}</h2>
+                {language === 'pt-BR' && !group.gradeName.ptBrResolved ? (
+                  <p className="alert">{text.ptBrUnconfirmed}</p>
+                ) : null}
+                {group.items.length > 0 ? (
+                  <ul className="gift-item-list">
+                    {group.items.map((item) => (
+                        <GiftItemButton
+                          key={item.itemId}
+                          item={item}
+                          language={language}
+                          onOpen={sheets.openItem}
+                          controlKey={sheetControlKey('gift', group.grade, item.itemId)}
+                        />
+                    ))}
+                  </ul>
+                ) : null}
+                {group.universalItems.length > 0 ? (
+                  <>
+                    <button
+                      className="gift-universal-toggle"
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenGenerals((previous) => previous.includes(group.grade)
+                        ? previous.filter((grade) => grade !== group.grade)
+                        : [...previous, group.grade])}
+                    >
+                      {text.giftUniversalToggle} ({group.universalItems.length})
+                    </button>
+                    {isOpen ? (
+                      <ul className="gift-item-list gift-universal-list">
+                        {group.universalItems.map((item) => (
+                          <GiftItemButton
+                            key={item.itemId}
+                            item={item}
+                            language={language}
+                            onOpen={sheets.openItem}
+                            controlKey={sheetControlKey('gift', group.grade, item.itemId)}
+                          />
+                        ))}
+                      </ul>
+                    ) : null}
+                  </>
+                ) : null}
+              </section>
+            )
+          })}
         </div>
       ) : null}
     </section>

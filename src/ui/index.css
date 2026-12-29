@@ -888,6 +888,10 @@ h1 {
   text-align: left;
 }
 
+.gift-universal-toggle {
+  margin-block: 8px;
+}
+
 .gift-item-in-stock {
   opacity: 1;
 }

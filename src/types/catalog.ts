@@ -14,6 +14,7 @@ export type KnowledgeSource = {
   kind: string
   url?: string
   capturedAt: string
+  revision?: number
 }
 
 export type GameTerm = {
@@ -137,10 +138,10 @@ export type RecipeIngredient = {
   alternativeKey: string | null
 }
 
-export type IngredientGroup = {
-  id: string
-  termId: string
-}
+export type IngredientGroup = { id: string } & (
+  | { termId: string; giftOnly?: never }
+  | { termId?: string; giftOnly: true }
+)
 
 export type IngredientGroupMember = {
   groupId: string
@@ -158,6 +159,8 @@ export type ItemTypeMember = {
 }
 
 export type GiftPreferenceGrade = 'love' | 'like' | 'dislike' | 'hate'
+export type CatalogGiftGrade = GiftPreferenceGrade | 'neutral'
+export type GiftPreferenceKind = 'own' | 'general'
 
 export const GIFT_PREFERENCE_GRADES: GiftPreferenceGrade[] = ['love', 'like', 'dislike', 'hate']
 
@@ -168,6 +171,13 @@ export type ItemGiftPreference = {
   npcName: DisplayName
   grade: GiftPreferenceGrade
   gradeName: DisplayName
+}
+
+export type ItemGiftUniversal = {
+  grade: GiftPreferenceGrade
+  gradeName: DisplayName
+  exceptionNames: string[]
+  message: string
 }
 
 export type GiftSaveReadingNotice = {
@@ -187,6 +197,7 @@ export type NpcGiftGroup = {
   grade: GiftPreferenceGrade
   gradeName: DisplayName
   items: NpcGiftListItem[]
+  universalItems: NpcGiftListItem[]
 }
 
 export type NpcListEntry = {
@@ -202,9 +213,19 @@ export type CatalogNpc = {
 export type GiftPreference = {
   npcId: string
   itemId: string
-  grade: GiftPreferenceGrade
+} & (
+  | { grade: CatalogGiftGrade; sourceId: string; kind?: GiftPreferenceKind }
+  | { grade: null; reason: string; sourceId?: never; kind?: never }
+)
+
+export type GiftUniversalPreference = {
+  itemId: string
+  grade: CatalogGiftGrade
   sourceId: string
-}
+} & (
+  | { npcIds: string[]; excludedNpcIds?: never }
+  | { npcIds?: never; excludedNpcIds?: string[] }
+)
 
 export type CatalogItemType = ItemType
 export type CatalogItemTypeMember = ItemTypeMember
@@ -263,6 +284,7 @@ export type CatalogDocument = {
   itemTypeMembers: ItemTypeMember[]
   npcs?: CatalogNpc[]
   giftPreferences?: GiftPreference[]
+  giftUniversalPreferences?: GiftUniversalPreference[]
   artisanUses: ArtisanUse[]
   templeOfferings: TempleOffering[]
   offeringRequirements: OfferingRequirement[]
@@ -331,6 +353,7 @@ export type ItemSheet = {
   preference: ItemPreference | null
   quantity: number
   giftPreferences: ItemGiftPreference[]
+  giftUniversal: ItemGiftUniversal | null
   giftSaveReadingNotice: GiftSaveReadingNotice | null
 }
 

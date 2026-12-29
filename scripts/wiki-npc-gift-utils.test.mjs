@@ -1,9 +1,6 @@
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
 import test from 'node:test'
+import { ingestNpcGifts } from './ingest-npc-gifts.mjs'
 import {
   collectGiftPreferencesFromGifting,
   giftGradeTermId,
@@ -66,57 +63,67 @@ test('resolve os dois nomes sem título para os ids canônicos', () => {
   assert.equal(resolveNpcId('Jovem Krakatoa'), 'jovem-krakatoa')
 })
 
-test('ingestão une grafias da mesma ficha e recusa conflito de grau entre elas', (t) => {
-  const root = mkdtempSync(join(tmpdir(), 'coral-npc-gifts-'))
-  t.after(() => rmSync(root, { recursive: true, force: true }))
-  for (const dir of ['scripts', 'catalog', '.ingest']) mkdirSync(join(root, dir))
-  for (const file of [
-    'ingest-npc-gifts.mjs', 'wiki-npc-gift-utils.mjs', 'wiki-item-type-utils.mjs',
-    'item-wiki-title-overrides.mjs', 'map-game-ptbr.mjs', 'validate-seed.mjs',
-  ]) {
-    copyFileSync(new URL(file, import.meta.url), join(root, 'scripts', file))
+test('T-49 e T-52: une grafias, bloqueia conflito entre fichas e reingere a mesma saída', () => {
+  const terms = ['Cockle', 'King Krakatoa', 'Princess Miranjani', 'Jovem Krakatoa']
+    .map((nameEn) => ({ id: nameEn.toLowerCase().replaceAll(' ', '-'), nameEn }))
+  const catalog = {
+    manifest: {}, terms, items: [{ id: 'cockle', termId: 'cockle' }],
+    npcs: terms.slice(1).map(({ id }) => ({ id, termId: id })), sources: [], fieldTraces: [],
+    ingredientGroups: [], ingredientGroupMembers: [], plantingFacts: [], giftPreferences: [],
   }
-  const catalogPath = join(root, 'catalog', 'catalog.json')
-  writeFileSync(catalogPath, JSON.stringify({ terms: [], items: [{ id: 'cockle' }], sources: [] }))
-  const run = (gifting) => {
-    writeFileSync(join(root, '.ingest', 'item-wiki-ficha.json'), JSON.stringify({
-      items: [{ itemId: 'cockle', wikiTitle: 'Cockle', gifting }],
-    }))
-    return spawnSync(process.execPath, [join(root, 'scripts', 'ingest-npc-gifts.mjs')], { encoding: 'utf8' })
+  const page = (wikitext) => ({ ns: 0, revid: 1, categories: [], wikitext })
+  const snapshot = {
+    capturedAt: '2026-12-29',
+    pages: {
+      'Module:Gifted item': { ns: 828, wikitext: "local order = {'love', 'like', 'neutral', 'dislike', 'hate'}" },
+      'Module:Gifted item/data': { ns: 828, wikitext: "return {'Krakatoa', 'Miranjani', 'Jovem Krakatoa'}" },
+      Cockle: page('{{Infobox item}}\n{{Gifted item|love=Krakatoa; King Krakatoa; Miranjani; Jovem Krakatoa}}'),
+      'Princess Miranjani': page('{{Infobox character}}\n==Gifts==\n===Dislike===\n{| class="wikitable"\n{{TableGift}}\n|-\n|icon\n|Cockle\n|}'),
+    },
   }
-
-  const success = run({ love: ['Krakatoa', 'King Krakatoa', 'Miranjani'] })
-  assert.equal(success.status, 0, success.stderr)
-  const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
-  assert.deepEqual(catalog.giftPreferences.map(({ npcId, grade }) => [npcId, grade]), [
-    ['king-krakatoa', 'love'], ['princess-miranjani', 'love'],
+  const first = ingestNpcGifts(catalog, snapshot, {})
+  assert.deepEqual(first.output.giftPreferences.map(({ npcId, grade }) => [npcId, grade]), [
+    ['jovem-krakatoa', 'love'], ['king-krakatoa', 'love'], ['princess-miranjani', undefined],
   ])
-  assert.equal(catalog.terms.find(({ id }) => id === 'princess-miranjani').nameEn, 'Princess Miranjani')
-
-  const conflict = run({ love: ['Miranjani'], like: ['Princess Miranjani'] })
-  assert.equal(conflict.status, 1)
-  assert.match(conflict.stderr, /Conflito de grau para princess-miranjani e cockle: love versus like/)
+  assert.equal(first.report.conflictingPairs[0].reason, 'Conflito nominal oficial')
+  assert.deepEqual(first.output.npcs, catalog.npcs)
+  assert.deepEqual(ingestNpcGifts(first.output, snapshot, {}).output, first.output)
 })
 
-test('T-49: segunda ingestão conserva ids canônicos e personagem de nome parecido', (t) => {
-  const root = mkdtempSync(join(tmpdir(), 'coral-npc-gifts-repeat-'))
-  t.after(() => rmSync(root, { recursive: true, force: true }))
-  for (const dir of ['scripts', 'catalog', '.ingest']) mkdirSync(join(root, dir))
-  for (const file of [
-    'ingest-npc-gifts.mjs', 'wiki-npc-gift-utils.mjs', 'wiki-item-type-utils.mjs',
-    'item-wiki-title-overrides.mjs', 'map-game-ptbr.mjs', 'validate-seed.mjs',
-  ]) copyFileSync(new URL(file, import.meta.url), join(root, 'scripts', file))
-  const catalogPath = join(root, 'catalog', 'catalog.json')
-  writeFileSync(catalogPath, JSON.stringify({ terms: [], items: [{ id: 'cockle' }], sources: [] }))
-  writeFileSync(join(root, '.ingest', 'item-wiki-ficha.json'), JSON.stringify({
-    items: [{ itemId: 'cockle', wikiTitle: 'Cockle', gifting: { love: ['Krakatoa', 'Princess Miranjani', 'Jovem Krakatoa'] } }],
-  }))
-  const run = () => spawnSync(process.execPath, [join(root, 'scripts', 'ingest-npc-gifts.mjs')], { encoding: 'utf8' })
-  assert.equal(run().status, 0)
-  const first = JSON.parse(readFileSync(catalogPath, 'utf8'))
-  assert.equal(run().status, 0)
-  const second = JSON.parse(readFileSync(catalogPath, 'utf8'))
-  assert.deepEqual(second.npcs.map(({ id }) => id).sort(), ['jovem-krakatoa', 'king-krakatoa', 'princess-miranjani'])
-  assert.deepEqual(second.giftPreferences, first.giftPreferences)
-  assert.deepEqual(second.npcs, first.npcs)
+test('T-52: a ingestão resolve Kiracha pelo item e mantém Beer ambíguo só na conferência', () => {
+  const items = [{ id: 'beer', termId: 'beer' }, { id: 'kiracha-sauce', termId: 'kiracha-sauce' }]
+  const npcs = [{ id: 'archie', termId: 'archie' }, { id: 'king-krakatoa', termId: 'king-krakatoa' }]
+  const terms = [
+    { id: 'beer', nameEn: 'Beer' }, { id: 'kiracha-sauce', nameEn: 'Kiracha sauce' },
+    { id: 'archie', nameEn: 'Archie' }, { id: 'king-krakatoa', nameEn: 'King Krakatoa' },
+  ]
+  const catalog = {
+    manifest: {}, terms, items, npcs, sources: [], fieldTraces: [],
+    ingredientGroups: [], ingredientGroupMembers: [], plantingFacts: [], giftPreferences: [],
+  }
+  const page = (wikitext) => ({ ns: 0, revid: 1, categories: [], wikitext })
+  const hateRow = (icon, name, description, machine, ingredient) => page([
+    '{{Infobox character}}', '==Gifts==', '===Hate===', '{| class="wikitable"', '{{TableGift}}',
+    '|-', `|{{iconNew|${icon}}}`, `|${name}`, `|${description}`, `|${machine}`, `|${ingredient}`, '|}',
+  ].join('\n'))
+  const capture = {
+    capturedAt: '2026-12-29',
+    pages: {
+      'Module:Gifted item': { ns: 828, wikitext: "local order = {'love', 'like', 'neutral', 'dislike', 'hate'}" },
+      'Module:Gifted item/data': { ns: 828, wikitext: "return {'Archie', 'Krakatoa'}" },
+      Beer: page('{{Infobox item}}\n{{Gifted item|neutral=universal}}'),
+      'Kiracha sauce': page('{{Infobox item}}\n{{Gifted item|like=universal}}'),
+      Archie: hateRow('97Aged Beer.png', 'Beer', 'Drink in moderation.', 'Keg', 'Wheat'),
+      'King Krakatoa': hateRow('Kiracha_sauce.png', 'Kiracha', 'A spicy condiment.', 'Mason jar', 'Hot pepper'),
+    },
+  }
+  const result = ingestNpcGifts(catalog, capture, { Beer: ['Item universally liked', 'Hated gift by Archie'] })
+  assert.deepEqual(result.output.giftPreferences, [
+    { npcId: 'archie', itemId: 'beer', grade: 'hate', kind: 'own', sourceId: 'gift-fandom-beer' },
+    { npcId: 'king-krakatoa', itemId: 'kiracha-sauce', grade: 'hate', kind: 'own', sourceId: 'gift-oficial-npc-king-krakatoa' },
+  ])
+  assert.equal(result.pairs.find((pair) => pair.npcId === 'archie' && pair.itemId === 'beer').step, 'c')
+  assert.equal(result.pairs.find((pair) => pair.npcId === 'king-krakatoa' && pair.itemId === 'kiracha-sauce').step, 'b')
+  assert.deepEqual(result.report.ambiguousRows.map(({ label }) => label), ['Beer'])
+  assert.deepEqual(result.report.conflictingPairs, [])
 })

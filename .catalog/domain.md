@@ -87,12 +87,30 @@ CREATE TABLE npc (
   FOREIGN KEY (term_id) REFERENCES game_term(id)
 );
 
+-- Escopo geral: nenhum seletor cobre o elenco todo; quando houver,
+-- a lista inclui ou exclui NPCs. Os escopos do mesmo item não se sobrepõem.
+CREATE TABLE gift_universal_preference (
+  item_id TEXT NOT NULL,
+  grade TEXT NOT NULL, -- love | like | dislike | hate | neutral
+  source_id TEXT NOT NULL,
+  npc_ids TEXT, -- lista de inclusão
+  excluded_npc_ids TEXT, -- lista de exclusão
+  CHECK (npc_ids IS NULL OR excluded_npc_ids IS NULL),
+  FOREIGN KEY (item_id) REFERENCES item(id)
+);
+
 CREATE TABLE gift_preference (
   npc_id TEXT NOT NULL,
   item_id TEXT NOT NULL,
-  grade TEXT NOT NULL, -- love | like | dislike | hate
-  source_id TEXT NOT NULL,
-  PRIMARY KEY (npc_id, item_id, grade),
+  grade TEXT, -- love | like | dislike | hate | neutral; ausente no bloqueio
+  source_id TEXT,
+  kind TEXT, -- own | general
+  reason TEXT, -- só em bloqueio
+  PRIMARY KEY (npc_id, item_id),
+  CHECK (
+    (grade IS NOT NULL AND source_id IS NOT NULL AND kind IS NOT NULL AND reason IS NULL)
+    OR (grade IS NULL AND source_id IS NULL AND kind IS NULL AND reason IS NOT NULL)
+  ),
   FOREIGN KEY (npc_id) REFERENCES npc(id),
   FOREIGN KEY (item_id) REFERENCES item(id)
 );
@@ -270,7 +288,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Responsabilidade: altar, itens, quantidade e qualidade pedida.
 
 ### Presente de NPC
-- `Npc`, `GiftPreference` no catálogo; `player_gift_scope` e `known_gift_fact` no estado pessoal
+- `Npc`, `GiftUniversalPreference` e `GiftPreference` no catálogo; `player_gift_scope` e `known_gift_fact` no estado pessoal
 - Responsabilidade: quais NPCs existem na fonte com lista de presentes; para cada par NPC e item publicado no catálogo, o grau ama, gosta, não gosta ou odeia; o que a tela mostra conforme o escopo escolhido pela jogadora. Não inventa NPC, grau nem item fora do catálogo.
 
 ### Progresso
@@ -296,7 +314,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 ## Relacionamentos
 
 - Um `GameTerm` nomeia um item, receita, utensílio, oferta, altar, grupo de ingrediente, tipo de item, qualidade, estação, rank, máquina, Domínio, local, NPC, grau de presente ou desbloqueio compartilhado.
-- Um `Npc` tem termo próprio. `gift_preference` liga `npc_id`, `item_id` e `grade`. Só entram itens que já existem em `item`. O resultado da regra por par define o que fica visível na consulta.
+- Um `Npc` tem termo próprio. `gift_universal_preference` liga item, grau, fonte e escopo; `gift_preference` liga NPC e item e substitui o resultado geral quando há registro por par. O JSON grava bloqueio com `npcId`, `itemId` e `reason`, sem `grade`. Neutro conserva fonte e natureza. Só entram itens do catálogo, e neutros e bloqueios ficam ocultos na consulta.
 - Um `GameIcon` pertence ao termo de item, receita, grupo de ingrediente, utensílio ou máquina. O caminho só existe quando `icon_status` for `informed`.
 - Um item pode ter preços por qualidade, usos artesanais, fato de plantio, marca de museu e preferência.
 - `sellable: true` exige ao menos um preço informado em `itemPrices`. `sellable: false` exige evidência na fonte de que o item não pode ser vendido e não tem preço. `sellable: null` significa que não há preço nem confirmação de venda proibida; a ficha devolve `missing`. O cálculo de preços ausentes pela RF-02 fica no Service.
@@ -312,7 +330,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Busca compara o texto digitado com `name_en` e com `name_pt_br` resolvido conforme `ptBrStatus`, sem diferenciar maiúsculas nem acentos. O idioma da tela não restringe a busca.
 - Tipo de item vem do campo Type da ficha na wiki oficial, ingerido em `item_type` e `item_type_member`. O nome do tipo segue o idioma da tela pelo `game_term` do tipo, com a mesma regra de nome exibido dos demais termos.
 - Filtro por grupo de ingrediente usa `ingredient_group` e `ingredient_group_member` já publicados no catálogo. Esse filtro não exige ingestão nova; só expõe na consulta o que receitas e grupos genéricos já carregaram.
-- Nas listas da Busca e do Inventário, o filtro de tipo aceita `all` (sem restrição), o id de um tipo publicado (só itens membros; item com dois tipos entra em cada filtro correspondente) ou `no-type` (só itens sem Type publicado). O filtro de grupo aceita `all`, o id de um grupo publicado ou `no-group` (só itens que não são membro de grupo publicado). Grupo marcado para uso só em presentes ([P-PRE2](features/npc-e-presentes.md#linhas-sem-grupo-equivalente), a implementar na T-52) não é opção do filtro nem conta como grupo publicado em `no-group`.
+- Nas listas da Busca e do Inventário, o filtro de tipo aceita `all` (sem restrição), o id de um tipo publicado (só itens membros; item com dois tipos entra em cada filtro correspondente) ou `no-type` (só itens sem Type publicado). O filtro de grupo aceita `all`, o id de um grupo publicado ou `no-group` (só itens que não são membro de grupo publicado). Desde a T-52, grupo marcado `giftOnly` ([P-PRE2](features/npc-e-presentes.md#linhas-sem-grupo-equivalente)) não é opção do filtro nem conta como grupo publicado em `no-group`.
 - Busca, tipo, grupo e ordenação combinam na mesma lista. Com filtros ativos e lista vazia, a causa é o filtro e não apenas o nome digitado.
 - Ordenação alfabética usa o nome de exibição já resolvido no idioma da tela, comparado sem diferenciar maiúsculas nem acentos; em empate, compara o texto literal e depois o id do item. A ordem alfabética das opções nos selects de tipo e de grupo segue a mesma regra no idioma pedido. Ordenação por quantidade usa o estoque gravado. Ordenação por valor de venda usa o preço basic quando o item tem qualidade, ou single quando não tem; item não vendável ou sem preço informado fica por último nesse critério. Empate nos critérios numéricos cai para a mesma ordem alfabética.
 - Controles de tipo, grupo e ordenação ficam na sessão do Runtime, compartilhados entre Busca e Inventário. Não entram no estado pessoal nem no arquivo de exportação. Ao reabrir o aplicativo, voltam a `all`, `all` e ordem alfabética crescente.
