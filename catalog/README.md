@@ -183,7 +183,7 @@ Os grupos são Any gem (Qualquer gema), Any bar (Qualquer barra), Any kelp (Qual
 
 Outros 67 NPCs têm nome próprio sem título e mantêm a grafia original, com `preserved-name`, fonte `npc-preserved-name` e a chave ou a página de referência em `ptBrReference`. Esse estado não afirma que o nome foi conferido na tela.
 
-O catálogo tem 1.657 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name`, 7 `editorial-approved` e nenhum `unconfirmed`. Com a T-52, há **55.922 pares de presente visíveis para 71 NPCs**, entre próprios e gerais. Os números por passo e as pendências constam na [conferência da T-52](../.catalog/data/conferencia-t52-presentes.md).
+O catálogo tem 1.657 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name`, 7 `editorial-approved` e nenhum `unconfirmed`. Com a conferência no jogo da T-52, há **55.948 pares de presente visíveis para 71 NPCs**, entre próprios e gerais. A fonte `gift-jogo-t52` registra a conferência pela mantenedora. O delta e as pendências constam na [conferência da T-52](../.catalog/data/conferencia-t52-presentes.md#conferência-no-jogo-194).
 
 Em 29/12/2026, a [T-49](https://github.com/thaifurforo/coral-compass/issues/144) reuniu os cadastros duplicados de Rei Krakatoa e Princesa Miranjani. O catálogo daquela entrega ficou com 71 NPCs e 1.645 preferências de presente. Veja a [conferência na wiki oficial](../.catalog/data/scrape-previo.md#conferência-da-t-49-29122026).
 

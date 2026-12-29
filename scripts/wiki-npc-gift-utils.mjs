@@ -97,8 +97,8 @@ export function fandomGiftFacts(categories, npcFor, source) {
 }
 
 export function resolveGiftPair({
-  gort = false, officialOwn = [], officialGroups = [],
-  officialGeneral, fandomOwn = [], fandomGeneral = [],
+  gort = false, confirmedOwn, officialOwn = [], officialGroups = [],
+  confirmedGeneral, officialGeneral, fandomOwn = [], fandomGeneral = [],
 }) {
   const result = (step, fact, kind = null, reason = null, evidence = []) => ({
     step, grade: fact?.grade ?? null, source: fact?.source ?? null, kind, reason, evidence,
@@ -115,12 +115,14 @@ export function resolveGiftPair({
     return fanGeneral.length ? result('a', fanGeneral[0], 'general') : result('a')
   }
 
+  if (confirmedOwn) return result('jogo', confirmedOwn, 'own')
   if (distinct(officialOwn).length > 1) return result('b', null, null, 'Conflito nominal oficial', officialOwn)
   if (officialOwn.length) return result('b', officialOwn[0], 'own')
   if (distinct(officialGroups).length > 1) return result('b', null, null, 'Conflito de grupos oficiais', officialGroups)
   if (officialGroups.length) return result('b', officialGroups[0], 'own')
   if (fanConflict) return result('c', null, null, 'Conflito interno da Fandom', [...fandomOwn, ...fandomGeneral])
   if (personal) return result('c', personal, 'own')
+  if (confirmedGeneral) return result('d', confirmedGeneral, 'general')
   if (officialGeneral) return result('d', officialGeneral, 'general')
   if (fanGeneral.length) return result('e', fanGeneral[0], 'general')
   return result('f')

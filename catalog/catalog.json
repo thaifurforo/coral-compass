@@ -14687,14 +14687,6 @@
       "capturedAt": "2026-12-28"
     },
     {
-      "id": "gift-oficial-amaranth",
-      "name": "Amaranth",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Amaranth",
-      "capturedAt": "2026-12-29",
-      "revision": 15092
-    },
-    {
       "id": "gift-fandom-amaranth",
       "name": "Amaranth",
       "kind": "wiki",
@@ -15359,27 +15351,11 @@
       "capturedAt": "2026-12-28"
     },
     {
-      "id": "gift-oficial-barley",
-      "name": "Barley",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Barley",
-      "capturedAt": "2026-12-29",
-      "revision": 15094
-    },
-    {
       "id": "gift-fandom-barley",
       "name": "Barley",
       "kind": "wiki",
       "url": "https://coralisland.fandom.com/wiki/Barley",
       "capturedAt": "2026-12-28"
-    },
-    {
-      "id": "gift-oficial-barley-beer",
-      "name": "Barley beer",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Barley_beer",
-      "capturedAt": "2026-12-29",
-      "revision": 25447
     },
     {
       "id": "gift-fandom-barley-beer",
@@ -15513,14 +15489,6 @@
       "kind": "wiki",
       "url": "https://coralisland.fandom.com/wiki/Beaded_necklace",
       "capturedAt": "2026-12-28"
-    },
-    {
-      "id": "gift-oficial-beer",
-      "name": "Beer",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Beer",
-      "capturedAt": "2026-12-29",
-      "revision": 25444
     },
     {
       "id": "gift-fandom-beer",
@@ -17056,14 +17024,6 @@
       "kind": "wiki",
       "url": "https://coralisland.fandom.com/wiki/Cod",
       "capturedAt": "2026-12-28"
-    },
-    {
-      "id": "gift-oficial-coffee",
-      "name": "Coffee",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Coffee",
-      "capturedAt": "2026-12-29",
-      "revision": 25461
     },
     {
       "id": "gift-oficial-npc-antonio",
@@ -19305,14 +19265,6 @@
       "capturedAt": "2026-12-28"
     },
     {
-      "id": "gift-oficial-green-tea",
-      "name": "Green tea",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Green_tea",
-      "capturedAt": "2026-12-29",
-      "revision": 25441
-    },
-    {
       "id": "gift-fandom-green-tea",
       "name": "Green tea",
       "kind": "wiki",
@@ -19538,14 +19490,6 @@
       "kind": "wiki",
       "url": "https://coralisland.fandom.com/wiki/Helixpur_blossom",
       "capturedAt": "2026-12-28"
-    },
-    {
-      "id": "gift-oficial-helixpur-blossom-honey",
-      "name": "Helixpur blossom honey",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Helixpur_blossom_honey",
-      "capturedAt": "2026-12-29",
-      "revision": 29331
     },
     {
       "id": "gift-fandom-helixpur-blossom-honey",
@@ -20256,14 +20200,6 @@
       "kind": "wiki",
       "url": "https://coralisland.fandom.com/wiki/Large_fish_bait",
       "capturedAt": "2026-12-28"
-    },
-    {
-      "id": "gift-oficial-large-gesha-coffee",
-      "name": "Large gesha coffee",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Large_gesha_coffee",
-      "capturedAt": "2026-12-29",
-      "revision": 25446
     },
     {
       "id": "gift-fandom-large-gesha-coffee",
@@ -21036,14 +20972,6 @@
       "kind": "wiki",
       "url": "https://coralisland.fandom.com/wiki/Marinethorn_blossom",
       "capturedAt": "2026-12-28"
-    },
-    {
-      "id": "gift-oficial-marinethorn-blossom-honey",
-      "name": "Marinethorn blossom honey",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Marinethorn_blossom_honey",
-      "capturedAt": "2026-12-29",
-      "revision": 29330
     },
     {
       "id": "gift-fandom-marinethorn-blossom-honey",
@@ -22035,14 +21963,6 @@
       "kind": "wiki",
       "url": "https://coralisland.fandom.com/wiki/Petalia",
       "capturedAt": "2026-12-28"
-    },
-    {
-      "id": "gift-oficial-petalia-honey",
-      "name": "Petalia honey",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Petalia_honey",
-      "capturedAt": "2026-12-29",
-      "revision": 25058
     },
     {
       "id": "gift-fandom-petalia-honey",
@@ -25755,14 +25675,6 @@
       "capturedAt": "2026-12-28"
     },
     {
-      "id": "gift-oficial-wheat",
-      "name": "Wheat",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Wheat",
-      "capturedAt": "2026-12-29",
-      "revision": 15095
-    },
-    {
       "id": "gift-fandom-wheat",
       "name": "Wheat",
       "kind": "wiki",
@@ -26108,6 +26020,13 @@
       "id": "manual-icon-any-organic",
       "name": "Any Organic (composição manual de ícones do jogo)",
       "kind": "manual-icon",
+      "capturedAt": "2026-12-29"
+    },
+    {
+      "id": "gift-jogo-t52",
+      "name": "Conferência de presentes no jogo pela mantenedora (T-52)",
+      "kind": "game-gift",
+      "url": "https://github.com/thaifurforo/coral-compass/issues/194",
       "capturedAt": "2026-12-29"
     }
   ],
@@ -140340,7 +140259,7 @@
       "entityKind": "item",
       "entityId": "amaranth",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-amaranth"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
@@ -140586,13 +140505,13 @@
       "entityKind": "item",
       "entityId": "barley",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-barley"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
       "entityId": "barley-beer",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-barley-beer"
+      "sourceId": "gift-oficial-npc-semeru"
     },
     {
       "entityKind": "item",
@@ -141396,7 +141315,7 @@
       "entityKind": "item",
       "entityId": "coffee",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-coffee"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
@@ -142474,6 +142393,12 @@
     },
     {
       "entityKind": "item",
+      "entityId": "goat-yogurt",
+      "fieldName": "giftPreference",
+      "sourceId": "gift-jogo-t52"
+    },
+    {
+      "entityKind": "item",
       "entityId": "gold-bar",
       "fieldName": "giftPreference",
       "sourceId": "gift-oficial-gold-bar"
@@ -142638,7 +142563,7 @@
       "entityKind": "item",
       "entityId": "green-tea",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-green-tea"
+      "sourceId": "gift-oficial-npc-raj"
     },
     {
       "entityKind": "item",
@@ -142776,7 +142701,7 @@
       "entityKind": "item",
       "entityId": "helixpur-blossom-honey",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-helixpur-blossom-honey"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
@@ -143136,7 +143061,7 @@
       "entityKind": "item",
       "entityId": "large-gesha-coffee",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-large-gesha-coffee"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
@@ -143508,7 +143433,7 @@
       "entityKind": "item",
       "entityId": "mango",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-mango"
+      "sourceId": "gift-oficial-npc-walter"
     },
     {
       "entityKind": "item",
@@ -143562,7 +143487,7 @@
       "entityKind": "item",
       "entityId": "marinethorn-blossom-honey",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-marinethorn-blossom-honey"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
@@ -143970,7 +143895,7 @@
       "entityKind": "item",
       "entityId": "papaya-juice",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-papaya-juice"
+      "sourceId": "gift-oficial-npc-walter"
     },
     {
       "entityKind": "item",
@@ -144090,7 +144015,7 @@
       "entityKind": "item",
       "entityId": "petalia-honey",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-petalia-honey"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
@@ -145326,7 +145251,7 @@
       "entityKind": "item",
       "entityId": "soybean",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-soybean"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
@@ -146100,7 +146025,7 @@
       "entityKind": "item",
       "entityId": "wheat",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-wheat"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
@@ -158027,7 +157952,7 @@
       "itemId": "beer",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-beer"
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "denali",
@@ -158524,7 +158449,7 @@
       "itemId": "bell-pepper",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-oficial-bell-pepper"
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "pablo",
@@ -159246,6 +159171,13 @@
       "grade": "neutral",
       "kind": "own",
       "sourceId": "gift-fandom-black-truffle-oil"
+    },
+    {
+      "npcId": "jack",
+      "itemId": "black-truffle-oil",
+      "grade": "love",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "king-krakatoa",
@@ -160363,7 +160295,9 @@
     {
       "npcId": "semeru",
       "itemId": "bluebell-blossom",
-      "reason": "Conflito de grupos oficiais"
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "slamet",
@@ -160424,7 +160358,9 @@
     {
       "npcId": "denali",
       "itemId": "bluebell-blossom-honey",
-      "reason": "Conflito de grupos oficiais"
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "etna",
@@ -161902,6 +161838,13 @@
       "grade": "hate",
       "kind": "own",
       "sourceId": "gift-oficial-npc-ben"
+    },
+    {
+      "npcId": "luke",
+      "itemId": "bronze-ore",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "agung",
@@ -165373,7 +165316,7 @@
       "itemId": "clam-shell",
       "grade": "love",
       "kind": "own",
-      "sourceId": "gift-oficial-clam-shell"
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "etna",
@@ -165978,6 +165921,13 @@
       "sourceId": "gift-oficial-npc-alice"
     },
     {
+      "npcId": "archie",
+      "itemId": "coconut",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
+    },
+    {
       "npcId": "ben",
       "itemId": "coconut",
       "grade": "like",
@@ -166022,7 +165972,9 @@
     {
       "npcId": "macy",
       "itemId": "coconut",
-      "reason": "Conflito de grupos oficiais"
+      "grade": "dislike",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "olan",
@@ -166167,9 +166119,9 @@
     {
       "npcId": "macy",
       "itemId": "coconut-de-mer",
-      "grade": "dislike",
+      "grade": "neutral",
       "kind": "own",
-      "sourceId": "gift-oficial-coconut-de-mer"
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "olan",
@@ -166769,9 +166721,9 @@
     {
       "npcId": "macy",
       "itemId": "coral-tall-coconut",
-      "grade": "dislike",
+      "grade": "neutral",
       "kind": "own",
-      "sourceId": "gift-oficial-coral-tall-coconut"
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "olan",
@@ -166877,6 +166829,13 @@
       "grade": "love",
       "kind": "own",
       "sourceId": "gift-oficial-coral-tall-kaya-jam"
+    },
+    {
+      "npcId": "macy",
+      "itemId": "coral-tall-kaya-jam",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "olan",
@@ -168949,6 +168908,13 @@
       "grade": "love",
       "kind": "own",
       "sourceId": "gift-oficial-de-mer-kaya-jam"
+    },
+    {
+      "npcId": "macy",
+      "itemId": "de-mer-kaya-jam",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "olan",
@@ -171620,7 +171586,9 @@
     {
       "npcId": "princess-miranjani",
       "itemId": "fairy-rose",
-      "reason": "Conflito interno da Fandom"
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "rysy",
@@ -172747,7 +172715,7 @@
       "itemId": "flame-scallop",
       "grade": "love",
       "kind": "own",
-      "sourceId": "gift-oficial-flame-scallop"
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "etna",
@@ -176122,6 +176090,13 @@
       "grade": "neutral",
       "kind": "own",
       "sourceId": "gift-oficial-goat-milk"
+    },
+    {
+      "npcId": "ben",
+      "itemId": "goat-yogurt",
+      "grade": "dislike",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "alice",
@@ -179934,7 +179909,9 @@
     {
       "npcId": "semeru",
       "itemId": "helixpur-blossom",
-      "reason": "Conflito de grupos oficiais"
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "slamet",
@@ -179988,7 +179965,9 @@
     {
       "npcId": "denali",
       "itemId": "helixpur-blossom-honey",
-      "reason": "Conflito de grupos oficiais"
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "etna",
@@ -180618,7 +180597,7 @@
       "itemId": "hot-pepper",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-oficial-hot-pepper"
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "pablo",
@@ -182637,6 +182616,13 @@
       "sourceId": "gift-oficial-kaya-jam"
     },
     {
+      "npcId": "macy",
+      "itemId": "kaya-jam",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
+    },
+    {
       "npcId": "olan",
       "itemId": "kaya-jam",
       "grade": "neutral",
@@ -182793,9 +182779,9 @@
     {
       "npcId": "king-krakatoa",
       "itemId": "kiracha-sauce",
-      "grade": "hate",
+      "grade": "like",
       "kind": "own",
-      "sourceId": "gift-oficial-npc-king-krakatoa"
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "olan",
@@ -187987,9 +187973,9 @@
     {
       "npcId": "macy",
       "itemId": "macapuno-coconut",
-      "grade": "dislike",
+      "grade": "neutral",
       "kind": "own",
-      "sourceId": "gift-oficial-macapuno-coconut"
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "olan",
@@ -188095,6 +188081,13 @@
       "grade": "love",
       "kind": "own",
       "sourceId": "gift-oficial-macapuno-kaya-jam"
+    },
+    {
+      "npcId": "macy",
+      "itemId": "macapuno-kaya-jam",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "olan",
@@ -188841,7 +188834,9 @@
     {
       "npcId": "macy",
       "itemId": "mangosteen",
-      "reason": "Conflito de grupos oficiais"
+      "grade": "dislike",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "olan",
@@ -189224,7 +189219,9 @@
     {
       "npcId": "semeru",
       "itemId": "marinethorn-blossom",
-      "reason": "Conflito de grupos oficiais"
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "slamet",
@@ -189278,7 +189275,9 @@
     {
       "npcId": "denali",
       "itemId": "marinethorn-blossom-honey",
-      "reason": "Conflito de grupos oficiais"
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "etna",
@@ -195408,7 +195407,9 @@
     {
       "npcId": "semeru",
       "itemId": "petalia",
-      "reason": "Conflito de grupos oficiais"
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "slamet",
@@ -195462,7 +195463,9 @@
     {
       "npcId": "denali",
       "itemId": "petalia-honey",
-      "reason": "Conflito de grupos oficiais"
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "etna",
@@ -203723,6 +203726,13 @@
       "grade": "like",
       "kind": "own",
       "sourceId": "gift-oficial-npc-leah"
+    },
+    {
+      "npcId": "luke",
+      "itemId": "ruby",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "olan",
@@ -213919,7 +213929,9 @@
     {
       "npcId": "raj",
       "itemId": "tomato",
-      "reason": "Conflito de grupos oficiais"
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "rysy",
@@ -217352,6 +217364,13 @@
       "sourceId": "gift-oficial-npc-leah"
     },
     {
+      "npcId": "macy",
+      "itemId": "whole-coconut-drink",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
+    },
+    {
       "npcId": "olan",
       "itemId": "whole-coconut-drink",
       "grade": "love",
@@ -217623,6 +217642,13 @@
       "grade": "like",
       "kind": "own",
       "sourceId": "gift-oficial-wool"
+    },
+    {
+      "npcId": "emma",
+      "itemId": "wool-cloth",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "agung",
@@ -218201,7 +218227,9 @@
     {
       "npcId": "noah",
       "itemId": "yogurt",
-      "reason": "Conflito nominal oficial"
+      "grade": "hate",
+      "kind": "own",
+      "sourceId": "gift-jogo-t52"
     },
     {
       "npcId": "olan",
@@ -218472,8 +218500,8 @@
     },
     {
       "itemId": "amaranth",
-      "grade": "like",
-      "sourceId": "gift-oficial-amaranth",
+      "grade": "dislike",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -218914,8 +218942,8 @@
     },
     {
       "itemId": "barley",
-      "grade": "like",
-      "sourceId": "gift-oficial-barley",
+      "grade": "dislike",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -218930,8 +218958,8 @@
     },
     {
       "itemId": "barley-beer",
-      "grade": "neutral",
-      "sourceId": "gift-oficial-barley-beer",
+      "grade": "like",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -219040,8 +219068,8 @@
     },
     {
       "itemId": "beer",
-      "grade": "neutral",
-      "sourceId": "gift-oficial-beer",
+      "grade": "like",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -220379,8 +220407,8 @@
     },
     {
       "itemId": "coffee",
-      "grade": "neutral",
-      "sourceId": "gift-oficial-coffee",
+      "grade": "like",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -220719,8 +220747,8 @@
     },
     {
       "itemId": "daffodil",
-      "grade": "neutral",
-      "sourceId": "gift-oficial-daffodil",
+      "grade": "like",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -222395,8 +222423,8 @@
     },
     {
       "itemId": "green-tea",
-      "grade": "neutral",
-      "sourceId": "gift-oficial-green-tea",
+      "grade": "like",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -222621,8 +222649,8 @@
     },
     {
       "itemId": "helixpur-blossom-honey",
-      "grade": "like",
-      "sourceId": "gift-oficial-helixpur-blossom-honey",
+      "grade": "neutral",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -223315,8 +223343,8 @@
     },
     {
       "itemId": "large-gesha-coffee",
-      "grade": "neutral",
-      "sourceId": "gift-oficial-large-gesha-coffee",
+      "grade": "like",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -223958,8 +223986,8 @@
     },
     {
       "itemId": "mango",
-      "grade": "like",
-      "sourceId": "gift-oficial-mango",
+      "grade": "neutral",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -224061,8 +224089,8 @@
     },
     {
       "itemId": "marinethorn-blossom-honey",
-      "grade": "like",
-      "sourceId": "gift-oficial-marinethorn-blossom-honey",
+      "grade": "neutral",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -224774,8 +224802,8 @@
     },
     {
       "itemId": "papaya-juice",
-      "grade": "like",
-      "sourceId": "gift-oficial-papaya-juice",
+      "grade": "neutral",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -225015,8 +225043,8 @@
     },
     {
       "itemId": "petalia-honey",
-      "grade": "like",
-      "sourceId": "gift-oficial-petalia-honey",
+      "grade": "neutral",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -225260,8 +225288,8 @@
     },
     {
       "itemId": "pickled-eggplant",
-      "grade": "like",
-      "sourceId": "gift-oficial-pickled-eggplant",
+      "grade": "neutral",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -227219,8 +227247,8 @@
     },
     {
       "itemId": "soybean",
-      "grade": "like",
-      "sourceId": "gift-oficial-soybean",
+      "grade": "dislike",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]
@@ -228464,8 +228492,8 @@
     },
     {
       "itemId": "wheat",
-      "grade": "like",
-      "sourceId": "gift-oficial-wheat",
+      "grade": "dislike",
+      "sourceId": "gift-jogo-t52",
       "excludedNpcIds": [
         "gort"
       ]

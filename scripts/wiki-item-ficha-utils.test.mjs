@@ -95,7 +95,9 @@ test('T-61: a ingestão de presentes usa a ficha da flor e não a página da per
   write('fandom-gift-categories.json', {})
   copyFileSync(new URL('../catalog/catalog.json', import.meta.url), join(root, 'catalog', 'catalog.json'))
   run('ingest-npc-gifts.mjs')
-  const gifts = read('catalog/catalog.json').giftPreferences.map(({ npcId, itemId, grade }) => [npcId, itemId, grade])
+  const gifts = read('catalog/catalog.json').giftPreferences
+    .filter(({ itemId }) => itemId === 'lily' || itemId === 'brussel-sprouts')
+    .map(({ npcId, itemId, grade }) => [npcId, itemId, grade])
   assert.deepEqual(gifts, [['aaliyah', 'brussel-sprouts', 'hate'], ['charles', 'lily', 'hate'], ['yuri', 'lily', 'hate']])
 })
 

@@ -259,7 +259,7 @@ Quando o critério pede conferir um fato na ficha de `coralisland.wiki` e o ambi
 
 A ingestão local com Chrome e sessão real continua sendo o caminho quando alguém estiver na própria máquina, passar pela verificação do Cloudflare e ler a wiki nessa sessão. Fetch, navegador sem essa sessão e a própria VM não substituem essa leitura.
 
-A regra de fonte do catálogo publicado não muda. O dado publicado continua sendo o da wiki oficial, com a URL registrada. Quando o Cloudflare bloquear a VM, a captura desse dado acontece fora da VM. A Fandom só confere divergência e não troca a fonte publicada, exceto nos presentes de NPC (regra por par em `features/npc-e-presentes.md`, Decidido).
+A wiki oficial rege os fatos publicados, com a URL registrada. Quando o Cloudflare bloquear a VM, a captura desse dado acontece fora da VM. A Fandom só confere divergência, exceto nos presentes de NPC. Para presentes, a [regra por par](features/npc-e-presentes.md#regra-por-par-de-presente) também define como aplicar as confirmações no jogo registradas pela mantenedora. A [conferência da T-52](data/conferencia-t52-presentes.md#reprodução-offline) é reproduzida com a captura local e as confirmações versionadas, sem abrir a wiki.
 
 O [Coral Guide](domain.md#consulta-complementar-coral-guide) pode apoiar a pesquisa e a conferência, com divergências registradas. A consulta ao guia não substitui a captura na wiki oficial quando o critério a exige nem comprova, por si só, nomes em pt-BR.
 

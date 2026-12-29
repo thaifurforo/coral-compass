@@ -115,14 +115,18 @@ test('o semente publicado tem versão, termos obrigatórios, fonte e arquivo de 
   assert.deepEqual(errors, [])
 })
 
-test('os fatos do semente apontam para coralisland.wiki', () => {
+test('os fatos do catálogo apontam para as fontes admitidas para cada campo', () => {
   const catalog = loadCatalog(catalogPath)
   const sources = new Map(catalog.sources.map((source) => [source.id, source]))
+  const traces = catalog.fieldTraces.filter((trace) => trace.fieldName !== 'namePtBr')
+  const gameGiftTraces = traces.filter(({ fieldName, sourceId }) => fieldName === 'giftPreference' && sourceId === 'gift-jogo-t52')
+  assert.ok(gameGiftTraces.length > 0)
+  assert.equal(sources.get('gift-jogo-t52')?.kind, 'game-gift')
   const wikiIds = [
     ...catalog.terms.filter((term) => term.ptBrStatus === 'unconfirmed').map((term) => term.sourceId),
     ...catalog.itemPrices.map((price) => price.sourceId),
     ...catalog.plantingFacts.map((fact) => fact.sourceId),
-    ...catalog.fieldTraces.filter((trace) => trace.fieldName !== 'namePtBr').map((trace) => trace.sourceId),
+    ...traces.filter((trace) => !gameGiftTraces.includes(trace)).map((trace) => trace.sourceId),
   ]
   for (const sourceId of wikiIds) {
     const source = sources.get(sourceId)
