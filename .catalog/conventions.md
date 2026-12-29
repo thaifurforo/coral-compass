@@ -54,7 +54,7 @@ O gate [`.github/workflows/pr-gate.yml`](../.github/workflows/pr-gate.yml) bloqu
 
 O workflow automático de implementação segue este GitHub Flow, o fechamento da issue, as labels de impacto e a release automática depois do merge em `main`. O detalhe está em [workflow-automatico.md](workflow-automatico.md).
 
-Para cada papel de agente, inclusive implementação, seleciona-se o modelo disponível de menor custo que passe nos casos de referência do papel e atenda à capacidade mínima da tarefa. A seleção é dinâmica; fornecedor ou modelo fixo não é requisito. Registrar modelo/versão, consumo ou custo reportado e motivo. Escalar quando houver ambiguidade, risco ou falha de referência. Preservar sessões independentes para julgamentos distintos.
+A escolha do modelo de cada papel, a troca quando a cota acaba e o arquivo local de configuração seguem [Seleção e alternância de modelos](workflow-automatico.md#seleção-e-alternância-de-modelos). Preservar sessões independentes para julgamentos distintos.
 
 ## Versionamento
 

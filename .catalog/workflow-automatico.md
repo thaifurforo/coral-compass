@@ -31,7 +31,7 @@ Neste ciclo, a suíte Playwright já existente cobre jornadas do aplicativo e ro
 
 ## Papéis e modelos
 
-Cada papel abaixo é uma sessão própria. Review, testes unitários, testes funcionais, e2e e QA são feitos por agentes diferentes do implementador. As sessões não compartilham memória. Para cada papel, inclusive implementação, escolher dinamicamente o modelo disponível de menor custo que passe nos casos de referência daquele papel e tenha capacidade mínima para a tarefa. Registrar nome/versão do modelo, consumo ou custo informado pela plataforma e motivo. Não presumir que uma sessão pode ser retirada enquanto seu critério ainda depender dela.
+Cada papel abaixo é uma sessão própria. Review, testes unitários, testes funcionais, e2e e QA são feitos por agentes diferentes do implementador. As sessões não compartilham memória. Para cada papel, inclusive implementação, escolher dinamicamente um modelo disponível que passe nos casos de referência daquele papel e tenha capacidade mínima para a tarefa. Entre os que atendem, vale a ordem do arquivo local; sem ela, o de menor custo dentro da faixa. As regras estão em [Seleção e alternância de modelos](#seleção-e-alternância-de-modelos), e as referências a menor custo neste documento seguem essa precedência. Registrar nome/versão do modelo, consumo ou custo informado pela plataforma e motivo. Não presumir que uma sessão pode ser retirada enquanto seu critério ainda depender dela.
 
 | Papel | Modelo | Faz | Não faz |
 |---|---|---|---|
@@ -46,6 +46,67 @@ Cada papel abaixo é uma sessão própria. Review, testes unitários, testes fun
 | CI | GitHub Actions | Espera `Sensores do pull request` e `Validar rastreio do pull request` | Tratar CI verde como substituto de QA de tela |
 
 O implementador pode rodar lint, typecheck e os testes já existentes para não abrir pull request quebrado. Essa execução é higiene. O autor de testes independente confirma ou amplia a suíte e registra a evidência por SHA; não repete execução determinística já comprovada no mesmo SHA, salvo falha/instabilidade ou evidência insuficiente.
+
+### Seleção e alternância de modelos
+
+O modelo muda conforme o tipo de tarefa. Este documento define as faixas e as regras. Os modelos de cada faixa ficam só no arquivo local de configuração, porque dependem das contas e das cotas de quem executa o ciclo.
+
+| Faixa | Tarefas e papéis | Capacidade esperada | Sem opção disponível |
+|---|---|---|---|
+| `busca` | Busca, leitura e conferência simples, em apoio a qualquer papel | Modelo leve; gratuito quando atender | Usar a faixa `implementacao-revisao`; sem opção nela, esperar e avisar a usuária |
+| `testes-qa` | Autor de testes e QA, incluindo E2E | Modelo intermediário, que opere ferramentas e navegador | Usar a faixa `implementacao-revisao`; sem opção nela, esperar e avisar a usuária |
+| `implementacao-revisao` | Especificação, planejamento, implementação, revisão e documentação | Modelo forte em código e julgamento | Esperar e avisar a usuária |
+| `dificil` | Ambiguidade, risco alto ou resultado insuficiente nas outras faixas | Modelo de maior capacidade | Esperar e avisar a usuária |
+
+A tabela vale com ou sem arquivo local, e o arquivo não muda a última coluna. "Sem opção disponível" inclui cota esgotada, modelo fora do ar e modelo sem capacidade para o papel.
+
+Todo candidato precisa ter a capacidade mínima e passar nos casos de referência do **papel original** da tarefa. Isso vale para o primeiro da lista, para cada troca, para a mudança de faixa e para a escolha sem arquivo local. Um modelo usado em QA, por exemplo, atende aos casos de QA mesmo quando vem da faixa `implementacao-revisao`. Candidato que não atende é pulado, com o motivo registrado.
+
+O orquestrador usa o modelo da conversa em que o ciclo roda e não segue essa tabela.
+
+#### Arquivo local
+
+A configuração fica em `.agents/modelos.yaml`, na raiz do checkout principal do repositório. A pasta `.agents/` não é versionada. O arquivo não existe em outras worktrees; nelas, o orquestrador lê o do checkout principal, que é o primeiro caminho de `git worktree list`.
+
+```yaml
+versao: 1
+tarefas:
+  busca:
+    modelos:
+      - conta-a/modelo-leve
+      - conta-b/modelo-leve
+  testes-qa:
+    modelos:
+      - conta-a/modelo-intermediario
+      - conta-b/modelo-intermediario
+  implementacao-revisao:
+    modelos:
+      - conta-a/modelo-forte
+      - conta-b/modelo-forte
+  dificil:
+    modelos:
+      - conta-b/modelo-de-maior-capacidade
+      - conta-a/modelo-forte
+```
+
+- A ordem da lista é a prioridade definida pela usuária e prevalece sobre o menor custo. Ela parte do modelo gratuito ou mais barato que atenda à faixa e pode ser diferente em `dificil`.
+- As alternativas devem incluir contas diferentes, para que o fim de uma cota não pare o ciclo.
+- O arquivo não guarda chave, token nem outra credencial.
+- Para as tarefas deste repositório, ele prevalece sobre a configuração geral da ferramenta de agentes.
+- Se o arquivo não existir ou não tiver a faixa, o orquestrador escolhe, dentro da faixa aplicável, o modelo disponível de menor custo que atenda ao papel, registra a escolha e propõe à usuária criar ou completar o arquivo. A falta dele não bloqueia o ciclo.
+
+#### Alternância
+
+1. O orquestrador começa pelo primeiro modelo da faixa que atenda ao papel.
+2. Se a cota acabar ou o modelo ficar indisponível, ele confere o que a sessão interrompida já alterou e abre outra com o modelo seguinte. A sessão nova recebe só o contexto permitido em [Isolamento](#isolamento).
+3. A conta sem cota não é tentada de novo no mesmo ciclo, salvo se a cota voltar.
+4. Resultado errado ou incompleto não se resolve com outro modelo da mesma faixa. A tarefa sobe para `dificil`. Se o resultado insuficiente já veio de `dificil`, o ciclo para nessa tarefa e pergunta à usuária.
+5. Sem opção disponível, vale a última coluna da tabela. Ao esperar, o ciclo para nessa tarefa e avisa a usuária. Não se troca por um modelo sem capacidade comprovada.
+6. Trocar de sessão por cota ou indisponibilidade não conta como rodada de correção. Mudar de modelo ou de faixa também não zera a contagem: o mesmo Blocker continua limitado a três rodadas.
+
+Trocar de modelo não dispensa gate, evidência nem sessão independente. Quem revisa ou testa continua em sessão diferente de quem implementou, mesmo que o modelo seja o mesmo. Levantamento feito na faixa `busca` é ponto de partida e precisa ser conferido no código antes de virar decisão.
+
+Modelo gratuito pode usar os dados enviados. Ele só recebe conteúdo público deste repositório, nunca segredo, save nem dado pessoal.
 
 ### Matriz aprovada de custo e evidência
 
