@@ -131,7 +131,9 @@ test.each(['pt-BR', 'en'] as const)('T-61: ficha e personagem mantêm os present
 
 test('T-61: fatos dos dois itens permanecem vinculados sem usos duplicados', () => {
   expect(catalog.items.filter((item) => ['lily', 'lily-flower', 'brussel-sprout', 'brussel-sprouts'].includes(item.id)).map((item) => [item.id, item.sellable, item.hasQuality]).sort())
-    .toEqual([['brussel-sprouts', false, false], ['lily', true, true]])
+    .toEqual([['brussel-sprouts', true, true], ['lily', true, true]])
+  expect(catalog.itemPrices.filter((row) => row.itemId === 'brussel-sprouts' && row.amount !== null).map((row) => [row.quality, row.amount]))
+    .toEqual([['basic', 30]])
   expect(catalog.itemPrices.filter((row) => row.itemId === 'lily').map((row) => [row.quality, row.amount]))
     .toEqual([['basic', 149], ['bronze', null], ['silver', null], ['gold', null], ['osmium', null]])
   expect(catalog.plantingFacts.filter((row) => row.itemId === 'lily')).toMatchObject([{ growthDays: 9, seasons: 'summer,fall' }])
