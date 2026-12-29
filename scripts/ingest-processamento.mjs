@@ -13,7 +13,6 @@ const artisanPath = join(root, '.ingest', 'artisan.json')
 const timesPath = join(root, '.ingest', 't19-artisan-times.json')
 const dehydratorPath = join(root, '.ingest', 't19-dehydrator.json')
 const CAPTURED_AT = '2026-12-26'
-const CATALOG_VERSION = 'mvp-0.6.0'
 
 const NAME_ALIASES = {
   'green lipped mussel': 'Green lip mussel',
@@ -274,7 +273,7 @@ function publishRecipe(catalog, recipe, ingredients, sourceId) {
     processingTimeStatus: recipe.processingTime ? 'informed' : 'missing',
     outputItemId: recipe.outputItemId,
     outputQuantity: recipe.outputQuantity,
-    outputGroupId: recipe.outputGroupId ?? null,
+    outputGroupId: null,
   })
   ingredients.forEach((ingredient, index) => {
     catalog.recipeIngredients.push({
@@ -337,7 +336,6 @@ const sources = [
   ['fandom-dehydrator', 'Dehydrator (conferência Fandom)', 'https://coralisland.fandom.com/wiki/Dehydrator'],
   ['fandom-hay', 'Hay (conferência Fandom)', 'https://coralisland.fandom.com/wiki/Hay'],
   ['fandom-slime-of-transmutation', 'Slime of transmutation (conferência Fandom)', 'https://coralisland.fandom.com/wiki/Slime_of_transmutation'],
-  ['fandom-slime-of-replication', 'Slime of replication (conferência Fandom)', 'https://coralisland.fandom.com/wiki/Slime_of_replication'],
   ['fandom-solar-panel', 'Solar panel (conferência Fandom)', 'https://coralisland.fandom.com/wiki/Solar_panel'],
   ['fandom-mushroom-log', 'Mushroom log (conferência Fandom)', 'https://coralisland.fandom.com/wiki/Mushroom_log'],
 ]
@@ -352,7 +350,17 @@ for (const def of GROUP_DEFS) {
   if (def.id === 'any-organic') {
     continue
   }
-  skippedMembers[def.id] = ensureGroup(catalog, def, def.id.startsWith('any-monster') ? 'fandom-slime-of-replication' : 'wiki-compost-bin')
+  const sourceId = def.id === 'any-monster-essence' ? 'fandom-slime-of-replication' : 'wiki-compost-bin'
+  if (def.id === 'any-monster-essence' && !catalog.terms.some((term) => term.id === def.id)) {
+    ensureSource(catalog, {
+      id: sourceId,
+      name: 'Slime of replication (conferência Fandom)',
+      kind: 'wiki',
+      url: 'https://coralisland.fandom.com/wiki/Slime_of_replication',
+      capturedAt: CAPTURED_AT,
+    })
+  }
+  skippedMembers[def.id] = ensureGroup(catalog, def, sourceId)
 }
 
 const organicIds = new Set()
@@ -613,43 +621,6 @@ publishRecipe(
 )
 published.push('recipe-compost-compost-bin-any-organic')
 
-const replicationGroups = [
-  ['any-gem', 'Any gem'],
-  ['any-fossil', 'Any Fossil'],
-  ['any-artifact', 'Any Artifact'],
-  ['any-ore', 'Any ore'],
-  ['any-bar', 'Any bar'],
-  ['any-monster-essence', 'Any Monster Essence'],
-  ['any-kelp', 'Any kelp'],
-  ['any-kelp-essence', 'Any kelp essence'],
-]
-for (const [groupId, nameEn] of replicationGroups) {
-  const firstMember = catalog.ingredientGroupMembers.find((member) => member.groupId === groupId)
-  if (!firstMember) {
-    unmatched.push({ name: nameEn, reason: 'grupo sem membro no catálogo' })
-    continue
-  }
-  const recipeId = `recipe-${groupId}-slime-of-replication`
-  if (
-    publishRecipe(
-      catalog,
-      {
-        id: recipeId,
-        nameEn,
-        machineId: 'slime-of-replication',
-        processingTime: null,
-        outputItemId: firstMember.itemId,
-        outputQuantity: 2,
-        outputGroupId: groupId,
-      },
-      [{ itemId: null, groupId, quantity: 1 }],
-      'fandom-slime-of-replication',
-    )
-  ) {
-    published.push(recipeId)
-  }
-}
-
 publishRecipe(
   catalog,
   {
@@ -702,10 +673,10 @@ for (const recipe of withPtBr.recipes.filter((entry) => entry.kind === 'processi
     continue
   }
   const productTerm =
-    termsById.get(recipe.outputGroupId ?? recipe.outputItemId) ||
+    termsById.get(recipe.outputItemId) ||
     withPtBr.terms.find(
       (term) =>
-        (term.kind === 'item' || term.kind === 'ingredient-group') &&
+        term.kind === 'item' &&
         fold(term.nameEn) === fold(recipeTerm.nameEn) &&
         (term.ptBrStatus === 'confirmed' || term.ptBrStatus === 'game-shows-english'),
     )
@@ -729,19 +700,12 @@ for (const recipe of withPtBr.recipes.filter((entry) => entry.kind === 'processi
     sourceId: recipeTerm.ptBrSourceId ?? recipeTerm.sourceId,
   })
 }
-withPtBr.manifest = {
-  catalogVersion: CATALOG_VERSION,
-  generatedAt: CAPTURED_AT,
-  notes:
-    'Catálogo com itens de consulta e crafting, receitas do menu Criação e receitas de processamento. Nomes em pt-BR confirmados pelo Game.locres da instalação local do jogo.',
-}
-
 writeFileSync(catalogPath, `${JSON.stringify(withPtBr, null, 2)}\n`)
 const summary = summarizePtBr(withPtBr.terms)
 console.log(
   JSON.stringify(
     {
-      version: CATALOG_VERSION,
+      version: withPtBr.manifest.catalogVersion,
       published: published.length,
       processing: withPtBr.recipes.filter((recipe) => recipe.kind === 'processing').length,
       unmatched,

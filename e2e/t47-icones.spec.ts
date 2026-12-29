@@ -89,7 +89,9 @@ test.describe('ícones recuperados', () => {
     await expectLoadedIcon(ingredientRow(page, 'Qualquer Flor'), 'Qualquer Flor', 'any-flower.png')
 
     await page.getByRole('button', { name: 'Voltar às receitas' }).click()
-    await openRecipe(page, 'Qualquer gema')
-    await expectMissingIcon(ingredientRow(page, 'Qualquer gema'))
+    await page.locator('#recipe-name').fill('Adubo')
+    await page.locator('.recipe-row').filter({ hasText: 'Qualquer Produto Orgânico' }).click()
+    await expect(page.getByRole('heading', { name: 'Adubo', level: 1 })).toBeVisible()
+    await expectMissingIcon(ingredientRow(page, 'Qualquer Produto Orgânico'))
   })
 })

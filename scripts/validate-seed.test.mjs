@@ -112,7 +112,7 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.7')
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.8')
   assert.equal(catalog.items.length, 1095)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
@@ -173,8 +173,8 @@ test('o catálogo publica receitas de processamento com máquina, rendimento e f
   const machines = new Set((catalog.machines ?? []).map((machine) => machine.id))
   const byId = new Map(recipes.map((recipe) => [recipe.id, recipe]))
 
-  assert.equal(recipes.length, 310)
-  assert.equal(catalog.artisanUses.length >= 228, true)
+  assert.equal(recipes.length, 302)
+  assert.equal(catalog.artisanUses.length, 649)
   for (const recipe of recipes) {
     assert.equal(Number.isInteger(recipe.outputQuantity) && recipe.outputQuantity > 0, true, recipe.id)
     assert.equal(typeof recipe.machineId === 'string' && machines.has(recipe.machineId), true, recipe.id)
@@ -200,12 +200,13 @@ test('o catálogo publica receitas de processamento com máquina, rendimento e f
   assert.equal(hay?.outputItemId, 'hay')
   assert.equal(hay?.processingTime, '2h')
 
-  const replication = recipes.filter((recipe) => recipe.machineId === 'slime-of-replication')
-  assert.equal(replication.length, 8)
+  assert.equal(recipes.some((recipe) => recipe.machineId === 'slime-of-replication'), false)
+  assert.equal(catalog.artisanUses.some((use) => use.machineTermId === 'slime-of-replication'), false)
+  assert.equal(catalog.machines.some(({ id }) => id === 'slime-of-replication'), true)
+  assert.equal(catalog.recipes.some(({ id, kind }) => id === 'recipe-slime-of-replication' && kind === 'crafting'), true)
   assert.equal(
-    replication.every((recipe) =>
-      catalog.recipeIngredients.some((entry) => entry.recipeId === recipe.id && entry.groupId),
-    ),
+    catalog.artisanUses.some((use) => use.itemId === 'bronze-ore'
+      && use.machineTermId === 'furnace' && use.productItemId === 'bronze-bar'),
     true,
   )
   assert.equal(recipes.some((recipe) => recipe.machineId === 'yogurt-machine'), false)
@@ -316,18 +317,41 @@ test('o semente confirma Turnip, utensílios e Fish soup pelo texto do jogo', ()
   }
 })
 
-test('receita que produz um grupo usa o nome do grupo, não o de um item dele', () => {
+test('grupo pode ser ingrediente, mas não resultado nem nome de receita', () => {
   const catalog = loadCatalog(catalogPath)
-  const terms = new Map(catalog.terms.map((term) => [term.id, term]))
-  const recipes = catalog.recipes.filter((recipe) => recipe.outputGroupId)
-  assert.equal(recipes.length, 8)
-  for (const recipe of recipes) {
-    const { namePtBr } = terms.get(recipe.termId)
-    const memberNames = catalog.ingredientGroupMembers
-      .filter((member) => member.groupId === recipe.outputGroupId)
-      .map((member) => terms.get(member.itemId).namePtBr)
-    assert.equal(memberNames.includes(namePtBr), false, `${recipe.id}: ${namePtBr}`)
-    assert.equal(namePtBr, terms.get(recipe.outputGroupId).namePtBr, recipe.id)
+  const sushi = catalog.recipes.find(({ id }) => id === 'recipe-sushi')
+  assert.ok(catalog.recipeIngredients.some(({ recipeId, groupId }) => recipeId === sushi.id && groupId === 'any-fish'))
+  assert.deepEqual(validateSeed(catalog, catalogRoot), [])
+
+  sushi.outputGroupId = 'any-fish'
+  assert.deepEqual(validateSeed(catalog, catalogRoot), [
+    'A receita recipe-sushi não pode produzir um grupo de ingrediente.',
+  ])
+
+  delete sushi.outputGroupId
+  const term = catalog.terms.find(({ id }) => id === sushi.termId)
+  const group = catalog.terms.find(({ id }) => id === 'any-fish')
+  term.ptBrStatus = 'confirmed'
+  term.nameEn = group.nameEn.toUpperCase()
+  assert.deepEqual(validateSeed(catalog, catalogRoot), [
+    'A receita recipe-sushi não pode usar o nome de um grupo de ingrediente.',
+  ])
+  term.nameEn = 'Sushi'
+  term.namePtBr = group.namePtBr.toLowerCase()
+  assert.deepEqual(validateSeed(catalog, catalogRoot), [
+    'A receita recipe-sushi não pode usar o nome de um grupo de ingrediente.',
+  ])
+})
+
+test('receita com o nome do próprio produto passa mesmo se um grupo tiver o mesmo nome', () => {
+  for (const field of ['nameEn', 'namePtBr']) {
+    const catalog = loadCatalog(catalogPath)
+    const terms = new Map(catalog.terms.map((term) => [term.id, term]))
+    const sushi = catalog.recipes.find(({ id }) => id === 'recipe-sushi')
+    const product = catalog.items.find(({ id }) => id === sushi.outputItemId)
+    terms.get('any-fish')[field] = terms.get(product.termId)[field]
+    assert.equal(terms.get(sushi.termId)[field], terms.get('any-fish')[field])
+    assert.deepEqual(validateSeed(catalog, catalogRoot).filter((error) => error.includes('recipe-sushi')), [], field)
   }
 })
 
@@ -351,10 +375,6 @@ test('os nomes conferidos na tela têm o texto, a fonte e os totais por categori
     'any-bar': 'Qualquer barra',
     'any-kelp': 'Qualquer alga',
     'any-kelp-essence': 'Qualquer essência de alga',
-    'recipe-any-gem-slime-of-replication': 'Qualquer gema',
-    'recipe-any-bar-slime-of-replication': 'Qualquer barra',
-    'recipe-any-kelp-slime-of-replication': 'Qualquer alga',
-    'recipe-any-kelp-essence-slime-of-replication': 'Qualquer essência de alga',
     'artisan-equipment': 'Equipamento artesanal',
     'artisan-product': 'Produto artesanal',
     'animal-product': 'Produto de Origem Animal',
@@ -494,17 +514,12 @@ test('falha quando a receita não tem registro de ícone ou mostra outra imagem'
   assert.deepEqual(validateSeed(other, catalogRoot), expected)
 })
 
-test('aceita cópia idêntica em outro caminho e ignora receita que produz grupo', () => {
+test('aceita cópia idêntica em outro caminho', () => {
   const catalog = loadCatalog(catalogPath)
   const iconOf = (termId) => catalog.icons.find((entry) => entry.termId === termId)
   const copy = catalog.recipes.find((recipe) => !recipe.outputGroupId
     && iconOf(recipe.termId).assetPath !== iconOf(recipe.outputItemId).assetPath)
   assert.ok(copy)
-  assert.deepEqual(validateSeed(catalog, catalogRoot), [])
-
-  iconOf('recipe-any-gem-slime-of-replication').assetPath = 'icons/decoy.png'
-  iconOf('amber').iconStatus = 'missing'
-  delete iconOf('amber').assetPath
   assert.deepEqual(validateSeed(catalog, catalogRoot), [])
 })
 

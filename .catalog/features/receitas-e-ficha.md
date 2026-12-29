@@ -26,7 +26,7 @@ Conferido no código e no catálogo (`catalog/catalog.json`, versão `mvp-0.8.0`
 - `src/ui/RecipesScreen.tsx`: a tela tem busca por nome e mostra três blocos de prontidão (pronta, quase pronta, bloqueada). Não há filtro de tipo, não há filtro "só as que eu tenho" e não há marca de desbloqueio.
 - Escolher uma receita abre a ficha da receita (`src/ui/recipe-sheet.tsx`), que é uma tela separada da ficha do item.
 - `src/types/player-state.ts`: o estado pessoal não tem campo de receitas desbloqueadas. Já existem inventário, utensílios possuídos, máquinas possuídas, níveis de Domínio e fazenda subaquática.
-- Catálogo: 524 receitas — 106 de cozinha (`cooking`), 108 de Criação (`crafting`), 310 de processamento (`processing`). Conferido de novo em `mvp-0.8.1`, com os mesmos números. Depois da correção dos grupos (`refatoracao-catalogo.md`, seção 7): 516 receitas, com 302 de processamento.
+- Catálogo `mvp-0.8.8`: 516 receitas — 106 de cozinha (`cooking`), 108 de Criação (`crafting`) e 302 de processamento (`processing`).
 
 ## Decidido
 
@@ -125,8 +125,8 @@ Conferido no código e no catálogo (`mvp-0.8.0`):
 - `src/service/get-item.ts`: `usesFor` monta só os usos em que o item é ingrediente, pelo nome ou como membro de grupo genérico. Não há campo com a receita que produz o item.
 - `src/types/catalog.ts`: `ItemSheet` tem `uses` e `artisanUses`; não tem a receita produtora. `RecipeSheet` é um tipo separado, da ficha da receita.
 - `src/ui/RecipesScreen.tsx`: escolher uma receita na lista abre a ficha da receita.
-- Catálogo: 1.097 itens. Contando o membro de grupo como ingrediente: 563 itens só são ingrediente, 353 só são produto, 153 são os dois e 28 não são nenhum dos dois. Há 17 itens com mais de uma receita de produção e 9 receitas cujo nome é diferente do nome do item produzido (em inglês ou em português). Os mesmos números valem em `mvp-0.8.1`.
-- Depois da correção dos grupos (`refatoracao-catalogo.md`, seção 7), valem estes números: 393 só ingrediente, 353 só produto, 147 nos dois e 204 que não são nem ingrediente nem produto. Desses 204, 173 são membros dos grupos da Gosma que a wiki confirma (`any-bar` por inferência, a confirmar) e só recebem o fato de duplicação com essa confirmação; os outros 31 já não têm uso. `any-monster-essence` não aparece na página da Gosma, então não entra nessa conta (ver `../data/scrape-previo.md`). Há 15 itens com mais de uma receita de produção e 1 receita com nome diferente.
+- Catálogo `mvp-0.8.8`: 1.095 itens. Contando o membro de grupo como ingrediente, 392 itens são só ingrediente, 353 só produto, 147 são os dois e 203 não são nenhum dos dois. Há 15 itens com mais de uma receita de produção e 1 receita cujo nome é diferente do nome do item produzido (`recipe-sauteed-chard`, em pt-BR).
+- Dos 203 sem papel em receita, 173 pertencem aos grupos candidatos à duplicação citados na seção 7 de [`refatoracao-catalogo.md`](../data/refatoracao-catalogo.md), incluindo `any-bar` por inferência, a confirmar. `any-monster-essence` não aparece na página da Gosma e não entra nessa conta.
 
 ## Decidido
 
@@ -203,7 +203,7 @@ Conferido no código e no catálogo (`mvp-0.8.0`):
 
 - `src/ui/RecipesScreen.tsx`: a tela tem só a busca por nome. Não há filtro por tipo.
 - `src/types/catalog.ts`: `RecipeKind` já é `'cooking' | 'crafting' | 'processing'`, e cada receita do catálogo traz o seu tipo.
-- Catálogo: 524 receitas — 106 de cozinha, 108 de Criação, 310 de processamento.
+- Catálogo `mvp-0.8.8`: 516 receitas — 106 de cozinha, 108 de Criação e 302 de processamento.
 
 ## Decidido
 
@@ -232,8 +232,8 @@ Nenhuma neste assunto.
 
 Derivados das decisões acima. Não são os CA-FT originais (ver Rastreabilidade).
 
-- CA-REC.15: abrir Receitas mostra o tipo "Todas" selecionado e os três blocos com as 524 receitas do catálogo (516 depois da correção dos grupos) distribuídas na prontidão de cada uma.
-- CA-REC.16: escolher "Cozinha" mostra só as 106 receitas de cozinha, ainda separadas em Prontas, Quase prontas e Bloqueadas. Escolher "Criação" mostra só as 108; "Processamento", só as 310 (302 depois da correção dos grupos).
+- CA-REC.15: abrir Receitas mostra o tipo "Todas" selecionado e os três blocos com as 516 receitas do catálogo distribuídas na prontidão de cada uma.
+- CA-REC.16: escolher "Cozinha" mostra só as 106 receitas de cozinha, ainda separadas em Prontas, Quase prontas e Bloqueadas. Escolher "Criação" mostra só as 108; "Processamento", só as 302.
 - CA-REC.17: busca por nome e filtro de tipo juntos restringem a mesma lista. Sem resultado, aparece "Nenhuma receita desse tipo com esse filtro."
 - CA-REC.18: fechar e reabrir Receitas volta o filtro para "Todas". A escolha do filtro não entra no estado pessoal nem na exportação.
 

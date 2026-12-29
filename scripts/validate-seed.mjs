@@ -146,8 +146,24 @@ export function validateSeed(catalog, catalogRoot) {
     }
   }
   const itemAssets = new Set([...itemTermIds.values()].map((termId) => icons.get(termId)?.assetPath).filter(Boolean))
+  const groupTerms = [...terms.values()].filter((term) => term.kind === 'ingredient-group')
+  const normalizedName = (name) => hasText(name) ? name.trim().toLowerCase().normalize('NFC') : null
+  const groupNamesEn = new Set(groupTerms.map((term) => normalizedName(term.nameEn)).filter(Boolean))
+  const groupNamesPtBr = new Set(groupTerms.map((term) => normalizedName(term.namePtBr)).filter(Boolean))
   for (const recipe of catalog.recipes ?? []) {
-    if (recipe.outputGroupId) continue
+    if (recipe.outputGroupId) {
+      errors.push(`A receita ${recipe.id} não pode produzir um grupo de ingrediente.`)
+      continue
+    }
+    const term = terms.get(recipe.termId)
+    const productTerm = terms.get(itemTermIds.get(recipe.outputItemId))
+    const usesGroupName = (groupNames, field) => {
+      const name = normalizedName(term?.[field])
+      return groupNames.has(name) && name !== normalizedName(productTerm?.[field])
+    }
+    if (usesGroupName(groupNamesEn, 'nameEn') || usesGroupName(groupNamesPtBr, 'namePtBr')) {
+      errors.push(`A receita ${recipe.id} não pode usar o nome de um grupo de ingrediente.`)
+    }
     const productIcon = icons.get(itemTermIds.get(recipe.outputItemId))
     const recipeIcon = icons.get(recipe.termId)
     const productAsset = informedAsset(productIcon)
