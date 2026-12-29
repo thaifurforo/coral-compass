@@ -83,9 +83,47 @@ test('T-49 e T-52: une grafias, bloqueia conflito entre fichas e reingere a mesm
   }
   const first = ingestNpcGifts(catalog, snapshot, {})
   assert.deepEqual(first.output.giftPreferences.map(({ npcId, grade }) => [npcId, grade]), [
-    ['jovem-krakatoa', 'love'], ['king-krakatoa', 'love'], ['princess-miranjani', null],
+    ['jovem-krakatoa', 'love'], ['king-krakatoa', 'love'], ['princess-miranjani', undefined],
   ])
   assert.equal(first.report.conflictingPairs[0].reason, 'Conflito nominal oficial')
   assert.deepEqual(first.output.npcs, catalog.npcs)
   assert.deepEqual(ingestNpcGifts(first.output, snapshot, {}).output, first.output)
+})
+
+test('T-52: a ingestão resolve Kiracha pelo item e mantém Beer ambíguo só na conferência', () => {
+  const items = [{ id: 'beer', termId: 'beer' }, { id: 'kiracha-sauce', termId: 'kiracha-sauce' }]
+  const npcs = [{ id: 'archie', termId: 'archie' }, { id: 'king-krakatoa', termId: 'king-krakatoa' }]
+  const terms = [
+    { id: 'beer', nameEn: 'Beer' }, { id: 'kiracha-sauce', nameEn: 'Kiracha sauce' },
+    { id: 'archie', nameEn: 'Archie' }, { id: 'king-krakatoa', nameEn: 'King Krakatoa' },
+  ]
+  const catalog = {
+    manifest: {}, terms, items, npcs, sources: [], fieldTraces: [],
+    ingredientGroups: [], ingredientGroupMembers: [], plantingFacts: [], giftPreferences: [],
+  }
+  const page = (wikitext) => ({ ns: 0, revid: 1, categories: [], wikitext })
+  const hateRow = (icon, name, description, machine, ingredient) => page([
+    '{{Infobox character}}', '==Gifts==', '===Hate===', '{| class="wikitable"', '{{TableGift}}',
+    '|-', `|{{iconNew|${icon}}}`, `|${name}`, `|${description}`, `|${machine}`, `|${ingredient}`, '|}',
+  ].join('\n'))
+  const capture = {
+    capturedAt: '2026-12-29',
+    pages: {
+      'Module:Gifted item': { ns: 828, wikitext: "local order = {'love', 'like', 'neutral', 'dislike', 'hate'}" },
+      'Module:Gifted item/data': { ns: 828, wikitext: "return {'Archie', 'Krakatoa'}" },
+      Beer: page('{{Infobox item}}\n{{Gifted item|neutral=universal}}'),
+      'Kiracha sauce': page('{{Infobox item}}\n{{Gifted item|like=universal}}'),
+      Archie: hateRow('97Aged Beer.png', 'Beer', 'Drink in moderation.', 'Keg', 'Wheat'),
+      'King Krakatoa': hateRow('Kiracha_sauce.png', 'Kiracha', 'A spicy condiment.', 'Mason jar', 'Hot pepper'),
+    },
+  }
+  const result = ingestNpcGifts(catalog, capture, { Beer: ['Item universally liked', 'Hated gift by Archie'] })
+  assert.deepEqual(result.output.giftPreferences, [
+    { npcId: 'archie', itemId: 'beer', grade: 'hate', kind: 'own', sourceId: 'gift-fandom-beer' },
+    { npcId: 'king-krakatoa', itemId: 'kiracha-sauce', grade: 'hate', kind: 'own', sourceId: 'gift-oficial-npc-king-krakatoa' },
+  ])
+  assert.equal(result.pairs.find((pair) => pair.npcId === 'archie' && pair.itemId === 'beer').step, 'c')
+  assert.equal(result.pairs.find((pair) => pair.npcId === 'king-krakatoa' && pair.itemId === 'kiracha-sauce').step, 'b')
+  assert.deepEqual(result.report.ambiguousRows.map(({ label }) => label), ['Beer'])
+  assert.deepEqual(result.report.conflictingPairs, [])
 })

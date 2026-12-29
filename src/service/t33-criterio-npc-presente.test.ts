@@ -28,7 +28,7 @@ type CatalogJson = {
   }>
   items: Array<{ id: string; termId: string }>
   npcs?: Array<{ id: string; termId: string }>
-  giftPreferences?: Array<{ npcId: string; itemId: string; grade: string | null; sourceId?: string }>
+  giftPreferences?: Array<{ npcId: string; itemId: string; grade?: string; sourceId?: string }>
   giftUniversalPreferences?: Array<{ itemId: string; grade: string; sourceId: string }>
   fieldTraces: Array<{
     entityKind: string
@@ -58,7 +58,7 @@ function namesByGrade(itemId: string): Record<string, string[]> {
   const npcs = new Map((published.npcs ?? []).map((npc) => [npc.id, npc]))
   const grouped: Record<string, string[]> = { love: [], like: [], dislike: [], hate: [] }
   for (const row of published.giftPreferences ?? []) {
-    if (row.itemId !== itemId || row.grade === null || row.sourceId !== `gift-oficial-${itemId}`) {
+    if (row.itemId !== itemId || row.grade === undefined || row.sourceId !== `gift-oficial-${itemId}`) {
       continue
     }
     const term = terms.get(npcs.get(row.npcId)?.termId ?? '')
@@ -120,7 +120,7 @@ test('cada fato de presente publicado aponta para uma das fontes da regra por pa
   const sources = new Map(published.sources.map((source) => [source.id, source]))
   expect(published.giftPreferences?.length).toBeGreaterThan(0)
   for (const row of [...(published.giftPreferences ?? []), ...(published.giftUniversalPreferences ?? [])]) {
-    if (row.grade === null) continue
+    if (row.grade === undefined) continue
     const source = sources.get(row.sourceId ?? '')
     expect(source, row.itemId).toBeTruthy()
     expect(source?.kind, row.sourceId).toBe('wiki')
@@ -180,7 +180,7 @@ test('CA-PM-06a.3 limite: colisão de termo publica lily-npc e preserva o item l
 
 test('o catálogo também guarda neutros e bloqueios para resolver a visibilidade', () => {
   const grades = new Set((published.giftPreferences ?? []).map((row) => row.grade))
-  expect(grades).toEqual(new Set(['dislike', 'hate', 'like', 'love', 'neutral', null]))
+  expect(grades).toEqual(new Set(['dislike', 'hate', 'like', 'love', 'neutral', undefined]))
 })
 
 test('CA-PRE.5: neutros da Couve-flor sobrepõem sua geral gosta', () => {

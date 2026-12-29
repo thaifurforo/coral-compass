@@ -56,7 +56,7 @@ test('CA-PRE.1 e CA-PRE.5: resumo agrupa os graus e só lista exceções visíve
   const beer = giftPreferencesForItem({ ...input, itemId: 'beer' })
   expect(beer.giftUniversal).toBeNull()
   expect(beer.preferences.find(({ npcId }) => npcId === 'gort')?.grade).toBe('like')
-  expect(beer.preferences.some(({ npcId }) => npcId === 'archie')).toBe(false)
+  expect(beer.preferences.find(({ npcId }) => npcId === 'archie')?.grade).toBe('hate')
   const pear = giftPreferencesForItem({ ...input, itemId: 'pear-juice' })
   expect(pear.giftUniversal?.exceptionNames).toContain('Gort')
   expect(pear.preferences.some(({ npcId }) => npcId === 'gort')).toBe(false)
@@ -96,7 +96,7 @@ test('RF-PRE.3: as duas consultas expõem os mesmos pares visíveis em todo o ca
       byItem.set(key, row.grade)
     }
   }
-  expect(byNpc.size).toBe(55_919)
+  expect(byNpc.size).toBe(55_922)
   expect(byItem.size).toBe(byNpc.size)
   expect([...byNpc].filter(([key, grade]) => byItem.get(key) !== grade)).toEqual([])
 })
@@ -126,6 +126,36 @@ test('CA-REF.5: versão anterior continua legível quando solicitada e gerais so
   expect(result).toMatchObject({ ok: true, catalog: { giftUniversalPreferences: [], giftPreferences: legacy.giftPreferences } })
   original.giftUniversalPreferences.push(original.giftUniversalPreferences[0])
   expect(await loadCatalog(reader(JSON.stringify(original)))).toMatchObject({ ok: false, error: { code: 'invalid' } })
+})
+
+test('o loader valida as chaves por variante e a integridade dos membros de grupo', async () => {
+  const fixture = () => JSON.parse(seed)
+  const scoped = { itemId: 'banana', grade: 'neutral', sourceId: 'wiki-banana', excludedNpcIds: ['gort'] }
+  const fact = { npcId: 'ben', itemId: 'banana', grade: 'love', sourceId: 'wiki-banana', kind: 'own' }
+  const block = { npcId: 'gort', itemId: 'banana', reason: 'Conflito confirmado' }
+  const setup = () => ({
+    ...fixture(), giftUniversalPreferences: [scoped], giftPreferences: [fact, block],
+  })
+  expect((await loadCatalog(reader(JSON.stringify(setup())))).ok).toBe(true)
+  for (const wrong of [
+    { giftUniversalPreferences: [{ ...scoped, excludedNPCIds: ['gort'] }] },
+    { giftUniversalPreferences: [{ ...scoped, npcIds: ['ben'] }] },
+    { giftPreferences: [{ ...fact, reason: 'Incompatível' }] },
+    { giftPreferences: [{ ...fact, kind: undefined }] },
+    { giftPreferences: [{ ...block, grade: null }] },
+    { giftPreferences: [{ ...block, sourceId: 'wiki-banana' }] },
+    { giftPreferences: [{ ...block, kind: 'own' }] },
+  ]) {
+    expect((await loadCatalog(reader(JSON.stringify({ ...setup(), ...wrong })))).ok).toBe(false)
+  }
+  for (const groupId of ['gift-jam', 'any-fish']) {
+    const original = setup()
+    const member = original.ingredientGroupMembers.find((row: { groupId: string }) => row.groupId === groupId)
+    for (const row of [member, { groupId, itemId: 'fora-do-catalogo' }]) {
+      const candidate = { ...original, ingredientGroupMembers: [...original.ingredientGroupMembers, row] }
+      expect((await loadCatalog(reader(JSON.stringify(candidate)))).ok).toBe(false)
+    }
+  }
 })
 
 test('os quatro resumos têm texto de interface nos dois idiomas', () => {

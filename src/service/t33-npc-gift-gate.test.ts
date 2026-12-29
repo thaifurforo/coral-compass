@@ -15,7 +15,7 @@ type CatalogJson = {
   manifest: { catalogVersion: string }
   items: Array<{ id: string }>
   npcs: Array<{ id: string; termId: string }>
-  giftPreferences: Array<{ npcId: string; itemId: string; grade: string; sourceId: string }>
+  giftPreferences: Array<{ npcId: string; itemId: string; grade?: string; sourceId?: string }>
   fieldTraces: Array<{
     entityKind: string
     entityId: string
@@ -75,7 +75,7 @@ test('só entram graus definidos e itens do catálogo', () => {
   const catalog = loadPublished()
   const itemIds = new Set(catalog.items.map((item) => item.id))
   for (const row of catalog.giftPreferences) {
-    expect(['love', 'like', 'dislike', 'hate', 'neutral', null]).toContain(row.grade)
+    expect(['love', 'like', 'dislike', 'hate', 'neutral', undefined]).toContain(row.grade)
     expect(itemIds.has(row.itemId)).toBe(true)
   }
 })
@@ -87,7 +87,7 @@ test('cada preferência publicada tem rastro por item', () => {
       .filter((trace) => trace.fieldName === 'giftPreference')
       .map((trace) => trace.entityId),
   )
-  const itemsWithPreference = new Set(catalog.giftPreferences.filter((row) => row.grade !== null).map((row) => row.itemId))
+  const itemsWithPreference = new Set(catalog.giftPreferences.filter((row) => row.grade !== undefined).map((row) => row.itemId))
   for (const itemId of itemsWithPreference) {
     expect(traces.has(itemId)).toBe(true)
   }
@@ -147,7 +147,7 @@ test('a relação publicada confere com o snapshot local da wiki quando disponí
   }
   for (const row of catalog.giftPreferences) {
     const grade = expected.get(`${row.npcId}:${row.itemId}`)
-    if (!grade || (row.npcId === 'gort' && row.sourceId.startsWith('gift-fandom-'))) continue
+    if (!grade || (row.npcId === 'gort' && row.sourceId?.startsWith('gift-fandom-'))) continue
     expect(grade).toBe(row.grade)
   }
 })

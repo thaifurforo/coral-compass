@@ -21,14 +21,21 @@ test('b: nominal da oficial antes de grupo e neutro encerra a busca', () => {
   assert.deepEqual(resolve({ officialGroups: [official('like')], officialGeneral: official('like') }), ['b', 'like', 'own', 'official'])
 })
 
-test('b: conflito nominal, de grupo ou identidade não cai na geral', () => {
+test('b: conflito entre graus oficiais confirmados não cai na geral', () => {
   for (const input of [
     { officialOwn: [official('neutral'), official('hate')] },
     { officialGroups: [official('love'), official('like')] },
-    { uncertainRows: [{ page: 'Archie' }] },
   ]) {
     assert.deepEqual(resolve({ ...input, officialGeneral: official('like') }), ['b', null, null, null])
   }
+})
+
+test('linha oficial incerta não veta os passos c–e', () => {
+  const uncertainRows = [{ page: 'Archie' }]
+  assert.deepEqual(resolve({ uncertainRows, fandomOwn: [fandom('hate')], fandomGeneral: [fandom('like')] }),
+    ['c', 'hate', 'own', 'fandom'])
+  assert.deepEqual(resolve({ uncertainRows, officialGeneral: official('neutral') }), ['d', 'neutral', 'general', 'official'])
+  assert.deepEqual(resolve({ uncertainRows, fandomGeneral: [fandom('like')] }), ['e', 'like', 'general', 'fandom'])
 })
 
 test('c–f: categoria própria da Fandom, conflitos, gerais e ausência', () => {
@@ -94,6 +101,7 @@ test('CA-PRE.2: os pares de Decidido conferem no catálogo publicado', () => {
     ['giant-isopod', 'queen-nanda-devi', 'dislike', 'own', 'oficial'],
     ['giant-isopod', 'ben', 'dislike', 'general', 'fandom'], ['giant-isopod', 'gort', 'dislike', 'general', 'fandom'],
     ['amaranth', 'eva', 'like', 'own', 'fandom'], ['pear-juice', 'ben', 'like', 'general', 'oficial'],
+    ['kiracha-sauce', 'king-krakatoa', 'hate', 'own', 'oficial'], ['beer', 'archie', 'hate', 'own', 'fandom'],
   ]
   const resolve = (item, npc) => {
     const own = pairs.get(`${npc}:${item}`)
@@ -108,9 +116,9 @@ test('CA-PRE.2: os pares de Decidido conferem no catálogo publicado', () => {
     const host = new URL(sources.get(actual.sourceId).url).hostname
     assert.equal(host, wiki === 'oficial' ? 'coralisland.wiki' : 'coralisland.fandom.com')
   }
-  for (const [item, npc] of [['beer', 'archie'], ['coconut', 'archie'], ['black-truffle-oil', 'jack'],
-    ['petalia-honey', 'denali'], ['tomato', 'raj'], ['yogurt', 'noah'], ['fairy-rose', 'princess-miranjani']]) {
-    assert.equal(resolve(item, npc)?.grade, null, `${npc}:${item}`)
+  for (const [item, npc] of [['petalia-honey', 'denali'], ['tomato', 'raj'], ['yogurt', 'noah'], ['fairy-rose', 'princess-miranjani']]) {
+    assert.equal(typeof resolve(item, npc)?.reason, 'string', `${npc}:${item}`)
+    assert.equal(Object.hasOwn(resolve(item, npc), 'grade'), false, `${npc}:${item}`)
   }
   assert.equal(resolve('pear-juice', 'gort'), undefined)
   assert.ok(catalog.npcs.every(({ id }) => resolve('ball-of-goop', id)?.grade === 'like'))

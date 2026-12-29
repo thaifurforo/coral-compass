@@ -9,16 +9,16 @@ Foram avaliados 1.095 itens e 71 personagens. A captura oficial contém 553 fich
 | Passo | Pares | Visíveis | Neutros | Sem informação |
 |---|---:|---:|---:|---:|
 | (a) Gort | 1.095 | 772 | 172 | 151 |
-| (b) Próprio oficial | 8.932 | 7.694 | 1.222 | 16 |
-| (c) Próprio Fandom | 231 | 102 | 128 | 1 |
-| (d) Geral oficial | 29.159 | 25.255 | 3.904 | 0 |
+| (b) Próprio oficial | 8.929 | 7.695 | 1.222 | 12 |
+| (c) Próprio Fandom | 232 | 103 | 128 | 1 |
+| (d) Geral oficial | 29.161 | 25.256 | 3.905 | 0 |
 | (e) Geral Fandom | 29.585 | 22.096 | 7.489 | 0 |
 | (f) Sem evidência | 8.743 | 0 | 0 | 8.743 |
-| **Total** | **77.745** | **55.919** | **12.915** | **8.911** |
+| **Total** | **77.745** | **55.922** | **12.916** | **8.907** |
 
-Entre os visíveis, 7.836 são próprios e 48.083, gerais. Por grau: 1.833 ama, 32.950 gosta, 11.605 não gosta e 9.531 odeia. Frente ao catálogo anterior, 1.643 pares mantiveram grau e fonte lógica; Gort × `Arapaima` e `Archer` mantiveram gosta e passaram da oficial para a Fandom. Entraram 54.274 pares visíveis, sem remoção nem mudança de grau dos anteriores.
+Entre os visíveis, 7.838 são próprios e 48.084, gerais. Por grau: 1.833 ama, 32.951 gosta, 11.605 não gosta e 9.533 odeia. Frente ao catálogo anterior, 1.643 pares mantiveram grau e fonte lógica; Gort × `Arapaima` e `Archer` mantiveram gosta e passaram da oficial para a Fandom. Entraram 54.277 pares visíveis, sem remoção nem mudança de grau dos 1.645 anteriores.
 
-O seed guarda 1.458 registros gerais e 9.203 registros por par, dos quais 17 são bloqueios. São 37 grupos novos com membros confirmados, e 287 linhas de grupo reconhecidas. Em bytes UTF-8, o catálogo passou de 2.629.218 para 4.001.660 no JSON compacto, de 3.650.958 para 5.626.679 no JSON identado e de 230.742 para 325.818 no gzip do compacto (Node).
+O seed guarda 1.458 registros gerais e 9.201 registros por par, dos quais 13 são bloqueios por conflito entre fatos confirmados. São 37 grupos novos com membros confirmados e 287 linhas de grupo reconhecidas. Em bytes UTF-8, o catálogo passou de 2.629.218 para 4.001.323 no JSON compacto, de 3.650.958 para 5.626.170 no JSON identado e de 230.742 para 325.711 no gzip do compacto (Node).
 
 No Chromium a 360 px, a abertura dos 490 gerais no grau gosta de Antonio foi medida em 76 ms entre o acionamento e o segundo quadro de renderização: 163 nós com as listas fechadas, 3.104 após abrir. Esse é um ensaio local, não uma meta de tempo. A lista é montada ao abrir, com imagens sob demanda, sem corte de itens. O maior total visível é de Princess Miranjani (889).
 
@@ -53,11 +53,16 @@ A coluna oficial identifica a revisão de `Gifted item`; a Fandom é a categoria
 | Semeru × Bluebell blossom, Helixpur blossom, Marinethorn blossom e Petalia | [Semeru § Gifts, rev. 26963](https://coralisland.wiki/wiki/Semeru?oldid=26963#Gifts): `All Underwater Flower` gosta e `All Underwater Crops` é neutro; os itens têm evidência de ambas as categorias. |
 | Macy × Coconut e Mangosteen | [Macy § Gifts, rev. 26941](https://coralisland.wiki/wiki/Macy?oldid=26941#Gifts): `All gatherable items` neutro e `All fruits` não gosta. |
 | Raj × Tomato | [Raj § Gifts, rev. 15502](https://coralisland.wiki/wiki/Raj?oldid=15502#Gifts): `All fruits` gosta e `All vegetables` não gosta; os dois grupos de ingrediente contêm Tomato. |
-| Archie × Beer | [Archie § Gifts, rev. 19877](https://coralisland.wiki/wiki/Archie?oldid=19877#Gifts): linha `Beer` em ódio, com trigo e barril, mas ícone de `Aged Beer`, que está fora do catálogo. [Ficha da Fandom](https://coralisland.fandom.com/wiki/Beer): categoria nominal de ódio. |
-| Archie × Coconut e Coral tall coconut | [Archie § Gifts, rev. 19877](https://coralisland.wiki/wiki/Archie?oldid=19877#Gifts): linha neutra `Coconut` com ícone de `Coral Tall Coconut`. |
-| Jack × Black truffle oil | [Jack § Gifts, rev. 26211](https://coralisland.wiki/wiki/Jack?oldid=26211#Gifts): nome e ícone `Kimchi`, mas descrição de Black truffle oil. Nos kimchis com ficha individual oficial para Jack, o próprio por item prevalece. |
 | Noah × Yogurt | [Yogurt, rev. 21891](https://coralisland.wiki/wiki/Yogurt?oldid=21891) dá neutro; [Noah § Gifts, rev. 19880](https://coralisland.wiki/wiki/Noah?oldid=19880#Gifts) dá odeia. |
 | Princess Miranjani × Fairy rose | [Fairy rose na Fandom](https://coralisland.fandom.com/wiki/Fairy_rose), categorias nominais `Liked gift by Miranjani` e `Loved gift by Miranjani`. |
+
+## Identidades em conferência com resultado pelas outras evidências
+
+| Linha oficial em conferência | Resultado por par |
+|---|---|
+| [Archie § Gifts, rev. 19877](https://coralisland.wiki/wiki/Archie?oldid=19877#Gifts): `Beer` em ódio, com trigo e barril, mas ícone de `Aged Beer`, fora do catálogo. | Archie × Beer: odeia, próprio da [Fandom](https://coralisland.fandom.com/wiki/Beer), passo (c). |
+| [Archie § Gifts, rev. 19877](https://coralisland.wiki/wiki/Archie?oldid=19877#Gifts): linha neutra `Coconut` com ícone de `Coral Tall Coconut`. | Archie × [Coconut, rev. 29513](https://coralisland.wiki/wiki/Coconut?oldid=29513): neutro; Archie × [Coral tall coconut, rev. 29532](https://coralisland.wiki/wiki/Coral_tall_coconut?oldid=29532): gosta. Ambos pela geral oficial, passo (d). |
+| [Jack § Gifts, rev. 26211](https://coralisland.wiki/wiki/Jack?oldid=26211#Gifts): nome e ícone `Kimchi`, mas descrição de Black truffle oil. | Jack × [Black truffle oil, rev. 22059](https://coralisland.wiki/wiki/Black_truffle_oil?oldid=22059): gosta pela geral oficial, passo (d). Nos kimchis com fato oficial por item para Jack, esse fato mantém a precedência. |
 
 ## Alcances e vínculos a decidir
 
@@ -83,7 +88,9 @@ A tabela reúne as dúvidas de alcance da conferência. As páginas citadas são
 | `Dinosaur bones` | A linha de Archie não delimita os ossos; a lista `Fossil` também cobre outros animais. |
 | `Minerals` | Luke não traz ícone nem delimita minérios e gemas. O mapeamento a minério vale só para a linha que mostra `Any ore`. |
 
-O relatório bruto conserva 85 linhas sem vínculo, inclusive as ocorrências dos grupos acima e as variações de escrita. Entre as identidades pendentes estão `Floating Critter Trap` (Slamet), `Mermoo Milk` (Agung), `Black Honey` e `Warp Sesajen` (Cho Oyu), `Black rose` (Noah), `Deepvoid Ink` (Rysy) e `Pearl`/`Black Pearl`/`White Pearl` nas tabelas de vários NPCs. O caso `Grass`, exceção da linha de vegetais de Pablo, não tem ID no catálogo. `Universal Decent Gifts, except Flowers` de Yuri referencia a geral e tem uma linha própria de flores na mesma tabela. Nessas filas não se cria grau por semelhança de nomes.
+Uma grafia foi confirmada na revisão das linhas sem vínculo: `Kiracha` de [King Krakatoa § Gifts, rev. 26964](https://coralisland.wiki/wiki/King_Krakatoa?oldid=26964#Gifts) coincide com [Kiracha sauce, rev. 22912](https://coralisland.wiki/wiki/Kiracha_sauce?oldid=22912) pelo ícone `Kiracha_sauce.png`, pela descrição “A spicy condiment.” e pela receita de Hot pepper no Mason jar. O resultado é próprio oficial em odeia, passo (b).
+
+As **84 linhas sem vínculo restantes** não trouxeram outra grafia com evidência equivalente. `Gesha coffee` usa o ícone e o grão do café comum; o item disponível é `Large gesha coffee`, cuja ficha pede `Large gesha coffee bean`. `Floating Critter Trap` de [Slamet, rev. 26971](https://coralisland.wiki/wiki/Slamet?oldid=26971#Gifts) não tem ícone, descrição ou receita para confirmar o vínculo com `Float trap` de [Crafting, rev. 29510](https://coralisland.wiki/wiki/Crafting?oldid=29510). `Black Honey` de [Cho Oyu, rev. 26966](https://coralisland.wiki/wiki/Cho_Oyu?oldid=26966#Gifts) tem ícone genérico e não identifica nenhum dos méis publicados de Rafflesia e Titan arum. `Kombucha`, `Rice Vinegar`, os corantes e `Gesha coffee bean` não têm item correspondente publicado. Também ficam na fila `Mermoo Milk`, `Warp Sesajen`, `Black rose`, `Deepvoid Ink` e as variantes de `Pearl`, sem vínculo comprovado. O caso `Grass`, exceção da linha de vegetais de Pablo, não tem ID no catálogo. `Universal Decent Gifts, except Flowers` de Yuri referencia a geral e tem uma linha própria de flores na mesma tabela.
 
 **Para a usuária:** a redação pt-BR/EN e o contador das gerais estão adequados? Nas fontes ambíguas, qual é o alcance dos grupos no jogo e qual o item ou grau efetivo dos pares da conferência? Os itens ausentes do catálogo e a conta de completude de RF-PRE.6/7 ficam para a entrega (b).
 

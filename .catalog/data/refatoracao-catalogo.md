@@ -128,7 +128,7 @@ Linhas de grupo reutilizam `ingredientGroups` e `ingredientGroupMembers`. O [lev
 **Tipos (`src/types/catalog.ts`):**
 
 - `giftUniversalPreferences`: `itemId`, `grade`, `sourceId` e, opcionalmente, `npcIds` ou `excludedNpcIds`. Sem seletor, vale para todo o elenco. Os escopos de fatos gerais do mesmo item são disjuntos.
-- `giftPreferences`: `npcId`, `itemId`, `grade`, `sourceId` e `kind: 'own' | 'general'`. Um fato próprio de mesmo grau continua próprio. Um bloqueio tem `grade: null` e `reason`; não é um fato publicado.
+- `giftPreferences`: `npcId`, `itemId`, `grade`, `sourceId` e `kind: 'own' | 'general'`. Um fato próprio de mesmo grau continua próprio. Um bloqueio tem só `npcId`, `itemId` e `reason`; não é um fato publicado.
 - `neutral` é grau de catálogo e pode ocorrer nos dois arrays. `GiftPreferenceGrade` continua com os quatro graus visíveis.
 - `ingredientGroups[].giftOnly` marca os grupos que não são usados por receitas nem pelos filtros da Busca e do Inventário. Só nesses grupos o `termId` é opcional.
 - `NpcGiftGroup` leva `universalItems` além de `items`. `ItemSheet.giftUniversal` leva grau, nome do grau, nomes excluídos e frase resolvida, ou `null`.
@@ -139,7 +139,7 @@ Linhas de grupo reutilizam `ingredientGroups` e `ingredientGroupMembers`. O [lev
 - O relatório registra divergências, pares excluídos e deltas em relação ao catálogo anterior.
 - `fieldTraces` de `giftPreference` por item continuam. Cada preferência publicada aponta para uma página, com data da captura e revisão quando conhecida. O catálogo sobe para `mvp-0.8.9`.
 
-**Efeito na validação** (`validate-seed.mjs` e `catalog-load.ts`): validar item, fonte, natureza e escopo. Cada par tem no máximo um resultado geral e uma entrada por par, que o substitui. Em catálogo antigo, o array geral ausente carrega como `[]` e a linha sem `kind` equivale a própria. O loader mantém o gate de versão, com versão anterior explicitamente selecionável.
+**Efeito na validação** (`validate-seed.mjs` e `catalog-load.ts`): validar item, fonte, natureza, escopo, chaves de cada variante e vínculos únicos dos grupos. Cada par tem no máximo um resultado geral e uma entrada por par, que o substitui. Na versão anterior, selecionada explicitamente, o array geral ausente carrega como `[]` e a linha sem `kind` equivale a própria.
 
 **Efeito no Service** (`gift-consult.ts`): expandir os fatos já selecionados pela ingestão, conforme a [regra por par](../features/npc-e-presentes.md#decidido). `getNpcGifts` devolve `items` (próprios) e `universalItems` (recolhidos) em cada grupo. `giftPreferencesForItem` devolve as exceções e `giftUniversal`. A UI recebe o resultado.
 
@@ -151,7 +151,7 @@ Linhas de grupo reutilizam `ingredientGroups` e `ingredientGroupMembers`. O [lev
 - A ingestão depende de `.ingest/`, fora do Git. O JSON versionado é a fonte.
 - A ingestão foi executada depois da #144, que uniu personagens e preferências duplicados. A #135 já foi concluída.
 
-**Resultado:** 1.458 registros gerais e 9.203 registros por par, incluindo neutros e bloqueios. As [contagens e a conferência](conferencia-t52-presentes.md) documentam os 55.919 pares visíveis e o delta dos 1.645 pares anteriores. `knownGiftFacts` permanece com a chave `npcId:itemId:grade`.
+**Resultado:** 1.458 registros gerais e 9.201 registros por par, incluindo neutros e bloqueios. As [contagens e a conferência](conferencia-t52-presentes.md) documentam os 55.922 pares visíveis e o delta dos 1.645 pares anteriores. `knownGiftFacts` permanece com a chave `npcId:itemId:grade`.
 
 ### 4. NPC: namorável, ilustração e aniversário
 

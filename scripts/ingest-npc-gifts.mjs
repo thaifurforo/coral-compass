@@ -23,6 +23,7 @@ const itemAliases = {
   'green smoothies': 'green smoothie', pancake: 'pancakes', 'coffee beans': 'coffee bean',
   'monk fish (angler)': 'monkfish', // Lista Fish e o mesmo ícone 841 da tabela de Theo.
   'c.i. jo': 'ci jo', // Tipo Artifacts, lista Artifact e ícone CI JO.
+  kiracha: 'kiracha sauce', // King Krakatoa § Gifts: ícone Kiracha_sauce.png, Mason jar, Hot pepper e descrição da ficha.
 }
 
 function append(map, key, value) {
@@ -133,7 +134,6 @@ function fandomItems(snapshot, itemFor, npcFor, associations) {
 function characterFacts({ pages, npcFor, itemFor, groupData, officialSource, report }) {
   const own = new Map()
   const groupFacts = new Map()
-  const uncertain = new Map()
   const groupRows = []
   let rowCount = 0
   const pageNames = []
@@ -167,7 +167,6 @@ function characterFacts({ pages, npcFor, itemFor, groupData, officialSource, rep
         if (npcId === 'jack' && label === 'kimchi' && /black truffle oil/i.test(row.cells[2])) {
           const candidates = [...groupData.groups.get(groupId).members.keys(), itemFor('Black truffle oil')].filter(Boolean)
           report.ambiguousRows.push({ ...fact, candidates })
-          for (const id of candidates) append(uncertain, pairKey(npcId, id), fact)
         } else {
           groupRows.push({ ...fact, groupId, exclusions: exclusions.replace(/\)$/, '') })
         }
@@ -182,7 +181,6 @@ function characterFacts({ pages, npcFor, itemFor, groupData, officialSource, rep
       if ((label === 'beer' && icons.includes('aged beer')) || (iconItems.length && !iconItems.includes(id))) {
         const candidates = unique([id, ...iconItems])
         report.ambiguousRows.push({ ...fact, candidates, icons })
-        for (const candidate of candidates) append(uncertain, pairKey(npcId, candidate), fact)
         continue
       }
       append(own, pairKey(npcId, id), fact)
@@ -210,7 +208,7 @@ function characterFacts({ pages, npcFor, itemFor, groupData, officialSource, rep
       if (!excluded.has(id)) append(groupFacts, pairKey(row.npcId, id), row)
     }
   }
-  return { own, groupFacts, uncertain, groupRows, rowCount, pageNames }
+  return { own, groupFacts, groupRows, rowCount, pageNames }
 }
 
 export function ingestNpcGifts(catalog, snapshot, fandomSnapshot, baseline = catalog) {
@@ -274,7 +272,6 @@ export function ingestNpcGifts(catalog, snapshot, fandomSnapshot, baseline = cat
         gort: npcId === 'gort', officialGeneral: inOfficialScope ? officialGeneral : null, fandomGeneral,
         officialOwn: [...(officialFacts?.own.get(npcId) ?? []), ...(characters.own.get(key) ?? [])],
         officialGroups: characters.groupFacts.get(key),
-        uncertainRows: characters.uncertain.get(key),
         fandomOwn: fandomFacts?.own.get(npcId),
       })
       pairs.push({ npcId, itemId, ...resolved })
@@ -288,7 +285,7 @@ export function ingestNpcGifts(catalog, snapshot, fandomSnapshot, baseline = cat
           giftPreferences.push({ npcId, itemId, grade: resolved.grade, kind: resolved.kind, sourceId })
         }
       } else if (resolved.reason) {
-        giftPreferences.push({ npcId, itemId, grade: null, reason: resolved.reason })
+        giftPreferences.push({ npcId, itemId, reason: resolved.reason })
       }
     }
     for (const [key, scope] of scopes) {

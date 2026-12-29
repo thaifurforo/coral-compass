@@ -157929,8 +157929,9 @@
     {
       "npcId": "archie",
       "itemId": "beer",
-      "grade": null,
-      "reason": "Identidade oficial divergente"
+      "grade": "hate",
+      "kind": "own",
+      "sourceId": "gift-fandom-beer"
     },
     {
       "npcId": "denali",
@@ -159151,12 +159152,6 @@
       "sourceId": "gift-fandom-black-truffle-oil"
     },
     {
-      "npcId": "jack",
-      "itemId": "black-truffle-oil",
-      "grade": null,
-      "reason": "Identidade oficial divergente"
-    },
-    {
       "npcId": "king-krakatoa",
       "itemId": "black-truffle-oil",
       "grade": "neutral",
@@ -160272,7 +160267,6 @@
     {
       "npcId": "semeru",
       "itemId": "bluebell-blossom",
-      "grade": null,
       "reason": "Conflito de grupos oficiais"
     },
     {
@@ -160334,7 +160328,6 @@
     {
       "npcId": "denali",
       "itemId": "bluebell-blossom-honey",
-      "grade": null,
       "reason": "Conflito de grupos oficiais"
     },
     {
@@ -165889,12 +165882,6 @@
       "sourceId": "gift-oficial-npc-alice"
     },
     {
-      "npcId": "archie",
-      "itemId": "coconut",
-      "grade": null,
-      "reason": "Identidade oficial divergente"
-    },
-    {
       "npcId": "ben",
       "itemId": "coconut",
       "grade": "like",
@@ -165939,7 +165926,6 @@
     {
       "npcId": "macy",
       "itemId": "coconut",
-      "grade": null,
       "reason": "Conflito de grupos oficiais"
     },
     {
@@ -166627,12 +166613,6 @@
       "grade": "like",
       "kind": "own",
       "sourceId": "gift-oficial-npc-alice"
-    },
-    {
-      "npcId": "archie",
-      "itemId": "coral-tall-coconut",
-      "grade": null,
-      "reason": "Identidade oficial divergente"
     },
     {
       "npcId": "ben",
@@ -171544,7 +171524,6 @@
     {
       "npcId": "princess-miranjani",
       "itemId": "fairy-rose",
-      "grade": null,
       "reason": "Conflito interno da Fandom"
     },
     {
@@ -179859,7 +179838,6 @@
     {
       "npcId": "semeru",
       "itemId": "helixpur-blossom",
-      "grade": null,
       "reason": "Conflito de grupos oficiais"
     },
     {
@@ -179914,7 +179892,6 @@
     {
       "npcId": "denali",
       "itemId": "helixpur-blossom-honey",
-      "grade": null,
       "reason": "Conflito de grupos oficiais"
     },
     {
@@ -182716,6 +182693,13 @@
       "grade": "neutral",
       "kind": "own",
       "sourceId": "gift-fandom-kiracha-sauce"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "kiracha-sauce",
+      "grade": "hate",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
     },
     {
       "npcId": "olan",
@@ -188761,7 +188745,6 @@
     {
       "npcId": "macy",
       "itemId": "mangosteen",
-      "grade": null,
       "reason": "Conflito de grupos oficiais"
     },
     {
@@ -189145,7 +189128,6 @@
     {
       "npcId": "semeru",
       "itemId": "marinethorn-blossom",
-      "grade": null,
       "reason": "Conflito de grupos oficiais"
     },
     {
@@ -189200,7 +189182,6 @@
     {
       "npcId": "denali",
       "itemId": "marinethorn-blossom-honey",
-      "grade": null,
       "reason": "Conflito de grupos oficiais"
     },
     {
@@ -195331,7 +195312,6 @@
     {
       "npcId": "semeru",
       "itemId": "petalia",
-      "grade": null,
       "reason": "Conflito de grupos oficiais"
     },
     {
@@ -195386,7 +195366,6 @@
     {
       "npcId": "denali",
       "itemId": "petalia-honey",
-      "grade": null,
       "reason": "Conflito de grupos oficiais"
     },
     {
@@ -213844,7 +213823,6 @@
     {
       "npcId": "raj",
       "itemId": "tomato",
-      "grade": null,
       "reason": "Conflito de grupos oficiais"
     },
     {
@@ -218127,7 +218105,6 @@
     {
       "npcId": "noah",
       "itemId": "yogurt",
-      "grade": null,
       "reason": "Conflito nominal oficial"
     },
     {

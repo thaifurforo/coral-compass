@@ -446,7 +446,11 @@ function readNpcs(value: unknown): CatalogNpc[] | null {
   return npcs
 }
 
-function readGiftPreferences(value: unknown): GiftPreference[] | null {
+function hasOnlyKeys(entry: Record<string, unknown>, keys: string[]): boolean {
+  return Object.keys(entry).every((key) => keys.includes(key))
+}
+
+function readGiftPreferences(value: unknown, legacy: boolean): GiftPreference[] | null {
   if (value === undefined) {
     return []
   }
@@ -463,16 +467,17 @@ function readGiftPreferences(value: unknown): GiftPreference[] | null {
     const itemId = asString(entry.itemId)
     const grade = entry.grade
     const sourceId = asString(entry.sourceId)
-    const kind = entry.kind
+    const kind = entry.kind === 'own' || entry.kind === 'general' ? entry.kind : undefined
     if (!npcId || !itemId) {
       return null
     }
-    if (grade === null) {
+    if (!Object.hasOwn(entry, 'grade')) {
       const reason = asString(entry.reason)
-      if (!reason || entry.sourceId !== undefined || kind !== undefined) return null
-      preferences.push({ npcId, itemId, grade, reason })
+      if (!reason || !hasOnlyKeys(entry, ['npcId', 'itemId', 'reason'])) return null
+      preferences.push({ npcId, itemId, grade: null, reason })
     } else {
-      if (!sourceId || !GIFT_GRADES.has(grade) || (kind !== undefined && kind !== 'own' && kind !== 'general')) return null
+      if (!sourceId || !GIFT_GRADES.has(grade) || !hasOnlyKeys(entry, ['npcId', 'itemId', 'sourceId', 'kind', 'grade'])
+        || (!kind && !(legacy && !Object.hasOwn(entry, 'kind')))) return null
       preferences.push({ npcId, itemId, grade: grade as CatalogGiftGrade, sourceId, ...(kind ? { kind } : {}) })
     }
   }
@@ -489,15 +494,15 @@ function readGiftUniversalPreferences(value: unknown): GiftUniversalPreference[]
   if (!Array.isArray(value)) return null
   const preferences: GiftUniversalPreference[] = []
   for (const entry of value) {
-    if (!isRecord(entry)) return null
+    if (!isRecord(entry) || !hasOnlyKeys(entry, ['itemId', 'grade', 'sourceId', 'npcIds', 'excludedNpcIds'])) return null
     const itemId = asString(entry.itemId)
     const sourceId = asString(entry.sourceId)
     if (!itemId || !sourceId || !GIFT_GRADES.has(entry.grade)) return null
     const common = { itemId, sourceId, grade: entry.grade as CatalogGiftGrade }
-    if (entry.npcIds !== undefined) {
-      if (entry.excludedNpcIds !== undefined || !isNpcIdList(entry.npcIds)) return null
+    if (Object.hasOwn(entry, 'npcIds')) {
+      if (Object.hasOwn(entry, 'excludedNpcIds') || !isNpcIdList(entry.npcIds)) return null
       preferences.push({ ...common, npcIds: entry.npcIds })
-    } else if (entry.excludedNpcIds !== undefined) {
+    } else if (Object.hasOwn(entry, 'excludedNpcIds')) {
       if (!isNpcIdList(entry.excludedNpcIds)) return null
       preferences.push({ ...common, excludedNpcIds: entry.excludedNpcIds })
     } else {
@@ -749,7 +754,7 @@ export async function loadCatalog(reader: CatalogReader, expectedVersion = EXPEC
   const itemTypes = readItemTypes(parsed.itemTypes)
   const itemTypeMembers = readItemTypeMembers(parsed.itemTypeMembers)
   const npcs = readNpcs(parsed.npcs)
-  const giftPreferences = readGiftPreferences(parsed.giftPreferences)
+  const giftPreferences = readGiftPreferences(parsed.giftPreferences, expectedVersion === 'mvp-0.8.8')
   const giftUniversalPreferences = readGiftUniversalPreferences(parsed.giftUniversalPreferences)
   const artisanUses = readArtisanUses(parsed.artisanUses)
   const templeOfferings = readTempleOfferings(parsed.templeOfferings)
@@ -792,6 +797,15 @@ export async function loadCatalog(reader: CatalogReader, expectedVersion = EXPEC
   const typeIds = new Set(itemTypes.map((type) => type.id))
   const npcIds = new Set(npcs.map((npc) => npc.id))
   const sourceIds = new Set((parsed.sources as Array<{ id: string }>).map((source) => source.id))
+  const groupIds = new Set(ingredientGroups.map(({ id }) => id))
+  const groupMembers = new Set<string>()
+  for (const { groupId, itemId } of ingredientGroupMembers) {
+    const key = `${groupId}:${itemId}`
+    if (groupMembers.has(key) || !groupIds.has(groupId) || !itemIds.has(itemId)) {
+      return failure('O catálogo está inválido. Os itens não foram inventados.')
+    }
+    groupMembers.add(key)
+  }
   const wikiDivergences = readWikiDivergences(parsed.wikiDivergences, itemIds, sourceIds)
   if (wikiDivergences === null) {
     return failure('O catálogo está inválido. Os itens não foram inventados.')
