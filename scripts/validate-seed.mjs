@@ -156,7 +156,12 @@ export function validateSeed(catalog, catalogRoot) {
       continue
     }
     const term = terms.get(recipe.termId)
-    if (groupNamesEn.has(normalizedName(term?.nameEn)) || groupNamesPtBr.has(normalizedName(term?.namePtBr))) {
+    const productTerm = terms.get(itemTermIds.get(recipe.outputItemId))
+    const usesGroupName = (groupNames, field) => {
+      const name = normalizedName(term?.[field])
+      return groupNames.has(name) && name !== normalizedName(productTerm?.[field])
+    }
+    if (usesGroupName(groupNamesEn, 'nameEn') || usesGroupName(groupNamesPtBr, 'namePtBr')) {
       errors.push(`A receita ${recipe.id} não pode usar o nome de um grupo de ingrediente.`)
     }
     const productIcon = icons.get(itemTermIds.get(recipe.outputItemId))

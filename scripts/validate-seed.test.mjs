@@ -343,6 +343,18 @@ test('grupo pode ser ingrediente, mas não resultado nem nome de receita', () =>
   ])
 })
 
+test('receita com o nome do próprio produto passa mesmo se um grupo tiver o mesmo nome', () => {
+  for (const field of ['nameEn', 'namePtBr']) {
+    const catalog = loadCatalog(catalogPath)
+    const terms = new Map(catalog.terms.map((term) => [term.id, term]))
+    const sushi = catalog.recipes.find(({ id }) => id === 'recipe-sushi')
+    const product = catalog.items.find(({ id }) => id === sushi.outputItemId)
+    terms.get('any-fish')[field] = terms.get(product.termId)[field]
+    assert.equal(terms.get(sushi.termId)[field], terms.get('any-fish')[field])
+    assert.deepEqual(validateSeed(catalog, catalogRoot).filter((error) => error.includes('recipe-sushi')), [], field)
+  }
+})
+
 test('os nomes conferidos na tela têm o texto, a fonte e os totais por categoria da conferência', () => {
   const catalog = loadCatalog(catalogPath)
   const source = catalog.sources.find((entry) => entry.id === 'game-screen-1-4-1252-2026-12-28')
