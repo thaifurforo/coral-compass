@@ -117,6 +117,10 @@ export function sortItemListRows<T extends ItemListSortableRow>(
   catalog: CatalogDocument,
 ): T[] {
   const sorted = [...rows]
+  const sellValues = sort === 'sell-value-asc' || sort === 'sell-value-desc'
+    ? new Map(Array.from(new Set(rows.map(({ itemId }) => itemId)),
+      (itemId) => [itemId, sellValueForListSort(catalog, itemId)]))
+    : undefined
   sorted.sort((left, right) => {
     switch (sort) {
       case 'name-asc':
@@ -137,8 +141,8 @@ export function sortItemListRows<T extends ItemListSortableRow>(
       }
       case 'sell-value-asc':
       case 'sell-value-desc': {
-        const leftValue = sellValueForListSort(catalog, left.itemId)
-        const rightValue = sellValueForListSort(catalog, right.itemId)
+        const leftValue = sellValues?.get(left.itemId) ?? null
+        const rightValue = sellValues?.get(right.itemId) ?? null
         const leftMissing = leftValue === null
         const rightMissing = rightValue === null
         if (leftMissing && rightMissing) {

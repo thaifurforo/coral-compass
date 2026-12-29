@@ -12176,10 +12176,10 @@
       "capturedAt": "2026-12-29"
     },
     {
-      "id": "wiki-price-cotton-cloth-25417",
-      "name": "Cotton cloth",
+      "id": "wiki-price-artisan-equipment-26996",
+      "name": "Artisan Equipment",
       "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Cotton_cloth",
+      "url": "https://coralisland.wiki/wiki/Artisan_Equipment",
       "capturedAt": "2026-12-29"
     },
     {
@@ -12362,13 +12362,6 @@
       "name": "Falafel",
       "kind": "wiki",
       "url": "https://coralisland.wiki/wiki/Falafel",
-      "capturedAt": "2026-12-29"
-    },
-    {
-      "id": "wiki-price-artisan-equipment-26996",
-      "name": "Artisan Equipment",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Artisan_Equipment",
       "capturedAt": "2026-12-29"
     },
     {
@@ -12572,13 +12565,6 @@
       "name": "Gooseneck barnacle",
       "kind": "wiki",
       "url": "https://coralisland.wiki/wiki/Gooseneck_barnacle",
-      "capturedAt": "2026-12-29"
-    },
-    {
-      "id": "wiki-price-gourmet-salt-23200",
-      "name": "Gourmet salt",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Gourmet_salt",
       "capturedAt": "2026-12-29"
     },
     {
@@ -13083,13 +13069,6 @@
       "name": "Llama wool",
       "kind": "wiki",
       "url": "https://coralisland.wiki/wiki/Llama_wool",
-      "capturedAt": "2026-12-29"
-    },
-    {
-      "id": "wiki-price-llama-yarn-25418",
-      "name": "Llama yarn",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Llama_yarn",
       "capturedAt": "2026-12-29"
     },
     {
@@ -30680,7 +30659,7 @@
       "id": "cotton-cloth",
       "termId": "cotton-cloth",
       "sellable": true,
-      "hasQuality": false,
+      "hasQuality": true,
       "museumDonatable": false
     },
     {
@@ -32003,7 +31982,7 @@
       "id": "gourmet-salt",
       "termId": "gourmet-salt",
       "sellable": true,
-      "hasQuality": false,
+      "hasQuality": true,
       "museumDonatable": false
     },
     {
@@ -33025,7 +33004,7 @@
       "id": "llama-yarn",
       "termId": "llama-yarn",
       "sellable": true,
-      "hasQuality": false,
+      "hasQuality": true,
       "museumDonatable": false
     },
     {
@@ -50077,10 +50056,10 @@
     },
     {
       "itemId": "cotton-cloth",
-      "quality": "single",
+      "quality": "basic",
       "amount": 210,
       "amountStatus": "informed",
-      "sourceId": "wiki-price-cotton-cloth-25417"
+      "sourceId": "wiki-price-artisan-equipment-26996"
     },
     {
       "itemId": "cranberry-jam",
@@ -51701,10 +51680,10 @@
     },
     {
       "itemId": "gourmet-salt",
-      "quality": "single",
+      "quality": "basic",
       "amount": 40,
       "amountStatus": "informed",
-      "sourceId": "wiki-price-gourmet-salt-23200"
+      "sourceId": "wiki-price-artisan-equipment-26996"
     },
     {
       "itemId": "grape-jam",
@@ -53899,10 +53878,10 @@
     },
     {
       "itemId": "llama-yarn",
-      "quality": "single",
+      "quality": "basic",
       "amount": 1165,
       "amountStatus": "informed",
-      "sourceId": "wiki-price-llama-yarn-25418"
+      "sourceId": "wiki-price-artisan-equipment-26996"
     },
     {
       "itemId": "lodeh",
@@ -125181,7 +125160,13 @@
       "entityKind": "item",
       "entityId": "cotton-cloth",
       "fieldName": "sellPrice",
-      "sourceId": "wiki-price-cotton-cloth-25417"
+      "sourceId": "wiki-price-artisan-equipment-26996"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "cotton-cloth",
+      "fieldName": "hasQuality",
+      "sourceId": "wiki-price-artisan-equipment-26996"
     },
     {
       "entityKind": "item",
@@ -125649,7 +125634,13 @@
       "entityKind": "item",
       "entityId": "gourmet-salt",
       "fieldName": "sellPrice",
-      "sourceId": "wiki-price-gourmet-salt-23200"
+      "sourceId": "wiki-price-artisan-equipment-26996"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "gourmet-salt",
+      "fieldName": "hasQuality",
+      "sourceId": "wiki-price-artisan-equipment-26996"
     },
     {
       "entityKind": "item",
@@ -126267,7 +126258,13 @@
       "entityKind": "item",
       "entityId": "llama-yarn",
       "fieldName": "sellPrice",
-      "sourceId": "wiki-price-llama-yarn-25418"
+      "sourceId": "wiki-price-artisan-equipment-26996"
+    },
+    {
+      "entityKind": "item",
+      "entityId": "llama-yarn",
+      "fieldName": "hasQuality",
+      "sourceId": "wiki-price-artisan-equipment-26996"
     },
     {
       "entityKind": "item",

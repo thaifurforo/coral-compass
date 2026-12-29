@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { cpSync, linkSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import test from 'node:test'
 import * as ingestion from './ingest-item-prices.mjs'
 
@@ -45,6 +49,7 @@ test('preço antigo permanece mesmo quando a captura nova diverge', () => {
   const { catalog, report } = ingest([page('Amber', '{{Infobox item|sell=140}}')], published)
   assert.deepEqual(catalog.itemPrices, published)
   assert.equal(report.divergences[0].itemId, 'amber')
+  assert.deepEqual(report.divergences[0].differences, [{ quality: 'single', old: 125, wiki: 140 }])
 })
 
 test('segue redirecionamento, ignora preço comentado e reexecuta sem alterar o catálogo', () => {
@@ -124,4 +129,170 @@ test('grava os preços exibidos pelo modelo Food, preservando valor explícito e
   const trace = catalog.fieldTraces.find((row) => row.fieldName === 'sellPriceFromFoodTemplate')
   const template = catalog.sources.find((source) => source.id === trace.sourceId)
   assert.match(template.url, /Template:Sell_prices$/)
+})
+
+test('aceita milhar e rejeita preço não numérico, interrogação, comentário e página ausente', () => {
+  const { catalog, report } = ingest([
+    page('Lily (flower)', '{{Infobox item|sell=1,234}}'),
+    page('Keg', '{{Infobox item|sell=?}}'),
+    page('Amber', '{{Infobox item|sell=indisponível}}'),
+    page('Axe', '{{Infobox item|sell=<!-- 999 -->}}'),
+  ])
+  assert.deepEqual(catalog.itemPrices.map(({ itemId, quality, amount }) => [itemId, quality, amount]), [
+    ['lily', 'single', 1234],
+  ])
+  assert.deepEqual(catalog.items.map(({ sellable }) => sellable), [true, null, null, null, null])
+  assert.deepEqual(report.missing.map(({ itemId, reason }) => [itemId, reason]), [
+    ['keg', 'non-numeric-price'], ['amber', 'non-numeric-price'],
+    ['axe', 'no-price'], ['bone', 'no-page'],
+  ])
+})
+
+test('recusa calcular preço Food quando falta captura do modelo', () => {
+  assert.throws(
+    () => ingest([page('Bone', '{{Infobox food|sell=15}}')]),
+    /captura precisa conter Template:Sell prices/,
+  )
+})
+
+test('preserva qualidade informada pela ficha mesmo quando o preço não é informado', () => {
+  const { catalog, report } = ingest([page('Bone', '{{Infobox item|diff_quality=1|sell=?}}')])
+  const bone = catalog.items.find((item) => item.id === 'bone')
+  assert.equal(bone.hasQuality, true)
+  assert.equal(bone.sellable, null)
+  assert.deepEqual(catalog.itemPrices, [])
+  assert.ok(report.missing.some(({ itemId, reason }) => itemId === 'bone' && reason === 'non-numeric-price'))
+})
+
+test('reexecuta com preço, ausência e título ambíguo sem mudar catálogo nem rastro', () => {
+  const capture = { capturedAt: '2026-12-29', pages: [
+    page('Lily', '{{Infobox character|sell=999}}'),
+    page('Lily (flower)', '{{Infobox item|sell=50}}'),
+    page('Keg', '{{Infobox item|sell=?}}'),
+  ] }
+  const first = ingest(capture.pages).catalog
+  const second = ingestion.ingestItemPrices(first, capture).catalog
+  assert.deepEqual(first.itemPrices.map(({ itemId, quality, amount }) => [itemId, quality, amount]), [['lily', 'single', 50]])
+  assert.equal(first.items.find(({ id }) => id === 'keg').sellable, null)
+  assert.equal(first.sources.length, 1)
+  assert.match(first.sources[0].url, /Lily_\(flower\)$/)
+  assert.deepEqual(second, first)
+})
+
+test('coluna de preço básico com valor igual complementa a ficha, mas preço divergente não prova qualidade', () => {
+  const { catalog } = ingest([
+    page('Bone', '{{Infobox item|sell=15}}'),
+    page('Keg', '{{Infobox item|sell=20}}'),
+    page('Amber', '{{Infobox item|sell=10}}'),
+    page('Artisan Equipment', `{| class="wikitable"
+!Image
+!Ingredient
+!Processing Time
+!Basic Item Price
+|-
+|{{IconNoLink|Bone.png|40px|Bone}}
+|{{cost|stone=Stone}}
+|12 Hours
+|15 {{g}}
+|-
+|{{IconNoLink|Keg.png|40px|Keg}}
+|{{cost|stone=Stone}}
+|12 Hours
+|25 {{g}}
+|}
+{| class="wikitable"
+!Image
+!Ingredient
+!Processing Time
+!Item Price
+|-
+|{{IconNoLink|Amber.png|40px|Amber}}
+|{{cost|stone=Stone}}
+|12 Hours
+|10 {{g}}
+|}`),
+  ])
+  assert.deepEqual(catalog.itemPrices.map(({ itemId, quality, amount }) => [itemId, quality, amount]), [
+    ['keg', 'single', 20], ['amber', 'single', 10], ['bone', 'basic', 15],
+  ])
+  assert.equal(catalog.items.find(({ id }) => id === 'bone').hasQuality, true)
+  const trace = catalog.fieldTraces.find((row) => row.entityId === 'bone' && row.fieldName === 'hasQuality')
+  assert.equal(catalog.sources.find((source) => source.id === trace.sourceId).name, 'Artisan Equipment')
+  assert.equal(catalog.itemPrices.find(({ itemId }) => itemId === 'bone').sourceId, trace.sourceId)
+})
+
+test('preserva diff_quality explícito com sell vazio', () => {
+  const { catalog } = ingest([page('Bone', '{{Infobox item|diff_quality=1|sell=}}')])
+  assert.equal(catalog.items.find(({ id }) => id === 'bone').hasQuality, true)
+  assert.deepEqual(catalog.itemPrices, [])
+})
+
+function cliFixture(context) {
+  const dir = mkdtempSync(join(tmpdir(), 't64-precos-'))
+  context.after(() => rmSync(dir, { recursive: true, force: true }))
+  cpSync(new URL('./', import.meta.url), join(dir, 'scripts'), { recursive: true })
+  mkdirSync(join(dir, 'catalog'))
+  const published = join(dir, 'catalog', 'catalog.json')
+  const catalog = join(dir, 'copy.json')
+  const pages = join(dir, 'pages.json')
+  const older = join(dir, 'older.json')
+  const catalogData = JSON.stringify({
+    manifest: { catalogVersion: 'mvp-0.8.6' }, terms: [{ id: 'bone', nameEn: 'Bone' }],
+    items: [{ id: 'bone', termId: 'bone', sellable: false, hasQuality: false }], itemPrices: [], sources: [], fieldTraces: [],
+  })
+  writeFileSync(published, catalogData)
+  writeFileSync(catalog, catalogData)
+  writeFileSync(pages, JSON.stringify({ capturedAt: '2026-12-29', pages: [page('Bone', '{{Infobox item|sell=15}}')] }))
+  writeFileSync(older, JSON.stringify({ capturedAt: '2026-12-27', pages: [{
+    wikiTitle: 'Bone', officialCaptured: true, wikitext: '{{Infobox item|sell=15}}',
+  }] }))
+  function run(report) {
+    return spawnSync(process.execPath, [join(dir, 'scripts', 'ingest-item-prices.mjs'),
+      '--catalog', catalog, '--pages', pages, '--older', older, '--report', report], { encoding: 'utf8' })
+  }
+  return { dir, published, catalog, pages, older, run }
+}
+
+test('CLI recusa destino do relatório que seja catálogo ou captura, inclusive por hard link', (context) => {
+  const { dir, published, catalog, pages, older, run } = cliFixture(context)
+  const alias = join(dir, 'alias.json')
+  linkSync(published, alias)
+  const paths = [catalog, published, pages, older, alias]
+  const before = paths.map((path) => readFileSync(path))
+  for (const path of paths) {
+    const result = run(path)
+    assert.notEqual(result.status, 0, path)
+    assert.match(result.stderr, /destino do relatório/i)
+    assert.deepEqual(paths.map((file) => readFileSync(file)), before)
+  }
+})
+
+test('CLI recusa captura vazia ou malformada sem mudar o catálogo nem o relatório', (context) => {
+  const { dir, catalog, pages, older, run } = cliFixture(context)
+  const report = join(dir, 'report.json')
+  writeFileSync(report, '{}')
+  const valid = readFileSync(pages)
+  const before = readFileSync(catalog)
+  for (const malformed of [
+    { pages: {} },
+    { capturedAt: '2026-12-29', pages: {} },
+    { capturedAt: '2026-12-29', pages: [null] },
+    { capturedAt: '2026-12-29', pages: [{ ns: 0, title: 'Bone' }] },
+    { capturedAt: '2026-12-29', pages: [page('Bone', '')] },
+    { capturedAt: '2026-12-29', pages: [{ ...page('Template:Example', 'Example'), ns: 10 }] },
+  ]) {
+    writeFileSync(pages, JSON.stringify(malformed))
+    const result = run(report)
+    assert.notEqual(result.status, 0, JSON.stringify(malformed))
+    assert.match(result.stderr, /captura/i)
+    assert.deepEqual(readFileSync(catalog), before)
+    assert.equal(readFileSync(report, 'utf8'), '{}')
+  }
+  writeFileSync(pages, valid)
+  writeFileSync(older, JSON.stringify({ capturedAt: '2026-12-27', pages: {} }))
+  const result = run(report)
+  assert.notEqual(result.status, 0)
+  assert.match(result.stderr, /captura antiga/i)
+  assert.deepEqual(readFileSync(catalog), before)
+  assert.equal(readFileSync(report, 'utf8'), '{}')
 })

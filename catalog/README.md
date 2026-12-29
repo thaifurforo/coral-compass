@@ -91,20 +91,20 @@ A T-64 usou `.ingest/wiki-pages.json`, captura da wiki oficial de 28/12/2026 (29
 
 | Origem do novo preço | Itens |
 |---|---:|
-| Ficha `Infobox item` | 268 |
+| Ficha `Infobox item` | 265 |
 | Ficha `Infobox food` | 105 |
 | Ficha `Infobox scavenge` | 37 |
 | `Forageable`, tabela Ocean Forageable | 27 |
 | `Monster Loot`, coluna Sell Price | 14 |
-| `Artisan Equipment`, preço do produto nominal | 6 |
+| `Artisan Equipment`, preço do produto nominal | 9 |
 | `Insect`, tabela de insetos | 1 |
 | `Recycling Center`, coluna Sell price | 1 |
 
-Em 429 dos 459 itens, `hasQuality` tem evidência: `diff_quality = 1`, preços explícitos por qualidade, o modelo `Infobox food` com a regra descrita em `Cooking`, ou tabela que informa as qualidades ou o preço básico do produto. Os 30 restantes mostram só o valor informado: 9 recursos, 6 produtos artesanais, 14 espólios e Flyer. Cotton cloth, Gourmet salt e Llama yarn têm variantes no jogo, mas a ficha dá só um preço; o catálogo mantém esse valor único. Maple syrup, Nutty sap e Resin também ficam com o preço único da ficha. A tabela `Insect` identifica Cecropia caterpillar: o nome tem um `t` a mais, mas o arquivo da mesma linha traz a grafia correta. Nenhum dos 89 itens do Calendário recebeu preço novo nesta ingestão.
+Em 432 dos 459 itens, `hasQuality` tem evidência: `diff_quality = 1`, preços explícitos por qualidade, o modelo `Infobox food` com a regra descrita em `Cooking`, ou tabela que informa as qualidades ou o preço básico do produto. Uma tabela nominal com coluna de preço básico complementa a ficha sem indicação de qualidade quando os dois valores coincidem. Só três itens passaram de preço único para básico por essa regra: Cotton cloth (210), Gourmet salt (40) e Llama yarn (1.165). Na tabela `Artisan Equipment`, `Cloth` é o produto de Cotton no Loom e usa `Cloth.png`; a ficha Cotton cloth identifica o mesmo insumo, máquina, tempo de 12 h e preço. Os 27 itens restantes mostram só o valor informado: 9 recursos, Maple syrup, Nutty sap, Resin, 14 espólios e Flyer. A tabela `Insect` identifica Cecropia caterpillar: o nome tem um `t` a mais, mas o arquivo da mesma linha traz a grafia correta. Nenhum dos 89 itens do Calendário recebeu preço novo nesta ingestão.
 
 Nos 105 pratos novos, a ingestão reproduz os 420 preços que `Infobox food` exibe via `Template:Sell prices` (`type=Food`) quando o parâmetro da qualidade não está preenchido. O modelo capturado informa os fatores 1,15 / 1,25 / 1,50 / 2,00 e usa `round0` (metade para longe de zero). Um parâmetro explícito prevalece. São valores da exibição oficial, gravados como `informed` conforme a CA-06, com a ficha como fonte e o modelo no rastro `sellPriceFromFoodTemplate`. A tabela `Insect` confirma os cinco valores de Bug jerky e Spider tempura. Fish soup era o único prato já publicado com ficha `Infobox food`: 260 / 299 / 325 / 390 / 520, todos preservados. Nenhum prato já publicado tinha só o básico ou prata divergente.
 
-Para os demais itens com qualidade e apenas o básico no catálogo, as fichas correspondentes usam o ramo padrão de `Template:Sell prices`: 1,15 / 1,30 / 1,50 / 2,00, iguais à RF-02. Foram conferidas 108 fichas `Infobox item` (68 anteriores e 40 novas) e 37 `Infobox scavenge` (todas novas), sem divergência. Preços sem dado explícito nesses casos continuam calculados no Service.
+Para os demais itens com qualidade e apenas o básico no catálogo, as fichas que exibem valores por qualidade usam o ramo padrão de `Template:Sell prices`: 1,15 / 1,30 / 1,50 / 2,00, iguais à RF-02. Foram conferidas 108 fichas `Infobox item` (68 anteriores e 40 novas) e 37 `Infobox scavenge` (todas novas), sem divergência. Nesses casos e nos três básicos confirmados pela tabela artesanal, a RF-02 calcula os valores no Service. A ingestão também preserva `diff_quality = 1` com preço vazio ou `?`, ainda que não possa gravar um valor de venda.
 
 ### Preços ainda não informados
 
