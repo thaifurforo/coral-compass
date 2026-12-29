@@ -260,7 +260,7 @@ Proposta nova RF-PRE (completude em duas entregas):
 
 Proposta CA-PN.1 a CA-PN.17:
 
-- CA-PN.1: abrir Presentes com o campo vazio mostra todos os NPCs publicados (73 no catálogo atual), sem exigir o `select` como único caminho. Se a entrega (b) publicar NPC novo, a lista o inclui — a contagem é a do catálogo publicado, não um número fixo.
+- CA-PN.1: abrir Presentes com o campo vazio mostra todos os NPCs publicados (71 no catálogo atual), sem exigir o `select` como único caminho. Se a entrega (b) publicar NPC novo, a lista o inclui — a contagem é a do catálogo publicado, não um número fixo.
 - CA-PN.2: a primeira letra já filtra. Buscar "ben" e "Ben" encontra o mesmo NPC. Nome em português confirmado encontra o mesmo id que o inglês.
 - CA-PN.3: o filtro Todos mostra namorável e não namorável. O recorte namorável esconde o não namorável. O recorte não namorável esconde o namorável.
 - CA-PN.4 (decidido, P-PN4): NPC sem o fato na fonte aparece com Todos e não aparece nos dois recortes estreitos.

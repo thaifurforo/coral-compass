@@ -113,6 +113,33 @@ test('importa presentes conhecidos com ids antigos e grava somente os ids atuais
   expect(JSON.parse(storage.getItem(PERSONAL_STORAGE_KEY) ?? 'null')).toEqual(expected)
 })
 
+test('T-49: exporta ids atuais após ler estado antigo do navegador', () => {
+  const storage = createMemoryPersonalStorage({
+    [PERSONAL_STORAGE_KEY]: JSON.stringify({ ...savedState, knownGiftFacts: ['krakatoa:cockle:love', 'miranjani:archer:like'] }),
+  })
+  const exported = exportPlayerState({ personalStorage: storage })
+  expect(exported.ok).toBe(true)
+  if (!exported.ok) return
+  expect(JSON.parse(exported.file.contents).knownGiftFacts).toEqual(['king-krakatoa:cockle:love', 'princess-miranjani:archer:like'])
+})
+
+test('T-49: array de presentes inválido é descartado na importação', () => {
+  const storage = createMemoryPersonalStorage()
+  const imported = importPlayerState(JSON.stringify({ ...savedState, knownGiftFacts: ['krakatoa:cockle:love', 1] }), { personalStorage: storage })
+  expect(imported.ok).toBe(true)
+  if (!imported.ok) return
+  expect(imported.personalState.knownGiftFacts).toEqual([])
+})
+
+test('T-49: importação preserva chaves desconhecidas e malformadas', () => {
+  const storage = createMemoryPersonalStorage()
+  const knownGiftFacts = ['npc-novo:item-novo:love', 'krakatoa::love', 'miranjani:archer:neutral']
+  const imported = importPlayerState(JSON.stringify({ ...savedState, knownGiftFacts }), { personalStorage: storage })
+  expect(imported.ok).toBe(true)
+  if (!imported.ok) return
+  expect(imported.personalState.knownGiftFacts).toEqual(knownGiftFacts)
+})
+
 test('arquivo do schema 1 importa sem apagar inventário e marcações', async () => {
   const storage = createMemoryPersonalStorage()
   const schema1 = {

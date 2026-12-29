@@ -29,6 +29,25 @@ function loadPublished(): CatalogJson {
   return JSON.parse(readFileSync(catalogPath, 'utf8')) as CatalogJson
 }
 
+test('T-49: os 32 pares exatos preservam grau, fonte e rastro de cada item', () => {
+  const catalog = loadPublished()
+  const shells = ['clam-shell', 'cockle', 'flame-scallop', 'junonia-shell', 'murex', 'purple-cowry-shell', 'sunray-venus-shell']
+  const expected = [
+    ['king-krakatoa', shells, ['goldglow-jam', 'sea-spud-jam', 'soka-jam', 'solar-core', 'sproutfruit-jam']],
+    ['princess-miranjani', [...shells, 'black-beauty-eggplant', 'coral-tall-kaya-jam', 'de-mer-kaya-jam', 'goldglow-jam', 'kaya-jam', 'macapuno-kaya-jam', 'olive-jam', 'sea-spud-jam', 'soka-jam', 'sproutfruit-jam'], ['arapaima', 'archer', 'solar-core']],
+  ] as const
+  for (const [npcId, loved, liked] of expected) {
+    const pairs = [
+      ...loved.map((itemId) => ({ npcId, itemId, grade: 'love', sourceId: `wiki-${itemId}` })),
+      ...liked.map((itemId) => ({ npcId, itemId, grade: 'like', sourceId: `wiki-${itemId}` })),
+    ].sort((a, b) => a.itemId.localeCompare(b.itemId))
+    expect(catalog.giftPreferences.filter((row) => row.npcId === npcId).sort((a, b) => a.itemId.localeCompare(b.itemId))).toEqual(pairs)
+    for (const { itemId, sourceId } of pairs) {
+      expect(catalog.fieldTraces).toContainEqual({ entityKind: 'item', entityId: itemId, fieldName: 'giftPreference', sourceId })
+    }
+  }
+})
+
 test('a versão do catálogo sobe em relação a mvp-0.7.0', async () => {
   const loaded = await loadCatalog(createFileCatalogReader(seedRoot))
   expect(loaded.ok).toBe(true)
