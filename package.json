@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
     "test": "npm run test:unit",
-    "test:unit": "vitest run && node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs scripts/release-automation.test.mjs scripts/ci-impact.test.mjs scripts/wiki-item-type-utils.test.mjs scripts/wiki-item-ficha-utils.test.mjs scripts/wiki-npc-gift-utils.test.mjs scripts/t33-criterio-npc-presente.test.mjs scripts/audit-catalog.test.mjs scripts/ingest-catalog-icons.test.mjs",
+    "test:unit": "vitest run && node --test scripts/validate-seed.test.mjs scripts/map-game-ptbr.test.mjs scripts/release-automation.test.mjs scripts/ci-impact.test.mjs scripts/wiki-item-type-utils.test.mjs scripts/wiki-item-ficha-utils.test.mjs scripts/wiki-npc-gift-utils.test.mjs scripts/t33-criterio-npc-presente.test.mjs scripts/audit-catalog.test.mjs scripts/ingest-catalog-icons.test.mjs scripts/wiki-capture-utils.test.mjs scripts/wiki-capture-io.test.mjs scripts/wiki-capture-texto.test.mjs",
     "audit:catalog": "node scripts/audit-catalog.mjs",
     "check:dist": "node scripts/check-dist.mjs",
     "assemble:pages": "node scripts/assemble-pages.mjs",

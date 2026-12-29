@@ -4,7 +4,7 @@
 **Estado:** proposta
 **IDs:** RF-TW, CA-TW
 
-Adoção incremental. A fundação entra depois da coleta de dados e de uma refatoração de dados que faça sentido, e antes das melhorias visuais. Não é migração integral de uma vez. O desenho concreto de versões fica como verificação pendente onde a documentação oficial consultada não confirma a combinação exata.
+Adoção incremental. A fundação entra depois da ingestão da captura prévia e de eventual refatoração do catálogo, antes das melhorias visuais. A combinação exata de versões ainda precisa ser verificada.
 
 ## Objetivo e limite
 
@@ -24,7 +24,7 @@ Conferido no código em 28/12/2026:
 
 ## Decidido
 
-Adoção incremental, como base técnica das melhorias visuais, depois do scrape/refatoração de dados e antes das melhorias visuais. Não é migração integral de uma vez.
+Adoção incremental, como base técnica das melhorias visuais.
 
 ## Proposta
 
@@ -141,7 +141,7 @@ Types, Config, Repository, Service e Runtime não mudam. Tudo entra na camada de
 
 ## Dependências
 
-- Depois da coleta de dados e de eventual refatoração de catálogo; antes das melhorias visuais em `../features/interface-visual.md`.
+- Depois da ingestão da captura prévia e de eventual refatoração do catálogo, como no [roadmap](../roadmap.md). Antes das melhorias visuais em `../features/interface-visual.md`.
 - VP-TW1 a VP-TW4 precisam estar respondidas com a documentação oficial antes do primeiro pull request de fundação.
 
 ## Perguntas abertas

@@ -374,7 +374,7 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 - Textos do jogo em pt-BR: o que o jogo mostra para cada nome, inclusive utensílio. Wiki em inglês, guia comunitário e tradução literal não são fonte desse texto.
 
 ### Riscos de dados
-- Fandom e coralisland.wiki podem divergir. A ingestão deve registrar a divergência e escolher uma fonte por campo, sem misturar preço de uma com tempo de crescimento de outra sem nota.
+- Fandom e coralisland.wiki podem divergir. A ingestão deve registrar a divergência e escolher uma fonte por campo, sem misturar preço de uma com tempo de crescimento de outra sem nota. Exceção: presentes de NPC escolhem a fonte por par personagem × item (`features/npc-e-presentes.md`, Decidido).
 - A página Crop de coralisland.wiki estava atualizada em 2026-10-22. A ingestão deve preferir a fonte mais completa e atual, e manter o Fandom como fonte pedida e como conferência.
 - A lista de utensílios diverge entre fontes. A ingestão valida a lista antes de fechar o catálogo.
 - Ingrediente genérico e oferta com qualidade Osmium, se mal modelados, quebram a lista de receitas e a ficha do templo.

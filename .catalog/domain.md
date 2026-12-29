@@ -296,7 +296,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 ## Relacionamentos
 
 - Um `GameTerm` nomeia um item, receita, utensílio, oferta, altar, grupo de ingrediente, tipo de item, qualidade, estação, rank, máquina, Domínio, local, NPC, grau de presente ou desbloqueio compartilhado.
-- Um `Npc` tem termo próprio. `gift_preference` liga `npc_id`, `item_id` e `grade`. Só entram itens que já existem em `item`. Preferência neutra ou não publicada na fonte não entra no catálogo.
+- Um `Npc` tem termo próprio. `gift_preference` liga `npc_id`, `item_id` e `grade`. Só entram itens que já existem em `item`. O resultado da regra por par define o que fica visível na consulta.
 - Um `GameIcon` pertence ao termo de item, receita, grupo de ingrediente, utensílio ou máquina. O caminho só existe quando `icon_status` for `informed`.
 - Um item pode ter preços por qualidade, usos artesanais, fato de plantio, marca de museu e preferência.
 - Uma receita tem ingredientes. O ingrediente aponta para um item ou para um grupo. Alternativas compartilham `alternative_key`.
@@ -311,7 +311,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Busca compara o texto digitado com `name_en` e com `name_pt_br` resolvido conforme `ptBrStatus`, sem diferenciar maiúsculas nem acentos. O idioma da tela não restringe a busca.
 - Tipo de item vem do campo Type da ficha na wiki oficial, ingerido em `item_type` e `item_type_member`. O nome do tipo segue o idioma da tela pelo `game_term` do tipo, com a mesma regra de nome exibido dos demais termos.
 - Filtro por grupo de ingrediente usa `ingredient_group` e `ingredient_group_member` já publicados no catálogo. Esse filtro não exige ingestão nova; só expõe na consulta o que receitas e grupos genéricos já carregaram.
-- Nas listas da Busca e do Inventário, o filtro de tipo aceita `all` (sem restrição), o id de um tipo publicado (só itens membros; item com dois tipos entra em cada filtro correspondente) ou `no-type` (só itens sem Type publicado). O filtro de grupo aceita `all`, o id de um grupo publicado ou `no-group` (só itens que não são membro de grupo publicado).
+- Nas listas da Busca e do Inventário, o filtro de tipo aceita `all` (sem restrição), o id de um tipo publicado (só itens membros; item com dois tipos entra em cada filtro correspondente) ou `no-type` (só itens sem Type publicado). O filtro de grupo aceita `all`, o id de um grupo publicado ou `no-group` (só itens que não são membro de grupo publicado). Grupo marcado para uso só em presentes ([P-PRE2](features/npc-e-presentes.md#linhas-sem-grupo-equivalente), a implementar na T-52) não é opção do filtro nem conta como grupo publicado em `no-group`.
 - Busca, tipo, grupo e ordenação combinam na mesma lista. Com filtros ativos e lista vazia, a causa é o filtro e não apenas o nome digitado.
 - Ordenação alfabética usa o nome de exibição já resolvido no idioma da tela, comparado sem diferenciar maiúsculas nem acentos; em empate, compara o texto literal e depois o id do item. A ordem alfabética das opções nos selects de tipo e de grupo segue a mesma regra no idioma pedido. Ordenação por quantidade usa o estoque gravado. Ordenação por valor de venda usa o preço basic quando o item tem qualidade, ou single quando não tem; item não vendável ou sem preço informado fica por último nesse critério. Empate nos critérios numéricos cai para a mesma ordem alfabética.
 - Controles de tipo, grupo e ordenação ficam na sessão do Runtime, compartilhados entre Busca e Inventário. Não entram no estado pessoal nem no arquivo de exportação. Ao reabrir o aplicativo, voltam a `all`, `all` e ordem alfabética crescente.
@@ -341,8 +341,8 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - A consulta devolve o ícone ingerido do termo. A UI não escolhe ícone pelo id e não busca a wiki.
 - Ícone com status `missing` não esconde o nome. A tela mostra o nome e o aviso de ícone ausente.
 - O ícone publicado segue a ordem jogo local, wiki oficial e anexo manual quando ainda pendente. As fontes usam `game-icon`, `wiki` e `manual-icon`. A Fandom só confere divergências. Nunca usar ilustração representativa como ícone de item. A ilustração representativa do NPC é outro asset, com fonte própria (ver `features/npc-e-presentes.md`).
-- Presente de NPC vem da wiki preferida na ingestão. Entram todos os NPCs que a wiki lista com presentes. A consulta não lê a wiki durante o uso.
-- Graus publicados são só `love`, `like`, `dislike` e `hate`. Neutro ou ausente na fonte fica oculto na ficha e na aba Presentes.
+- A ingestão escolhe a fonte de presentes pela [regra por par](features/npc-e-presentes.md#regra-por-par-de-presente), no escopo de personagens definido na feature. A consulta não lê a wiki durante o uso.
+- Graus visíveis são `love`, `like`, `dislike` e `hate`. Se a regra por par selecionar neutro ou resultar em sem informação, a ficha e a aba Presentes não exibem grau para o par.
 - Com escopo `wiki`, a ficha e a aba mostram todo fato publicado no catálogo. Com escopo `save-known`, só aparece fato cuja chave `npcId:itemId:grade` estiver em `known_gift_fact`.
 - Nesta release não há leitura de save. Se a jogadora escolher `save-known` sem fatos conhecidos, a consulta não inventa conhecimento: devolve listas vazias de presente e o aviso aprovado de que a leitura de save ainda não está nesta versão. A leitura completa de save, com interruptor no mesmo painel, é release posterior; quando existir, o save poderá preencher `known_gift_fact` sem preencher museu, oferta nem o restante do inventário.
 - Na aba Presentes, item com quantidade maior que zero no inventário resolve para aparência em estoque; quantidade zero ou ausente resolve para fora de estoque. A UI não calcula estoque; o Service devolve a marca.
@@ -355,9 +355,9 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Tipo de item (campo Type da ficha): wiki oficial registrada na ingestão, com conferência na Fandom quando aplicável.
 - Grupo de ingrediente para filtro: catálogo já publicado com receitas e membros de grupo; o filtro só consulta esse vínculo.
 - Ícone de item, receita, grupo de ingrediente e utensílio: procurar primeiro no jogo local e depois na wiki oficial. Se continuar pendente, anexar imagem manualmente, com fonte `manual-icon`. Usar tipos `game-icon`, `wiki` e `manual-icon` conforme a origem. Nunca usar ilustração representativa como ícone. A Fandom só confere divergências.
-- Nome em pt-BR e ícone do jogo: a instalação local tem prioridade. Só demonstração do jogo comprova texto localizado. Se indisponível, usar lote manual com sugestões e campo livre ou pedir imagem, nunca ilustração representativa. A wiki oficial rege os demais fatos e a Fandom serve só para conferir divergências.
+- Nome em pt-BR e ícone do jogo: a instalação local tem prioridade. Só demonstração do jogo comprova texto localizado. Se indisponível, usar lote manual com sugestões e campo livre ou pedir imagem, nunca ilustração representativa. A wiki oficial rege os demais fatos e a Fandom serve só para conferir divergências, exceto nos presentes de NPC (regra por par em `features/npc-e-presentes.md`, Decidido).
 - Nome em pt-BR aprovado editorialmente ou preservado exige fonte e referência conforme o contrato de `GameTerm`. Guia ou tradução literal não confirmam texto do jogo.
-- Presente de NPC e nome de NPC: wiki preferida `coralisland.wiki`, com divergência anotada e Fandom só para conferência. Nome de NPC e de grau em pt-BR segue o texto do jogo quando confirmado.
+- Presente de NPC: regra por par personagem × item em `features/npc-e-presentes.md` (Decidido), com fonte por fato. Nome de NPC: wiki preferida `coralisland.wiki`, com divergência anotada e Fandom só para conferência. Nome de NPC e de grau em pt-BR segue o texto do jogo quando confirmado.
 
 ### Estado pessoal
 - Navegador da jogadora e arquivo de exportação.
