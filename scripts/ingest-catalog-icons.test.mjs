@@ -245,6 +245,20 @@ test('reuso de ícone ainda ausente fica pendente', () => {
   assert.equal(reasonOf(result, 'maple-tree'), 'imagem-reaproveitada-ausente')
 })
 
+test('reuso com fonte ausente fica pendente', () => {
+  const catalog = fixture()
+  catalog.terms.push({ id: 'maple-tree', kind: 'item', nameEn: 'Maple tree' })
+  catalog.icons.push({ termId: 'maple-tree', iconStatus: 'missing', sourceId: 'wiki-maple-tree' })
+  catalog.icons.find((icon) => icon.termId === 'daisy').sourceId = 'fonte-ausente'
+  const evidence = 'A mantenedora aprovou usar o ícone da semente.'
+  const result = resolveIconCandidates(catalog, [
+    { termId: 'maple-tree', origin: 'reuse', targetTermId: 'daisy', reference: evidence, evidence },
+  ])
+
+  assert.deepEqual(result.accepted, [])
+  assert.equal(reasonOf(result, 'maple-tree'), 'fonte-reaproveitada-ausente')
+})
+
 test('origem game, manual e reuso exigem evidência', () => {
   const cases = [
     { termId: 'glue-trap', origin: 'game', reference: 'sem evidência', bytes: png },

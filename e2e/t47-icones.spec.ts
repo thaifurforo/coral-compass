@@ -85,7 +85,7 @@ test.describe('ícones recuperados', () => {
     const sheet = page.locator('.sheet-heading')
     await expect(sheet.getByRole('heading', { name: 'Abóbora em Conserva', level: 1 })).toBeVisible()
     await expectLoadedIcon(sheet, 'Abóbora em Conserva', 'pickled-pumpkin.png')
-    await expect(sheet.getByText('Este é o ícone do jogo, disponível na wiki.', { exact: true })).toBeVisible()
+    await expect(sheet.getByText('Esta é a imagem do item, com fonte registrada no catálogo.', { exact: true })).toBeVisible()
 
     await page.locator('#language-select').selectOption('en')
     await expect(sheet.getByRole('heading', { name: 'Pickled pumpkin', exact: true })).toBeVisible()
@@ -93,7 +93,7 @@ test.describe('ícones recuperados', () => {
       'src',
       '/coral-compass/catalog/icons/pickled-pumpkin.png',
     )
-    await expect(sheet.getByText('This is the game icon, available on the wiki.', { exact: true })).toBeVisible()
+    await expect(sheet.getByText('This is the item image, with a source registered in the catalog.', { exact: true })).toBeVisible()
     await expect(sheet.getByText('The icon is not in the catalog.', { exact: true })).toHaveCount(0)
   })
 
@@ -107,12 +107,12 @@ test.describe('ícones recuperados', () => {
     await expect(page.getByRole('heading', { name: 'Abóbora em Conserva', level: 1 })).toBeVisible()
     const sheet = page.locator('.sheet-heading')
     await expectMissingIcon(sheet)
-    await expect(sheet.getByText('Este é o ícone do jogo, disponível na wiki.', { exact: true })).toHaveCount(0)
+    await expect(sheet.getByText('Esta é a imagem do item, com fonte registrada no catálogo.', { exact: true })).toHaveCount(0)
 
     await page.locator('#language-select').selectOption('en')
     await expect(sheet.getByRole('heading', { name: 'Pickled pumpkin', exact: true })).toBeVisible()
     await expect(sheet.getByText('The icon is not in the catalog.', { exact: true })).toBeVisible()
-    await expect(sheet.getByText('This is the game icon, available on the wiki.', { exact: true })).toHaveCount(0)
+    await expect(sheet.getByText('This is the item image, with a source registered in the catalog.', { exact: true })).toHaveCount(0)
     await expect(sheet.getByRole('img')).toHaveCount(0)
   })
 
@@ -121,9 +121,9 @@ test.describe('ícones recuperados', () => {
     await searchRow(page, 'Engodo').click()
     const sheet = page.locator('.sheet-heading')
     await expectLoadedIcon(sheet, 'Engodo', 'decoy.png')
-    await expect(sheet.getByText('Este é o ícone do jogo, disponível na wiki.', { exact: true })).toBeVisible()
+    await expect(sheet.getByText('Esta é a imagem do item, com fonte registrada no catálogo.', { exact: true })).toBeVisible()
     await page.locator('#language-select').selectOption('en')
-    await expect(sheet.getByText('This is the game icon, available on the wiki.', { exact: true })).toBeVisible()
+    await expect(sheet.getByText('This is the item image, with a source registered in the catalog.', { exact: true })).toBeVisible()
     await expect(sheet.getByText('The icon is not in the catalog.', { exact: true })).toHaveCount(0)
     await expect(sheet.getByRole('img')).toBeVisible()
   })
