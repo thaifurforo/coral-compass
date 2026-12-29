@@ -372,7 +372,7 @@ RF/RNF atendido: RNF-03, RNF-06, RNF-09.
 Decisão: o ícone entra no catálogo na ingestão com arquivo e fonte. Cada consulta que mostra item, receita, grupo, utensílio ou cultura devolve essa referência.
 Contexto: a direção visual aprovada exige ícones rastreáveis. O aplicativo não lê a wiki durante o uso, e a UI não escolhe ícone pelo id.
 Alternativas: a UI montar o ícone pelo id; buscar a wiki na consulta; mostrar só o nome quando o arquivo faltar.
-Consequências: a busca do ícone segue jogo local, wiki oficial e, se ainda pendente, anexo manual. As fontes usam `game-icon`, `wiki` e `manual-icon`. A Fandom só confere divergências e nunca se usa ilustração representativa. Atualizar ícone exige nova versão do catálogo. Ícone não ingerido aparece como ausente, e o nome continua visível. O arquivo de exportação pessoal não leva o catálogo nem os ícones.
+Consequências: a busca do ícone segue jogo local, wiki oficial e, se ainda pendente, anexo manual. As fontes usam `game-icon`, `wiki` e `manual-icon`. `manual-icon` é exceção documentada e restrita aos cinco grupos Any bar, Any gem, Any kelp, Any kelp essence e Any Organic, com agrupamento de ícones reais do jogo e auxílio de IA só como conveniência de edição; nada foi gerado pela IA. A Fandom só confere divergências e nunca se usa ilustração representativa, exceto imagem de conserva ou grupo registrada como extraída do jogo conforme a exceção aprovada; árvore sem ícone próprio reutiliza o ícone da semente. Atualizar ícone exige nova versão do catálogo. Ícone não ingerido aparece como ausente, e o nome continua visível. O arquivo de exportação pessoal não leva o catálogo nem os ícones.
 RF/RNF atendido: RF-01, RF-03, RF-07, RF-08, RF-09, RF-11, RNF-03, RNF-09.
 
 ### ADR-08

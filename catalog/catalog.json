@@ -1,8 +1,8 @@
 {
   "manifest": {
-    "catalogVersion": "mvp-0.8.9",
+    "catalogVersion": "mvp-0.9.0",
     "generatedAt": "2026-12-29",
-    "notes": "Catálogo com NPCs, tipos de item, itens de consulta e crafting, receitas de Criação e processamento. Grupos de ingrediente preservados. Nomes em pt-BR segundo as fontes registradas. Receitas com nome de grupo da Gosma de Replicação e seus usos derivados removidos. Presentes: regra por par da T-52, gerais e próprios, com fontes e exceções. Neutros e conflitos ficam ocultos na consulta."
+    "notes": "Catálogo com NPCs, tipos de item, itens de consulta e crafting, receitas de Criação e processamento. Grupos de ingrediente preservados. Nomes em pt-BR segundo as fontes registradas. Receitas com nome de grupo da Gosma de Replicação e seus usos derivados removidos. Presentes: regra por par da T-52, gerais e próprios, com fontes e exceções. Neutros e conflitos ficam ocultos na consulta. Ícones do lote revisado em 2026-12-29 incorporados: conservas e grupos extraídos do jogo com fonte game-icon; cinco grupos com composição manual de ícones reais do jogo, documentada como exceção; árvores reutilizam o ícone da semente."
   },
   "sources": [
     {
@@ -26031,6 +26031,84 @@
       "kind": "wiki",
       "url": "https://coralisland.fandom.com/wiki/Zebra_mussel",
       "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "game-icon-pickled-labu",
+      "name": "Pickled labu (extraído do jogo)",
+      "kind": "game-icon",
+      "capturedAt": "2026-12-29"
+    },
+    {
+      "id": "game-icon-pickled-marinip",
+      "name": "Pickled marinip (extraído do jogo)",
+      "kind": "game-icon",
+      "capturedAt": "2026-12-29"
+    },
+    {
+      "id": "game-icon-pickled-pink-coralcap",
+      "name": "Pickled pink coralcap (extraído do jogo)",
+      "kind": "game-icon",
+      "capturedAt": "2026-12-29"
+    },
+    {
+      "id": "game-icon-pickled-pumpkin",
+      "name": "Pickled pumpkin (extraído do jogo)",
+      "kind": "game-icon",
+      "capturedAt": "2026-12-29"
+    },
+    {
+      "id": "game-icon-pickled-sweet-potato",
+      "name": "Pickled sweet potato (extraído do jogo)",
+      "kind": "game-icon",
+      "capturedAt": "2026-12-29"
+    },
+    {
+      "id": "game-icon-pickled-wasabi",
+      "name": "Pickled wasabi (extraído do jogo)",
+      "kind": "game-icon",
+      "capturedAt": "2026-12-29"
+    },
+    {
+      "id": "manual-icon-any-gem",
+      "name": "Any gem (composição manual de ícones do jogo)",
+      "kind": "manual-icon",
+      "capturedAt": "2026-12-29"
+    },
+    {
+      "id": "game-icon-any-fossil",
+      "name": "Any Fossil (extraído do jogo)",
+      "kind": "game-icon",
+      "capturedAt": "2026-12-29"
+    },
+    {
+      "id": "game-icon-any-artifact",
+      "name": "Any Artifact (extraído do jogo)",
+      "kind": "game-icon",
+      "capturedAt": "2026-12-29"
+    },
+    {
+      "id": "manual-icon-any-bar",
+      "name": "Any bar (composição manual de ícones do jogo)",
+      "kind": "manual-icon",
+      "capturedAt": "2026-12-29"
+    },
+    {
+      "id": "manual-icon-any-kelp",
+      "name": "Any kelp (composição manual de ícones do jogo)",
+      "kind": "manual-icon",
+      "capturedAt": "2026-12-29"
+    },
+    {
+      "id": "manual-icon-any-kelp-essence",
+      "name": "Any kelp essence (composição manual de ícones do jogo)",
+      "kind": "manual-icon",
+      "capturedAt": "2026-12-29"
+    },
+    {
+      "id": "manual-icon-any-organic",
+      "name": "Any Organic (composição manual de ícones do jogo)",
+      "kind": "manual-icon",
+      "capturedAt": "2026-12-29"
     }
   ],
   "terms": [
@@ -102884,8 +102962,9 @@
     },
     {
       "termId": "pickled-labu",
-      "iconStatus": "missing",
-      "sourceId": "wiki-pickled-labu"
+      "assetPath": "icons/pickled-labu.png",
+      "iconStatus": "informed",
+      "sourceId": "game-icon-pickled-labu"
     },
     {
       "termId": "larkspur-mead",
@@ -102943,8 +103022,9 @@
     },
     {
       "termId": "pickled-marinip",
-      "iconStatus": "missing",
-      "sourceId": "wiki-pickled-marinip"
+      "assetPath": "icons/pickled-marinip.png",
+      "iconStatus": "informed",
+      "sourceId": "game-icon-pickled-marinip"
     },
     {
       "termId": "okra-kimchi",
@@ -103014,8 +103094,9 @@
     },
     {
       "termId": "pickled-pink-coralcap",
-      "iconStatus": "missing",
-      "sourceId": "wiki-pickled-pink-coralcap"
+      "assetPath": "icons/pickled-pink-coralcap.png",
+      "iconStatus": "informed",
+      "sourceId": "game-icon-pickled-pink-coralcap"
     },
     {
       "termId": "poppy-mead",
@@ -103049,8 +103130,9 @@
     },
     {
       "termId": "pickled-pumpkin",
-      "iconStatus": "missing",
-      "sourceId": "wiki-pickled-pumpkin"
+      "assetPath": "icons/pickled-pumpkin.png",
+      "iconStatus": "informed",
+      "sourceId": "game-icon-pickled-pumpkin"
     },
     {
       "termId": "radish-kimchi",
@@ -103156,8 +103238,9 @@
     },
     {
       "termId": "pickled-sweet-potato",
-      "iconStatus": "missing",
-      "sourceId": "wiki-pickled-sweet-potato"
+      "assetPath": "icons/pickled-sweet-potato.png",
+      "iconStatus": "informed",
+      "sourceId": "game-icon-pickled-sweet-potato"
     },
     {
       "termId": "taro-root-kimchi",
@@ -103227,8 +103310,9 @@
     },
     {
       "termId": "pickled-wasabi",
-      "iconStatus": "missing",
-      "sourceId": "wiki-pickled-wasabi"
+      "assetPath": "icons/pickled-wasabi.png",
+      "iconStatus": "informed",
+      "sourceId": "game-icon-pickled-wasabi"
     },
     {
       "termId": "watercress-kimchi",
@@ -103976,8 +104060,9 @@
     },
     {
       "termId": "maple-tree",
-      "iconStatus": "missing",
-      "sourceId": "wiki-maple-tree"
+      "assetPath": "icons/maple-seeds.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-maple-seeds"
     },
     {
       "termId": "nutty-sap",
@@ -103987,8 +104072,9 @@
     },
     {
       "termId": "oak-tree",
-      "iconStatus": "missing",
-      "sourceId": "wiki-oak-tree"
+      "assetPath": "icons/oak-seeds.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-oak-seeds"
     },
     {
       "termId": "resin",
@@ -103998,18 +104084,21 @@
     },
     {
       "termId": "pine-tree",
-      "iconStatus": "missing",
-      "sourceId": "wiki-pine-tree"
+      "assetPath": "icons/pine-cone.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-pine-cone"
     },
     {
       "termId": "poplar-tree",
-      "iconStatus": "missing",
-      "sourceId": "wiki-poplar-tree"
+      "assetPath": "icons/poplar-seeds.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-poplar-seeds-file"
     },
     {
       "termId": "mahogany-tree",
-      "iconStatus": "missing",
-      "sourceId": "wiki-mahogany-tree"
+      "assetPath": "icons/mahogany-seeds.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-mahogany-seeds-file"
     },
     {
       "termId": "fiber",
@@ -106809,33 +106898,39 @@
     },
     {
       "termId": "any-gem",
-      "iconStatus": "missing",
-      "sourceId": "wiki-compost-bin"
+      "assetPath": "icons/any-gem.png",
+      "iconStatus": "informed",
+      "sourceId": "manual-icon-any-gem"
     },
     {
       "termId": "any-fossil",
-      "iconStatus": "missing",
-      "sourceId": "wiki-compost-bin"
+      "assetPath": "icons/any-fossil.png",
+      "iconStatus": "informed",
+      "sourceId": "game-icon-any-fossil"
     },
     {
       "termId": "any-artifact",
-      "iconStatus": "missing",
-      "sourceId": "wiki-compost-bin"
+      "assetPath": "icons/any-artifact.png",
+      "iconStatus": "informed",
+      "sourceId": "game-icon-any-artifact"
     },
     {
       "termId": "any-bar",
-      "iconStatus": "missing",
-      "sourceId": "wiki-compost-bin"
+      "assetPath": "icons/any-bar.png",
+      "iconStatus": "informed",
+      "sourceId": "manual-icon-any-bar"
     },
     {
       "termId": "any-kelp",
-      "iconStatus": "missing",
-      "sourceId": "wiki-compost-bin"
+      "assetPath": "icons/any-kelp.png",
+      "iconStatus": "informed",
+      "sourceId": "manual-icon-any-kelp"
     },
     {
       "termId": "any-kelp-essence",
-      "iconStatus": "missing",
-      "sourceId": "wiki-compost-bin"
+      "assetPath": "icons/any-kelp-essence.png",
+      "iconStatus": "informed",
+      "sourceId": "manual-icon-any-kelp-essence"
     },
     {
       "termId": "any-monster-essence",
@@ -106845,8 +106940,9 @@
     },
     {
       "termId": "any-organic",
-      "iconStatus": "missing",
-      "sourceId": "fandom-compost-bin"
+      "assetPath": "icons/any-organic.png",
+      "iconStatus": "informed",
+      "sourceId": "manual-icon-any-organic"
     },
     {
       "termId": "recipe-artichoke-kimchi-aging-barrel-pickled-artichokes",

@@ -127,3 +127,30 @@ test('T-52: a ingestão resolve Kiracha pelo item e mantém Beer ambíguo só na
   assert.deepEqual(result.report.ambiguousRows.map(({ label }) => label), ['Beer'])
   assert.deepEqual(result.report.conflictingPairs, [])
 })
+
+test('T-67: reingestão preserva versão e notas do manifesto do catálogo', () => {
+  const terms = [
+    { id: 'cockle', nameEn: 'Cockle' },
+    { id: 'archie', nameEn: 'Archie' },
+  ]
+  const catalog = {
+    manifest: { catalogVersion: 'mvp-0.9.0', generatedAt: '2026-12-29', notes: 'Notas atuais da T-52 e da T-67.' },
+    terms, items: [{ id: 'cockle', termId: 'cockle' }], npcs: [{ id: 'archie', termId: 'archie' }],
+    sources: [], fieldTraces: [], ingredientGroups: [], ingredientGroupMembers: [], plantingFacts: [], giftPreferences: [],
+  }
+  const page = (wikitext) => ({ ns: 0, revid: 1, categories: [], wikitext })
+  const snapshot = {
+    capturedAt: '2026-12-30',
+    pages: {
+      'Module:Gifted item': { ns: 828, wikitext: "local order = {'love', 'like', 'neutral', 'dislike', 'hate'}" },
+      'Module:Gifted item/data': { ns: 828, wikitext: "return {'Archie'}" },
+      Cockle: page('{{Infobox item}}\n{{Gifted item|love=Archie}}'),
+    },
+  }
+  const { manifest } = ingestNpcGifts(catalog, snapshot, {}).output
+  assert.deepEqual(manifest, {
+    catalogVersion: 'mvp-0.9.0',
+    generatedAt: '2026-12-30',
+    notes: 'Notas atuais da T-52 e da T-67.',
+  })
+})

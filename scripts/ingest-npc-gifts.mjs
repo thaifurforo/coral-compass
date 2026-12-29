@@ -11,7 +11,6 @@ import {
   withoutWikiComments,
 } from './wiki-npc-gift-utils.mjs'
 
-const CATALOG_VERSION = 'mvp-0.8.9'
 const FANDOM_CAPTURE_DATE = '2026-12-28'
 const itemAliases = {
   'bok coy': 'bok choy', 'brussels sprouts': 'brussel sprouts', 'lion fish': 'lionfish',
@@ -333,8 +332,8 @@ export function ingestNpcGifts(catalog, snapshot, fandomSnapshot, baseline = cat
   const output = {
     ...catalog,
     manifest: {
-      ...catalog.manifest, catalogVersion: CATALOG_VERSION, generatedAt: snapshot.capturedAt.slice(0, 10),
-      notes: 'Catálogo com NPCs, tipos de item, itens de consulta e crafting, receitas de Criação e processamento. Grupos de ingrediente preservados. Nomes em pt-BR segundo as fontes registradas. Receitas com nome de grupo da Gosma de Replicação e seus usos derivados removidos. Presentes: regra por par da T-52, gerais e próprios, com fontes e exceções. Neutros e conflitos ficam ocultos na consulta.',
+      ...catalog.manifest,
+      generatedAt: snapshot.capturedAt.slice(0, 10),
     },
     giftPreferences,
     giftUniversalPreferences,

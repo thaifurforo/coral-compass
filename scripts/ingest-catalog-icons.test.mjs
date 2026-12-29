@@ -147,6 +147,131 @@ test('receita que produz um grupo não herda a imagem do item de referência', (
   assert.equal(iconOf(applyIconCandidates(catalog, result), 'recipe-any-flower').iconStatus, 'missing')
 })
 
+test('origem do jogo registra a fonte game-icon sem URL', () => {
+  const evidence = 'Anexo do lote revisado em 2026-12-29: extraído do jogo.'
+  const result = resolveIconCandidates(fixture(), [
+    { termId: 'glue-trap', origin: 'game', reference: evidence, evidence, capturedAt: '2026-12-29', bytes: png },
+  ])
+  const published = applyIconCandidates(fixture(), result)
+
+  assert.deepEqual(iconOf(published, 'glue-trap'), {
+    termId: 'glue-trap', assetPath: 'icons/glue-trap.png', iconStatus: 'informed', sourceId: 'game-icon-glue-trap',
+  })
+  assert.deepEqual(iconOf(published, 'recipe-glue-trap'), {
+    termId: 'recipe-glue-trap', assetPath: 'icons/glue-trap.png', iconStatus: 'informed', sourceId: 'game-icon-glue-trap',
+  })
+  assert.deepEqual(published.sources.find((source) => source.id === 'game-icon-glue-trap'), {
+    id: 'game-icon-glue-trap', name: 'Glue trap (extraído do jogo)', kind: 'game-icon', capturedAt: '2026-12-29',
+  })
+})
+
+test('composição manual registra a fonte manual-icon como exceção', () => {
+  const catalog = fixture()
+  catalog.terms.push({ id: 'any-bar', kind: 'ingredient-group', nameEn: 'Any bar' })
+  catalog.ingredientGroups.push({ id: 'any-bar', termId: 'any-bar' })
+  catalog.icons.push({ termId: 'any-bar', iconStatus: 'missing', sourceId: 'wiki-compost-bin' })
+  const evidence = 'Agrupamento de ícones reais do jogo em uma imagem só, feito com auxílio de IA como conveniência de edição.'
+  const result = resolveIconCandidates(catalog, [
+    { termId: 'any-bar', origin: 'manual', reference: evidence, evidence, capturedAt: '2026-12-29', bytes: otherPng },
+  ])
+  const published = applyIconCandidates(catalog, result)
+
+  assert.deepEqual(iconOf(published, 'any-bar'), {
+    termId: 'any-bar', assetPath: 'icons/any-bar.png', iconStatus: 'informed', sourceId: 'manual-icon-any-bar',
+  })
+  assert.deepEqual(published.sources.find((source) => source.id === 'manual-icon-any-bar'), {
+    id: 'manual-icon-any-bar',
+    name: 'Any bar (composição manual de ícones do jogo)',
+    kind: 'manual-icon',
+    capturedAt: '2026-12-29',
+  })
+})
+
+test('composição manual fora dos cinco grupos aprovados é rejeitada', () => {
+  const evidence = 'Agrupamento de ícones reais do jogo em uma imagem só.'
+  const result = resolveIconCandidates(fixture(), [
+    { termId: 'any-flower', origin: 'manual', reference: evidence, evidence, capturedAt: '2026-12-29', bytes: otherPng },
+  ])
+  assert.deepEqual(result.accepted, [])
+  assert.equal(reasonOf(result, 'any-flower'), 'origem-invalida')
+})
+
+test('reuso usa arquivo e fonte do ícone já publicado', () => {
+  const catalog = fixture()
+  catalog.terms.push({ id: 'maple-tree', kind: 'item', nameEn: 'Maple tree' })
+  catalog.icons.push({ termId: 'maple-tree', iconStatus: 'missing', sourceId: 'wiki-maple-tree' })
+  const evidence = 'A mantenedora aprovou usar o ícone da semente.'
+  const result = resolveIconCandidates(catalog, [
+    { termId: 'maple-tree', origin: 'reuse', targetTermId: 'daisy', reference: evidence, evidence },
+  ])
+  const published = applyIconCandidates(catalog, result)
+
+  assert.deepEqual(iconOf(published, 'maple-tree'), {
+    termId: 'maple-tree', assetPath: 'icons/daisy.png', iconStatus: 'informed', sourceId: 'wiki-crafting',
+  })
+  assert.equal(published.sources.length, catalog.sources.length)
+})
+
+test('reuso não copia fonte manual-icon para termo fora dos cinco grupos', () => {
+  const catalog = fixture()
+  catalog.terms.push(
+    { id: 'maple-tree', kind: 'item', nameEn: 'Maple tree' },
+    { id: 'any-bar', kind: 'ingredient-group', nameEn: 'Any bar' },
+  )
+  catalog.ingredientGroups.push({ id: 'any-bar', termId: 'any-bar' })
+  catalog.icons.push(
+    { termId: 'maple-tree', iconStatus: 'missing', sourceId: 'wiki-maple-tree' },
+    { termId: 'any-bar', assetPath: 'icons/any-bar.png', iconStatus: 'informed', sourceId: 'composicao-any-bar' },
+  )
+  catalog.sources.push({ id: 'composicao-any-bar', name: 'Any bar', kind: 'manual-icon' })
+  const evidence = 'A mantenedora aprovou usar o ícone.'
+  const result = resolveIconCandidates(catalog, [
+    { termId: 'maple-tree', origin: 'reuse', targetTermId: 'any-bar', reference: evidence, evidence },
+  ])
+  assert.deepEqual(result.accepted, [])
+  assert.equal(reasonOf(result, 'maple-tree'), 'origem-invalida')
+})
+
+test('reuso de ícone ainda ausente fica pendente', () => {
+  const catalog = fixture()
+  catalog.terms.push({ id: 'maple-tree', kind: 'item', nameEn: 'Maple tree' })
+  catalog.icons.push({ termId: 'maple-tree', iconStatus: 'missing', sourceId: 'wiki-maple-tree' })
+  const evidence = 'A mantenedora aprovou usar o ícone da semente.'
+  const result = resolveIconCandidates(catalog, [
+    { termId: 'maple-tree', origin: 'reuse', targetTermId: 'glue-trap', reference: evidence, evidence },
+  ])
+
+  assert.deepEqual(result.accepted, [])
+  assert.equal(reasonOf(result, 'maple-tree'), 'imagem-reaproveitada-ausente')
+})
+
+test('reuso com fonte ausente fica pendente', () => {
+  const catalog = fixture()
+  catalog.terms.push({ id: 'maple-tree', kind: 'item', nameEn: 'Maple tree' })
+  catalog.icons.push({ termId: 'maple-tree', iconStatus: 'missing', sourceId: 'wiki-maple-tree' })
+  catalog.icons.find((icon) => icon.termId === 'daisy').sourceId = 'fonte-ausente'
+  const evidence = 'A mantenedora aprovou usar o ícone da semente.'
+  const result = resolveIconCandidates(catalog, [
+    { termId: 'maple-tree', origin: 'reuse', targetTermId: 'daisy', reference: evidence, evidence },
+  ])
+
+  assert.deepEqual(result.accepted, [])
+  assert.equal(reasonOf(result, 'maple-tree'), 'fonte-reaproveitada-ausente')
+})
+
+test('origem game, manual e reuso exigem evidência', () => {
+  const cases = [
+    { termId: 'glue-trap', origin: 'game', reference: 'sem evidência', bytes: png },
+    { termId: 'glue-trap', origin: 'manual', reference: 'sem evidência', bytes: png },
+    { termId: 'glue-trap', origin: 'reuse', targetTermId: 'daisy', reference: 'sem evidência' },
+  ]
+  for (const fields of cases) {
+    const result = resolveIconCandidates(fixture(), [fields])
+    assert.deepEqual(result.accepted, [])
+    assert.equal(reasonOf(result, 'glue-trap'), 'vinculo-nao-comprovado')
+  }
+})
+
 test('imagens diferentes para o mesmo produto ficam pendentes', () => {
   const result = resolveIconCandidates(fixture(), [
     candidate('glue-trap', 'Glue_trap.png'),
