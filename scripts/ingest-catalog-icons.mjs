@@ -120,7 +120,11 @@ function candidateIssue(candidate, term, terms, icons) {
   if (candidate.origin === 'reuse') {
     if (!candidate.evidence) return 'vinculo-nao-comprovado'
     if (!candidate.targetTermId) return 'referencia-invalida'
-    return reuseIconOf(icons, candidate.targetTermId) ? null : 'imagem-reaproveitada-ausente'
+    const icon = reuseIconOf(icons, candidate.targetTermId)
+    if (!icon) return 'imagem-reaproveitada-ausente'
+    if (String(icon.sourceId).startsWith('manual-icon-')
+      && (term.kind !== 'ingredient-group' || !MANUAL_ICON_TERMS.has(term.id))) return 'origem-invalida'
+    return null
   }
   if (candidate.origin === 'game' || candidate.origin === 'manual') {
     if (!candidate.evidence) return 'vinculo-nao-comprovado'

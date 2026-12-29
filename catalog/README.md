@@ -82,7 +82,7 @@ Chaves especiais do jogo: Sprinkler I e Sprinkler II usam `SprinklerI` e `Sprink
 - Produtos da Yogurt machine além de Goat yogurt. A wiki preferida marca a máquina como removida; o item da máquina entra no catálogo.
 - Roupa, móvel, recado e cosmético que nenhuma receita publicada pede.
 - Os demais nomes de `DT_InventoryItems` fora do recorte de consulta e crafting.
-- Ícone sem arquivo próprio na wiki. A lista atual, com o motivo de cada pendência, está em [Ícones pendentes](#ícones-pendentes).
+- Ícone ilustrativo ou representativo fora do jogo. Não é usado; os ícones publicados têm origem registrada em [Ícones recuperados](#ícones-recuperados), inclusive o reuso das árvores.
 - Preço de venda ausente na fonte. Veja [preços ainda não informados](#preços-ainda-não-informados).
 - Crop Price e Fish Price. O preço publicado é o preço base da wiki, sem o bônus de habilidade.
 

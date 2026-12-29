@@ -212,6 +212,25 @@ test('reuso usa arquivo e fonte do ícone já publicado', () => {
   assert.equal(published.sources.length, catalog.sources.length)
 })
 
+test('reuso não copia fonte manual-icon para termo fora dos cinco grupos', () => {
+  const catalog = fixture()
+  catalog.terms.push(
+    { id: 'maple-tree', kind: 'item', nameEn: 'Maple tree' },
+    { id: 'any-bar', kind: 'ingredient-group', nameEn: 'Any bar' },
+  )
+  catalog.ingredientGroups.push({ id: 'any-bar', termId: 'any-bar' })
+  catalog.icons.push(
+    { termId: 'maple-tree', iconStatus: 'missing', sourceId: 'wiki-maple-tree' },
+    { termId: 'any-bar', assetPath: 'icons/any-bar.png', iconStatus: 'informed', sourceId: 'manual-icon-any-bar' },
+  )
+  const evidence = 'A mantenedora aprovou usar o ícone.'
+  const result = resolveIconCandidates(catalog, [
+    { termId: 'maple-tree', origin: 'reuse', targetTermId: 'any-bar', reference: evidence, evidence },
+  ])
+  assert.deepEqual(result.accepted, [])
+  assert.equal(reasonOf(result, 'maple-tree'), 'origem-invalida')
+})
+
 test('reuso de ícone ainda ausente fica pendente', () => {
   const catalog = fixture()
   catalog.terms.push({ id: 'maple-tree', kind: 'item', nameEn: 'Maple tree' })
