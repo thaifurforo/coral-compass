@@ -10,6 +10,20 @@ const here = dirname(fileURLToPath(import.meta.url))
 const catalogRoot = join(here, '..', 'catalog')
 const catalogPath = join(catalogRoot, 'catalog.json')
 
+test('recusa nome pt-BR repetido entre itens', () => {
+  const catalog = loadCatalog(catalogPath)
+  catalog.terms.find((term) => term.id === 'turnip').namePtBr = 'Lírio'
+  assert.ok(validateSeed(catalog, catalogRoot).some((error) => /Lírio.+lily.+turnip|Lírio.+turnip.+lily/.test(error)))
+})
+
+test('recusa ícone de item cuja fonte é a página de um NPC', () => {
+  const catalog = loadCatalog(catalogPath)
+  catalog.sources = catalog.sources.filter((source) => source.id !== 'wiki-lily')
+  catalog.sources.push({ id: 'wiki-lily', kind: 'wiki', url: 'https://coralisland.wiki/wiki/Lily' })
+  catalog.icons.find((icon) => icon.termId === 'lily').sourceId = 'wiki-lily'
+  assert.ok(validateSeed(catalog, catalogRoot).includes('O ícone do item lily não pode vir da página de um NPC.'))
+})
+
 test('o semente publicado tem versão, termos obrigatórios, fonte e arquivo de ícone', () => {
   const catalog = loadCatalog(catalogPath)
   const errors = validateSeed(catalog, catalogRoot)
@@ -60,8 +74,8 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.5')
-  assert.equal(catalog.items.length, 1097)
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.6')
+  assert.equal(catalog.items.length, 1095)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
     const term = terms.get(id)

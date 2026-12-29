@@ -103,6 +103,28 @@ test('estado do schema 1 gravado no navegador é lido com máquinas vazias e Dom
   expect(restored.document?.masteryLevels).toEqual(emptyMasteryLevels())
 })
 
+test('a leitura reúne itens antigos sem perder estoque, preferências ou marcações', () => {
+  const state = {
+    ...savedState,
+    inventory: { lily: 2, 'lily-flower': 3, 'brussel-sprout': 4, 'item-novo': 5 },
+    preferences: { 'lily-flower': 'sell', lily: 'keep', 'brussel-sprout': 'sell' },
+    museumMarks: { lily: false, 'lily-flower': true, 'brussel-sprout': false },
+    offeringMarks: { 'winter-sesajen': true },
+    knownGiftFacts: ['charles:lily-flower:hate', 'charles:lily:hate', 'krakatoa:brussel-sprout:love', 'yuri:lily-flower:neutral'],
+  }
+  const storage = createMemoryPersonalStorage({ [PERSONAL_STORAGE_KEY]: JSON.stringify(state) })
+  expect(createPersonalStateRepository(storage).read()).toEqual({
+    ok: true,
+    document: {
+      ...state,
+      inventory: { lily: 5, 'brussel-sprouts': 4, 'item-novo': 5 },
+      preferences: { lily: 'keep', 'brussel-sprouts': 'sell' },
+      museumMarks: { lily: true, 'brussel-sprouts': false },
+      knownGiftFacts: ['charles:lily:hate', 'king-krakatoa:brussel-sprouts:love', 'yuri:lily-flower:neutral'],
+    },
+  })
+})
+
 test('quota estourada devolve erro explícito e preserva o documento anterior', () => {
   const storage = createMemoryPersonalStorage({
     [PERSONAL_STORAGE_KEY]: JSON.stringify(savedState),

@@ -72,7 +72,7 @@ function runIngestion(t, { captured, published } = {}) {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'coral-icons-')))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   for (const dir of ['scripts', 'catalog/icons']) mkdirSync(join(root, dir), { recursive: true })
-  for (const name of ['ingest-catalog-icons.mjs', 'audit-catalog.mjs', 'validate-seed.mjs']) {
+  for (const name of ['ingest-catalog-icons.mjs', 'audit-catalog.mjs', 'validate-seed.mjs', 'wiki-item-type-utils.mjs']) {
     copyFileSync(fileURLToPath(new URL(name, import.meta.url)), join(root, 'scripts', name))
   }
 

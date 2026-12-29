@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { applyGamePtBr, summarizePtBr } from './map-game-ptbr.mjs'
+import { canonicalMergedItemName } from './item-wiki-title-overrides.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..')
@@ -17,7 +18,6 @@ const CATALOG_VERSION = 'mvp-0.6.0'
 const NAME_ALIASES = {
   'green lipped mussel': 'Green lip mussel',
   'dried sea mushroom': 'Sea mushroom chips',
-  'lily (flower)': 'Lily',
   'c.i. jo': 'CI JO',
 }
 
@@ -111,7 +111,7 @@ function canonicalName(name) {
     .replace(/\s*\(page does not exist\)\s*$/i, '')
     .replace(/\s*[×x]\s*\d+\s*$/i, '')
     .trim()
-  return NAME_ALIASES[fold(trimmed)] || trimmed
+  return NAME_ALIASES[fold(trimmed)] || canonicalMergedItemName(trimmed)
 }
 
 function parseYield(text) {
@@ -418,7 +418,10 @@ for (const row of artisan.rows.filter((entry) => entry.section !== 'Crafted')) {
     quantity: part.quantity,
   }))
   const firstIng = slug(parsed[0].name)
-  const recipeId = `recipe-${slug(productName)}-${machineId}-${firstIng}`
+  // Mantém o id publicado, mesmo quando a captura muda a grafia do ingrediente.
+  const recipeId = slug(productName) === 'pickled-brussel-sprouts' && machineId === 'mason-jar' && firstIng === 'brussel-sprouts'
+    ? 'recipe-pickled-brussel-sprouts-mason-jar-brussel-sprout'
+    : `recipe-${slug(productName)}-${machineId}-${firstIng}`
   const timeKey = `${row.productText}||${row.ingText}`
   const ok = publishRecipe(
     catalog,

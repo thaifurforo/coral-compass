@@ -59,7 +59,7 @@ Conferido em `catalog/catalog.json` (`mvp-0.8.0`: 1.097 itens, 73 NPCs, 1.645 pr
 - A captura de 28/12/2026 tem `seed`, `seed_price` e `{{Shop availability}}` nas 89 páginas de produto (Banana: `Banana seedling`, 800, Sam's General Store, rank E). Rendimento aparece só na prosa, em 19 frutíferas (12 com 2 e 7 com 3); as outras 70 ficam sem fonte.
 - `ingest-mvp-catalog.mjs` fixa 10 dias e rebrota 4 para planta frutífera, e 28 dias e rebrota 4 para árvore frutífera. 15 fatos não têm `townRankRequired`.
 - Casar nome de semente com produto erra em `Lily seeds` e `Lily_(flower)`. O vínculo tem de ser por id explícito.
-- Lírio: `lily` e `lily-flower` apontam para a mesma página da wiki (`Lily (flower)`), mas cada um guarda fatos diferentes. Proposta: unir em `lily`, migrando as preferências de Charles e Yuri, o uso artesanal, o ícone e o vínculo de tipo, e só depois remover `lily-flower` (ver `scrape-previo.md`, Proposta).
+- Lírio: a [T-61](https://github.com/thaifurforo/coral-compass/issues/171) reuniu os cadastros em `lily` em 29/12/2026, com a imagem da página `Lily (flower)`, um vínculo de tipo, um uso na abelheira e os presentes de Charles e Yuri. A mesma entrega reuniu a Couve-de-bruxelas em `brussel-sprouts` (ver [captura prévia](scrape-previo.md)).
 
 ## Decidido
 
@@ -212,7 +212,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 - Dessas 516, uma diverge em pt-BR: `recipe-sauteed-chard` é "Acelga Refogada" e o item é "Acelga salteada".
 - Em 105 das 516, o ícone da receita é outro arquivo com conteúdo idêntico ao do item. Nas outras, o caminho já é o mesmo ou o ícone falta nos dois.
 - 8 receitas da Slime of Replication são genéricas (`any-gem`, `any-fossil`, `any-artifact`, `any-ore`, `any-bar`, `any-monster-essence`, `any-kelp`, `any-kelp-essence`). Cada uma recebe um grupo e aponta para um único item, como `any-gem` para `amber`, embora `outputGroupId` já guarde o grupo. A seção 7 propõe remover essas 8 receitas.
-- `artisanUses` tem 845 linhas: 649 repetem uma receita de máquina comum, 195 vêm das 8 genéricas e 1 não tem receita (`lily-flower` para `lily-honey`). `lily` e `lily-flower` são itens separados e parecem o mesmo item cadastrado duas vezes; conferir na wiki antes de remover um deles. Sem as 8 receitas, restam 650 linhas (649 comuns e a de `lily-flower`).
+- Na versão histórica `mvp-0.8.1`, `artisanUses` tinha 845 linhas: 649 repetiam uma receita de máquina comum, 195 vinham das 8 genéricas e 1 repetia, sob `lily-flower`, o uso de `lily` para produzir `lily-honey`. A T-61 removeu essa repetição. Após a remoção das 8 receitas, restarão 649 usos de receitas comuns.
 
 **Contrato:**
 
@@ -346,7 +346,7 @@ Proposta RF-REF.1 a RF-REF.22:
 - RF-REF.18: a receita sem nome próprio usa nome e ícone do item produzido; mantém termo próprio só a que tem nome diferente do item (hoje `recipe-sauteed-chard`).
 - RF-REF.19: cada receita tem exatamente um item produzido (`outputItemId`, string). `outputGroupId` sai do contrato; nenhuma receita produz grupo.
 - RF-REF.20: os ids das receitas que restam são preservados; os 8 ids da Gosma saem pela RF-REF.23.
-- RF-REF.21: `artisanUses` sai do catálogo e o Service deriva o uso artesanal das receitas de máquina; `lily-flower` é conferido antes.
+- RF-REF.21: `artisanUses` sai do catálogo e o Service deriva o uso artesanal das receitas de máquina. O uso de `lily` já foi reunido pela T-61.
 - RF-REF.22: a forma de obter é derivada no Service e separada do tipo do item; sem dado, aparece como não informado.
 
 RF-REF.23 a RF-REF.27, da correção dos grupos e das receitas da Gosma, estão na seção 7.

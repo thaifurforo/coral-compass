@@ -73,7 +73,7 @@ test('exportar, limpar e importar restaura marcações, inventário e idioma', a
   }
   expect(afterClear.language).toBe('pt-BR')
   expect(afterClear.personalState.inventory).toEqual({})
-  expect(afterClear.catalogVersion).toBe('mvp-0.8.5')
+  expect(afterClear.catalogVersion).toBe('mvp-0.8.6')
 
   const imported = importPlayerState(exported.file.contents, { personalStorage: storage })
   expect(imported.ok).toBe(true)
@@ -95,22 +95,38 @@ test('exportar, limpar e importar restaura marcações, inventário e idioma', a
   }
   expect(restored.personalState).toEqual(savedState)
   expect(restored.language).toBe('en')
-  expect(restored.catalogVersion).toBe('mvp-0.8.5')
+  expect(restored.catalogVersion).toBe('mvp-0.8.6')
 })
 
 test('importa presentes conhecidos com ids antigos e grava somente os ids atuais', () => {
   const storage = createMemoryPersonalStorage()
   const state = {
     ...savedState,
-    knownGiftFacts: ['miranjani:archer:like', 'princess-miranjani:archer:like', 'krakatoa:cockle:love'],
+    inventory: { 'brussel-sprouts': 2, 'brussel-sprout': 3 },
+    preferences: { 'lily-flower': 'keep' },
+    museumMarks: { 'lily-flower': true },
+    knownGiftFacts: ['miranjani:archer:like', 'princess-miranjani:archer:like', 'krakatoa:lily-flower:love'],
   }
-  const expected = { ...state, knownGiftFacts: ['princess-miranjani:archer:like', 'king-krakatoa:cockle:love'] }
+  const expected = {
+    ...state,
+    inventory: { 'brussel-sprouts': 5 },
+    preferences: { lily: 'keep' },
+    museumMarks: { lily: true },
+    knownGiftFacts: ['princess-miranjani:archer:like', 'king-krakatoa:lily:love'],
+  }
 
   expect(importPlayerState(JSON.stringify(state), { personalStorage: storage })).toMatchObject({
     ok: true,
     personalState: expected,
   })
   expect(JSON.parse(storage.getItem(PERSONAL_STORAGE_KEY) ?? 'null')).toEqual(expected)
+})
+
+test.each([-1, 0.5, Number.MAX_VALUE])('importação recusa soma inválida ou quantidade antiga inválida (%s)', (amount) => {
+  const storage = createMemoryPersonalStorage()
+  const state = { ...savedState, inventory: { lily: Number.MAX_VALUE, 'lily-flower': amount } }
+  expect(importPlayerState(JSON.stringify(state), { personalStorage: storage }).ok).toBe(false)
+  expect(storage.getItem(PERSONAL_STORAGE_KEY)).toBeNull()
 })
 
 test('arquivo do schema 1 importa sem apagar inventário e marcações', async () => {
@@ -200,7 +216,7 @@ test('limpar o estado pessoal volta o idioma a pt-BR e o catálogo permanece', a
   if (!started.ok) {
     return
   }
-  expect(started.catalogVersion).toBe('mvp-0.8.5')
+  expect(started.catalogVersion).toBe('mvp-0.8.6')
   expect(started.language).toBe('pt-BR')
   expect(started.personalState.museumMarks).toEqual({})
 })

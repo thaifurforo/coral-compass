@@ -31,6 +31,13 @@ const GIFT_NPC_ID_ALIASES = new Map([
   ['miranjani', 'princess-miranjani'],
 ])
 
+const ITEM_ID_ALIASES = new Map([
+  ['lily-flower', 'lily'],
+  ['brussel-sprout', 'brussel-sprouts'],
+])
+const MERGED_NPC_IDS = new Set([...GIFT_NPC_ID_ALIASES.keys(), ...GIFT_NPC_ID_ALIASES.values()])
+const MERGED_ITEM_IDS = new Set([...ITEM_ID_ALIASES.keys(), ...ITEM_ID_ALIASES.values()])
+
 function persistError(code: PersonalStateError['code'], message: string): PersonalStateError {
   return { code, message }
 }
@@ -92,13 +99,13 @@ function readKnownGiftFacts(value: unknown): string[] {
   const knownFacts: string[] = []
   const mergedFacts = new Set<string>()
   for (const key of value as string[]) {
-    const match = /^(krakatoa|king-krakatoa|miranjani|princess-miranjani):([a-z0-9]+(?:-[a-z0-9]+)*):(love|like|dislike|hate)$/.exec(key)
-    if (!match) {
+    const match = /^([a-z0-9]+(?:-[a-z0-9]+)*):([a-z0-9]+(?:-[a-z0-9]+)*):(love|like|dislike|hate)$/.exec(key)
+    if (!match || (!MERGED_NPC_IDS.has(match[1]) && !MERGED_ITEM_IDS.has(match[2]))) {
       knownFacts.push(key)
       continue
     }
     const [, npcId, itemId, grade] = match
-    const currentKey = `${GIFT_NPC_ID_ALIASES.get(npcId) ?? npcId}:${itemId}:${grade}`
+    const currentKey = `${GIFT_NPC_ID_ALIASES.get(npcId) ?? npcId}:${ITEM_ID_ALIASES.get(itemId) ?? itemId}:${grade}`
     if (!mergedFacts.has(currentKey)) {
       mergedFacts.add(currentKey)
       knownFacts.push(currentKey)
@@ -180,6 +187,25 @@ function readSharedPlayerFields(parsed: Record<string, unknown>): Omit<
 
   if (!inventory || !ownedUtensils || !museumMarks || !offeringMarks || !preferences) {
     return null
+  }
+
+  for (const [oldId, currentId] of ITEM_ID_ALIASES) {
+    if (Object.hasOwn(inventory, oldId)) {
+      const quantity = (inventory[currentId] ?? 0) + inventory[oldId]
+      if (!Number.isInteger(quantity)) {
+        return null
+      }
+      inventory[currentId] = quantity
+      delete inventory[oldId]
+    }
+    if (Object.hasOwn(museumMarks, oldId)) {
+      museumMarks[currentId] = museumMarks[currentId] === true || museumMarks[oldId]
+      delete museumMarks[oldId]
+    }
+    if (Object.hasOwn(preferences, oldId)) {
+      preferences[currentId] ??= preferences[oldId]
+      delete preferences[oldId]
+    }
   }
 
   return {

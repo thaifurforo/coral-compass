@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { canonicalMergedItemName, wikiTitleOverrideForItem } from './item-wiki-title-overrides.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..')
@@ -95,6 +96,7 @@ const SEED_PRICES = {
 }
 
 const SEED_ICON_FILES = {
+  lily: 'icons/lily-flower.png',
   turnip: 'icons/turnip.png',
   cauliflower: 'icons/cauliflower.png',
   shrimp: 'icons/shrimp.png',
@@ -139,7 +141,7 @@ function canonicalName(name) {
   if (NAME_ALIASES[key]) {
     return NAME_ALIASES[key]
   }
-  return trimmed
+  return canonicalMergedItemName(trimmed)
 }
 
 function wikiUrl(title) {
@@ -272,6 +274,11 @@ function addSource(id, name, url) {
     })
   }
   return id
+}
+
+function addItemSource(name) {
+  const title = wikiTitleOverrideForItem(slug(name)) ?? name
+  return addSource(`wiki-${slug(title)}`, title.replace(/_/g, ' '), wikiUrl(title))
 }
 
 function ensureItem(name, patch = {}) {
@@ -409,7 +416,7 @@ for (const row of cropDump.rows) {
   const name = canonicalName(row.name)
   const season = seasonFromHeading(row.season)
   const growth = parseGrowth(row.growth)
-  const sourceId = addSource(`wiki-${slug(name)}`, name, wikiUrl(name))
+  const sourceId = addItemSource(name)
   let cropKind = 'land'
   let seasons = season && season !== 'ocean' ? season : null
   let townRankRequired = row.rank && row.rank !== 'TBD' ? row.rank : null
@@ -488,7 +495,7 @@ for (const row of fruitTrees) {
 function addMuseumRows(rows, sourceListId, museumKind, priceMode) {
   for (const row of rows) {
     const name = canonicalName(row.name)
-    const sourceId = addSource(`wiki-${slug(name)}`, name, wikiUrl(name))
+    const sourceId = addItemSource(name)
     const src = originalImageUrl(row.src)
     const fileHint = src ? src.split('/').pop().toLowerCase() : ''
     const tokens = slug(name).split('-').filter((token) => token.length > 2)
@@ -522,11 +529,13 @@ addMuseumRows(artifacts.rows, 'wiki-artifact', 'artifact', 'single')
 addMuseumRows(fossils.rows, 'wiki-fossil', 'fossil', 'single')
 addMuseumRows(gems.rows, 'wiki-gem', 'gem', 'single')
 
-for (const name of groups.vegetables) {
-  ensureItem(name, { coverage: 'cooking', sourceId: addSource(`wiki-${slug(name)}`, name, wikiUrl(name)) })
+for (const rawName of groups.vegetables) {
+  const name = canonicalName(rawName)
+  ensureItem(name, { coverage: 'cooking', sourceId: addItemSource(name) })
 }
-for (const name of groups.fruits) {
-  ensureItem(name, { coverage: 'cooking', sourceId: addSource(`wiki-${slug(name)}`, name, wikiUrl(name)) })
+for (const rawName of groups.fruits) {
+  const name = canonicalName(rawName)
+  ensureItem(name, { coverage: 'cooking', sourceId: addItemSource(name) })
 }
 
 const cookingRecipes = []
@@ -539,7 +548,7 @@ for (const recipe of cooking.recipes) {
     continue
   }
   const item = ensureItem(productName, {
-    sourceId: addSource(`wiki-${slug(productName)}`, productName, wikiUrl(productName)),
+    sourceId: addItemSource(productName),
     iconSrc: recipe.src,
     coverage: 'cooking',
   })
@@ -548,7 +557,7 @@ for (const recipe of cooking.recipes) {
     if (!GROUP_NAME_TO_ID[ingredient.name.toLowerCase()]) {
       ensureItem(ingredient.name, {
         coverage: 'cooking',
-        sourceId: addSource(`wiki-${slug(ingredient.name)}`, ingredient.name, wikiUrl(ingredient.name)),
+        sourceId: addItemSource(ingredient.name),
       })
     }
   }
@@ -564,6 +573,7 @@ for (const recipe of cooking.recipes) {
 
 const artisanUses = []
 const artisanMachines = new Set()
+const artisanUseKeys = new Set()
 for (const row of artisan.rows) {
   if (row.section === 'Crafted') {
     continue
@@ -585,15 +595,19 @@ for (const row of artisan.rows) {
   const product = ensureItem(productName, {
     coverage: 'artisan',
     iconSrc: row.src,
-    sourceId: addSource(`wiki-${slug(productName)}`, productName, wikiUrl(productName)),
+    sourceId: addItemSource(productName),
   })
   const input = ensureItem(inputName, {
     coverage: 'artisan',
-    sourceId: addSource(`wiki-${slug(inputName)}`, inputName, wikiUrl(inputName)),
+    sourceId: addItemSource(inputName),
   })
+  const machineTermId = slug(machineName)
+  const key = `${input.id}:${machineTermId}:${product.id}`
+  if (artisanUseKeys.has(key)) continue
+  artisanUseKeys.add(key)
   artisanUses.push({
     itemId: input.id,
-    machineTermId: slug(machineName),
+    machineTermId,
     productItemId: product.id,
     sourceId: 'wiki-artisan',
   })
@@ -637,7 +651,7 @@ for (const offering of offerings) {
     }
     const item = ensureItem(name, {
       coverage: 'offering',
-      sourceId: addSource(`wiki-${slug(name)}`, name, wikiUrl(name)),
+      sourceId: addItemSource(name),
     })
     offeringRequirements.push({
       offeringId,
@@ -662,7 +676,7 @@ for (const offering of guardians.offerings) {
     }
     const name = canonicalName(entry.wikiLabel || entry.name)
     const item = ensureItem(name, {
-      sourceId: addSource(`wiki-${slug(name)}`, name, wikiUrl(name)),
+      sourceId: addItemSource(name),
     })
     if (!entry.quantity) {
       skippedMissingQuantity.push({ offering: offering.nameEn, item: name })
@@ -709,16 +723,7 @@ function addTerm(id, kind, nameEn, sourceId) {
 }
 
 function iconRecord(termId, sourceId, src, seedFile) {
-  if (seedFile && existsSync(join(catalogRoot, seedFile))) {
-    icons.push({
-      termId,
-      assetPath: seedFile,
-      iconStatus: 'informed',
-      sourceId,
-    })
-    return
-  }
-  const file = `icons/${termId}.png`
+  const file = seedFile || `icons/${termId}.png`
   if (existsSync(join(catalogRoot, file))) {
     icons.push({
       termId,
@@ -729,7 +734,8 @@ function iconRecord(termId, sourceId, src, seedFile) {
     return
   }
   const url = originalImageUrl(src)
-  if (url) {
+  // Captura antiga pode associar o retrato à flor; só a imagem da cultura serve.
+  if (url && (termId !== 'lily' || /\/Lily_(?:%28flower%29|\(flower\))\.png$/i.test(url))) {
     iconJobs.push({ termId, file, url, sourceId })
     icons.push({
       termId,
@@ -847,7 +853,9 @@ for (const groupId of usedGroups) {
 }
 
 for (const item of publishedItems) {
-  const sourceId = item.sourceId || addSource(`wiki-${item.id}`, item.nameEn, wikiUrl(item.wikiTitle || item.nameEn))
+  const sourceId = item.sourceId || (item.wikiTitle === item.nameEn
+    ? addItemSource(item.nameEn)
+    : addSource(`wiki-${item.id}`, item.nameEn, wikiUrl(item.wikiTitle)))
   addSource(sourceId, item.nameEn, wikiUrl(item.wikiTitle || item.nameEn))
   addTerm(item.id, 'item', item.nameEn, sourceId)
   catalogItems.push({
@@ -982,8 +990,8 @@ fieldTraces.push({
 const ingredientGroups = [...usedGroups].map((id) => ({ id, termId: id }))
 const ingredientGroupMembers = []
 for (const groupId of usedGroups) {
-  for (const memberName of groupMembers[groupId] || []) {
-    const itemId = slug(canonicalName(memberName))
+  const itemIds = new Set((groupMembers[groupId] || []).map((name) => slug(canonicalName(name))))
+  for (const itemId of itemIds) {
     if (catalogItems.some((item) => item.id === itemId)) {
       ingredientGroupMembers.push({ groupId, itemId })
     }

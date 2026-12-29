@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { canonicalMergedItemName, wikiTitleOverrideForItem } from './item-wiki-title-overrides.mjs'
 import { applyGamePtBr, summarizePtBr } from './map-game-ptbr.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -78,7 +79,7 @@ function wikiUrl(title) {
 
 function canonicalName(name) {
   const alias = NAME_ALIASES[fold(name)]
-  return alias || String(name).trim()
+  return alias || canonicalMergedItemName(String(name).trim())
 }
 
 function ensureSource(catalog, source) {
@@ -110,6 +111,7 @@ const entries = JSON.parse(readFileSync(entriesPath, 'utf8'))
 const scrape = JSON.parse(readFileSync(scrapePath, 'utf8'))
 const names = JSON.parse(readFileSync(namesPath, 'utf8')).map(canonicalName)
 const scrapeByName = new Map(scrape.map((row) => [fold(canonicalName(row.name)), row]))
+const scrapeByTitle = new Map(scrape.map((row) => [fold(row.name.replaceAll('_', ' ')), row]))
 
 ensureSource(catalog, {
   id: 'wiki-crafting',
@@ -126,21 +128,25 @@ ensureSource(catalog, {
   capturedAt: CAPTURED_AT,
 })
 
-const termsByName = new Map(catalog.terms.map((term) => [fold(term.nameEn), term]))
+const termsByName = new Map(catalog.terms.filter((term) => term.kind !== 'npc').map((term) => [fold(term.nameEn), term]))
 const itemsById = new Map(catalog.items.map((item) => [item.id, item]))
 const added = []
 
 for (const rawName of names) {
   const nameEn = canonicalName(rawName)
   const existingTerm = termsByName.get(fold(nameEn))
-  const scraped = scrapeByName.get(fold(nameEn)) || scrapeByName.get(fold(rawName))
+  const overrideTitle = wikiTitleOverrideForItem(slug(nameEn))
+  const wikiTitle = overrideTitle ?? nameEn
+  const scraped = overrideTitle
+    ? scrapeByTitle.get(fold(wikiTitle.replaceAll('_', ' ')))
+    : scrapeByName.get(fold(nameEn))
   const pageExists = scraped && scraped.missing === false
   const sourceId = pageExists
     ? ensureSource(catalog, {
-        id: `wiki-${slug(nameEn)}`,
-        name: nameEn,
+        id: `wiki-${slug(wikiTitle)}`,
+        name: wikiTitle.replaceAll('_', ' '),
         kind: 'wiki',
-        url: wikiUrl(nameEn),
+        url: wikiUrl(wikiTitle),
         capturedAt: CAPTURED_AT,
       })
     : 'wiki-crafting'

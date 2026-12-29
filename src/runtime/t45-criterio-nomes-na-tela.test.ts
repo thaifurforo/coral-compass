@@ -6,12 +6,14 @@ import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
 import type { AppLanguage, CatalogDocument, DisplayName } from '../types/catalog.ts'
 import { clearAppSession } from './app-session.ts'
 import { getItem } from './get-item.ts'
+import { listInventory } from './inventory.ts'
 import { getNpcGifts, listGiftNpcs } from './get-npc-gifts.ts'
 import { listItemTypeFilterOptions } from './item-list-options.ts'
 import { displayNameWarningVisible } from './language.ts'
+import { listPlantings, setCalendar } from './calendar.ts'
 import { getRecipe, listRecipeReadiness, searchRecipes } from './recipes.ts'
 import { searchItems } from './search-items.ts'
-import { startApp } from './start-app.ts'
+import { startApp, type StartedApp } from './start-app.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const seedRoot = join(here, '..', '..', 'catalog')
@@ -24,6 +26,7 @@ const REPLICATION_GROUPS = [
 ] as const
 
 let catalog: CatalogDocument
+let session: StartedApp
 
 beforeEach(async () => {
   const started = await startApp({
@@ -34,6 +37,7 @@ beforeEach(async () => {
     throw new Error('startApp falhou no catálogo publicado')
   }
   catalog = started.catalog
+  session = started
 })
 
 afterEach(() => {
@@ -67,6 +71,36 @@ test('T-45 feliz: item e receita que o jogo mostra em inglês aparecem na busca 
       expect(recipeName(`recipe-${id}`, language)).toEqual(expected)
     }
   }
+})
+
+test.each(['pt-BR', 'en'] as const)('T-61: itens reunidos aparecem com nome e ícone únicos em %s', (language) => {
+  const lilyName = language === 'pt-BR' ? 'Lírio' : 'Lily'
+  const brusselName = language === 'pt-BR' ? 'Couve-de-bruxelas' : 'Brussel sprouts'
+  const lily = { displayName: { text: lilyName }, icon: { path: expect.stringMatching(/\/icons\/lily-flower\.png$/) } }
+  const brussel = { displayName: { text: brusselName }, icon: { path: expect.stringMatching(/\/icons\/brussel-sprouts\.png$/) } }
+  for (const [itemId, retiredId, name, appearance] of [
+    ['lily', 'lily-flower', lilyName, lily],
+    ['brussel-sprouts', 'brussel-sprout', brusselName, brussel],
+  ] as const) {
+    const hits = searchItems({ query: name, language }).hits.filter((hit) => hit.id === itemId || hit.id === retiredId)
+    expect(hits).toMatchObject([{ id: itemId, ...appearance }])
+    const stocked = { ...session, personalState: { ...session.personalState, inventory: { [itemId]: 1, [retiredId]: 1 } } }
+    expect(listInventory(stocked, language, name)).toMatchObject([{ itemId, ...appearance }])
+  }
+  const honey = getRecipe({ recipeId: 'recipe-lily-honey-bee-house-lily', language })
+  expect(honey.ok && honey.recipe.ingredients).toMatchObject([{ itemId: 'lily', ...lily }])
+  const pickles = getRecipe({ recipeId: 'recipe-pickled-brussel-sprouts-mason-jar-brussel-sprout', language })
+  expect(pickles.ok && pickles.recipe.ingredients).toMatchObject([{ itemId: 'brussel-sprouts', ...brussel }])
+  for (const npcId of ['charles', 'yuri', 'aaliyah']) {
+    const result = getNpcGifts({ npcId, language })
+    const itemId = npcId === 'aaliyah' ? 'brussel-sprouts' : 'lily'
+    const items = result.ok ? result.gifts.groups.find((group) => group.grade === 'hate')?.items : []
+    expect(items?.filter((item) => item.itemId === itemId)).toMatchObject([{ itemId, ...(itemId === 'lily' ? lily : brussel) }])
+  }
+  setCalendar({ day: 1, season: 'summer', year: 1, townRank: 'D', greenhouseUnlocked: false, oceanFarmUnlocked: false }, language)
+  const calendar = listPlantings(language)
+  expect(calendar.viable.filter((entry) => entry.itemId === 'lily')).toMatchObject([{ itemId: 'lily', ...lily }])
+  expect(npcName('lily-npc', language)).toEqual({ text: 'Lily', warning: false })
 })
 
 test('T-45 feliz: todo item e toda receita do catálogo abre em pt-BR sem aviso e em inglês com o original', () => {

@@ -204,7 +204,7 @@ test('captura divergente preserva o catálogo, inclusive os desbloqueios editori
 })
 
 test('a lista de nomes revisados permanece íntegra', () => {
-  assert.equal(Object.keys(REVIEWED_PTBR).length, 53)
+  assert.equal(Object.keys(REVIEWED_PTBR).length, 52)
   assert.equal(REVIEWED_PTBR['ocean-scavengables'], 'Espólios do Oceano')
   assert.equal(REVIEWED_PTBR['any-egg'], 'Qualquer Ovo')
   assert.equal(REVIEWED_PTBR['recipe-sauteed-chard'], 'Acelga Refogada')
@@ -340,7 +340,7 @@ function makeProject(t, scripts) {
   const root = mkdtempSync(join(tmpdir(), 'coral-t45-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   for (const dir of ['scripts', 'catalog', '.ingest/game-locres']) mkdirSync(join(root, dir), { recursive: true })
-  for (const file of ['map-game-ptbr.mjs', 'validate-seed.mjs', ...scripts]) {
+  for (const file of ['map-game-ptbr.mjs', 'validate-seed.mjs', 'wiki-item-type-utils.mjs', 'item-wiki-title-overrides.mjs', ...scripts]) {
     copyFileSync(join(here, file), join(root, 'scripts', file))
   }
   const path = (file) => join(root, file)
@@ -404,11 +404,11 @@ const REINGESTIONS = {
     kept: term('old', 'item', 'Old', { namePtBr: 'Antigo', ptBrStatus: 'confirmed', sourceId: 'game-text-coral-island' }),
   },
   'ingest-item-types.mjs': {
-    helpers: ['wiki-item-type-utils.mjs'],
+    helpers: [],
     kept: term('fruit', 'item-type', 'Fruit', { namePtBr: 'Fruta', ptBrStatus: 'confirmed', ptBrSourceId: 'tela' }),
   },
   'ingest-npc-gifts.mjs': {
-    helpers: ['wiki-npc-gift-utils.mjs', 'wiki-item-type-utils.mjs', 'item-wiki-title-overrides.mjs'],
+    helpers: ['wiki-npc-gift-utils.mjs'],
     kept: term('ben', 'npc', 'Ben', { namePtBr: 'Ben', ptBrStatus: 'preserved-name', ptBrSourceId: 'preservado', ptBrReference: 'decisão' }),
   },
   'ingest-criacao.mjs': {
