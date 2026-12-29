@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { hasPngStructure } from './audit-catalog.mjs'
+import { pngStructureIssue } from './audit-catalog.mjs'
 
 const CAPTURED_AT = '2026-12-28'
 const FILE_PAGE = 'https://coralisland.wiki/wiki/File:'
@@ -85,7 +85,8 @@ function candidateIssue(candidate, term, terms) {
     if (!candidate.evidence) return 'vinculo-nao-comprovado'
   }
   if (!candidate.bytes) return 'arquivo-ausente'
-  return hasPngStructure(candidate.bytes) ? null : 'imagem-ilegivel'
+  const issue = pngStructureIssue(candidate.bytes)
+  return issue === 'arquivo-invalido' ? 'imagem-ilegivel' : issue
 }
 
 export function resolveIconCandidates(catalog, candidates) {

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { copyFileSync, cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import fs, { copyFileSync, cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -459,6 +460,29 @@ test('falha quando a receita fica sem o ícone do item que produz', () => {
   assert.deepEqual(errors, ['A receita recipe-glue-trap precisa do mesmo ícone do item que produz.'])
 })
 
+test('exige registro de ícone da receita quando o produto está sem ícone', () => {
+  const catalog = loadCatalog(catalogPath)
+  const recipe = catalog.recipes.find(({ outputGroupId }) => !outputGroupId)
+  const product = catalog.items.find(({ id }) => id === recipe.outputItemId)
+  const productIcon = catalog.icons.find(({ termId }) => termId === product.termId)
+  productIcon.iconStatus = 'missing'
+  productIcon.assetPath = null
+  catalog.icons = catalog.icons.filter(({ termId }) => termId !== recipe.termId)
+  assert.ok(validateSeed(catalog, catalogRoot).includes(`A receita ${recipe.id} precisa do mesmo ícone do item que produz.`))
+})
+
+test('recusa receita informada quando o ícone do produto está ausente ou sem registro', () => {
+  const catalog = loadCatalog(catalogPath)
+  const icon = catalog.icons.find((entry) => entry.termId === 'glue-trap')
+  const expected = ['A receita recipe-glue-trap precisa do mesmo ícone do item que produz.']
+  icon.iconStatus = 'missing'
+  delete icon.assetPath
+  assert.deepEqual(validateSeed(catalog, catalogRoot), expected)
+
+  catalog.icons = catalog.icons.filter((entry) => entry !== icon)
+  assert.deepEqual(validateSeed(catalog, catalogRoot), expected)
+})
+
 test('falha quando a receita não tem registro de ícone ou mostra outra imagem', () => {
   const expected = ['A receita recipe-glue-trap precisa do mesmo ícone do item que produz.']
   const absent = loadCatalog(catalogPath)
@@ -479,7 +503,48 @@ test('aceita cópia idêntica em outro caminho e ignora receita que produz grupo
   assert.deepEqual(validateSeed(catalog, catalogRoot), [])
 
   iconOf('recipe-any-gem-slime-of-replication').assetPath = 'icons/decoy.png'
+  iconOf('amber').iconStatus = 'missing'
+  delete iconOf('amber').assetPath
   assert.deepEqual(validateSeed(catalog, catalogRoot), [])
+})
+
+test('lê cada arquivo comparado uma só vez, mesmo quando receitas usam os mesmos PNGs', (t) => {
+  const catalog = loadCatalog(catalogPath)
+  const recipe = catalog.recipes.find(({ id }) => id === 'recipe-burrito')
+  catalog.recipes.push({ ...recipe, id: 'outra-receita-de-burrito' })
+  const readFile = fs.readFileSync
+  const counts = new Map()
+  t.mock.method(fs, 'readFileSync', (file, ...args) => {
+    const bytes = readFile(file, ...args)
+    if (typeof file === 'string' && file.endsWith('.png')) {
+      counts.set(file, (counts.get(file) ?? 0) + 1)
+    }
+    return bytes
+  })
+  syncBuiltinESMExports()
+  try {
+    assert.deepEqual(validateSeed(catalog, catalogRoot), [])
+    assert.equal(counts.get(join(catalogRoot, 'icons', 'recipe-burrito.png')), 1)
+    assert.equal(counts.get(join(catalogRoot, 'icons', 'burrito.png')), 1)
+    assert.deepEqual(new Set(counts.values()), new Set([1]))
+  } finally {
+    t.mock.restoreAll()
+    syncBuiltinESMExports()
+  }
+})
+
+test('validações seguidas percebem alteração do arquivo de imagem', (t) => {
+  const catalog = loadCatalog(catalogPath)
+  const root = mkdtempSync(join(tmpdir(), 'coral-cache-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  cpSync(join(catalogRoot, 'icons'), join(root, 'icons'), { recursive: true })
+  const image = join(root, 'icons', 'recipe-burrito.png')
+
+  assert.deepEqual(validateSeed(catalog, root), [])
+  const original = fs.readFileSync(image)
+  original[original.length - 1] ^= 0xff
+  writeFileSync(image, original)
+  assert.deepEqual(validateSeed(catalog, root), ['A receita recipe-burrito precisa do mesmo ícone do item que produz.'])
 })
 
 test('falha quando um grupo usa uma cópia do ícone de um item em outro caminho', (t) => {
