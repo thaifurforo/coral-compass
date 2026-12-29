@@ -4,6 +4,7 @@ import type {
   CatalogItem,
   DisplayName,
   GameTerm,
+  ItemPriceRow,
   PlantingFact,
 } from '../types/catalog.ts'
 import type {
@@ -11,11 +12,11 @@ import type {
   PlantingHarvest,
   PlantingList,
   PlantingRow,
-  SellPriceFact,
 } from '../types/calendar.ts'
 import type { PlayerState } from '../types/player-state.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
+import { resolveItemPrices } from './item-prices.ts'
 import {
   CALENDAR_SEASONS,
   DAYS_PER_SEASON,
@@ -89,6 +90,7 @@ const copy = {
     missingGrowth: 'Dias até a primeira colheita: não informado na fonte.',
     missingFact: 'não informado na fonte',
     missingRegrow: 'Rebrota: não informado na fonte.',
+    notSellable: 'Este item não pode ser vendido.',
     locked: 'Semente ainda bloqueada pela Classificação da Cidade.',
     harvestVerb: 'colhe',
     matureVerb: 'amadurece',
@@ -116,6 +118,7 @@ const copy = {
     missingGrowth: 'Days until first harvest: not informed in the source.',
     missingFact: 'not informed in the source',
     missingRegrow: 'Regrowth: not informed in the source.',
+    notSellable: 'This item cannot be sold.',
     locked: 'Seed still locked by Town Rank.',
     harvestVerb: 'harvests',
     matureVerb: 'matures',
@@ -201,31 +204,6 @@ function findTerm(catalog: CatalogDocument, termId: string): GameTerm | undefine
 
 function fallbackName(text: string, language: AppLanguage): DisplayName {
   return { text, language, ptBrConfirmed: false, ptBrResolved: false }
-}
-
-function pricesFor(catalog: CatalogDocument, item: CatalogItem | undefined): SellPriceFact[] {
-  if (!item) {
-    return []
-  }
-  const qualities = item.hasQuality ? ['basic', 'bronze', 'silver', 'gold', 'osmium'] : ['single']
-  return qualities.map((quality) => {
-    const price = catalog.itemPrices.find((entry) => entry.itemId === item.id && entry.quality === quality)
-    if (!price) {
-      return { quality, amount: null, amountStatus: 'missing' }
-    }
-    return { quality, amount: price.amount, amountStatus: price.amountStatus }
-  })
-}
-
-function qualityLabel(catalog: CatalogDocument, quality: string, language: AppLanguage): string {
-  const term = catalog.terms.find((entry) => entry.kind === 'quality' && entry.id === `quality-${quality}`)
-  if (term) {
-    return resolveDisplayName(term, language).text
-  }
-  if (quality === 'basic') {
-    return 'Basic'
-  }
-  return quality
 }
 
 function seedLocked(playerRank: string | null, required: string | null): boolean {
@@ -316,19 +294,18 @@ function evaluatePlanting(
   return { viable: true, reason: `${prefix}${harvestLine}${extra}` }
 }
 
-function factsFor(row: PlantingRow, language: AppLanguage, catalog: CatalogDocument): string[] {
+function factsFor(row: PlantingRow, prices: ItemPriceRow[], language: AppLanguage): string[] {
   const text = copy[language]
-  const facts = [
+  const priceFacts = prices[0]?.amountStatus === 'not-sellable'
+    ? [text.notSellable]
+    : prices.map(({ quality, qualityName, amount }) => text.price(qualityName?.text ?? quality, amount))
+  return [
     row.cropKindLabel,
     row.growthDays == null ? text.missingGrowth : text.growth(row.growthDays),
     row.regrows == null ? text.missingRegrow : row.regrows ? text.regrow(row.regrowIntervalDays) : text.noRegrow,
     text.seasons(row.seasonLabels.map((label) => label.text).join(', ') || text.missingFact),
-    ...row.prices.map((price) => text.price(qualityLabel(catalog, price.quality, language), price.amount)),
+    ...priceFacts,
   ]
-  if (row.seedLockedLabel) {
-    facts.push(row.seedLockedLabel)
-  }
-  return facts
 }
 
 function toRow(
@@ -351,6 +328,7 @@ function toRow(
   const verdict = evaluatePlanting(fact, state, seasons, language, seasonName)
   const locked = seedLocked(state.townRank, fact.townRankRequired)
   const rankRequired = normalizeTownRank(fact.townRankRequired)
+  const prices = item ? resolveItemPrices({ catalog, item, language }) : []
   const row: PlantingRow = {
     itemId: fact.itemId,
     displayName,
@@ -367,11 +345,11 @@ function toRow(
     townRankLabel: rankRequired ? resolveTownRankName(catalog, rankRequired, language) : null,
     seedLocked: locked,
     seedLockedLabel: locked ? copy[language].locked : null,
-    prices: pricesFor(catalog, item),
+    prices: prices.map(({ quality, amount, amountStatus }) => ({ quality, amount, amountStatus })),
     reason: verdict.reason,
     facts: [],
   }
-  row.facts = factsFor(row, language, catalog)
+  row.facts = factsFor(row, prices, language)
   return { row, viable: verdict.viable }
 }
 

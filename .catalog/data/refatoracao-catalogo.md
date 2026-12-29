@@ -1,14 +1,14 @@
 # Refatoração do domínio e do catálogo
 
 **Classificação:** chore
-**Estado:** proposta (avaliação contra o código e o catálogo de 28/12/2026; nenhuma alteração de código)
-**IDs:** RF-REF.1 a RF-REF.27, CA-REF.1 a CA-REF.24, P-REF1 e P-REF3 (abertas). P-REF2, P-REF4 e P-REF5 foram respondidas em 28/12/2026 e estão em Decisões. Cita P-SCR2 de [`scrape-previo.md`](./scrape-previo.md), já decidida. Preserva os IDs PM, RF e CA existentes.
+**Estado:** proposta, com a etapa 2 (resolvedor de preço) entregue pela T-62 (issue 172).
+**IDs:** RF-REF.1 a RF-REF.27, CA-REF.1 a CA-REF.24, P-REF3 (aberta). P-REF1 foi resolvida na T-62. P-REF2, P-REF4 e P-REF5 foram respondidas em 28/12/2026 e estão em Decisões. Cita P-SCR2 de [`scrape-previo.md`](./scrape-previo.md), já decidida. Preserva os IDs PM, RF e CA existentes.
 
 ## Objetivo e limite
 
 Avaliar se a refatoração do domínio e do catálogo faz sentido com o código atual e recomendar o menor recorte que as features mapeadas exigem. Para cada mudança: a feature que a exige, o risco e a prova de equivalência. Para cada ponto recusado: o que não refatorar.
 
-Limite: documentação e proposta. Não altera código, catálogo, PRD nem roadmap. Não autoriza reescrita ampla. Nada de dado é inventado. A UI não calcula, não classifica, não traduz e não escolhe ícone pelo id. As issues 132 e 135–138, de traduções e ícones, estão em outra frente de trabalho; aqui entram só como dependência e risco de conflito.
+Limite da proposta: não autoriza reescrita ampla. Nada de dado é inventado. A UI não calcula, não classifica, não traduz e não escolhe ícone pelo id. As issues 132 e 135–138, de traduções e ícones, estão em outra frente de trabalho; aqui entram só como dependência e risco de conflito.
 
 ## Situação atual
 
@@ -20,7 +20,7 @@ Conferido em `catalog/catalog.json` (`mvp-0.8.0`: 1.097 itens, 73 NPCs, 1.645 pr
 - `src/service/plantings.ts`: `parseSeasons` quebra por vírgula e descarta em silêncio o que não reconhece.
 - Os 89 fatos têm estação em 10 combinações, nenhuma nula. Há ordem não canônica (`winter,spring`).
 
-### 2. Preço duplicado
+### 2. Preço duplicado antes da T-62
 
 - `src/service/get-item.ts` aplica a RF-02: preço informado prevalece; sem qualidade superior e com `basic`, calcula 1,15, 1,30, 1,50 e 2,00 com metade para cima; `single`, `not-sellable` e sem Crop Price.
 - `src/service/plantings.ts` tem outro `pricesFor` e outro `qualityLabel`. Só lê `itemPrices`, devolve `missing` e não conhece `not-sellable`.
@@ -106,14 +106,16 @@ Ficam: o loader manual, a versão exata, a unicidade explícita por par, o catá
 
 ### 2. Resolvedor único de preço
 
+**Estado:** entregue pela [T-62 (issue 172)](https://github.com/thaifurforo/coral-compass/issues/172), com o catálogo `mvp-0.8.7` sem migração ou mudança de versão.
+
 **Feature:** lucro mínimo, ficha e calendário com preço por qualidade, mesma regra nas duas telas.
 
 - `src/service/item-prices.ts`, função pura `resolveItemPrices({ catalog, item, language })`, devolve linhas com `amount` e `amountStatus` (`informed`, `calculated`, `missing` ou `not-sellable`).
-- Move para lá a lógica de `get-item.ts` (`QUALITIES`, `calculatedFromBasic`, `informedAmount`, nome de qualidade). `plantings.ts` mapeia as linhas para `SellPriceFact`, sem segundo `pricesFor`.
+- Centraliza a lógica de `get-item.ts` (`QUALITIES`, `calculatedFromBasic`, `informedAmount`, nome de qualidade). `plantings.ts` mapeia as linhas para `SellPriceFact`. A ordenação reutiliza apenas a leitura do preço informado, com os mesmos filtros e sem resolver as demais qualidades.
 - O catálogo guarda só o fato informado ou ausente. `calculated` é resultado do Service.
-- Exibição: pela recomendação de P-REF1, o calendário mostra o calculado nos 68 fatos. Os 21 completos não mudam.
-- **Risco:** médio. 68 de 89 fatos saem de `missing` para `calculated` nas quatro qualidades superiores. Testes de `plantings` e `get-item` que fixam o comportamento antigo são atualizados com o delta declarado. Arredondamento, `single`, `not-sellable` e ausência de `basic` não mudam.
-- **Prova:** golden de `getItem` antigo contra o resolvedor, nos 1.097 itens: saída idêntica. Nos 89 fatos: os 21 completos idênticos; os 68 mudam só nas superiores, com `basic` intacto. `Basic 50` vira 58, 65, 75 e 100. Uma única implementação de `calculatedFromBasic` no código.
+- Exibição (P-REF1): o calendário mostra o calculado nas 68 culturas sem preço informado nas qualidades superiores, com o mesmo formato da ficha. Os 21 conjuntos de preços completos não mudam. O aviso de semente bloqueada fica só no destaque.
+- **Delta dos testes:** a cobertura do Calendário passa a exigir igualdade com a ficha nas 89 culturas em ambos os idiomas; a jornada existente confere os preços do Lírio e o aviso único no cartão. Arredondamento, `single`, `not-sellable` e ausência de `basic` mantêm a regra da ficha.
+- **Prova:** a comparação com `9cb15bb` cobre os 1.095 itens de `mvp-0.8.7` nos dois idiomas. Nos 89 fatos: os 21 preços completos ficam idênticos; 68 mudam só nas quatro qualidades superiores, com `basic` intacto. `Basic 50` vira 58, 65, 75 e 100. Uma única implementação de `calculatedFromBasic` no código.
 
 ### 3. Presentes: fato universal e exceções explícitas (novo)
 
@@ -314,7 +316,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 0. **Presentes gerais e exceções (proposta 3, T-52).** Usa as capturas locais, sem nova captura. Aguarda o merge da #144 em `main`. A regra de fontes entra com o PR #160; a #135 já foi concluída.
 1. Ingestão da captura prévia de 28/12/2026 em [`scrape-previo.md`](./scrape-previo.md) e aprovação do relatório. Sem ela, NPC, semente, loja e rendimento não têm dado.
-2. `seasons` e resolvedor de preço, juntos ou separados, cada um com migração e versão.
+2. `seasons`, com migração e versão. Resolvedor de preço entregue separadamente pela T-62, sem migração.
 3. Campos de NPC e de plantio, cada um com migração e versão.
 4. Correção dos grupos "Qualquer…" e das receitas da Gosma (seção 7), em pull request `fix` próprio. Pode vir antes da proposta 6 e antes de Receitas desbloqueadas.
 5. Receita como forma de obter (proposta 6), em pull request próprio, depois da seção 7 e das issues 132 e 135–138. Não depende da captura nem dos passos 1 a 3. É melhor que venha antes da ficha única, para não refazer a ficha, mas não a bloqueia.
@@ -356,7 +358,7 @@ RF-REF.23 a RF-REF.27, da correção dos grupos e das receitas da Gosma, estão 
 Proposta CA-REF.1 a CA-REF.19 (CA-REF.20 a CA-REF.24 estão na seção 7):
 
 - CA-REF.1: migração dos 89 fatos igual ao `parseSeasons` atual; loader recusa estação inválida; golden de `listPlantings` igual.
-- CA-REF.2: o resolvedor reproduz `getItem` nos 1.097 itens; `Basic 50` vira 58, 65, 75 e 100; nenhum Crop Price.
+- CA-REF.2: o resolvedor reproduz `getItem` nos 1.095 itens de `mvp-0.8.7`, nos dois idiomas; `Basic 50` vira 58, 65, 75 e 100; nenhum Crop Price.
 - CA-REF.3: nos 89 fatos, os 21 completos ficam idênticos; os 68 mudam só nas superiores, com `basic` intacto; uma única implementação do cálculo.
 - CA-REF.4: loader recusa manifesto com versão diferente; repositório busca `?v=` com `no-cache`; o catálogo do mesmo PR tem a versão esperada.
 - CA-REF.5: a ingestão, `validate-seed` e o loader recusam pares repetidos na saída. A migração registra as diferenças em relação ao catálogo anterior.
@@ -414,11 +416,11 @@ Estado pessoal (inventário, preferências, museu, ofertas, escopo e `knownGiftF
 - **P-REF4 (Gosma de Replicação):** respondida pelo texto do jogo, não pela usuária: a Gosma duplica o item. A lista de grupos aceitos foi conferida na wiki (7 de 8); quantidade e tempo exato seguem a conferir na fonte.
 - **P-REF5 (receita genérica na aba Receitas):** grupo não é receita, então a pergunta deixa de existir quando a seção 7 for entregue. CA-REC.13 vale sem exceção.
 
+## Decisão da T-62
+
+- **P-REF1 (preço no Calendário):** mostrar os valores calculados a partir de `basic`, com a mesma regra da ficha, sem Crop Price. Sem base para calcular, o preço ausente continua não informado na fonte.
+
 ## Perguntas abertas
-
-**P-REF1.** Depois de unificar o cálculo, o calendário deve mostrar as qualidades calculadas a partir de `basic` nos 68 fatos que só têm preço básico, igual à ficha, ou manter "não informado" nas superiores?
-
-Recomendação: mostrar o calculado, com o mesmo arredondamento e sem Crop Price. Duas respostas para o mesmo item confundem a leitura. Se a usuária preferir só valores informados, o resolvedor continua valendo, mas é preciso um modo explícito que oculte o cálculo, e o critério CA-REF.3 muda.
 
 **P-REF3.** A Busca deve ganhar um filtro por forma de obter (plantio, cozinha, Criação, máquina)?
 

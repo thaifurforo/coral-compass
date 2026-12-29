@@ -27,7 +27,7 @@ Código (`src/`):
 - `orderedSeasons` (linhas 105 a 107): ordena pela ordem do ano. Em `winter,spring`, o inverno vira a última estação. Em `spring,winter`, a primavera vira a primeira.
 - `toRow` (linha 276): `harvestDay = dia + growthDays`, sem estação. Testes fixam 30 em `service/plantings.test.ts` (linhas 183 e 184) e em `runtime/calendar.test.ts` (linhas 57 a 59).
 - `types/calendar.ts` (linhas 34 a 53): `PlantingRow` não tem estação de colheita, rebrotas nem lucro.
-- `ui/CalendarScreen.tsx`: duas listas, "Ainda pode plantar" e "Não amadurece a tempo". O bloqueio é um alerta dentro do cartão. Não há caixa de bloqueio.
+- `ui/CalendarScreen.tsx`: duas listas, "Ainda pode plantar" e "Não amadurece a tempo". Desde a T-62, os preços seguem a RF-02, como na ficha, e o aviso de bloqueio aparece uma vez, no destaque do cartão. Não há caixa de bloqueio.
 - `ui/item-sheet.tsx` e `ItemSheet` (`types/catalog.ts`, linhas 318 a 334): sem bloco de plantio.
 
 Catálogo (`catalog/catalog.json`, mvp-0.8.0, conferido por script em 28/12/2026):

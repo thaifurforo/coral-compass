@@ -20,5 +20,25 @@ test.describe('calendário e resumo no cabeçalho', () => {
     await expect(page.getByRole('heading', { name: 'Não amadurece a tempo', level: 2 })).toBeVisible()
     await expect(page.getByText('Dia 12 ·')).toBeVisible()
     await expect(page.getByText('· Ano 1')).toBeVisible()
+
+    const lilyPt = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Lírio', exact: true }) })
+    await expect(lilyPt.getByRole('listitem').filter({ hasText: /^(Básico|Bronze|Prata|Ouro|Ósmio):/ }))
+      .toHaveText(['Básico: 149.', 'Bronze: 171.', 'Prata: 194.', 'Ouro: 224.', 'Ósmio: 298.'])
+    await expect(lilyPt.getByText('Semente ainda bloqueada pela Classificação da Cidade.', { exact: true }))
+      .toHaveCount(1)
+    await expect(lilyPt).toMatchAriaSnapshot(`
+      - article:
+        - paragraph: Semente ainda bloqueada pela Classificação da Cidade.
+    `)
+
+    await page.locator('#language-select').selectOption('en')
+    const lilyEn = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Lily', exact: true }) })
+    await expect(lilyEn.getByRole('listitem').filter({ hasText: /^(Basic|Bronze|Silver|Gold|Osmium):/ }))
+      .toHaveText(['Basic: 149.', 'Bronze: 171.', 'Silver: 194.', 'Gold: 224.', 'Osmium: 298.'])
+    await expect(lilyEn.getByText('Seed still locked by Town Rank.', { exact: true })).toHaveCount(1)
+    await expect(lilyEn).toMatchAriaSnapshot(`
+      - article:
+        - paragraph: Seed still locked by Town Rank.
+    `)
   })
 })

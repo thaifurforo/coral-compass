@@ -9,9 +9,7 @@ import type {
   ItemMuseum,
   ItemOffering,
   ItemPreference,
-  ItemPriceRow,
   ItemRecipeUse,
-  QualityId,
   RecipeIngredient,
   ResolvedGameIcon,
 } from '../types/catalog.ts'
@@ -20,21 +18,9 @@ import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { defaultGiftPersonalFields, giftPreferencesForItem } from './gift-consult.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
+import { resolveItemPrices } from './item-prices.ts'
 
 export const UNKNOWN_ITEM_MESSAGE = 'O item não está no catálogo.'
-
-const QUALITIES: QualityId[] = ['basic', 'bronze', 'silver', 'gold', 'osmium']
-
-const QUALITY_HUNDREDTHS: Record<Exclude<QualityId, 'basic'>, number> = {
-  bronze: 115,
-  silver: 130,
-  gold: 150,
-  osmium: 200,
-}
-
-function calculatedFromBasic(basic: number, quality: Exclude<QualityId, 'basic'>): number {
-  return Math.floor((basic * QUALITY_HUNDREDTHS[quality] + 50) / 100)
-}
 
 function termById(catalog: CatalogDocument, termId: string): GameTerm | undefined {
   return catalog.terms.find((term) => term.id === termId)
@@ -54,85 +40,6 @@ function displayForTerm(
 
 function iconForTerm(catalog: CatalogDocument, termId: string): ResolvedGameIcon {
   return resolveGameIcon(termId, catalog.icons)
-}
-
-function qualityName(
-  catalog: CatalogDocument,
-  quality: QualityId,
-  language: AppLanguage,
-): DisplayName {
-  return displayForTerm(catalog, `quality-${quality}`, language)
-}
-
-function informedAmount(
-  catalog: CatalogDocument,
-  itemId: string,
-  quality: string,
-): number | null {
-  const price = catalog.itemPrices.find((entry) => entry.itemId === itemId && entry.quality === quality)
-  if (!price || price.amountStatus === 'missing' || price.amountStatus === 'not-sellable') {
-    return null
-  }
-  return typeof price.amount === 'number' ? price.amount : null
-}
-
-function pricesFor(
-  catalog: CatalogDocument,
-  item: CatalogItem,
-  language: AppLanguage,
-): ItemPriceRow[] {
-  if (item.sellable === false) {
-    if (!item.hasQuality) {
-      return [{ quality: 'single', qualityName: null, amount: null, amountStatus: 'not-sellable' }]
-    }
-    return QUALITIES.map((quality) => ({
-      quality,
-      qualityName: qualityName(catalog, quality, language),
-      amount: null,
-      amountStatus: 'not-sellable' as const,
-    }))
-  }
-
-  if (!item.hasQuality) {
-    const amount = informedAmount(catalog, item.id, 'single')
-    return [
-      {
-        quality: 'single',
-        qualityName: null,
-        amount,
-        amountStatus: amount === null ? 'missing' : 'informed',
-      },
-    ]
-  }
-
-  const basic = informedAmount(catalog, item.id, 'basic')
-  return QUALITIES.map((quality) => {
-    const informed = informedAmount(catalog, item.id, quality)
-    if (informed !== null) {
-      return {
-        quality,
-        qualityName: qualityName(catalog, quality, language),
-        amount: informed,
-        amountStatus: 'informed' as const,
-      }
-    }
-
-    if (quality !== 'basic' && basic !== null) {
-      return {
-        quality,
-        qualityName: qualityName(catalog, quality, language),
-        amount: calculatedFromBasic(basic, quality),
-        amountStatus: 'calculated' as const,
-      }
-    }
-
-    return {
-      quality,
-      qualityName: qualityName(catalog, quality, language),
-      amount: null,
-      amountStatus: 'missing' as const,
-    }
-  })
 }
 
 function ingredientsOf(catalog: CatalogDocument, recipeId: string): RecipeIngredient[] {
@@ -321,7 +228,7 @@ export function getItem(input: {
       icon: iconForTerm(input.catalog, item.termId),
       sellable: item.sellable,
       hasQuality: item.hasQuality,
-      prices: pricesFor(input.catalog, item, input.language),
+      prices: resolveItemPrices({ catalog: input.catalog, item, language: input.language }),
       uses: usesFor(input.catalog, item, input.language),
       artisanUses: artisan.artisanUses,
       artisanInformed: artisan.artisanInformed,

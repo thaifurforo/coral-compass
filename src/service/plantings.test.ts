@@ -1,12 +1,13 @@
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { expect, test } from 'vitest'
+import { assert, expect, test } from 'vitest'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import type { CalendarSeasonId } from '../types/calendar.ts'
 import type { AppLanguage, CatalogDocument, PlantingFact } from '../types/catalog.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { CALENDAR_SEASONS } from './calendar.ts'
 import { loadCatalog } from './catalog-load.ts'
+import { getItem } from './get-item.ts'
 import { withDefaultGiftFields } from './gift-scope.ts'
 import { listPlantings } from './plantings.ts'
 
@@ -243,7 +244,10 @@ test('a lista mostra fatos, ícone e preço, sem lucro', () => {
   expect(serialized.toLowerCase()).not.toContain('ranking')
 })
 
-test('rank abaixo do exigido marca a semente como bloqueada e não a remove', () => {
+test.each([
+  ['pt-BR', 'Semente ainda bloqueada pela Classificação da Cidade.'],
+  ['en', 'Seed still locked by Town Rank.'],
+] as const)('rank abaixo do exigido mantém só o destaque do bloqueio em %s', (language, warning) => {
   const lockedCatalog: CatalogDocument = {
     ...catalog,
     terms: [
@@ -262,12 +266,70 @@ test('rank abaixo do exigido marca a semente como bloqueada e não a remove', ()
     ),
   }
 
-  const listed = listPlantings(lockedCatalog, state({ townRank: 'F' }), 'pt-BR')
+  const listed = listPlantings(lockedCatalog, state({ townRank: 'F' }), language)
   const cauliflower = [...listed.viable, ...listed.unviable].find((row) => row.itemId === 'cauliflower')
 
-  expect(cauliflower).toBeDefined()
-  expect(cauliflower?.seedLocked).toBe(true)
-  expect(cauliflower?.seedLockedLabel).toBe('Semente ainda bloqueada pela Classificação da Cidade.')
+  assert(cauliflower)
+  expect(cauliflower.seedLocked).toBe(true)
+  expect(cauliflower.seedLockedLabel).toBe(warning)
+  expect(cauliflower.facts).not.toContain(warning)
+})
+
+test.each(['pt-BR', 'en'] as const)('as 89 culturas do Calendário têm os mesmos preços da ficha em %s', async (language) => {
+  const loaded = await loadCatalog(createFileCatalogReader(catalogRoot))
+  assert(loaded.ok)
+  const publishedCatalog = loaded.catalog
+  const listed = listPlantings(publishedCatalog, state({ oceanFarmUnlocked: true }), language)
+  const rows = [...listed.viable, ...listed.unviable]
+
+  expect(rows).toHaveLength(89)
+  expect(rows.map((row) => row.itemId).sort())
+    .toEqual(publishedCatalog.plantingFacts.map((fact) => fact.itemId).sort())
+  for (const row of rows) {
+    const sheet = getItem({ catalog: publishedCatalog, itemId: row.itemId, language })
+    assert(sheet.ok)
+    expect(row.prices, row.itemId).toEqual(
+      sheet.item.prices.map(({ quality, amount, amountStatus }) => ({ quality, amount, amountStatus })),
+    )
+  }
+})
+
+test.each([
+  ['pt-BR', 'Basic: não informado na fonte.'],
+  ['en', 'Basic: not informed in the source.'],
+] as const)('culturas sem preço básico mantêm as qualidades ausentes em %s', (language, missingBasic) => {
+  const withoutBasic: CatalogDocument = {
+    ...catalog,
+    itemPrices: catalog.itemPrices.filter((price) => price.itemId !== 'turnip' || price.quality === 'silver'),
+  }
+  const listed = listPlantings(withoutBasic, state(), language)
+  const turnip = listed.viable.find((row) => row.itemId === 'turnip')
+
+  assert(turnip)
+  expect(turnip.facts).toContain(missingBasic)
+  expect(turnip.prices).toEqual([
+    { quality: 'basic', amount: null, amountStatus: 'missing' },
+    { quality: 'bronze', amount: null, amountStatus: 'missing' },
+    { quality: 'silver', amount: 52, amountStatus: 'informed' },
+    { quality: 'gold', amount: null, amountStatus: 'missing' },
+    { quality: 'osmium', amount: null, amountStatus: 'missing' },
+  ])
+})
+
+test.each([
+  [null, 'missing'],
+  [false, 'not-sellable'],
+] as const)('o Calendário preserva a condição de venda %s da cultura', (sellable, amountStatus) => {
+  const withoutPrice: CatalogDocument = {
+    ...catalog,
+    items: catalog.items.map((item) => item.id === 'turnip' ? { ...item, sellable } : item),
+    itemPrices: catalog.itemPrices.filter((price) => price.itemId !== 'turnip'),
+  }
+  const listed = listPlantings(withoutPrice, state(), 'pt-BR')
+  const turnip = listed.viable.find((row) => row.itemId === 'turnip')
+
+  assert(turnip)
+  expect(turnip.prices.map((price) => price.amountStatus)).toEqual(Array(5).fill(amountStatus))
 })
 
 function plantingFact(overrides: Partial<PlantingFact>): PlantingFact {
