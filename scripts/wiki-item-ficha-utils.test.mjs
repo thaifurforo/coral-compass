@@ -21,6 +21,14 @@ function ingestFixture(t) {
   return { root, write, read, run }
 }
 
+function assertMergedItems(catalog) {
+  for (const id of ['lily', 'brussel-sprouts']) {
+    assert.equal(catalog.items.filter((item) => item.id === id).length, 1, id)
+  }
+  assert.ok(catalog.items.every(({ id }) => !['lily-flower', 'brussel-sprout', 'brussels-sprouts'].includes(id)))
+  assert.equal(catalog.icons.find(({ termId }) => termId === 'lily').assetPath, 'icons/lily-flower.png')
+}
+
 test('capturas antigas usam a ficha da flor e mantêm os presentes nos itens reunidos', (t) => {
   const { root, write, read, run } = ingestFixture(t)
   const info = (itemId, wikiTitle, types, hate) => ({ itemId, wikiTitle, types, gifting: { hate }, officialCaptured: true })
@@ -30,14 +38,17 @@ test('capturas antigas usam a ficha da flor e mantêm os presentes nos itens reu
     info('brussel-sprouts', 'Brussel_sprouts', ['Scavengeable'], ['Aaliyah']),
     info('brussel-sprout', 'Brussel_sprout', [], []),
   ] })
-  run('convert-item-wiki-ficha-to-type-scrape.mjs', '.ingest/item-wiki-ficha.json')
-  const types = read('.ingest/item-type-wiki.json').entries.map(({ itemId, officialTypes }) => [itemId, officialTypes])
-  assert.deepEqual(types, [['lily', ['Flower']], ['brussel-sprouts', ['Scavengeable']]])
-
   copyFileSync(new URL('../catalog/catalog.json', import.meta.url), join(root, 'catalog', 'catalog.json'))
-  run('ingest-npc-gifts.mjs')
-  const gifts = read('catalog/catalog.json').giftPreferences.map(({ npcId, itemId, grade }) => [npcId, itemId, grade])
-  assert.deepEqual(gifts, [['aaliyah', 'brussel-sprouts', 'hate'], ['charles', 'lily', 'hate'], ['yuri', 'lily', 'hate']])
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    run('convert-item-wiki-ficha-to-type-scrape.mjs', '.ingest/item-wiki-ficha.json')
+    const types = read('.ingest/item-type-wiki.json').entries.map(({ itemId, officialTypes }) => [itemId, officialTypes])
+    assert.deepEqual(types, [['lily', ['Flower']], ['brussel-sprouts', ['Scavengeable']]])
+    run('ingest-npc-gifts.mjs')
+    const catalog = read('catalog/catalog.json')
+    assertMergedItems(catalog)
+    const gifts = catalog.giftPreferences.map(({ npcId, itemId, grade }) => [npcId, itemId, grade])
+    assert.deepEqual(gifts, [['aaliyah', 'brussel-sprouts', 'hate'], ['charles', 'lily', 'hate'], ['yuri', 'lily', 'hate']])
+  }
 })
 
 test('T-61: reingestão de tipos antigos mantém os itens reunidos e a ficha da flor', (t) => {
@@ -72,6 +83,18 @@ test('T-61: resumo da flor sem tipos usa a ficha capturada', (t) => {
   assert.equal(entries[0].officialCaptured, true)
 })
 
+test('T-61: resumo da flor sem presentes usa a ficha capturada', (t) => {
+  const { root, write, read, run } = ingestFixture(t)
+  write('item-wiki-ficha.json', {
+    items: [{ itemId: 'lily', wikiTitle: 'Lily_(flower)', types: ['Flower'], gifting: null, officialCaptured: true }],
+    pages: [{ wikiTitle: 'Lily_(flower)', ficha: { types: ['Flower'], gifting: { hate: ['Charles', 'Yuri'] } }, officialCaptured: true }],
+  })
+  copyFileSync(new URL('../catalog/catalog.json', import.meta.url), join(root, 'catalog', 'catalog.json'))
+  run('ingest-npc-gifts.mjs')
+  const gifts = read('catalog/catalog.json').giftPreferences.map(({ npcId, itemId, grade }) => [npcId, itemId, grade])
+  assert.deepEqual(gifts, [['charles', 'lily', 'hate'], ['yuri', 'lily', 'hate']])
+})
+
 test('ingestão de processamento mantém a receita da conserva com o ingrediente reunido', (t) => {
   const { root, write, read, run } = ingestFixture(t)
   copyFileSync(new URL('../catalog/catalog.json', import.meta.url), join(root, 'catalog', 'catalog.json'))
@@ -84,12 +107,14 @@ test('ingestão de processamento mantém a receita da conserva com o ingrediente
     row('Mason jar', 'Pickled brussel sprouts', 'Brussels sprouts'),
     row('Bee house', 'Lily honey', 'Lily (flower)'),
   ] })
-  run('ingest-processamento.mjs')
-  const catalog = read('catalog/catalog.json')
-  assert.ok(catalog.items.every(({ id }) => !['lily-flower', 'brussel-sprout', 'brussels-sprouts'].includes(id)))
-  const recipes = catalog.recipes.filter(({ machineId, outputItemId }) => machineId === 'mason-jar' && outputItemId === 'pickled-brussel-sprouts')
-  assert.deepEqual(recipes.map(({ id }) => id), ['recipe-pickled-brussel-sprouts-mason-jar-brussel-sprout'])
-  assert.deepEqual(catalog.recipeIngredients.filter(({ recipeId }) => recipeId === recipes[0].id).map(({ itemId }) => itemId), ['brussel-sprouts'])
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    run('ingest-processamento.mjs')
+    const catalog = read('catalog/catalog.json')
+    assertMergedItems(catalog)
+    const recipes = catalog.recipes.filter(({ machineId, outputItemId }) => machineId === 'mason-jar' && outputItemId === 'pickled-brussel-sprouts')
+    assert.deepEqual(recipes.map(({ id }) => id), ['recipe-pickled-brussel-sprouts-mason-jar-brussel-sprout'])
+    assert.deepEqual(catalog.recipeIngredients.filter(({ recipeId }) => recipeId === recipes[0].id).map(({ itemId }) => itemId), ['brussel-sprouts'])
+  }
 })
 
 test('ingestão inicial reúne as grafias de grupo e não usa o arquivo da personagem Lily', (t) => {
@@ -110,18 +135,19 @@ test('ingestão inicial reúne as grafias de grupo e não usa o arquivo da perso
   ] })
   writeFileSync(join(root, 'catalog', 'icons', 'lily.png'), 'retrato antigo')
   copyFileSync(new URL('../catalog/icons/lily-flower.png', import.meta.url), join(root, 'catalog', 'icons', 'lily-flower.png'))
-  run('ingest-mvp-catalog.mjs')
-  const catalog = read('catalog/catalog.json')
-  assert.ok(catalog.items.every(({ id }) => !['lily-flower', 'brussel-sprout'].includes(id)))
-  const icon = catalog.icons.find(({ termId }) => termId === 'lily')
-  assert.equal(icon.assetPath, 'icons/lily-flower.png')
-  assert.equal(catalog.sources.find(({ id }) => id === icon.sourceId).url, 'https://coralisland.wiki/wiki/Lily_(flower)')
-  assert.deepEqual(catalog.ingredientGroupMembers, [
-    { groupId: 'any-vegetable', itemId: 'brussel-sprouts' },
-    { groupId: 'any-vegetable', itemId: 'turnip' },
-    { groupId: 'any-vegetable', itemId: 'turnip' },
-  ])
-  assert.deepEqual(catalog.artisanUses.map(({ itemId }) => itemId), ['lily', 'turnip', 'turnip'])
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    run('ingest-mvp-catalog.mjs')
+    const catalog = read('catalog/catalog.json')
+    assertMergedItems(catalog)
+    const icon = catalog.icons.find(({ termId }) => termId === 'lily')
+    assert.equal(catalog.sources.find(({ id }) => id === icon.sourceId).url, 'https://coralisland.wiki/wiki/Lily_(flower)')
+    assert.deepEqual(catalog.ingredientGroupMembers, [
+      { groupId: 'any-vegetable', itemId: 'brussel-sprouts' },
+      { groupId: 'any-vegetable', itemId: 'turnip' },
+      { groupId: 'any-vegetable', itemId: 'turnip' },
+    ])
+    assert.deepEqual(catalog.artisanUses.map(({ itemId }) => itemId), ['lily', 'turnip', 'turnip'])
+  }
 })
 
 test('ingestões de consulta e Criação preservam o item e as quantidades das grafias antigas', (t) => {
@@ -134,20 +160,22 @@ test('ingestões de consulta e Criação preservam o item e as quantidades das g
     { name: 'Lily', missing: false },
     { name: 'Brussel sprouts', missing: false },
   ])
-  run('ingest-consulta-crafting.mjs')
-  const catalog = read('catalog/catalog.json')
-  assert.ok(catalog.items.every(({ id }) => !['lily-flower', 'brussel-sprout', 'brussels-sprouts'].includes(id)))
-  assert.ok(catalog.sources.every(({ id }) => id !== 'wiki-lily'))
-
   write('crafting-wiki.json', { recipes: [{
     name: 'Hay', ingredientText: 'Brussel sprout × 3 Lily (flower) × 2',
     ingredients: ['Brussel sprout', 'Lily (flower)'], source: 'Started with',
   }] })
-  run('ingest-criacao.mjs')
-  const ingredients = read('catalog/catalog.json').recipeIngredients
-    .filter(({ recipeId }) => recipeId === 'recipe-hay')
-    .map(({ itemId, quantity }) => [itemId, quantity])
-  assert.deepEqual(ingredients, [['brussel-sprouts', 3], ['lily', 2]])
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    run('ingest-consulta-crafting.mjs')
+    let catalog = read('catalog/catalog.json')
+    assertMergedItems(catalog)
+    assert.ok(catalog.sources.every(({ id }) => id !== 'wiki-lily'))
+    run('ingest-criacao.mjs')
+    catalog = read('catalog/catalog.json')
+    assertMergedItems(catalog)
+    const ingredients = catalog.recipeIngredients.filter(({ recipeId }) => recipeId === 'recipe-hay')
+      .map(({ itemId, quantity }) => [itemId, quantity])
+    assert.deepEqual(ingredients, [['brussel-sprouts', 3], ['lily', 2]])
+  }
 })
 
 const turnipWiki = `{{Infobox item

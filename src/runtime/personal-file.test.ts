@@ -158,17 +158,33 @@ test.each([
   ['lily-flower', 'lily', 'navegador'], ['lily-flower', 'lily', 'importação'],
   ['brussel-sprout', 'brussel-sprouts', 'navegador'], ['brussel-sprout', 'brussel-sprouts', 'importação'],
 ] as const)('T-61: soma no limite não perde unidades (%s, %s, %s)', (oldId, currentId, method) => {
-  for (const amount of [Number.MAX_SAFE_INTEGER - 1, Number.MAX_SAFE_INTEGER]) {
-    const state = { ...savedState, inventory: { [currentId]: amount, [oldId]: 2 } }
-    const storage = createMemoryPersonalStorage(method === 'navegador' ? { [PERSONAL_STORAGE_KEY]: JSON.stringify(state) } : {})
+  for (const oldQuantity of [1, 2]) {
+    const state = { ...savedState, inventory: { [currentId]: Number.MAX_SAFE_INTEGER - 1, [oldId]: oldQuantity } }
+    const initial = method === 'navegador' ? JSON.stringify(state) : JSON.stringify(savedState)
+    const storage = createMemoryPersonalStorage({ [PERSONAL_STORAGE_KEY]: initial })
     if (method === 'importação') {
       const imported = importPlayerState(JSON.stringify(state), { personalStorage: storage })
-      if (!imported.ok) continue
+      if (oldQuantity === 1) {
+        expect(imported).toMatchObject({ ok: true, personalState: { inventory: { [currentId]: Number.MAX_SAFE_INTEGER } } })
+        expect(JSON.parse(storage.getItem(PERSONAL_STORAGE_KEY) ?? 'null').inventory).toEqual({ [currentId]: Number.MAX_SAFE_INTEGER })
+      } else {
+        expect(imported).toMatchObject({ ok: false, error: { code: 'invalid-file' } })
+        expect(storage.getItem(PERSONAL_STORAGE_KEY)).toBe(initial)
+      }
+    } else {
+      const read = exportPlayerState({ personalStorage: storage })
+      if (oldQuantity === 1) {
+        expect(read.ok).toBe(true)
+        if (!read.ok) throw new Error('leitura recusou soma segura')
+        expect(JSON.parse(read.file.contents).inventory).toEqual({ [currentId]: Number.MAX_SAFE_INTEGER })
+      } else {
+        const negativeState = { ...savedState, inventory: { [currentId]: -1 } }
+        const negative = createMemoryPersonalStorage({ [PERSONAL_STORAGE_KEY]: JSON.stringify(negativeState) })
+        expect(read).toEqual(exportPlayerState({ personalStorage: negative }))
+        expect(read).toMatchObject({ ok: false, error: { code: 'invalid-document' } })
+      }
+      expect(storage.getItem(PERSONAL_STORAGE_KEY)).toBe(initial)
     }
-    const exported = exportPlayerState({ personalStorage: storage })
-    if (!exported.ok) continue
-    const quantity = JSON.parse(exported.file.contents).inventory[currentId] as number
-    expect(BigInt(quantity), `${oldId} ${amount} ${method}`).toBe(BigInt(amount) + 2n)
   }
 })
 

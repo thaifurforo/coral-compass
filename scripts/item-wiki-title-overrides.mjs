@@ -39,12 +39,21 @@ export function canonicalItemWikiRows(rows, pages = []) {
   }
   for (const [itemId, title] of OVERRIDES_BY_ITEM_ID) {
     const row = byItemId.get(itemId)
-    if (row?.types?.length || row?.officialTypes?.length) continue
-    const page = pages.find((entry) => entry.wikiTitle === title && entry.officialCaptured && entry.ficha)
-    if (page && !row) {
-      byItemId.set(itemId, { ...page.ficha, itemId, wikiTitle: title, officialCaptured: true })
-    } else if (page?.ficha.types?.length) {
-      byItemId.set(itemId, { ...row, types: page.ficha.types, officialCaptured: true })
+    const ficha = pages.find((entry) => entry.wikiTitle === title && entry.officialCaptured && entry.ficha)?.ficha
+    if (!ficha) continue
+    if (!row) {
+      byItemId.set(itemId, { ...ficha, itemId, wikiTitle: title, officialCaptured: true })
+      continue
+    }
+    const missingTypes = !row.types?.length && !row.officialTypes?.length && ficha.types?.length
+    const missingGifting = !row.gifting && ficha.gifting
+    if (missingTypes || missingGifting) {
+      byItemId.set(itemId, {
+        ...row,
+        ...(missingTypes ? { types: ficha.types } : {}),
+        ...(missingGifting ? { gifting: ficha.gifting } : {}),
+        officialCaptured: true,
+      })
     }
   }
   return byItemId

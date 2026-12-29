@@ -50,6 +50,8 @@ test('distingue páginas de NPC, ficha da flor e domínio que imita o caminho da
   icon.sourceId = source.id
   for (const [url, expected] of [
     ['https://coralisland.wiki/wiki/Lily?oldid=123#Gifts', 'O ícone do item lily não pode vir da página de um NPC.'],
+    ['https://coralisland.wiki/wiki/lily', 'O ícone do item lily não pode vir da página de um NPC.'],
+    ['https://coralisland.wiki/wiki/lily_(flower)', null],
     ['https://coralisland.wiki/wiki/King%20Krakatoa', 'O ícone do item lily não pode vir da página de um NPC.'],
     ['https://coralisland.wiki/wiki/Lily_%28flower%29?oldid=123', null],
     ['https://example.test/coralisland.wiki/wiki/Lily', 'A fonte wiki do ícone do item lily precisa apontar para coralisland.wiki.'],
