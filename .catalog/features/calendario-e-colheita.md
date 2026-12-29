@@ -176,7 +176,7 @@ Bloco "Colheita" na ficha, só para item com fato de plantio:
 (a)
 
 - RF-CAL.1: converter o plantio em estação, dia e anos a somar, com a regra de Proposta (a), inclusive janela que cruza o fim do ano. A janela começa na estação sem antecessora na lista, não na ordem do ano.
-- RF-CAL.2: o motivo mostra estação e dia de colheita. "dentro do dia 28" e "passa do dia 28" saem.
+- RF-CAL.2: o motivo mostra estação e dia de colheita. "dentro do dia 28" e "passa do dia 28" saem. Exceção: cultura fora da estação, sem estufa, não tem dia de colheita (`harvest` nulo), porque não pode ser plantada; estufa, oceano e árvore mantêm o dia.
 - RF-CAL.3: árvore não usa 28 como padrão. Rebrota nula mostra "não informado na fonte", nunca "Não rebrota". Sem dado de crescimento, a árvore mostra "não informado na fonte" e não é viável.
 - RF-CAL.4: `harvestDay` sai de `PlantingRow` e vira estação, dia e anos a somar. Os testes mudam, com o delta declarado.
 
@@ -238,7 +238,7 @@ Bloco "Colheita" na ficha, só para item com fato de plantio:
 ## Camadas e estado pessoal
 
 - **Types:** `PlantingFact` ganha rendimento e custo com status. `PlantingRow` ganha colheita (estação, dia, anos), rebrotas e lucro, cada um nulo quando faltar dado. `SeasonId` vem da refatoração (RF-REF.2).
-- **Config:** 28 dias, 112 dias, ordem das estações e horizonte da árvore saem de `plantings.ts` (hoje `LAST_SEASON_DAY`).
+- **Config:** 28 dias e 112 dias ficam em `service/calendar.ts`, junto de `CALENDAR_SEASONS`, que já guardava a ordem das estações. O horizonte da árvore vem de `growthDays` da fonte, sem constante. Não foi criado módulo em `config/`.
 - **Repository:** `catalog-load.ts` lê rendimento e custo com status. Nulo não vira zero.
 - **Service:** regra de dia, janela, rebrota e lucro. A ficha de colheita vem por `getItem`.
 - **Runtime:** `listPlantings` e `getItem` só repassam.
