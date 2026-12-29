@@ -17,6 +17,12 @@ async function openRecipe(page: Page, name: string) {
   await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible()
 }
 
+async function openCompostRecipe(page: Page) {
+  await page.locator('#recipe-name').fill('Adubo')
+  await page.locator('.recipe-row').filter({ hasText: 'Qualquer Produto Orgânico' }).click()
+  await expect(page.getByRole('heading', { name: 'Adubo', level: 1 })).toBeVisible()
+}
+
 async function expectLoadedIcon(scope: Locator, name: string, file: string) {
   const icon = scope.getByRole('img', { name: `Ícone do jogo: ${name}`, exact: true })
   await expect(icon).toHaveAttribute('src', `/coral-compass/catalog/icons/${file}`)
@@ -28,6 +34,23 @@ async function expectLoadedIcon(scope: Locator, name: string, file: string) {
 async function expectMissingIcon(scope: Locator) {
   await expect(scope.getByText(MISSING_ICON)).toBeVisible()
   await expect(scope.getByRole('img')).toHaveCount(0)
+}
+
+async function markIconsMissing(page: Page, termIds: string[]) {
+  await page.route('**/catalog/catalog.json*', async (route) => {
+    const response = await route.fetch()
+    const catalog = (await response.json()) as {
+      icons: Array<{ termId: string; iconStatus: string; assetPath?: string; sourceId?: string }>
+    }
+    for (const icon of catalog.icons) {
+      if (termIds.includes(icon.termId)) {
+        icon.iconStatus = 'missing'
+        delete icon.assetPath
+        delete icon.sourceId
+      }
+    }
+    await route.fulfill({ response, json: catalog })
+  })
 }
 
 test.describe('ícones recuperados', () => {
@@ -54,7 +77,29 @@ test.describe('ícones recuperados', () => {
     expect(requests).toHaveLength(1)
   })
 
-  test('item sem imagem mantém o nome e o aviso na lista e na ficha', async ({ page }) => {
+  test('item do lote revisado carrega a imagem na lista e na ficha nos dois idiomas', async ({ page }) => {
+    await searchItem(page, 'Abóbora em Conserva')
+    await expectLoadedIcon(searchRow(page, 'Abóbora em Conserva'), 'Abóbora em Conserva', 'pickled-pumpkin.png')
+    await searchRow(page, 'Abóbora em Conserva').click()
+
+    const sheet = page.locator('.sheet-heading')
+    await expect(sheet.getByRole('heading', { name: 'Abóbora em Conserva', level: 1 })).toBeVisible()
+    await expectLoadedIcon(sheet, 'Abóbora em Conserva', 'pickled-pumpkin.png')
+    await expect(sheet.getByText('Este é o ícone do jogo, disponível na wiki.', { exact: true })).toBeVisible()
+
+    await page.locator('#language-select').selectOption('en')
+    await expect(sheet.getByRole('heading', { name: 'Pickled pumpkin', exact: true })).toBeVisible()
+    await expect(sheet.getByRole('img', { name: 'Game icon: Pickled pumpkin', exact: true })).toHaveAttribute(
+      'src',
+      '/coral-compass/catalog/icons/pickled-pumpkin.png',
+    )
+    await expect(sheet.getByText('This is the game icon, available on the wiki.', { exact: true })).toBeVisible()
+    await expect(sheet.getByText('The icon is not in the catalog.', { exact: true })).toHaveCount(0)
+  })
+
+  test('item sem imagem no catálogo mantém o nome e o aviso na lista e na ficha', async ({ page }) => {
+    await markIconsMissing(page, ['pickled-pumpkin'])
+    await openApp(page)
     await searchItem(page, 'Abóbora em Conserva')
     await expectMissingIcon(searchRow(page, 'Abóbora em Conserva'))
     await searchRow(page, 'Abóbora em Conserva').click()
@@ -83,15 +128,32 @@ test.describe('ícones recuperados', () => {
     await expect(sheet.getByRole('img')).toBeVisible()
   })
 
-  test('grupo com imagem própria mostra o ícone e grupo sem imagem mantém nome e aviso', async ({ page }) => {
+  test('árvore reutiliza o ícone da semente e grupo manual mostra o próprio ícone', async ({ page }) => {
+    await searchItem(page, 'Árvore de bordo')
+    await expectLoadedIcon(searchRow(page, 'Árvore de bordo'), 'Árvore de bordo', 'maple-seeds.png')
+    await searchRow(page, 'Árvore de bordo').click()
+    await expectLoadedIcon(page.locator('.sheet-heading'), 'Árvore de bordo', 'maple-seeds.png')
+
+    await gotoTab(page, 'receitas')
+    await openCompostRecipe(page)
+    await expectLoadedIcon(ingredientRow(page, 'Qualquer Produto Orgânico'), 'Qualquer Produto Orgânico', 'any-organic.png')
+  })
+
+  test('grupo com imagem própria mostra o ícone', async ({ page }) => {
     await gotoTab(page, 'receitas')
     await openRecipe(page, 'Aroma para criaturas rastejantes')
     await expectLoadedIcon(ingredientRow(page, 'Qualquer Flor'), 'Qualquer Flor', 'any-flower.png')
 
     await page.getByRole('button', { name: 'Voltar às receitas' }).click()
-    await page.locator('#recipe-name').fill('Adubo')
-    await page.locator('.recipe-row').filter({ hasText: 'Qualquer Produto Orgânico' }).click()
-    await expect(page.getByRole('heading', { name: 'Adubo', level: 1 })).toBeVisible()
+    await openCompostRecipe(page)
+    await expectLoadedIcon(ingredientRow(page, 'Qualquer Produto Orgânico'), 'Qualquer Produto Orgânico', 'any-organic.png')
+  })
+
+  test('grupo sem imagem no catálogo mantém o nome e o aviso', async ({ page }) => {
+    await markIconsMissing(page, ['any-organic'])
+    await openApp(page)
+    await gotoTab(page, 'receitas')
+    await openCompostRecipe(page)
     await expectMissingIcon(ingredientRow(page, 'Qualquer Produto Orgânico'))
   })
 })
