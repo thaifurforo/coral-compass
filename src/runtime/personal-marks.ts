@@ -21,8 +21,8 @@ export function setMuseumDonated(
   input: { itemId: string; donated: unknown },
   options: PersonalMarkRuntimeOptions,
 ): PersonalMarkWriteResult {
-  return changeStartedPersonalState(options, (state) => applyMuseumDonated(
-    options.started.catalog,
+  return changeStartedPersonalState(options, (state, catalog) => applyMuseumDonated(
+    catalog,
     state,
     input.itemId,
     input.donated,
@@ -33,8 +33,8 @@ export function setOfferingCompleted(
   input: { offeringId: string; completed: unknown },
   options: PersonalMarkRuntimeOptions,
 ): PersonalMarkWriteResult {
-  return changeStartedPersonalState(options, (state) => applyOfferingCompleted(
-    options.started.catalog,
+  return changeStartedPersonalState(options, (state, catalog) => applyOfferingCompleted(
+    catalog,
     state,
     input.offeringId,
     input.completed,
@@ -45,8 +45,8 @@ export function setPreference(
   input: { itemId: string; preference: unknown },
   options: PersonalMarkRuntimeOptions,
 ): PersonalMarkWriteResult {
-  return changeStartedPersonalState(options, (state) => applyPreference(
-    options.started.catalog,
+  return changeStartedPersonalState(options, (state, catalog) => applyPreference(
+    catalog,
     state,
     input.itemId,
     input.preference,

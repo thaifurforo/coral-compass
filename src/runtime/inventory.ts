@@ -61,8 +61,8 @@ export function setInventoryQuantity(
   input: { itemId: string; quantity: unknown },
   options: InventoryRuntimeOptions,
 ): InventoryWriteResult {
-  return changeStartedPersonalState(options, (state) => applyInventoryQuantity(
-    options.started.catalog,
+  return changeStartedPersonalState(options, (state, catalog) => applyInventoryQuantity(
+    catalog,
     state,
     input.itemId,
     input.quantity,
@@ -73,8 +73,8 @@ export function setUtensilOwned(
   input: { utensilId: string; owned: boolean },
   options: InventoryRuntimeOptions,
 ): InventoryWriteResult {
-  return changeStartedPersonalState(options, (state) => applyUtensilOwned(
-    options.started.catalog,
+  return changeStartedPersonalState(options, (state, catalog) => applyUtensilOwned(
+    catalog,
     state,
     input.utensilId,
     input.owned,
@@ -85,8 +85,8 @@ export function setMachineOwned(
   input: { machineId: string; owned: boolean },
   options: InventoryRuntimeOptions,
 ): InventoryWriteResult {
-  return changeStartedPersonalState(options, (state) => applyMachineOwned(
-    options.started.catalog,
+  return changeStartedPersonalState(options, (state, catalog) => applyMachineOwned(
+    catalog,
     state,
     input.machineId,
     input.owned,
@@ -97,8 +97,8 @@ export function setMasteryLevel(
   input: { masteryId: string; level: unknown },
   options: InventoryRuntimeOptions,
 ): InventoryWriteResult {
-  return changeStartedPersonalState(options, (state) => applyMasteryLevel(
-    options.started.catalog,
+  return changeStartedPersonalState(options, (state, catalog) => applyMasteryLevel(
+    catalog,
     state,
     input.masteryId,
     input.level,

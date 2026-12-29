@@ -27,10 +27,10 @@ export function currentAppSession(): RuntimeSession | null {
   return session
 }
 
-export function personalStateSession(options: PersonalStateRuntimeOptions, catalog?: CatalogDocument): RuntimeSession | null {
+export function personalStateSession(options: PersonalStateRuntimeOptions): RuntimeSession | null {
   const storage = options.personalStateRepository ?? options.personalStorage
   const sessionStorage = session?.options.personalStateRepository ?? session?.options.personalStorage
-  return session && storage === sessionStorage && (!catalog || catalog === session.catalog) ? session : null
+  return storage === sessionStorage ? session : null
 }
 
 export function updateAppSession(current: RuntimeSession, personalState: PlayerState, pendingWrite: boolean): void {

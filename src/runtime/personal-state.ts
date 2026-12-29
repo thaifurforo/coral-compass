@@ -16,6 +16,7 @@ import type {
   PersonalStorage,
   PlayerState,
 } from '../types/player-state.ts'
+import type { CatalogDocument } from '../types/catalog.ts'
 import { personalStateSession, updateAppSession } from './app-session.ts'
 import type { StartedApp } from './start-app.ts'
 
@@ -84,11 +85,12 @@ type PersonalChange =
 
 export function changeStartedPersonalState(
   options: StartedWriteOptions,
-  change: (state: PlayerState) => PersonalChange,
+  change: (state: PlayerState, catalog: CatalogDocument) => PersonalChange,
 ): { ok: true; started: StartedApp } | { ok: false; error: { message: string } | PersonalStateError } {
   const { started } = options
-  const session = personalStateSession(options, started.catalog)
-  const applied = change(session?.personalState ?? started.personalState)
+  const session = personalStateSession(options)
+  const { personalState, catalog } = session ?? started
+  const applied = change(personalState, catalog)
   if (!applied.ok) {
     return applied
   }
@@ -102,6 +104,7 @@ export function changeStartedPersonalState(
     ok: true,
     started: {
       ...started,
+      ...(session && { catalog, catalogVersion: catalog.manifest.catalogVersion, terms: catalog.terms }),
       language: applied.state.language,
       personalState: applied.state,
       persistenceError: null,

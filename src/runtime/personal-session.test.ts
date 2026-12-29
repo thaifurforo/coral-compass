@@ -3,12 +3,15 @@ import { assert, expect, test } from 'vitest'
 import { PERSONAL_STORAGE_KEY } from '../config/app.ts'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
-import { currentAppSession } from './app-session.ts'
+import { createPersonalStateRepository } from '../repository/player-state-store.ts'
+import type { CatalogDocument } from '../types/catalog.ts'
+import { clearAppSession, currentAppSession } from './app-session.ts'
 import { getCalendarForm, setCalendar } from './calendar.ts'
 import { setInventoryQuantity, setMachineOwned, setMasteryLevel, setUtensilOwned } from './inventory.ts'
 import { setGiftScope } from './gift-settings.ts'
 import { setMuseumDonated, setOfferingCompleted, setPreference } from './personal-marks.ts'
-import { clearPlayerState, exportPlayerState, importPlayerState, setLanguage, startApp } from './start-app.ts'
+import type { StartedWriteOptions } from './personal-state.ts'
+import { clearPlayerState, exportPlayerState, importPlayerState, setLanguage, startApp, type StartAppOptions } from './start-app.ts'
 
 const catalogReader = createFileCatalogReader(fileURLToPath(new URL('../../catalog', import.meta.url)))
 const date = {
@@ -108,6 +111,90 @@ test('exportar mantém o erro de leitura e não substitui os bytes gravados, mes
   expect(exportPlayerState(options)).toMatchObject({ ok: false, error: { code: 'unavailable' } })
   options.personalStorage.getItem = read
   expect(storage.getItem(PERSONAL_STORAGE_KEY)).toBe(saved)
+})
+
+test.each([
+  ['estoque', (options) => setInventoryQuantity({ itemId: 'shrimp', quantity: 2 }, options), { inventory: { turnip: 4, shrimp: 2 } }],
+  ['museu', (options) => setMuseumDonated({ itemId: 'shrimp', donated: true }, options), { museumMarks: { shrimp: true } }],
+  ['presentes', (options) => setGiftScope('save-known', options), { giftScope: 'save-known' }],
+] satisfies ReadonlyArray<[string, (options: StartedWriteOptions) => { ok: boolean }, object]>)(
+  '%s de um retrato antigo grava sobre a sessão recarregada do mesmo armazenamento',
+  async (_path, change, expected) => {
+    const { started, options, storage, writeOptions } = await openSession()
+    const reloaded = await startApp({ catalogReader, ...options })
+    assert(reloaded.ok)
+    expect(reloaded.catalog).not.toBe(started.catalog)
+    expect(setInventoryQuantity({ itemId: 'turnip', quantity: 4 }, { ...options, started: reloaded }).ok).toBe(true)
+
+    expect(change(writeOptions)).toMatchObject({ ok: true, started: { personalState: expected } })
+    const current = currentAppSession()?.personalState
+    expect(current).toMatchObject(expected)
+    expect(current?.inventory.turnip).toBe(4)
+    expect(JSON.parse(storage.getItem(PERSONAL_STORAGE_KEY)!)).toEqual(current)
+    const exported = exportPlayerState(options)
+    assert(exported.ok)
+    expect(JSON.parse(exported.file.contents)).toEqual(current)
+  },
+)
+
+test('valida a alteração contra o catálogo ativo e devolve seus metadados na próxima gravação aceita', async () => {
+  const { started, options, storage, writeOptions } = await openSession()
+  const reloaded = await startApp({
+    ...options,
+    catalogReader: {
+      async readCatalogText() {
+        const document: CatalogDocument = JSON.parse(await catalogReader.readCatalogText())
+        const shrimp = document.items.find((item) => item.id === 'shrimp')
+        assert(shrimp)
+        shrimp.museumDonatable = false
+        return JSON.stringify(document)
+      },
+    },
+  })
+  assert(reloaded.ok)
+  expect(started.catalog.items.find((item) => item.id === 'shrimp')?.museumDonatable).toBe(true)
+  const refused = setMuseumDonated({ itemId: 'shrimp', donated: true }, writeOptions)
+  expect(refused).toMatchObject({ ok: false, error: { message: 'Este item não pode ser doado no museu.' } })
+  expect(storage.getItem(PERSONAL_STORAGE_KEY)).toBeNull()
+  const accepted = setInventoryQuantity({ itemId: 'shrimp', quantity: 2 }, writeOptions)
+  assert(accepted.ok)
+  expect(accepted.started.catalog).toBe(reloaded.catalog)
+  expect(accepted.started.terms).toBe(reloaded.terms)
+  expect(accepted.started.catalogVersion).toBe(reloaded.catalogVersion)
+})
+
+test('o repositório injetado determina a sessão, independentemente do armazenamento secundário', async () => {
+  const storage = createMemoryPersonalStorage()
+  const otherStorage = createMemoryPersonalStorage()
+  const personalStateRepository = createPersonalStateRepository(storage)
+  const options: StartAppOptions = { catalogReader, personalStateRepository, personalStorage: storage }
+  const started = await startApp(options)
+  assert(started.ok)
+  const reloaded = await startApp({ ...options, personalStorage: otherStorage })
+  assert(reloaded.ok)
+  expect(setInventoryQuantity({ itemId: 'turnip', quantity: 4 }, { ...options, started: reloaded }).ok).toBe(true)
+  const accepted = setInventoryQuantity({ itemId: 'shrimp', quantity: 2 }, { ...options, started })
+  expect(accepted).toMatchObject({ ok: true, started: { personalState: { inventory: { turnip: 4, shrimp: 2 } } } })
+  expect(JSON.parse(storage.getItem(PERSONAL_STORAGE_KEY)!).inventory).toEqual({ turnip: 4, shrimp: 2 })
+  expect(otherStorage.getItem(PERSONAL_STORAGE_KEY)).toBeNull()
+})
+
+test('gravações sem sessão correspondente não leem nem alteram o estado de outro armazenamento', async () => {
+  const first = await openSession()
+  const second = await openSession()
+  expect(setInventoryQuantity({ itemId: 'turnip', quantity: 4 }, second.writeOptions).ok).toBe(true)
+  expect(setInventoryQuantity({ itemId: 'shrimp', quantity: 2 }, first.writeOptions).ok).toBe(true)
+  expect(JSON.parse(first.storage.getItem(PERSONAL_STORAGE_KEY)!).inventory).toEqual({ shrimp: 2 })
+  expect(JSON.parse(second.storage.getItem(PERSONAL_STORAGE_KEY)!).inventory).toEqual({ turnip: 4 })
+  expect(currentAppSession()?.personalState.inventory).toEqual({ turnip: 4 })
+})
+
+test('uma operação explícita sem sessão continua aceitando o retrato informado', async () => {
+  const { storage, writeOptions } = await openSession()
+  clearAppSession()
+  expect(setInventoryQuantity({ itemId: 'shrimp', quantity: 2 }, writeOptions).ok).toBe(true)
+  expect(JSON.parse(storage.getItem(PERSONAL_STORAGE_KEY)!).inventory).toEqual({ shrimp: 2 })
+  expect(currentAppSession()).toBeNull()
 })
 
 test.each([
