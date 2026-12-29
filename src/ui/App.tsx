@@ -97,9 +97,7 @@ export function App() {
   useEffect(() => {
     void startApp().then((result) => {
       setStarted(result)
-      if (result.ok) {
-        setLanguage(result.language)
-      }
+      setLanguage(result.language)
     })
   }, [])
 
@@ -110,6 +108,7 @@ export function App() {
   const text = copy[language]
   const personalState = started?.ok ? started.personalState : null
   const calendarForm = started?.ok ? getCalendarForm(language) : null
+  const calendarVisible = tab === 'calendario' && !personalOpen && !settingsOpen
   const dateText = dateSummaryText(
     {
       day: personalState?.day ?? null,
@@ -277,7 +276,7 @@ export function App() {
       </nav>
 
       <main className="content">
-        {started?.ok && started.persistenceError ? (
+        {started?.ok && started.persistenceError && !calendarVisible ? (
           <section className="status-state">
             <p className="alert" role="alert">
               {personalErrorText(started.persistenceError, language)}
@@ -400,7 +399,6 @@ export function App() {
           />
         ) : tab === 'receitas' ? (
           <RecipesScreen
-            key={language}
             language={language}
             started={started}
             onStartedChange={(next) => {
@@ -430,22 +428,16 @@ export function App() {
         ) : (
           <CalendarScreen
             language={language}
-            onCalendarSaved={(date) => {
+            persistenceError={started.persistenceError}
+            onCalendarApplied={({ personalState, persistenceError }) => {
               setStarted((current) => {
                 if (!current?.ok) {
                   return current
                 }
                 return {
                   ...current,
-                  personalState: {
-                    ...current.personalState,
-                    day: date.day,
-                    season: date.season,
-                    year: date.year,
-                    townRank: date.townRank,
-                    greenhouseUnlocked: date.greenhouseUnlocked,
-                    oceanFarmUnlocked: date.oceanFarmUnlocked,
-                  },
+                  personalState,
+                  persistenceError,
                 }
               })
             }}

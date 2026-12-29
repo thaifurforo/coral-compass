@@ -1,19 +1,15 @@
 import { useState } from 'react'
-import { getCalendarErrorText, getCalendarForm, listPlantings, setCalendar } from '../runtime/calendar.ts'
+import { getCalendarErrorText, getCalendarForm, listPlantings, setCalendar, type SetCalendarResult } from '../runtime/calendar.ts'
 import type { CalendarValidationError, PlantingRow } from '../types/calendar.ts'
+import type { PersonalStateError } from '../types/player-state.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
+import { personalErrorText } from './error-text.ts'
 
 type CalendarScreenProps = {
   language: UiLanguage
-  onCalendarSaved: (state: {
-    day: number | null
-    season: string | null
-    year: number | null
-    townRank: string | null
-    greenhouseUnlocked: boolean
-    oceanFarmUnlocked: boolean
-  }) => void
+  persistenceError: PersonalStateError | null
+  onCalendarApplied: (result: Extract<SetCalendarResult, { ok: true }>) => void
 }
 
 function PlantingIcon({ row, altPrefix, missingLabel }: { row: PlantingRow; altPrefix: string; missingLabel: string }) {
@@ -44,7 +40,7 @@ function PlantingCard({ row, altPrefix, missingLabel, unconfirmedLabel }: { row:
   )
 }
 
-export function CalendarScreen({ language, onCalendarSaved }: CalendarScreenProps) {
+export function CalendarScreen({ language, persistenceError, onCalendarApplied }: CalendarScreenProps) {
   const text = copy[language]
   const form = getCalendarForm(language)
   const [dayInput, setDayInput] = useState(form?.day != null ? String(form.day) : '')
@@ -81,14 +77,7 @@ export function CalendarScreen({ language, onCalendarSaved }: CalendarScreenProp
     }
 
     setErrorField(null)
-    onCalendarSaved({
-      day: result.personalState.day,
-      season: result.personalState.season,
-      year: result.personalState.year,
-      townRank: result.personalState.townRank,
-      greenhouseUnlocked: result.personalState.greenhouseUnlocked,
-      oceanFarmUnlocked: result.personalState.oceanFarmUnlocked,
-    })
+    onCalendarApplied(result)
   }
 
   return (
@@ -173,6 +162,7 @@ export function CalendarScreen({ language, onCalendarSaved }: CalendarScreenProp
         </button>
       </form>
       {errorField ? <p className="alert" role="alert">{getCalendarErrorText(errorField, language)}</p> : null}
+      {persistenceError ? <p className="alert" role="alert">{personalErrorText(persistenceError, language)}</p> : null}
       {language === 'pt-BR' && form &&
       [...form.seasons, ...form.townRanks].some((option) => !option.displayName.ptBrResolved) ? (
         <p className="alert">{text.calendarUnconfirmed}</p>
