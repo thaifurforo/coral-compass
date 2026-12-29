@@ -90,7 +90,7 @@ test('T-49 e T-52: une grafias, bloqueia conflito entre fichas e reingere a mesm
   assert.deepEqual(ingestNpcGifts(first.output, snapshot, {}).output, first.output)
 })
 
-test('T-52: a ingestão resolve Kiracha pelo item e mantém Beer ambíguo só na conferência', () => {
+test('T-52: a ingestão usa os graus do jogo para Beer e Kiracha sauce sem vincular a linha Kiracha', () => {
   const items = [{ id: 'beer', termId: 'beer' }, { id: 'kiracha-sauce', termId: 'kiracha-sauce' }]
   const npcs = [{ id: 'archie', termId: 'archie' }, { id: 'king-krakatoa', termId: 'king-krakatoa' }]
   const terms = [
@@ -119,13 +119,15 @@ test('T-52: a ingestão resolve Kiracha pelo item e mantém Beer ambíguo só na
   }
   const result = ingestNpcGifts(catalog, capture, { Beer: ['Item universally liked', 'Hated gift by Archie'] })
   assert.deepEqual(result.output.giftPreferences, [
-    { npcId: 'archie', itemId: 'beer', grade: 'hate', kind: 'own', sourceId: 'gift-fandom-beer' },
-    { npcId: 'king-krakatoa', itemId: 'kiracha-sauce', grade: 'hate', kind: 'own', sourceId: 'gift-oficial-npc-king-krakatoa' },
+    { npcId: 'archie', itemId: 'beer', grade: 'hate', kind: 'own', sourceId: 'gift-jogo-t52' },
+    { npcId: 'king-krakatoa', itemId: 'kiracha-sauce', grade: 'like', kind: 'own', sourceId: 'gift-jogo-t52' },
   ])
-  assert.equal(result.pairs.find((pair) => pair.npcId === 'archie' && pair.itemId === 'beer').step, 'c')
-  assert.equal(result.pairs.find((pair) => pair.npcId === 'king-krakatoa' && pair.itemId === 'kiracha-sauce').step, 'b')
+  assert.equal(result.pairs.find((pair) => pair.npcId === 'king-krakatoa' && pair.itemId === 'beer').grade, 'like')
+  assert.equal(result.output.items.some(({ id }) => id === 'aged-beer'), false)
   assert.deepEqual(result.report.ambiguousRows.map(({ label }) => label), ['Beer'])
+  assert.deepEqual(result.report.unlinkedRows.map(({ label }) => label), ['Kiracha'])
   assert.deepEqual(result.report.conflictingPairs, [])
+  assert.deepEqual(ingestNpcGifts(result.output, capture, { Beer: ['Item universally liked', 'Hated gift by Archie'] }).output, result.output)
 })
 
 test('T-67: reingestão preserva versão e notas do manifesto do catálogo', () => {

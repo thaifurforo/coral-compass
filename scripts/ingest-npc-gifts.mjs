@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { gzipSync } from 'node:zlib'
 import { wikiTitleOverrideForItem } from './item-wiki-title-overrides.mjs'
+import { t52ConfirmedGenerals, t52ConfirmedPairs, t52GiftSource } from './t52-gift-confirmations.mjs'
 import { slug } from './wiki-item-type-utils.mjs'
 import { confirmedGiftGroups } from './wiki-npc-gift-groups.mjs'
 import {
@@ -22,7 +23,6 @@ const itemAliases = {
   'green smoothies': 'green smoothie', pancake: 'pancakes', 'coffee beans': 'coffee bean',
   'monk fish (angler)': 'monkfish', // Lista Fish e o mesmo ícone 841 da tabela de Theo.
   'c.i. jo': 'ci jo', // Tipo Artifacts, lista Artifact e ícone CI JO.
-  kiracha: 'kiracha sauce', // King Krakatoa § Gifts: ícone Kiracha_sauce.png, Mason jar, Hot pepper e descrição da ficha.
 }
 
 function append(map, key, value) {
@@ -31,6 +31,7 @@ function append(map, key, value) {
 }
 
 const pairKey = (npcId, itemId) => `${npcId}:${itemId}`
+const confirmedFact = (grade) => grade && { grade, source: t52GiftSource }
 const unique = (values) => [...new Set(values)]
 const sorted = (values) => [...values].sort()
 const tally = (values) => {
@@ -237,8 +238,14 @@ export function ingestNpcGifts(catalog, snapshot, fandomSnapshot, baseline = cat
     pages, categories: official.categories, inputs: official.inputs, itemFor,
   })
   const characters = characterFacts({ pages, npcFor, itemFor, groupData, officialSource, report })
-  const runtimeSources = new Map(catalog.sources.filter(({ id }) => !/^gift-(?:oficial|fandom)-/.test(id)).map((source) => [source.id, source]))
+  const runtimeSources = new Map(catalog.sources
+    .filter(({ id }) => !/^gift-(?:oficial|fandom)-/.test(id) && id !== t52GiftSource.id)
+    .map((source) => [source.id, source]))
   const sourceIdFor = (source) => {
+    if (source === t52GiftSource) {
+      runtimeSources.set(source.id, source)
+      return source.id
+    }
     const id = `gift-${source.wiki}-${source.character ? 'npc-' : ''}${slug(source.page)}`
     const host = source.wiki === 'oficial' ? 'coralisland.wiki' : 'coralisland.fandom.com'
     const url = `https://${host}/wiki/${encodeURIComponent(source.page.replaceAll(' ', '_'))}`
@@ -258,6 +265,7 @@ export function ingestNpcGifts(catalog, snapshot, fandomSnapshot, baseline = cat
     const officialFacts = official.facts.get(itemId)
     const fandomFacts = fandom.get(itemId)
     const officialGeneral = officialFacts?.general
+    const confirmedGeneral = confirmedFact(t52ConfirmedGenerals.get(itemId))
     const fandomGeneral = fandomFacts?.general ?? []
     if (officialGeneral && fandomGeneral.some(({ grade }) => grade !== officialGeneral.grade)) {
       report.generalDisagreements.push({ itemId, officialGeneral, fandomGeneral })
@@ -266,9 +274,12 @@ export function ingestNpcGifts(catalog, snapshot, fandomSnapshot, baseline = cat
     for (const npcId of npcIds) {
       const key = pairKey(npcId, itemId)
       const inOfficialScope = npcId !== 'gort' && officialScope.has(npcId)
-      const general = (inOfficialScope && officialGeneral) || (fandomGeneral.length === 1 ? fandomGeneral[0] : null)
+      const general = (inOfficialScope && (confirmedGeneral ?? officialGeneral))
+        || (fandomGeneral.length === 1 ? fandomGeneral[0] : null)
       const resolved = resolveGiftPair({
         gort: npcId === 'gort', officialGeneral: inOfficialScope ? officialGeneral : null, fandomGeneral,
+        confirmedOwn: confirmedFact(t52ConfirmedPairs.get(key)),
+        confirmedGeneral: inOfficialScope ? confirmedGeneral : null,
         officialOwn: [...(officialFacts?.own.get(npcId) ?? []), ...(characters.own.get(key) ?? [])],
         officialGroups: characters.groupFacts.get(key),
         fandomOwn: fandomFacts?.own.get(npcId),
@@ -313,7 +324,8 @@ export function ingestNpcGifts(catalog, snapshot, fandomSnapshot, baseline = cat
   const byNpc = new Map()
   for (const pair of pairs) append(byNpc, pair.npcId, pair)
   const byGrade = (rows) => tally(rows.map(({ grade }) => grade ?? 'sem informação'))
-  const byStep = (rows) => Object.fromEntries([...('abcdef')].map((step) => [step, byGrade(rows.filter((row) => row.step === step))]))
+  const byStep = (rows) => Object.fromEntries(['a', 'jogo', 'b', 'c', 'd', 'e', 'f']
+    .map((step) => [step, byGrade(rows.filter((row) => row.step === step))]))
   const officialGenerals = [...official.facts.values()].flatMap(({ general }) => general ? [general.grade] : [])
   const previousGiftItems = new Set(baseline.giftPreferences.map(({ itemId }) => itemId))
   const summary = {
@@ -329,6 +341,7 @@ export function ingestNpcGifts(catalog, snapshot, fandomSnapshot, baseline = cat
     deltas: Object.fromEntries(Object.entries(deltas).map(([key, rows]) => [key, rows.length])),
     conference: Object.fromEntries(Object.entries(report).filter(([, rows]) => Array.isArray(rows)).map(([key, rows]) => [key, rows.length])),
   }
+  const existingSourceIds = new Set(catalog.sources.map(({ id }) => id))
   const output = {
     ...catalog,
     manifest: {
@@ -340,7 +353,10 @@ export function ingestNpcGifts(catalog, snapshot, fandomSnapshot, baseline = cat
     ingredientGroups: [...originalGroups, ...[...groupData.groups.keys()].map((id) => ({ id, giftOnly: true }))],
     ingredientGroupMembers: [...originalMembers, ...[...groupData.groups].flatMap(([groupId, { members }]) =>
       sorted(members.keys()).map((itemId) => ({ groupId, itemId })))],
-    sources: [...runtimeSources.values()],
+    sources: [
+      ...catalog.sources.flatMap(({ id }) => runtimeSources.has(id) ? [runtimeSources.get(id)] : []),
+      ...[...runtimeSources.values()].filter(({ id }) => !existingSourceIds.has(id)),
+    ],
     fieldTraces: [
       ...catalog.fieldTraces.filter((trace) => trace.fieldName !== 'giftPreference'),
       ...[...itemSources].map(([entityId, sourceId]) => ({ entityKind: 'item', entityId, fieldName: 'giftPreference', sourceId })),

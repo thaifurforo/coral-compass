@@ -54,15 +54,42 @@ test('CA-PRE.1 e CA-PRE.5: resumo agrupa os graus e só lista exceções visíve
   expect(almond.preferences.map(({ npcId }) => npcId)).toEqual(['sunny', 'emily'])
   expect(giftPreferencesForItem({ ...input, itemId: 'ball-of-goop' }).giftUniversal?.message).toBe('Todos gostam')
   const beer = giftPreferencesForItem({ ...input, itemId: 'beer' })
-  expect(beer.giftUniversal).toBeNull()
-  expect(beer.preferences.find(({ npcId }) => npcId === 'gort')?.grade).toBe('like')
+  expect(beer.giftUniversal?.grade).toBe('like')
+  expect(beer.giftUniversal?.exceptionNames).toContain('Archie')
+  expect(beer.giftUniversal?.exceptionNames).not.toContain('Gort')
   expect(beer.preferences.find(({ npcId }) => npcId === 'archie')?.grade).toBe('hate')
   const pear = giftPreferencesForItem({ ...input, itemId: 'pear-juice' })
   expect(pear.giftUniversal?.exceptionNames).toContain('Gort')
   expect(pear.preferences.some(({ npcId }) => npcId === 'gort')).toBe(false)
   const barley = giftPreferencesForItem({ ...input, itemId: 'barley' })
-  expect(barley.giftUniversal?.grade).toBe('like')
-  expect(barley.preferences.find(({ npcId }) => npcId === 'gort')?.grade).toBe('dislike')
+  expect(barley.giftUniversal?.grade).toBe('dislike')
+  expect(barley.giftUniversal?.exceptionNames).not.toContain('Gort')
+})
+
+test('Macy tem par próprio para Coconut e só aparece como exceção neutra em Coral tall coconut', async () => {
+  const input = { catalog: await catalog(), language: 'pt-BR' as const, personalState: state }
+  const macy = getNpcGifts({ ...input, npcId: 'macy' })
+  if (!macy.ok) throw new Error(macy.error.message)
+  const dislikes = macy.gifts.groups.find(({ grade }) => grade === 'dislike')
+  expect(dislikes?.items).toContainEqual(expect.objectContaining({ itemId: 'coconut' }))
+  expect(macy.gifts.groups.flatMap(({ items, universalItems }) => [...items, ...universalItems]))
+    .not.toContainEqual(expect.objectContaining({ itemId: 'coral-tall-coconut' }))
+  const coconut = giftPreferencesForItem({ ...input, itemId: 'coconut' })
+  expect(coconut.preferences).toContainEqual(expect.objectContaining({ npcId: 'macy', grade: 'dislike' }))
+  const coralTall = giftPreferencesForItem({ ...input, itemId: 'coral-tall-coconut' })
+  expect(coralTall.giftUniversal?.exceptionNames).toContain('Macy')
+  expect(coralTall.preferences).not.toContainEqual(expect.objectContaining({ npcId: 'macy' }))
+})
+
+test('Eva mantém Amaranth entre os próprios em Gosta apesar da geral Não gosta', async () => {
+  const input = { catalog: await catalog(), language: 'pt-BR' as const, personalState: state }
+  const eva = getNpcGifts({ ...input, npcId: 'eva' })
+  if (!eva.ok) throw new Error(eva.error.message)
+  const likes = eva.gifts.groups.find(({ grade }) => grade === 'like')
+  expect(likes?.items).toContainEqual(expect.objectContaining({ itemId: 'amaranth' }))
+  const amaranth = giftPreferencesForItem({ ...input, itemId: 'amaranth' })
+  expect(amaranth.giftUniversal?.grade).toBe('dislike')
+  expect(amaranth.preferences).toContainEqual(expect.objectContaining({ npcId: 'eva', grade: 'like' }))
 })
 
 test('RF-PRE.3: as duas consultas expõem os mesmos pares visíveis em todo o catálogo', async () => {
@@ -96,7 +123,7 @@ test('RF-PRE.3: as duas consultas expõem os mesmos pares visíveis em todo o ca
       byItem.set(key, row.grade)
     }
   }
-  expect(byNpc.size).toBe(55_922)
+  expect(byNpc.size).toBe(55_948)
   expect(byItem.size).toBe(byNpc.size)
   expect([...byNpc].filter(([key, grade]) => byItem.get(key) !== grade)).toEqual([])
 })

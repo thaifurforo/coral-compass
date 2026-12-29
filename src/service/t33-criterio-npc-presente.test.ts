@@ -123,8 +123,13 @@ test('cada fato de presente publicado aponta para uma das fontes da regra por pa
     if (row.grade === undefined) continue
     const source = sources.get(row.sourceId ?? '')
     expect(source, row.itemId).toBeTruthy()
-    expect(source?.kind, row.sourceId).toBe('wiki')
-    expect(source?.url, row.sourceId).toMatch(/^https:\/\/(?:coralisland\.wiki|coralisland\.fandom\.com)\//)
+    if (row.sourceId === 'gift-jogo-t52') {
+      expect(source?.kind).toBe('game-gift')
+      expect(source?.url).toBe('https://github.com/thaifurforo/coral-compass/issues/194')
+    } else {
+      expect(source?.kind, row.sourceId).toBe('wiki')
+      expect(source?.url, row.sourceId).toMatch(/^https:\/\/(?:coralisland\.wiki|coralisland\.fandom\.com)\//)
+    }
   }
 })
 
@@ -140,9 +145,9 @@ test('a Fandom fornece os próprios declarados de Gort e de Eva quando a oficial
   ]))
 })
 
-test('a divergência de Barley preserva as duas gerais em escopos distintos', () => {
+test('Barley tem a geral conferida no jogo e preserva a fonte exclusiva de Gort', () => {
   expect(published.giftUniversalPreferences?.filter((row) => row.itemId === 'barley')).toEqual([
-    { itemId: 'barley', grade: 'like', sourceId: 'gift-oficial-barley', excludedNpcIds: ['gort'] },
+    { itemId: 'barley', grade: 'dislike', sourceId: 'gift-jogo-t52', excludedNpcIds: ['gort'] },
     { itemId: 'barley', grade: 'dislike', sourceId: 'gift-fandom-barley', npcIds: ['gort'] },
   ])
 })
@@ -178,9 +183,9 @@ test('CA-PM-06a.3 limite: colisão de termo publica lily-npc e preserva o item l
   expect((published.giftPreferences ?? []).some((row) => row.npcId === 'lily-npc')).toBe(true)
 })
 
-test('o catálogo também guarda neutros e bloqueios para resolver a visibilidade', () => {
+test('o catálogo guarda neutros e publica os graus dos pares antes bloqueados', () => {
   const grades = new Set((published.giftPreferences ?? []).map((row) => row.grade))
-  expect(grades).toEqual(new Set(['dislike', 'hate', 'like', 'love', 'neutral', undefined]))
+  expect(grades).toEqual(new Set(['dislike', 'hate', 'like', 'love', 'neutral']))
 })
 
 test('CA-PRE.5: neutros da Couve-flor sobrepõem sua geral gosta', () => {

@@ -5,6 +5,7 @@ import * as gifts from './wiki-npc-gift-utils.mjs'
 
 const official = (grade) => ({ grade, source: 'official' })
 const fandom = (grade) => ({ grade, source: 'fandom' })
+const confirmed = (grade) => ({ grade, source: 'jogo' })
 const resolve = (input) => {
   const { step, grade, kind, source } = gifts.resolveGiftPair(input)
   return [step, grade, kind, source]
@@ -28,6 +29,26 @@ test('b: conflito entre graus oficiais confirmados não cai na geral', () => {
   ]) {
     assert.deepEqual(resolve({ ...input, officialGeneral: official('like') }), ['b', null, null, null])
   }
+})
+
+test('conferência nominal neutra fecha o par, mas Gort continua exclusivo da Fandom', () => {
+  const input = {
+    confirmedOwn: confirmed('neutral'),
+    officialOwn: [official('like'), official('hate')],
+    fandomOwn: [fandom('love')],
+    confirmedGeneral: confirmed('hate'),
+  }
+  assert.deepEqual(resolve(input).slice(1), ['neutral', 'own', 'jogo'])
+  assert.deepEqual(resolve({ ...input, gort: true }), ['a', 'love', 'own', 'fandom'])
+})
+
+test('conferência geral só vale quando o par chega à geral', () => {
+  const input = { officialGeneral: official('like'), confirmedGeneral: confirmed('dislike'), fandomGeneral: [fandom('dislike')] }
+  assert.deepEqual(resolve(input), ['d', 'dislike', 'general', 'jogo'])
+  assert.deepEqual(resolve({ ...input, officialOwn: [official('like')] }), ['b', 'like', 'own', 'official'])
+  assert.deepEqual(resolve({ ...input, fandomOwn: [fandom('like')] }), ['c', 'like', 'own', 'fandom'])
+  assert.deepEqual(resolve({ ...input, fandomOwn: [fandom('dislike')] }), ['d', 'dislike', 'general', 'jogo'])
+  assert.deepEqual(resolve({ ...input, gort: true }), ['a', 'dislike', 'general', 'fandom'])
 })
 
 test('linha oficial incerta não veta os passos c–e', () => {
@@ -96,12 +117,21 @@ test('CA-PRE.2: os pares de Decidido conferem no catálogo publicado', () => {
     ['artichoke-kimchi', 'anne', 'love', 'own', 'oficial'], ['artichoke-kimchi', 'jack', 'love', 'own', 'oficial'],
     ['artichoke-kimchi', 'lily-npc', 'love', 'own', 'oficial'], ['artichoke-kimchi', 'aaliyah', 'hate', 'own', 'oficial'],
     ['artichoke-kimchi', 'ben', 'like', 'general', 'fandom'], ['artichoke-kimchi', 'gort', 'like', 'general', 'fandom'],
-    ['barley', 'ben', 'like', 'general', 'oficial'], ['barley', 'gort', 'dislike', 'general', 'fandom'],
+    ['barley', 'ben', 'dislike', 'general', 'jogo'], ['barley', 'gort', 'dislike', 'general', 'fandom'],
     ['giant-isopod', 'agung', 'hate', 'own', 'oficial'], ['giant-isopod', 'princess-miranjani', 'hate', 'own', 'oficial'],
     ['giant-isopod', 'queen-nanda-devi', 'dislike', 'own', 'oficial'],
     ['giant-isopod', 'ben', 'dislike', 'general', 'fandom'], ['giant-isopod', 'gort', 'dislike', 'general', 'fandom'],
     ['amaranth', 'eva', 'like', 'own', 'fandom'], ['pear-juice', 'ben', 'like', 'general', 'oficial'],
-    ['kiracha-sauce', 'king-krakatoa', 'hate', 'own', 'oficial'], ['beer', 'archie', 'hate', 'own', 'fandom'],
+    ['kiracha-sauce', 'king-krakatoa', 'like', 'own', 'jogo'], ['beer', 'archie', 'hate', 'own', 'jogo'],
+    ['coconut', 'archie', 'neutral', 'own', 'jogo'], ['coral-tall-coconut', 'archie', 'like', 'general', 'oficial'],
+    ['black-truffle-oil', 'jack', 'love', 'own', 'jogo'], ['coconut', 'macy', 'dislike', 'own', 'jogo'],
+    ['whole-coconut-drink', 'macy', 'neutral', 'own', 'jogo'], ['coconut-de-mer', 'macy', 'neutral', 'own', 'jogo'],
+    ['petalia-honey', 'denali', 'neutral', 'own', 'jogo'], ['tomato', 'raj', 'like', 'own', 'jogo'],
+    ['yogurt', 'noah', 'hate', 'own', 'jogo'], ['fairy-rose', 'princess-miranjani', 'like', 'own', 'jogo'],
+    ['clam-shell', 'emma', 'love', 'own', 'jogo'], ['flame-scallop', 'emma', 'love', 'own', 'jogo'],
+    ['wool-cloth', 'emma', 'like', 'own', 'jogo'], ['goat-yogurt', 'ben', 'dislike', 'own', 'jogo'],
+    ['bell-pepper', 'oliver', 'hate', 'own', 'jogo'], ['hot-pepper', 'oliver', 'hate', 'own', 'jogo'],
+    ['bronze-ore', 'luke', 'like', 'own', 'jogo'], ['ruby', 'luke', 'like', 'own', 'jogo'],
   ]
   const resolve = (item, npc) => {
     const own = pairs.get(`${npc}:${item}`)
@@ -113,12 +143,12 @@ test('CA-PRE.2: os pares de Decidido conferem no catálogo publicado', () => {
     const actual = resolve(item, npc)
     assert.equal(actual?.grade, grade, `${npc}:${item}`)
     assert.equal(actual?.kind, kind, `${npc}:${item}`)
-    const host = new URL(sources.get(actual.sourceId).url).hostname
-    assert.equal(host, wiki === 'oficial' ? 'coralisland.wiki' : 'coralisland.fandom.com')
-  }
-  for (const [item, npc] of [['petalia-honey', 'denali'], ['tomato', 'raj'], ['yogurt', 'noah'], ['fairy-rose', 'princess-miranjani']]) {
-    assert.equal(typeof resolve(item, npc)?.reason, 'string', `${npc}:${item}`)
-    assert.equal(Object.hasOwn(resolve(item, npc), 'grade'), false, `${npc}:${item}`)
+    const source = sources.get(actual.sourceId)
+    if (wiki === 'jogo') {
+      assert.equal(source.kind, 'game-gift')
+    } else {
+      assert.equal(new URL(source.url).hostname, wiki === 'oficial' ? 'coralisland.wiki' : 'coralisland.fandom.com')
+    }
   }
   assert.equal(resolve('pear-juice', 'gort'), undefined)
   assert.ok(catalog.npcs.every(({ id }) => resolve('ball-of-goop', id)?.grade === 'like'))

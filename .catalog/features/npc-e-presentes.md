@@ -55,24 +55,27 @@ Intenção aprovada, continua valendo:
 
 ### Regra por par de presente
 
-**P-PN7, decidido em 28/12/2026.** Para cada par personagem × item, pare no primeiro caso atendido:
+**P-PN7, decidido em 28/12/2026 e complementado pela conferência no jogo (#194).** Para cada par personagem × item, pare no primeiro caso atendido:
 
 - **(a) Gort:** use o grau próprio da Fandom; na falta dele, a regra geral da Fandom; na falta dos dois, sem informação.
+- **Conferência no jogo por par:** use o grau registrado pela mantenedora para aquele personagem e item, inclusive neutro. Uma resposta individual não muda o alcance de um grupo.
 - **(b) Grau próprio na wiki oficial:** leia a ficha do item (`{{Gifted item}}`) e a seção `Gifts` da página do personagem. Se ambas derem graus diferentes por item para o mesmo par, deixe o par sem informação publicada e inclua-o na lista de conferência no jogo. Fora desse conflito, use o grau por item quando houver. Na falta dele, vale o grau do grupo da página do personagem se o item for membro e a linha não o excluir.
 - **(c) Grau próprio na Fandom:** use esse grau. É próprio se difere da regra geral da Fandom para o item ou se ela não tem regra geral.
-- **(d) Regra geral na wiki oficial:** use esse grau. Se a regra geral da Fandom discordar, inclua o item na lista de conferência no jogo.
+- **(d) Regra geral no escopo oficial:** use o grau geral conferido no jogo pela mantenedora, quando houver. Nos demais casos, use a geral da wiki oficial e encaminhe divergências com a Fandom para conferência. O grau geral conferido não reclassifica fatos próprios: a comparação do passo (c) continua usando a geral da própria Fandom.
 - **(e) Regra geral na Fandom:** use esse grau.
 - **(f) Sem informação.**
 
 Se o grau selecionado for neutro, ele encerra a busca e fica oculto. O modelo guarda a fonte e se o grau é próprio ou geral, mesmo quando os graus coincidem.
 
+A fonte `gift-jogo-t52` identifica os fatos da [conferência no jogo](../data/conferencia-t52-presentes.md#conferência-no-jogo-194). Por exemplo, a geral de Barley é não gosta para Ben e vem da conferência; Gort segue com o mesmo grau pela Fandom. Eva mantém o próprio gosta de Amaranth. Archie odeia Beer e a geral de Beer é gosta. King Krakatoa gosta de Kiracha sauce; a linha `Kiracha` da wiki permanece sem vínculo.
+
 Título diferente não é ausência. Antes de recorrer à Fandom por ausência na oficial, confira redirecionamentos, `title` do infobox, sufixos entre parênteses, overrides em `scripts/item-wiki-title-overrides.mjs`, tipo da ficha e tabelas oficiais. A [conferência dos 517](../data/scrape-previo.md#conferência-dos-517-itens-sem-página-de-mesmo-nome) registra o resultado.
 
 A decisão de 28/12/2026 sobre o passo (b) usa os mesmos `ingredientGroups` e `ingredientGroupMembers` das receitas para linhas de grupo como `All gems`. A ingestão respeita as exceções escritas na linha. Não há segundo cadastro de grupos.
 
-### Decisões de execução da T-52 (#149)
+### Decisões de execução da T-52 (#149, histórico)
 
-As decisões abaixo foram tomadas na execução da entrega (a), aplicando P-PN7 e P-PRE1. A usuária aprovou os textos novos em 29/12/2026; a conferência no jogo continua pendente.
+As decisões e exemplos abaixo registram a entrega (a), aplicando P-PN7 e P-PRE1 à captura original. Os textos novos foram aprovados em 29/12/2026; os resultados posteriores estão na [conferência no jogo](../data/conferencia-t52-presentes.md#conferência-no-jogo-194).
 
 - A precedência por item da oficial continua valendo. Na falta de fato por item, graus contraditórios de grupos com membros confirmados bloqueiam o par e vão para conferência; não se escolhe uma categoria por prioridade. Linhas de identidade ambígua ou de alcance incerto vão para conferência sem veto aos passos (c)–(e). A linha de Kimchi de Jack não substitui as fichas oficiais que confirmam diretamente os produtos.
 - O conflito interno de `Fairy rose × Princess Miranjani` na Fandom deixa o par sem informação publicada quando a precedência alcança a Fandom.
