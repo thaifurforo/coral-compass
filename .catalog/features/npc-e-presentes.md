@@ -301,7 +301,7 @@ Proposta nova CA-PRE:
 - CA-PRE.6 (efeito na tela, decidido — P-PRE1): na ficha de um NPC, dentro do grau "gosta", os presentes próprios vêm antes dos universais, e os universais ficam recolhidos até abrir. Na ficha de um item universal, aparece uma linha-resumo "Todos gostam, exceto …" em vez de 71 linhas; as exceções continuam individuais e clicáveis.
   - A entrega (a) aplica essa ordem à aba Presentes existente. Ao voltar da ficha do item, a seção continua aberta com foco no item que a abriu e retorno à posição anterior. O destino clicável das linhas de NPC da ficha do item depende da entrega da ficha do NPC (P-PN1).
 
-## Textos (proposta / rascunho)
+## Textos
 
 "Namorável" no pedido da usuária ainda **não** está confirmado como texto do jogo. Enquanto isso, a proposta usa rótulo de interface e deixa a pergunta aberta. Dateable em inglês é o termo da wiki, também não confirmado como texto do jogo.
 
@@ -333,7 +333,7 @@ Permanecem os textos já aprovados de Presentes: Gifts, Configurações, os dois
 
 - Fato namorável, aniversário (estação e dia) e ilustração representativa por NPC, ingeridos da ficha do personagem na wiki preferida, com a fonte registrada; a ilustração como asset versionado no catálogo. O aniversário vem também da captura das páginas de NPC (`../data/scrape-previo.md`, RF-SCR.17).
 - A lista completa de presentes por NPC e grau, a partir da captura prévia em `../data/scrape-previo.md`, com os itens que faltam no catálogo e o relatório por tipo e grau (RF-PRE.7).
-- Os fatos universais já capturados (443 itens nos graus visíveis), para a entrega (a) sem nova captura. Hoje a ingestão os descarta em `SKIP_NPC_TOKENS` (`scripts/wiki-npc-gift-utils.mjs`); a entrega (a) passa a registrá-los para o Service expandir.
+- Os fatos universais já capturados (443 itens nos graus visíveis), usados pela entrega (a) sem nova captura. A ingestão os registra no catálogo para o Service expandir.
 - Os 517 itens do catálogo sem página oficial de mesmo nome, para a entrega (b); os 520 e os 27 da captura antiga são situação histórica.
 - Hoje `CatalogNpc` não tem nenhum dos campos novos (namorável, ilustração e aniversário), e a ingestão leu só o campo Gifting das fichas de item.
 
