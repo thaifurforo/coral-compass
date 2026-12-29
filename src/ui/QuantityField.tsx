@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { setInventoryQuantity } from '../runtime/inventory.ts'
 import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
@@ -31,6 +31,7 @@ export function QuantityField({
   const [draft, setDraft] = useState<string | null>(null)
   const [quantityError, setQuantityError] = useState(false)
   const [persistError, setPersistError] = useState<WriteError | null>(null)
+  const increaseButton = useRef<HTMLButtonElement>(null)
   const value = draft ?? String(quantity)
   const displayedQuantity = quantityFromDraft(draft, quantity)
 
@@ -44,7 +45,7 @@ export function QuantityField({
         setQuantityError(true)
         setPersistError(null)
       }
-      setDraft(String(quantity))
+      setDraft(null)
       return false
     }
 
@@ -63,7 +64,16 @@ export function QuantityField({
     if (next === displayedQuantity && delta === -1) {
       return
     }
-    persist(next, control, document.activeElement)
+    const active = document.activeElement
+    if (persist(next, control, active) && next === 0 && !onZero && active === control) {
+      increaseButton.current?.focus({ preventScroll: true })
+    }
+  }
+
+  function commitDraft(control: HTMLInputElement, nextFocus: EventTarget | null) {
+    if (draft !== null) {
+      persist(quantityFromInput(draft), control, nextFocus)
+    }
   }
 
   return (
@@ -89,14 +99,16 @@ export function QuantityField({
           aria-label={`${text.quantity} ${name}`}
           value={value}
           onChange={(event) => setDraft(event.target.value)}
-          onBlur={(event) => persist(quantityFromInput(value), event.currentTarget, event.relatedTarget)}
+          onBlur={(event) => commitDraft(event.currentTarget, event.relatedTarget)}
           onKeyDown={(event) => {
             if (event.key === 'Enter') {
-              event.currentTarget.blur()
+              event.preventDefault()
+              commitDraft(event.currentTarget, event.currentTarget)
             }
           }}
         />
         <button
+          ref={increaseButton}
           type="button"
           className="quantity-step"
           aria-label={text.increaseQuantity}

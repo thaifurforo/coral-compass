@@ -27,7 +27,7 @@ export function useSheetStack() {
       const control = findControl(transition.origin.controlKey)
       const target = control ?? sheetTitle() ?? screenTitle()
       if (target) {
-        target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+        revealFocusTarget(target)
         if (control) {
           control.focus({ preventScroll: true })
         } else {
@@ -74,4 +74,12 @@ function sheetTopOffset(title: HTMLElement): number {
 export function focusTitle(title: HTMLElement) {
   title.tabIndex = -1
   title.focus({ preventScroll: true })
+}
+
+export function revealFocusTarget(target: HTMLElement) {
+  const { top, bottom, left, right } = target.getBoundingClientRect()
+  const { clientHeight, clientWidth } = document.documentElement
+  if (top < 0 || bottom > clientHeight || left < 0 || right > clientWidth) {
+    target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
 }

@@ -25,7 +25,7 @@ import type { UiLanguage } from './date-summary.ts'
 import { personalErrorText, type WriteError } from './error-text.ts'
 import { QuantityField } from './QuantityField.tsx'
 import { sheetControlKey } from './sheet-stack.ts'
-import { focusTitle, screenTitle, useSheetStack } from './use-sheet-stack.ts'
+import { focusTitle, revealFocusTarget, screenTitle, useSheetStack } from './use-sheet-stack.ts'
 import { SheetStackView } from './sheet-stack-view.tsx'
 
 type InventoryScreenProps = {
@@ -102,10 +102,12 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
     }
     const target = [removedRowFocus.next, removedRowFocus.previous].find((control) => control?.isConnected)
     if (target) {
+      revealFocusTarget(target)
       target.focus({ preventScroll: true })
     } else {
       const title = screenTitle()
       if (title) {
+        revealFocusTarget(title)
         focusTitle(title)
       }
     }

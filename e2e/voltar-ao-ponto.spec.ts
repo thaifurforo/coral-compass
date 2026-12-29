@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 import {
   gotoTab,
   openApp,
+  PLAYER_STATE_STORAGE_KEY,
   resetPlayerState,
   searchItem,
   setItemQuantityInSearch,
@@ -177,18 +178,39 @@ for (const viewport of viewports) {
       })
     }
 
-    test('Inventário: ao zerar o último item, foca o título sem alterar a rolagem', async ({ page }) => {
+    test('Inventário: ao zerar o último item, revela o título focado com o mínimo de rolagem', async ({ page }) => {
       await searchItem(page, 'Arroz')
       await setItemQuantityInSearch(page, /^Arroz$/, '1')
       await gotoTab(page, 'inventario')
       const riceQuantity = page.getByRole('textbox', { name: 'Quantidade Arroz' })
-      await riceQuantity.scrollIntoViewIfNeeded()
       await riceQuantity.fill('0')
-      const savedY = await scrollY(page)
+      await riceQuantity.evaluate((element) => element.scrollIntoView({ block: 'start' }))
+      const title = page.getByRole('heading', { name: 'Inventário', level: 1 })
+      const titleY = await title.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+      expect(await scrollY(page)).toBeGreaterThan(titleY)
       await riceQuantity.press('Enter')
       await expect(riceQuantity).toHaveCount(0)
-      await expect(page.getByRole('heading', { name: 'Inventário', level: 1 })).toBeFocused()
-      await expectScrollY(page, savedY)
+      await expect(title).toBeFocused()
+      await expect(title).toBeInViewport({ ratio: 1 })
+      await expectScrollY(page, titleY)
+    })
+
+    test('Inventário: ao zerar a última linha, revela o controle anterior fora da área visível', async ({ page }) => {
+      for (const name of ['Arroz', 'Nabo']) {
+        await searchItem(page, name)
+        await setItemQuantityInSearch(page, new RegExp(`^${name}$`), '1')
+      }
+      await gotoTab(page, 'inventario')
+      const last = page.getByRole('textbox', { name: 'Quantidade Nabo' })
+      const previous = page.getByRole('textbox', { name: 'Quantidade Arroz' })
+      await last.fill('0')
+      await last.evaluate((element) => element.scrollIntoView({ block: 'start' }))
+      const previousY = await previous.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+      expect(await scrollY(page)).toBeGreaterThan(previousY)
+      await last.press('Enter')
+      await expect(previous).toBeFocused()
+      await expect(previous).toBeInViewport({ ratio: 1 })
+      await expectScrollY(page, previousY)
     })
 
     test('Inventário: zerar ao sair do campo preserva o foco recebido fora da linha', async ({ page }) => {
@@ -203,23 +225,85 @@ for (const viewport of viewports) {
       await expect(filter).toBeFocused()
     })
 
-    test('Busca e ficha mantêm o item quando o estoque é zerado', async ({ page }) => {
+    test('Busca e ficha: zerar com o botão menos passa o foco para o botão mais sem rolar', async ({ page }) => {
       await searchItem(page, 'Arroz')
       await setItemQuantityInSearch(page, /^Arroz$/, '1')
       const row = page.locator('.search-hit-row').filter({
         has: page.locator('.search-result-name', { hasText: /^Arroz$/ }),
       })
-      const listQuantity = row.getByRole('textbox', { name: 'Quantidade Arroz' })
-      await listQuantity.fill('0')
-      await listQuantity.press('Enter')
-      await expect(listQuantity).toHaveValue('0')
-      await row.getByRole('button', { name: 'Aumentar quantidade' }).click()
-      await row.locator('.search-result').click()
-      const sheetQuantity = page.getByRole('textbox', { name: 'Quantidade Arroz' })
-      await sheetQuantity.fill('0')
-      await sheetQuantity.press('Enter')
-      await expect(sheetQuantity).toHaveValue('0')
+      for (const scope of [row, page.getByRole('main')]) {
+        const minus = scope.getByRole('button', { name: 'Diminuir quantidade' })
+        const plus = scope.getByRole('button', { name: 'Aumentar quantidade' })
+        await minus.scrollIntoViewIfNeeded()
+        await minus.focus()
+        const y = await scrollY(page)
+        await page.keyboard.press('Enter')
+        await expect(scope.getByRole('textbox', { name: 'Quantidade Arroz' })).toHaveValue('0')
+        await expect(minus).toBeDisabled()
+        await expect(plus).toBeFocused()
+        await expectScrollY(page, y)
+
+        if (scope === row) {
+          await plus.click()
+          await row.locator('.search-result').click()
+        }
+      }
+    })
+
+    test('Busca e ficha: Enter confirma a edição sem tirar o foco nem gravar de novo ao sair', async ({ page }) => {
+      await searchItem(page, 'Arroz')
+      const arroz = page.locator('.search-result').filter({ has: page.getByText('Arroz', { exact: true }) })
+      const quantity = page.getByRole('textbox', { name: 'Quantidade Arroz', exact: true })
+      await page.evaluate((playerKey) => {
+        const setItem = Storage.prototype.setItem
+        let writes = 0
+        document.body.dataset.playerWrites = '0'
+        Storage.prototype.setItem = function (key, value) {
+          setItem.call(this, key, value)
+          if (key === playerKey) {
+            document.body.dataset.playerWrites = String(++writes)
+          }
+        }
+      }, PLAYER_STATE_STORAGE_KEY)
+      const body = page.locator('body')
+
+      for (const [value, writes] of [['2', '1'], ['0', '2']]) {
+        await quantity.fill(value)
+        const y = await scrollY(page)
+        await quantity.press('Enter')
+        await expect(body).toHaveAttribute('data-player-writes', writes)
+        await expect(quantity).toBeFocused()
+        await expectScrollY(page, y)
+        await quantity.blur()
+        await expect(body).toHaveAttribute('data-player-writes', writes)
+        if (value === '2') {
+          await arroz.click()
+          await expect(quantity).toHaveValue('2')
+        }
+      }
       await expect(page.locator('[data-sheet-title]')).toHaveText('Arroz')
+      await expect(quantity).toHaveValue('0')
+    })
+
+    test('a ficha foca o título sem contorno e preserva o contorno dos controles de teclado', async ({ page }) => {
+      await searchItem(page, 'Arroz')
+      const arroz = page.locator('.search-result').filter({ has: page.getByText('Arroz', { exact: true }) })
+      await page.locator('#item-name').focus()
+      await pressUntilFocused(page, 'Tab', arroz)
+      await expect(arroz).toHaveCSS('outline-width', '3px')
+      await arroz.click()
+      const title = page.getByRole('heading', { name: 'Arroz', level: 1 })
+      await expect(title).toBeFocused()
+      await expect(title).toHaveCSS('outline-style', 'none')
+
+      const back = page.getByRole('button', { name: 'Voltar à busca' })
+      await pressUntilFocused(page, 'Shift+Tab', back)
+      await page.keyboard.press('Enter')
+      await expect(arroz).toBeFocused()
+      await expect(arroz).toHaveCSS('outline-width', '3px')
+      await page.keyboard.press('Enter')
+      await expect(title).toBeFocused()
+      await expect(title).toHaveCSS('outline-style', 'none')
     })
 
     test('Receitas: voltar foca a ocorrência que abriu o mesmo item em dois grupos', async ({ page }) => {

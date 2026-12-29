@@ -49,8 +49,8 @@ select {
   outline-offset: 2px;
 }
 
-[data-sheet-title]:focus:not(:focus-visible),
-.screen-heading h1:focus:not(:focus-visible) {
+[data-sheet-title]:focus,
+.screen-heading h1:focus {
   outline: none;
 }
 
