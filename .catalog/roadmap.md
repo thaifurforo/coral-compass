@@ -19,24 +19,28 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
-| Scrape prévio de dados e assets | data | proposta | Chrome com sessão real na wiki | [scrape-previo.md](./data/scrape-previo.md) |
+| Scrape prévio de dados e assets (inclui aniversário do NPC e membros dos grupos "Qualquer…") | data | proposta | Chrome com sessão real na wiki | [scrape-previo.md](./data/scrape-previo.md) |
 | Refatoração do domínio e do catálogo | chore | proposta | scrape prévio, exceto o fato universal de presente | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
-| Receita como forma de obter o item, sem nome nem ícone duplicados | chore | proposta | issues 132 e 135–138 concluídas; resposta sobre as receitas genéricas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
+| Correção dos grupos "Qualquer…" e das receitas da Gosma de Replicação | fix | proposta | coordenação com as issues 136, 137, 138 e 144; scrape para os membros; antes de Receitas desbloqueadas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md), seção 7 |
+| Receita como forma de obter o item, sem nome nem ícone duplicados | chore | proposta | correção dos grupos; issues 132 e 135–138 concluídas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
+| Validar rendimentos reais das culturas com a usuária | data | pendência | scrape prévio; depois, atualizar os dados (P-SCR2) | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
 
 ### 2. Receitas e ficha do item
 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
-| Receitas desbloqueadas, marcação manual | feature | aprovado | — | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
+| Receitas desbloqueadas, marcação manual | feature | aprovado | correção dos grupos (ou leitura que ignora os ids removidos) | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
 | Ficha única do item | enhancement | aprovado | — | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
 | Filtro de tipo na aba Receitas | enhancement | aprovado | — | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
+| Lista dos itens de um grupo "Qualquer…" na ficha | feature | proposta | sem scrape; membros que faltam vêm da correção dos grupos | [receitas-e-ficha.md](./features/receitas-e-ficha.md), seção 4 |
 
 ### 3. Inventário e busca
 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
-| Preferência na lista e filtro por preferência | enhancement | proposta | — | [inventario-e-busca.md](./features/inventario-e-busca.md) |
-| Filtros de pendentes do museu e do templo | feature | proposta | — | [inventario-e-busca.md](./features/inventario-e-busca.md) |
+| Preferência na lista e filtro por preferência | enhancement | proposta; P-INV-1 e P-INV-2 decididas | — | [inventario-e-busca.md](./features/inventario-e-busca.md) |
+| Filtros de pendentes do museu e do templo, na Busca e no Inventário | feature | proposta; P-INV-3 decidida | — | [inventario-e-busca.md](./features/inventario-e-busca.md) |
+| Alerta de item no estoque que pode ser doado ou ofertado | feature | pendência futura, sem requisito detalhado | filtros de pendentes | [inventario-e-busca.md](./features/inventario-e-busca.md), seção (c) |
 | PM-07 — Inventário por qualidade | feature | proposta | acordo com PM-05 sobre a quantidade gravada | [inventario-e-busca.md](./features/inventario-e-busca.md) |
 
 ### 4. Calendário e colheita
@@ -44,23 +48,25 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
 | Correção do dia de colheita acima de 28 | fix | proposta | — | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
-| Página nova do calendário, com lucro mínimo (PM-04) | enhancement | proposta | correção do dia; custo da semente e rendimento, do scrape | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
+| Página nova do calendário, com lucro mínimo (PM-04) | enhancement | proposta; P-CAL.1 e P-CAL.4 decididas | correção do dia; custo da semente, do scrape (rendimento sem fonte conta 1, P-SCR2) | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
 | Dados de colheita na ficha do item | enhancement | proposta | correção do dia | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
+| Aniversários do dia no Calendário | feature | proposta | scrape de aniversário do NPC; campo `birthday` em `CatalogNpc` | [calendario-e-colheita.md](./features/calendario-e-colheita.md), seção própria |
 
 ### 5. NPCs e presentes
 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
-| Presentes que valem para todos os NPCs, hoje descartados na ingestão | fix | proposta | fato universal no catálogo | [npc-e-presentes.md](./features/npc-e-presentes.md) |
-| Demais presentes e itens que faltam no catálogo | data | proposta | scrape prévio | [npc-e-presentes.md](./features/npc-e-presentes.md) |
-| Lista, busca e filtro de NPC, ficha do NPC e ilustrações | feature | proposta | scrape prévio | [npc-e-presentes.md](./features/npc-e-presentes.md) |
+| Presentes que valem para todos os NPCs, hoje descartados na ingestão | fix | proposta; P-PRE1 decidida | fato universal no catálogo | [npc-e-presentes.md](./features/npc-e-presentes.md) |
+| Demais presentes e itens que faltam no catálogo (T-52, issue 149) | data | proposta | scrape prévio | [npc-e-presentes.md](./features/npc-e-presentes.md) |
+| Lista, busca e filtro de NPC, ficha do NPC, ilustrações e aniversário | feature | proposta; P-PN1, P-PN4 e P-PN5 decididas | scrape prévio (ilustração e aniversário) | [npc-e-presentes.md](./features/npc-e-presentes.md) |
 
 ### 6. Interface visual
 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
 | Base incremental com Tailwind e shadcn/ui | chore | proposta | — | [tailwind-shadcn.md](./engineering/tailwind-shadcn.md) |
-| Banner, barra superior, ícones, Museu, Templo e preferência | enhancement | proposta | base com Tailwind e shadcn/ui | [interface-visual.md](./features/interface-visual.md) |
+| Banner (altura e corte), barra superior, ícones, Museu/Templo e preferência | enhancement | proposta; P-UX1 decidida | base com Tailwind e shadcn/ui | [interface-visual.md](./features/interface-visual.md) |
+| Arte nova do banner, escolhida pela usuária entre opções | enhancement | proposta; P-UX2 decidida | escolha da usuária; pode sair separada da altura e do corte | [interface-visual.md](./features/interface-visual.md), seção 1 |
 
 ### 7. Leitura de save
 
@@ -74,10 +80,10 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 É uma proposta. Itens da mesma linha podem andar em paralelo, respeitando os arquivos em comum.
 
-1. Correção do dia de colheita; presentes que valem para todos os NPCs; scrape prévio.
-2. Receita como forma de obter o item, de preferência antes da ficha única; receitas e ficha do item; preferência e filtros de pendentes; refatoração do catálogo, só no recorte que o scrape justificar.
-3. Demais presentes e itens que faltam; base com Tailwind e shadcn/ui.
-4. Lista e ficha de NPC; página nova do calendário e dados de colheita; interface visual.
+1. Correção do dia de colheita; presentes que valem para todos os NPCs; scrape prévio (com aniversário e membros dos grupos). A validação dos rendimentos com a usuária corre em paralelo.
+2. Correção dos grupos "Qualquer…" e da Gosma, coordenada com as issues 136–138 e 144 e antes de Receitas desbloqueadas; receita como forma de obter o item, de preferência antes da ficha única; receitas e ficha do item, com a lista do grupo; preferência e filtros de pendentes; refatoração do catálogo, só no recorte que o scrape justificar.
+3. Demais presentes e itens que faltam (T-52, issue 149); aniversários do dia; base com Tailwind e shadcn/ui; arte do banner, quando a usuária escolher.
+4. Lista e ficha de NPC; página nova do calendário e dados de colheita; interface visual; alerta de pendência do estoque, depois dos filtros de pendentes.
 5. PM-07, depois de acertar com PM-05 como a quantidade é gravada.
 
 A leitura de save segue em frente própria. PM-14 e receitas pelo save só começam depois dela.

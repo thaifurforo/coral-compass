@@ -1,8 +1,8 @@
 # NPC e presentes
 
 **Classificação:** enhancement
-**Estado:** proposta (o pedido é a intenção aprovada; os requisitos ainda são proposta)
-**IDs:** RF-PN.1 a RF-PN.19, CA-PN.1 a CA-PN.17 (proposta); RF-PRE, CA-PRE (novos, proposta — completude dos presentes); P-PN1 a P-PN6 e P-PRE1 (perguntas abertas)
+**Estado:** proposta, com decisões de 28/12/2026. Os requisitos que seguem exatamente uma decisão estão marcados como decidido no texto; o restante é proposta até a usuária dar ok.
+**IDs:** RF-PN.1 a RF-PN.20, CA-PN.1 a CA-PN.18 (proposta; RF-PN.7, RF-PN.20 e RF-PN.6 seguem decisões); RF-PRE, CA-PRE (novos, proposta — completude dos presentes); P-PN1, P-PN4, P-PN5 e P-PRE1 respondidas em 28/12/2026; P-PN2, P-PN3 e P-PN6 abertas
 
 ## Objetivo e limite
 
@@ -36,7 +36,14 @@ A conferência ao vivo do campo Dateable da wiki foi bloqueada. Não se afirma a
 
 ## Decidido
 
-Intenção aprovada no pedido de 28/12/2026. Os requisitos continuam proposta, até a usuária dar ok.
+Intenção aprovada no pedido de 28/12/2026. Decisões de 28/12/2026 (a usuária respondeu as perguntas abaixo):
+
+- P-PN1: clicar no NPC abre a ficha dele (lista e bloco de presentes).
+- P-PN4: NPC sem o fato de namorável aparece só em Todos. "Sem informação" não é opção do filtro.
+- P-PN5: a ficha do NPC tem ilustração, nome, tag de namorável, presentes e aniversário (estação e dia). Sem dado, "não informado". Aniversário entra no recorte; a frase que o excluía sai.
+- P-PRE1: presentes próprios primeiro e os que valem para todos recolhidos; na ficha do item, "Todos gostam, exceto …".
+
+Intenção aprovada, continua valendo:
 
 - Lista de Presentes no padrão da Busca: todos os NPCs visíveis, busca pelo nome, filtro namorável ou não.
 - Na ficha do item, tag só no NPC namorável, ao lado do nome, e link para a página do NPC.
@@ -62,19 +69,19 @@ Regras que continuam valendo:
 - Busca e filtro namorável se combinam. Um controle não descarta o outro.
 - O filtro escolhe um valor por vez, com Todos: Todos, namorável, não namorável. Abre em Todos. Não grava. Ao reabrir, volta a Todos.
 - NPC sem o dado de namorável na fonte aparece em Todos e não entra em namorável nem em não namorável.
-- Clicar no NPC da lista abre a ficha do NPC (ver P-PN1). Voltar devolve Presentes, com busca e filtro ainda nesta sessão, como a Busca devolve a sua lista.
+- Clicar no NPC da lista abre a ficha do NPC (decidido, P-PN1). Voltar devolve Presentes, com busca e filtro ainda nesta sessão, como a Busca devolve a sua lista.
 - A lista vazia por busca ou filtro mostra estado vazio e não inventa NPC.
 
-Correção da contradição do filtro: um trecho da proposta antiga dizia três opções (Todos, namorável, não namorável) e outro listava "Sem informação" como se fosse uma quarta opção. Nesta proposta, o filtro tem **três opções**. "Sem informação" não é opção do filtro: é só o estado do fato quando a fonte não informa, e esse NPC aparece apenas em Todos. A linha "Sem informação" da tabela de textos abaixo fica preservada como rascunho, marcada como não usada como opção enquanto P-PN4 não for decidida. RF-PN.3, RF-PN.6 e CA-PN.3, CA-PN.4 já dizem isso.
+Correção da contradição do filtro: um trecho da proposta antiga dizia três opções (Todos, namorável, não namorável) e outro listava "Sem informação" como se fosse uma quarta opção. Nesta proposta, o filtro tem **três opções**. "Sem informação" não é opção do filtro: é só o estado do fato quando a fonte não informa, e esse NPC aparece apenas em Todos (decidido, P-PN4). RF-PN.3, RF-PN.6 e CA-PN.3, CA-PN.4 já dizem isso. A linha "Sem informação" foi retirada da tabela de textos.
 
 ### Ficha do NPC
 
 - Tela nova, no mesmo espírito da ficha do item: a UI mostra o que o Service já resolveu.
 - Mostra a ilustração representativa ao lado do nome, antes da tag e dos grupos de presentes.
-- Conteúdo mínimo: ilustração representativa, nome do NPC, aviso de português não confirmado, tag "Namorável" somente quando o fato for verdadeiro, e os grupos de presentes que hoje aparecem depois do `select` (graus, itens, estoque, abrir a ficha do item). Com a completude, cada NPC passa a ter centenas de itens em "gosta" pelas preferências universais: dentro de cada grau, os presentes **próprios** do NPC aparecem primeiro e os que **valem para todos** aparecem depois, recolhidos (ver P-PRE1).
-- Sem ilustração ingerida, mantém nome, tag e grupos, com o aviso de ilustração ausente.
+- Conteúdo mínimo: ilustração representativa, nome do NPC, aviso de português não confirmado, tag "Namorável" somente quando o fato for verdadeiro, aniversário (estação e dia, ou "Não informado" quando a fonte não tiver dado), e os grupos de presentes que hoje aparecem depois do `select` (graus, itens, estoque, abrir a ficha do item). Com a completude, cada NPC passa a ter centenas de itens em "gosta" pelas preferências universais: dentro de cada grau, os presentes **próprios** do NPC aparecem primeiro e os que **valem para todos** aparecem depois, recolhidos (decidido, P-PRE1).
+- Sem ilustração ingerida, mantém nome, tag, aniversário e grupos, com o aviso de ilustração ausente.
 - Voltar da ficha do NPC aberta em Presentes devolve Presentes. Voltar da ficha do NPC aberta pelo bloco da ficha do item devolve a ficha do item.
-- Não entra, neste recorte, aniversário, agenda, rotina, coração nem missão, porque o pedido não os cita.
+- Aniversário do NPC aparece na ficha do NPC (P-PN5). O aniversário é o único fato de agenda que entra neste recorte. O dia do aniversário no calendário do jogo é feature própria, em `calendario-e-colheita.md` (seção "Aniversários do dia"). Não entram agenda, rotina, coração nem missão, porque o pedido não os cita.
 
 ### Bloco Presentes de NPC na ficha do item
 
@@ -85,15 +92,15 @@ Correção da contradição do filtro: um trecho da proposta antiga dizia três 
 - O grau permanece ao lado, como hoje.
 - Sem ilustração ingerida, a linha mostra o nome e o aviso, sem imagem quebrada, e o controle continua abrindo a ficha do NPC.
 - A UI não decide namorável, não escolhe ilustração pelo id e não inventa página.
-- Preferência universal publicada não vira 73 linhas neste bloco. O Service resume como "Todos gostam, exceto …" (no grau da preferência universal), seguido das exceções citadas (ver P-PRE1). As exceções continuam como linhas individuais, com nome, tag e grau próprios. Se não houver exceção, o resumo diz só "Todos gostam" no grau correspondente.
+- Preferência universal publicada não vira 73 linhas neste bloco. O Service resume como "Todos gostam, exceto …" (no grau da preferência universal), seguido das exceções citadas (decidido, P-PRE1). As exceções continuam como linhas individuais, com nome, tag e grau próprios. Se não houver exceção, o resumo diz só "Todos gostam" no grau correspondente.
 - A UI não expande "universal" por conta própria: ela mostra o resumo e as exceções que o Service já resolveu.
 
 ### Catálogo e camadas
 
 - Ingerir o fato namorável e a ilustração representativa na ficha do personagem da wiki preferida. A Fandom só confere divergência.
 - A ilustração entra como asset versionado no catálogo, com a fonte registrada, no mesmo modelo do ícone do jogo.
-- `CatalogNpc` passa a expor o fato já resolvido e a ilustração resolvida (caminho quando informada, estado ausente quando não). O Service filtra a lista e devolve a marca da tag e a ilustração. A UI não lê a wiki, não classifica e não escolhe ilustração pelo id.
-- O Runtime devolve a ilustração já resolvida em `listGiftNpcs` e na consulta da ficha do NPC.
+- `CatalogNpc` passa a expor o fato já resolvido, a ilustração resolvida (caminho quando informada, estado ausente quando não) e o aniversário (estação e dia, ou ausente). O Service filtra a lista e devolve a marca da tag, a ilustração e o aniversário. A UI não lê a wiki, não classifica e não escolhe ilustração pelo id.
+- O Runtime devolve a ilustração e o aniversário já resolvidos em `listGiftNpcs` e na consulta da ficha do NPC.
 - Nome de NPC em português continua na regra vigente. Esta melhoria não traduz nome.
 
 ### Completude dos presentes (novo, proposta)
@@ -124,16 +131,16 @@ Duas entregas, nesta ordem:
 
 ## Requisitos
 
-Proposta RF-PN.1 a RF-PN.19:
+Proposta RF-PN.1 a RF-PN.20 (decidido onde marcado):
 
 - RF-PN.1: a aba Presentes, com o campo de busca vazio, lista todos os NPCs publicados com presentes.
 - RF-PN.2: a busca filtra essa lista pelo nome do NPC a partir da primeira letra, em inglês e em português do jogo, sem diferenciar maiúsculas.
 - RF-PN.3: existe filtro por namorável ou não, com a opção Todos. Um valor por vez.
 - RF-PN.4: busca e filtro se combinam. A lista mostra só o NPC que os dois recortes incluírem.
 - RF-PN.5: ao abrir o aplicativo, o filtro está em Todos e a busca está vazia. Filtro e busca não entram no estado pessoal nem na exportação.
-- RF-PN.6: o fato namorável vem da wiki preferida na ingestão. A UI não decide. Sem o fato na fonte, o NPC não entra no recorte namorável nem no não namorável.
-- RF-PN.7: escolher um NPC na lista abre a ficha do NPC.
-- RF-PN.8: a ficha do NPC mostra a ilustração representativa e o nome já resolvido, a tag namorável somente quando o fato for verdadeiro, e os grupos de presentes já publicados para aquele NPC. Depois da entrega (a) da completude, os itens universais vêm separados dos próprios dentro de cada grau, como em RF-PRE.8.
+- RF-PN.6 (decidido, P-PN4): o fato namorável vem da wiki preferida na ingestão. A UI não decide. Sem o fato na fonte, o NPC aparece só em Todos; não entra no recorte namorável nem no não namorável, e "Sem informação" não é opção do filtro.
+- RF-PN.7 (decidido, P-PN1): escolher um NPC na lista abre a ficha do NPC.
+- RF-PN.8: a ficha do NPC mostra a ilustração representativa e o nome já resolvido, a tag namorável somente quando o fato for verdadeiro, o aniversário (RF-PN.20), e os grupos de presentes já publicados para aquele NPC. Depois da entrega (a) da completude, os itens universais vêm separados dos próprios dentro de cada grau, como em RF-PRE.8.
 - RF-PN.9: a ficha do NPC não existe hoje; esta melhoria a cria, com o conteúdo mínimo de RF-PN.8. Não acrescenta sistema de missões, agenda ou coração.
 - RF-PN.10: na ficha do item, no bloco Presentes de NPC, o nome do NPC abre a ficha desse NPC. Nas linhas individuais (presentes próprios e exceções de uma preferência universal); o resumo universal de RF-PRE.9 não é uma linha por NPC.
 - RF-PN.11: na mesma linha, a tag namorável aparece só quando o NPC for namorável. Sem o fato, não há tag.
@@ -145,6 +152,7 @@ Proposta RF-PN.1 a RF-PN.19:
 - RF-PN.17: a ficha do NPC mostra a ilustração representativa junto do nome.
 - RF-PN.18: no bloco Presentes de NPC da ficha do item, cada linha individual mostra a ilustração do NPC junto do nome; ilustração e nome abrem a ficha do NPC; a tag e o grau continuam como em RF-PN.10 e RF-PN.11. Preferência universal publicada usa o resumo de RF-PRE.9, sem linha por NPC.
 - RF-PN.19: ilustração ausente não esconde o NPC nem o nome; mostra aviso, sem imagem quebrada e sem arte substituta; a ilustração vem da wiki preferida na ingestão e a UI não a escolhe pelo id.
+- RF-PN.20 (proposta, P-PN5 decidida): a ficha do NPC mostra o aniversário com estação e dia, vindo da página do NPC na wiki preferida. Sem dado na fonte, mostra "Não informado". A UI não infere dia nem estação.
 
 Proposta nova RF-PRE (completude em duas entregas):
 
@@ -155,8 +163,8 @@ Proposta nova RF-PRE (completude em duas entregas):
 - RF-PRE.5: o grau neutro continua oculto: nenhum fato neutro ganha linha nem grau nas telas. Um fato neutro explícito só atua como exceção à preferência universal (RF-PRE.3), sem grau exibido.
 - RF-PRE.6 (entrega b): o scrape completa a captura — os 520 itens do catálogo sem página capturada, os 27 com página capturada e sem grau nenhum, os itens citados fora do catálogo e a conferência nas páginas de NPC e na página `Gifting`.
 - RF-PRE.7: existe relatório do que falta, por tipo de item e por grau, fechando a conta captura = catálogo + faltantes, com a causa de cada ausência. A captura de referência é `../data/scrape-previo.md`.
-- RF-PRE.8 (efeito na tela, proposta — ver P-PRE1): na ficha do NPC, dentro de cada grau, os presentes próprios vêm primeiro e os que valem para todos vêm depois, recolhidos.
-- RF-PRE.9 (efeito na tela, proposta — ver P-PRE1): na ficha do item, a preferência universal aparece como "Todos <grau no plural>, exceto …", seguida das exceções explícitas como linhas individuais. Sem exceção, fica só o resumo.
+- RF-PRE.8 (efeito na tela, decidido — P-PRE1): na ficha do NPC, dentro de cada grau, os presentes próprios vêm primeiro e os que valem para todos vêm depois, recolhidos.
+- RF-PRE.9 (efeito na tela, decidido — P-PRE1): na ficha do item, a preferência universal aparece como "Todos <grau no plural>, exceto …", seguida das exceções explícitas como linhas individuais. Sem exceção, fica só o resumo.
 - RF-PRE.10: item ausente do catálogo não é inventado na interface. A UI não busca a wiki na consulta.
 
 ## Critérios de aceite
@@ -166,7 +174,7 @@ Proposta CA-PN.1 a CA-PN.17:
 - CA-PN.1: abrir Presentes com o campo vazio mostra todos os NPCs publicados (73 no catálogo atual), sem exigir o `select` como único caminho. Se a entrega (b) publicar NPC novo, a lista o inclui — a contagem é a do catálogo publicado, não um número fixo.
 - CA-PN.2: a primeira letra já filtra. Buscar "ben" e "Ben" encontra o mesmo NPC. Nome em português confirmado encontra o mesmo id que o inglês.
 - CA-PN.3: o filtro Todos mostra namorável e não namorável. O recorte namorável esconde o não namorável. O recorte não namorável esconde o namorável.
-- CA-PN.4: NPC sem o fato na fonte aparece com Todos e não aparece nos dois recortes estreitos.
+- CA-PN.4 (decidido, P-PN4): NPC sem o fato na fonte aparece com Todos e não aparece nos dois recortes estreitos.
 - CA-PN.5: busca e filtro juntos restringem a mesma lista. Sem resultado, estado vazio, sem NPC inventado.
 - CA-PN.6: reabrir o aplicativo devolve busca vazia e filtro Todos.
 - CA-PN.7: clicar em Ben na lista abre a ficha de Ben com os grupos dos presentes próprios publicados (Love e Dislike no catálogo atual), Banana em estoque em cor plena quando a quantidade for maior que zero, e grupo vazio oculto. Se a entrega (a) já estiver publicada, os itens universais aparecem separados depois dos próprios dentro de cada grau (RF-PRE.8) — inclusive centenas em "gosta" — sem misturar com os próprios nem esconder o exemplo da Banana.
@@ -180,6 +188,7 @@ Proposta CA-PN.1 a CA-PN.17:
 - CA-PN.15: a ficha de Ben mostra a ilustração de Ben ao lado do nome; NPC sem ilustração mantém nome e grupos.
 - CA-PN.16: na ficha da Banana, no bloco Presentes de NPC, nas linhas individuais, Ben e Leah aparecem com a ilustração ao lado do nome; clicar na ilustração ou no nome abre a ficha do NPC; tag e grau não mudam; o leitor de tela não repete o nome no controle. Se a Banana tiver preferência universal, o resumo "Todos …, exceto …" (RF-PRE.9) não vira controle clicável por NPC; só as exceções listadas abrem ficha.
 - CA-PN.17: a ilustração confere com a wiki preferida depois da ingestão; divergência da Fandom fica na ingestão e não troca a ilustração; a tela não inventa ilustração.
+- CA-PN.18 (proposta, P-PN5 decidida): a ficha de um NPC com aniversário na fonte mostra estação e dia. A ficha de um NPC sem aniversário na fonte mostra "Não informado", sem data inventada. Divergência da Fandom fica na ingestão.
 
 Proposta nova CA-PRE:
 
@@ -202,26 +211,28 @@ Proposta nova CA-PRE:
 | Todos | Todos | All | reutiliza texto já aprovado |
 | Opção namorável | Namorável | Dateable | rascunho; ver P-PN2 |
 | Opção não namorável | Não namorável | Not dateable | rascunho |
-| Sem informação | Sem informação | No information | rascunho; **não é opção do filtro** nesta proposta — ver a correção na seção Proposta e P-PN4 |
 | Tag na ficha | Namorável | Dateable | rascunho; só quando verdadeiro |
-| Abrir a ficha do NPC | Abre a ficha do NPC | Opens the NPC sheet | rascunho |
+| Aniversário, rótulo | Aniversário | Birthday | rascunho; P-PN5 decidida |
+| Aniversário, valor | Estação e dia, por exemplo: Primavera, dia 12 | Spring, day 12 | rascunho; formato a conferir com o texto do jogo |
+| Aniversário sem dado | Não informado | Not informed | rascunho; P-PN5 decidida |
+| Abrir a ficha do NPC | Abre a ficha do NPC | Opens the NPC sheet | rascunho; P-PN1 decidida |
 | Voltar da ficha do NPC à ficha do item | Voltar à ficha | Back to item sheet | já aprovado na ficha única; reutilizar se essa feature entrar |
 | Lista vazia | Nenhum NPC com esse nome e esse filtro. | No NPC with that name and that filter. | rascunho |
 | Ficha do NPC sem presentes visíveis | Nenhum presente publicado para este NPC com o filtro atual. | No gift is published for this NPC with the current filter. | rascunho |
 | Texto alternativo da ilustração | Ilustração do NPC: {nome} | NPC illustration: {name} | rascunho |
 | Ilustração ausente | A ilustração não está no catálogo. | The illustration is not in the catalog. | rascunho; segue o padrão de "O ícone não está no catálogo." |
-| Separação dos universais na ficha do NPC | Que valem para todos | That apply to everyone | rascunho; ver P-PRE1 |
-| Resumo universal na ficha do item, exemplo em "gosta" | Todos gostam, exceto … | Everyone likes it, except … | rascunho; uma forma por grau; ver P-PRE1 |
+| Separação dos universais na ficha do NPC | Que valem para todos | That apply to everyone | rascunho; P-PRE1 decidida |
+| Resumo universal na ficha do item, exemplo em "gosta" | Todos gostam, exceto … | Everyone likes it, except … | rascunho; uma forma por grau; P-PRE1 decidida |
 
 Permanecem os textos já aprovados de Presentes: Gifts, Configurações, os dois escopos, o pedido de leitura desta versão, Voltar aos presentes.
 
 ## Dados necessários
 
-- Fato namorável por NPC e ilustração representativa por NPC, ingeridos da ficha do personagem na wiki preferida, com a fonte registrada; a ilustração como asset versionado no catálogo.
+- Fato namorável, aniversário (estação e dia) e ilustração representativa por NPC, ingeridos da ficha do personagem na wiki preferida, com a fonte registrada; a ilustração como asset versionado no catálogo. O aniversário vem também do scrape das páginas de NPC (`../data/scrape-previo.md`, RF-SCR.17).
 - A lista completa de presentes por NPC e grau, a partir da captura prévia em `../data/scrape-previo.md`, com os itens que faltam no catálogo e o relatório por tipo e grau (RF-PRE.7).
 - Os fatos universais já capturados (441 itens nos graus visíveis), para a entrega (a) sem scrape novo. Hoje a ingestão os descarta em `SKIP_NPC_TOKENS` (`scripts/wiki-npc-gift-utils.mjs`); a entrega (a) passa a registrá-los para o Service expandir.
 - Os 520 itens do catálogo sem página capturada e os 27 com página capturada e sem grau nenhum, para a entrega (b).
-- Hoje `CatalogNpc` não tem nenhum dos dois campos novos, e a ingestão leu só o campo Gifting das fichas de item.
+- Hoje `CatalogNpc` não tem nenhum dos campos novos (namorável, ilustração e aniversário), e a ingestão leu só o campo Gifting das fichas de item.
 
 ## Camadas e estado pessoal
 
@@ -232,15 +243,18 @@ Types → Config → Repository → Service → Runtime → UI. O fato namoráve
 - Padrão da Busca já publicado (campo vazio, primeira letra, estado vazio).
 - Independente de PM-05 para listar, filtrar, taguear e ligar. O escopo save-known continua o atual até a leitura de save preencher o conjunto (ver `leitura-de-save.md`).
 - Cruza com a ficha única (`receitas-e-ficha.md`): o bloco Presentes de NPC permanece na ficha do item; ilustração, link e tag entram nesse bloco.
+- Cruza com o calendário: o aniversário do NPC alimenta a seção "Aniversários do dia" de `calendario-e-colheita.md`, que depende do scrape de aniversário (RF-SCR.17). Esta ficha não depende dela para mostrar o aniversário; sem dado, mostra "Não informado".
 - A entrega (a) da completude publica as preferências universais a partir da captura já existente, sem depender do scrape novo. A entrega (b) depende do scrape (`../data/scrape-previo.md`), da ingestão dos itens faltantes e da conferência nas páginas de NPC e na página `Gifting` antes de a completude final ser declarada entregue.
 - Não mistura missões.
 
+## Decisões de 28/12/2026
+
+- **P-PN1 (clicar no NPC):** abre a ficha do NPC, no padrão da Busca. A página do NPC também é o destino do link da ficha do item.
+- **P-PN4 (NPC sem o fato de namorável):** aparece só em Todos. O filtro tem três opções, e "Sem informação" não é opção (RF-PN.6, CA-PN.4).
+- **P-PN5 (conteúdo da ficha do NPC):** ilustração, nome, tag de namorável, presentes e aniversário (estação e dia, ou "Não informado"). A frase que excluía aniversário saiu. Moradia e outros fatos continuam fora; cada um seria feature nova.
+- **P-PRE1 (universais):** presentes próprios primeiro e os que valem para todos recolhidos na ficha do NPC; na ficha do item, "Todos gostam, exceto …" (RF-PRE.8, RF-PRE.9).
+
 ## Perguntas abertas
-
-**P-PN1. Clicar no NPC na lista abre a ficha do NPC, ou a aba continua mostrando os presentes na mesma tela?**
-
-Proposta: abre a ficha do NPC, no padrão da Busca (a linha abre a ficha). A página do NPC é exigida de qualquer modo pelo link da ficha do item.
-Recomendação: ficha do NPC, como proposto.
 
 **P-PN2. Qual é o texto do jogo para Dateable?**
 
@@ -252,24 +266,8 @@ Recomendação: tratar como rótulo de interface até haver conferência no jogo
 Proposta: sim, um valor por vez, com Todos.
 Recomendação: sim, três opções, como em RF-PN.3.
 
-**P-PN4. NPC sem o fato na fonte entra em Sem informação, ou fica de fora do filtro estreito e só em Todos?**
-
-Proposta registrada: Todos e Sem informação, espelhando "Sem tipo". Esta proposta corrige a contradição: Sem informação **não** é a quarta opção do filtro; o NPC sem fato aparece só em Todos (RF-PN.6, CA-PN.4).
-Recomendação: manter a correção — três opções e o NPC sem fato só em Todos. Se a usuária quiser a quarta opção, RF-PN.3, RF-PN.6, CA-PN.3 e CA-PN.4 mudam juntos.
-
-**P-PN5. A ficha do NPC mostra só ilustração, presentes, nome e a tag, ou entra mais algum fato da wiki (aniversário, moradia)?**
-
-Proposta deste recorte: só o mínimo do pedido, incluindo a ilustração representativa. Qualquer bloco extra, como aniversário ou moradia, é feature nova.
-Recomendação: mínimo do pedido, como proposto.
-
 **P-PN6. Qual imagem da ficha do personagem é a ilustração representativa do NPC?**
 
 A ilustração representativa foi pedida em 28/12/2026 e substitui a proposta anterior de deixar o NPC só com o nome. Proposta: é a arte principal do personagem na ficha da wiki preferida, registrada na ingestão com o arquivo de origem; se a página tiver mais de uma imagem (retrato, corpo inteiro, por exemplo), a captura registra qual foi escolhida. A mesma ilustração vale para a lista de Presentes, a ficha do NPC e o bloco Presentes de NPC da ficha do item.
 Recomendação: arte principal da ficha do personagem, a mesma nos três lugares, com a escolha registrada na captura.
 
-**P-PRE1. Como mostrar as preferências universais sem inundar as telas?**
-
-Com a entrega (a), cada NPC passa a ter centenas de itens em "gosta" (381 universais nesse grau), além dos universais de "não gosta" (57) e "odeia" (3). Sem separação, o presente próprio do NPC afoga no universal, e a ficha de um item universal vira 73 linhas iguais.
-
-Proposta: na ficha do NPC, dentro de cada grau, os presentes **próprios** vêm primeiro e os que **valem para todos** vêm depois, recolhidos (RF-PRE.8). Na ficha do item, a preferência universal aparece como resumo "Todos gostam, exceto …" no grau correspondente — sem exceção, só "Todos gostam" — e só as exceções explícitas aparecem como linhas individuais (RF-PRE.9). Quem expande e resume é o Service; a UI só mostra.
-Recomendação: adotar a proposta — próprios primeiro e universais recolhidos na ficha do NPC; resumo com exceções na ficha do item. Se a usuária preferir os universais misturados aos próprios, RF-PRE.8, RF-PRE.9 e CA-PRE.6 mudam juntos.

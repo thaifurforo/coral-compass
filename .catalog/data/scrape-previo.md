@@ -2,11 +2,11 @@
 
 **Classificação:** data
 **Estado:** proposta (captura não executada; nenhum dado novo publicado)
-**IDs:** RF-SCR.1 a RF-SCR.16, CA-SCR.1 a CA-SCR.16, P-SCR1 e P-SCR2. Preserva os IDs PM, RF e CA existentes.
+**IDs:** RF-SCR.1 a RF-SCR.18, CA-SCR.1 a CA-SCR.18, P-SCR1 (aberta). P-SCR2 foi decidida em 28/12/2026 e está em Decidido. Preserva os IDs PM, RF e CA existentes.
 
 ## Objetivo e limite
 
-Definir a captura prévia de dados e assets da wiki oficial em `.ingest/` antes da ingestão, sem alterar o catálogo publicado, rodar no aplicativo ou consultar a wiki em uso. Cobre presentes nos quatro graus (inclusive fora do catálogo e universais), namorável e ilustração de NPC, semente (vínculo, custo, loja, rank), rendimento, crescimento, rebrota, estações, preços por qualidade, museu, templo (quantidade e qualidade), assets e a explicação de por que itens ou categorias ficaram de fora.
+Definir a captura prévia de dados e assets da wiki oficial em `.ingest/` antes da ingestão, sem alterar o catálogo publicado, rodar no aplicativo ou consultar a wiki em uso. Cobre presentes nos quatro graus (inclusive fora do catálogo e universais), namorável, aniversário e ilustração de NPC, membros dos grupos "Qualquer…" e grupos aceitos pela Gosma de Replicação, semente (vínculo, custo, loja, rank), rendimento, crescimento, rebrota, estações, preços por qualidade, museu, templo (quantidade e qualidade), assets e a explicação de por que itens ou categorias ficaram de fora.
 
 Fora: publicar dados, traduzir nomes, escolher ícone na UI, ler save/exportação pessoal, baixar a wiki inteira sem relação com as features e contornar o Cloudflare. A wiki oficial rege os fatos; a Fandom só confere divergência; pt-BR só com texto do jogo; `.ingest/` fica fora do Git.
 
@@ -46,17 +46,22 @@ Decisões de 28/12/2026 que afetam a captura:
 
 - Captura prévia antes da refatoração; refatoração só no recorte que fizer sentido.
 - Presentes: todos os itens dos quatro graus, validar tudo, carregar o que falta e achar categoria inteira ausente e o motivo. Preferência universal publicada para todos os NPCs do catálogo, exceto exceção explícita do mesmo item em outro grau, inclusive neutra (precedência proposta, a conferir em `Gifting` no scrape); universal neutro oculto. Aba Presentes no padrão da Busca, com filtro namorável, ficha do NPC e ilustração; RF-PN e CA-PN proposta.
-- Calendário e colheita: estações de 28 dias, caixa de bloqueio embaixo, página mais limpa; lucro mínimo = valor base × rendimento, inclusive rebrota, menos custo da semente; árvore frutífera em 1 ano. A PM-04 foi incorporada e substitui a CA-74. A ficha de colheita mostra estações de plantio e produção, tempo até a primeira e a próxima colheita e tipo.
+- Calendário e colheita: lucro mínimo = valor base × rendimento, inclusive rebrota, menos custo da semente; árvore frutífera em uma estação de fruta inteira (P-CAL.1). Rendimento sem fonte conta como 1, com indicação na tela (P-SCR2). A PM-04 foi incorporada e substitui a CA-74. A ficha de colheita mostra estações de plantio e produção, tempo até a primeira e a próxima colheita e tipo.
 - Wiki oficial rege fatos, Fandom só confere divergência, pt-BR só com texto do jogo, UI não calcula, classifica, traduz nem escolhe ícone pelo id, dado não é inventado e `.ingest/` não entra no Git.
+- Aniversário de NPC: entra na captura das páginas de NPC, com estação, dia, status e fonte. Sem dado, "não informado".
+- Grupos "Qualquer…": conferir a lista de membros de cada grupo na wiki, com prioridade para `any-edible-ingredient` (0 membros hoje). Membro sem fonte não é inventado. A lista de grupos aceitos pela Gosma e o tempo também são conferidos na wiki.
+- Sementes não viram itens agora (P-REF2). O vínculo, o custo, a loja e o rank ficam no fato de plantio.
+- Rendimento sem fonte: o catálogo guarda o dado como ausente (`missing`). O Service conta 1 unidade no lucro mínimo, com indicação na tela. Pendência: validar com a usuária os rendimentos reais e depois atualizar os dados. Custo da semente ausente continua sem lucro calculado.
 
 ## Proposta
 
 Os 441 itens universais visíveis saem da extração local existente, sem scrape novo. O scrape novo cobre o restante, sem espelhar a wiki inteira: 520 páginas ausentes, as 27 capturadas sem grau de presente, itens fora do catálogo, páginas de NPC, página `Gifting` para conferir precedência e tokens, plantio/sementes dos 89 fatos, páginas faltantes e assets.
 
 - `Gifting`: página inteira com graus nomeados, neutro e universais no bruto.
-- NPCs: todos os de `Gifting` e das listas, inclusive fora do catálogo; nome em inglês, namorável, imagem, wikitext e HTML.
+- NPCs: todos os de `Gifting` e das listas, inclusive fora do catálogo; nome em inglês, namorável, aniversário (estação e dia), imagem, wikitext e HTML.
 - Itens: todos os citados nos quatro graus, inclusive fora do catálogo; páginas faltantes ou com campo ausente; sementes dos 89 fatos e itens do relatório; wikitext e HTML.
 - Plantio: tabelas de cultura, planta e árvore frutíferas e páginas de produto e semente; por produto, semente, custo, lojas e requisito, rank, rendimento, crescimento, rebrota e estações (plantio e produção separadas quando publicadas).
+- Grupos "Qualquer…" e Gosma: lista de membros de cada grupo, com prioridade para `any-edible-ingredient`; grupos aceitos pela Gosma e o tempo, conferidos na wiki.
 - Assets: ilustração de cada NPC e imagens de itens, sementes e ilustrações novos; não baixar a wiki inteira nem refazer ícone existente (issues 135–138).
 
 ### Arquivos em `.ingest/`
@@ -100,11 +105,13 @@ Proposta RF-SCR.1 a RF-SCR.16:
 - RF-SCR.9: o manifesto tem status e campos por alvo e fecha em `planejados = capturados + ausentes + bloqueados + ignorados`; nenhum alvo some sem motivo.
 - RF-SCR.10: relatório de faltantes por tipo e grau, com NPC, fonte, motivo e fechamento; categoria inteira fora só com evidência; inclui a conferência universal dos 441 itens da captura local.
 - RF-SCR.11: assets em `.ingest/assets/` com manifesto (origem, data, tipo, dimensões, hash), imagem validada, sem baixar a wiki inteira, usar hotlink ou inventar ilustração.
-- RF-SCR.12: todo campo extraído tem valor e status `informed`/`missing`, com fonte e data; rendimento, loja, custo, namorável e ilustração não são inferidos nem recebem padrão.
+- RF-SCR.12: todo campo extraído tem valor e status `informed`/`missing`, com fonte e data; rendimento, loja, custo, namorável, aniversário e ilustração não são inferidos. Sem dado, ficam `missing`, sem padrão no catálogo. O 1 do lucro mínimo é regra do Service, com indicação (P-SCR2).
 - RF-SCR.13: guardar só o inglês; pt-BR depende do `Game.locres` e da regra vigente; a captura não traduz, não cria nome editorial e não altera as issues de tradução.
 - RF-SCR.14: aplicativo e ingestão publicada não consultam a wiki em uso; a captura não lê save, exportação, inventário pessoal nem dado pessoal.
 - RF-SCR.15: registrar divergência da Fandom quando disponível; 404, bloqueio ou falha não impedem a captura oficial, que prevalece.
 - RF-SCR.16: `.ingest/` e relatórios não contêm cookie, token, chave AES, DLL Oodle, caminho local, nome de usuário nem dado pessoal; o `.gitignore` cobre `.ingest/`.
+- RF-SCR.17 (decidido): ler o aniversário de cada NPC nas páginas de NPC, com estação e dia, status e fonte. Sem dado, fica `missing` e o aplicativo mostra "não informado". Nenhum dia é inferido.
+- RF-SCR.18 (decidido): conferir na wiki a lista de membros de cada grupo "Qualquer…", com prioridade para `any-edible-ingredient`, e a lista de grupos aceitos pela Gosma de Replicação, com o tempo. Membro sem fonte não entra.
 
 ## Critérios de aceite
 
@@ -118,7 +125,7 @@ Proposta CA-SCR.1 a CA-SCR.16:
 - CA-SCR.6: retomar no meio de um lote não refaz páginas salvas nem corrompe o parcial; mudar a data não descarta cache válido; só falta, falha ou desatualizado é buscado.
 - CA-SCR.7: teste com HTTP 403 interrompe, mantém o parcial, marca restantes bloqueados com HTTP 403 e horário e mostra mensagem em português, sem contorno nem retentativa agressiva.
 - CA-SCR.8: o caso `Lily` resolve `Lily_(flower)` como item e a página de personagem como NPC; tipo divergente vira `mismatch` no manifesto.
-- CA-SCR.9: para os 89 produtos, registra semente, custo, loja, rank, crescimento, rebrota, estações e rendimento com status. Banana resolve `Banana seedling`, 800, Sam's General Store, rank E e rendimento 2; rendimento não informado fica `missing`, não vira 1.
+- CA-SCR.9: para os 89 produtos, registra semente, custo, loja, rank, crescimento, rebrota, estações e rendimento com status. Banana resolve `Banana seedling`, 800, Sam's General Store, rank E e rendimento 2; rendimento não informado fica `missing` no catálogo e não vira 1 como fato. O lucro mínimo usa 1 com indicação (P-SCR2).
 - CA-SCR.10: cada asset baixado existe em `.ingest/assets/`, é imagem válida e tem manifesto com origem, data, tipo, dimensões e hash; asset ausente fica ausente, sem substituto inventado.
 - CA-SCR.11: a captura não altera `catalog/catalog.json`; os 73 NPCs, 1.645 preferências e nomes em pt-BR continuam iguais; `.gitignore` impede `.ingest/` no diff.
 - CA-SCR.12: na VM com Cloudflare, o relatório registra HTTP 403, motivo e captura pulada; a captura real só ocorre na máquina da usuária após abrir o Chrome e passar pela verificação.
@@ -126,6 +133,8 @@ Proposta CA-SCR.1 a CA-SCR.16:
 - CA-SCR.14: a conferência da Fandom, quando responder, registra divergência sem trocar o valor oficial; 404 ou falha não interrompe a captura oficial.
 - CA-SCR.15: toda linha da matriz tem veredito conferido contra catálogo e captura local (existe no catálogo, já capturado, só bruto ou ausente); campo só em prosa/wikitext não é declarado capturado.
 - CA-SCR.16: pela regra proposta, Almond flour (gosta = universal, sem outro grau) aparece como gosta para todos os 73 NPCs; Artichoke (gosta = universal; Jack ama, Leah/Raj/Scott não gostam, Macy/Pablo neutro) aparece como gosta para os outros 67, mantém as exceções explícitas e oculta Macy/Pablo. A precedência da exceção é conferida em `Gifting` no scrape e divergência é reportada.
+- CA-SCR.17 (decidido): para cada NPC capturado, o aniversário fica informado (estação e dia, com fonte) ou `missing`. NPC sem fonte não recebe data, e a ficha mostra "não informado".
+- CA-SCR.18 (decidido): a lista de membros de `any-edible-ingredient` é conferida na wiki. Se a fonte não confirmar membro, o grupo segue sem membro, e nenhum item entra sem fonte.
 
 ## Dados necessários
 
@@ -141,12 +150,14 @@ Proposta CA-SCR.1 a CA-SCR.16:
 | Grau neutro e universal neutro | não publicado | Não, por decisão | Bruto: `parseGifting` lê `neutral`; utilitário descarta 71 universais neutros | Manter no bruto e reportar; neutro continua oculto |
 | Filtro e tag de namorável | `dateable` | Não; `CatalogNpc` só tem `id` e `termId` | Não; VM em 28/12/2026: 403 e Fandom 404 para `Villagers` | Infobox do NPC; sem fato, desconhecido, fora dos recortes |
 | Ilustração do NPC | asset, caminho, status, fonte | Não; só ícone do jogo | Não | Imagem da página do NPC; baixar, validar, ingerir com fonte |
+| Aniversário do NPC | estação e dia, status e fonte (novo) | Não existe em `CatalogNpc` | Não; VM bloqueada em 28/12/2026 | Página do NPC; sem dado, `missing` e "não informado" na ficha |
+| Membros de grupo "Qualquer…" e grupos aceitos pela Gosma | `ingredientGroupMembers` e fato de máquina (novo) | 32 grupos; `any-edible-ingredient` com 0 membros; Gosma sem fato | Não | Wiki, com prioridade para `any-edible-ingredient`; sem fonte não entra |
 | Nome do NPC em pt-BR | `terms.namePtBr`, `ptBrStatus` | Campo existe; 73 NPCs e 4 graus `unconfirmed` | Só inglês; sem confirmação | `Game.locres`, fora da wiki; não traduzir |
 | Tipo do item | `itemTypes`, `itemTypeMembers` | Sim: 14 tipos, 570 vínculos; 527 sem tipo | Sim para 570 itens; limitado às 577 fichas e 520 faltantes | Campo `Type`; também item novo fora do catálogo |
 | Estações de plantio e produção | `plantingFacts.seasons` | Texto: 89 fatos, 10 combinações, nenhum nulo; não separa produção | Parcial: tabelas e `season` das 89 fichas | Ficha e tabelas; produção só se publicada; não inferir |
 | Tempo até a primeira colheita | `growthDays` | Sim: 89 de 89 informados | Parcial: tabelas; 12 plantas e 7 árvores usam fixos 10 e 28 | Ficha (`growth`) e tabelas; conferir os 89 |
 | Rebrota e intervalo | `regrows`, `regrowIntervalDays` | Sim: 46 verdadeiros com intervalo, 43 falsos | Parcial: tabelas; planta e árvore usam intervalo fixo 4 | Ficha (`regrowth`), prosa, tabelas; conferir por colheita |
-| Rendimento por colheita | `yieldPerHarvest` (novo) | Não existe em `PlantingFact` | Só em prosa/HTML (Banana: duas frutas por colheita); não promovido | Item e cultura; valor e status; não assumir 1 sem fonte (P-SCR2) |
+| Rendimento por colheita | `yieldPerHarvest` (novo) | Não existe em `PlantingFact` | Só em prosa/HTML (Banana: duas frutas por colheita); não promovido | Item e cultura; valor e status; sem fonte, `missing` no catálogo, e o Service usa 1 com indicação (P-SCR2) |
 | Custo da semente | `seedCost` (novo) | Não existe | Bruto em `infoboxParams.seed_price` nas 89 fichas e `How to obtain` | Ficha (`seed_price`) e página da semente; status e fonte |
 | Onde comprar a semente | `whereToBuy` ou lojas (novo) | Não existe | Parcial: `{{Shop availability|...}}` no wikitext e lojas no HTML; `howToObtain.text` não resolve | `Shop availability` e prosa (Sam's General Store, rank E); ausência `missing` |
 | Rank exigido para a semente | `plantingFacts.townRankRequired` | Sim: F=16, E=20, D=18, C=19, B=1, ausente=15 | Parcial: tabela e `unlockRequirements.townRank`; 15 sem rank | Ficha e página da semente; não supor |
@@ -178,7 +189,3 @@ Não pedem captura nova: preços, museu, templo (quantidade e qualidade já exis
 P-SCR1: A captura nova deve cobrir só a união necessária às features mapeadas (itens das listas fora do catálogo, 520 páginas ausentes, 27 capturadas sem grau de presente, NPCs, plantio, páginas faltantes e assets) ou tentar espelhar toda a wiki?
 
 Recomendação: capturar a união necessária, sem espelhar a wiki inteira nem todo o acervo de imagens. O relatório mostra o que ficou fora; se surgir categoria inteira relevante, o alvo pode ser ampliado com medida. Controla custo e tempo sem perder item que as telas pedem.
-
-P-SCR2: Quando a página oficial não informar rendimento por colheita, o lucro mínimo deve ser omitido como não calculável ou usar valor padrão?
-
-Recomendação: guardar `missing` e não calcular lucro mínimo enquanto não houver valor com fonte; não usar 1 nem média por suposição. A tela mostra rendimento não informado e mantém o restante da ficha e do calendário. Se outra fonte oficial confirmar o valor, ele entra depois com fonte registrada, sem mudar a regra de cálculo.
