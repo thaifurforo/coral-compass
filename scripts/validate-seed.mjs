@@ -158,6 +158,17 @@ export function validateSeed(catalog, catalogRoot) {
   }
 
   const itemIds = new Set((catalog.items ?? []).map((item) => item.id))
+  const pricesByItem = Object.groupBy(catalog.itemPrices ?? [], (row) => row.itemId)
+  for (const item of catalog.items ?? []) {
+    const rows = pricesByItem[item.id] ?? []
+    const hasPrice = rows.some((row) => row.amountStatus === 'informed' && Number.isSafeInteger(row.amount))
+    if (item.sellable === true && !hasPrice) {
+      errors.push(`Item vendável sem preço informado: ${item.id}.`)
+    }
+    if (item.sellable !== true && rows.some((row) => row.amount != null)) {
+      errors.push(`Item com preço informado precisa ser vendável: ${item.id}.`)
+    }
+  }
   const typeIds = new Set((catalog.itemTypes ?? []).map((type) => type.id))
   for (const entry of catalog.itemTypes ?? []) {
     if (!terms.has(entry.termId)) {

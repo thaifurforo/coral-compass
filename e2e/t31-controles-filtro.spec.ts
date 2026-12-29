@@ -245,14 +245,10 @@ test.describe('T-31 controles de filtro e ordenação', () => {
     expect(await inventoryIds(page)).toEqual(['shrimp', 'banana', 'apple-jam', 'turnip', 'amber'])
 
     await setListControl(page, 'inventory', 'sort', 'sell-value-asc')
-    const sellAsc = await inventoryIds(page)
-    expect(sellAsc.indexOf('shrimp')).toBeLessThan(sellAsc.indexOf('turnip'))
-    expect(sellAsc.at(-1)).toBe('apple-jam')
+    expect(await inventoryIds(page)).toEqual(['shrimp', 'turnip', 'banana', 'amber', 'apple-jam'])
 
     await setListControl(page, 'inventory', 'sort', 'sell-value-desc')
-    const sellDesc = await inventoryIds(page)
-    expect(sellDesc.indexOf('amber')).toBeLessThan(sellDesc.indexOf('shrimp'))
-    expect(sellDesc.at(-1)).toBe('apple-jam')
+    expect(await inventoryIds(page)).toEqual(['apple-jam', 'amber', 'banana', 'turnip', 'shrimp'])
 
     await setListControl(page, 'inventory', 'sort', 'name-asc')
     await setListControl(page, 'inventory', 'type', 'fruit')

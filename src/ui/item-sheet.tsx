@@ -141,8 +141,8 @@ export function ItemSheetScreen({
       <div className="sheet-grid">
         <section className="sheet-block">
           <h2>{text.sellPrice}</h2>
-          {!item.sellable ? <p className="body-text">{text.notSellable}</p> : null}
-          {item.sellable && item.prices.every((row) => row.amountStatus === 'missing') ? (
+          {item.sellable === false ? <p className="body-text">{text.notSellable}</p> : null}
+          {item.prices.every((row) => row.amountStatus === 'missing') ? (
             <p className="alert">{text.missingFact}</p>
           ) : null}
           {item.sellable &&

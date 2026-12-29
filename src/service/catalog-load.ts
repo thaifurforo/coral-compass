@@ -135,7 +135,7 @@ function readItems(value: unknown): CatalogItem[] | null {
     if (
       !id ||
       !termId ||
-      typeof entry.sellable !== 'boolean' ||
+      (typeof entry.sellable !== 'boolean' && entry.sellable !== null) ||
       typeof entry.hasQuality !== 'boolean' ||
       typeof entry.museumDonatable !== 'boolean'
     ) {

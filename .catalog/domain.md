@@ -35,7 +35,7 @@ CREATE TABLE game_term (
 CREATE TABLE item (
   id TEXT PRIMARY KEY,
   term_id TEXT NOT NULL,
-  sellable INTEGER NOT NULL,
+  sellable INTEGER, -- true: preço informado; false: fonte confirma que não vende; null: não informado
   has_quality INTEGER NOT NULL,
   museum_donatable INTEGER NOT NULL,
   FOREIGN KEY (term_id) REFERENCES game_term(id)
@@ -299,6 +299,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Um `Npc` tem termo próprio. `gift_preference` liga `npc_id`, `item_id` e `grade`. Só entram itens que já existem em `item`. O resultado da regra por par define o que fica visível na consulta.
 - Um `GameIcon` pertence ao termo de item, receita, grupo de ingrediente, utensílio ou máquina. O caminho só existe quando `icon_status` for `informed`.
 - Um item pode ter preços por qualidade, usos artesanais, fato de plantio, marca de museu e preferência.
+- `sellable: true` exige ao menos um preço informado em `itemPrices`. `sellable: false` exige evidência na fonte de que o item não pode ser vendido e não tem preço. `sellable: null` significa que não há preço nem confirmação de venda proibida; a ficha devolve `missing`. O cálculo de preços ausentes pela RF-02 fica no Service.
 - Uma receita tem ingredientes. O ingrediente aponta para um item ou para um grupo. Alternativas compartilham `alternative_key`.
 - Receita de cozinha aponta para um utensílio. Receita do menu Criação não aponta para utensílio nem para máquina, e guarda o requisito de desbloqueio. Receita de processamento aponta para uma máquina.
 - Um grupo tem muitos itens.
@@ -320,6 +321,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - `ptBrStatus` aceita `confirmed`, `game-shows-english`, `editorial-approved`, `preserved-name` e `unconfirmed`. `confirmed` exige fonte `game-text`. `game-shows-english` também exige fonte oficial `game-text` e nome pt-BR idêntico a `name_en`. `editorial-approved` exige `ptBrSourceId` de tipo `editorial`. `preserved-name` exige `ptBrSourceId` de tipo `preserved-name`. Ambos exigem `ptBrReference` não vazia, que registra a decisão e sua referência sem dados pessoais.
 - Nome editorial aprovado precisa ser válido como nome do jogo. Nome preservado só é válido para NPC inequívoco e deve ser idêntico a `name_en`. Títulos precisam de revisão editorial. Estado `unconfirmed` não contém tradução resolvida.
 - Preço calculado: Bronze `basic * 1.15`, Silver `basic * 1.30`, Gold `basic * 1.50`, Osmium `basic * 2`. Arredonda para o inteiro mais próximo. Metade arredonda para cima. Preço próprio da fonte vence o multiplicador.
+- Para `Infobox food` com preço básico numérico, cada qualidade usa o parâmetro explícito da ficha ou, na ausência dele, o valor que a wiki exibe pelo `Template:Sell prices` com `type=Food`. A ingestão lê os fatores da captura (bronze 1,15; prata 1,25; ouro 1,50; ósmio 2,00) e reproduz o `round0` do MediaWiki, com metade para longe de zero. São valores exibidos pela fonte e entram como `informed`, com a ficha como fonte e `sellPriceFromFoodTemplate` como rastro adicional do modelo. O cálculo da RF-02 continua no Service para preços que a fonte não informa.
 - Crop Price não entra no preço.
 - Grupo genérico é cumprido por qualquer membro em estoque, somando quantidades até a pedida.
 - Alternativa explícita aceita qualquer um dos itens da alternativa.
