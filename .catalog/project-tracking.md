@@ -50,28 +50,45 @@ O `GITHUB_TOKEN` desse workflow usa `issues: write` e `contents: read`. Não arq
 
 No Coral Compass, **cada milestone do GitHub é um épico**. O `harness.config.yaml` mapeia o nível `epic` da hierarquia para o milestone. Milestones não representam número de versão; a versão do aplicativo continua nas GitHub Releases.
 
-**A lista de épicos não é fechada.** Os milestones abaixo são os vigentes no repositório, não um catálogo completo. Uma feature nova, ou um conjunto de features aprovado que mereça recorte próprio no roadmap, pode virar **épico de produto novo**: crie o milestone no GitHub, registre-o neste documento e abra as issues já no Project `Coral Compass` e nesse épico. O mesmo vale para novo épico perpétuo quando o trabalho não couber nos perpétuos existentes nem no épico de produto atual.
+**A lista de épicos não é fechada.** Ela contém os vigentes no repositório, não um catálogo completo. Épicos finalizáveis podem representar:
 
-**Épicos de produto** agrupam entregas de capacidade visível ao jogador ou infraestrutura que prepara um ciclo de produto:
+- **Iniciativa:** objetivo técnico ou funcional amplo, agrupando uma US, várias tarefas ou uma dívida reconhecida;
+- **Onda:** grupo aprovado de features entregues no mesmo ciclo;
+- **Jornada:** fluxo completo da jogadora, da entrada à conclusão da tarefa;
+- **Release:** pacote fechado que precisa ser publicado junto, sem usar o nome da versão como nome do épico.
 
-| Épico | Milestone |
-| --- | --- |
-| MVP concluído e entregas de release ligadas ao primeiro pacote | [MVP](https://github.com/thaifurforo/coral-compass/milestone/1) |
-| Consulta ao catálogo e progresso do jogador aprovados neste ciclo, mais a suíte e2e que prepara o ciclo | [Consulta e progresso](https://github.com/thaifurforo/coral-compass/milestone/2) |
+Os épicos finalizáveis são abertos quando o trabalho aprovado entra no ciclo e fechados pelo agente quando a última tarefa termina. Antes do fechamento, o agente confere se há escopo aprovado sem issue; escopo não registrado não pode ser considerado encerrado. Ao fechar o épico, o workflow automático marca suas issues com `epico-fechado`. Uma issue reaberta, uma tarefa criada para a mesma entrega ou trabalho aprovado movimentado para o épico exige reabrir o milestone antes de vincular a issue.
 
-**Épicos perpétuos** recebem trabalho que não é feature de produto do ciclo vigente: documentação, tracking, convenções, correções, CI e chores técnicos. Eles permanecem abertos. Os dois abaixo são os perpétuos atuais; crie outro milestone perpétuo quando uma issue não couber neles nem no épico de produto onde o trabalho deveria estar.
+**Épicos perpétuos** não representam um produto concluído. Eles permanecem abertos enquanto houver essa categoria recorrente:
 
 | Épico perpétuo | Milestone |
 | --- | --- |
-| Documentação do repositório, tracking e melhorias de texto | [Melhorias de Documentação](https://github.com/thaifurforo/coral-compass/milestone/3) |
-| Correções de defeito, ajustes de CI, hotfixes e fixes | [Ajustes e fixes](https://github.com/thaifurforo/coral-compass/milestone/4) |
+| Documentação do repositório, tracking, convenções e melhorias de texto | [Documentação](https://github.com/thaifurforo/coral-compass/milestone/3) |
+| Correções de defeito, ajustes pontuais, hotfixes e fixes | [Ajustes e fixes](https://github.com/thaifurforo/coral-compass/milestone/4) |
+| Dívidas técnicas, infraestrutura, CI e chores recorrentes | [Melhorias e dívidas técnicas](https://github.com/thaifurforo/coral-compass/milestone/8) |
+
+**Épicos finalizáveis vigentes**:
+
+| Épico | Tipo | Milestone |
+| --- | --- | --- |
+| Catálogo, busca, receitas, calendário e estado pessoal aprovados no primeiro pacote | Jornada ou release concluída | [MVP](https://github.com/thaifurforo/coral-compass/milestone/1) |
+| Consulta ao catálogo e progresso do jogador aprovados neste ciclo | Onda concluída | [Consulta e progresso](https://github.com/thaifurforo/coral-compass/milestone/2) |
+| Redução de custo e repetição dos gates sem perder cobertura | Iniciativa concluída | [Redução do custo dos gates](https://github.com/thaifurforo/coral-compass/milestone/6) |
+| Recuperação de tradução, nomes preservados e ícones do catálogo | Iniciativa | [Tradução e ícones do catálogo](https://github.com/thaifurforo/coral-compass/milestone/5) |
+| Correção de duplicatas, identidade, dados e integridade do catálogo | Iniciativa | [Confiabilidade dos dados do catálogo](https://github.com/thaifurforo/coral-compass/milestone/7) |
 
 **Como escolher o épico ao criar a issue**
 
-- Feature de produto ou suíte e2e que prepara o ciclo → o épico de produto vigente (`Consulta e progresso` hoje, ou `MVP` enquanto o trabalho ainda pertencer ao pacote inicial). Se o recorte for outro conjunto aprovado de features, use ou crie o épico de produto correspondente.
-- Documentação, convenções, tracking e texto → `Melhorias de Documentação`.
-- Fix, hotfix, CI e chore técnico sem entrega de produto → `Ajustes e fixes`.
-- Nenhum épico existente serve → crie milestone no GitHub, atualize esta seção e só então abra a issue.
+- Entrega aprovada com o mesmo objetivo de um épico finalizável vigente → usar esse épico, mesmo que a tarefa seja fix, refactor, docs ou chore;
+- Conjunto novo aprovado de features, objetivo técnico ou pacote de release que mereça recorte próprio → criar um épico finalizável no GitHub;
+- Documentação, tracking, convenções ou texto sem entrega de produto → `Documentação`;
+- Correção pontual, ajuste de defeito ou hotfix sem novo ciclo de produto → `Ajustes e fixes`;
+- Dívida técnica, infraestrutura, CI ou chore recorrente sem entrega de produto → `Melhorias e dívidas técnicas`;
+- Nenhum épico existente ou perpétuo serve → criar milestone no GitHub, atualizar esta seção e só então abrir a issue.
+
+Os registros históricos de teste sem entrega de produto (`probe-blocked`, `probe-create-2` e `probe-do-not-keep`) não devem receber épico retrospectivamente. Eles são mantidos fechados fora da classificação atual. Esse regime não se aplica a issues novas ou a tarefas de entrega.
+
+No fechamento manual pelo agente, a sequência é: conferir a última tarefa fechada, conferir o escopo aprovado e a ausência de issue pendente, atualizar esta lista e fechar o milestone no GitHub. O fechamento não é uma release; releases continuam nas GitHub Releases.
 
 O gate [`Validar rastreio do pull request`](../.github/workflows/pr-gate.yml) recusa pull request cuja issue fechada esteja sem milestone.
 
