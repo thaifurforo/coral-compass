@@ -498,13 +498,13 @@ test('ingest-criacao.mjs mantém a tradução editorial e o vínculo enquanto o 
   }
 })
 
-test('ingest-processamento.mjs nomeia a receita de grupo pelo grupo e mantém nomes publicados', (t) => {
+test('ingest-processamento.mjs não cria receita de grupo e mantém nomes e manifesto publicados', (t) => {
   const project = makeProject(t, ['ingest-processamento.mjs'])
   const screenName = (id, kind, nameEn, namePtBr) =>
     term(id, kind, nameEn, { namePtBr, ptBrStatus: 'confirmed', ptBrSourceId: 'tela' })
-  const kept = screenName('recipe-any-bar-slime-of-replication', 'recipe', 'Any bar', 'Qualquer barra')
-  const edited = term('recipe-any-gem-slime-of-replication', 'recipe', 'Any gem', {
-    namePtBr: 'Uma gema qualquer', ptBrStatus: 'editorial-approved', ptBrSourceId: 'editorial', ptBrReference: 'decisão',
+  const kept = screenName('recipe-silver-bar-slime-of-transmutation-bronze-bar', 'recipe', 'Silver bar', 'Barra de prata')
+  const edited = term('recipe-silver-ore-slime-of-transmutation-bronze-ore', 'recipe', 'Silver ore', {
+    namePtBr: 'Minério de prata', ptBrStatus: 'editorial-approved', ptBrSourceId: 'editorial', ptBrReference: 'decisão',
   })
   const catalog = {
     ...sampleCatalog(),
@@ -512,7 +512,7 @@ test('ingest-processamento.mjs nomeia a receita de grupo pelo grupo e mantém no
       screenName('amber', 'item', 'Amber', 'Âmbar'),
       screenName('bronze-bar', 'item', 'Bronze bar', 'Barra de bronze'),
       screenName('bronze-kelp', 'item', 'Bronze kelp', 'Alga de bronze'),
-      term('bronze-kelp-essence', 'item', 'Bronze kelp essence'),
+      screenName('bronze-kelp-essence', 'item', 'Bronze kelp essence', 'Essência de alga de bronze'),
       term('coal', 'item', 'Coal', { namePtBr: 'Carvão', ptBrStatus: 'confirmed', sourceId: 'game-text-coral-island' }),
       screenName('any-gem', 'ingredient-group', 'Any gem', 'Qualquer gema'),
       screenName('any-bar', 'ingredient-group', 'Any bar', 'Qualquer barra'),
@@ -525,8 +525,8 @@ test('ingest-processamento.mjs nomeia a receita de grupo pelo grupo e mantém no
     items: ['amber', 'bronze-bar', 'bronze-kelp', 'bronze-kelp-essence'].map((id) => ({ id, termId: id })),
     ingredientGroups: ['any-gem', 'any-bar', 'any-kelp', 'any-kelp-essence'].map((id) => ({ id, termId: id })),
     recipes: [
-      { id: kept.id, termId: kept.id, kind: 'processing', outputItemId: 'bronze-bar', outputGroupId: 'any-bar', outputQuantity: 2 },
-      { id: edited.id, termId: edited.id, kind: 'processing', outputItemId: 'amber', outputGroupId: 'any-gem', outputQuantity: 2 },
+      { id: kept.id, termId: kept.id, kind: 'processing', outputItemId: 'silver-bar', outputQuantity: 1 },
+      { id: edited.id, termId: edited.id, kind: 'processing', outputItemId: 'silver-ore', outputQuantity: 1 },
     ],
     ingredientGroupMembers: [], recipeIngredients: [], icons: [], plantingFacts: [], artisanUses: [],
     fieldTraces: [
@@ -546,9 +546,12 @@ test('ingest-processamento.mjs nomeia a receita de grupo pelo grupo e mantém no
     assert.equal(result.status, 0, result.stderr)
     const output = project.read('catalog/catalog.json')
     const byId = new Map(output.terms.map((entry) => [entry.id, entry]))
-    const essence = byId.get('recipe-any-kelp-essence-slime-of-replication')
-    assert.deepEqual([essence.namePtBr, essence.ptBrStatus, essence.ptBrSourceId], ['Qualquer essência de alga', 'confirmed', 'tela'], pass)
-    assert.equal(byId.get('recipe-any-kelp-slime-of-replication').ptBrStatus, 'unconfirmed', pass)
+    assert.equal(output.recipes.some((recipe) => recipe.outputGroupId || recipe.machineId === 'slime-of-replication'), false, pass)
+    assert.ok(output.ingredientGroupMembers.some(({ groupId, itemId }) => groupId === 'any-gem' && itemId === 'amber'), pass)
+    assert.deepEqual(output.manifest, catalog.manifest, pass)
+    const essence = byId.get('recipe-bronze-kelp-essence-extractor-bronze-kelp')
+    assert.deepEqual([essence.namePtBr, essence.ptBrStatus, essence.ptBrSourceId], ['Essência de alga de bronze', 'confirmed', 'tela'], pass)
+    assert.equal(byId.get('recipe-gold-kelp-slime-of-transmutation-silver-kelp').ptBrStatus, 'unconfirmed', pass)
     const bar = byId.get('recipe-bronze-bar-furnace-bronze-ore')
     assert.deepEqual([bar.namePtBr, bar.ptBrSourceId], ['Barra de bronze', 'tela'], pass)
     for (const before of catalog.terms) {
@@ -563,6 +566,6 @@ test('ingest-processamento.mjs nomeia a receita de grupo pelo grupo e mantém no
     assert.deepEqual(nameSources(editorialUnlock.id), ['editorial'], pass)
     assert.deepEqual(output.sources.find((source) => source.id === 'editorial'), catalog.sources[3], pass)
     assert.deepEqual(nameSources('recipe-coal-kiln-wood'), ['game-text-coral-island'], pass)
-    assert.deepEqual(nameSources('recipe-any-kelp-slime-of-replication'), [], pass)
+    assert.deepEqual(nameSources('recipe-gold-kelp-slime-of-transmutation-silver-kelp'), [], pass)
   }
 })
