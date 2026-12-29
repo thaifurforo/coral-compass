@@ -5,8 +5,8 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, assert, beforeEach, expect, test } from 'vitest'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
-import { clearAppSession } from '../runtime/app-session.ts'
-import { clearCalendarSession, listPlantings, rememberCalendarSession, setCalendar } from '../runtime/calendar.ts'
+import { clearAppSession, rememberAppSession } from '../runtime/app-session.ts'
+import { listPlantings, setCalendar } from '../runtime/calendar.ts'
 import { getItem } from '../runtime/get-item.ts'
 import { startApp, type StartedApp } from '../runtime/start-app.ts'
 import type { AppLanguage, CatalogDocument } from '../types/catalog.ts'
@@ -24,7 +24,6 @@ beforeEach(async () => {
 })
 
 afterEach(() => {
-  clearCalendarSession()
   clearAppSession()
 })
 
@@ -41,7 +40,9 @@ function lilyRow(language: AppLanguage) {
 }
 
 function useCalendarCatalog(catalog: CatalogDocument) {
-  rememberCalendarSession(catalog, started.personalState, { personalStorage: createMemoryPersonalStorage() })
+  rememberAppSession({ catalog, language: started.language, personalState: started.personalState }, {
+    personalStorage: createMemoryPersonalStorage(),
+  })
 }
 
 test.each(['pt-BR', 'en'] as const)('T-62 Runtime: Lírio calculado coincide com a ficha em %s', (language) => {

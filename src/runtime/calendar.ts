@@ -1,42 +1,21 @@
 import { applyCalendar, calendarErrorText, calendarFormView } from '../service/calendar.ts'
 import { listPlantings as listPlantingsFromCatalog } from '../service/plantings.ts'
-import type { AppLanguage, CatalogDocument } from '../types/catalog.ts'
+import type { AppLanguage } from '../types/catalog.ts'
 import type { CalendarFormView, CalendarInput, CalendarValidationError, PlantingList } from '../types/calendar.ts'
 import type { PersonalStateError, PlayerState } from '../types/player-state.ts'
-import { emptyPersonalState, persistPersonalState, type PersonalStateRuntimeOptions } from './personal-state.ts'
-
-type CalendarSession = {
-  catalog: CatalogDocument
-  state: PlayerState
-  options: PersonalStateRuntimeOptions
-}
-
-let session: CalendarSession | null = null
-
-export function rememberCalendarSession(
-  catalog: CatalogDocument,
-  state: PlayerState,
-  options: PersonalStateRuntimeOptions = {},
-): void {
-  session = { catalog, state, options }
-}
-
-export function clearCalendarSession(): void {
-  session = null
-}
-
-export function currentPersonalState(): PlayerState | null {
-  return session?.state ?? null
-}
+import { currentAppSession } from './app-session.ts'
+import { emptyPersonalState, writePersonalChange } from './personal-state.ts'
 
 export function getCalendarForm(language: AppLanguage): CalendarFormView | null {
+  const session = currentAppSession()
   if (!session) {
     return null
   }
-  return calendarFormView(session.state, session.catalog, language)
+  return calendarFormView(session.personalState, session.catalog, language)
 }
 
 export function getCalendarErrorText(field: CalendarValidationError['field'], language: AppLanguage): string {
+  const session = currentAppSession()
   if (!session) {
     return language === 'en' ? 'The catalog is not loaded.' : 'O catálogo ainda não foi carregado.'
   }
@@ -56,6 +35,7 @@ export type SetCalendarResult =
     }
 
 export function setCalendar(input: CalendarInput, language: AppLanguage): SetCalendarResult {
+  const session = currentAppSession()
   if (!session) {
     return {
       ok: false,
@@ -64,13 +44,12 @@ export function setCalendar(input: CalendarInput, language: AppLanguage): SetCal
     }
   }
 
-  const applied = applyCalendar(session.state, input, session.catalog, language)
+  const applied = applyCalendar(session.personalState, input, session.catalog, language)
   if (!applied.ok) {
     return { ok: false, error: applied.error, personalState: applied.state }
   }
 
-  const written = persistPersonalState(applied.state, session.options)
-  session = { ...session, state: applied.state }
+  const written = writePersonalChange(applied.state, session.options, { session, keepWhenRejected: true })
   return {
     ok: true,
     personalState: applied.state,
@@ -79,8 +58,9 @@ export function setCalendar(input: CalendarInput, language: AppLanguage): SetCal
 }
 
 export function listPlantings(language: AppLanguage): PlantingList {
+  const session = currentAppSession()
   if (!session) {
     return { needsDate: true, viable: [], unviable: [] }
   }
-  return listPlantingsFromCatalog(session.catalog, session.state, language)
+  return listPlantingsFromCatalog(session.catalog, session.personalState, language)
 }
