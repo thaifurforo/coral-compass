@@ -4,10 +4,11 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
-import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
+import { PERSONAL_SCHEMA_VERSION, PERSONAL_STORAGE_KEY } from '../config/app.ts'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { createMemoryPersonalStorage, createQuotaExceededStorage } from '../repository/memory-storage.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
+import { emptyPersonalState } from './personal-state.ts'
 import { persistPersonalState, startApp } from './start-app.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -172,19 +173,31 @@ test('catálogo inválido devolve erro e não inventa item', async () => {
   expect(result.error.items).toEqual([])
 })
 
-test('catálogo ausente devolve erro e não inventa item', async () => {
+const englishState = JSON.stringify({ ...emptyPersonalState(), language: 'en', inventory: { turnip: 3 } })
+
+test.each([
+  { state: 'inglês gravado', raw: englishState, unavailable: false, language: 'en' },
+  { state: 'sem estado gravado', raw: null, unavailable: false, language: 'pt-BR' },
+  { state: 'documento inválido', raw: '{"language":"en"}', unavailable: false, language: 'pt-BR' },
+  { state: 'armazenamento indisponível', raw: englishState, unavailable: true, language: 'pt-BR' },
+])('catálogo ausente com $state devolve erro e idioma sem alterar o estado', async ({ raw, unavailable, language }) => {
   const catalogRoot = mkdtempSync(join(tmpdir(), 'coral-catalog-missing-'))
+  const storage = createMemoryPersonalStorage()
+  if (raw !== null) storage.setItem(PERSONAL_STORAGE_KEY, raw)
 
   const result = await startApp({
     catalogReader: createFileCatalogReader(catalogRoot),
+    personalStorage: {
+      ...storage,
+      getItem(key) {
+        if (unavailable) throw new DOMException('Leitura bloqueada no teste', 'SecurityError')
+        return storage.getItem(key)
+      },
+    },
   })
 
-  expect(result.ok).toBe(false)
-  if (result.ok) {
-    return
-  }
-
-  expect(result.error.items).toEqual([])
+  expect(result).toMatchObject({ ok: false, language, error: { code: 'unreadable', items: [] } })
+  expect(storage.getItem(PERSONAL_STORAGE_KEY)).toBe(raw)
 })
 
 test('a carga do catálogo não espera o arquivo de cada ícone', async () => {

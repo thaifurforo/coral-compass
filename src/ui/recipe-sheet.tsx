@@ -236,7 +236,7 @@ export function RecipeSheetScreen({
           const groupOpen = groupId !== null && openRow === index
 
           return (
-            <li key={`${ingredient.kind}-${ingredient.displayName.text}-${index}`} className="ingredient-row">
+            <li key={groupListId} className="ingredient-row">
               <CatalogIcon
                 icon={ingredient.icon}
                 name={ingredient.displayName.text}

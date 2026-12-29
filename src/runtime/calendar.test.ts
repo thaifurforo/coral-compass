@@ -1,6 +1,7 @@
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
+import { PERSONAL_STORAGE_KEY } from '../config/app.ts'
 import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
 import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
 import { getCalendarForm, listPlantings, setCalendar } from './calendar.ts'
@@ -27,6 +28,35 @@ const validCalendar = {
   greenhouseUnlocked: false,
   oceanFarmUnlocked: false,
 }
+
+test.each([
+  { failure: 'QuotaExceededError', code: 'quota-exceeded' },
+  { failure: 'SecurityError', code: 'unavailable' },
+])('ao recusar gravação por $failure mantém resultado, bytes e permite recuperação', async ({ failure, code }) => {
+  const backing = createMemoryPersonalStorage()
+  let blocked = false
+  const personalStorage = {
+    getItem: backing.getItem,
+    setItem(key: string, value: string) {
+      if (blocked) throw new DOMException('Gravação bloqueada no teste', failure)
+      backing.setItem(key, value)
+    },
+  }
+  await startApp({ catalogReader: createFileCatalogReader(seedRoot), personalStorage })
+  expect(setCalendar({ ...validCalendar, day: 12 }, 'pt-BR')).toMatchObject({ ok: true, persistenceError: null })
+  const before = backing.getItem(PERSONAL_STORAGE_KEY)
+  blocked = true
+
+  expect(setCalendar(validCalendar, 'pt-BR')).toMatchObject({
+    ok: true, personalState: { day: 20 }, persistenceError: { code },
+  })
+  expect(getCalendarForm('pt-BR')?.day).toBe(20)
+  expect(backing.getItem(PERSONAL_STORAGE_KEY)).toBe(before)
+
+  blocked = false
+  expect(setCalendar(validCalendar, 'pt-BR')).toMatchObject({ ok: true, persistenceError: null })
+  expect(backing.getItem(PERSONAL_STORAGE_KEY)).toContain('"day":20')
+})
 
 test('dia 29 mostra a recusa e mantém o dia anterior', async () => {
   await startSeed()

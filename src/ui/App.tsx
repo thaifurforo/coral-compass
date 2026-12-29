@@ -10,20 +10,24 @@ import {
   setLanguage as persistLanguage,
   startApp,
   type PersonalExportFile,
+  type PersonalStateError,
   type PlayerState,
   type StartAppResult,
+  type StartedApp,
 } from '../runtime/start-app.ts'
 import { getGiftScope } from '../runtime/gift-settings.ts'
 import { CalendarScreen } from './CalendarScreen.tsx'
 import { copy } from './copy.ts'
 import { dateSummaryText, type UiLanguage } from './date-summary.ts'
-import { catalogErrorText, personalErrorText, type WriteError } from './error-text.ts'
+import { catalogErrorText, personalErrorText } from './error-text.ts'
 import { GiftsScreen } from './GiftsScreen.tsx'
 import { InventoryScreen } from './InventoryScreen.tsx'
+import { PersistenceErrorContext } from './personal-write.ts'
 import { RecipesScreen } from './RecipesScreen.tsx'
 import { SearchScreen } from './search-screen.tsx'
 import { SettingsScreen } from './SettingsScreen.tsx'
 import { TAB_ORDER, tabLabel, type TabId } from './tabs.ts'
+import { revealFocusTarget } from './use-sheet-stack.ts'
 
 function TabIcon({ id }: { id: TabId }) {
   if (id === 'busca') {
@@ -85,21 +89,34 @@ function downloadPersonalFile(file: PersonalExportFile) {
   URL.revokeObjectURL(url)
 }
 
+function observePersistenceAlert(alert: HTMLDivElement | null) {
+  if (!alert) return
+
+  const { style } = document.documentElement
+  const updateHeight = () => style.setProperty('--persistence-alert-height', `${Math.ceil(alert.getBoundingClientRect().height)}px`)
+  updateHeight()
+  const observer = new ResizeObserver(updateHeight)
+  observer.observe(alert)
+  return () => {
+    observer.disconnect()
+    style.removeProperty('--persistence-alert-height')
+  }
+}
+
 export function App() {
   const [started, setStarted] = useState<StartAppResult | null>(null)
   const [language, setLanguage] = useState<UiLanguage>('pt-BR')
   const [tab, setTab] = useState<TabId>('busca')
   const [personalOpen, setPersonalOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
-  const [personalError, setPersonalError] = useState<WriteError | null>(null)
+  const [personalError, setPersonalError] = useState<PersonalStateError | null>(null)
+  const [persistenceAttempt, setPersistenceAttempt] = useState(0)
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false)
 
   useEffect(() => {
     void startApp().then((result) => {
       setStarted(result)
-      if (result.ok) {
-        setLanguage(result.language)
-      }
+      setLanguage(result.language)
     })
   }, [])
 
@@ -109,6 +126,10 @@ export function App() {
 
   const text = copy[language]
   const personalState = started?.ok ? started.personalState : null
+  const persistenceError = started?.ok ? started.persistenceError
+    : personalOpen && (personalError?.code === 'quota-exceeded' || personalError?.code === 'unavailable')
+      ? personalError
+      : null
   const calendarForm = started?.ok ? getCalendarForm(language) : null
   const dateText = dateSummaryText(
     {
@@ -128,6 +149,7 @@ export function App() {
       return
     }
     const switched = persistLanguage(started.personalState, { language: next })
+    if (switched.persistenceError) setPersistenceAttempt((attempt) => attempt + 1)
     rememberCalendarSession(started.catalog, switched.personalState)
     rememberAppSession({
       catalog: started.catalog,
@@ -163,6 +185,30 @@ export function App() {
     setLanguage(next.language)
   }
 
+  function handleStartedChange(next: StartedApp) {
+    rememberCalendarSession(next.catalog, next.personalState)
+    rememberAppSession({
+      catalog: next.catalog,
+      language: next.language,
+      personalState: next.personalState,
+    })
+    setStarted(next)
+  }
+
+  function handlePersistenceError(error: PersonalStateError) {
+    setStarted((current) => current?.ok ? { ...current, persistenceError: error } : current)
+    setPersistenceAttempt((attempt) => attempt + 1)
+  }
+
+  function handlePersonalWriteError(error: PersonalStateError) {
+    if (error.code === 'invalid-file') {
+      setPersonalError(error)
+      return
+    }
+    setPersonalError(started?.ok ? null : error)
+    handlePersistenceError(error)
+  }
+
   function handleDownloadCopy() {
     const exported = exportPlayerState()
     if (!exported.ok) {
@@ -181,7 +227,7 @@ export function App() {
     const contents = await file.text()
     const imported = importPlayerState(contents)
     if (!imported.ok) {
-      setPersonalError(imported.error)
+      handlePersonalWriteError(imported.error)
       return
     }
 
@@ -193,7 +239,7 @@ export function App() {
   function handleClearState() {
     const cleared = clearPlayerState()
     if (!cleared.ok) {
-      setPersonalError(cleared.error)
+      handlePersonalWriteError(cleared.error)
       return
     }
 
@@ -202,8 +248,21 @@ export function App() {
     setClearConfirmOpen(false)
   }
 
-  return (
-    <div className="app-shell">
+  const app = (
+    <div className="app-shell" onKeyUp={(event) => {
+      const { key, target } = event
+      if (persistenceError && (key === 'Tab' || key === 'Enter') &&
+        target instanceof HTMLElement && target.matches(':focus-visible') && !target.closest('.persistence-alert')) {
+        revealFocusTarget(target)
+      }
+    }}>
+      {persistenceError ? (
+        <div className="status-state persistence-alert" ref={observePersistenceAlert} tabIndex={0}>
+          <p key={persistenceAttempt} className="alert" role="alert">
+            {personalErrorText(persistenceError, language)}
+          </p>
+        </div>
+      ) : null}
       <header className="site-header">
         <div className="brand">
           <img className="brand-mark" src={publicAssetUrl('logo-mark.png')} alt="" />
@@ -277,13 +336,6 @@ export function App() {
       </nav>
 
       <main className="content">
-        {started?.ok && started.persistenceError ? (
-          <section className="status-state">
-            <p className="alert" role="alert">
-              {personalErrorText(started.persistenceError, language)}
-            </p>
-          </section>
-        ) : null}
         {!started ? (
           <section className="status-state">
             <p className="body-text">{text.catalogLoading}</p>
@@ -293,15 +345,7 @@ export function App() {
             language={language}
             started={started}
             giftScope={getGiftScope(started)}
-            onStartedChange={(next) => {
-              rememberCalendarSession(next.catalog, next.personalState)
-              rememberAppSession({
-                catalog: next.catalog,
-                language: next.language,
-                personalState: next.personalState,
-              })
-              setStarted(next)
-            }}
+            onStartedChange={handleStartedChange}
             onBack={() => setSettingsOpen(false)}
           />
         ) : personalOpen ? (
@@ -358,7 +402,7 @@ export function App() {
                 </div>
               </div>
             ) : null}
-            {personalError ? (
+            {personalError && personalError.code !== persistenceError?.code ? (
               <p className="alert" role="alert">
                 {personalErrorText(personalError, language)}
               </p>
@@ -374,78 +418,39 @@ export function App() {
           <SearchScreen
             language={language}
             started={started}
-            onStartedChange={(next) => {
-              rememberCalendarSession(next.catalog, next.personalState)
-              rememberAppSession({
-                catalog: next.catalog,
-                language: next.language,
-                personalState: next.personalState,
-              })
-              setStarted(next)
-            }}
+            onStartedChange={handleStartedChange}
           />
         ) : tab === 'presentes' ? (
           <GiftsScreen
             language={language}
             started={started}
-            onStartedChange={(next) => {
-              rememberCalendarSession(next.catalog, next.personalState)
-              rememberAppSession({
-                catalog: next.catalog,
-                language: next.language,
-                personalState: next.personalState,
-              })
-              setStarted(next)
-            }}
+            onStartedChange={handleStartedChange}
           />
         ) : tab === 'receitas' ? (
           <RecipesScreen
-            key={language}
             language={language}
             started={started}
-            onStartedChange={(next) => {
-              rememberCalendarSession(next.catalog, next.personalState)
-              rememberAppSession({
-                catalog: next.catalog,
-                language: next.language,
-                personalState: next.personalState,
-              })
-              setStarted(next)
-            }}
+            onStartedChange={handleStartedChange}
           />
         ) : tab === 'inventario' ? (
           <InventoryScreen
             started={started}
             language={language}
-            onStartedChange={(next) => {
-              rememberCalendarSession(next.catalog, next.personalState)
-              rememberAppSession({
-                catalog: next.catalog,
-                language: next.language,
-                personalState: next.personalState,
-              })
-              setStarted(next)
-            }}
+            onStartedChange={handleStartedChange}
           />
         ) : (
           <CalendarScreen
             language={language}
-            onCalendarSaved={(date) => {
+            onCalendarApplied={({ personalState, persistenceError }) => {
+              if (persistenceError) setPersistenceAttempt((attempt) => attempt + 1)
               setStarted((current) => {
                 if (!current?.ok) {
                   return current
                 }
                 return {
                   ...current,
-                  personalState: {
-                    ...current.personalState,
-                    day: date.day,
-                    season: date.season,
-                    year: date.year,
-                    townRank: date.townRank,
-                    greenhouseUnlocked: date.greenhouseUnlocked,
-                    oceanFarmUnlocked: date.oceanFarmUnlocked,
-                  },
+                  personalState,
+                  persistenceError,
                 }
               })
             }}
@@ -454,4 +459,6 @@ export function App() {
       </main>
     </div>
   )
+
+  return <PersistenceErrorContext value={handlePersistenceError}>{app}</PersistenceErrorContext>
 }
