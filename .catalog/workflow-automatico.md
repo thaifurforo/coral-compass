@@ -261,6 +261,8 @@ A ingestão local com Chrome e sessão real continua sendo o caminho quando algu
 
 A regra de fonte do catálogo publicado não muda. O dado publicado continua sendo o da wiki oficial, com a URL registrada. Quando o Cloudflare bloquear a VM, a captura desse dado acontece fora da VM. A Fandom só confere divergência e não troca a fonte publicada, exceto nos presentes de NPC (regra por par em `features/npc-e-presentes.md`, Decidido).
 
+O [Coral Guide](domain.md#consulta-complementar-coral-guide) pode apoiar a pesquisa e a conferência, com divergências registradas. A consulta ao guia não substitui a captura na wiki oficial quando o critério a exige nem comprova, por si só, nomes em pt-BR.
+
 ## GitHub Flow, issue, labels e release
 
 Cada issue nova nasce no Project `Coral Compass` e com um épico (milestone) vigente em [project-tracking.md](project-tracking.md). A lista de épicos não é fechada; iniciativa, onda, jornada ou release finalizável pode criar milestone próprio. Épico perpétuo só recebe trabalho recorrente que não pertença a uma entrega finalizável. Novos milestones exigem atualização do tracking antes da primeira issue.

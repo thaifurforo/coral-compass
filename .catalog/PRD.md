@@ -370,12 +370,13 @@ O produto é de uso pessoal. As métricas são de aceitação do MVP, não de cr
 ### Dependências externas
 - Coral Island Wiki no Fandom: https://coralisland.fandom.com/wiki/Coral_Island_Wiki
 - Wiki comunitária mais atual: https://coralisland.wiki
+- [Coral Guide](https://coral.guide/): fonte alternativa para pesquisa e conferência, conforme [a regra de consulta complementar](domain.md#consulta-complementar-coral-guide).
 - Páginas de referência já usadas neste PRD: Crop, Produce Quality, Museum, Museum Donation, Lake Temple, Cooking, Crafting, utensílios, máquinas, Fruit plant, Fruit tree, Greenhouse, Season e Ocean crops.
 - Textos do jogo em pt-BR: o que o jogo mostra para cada nome, inclusive utensílio. Wiki em inglês, guia comunitário e tradução literal não são fonte desse texto.
 
 ### Riscos de dados
 - Fandom e coralisland.wiki podem divergir. A ingestão deve registrar a divergência e escolher uma fonte por campo, sem misturar preço de uma com tempo de crescimento de outra sem nota. Exceção: presentes de NPC escolhem a fonte por par personagem × item (`features/npc-e-presentes.md`, Decidido).
-- A página Crop de coralisland.wiki estava atualizada em 2026-10-22. A ingestão deve preferir a fonte mais completa e atual, e manter o Fandom como fonte pedida e como conferência.
+- A página Crop de coralisland.wiki estava atualizada em 2026-10-22. A wiki oficial rege os fatos publicados. A Fandom serve para conferir divergências, respeitadas as exceções registradas no [domínio](domain.md#catálogo).
 - A lista de utensílios diverge entre fontes. A ingestão valida a lista antes de fechar o catálogo.
 - Ingrediente genérico e oferta com qualidade Osmium, se mal modelados, quebram a lista de receitas e a ficha do templo.
 - O catálogo é grande. Item fora da cobertura definida na seção 2 não deve aparecer como se estivesse completo.
