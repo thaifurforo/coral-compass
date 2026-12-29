@@ -1,7 +1,7 @@
 # Calendário e colheita
 
 **Classificação:** fix (entrega A); enhancement (entregas B e C)
-**Estado:** proposta. A regra de dia (A) e a ficha (C) estão prontas para revisão. A página nova (B) depende de rendimento e custo vindos do scrape.
+**Estado:** entrega A entregue pela T-50 (issue 147). A ficha (C) segue em revisão. A página nova (B) depende de rendimento e custo vindos do scrape.
 **IDs:** RF-CAL.1 a RF-CAL.12; CA-CAL.1 a CA-CAL.17. Absorve PM-04 e substitui CA-74 quando B for entregue. CA-64 também muda com B. RF-11 e CA-62 a CA-75 seguem valendo no restante.
 
 ## Objetivo e limite
@@ -41,11 +41,11 @@ Catálogo (`catalog/catalog.json`, mvp-0.8.0, conferido por script em 28/12/2026
 
 Defeitos confirmados:
 
-1. Árvore: Durian, plantio na primavera dia 10. Hoje: "colhe no dia 38, dentro do dia 28". Correto: verão, dia 10.
-2. Inviável com dia bruto: Cauliflower, primavera dia 20, 10 dias. Hoje: "colhe no dia 30". Correto: verão, dia 2.
-3. Estufa e duas estações: 154 combinações de dia × estação dizem "dentro do dia 28" com colheita depois do dia 28. Árvore: 784 combinações (7 árvores × 4 estações × 28 dias).
-4. Inverno + primavera: 4 fatos mudam de veredito em 84 de 8.288 combinações (74 fatos × 4 estações × 28 dias). Avocado, inverno dia 20: hoje inviável, correto viável. Avocado, primavera dia 25: hoje viável, correto inviável.
-5. Rebrota nula: `factsFor` (linha 239) mostra "Não rebrota" para nulo. Hoje não ocorre (0 nulos), mas o tipo aceita `null`.
+1. Árvore: Durian, plantio na primavera dia 10. Hoje: "colhe no dia 38, dentro do dia 28". Correto: verão, dia 10. **Corrigido pela T-50.**
+2. Inviável com dia bruto: Cauliflower, primavera dia 20, 10 dias. Hoje: "colhe no dia 30". Correto: verão, dia 2. **Corrigido pela T-50.**
+3. Estufa e duas estações: 154 combinações de dia × estação dizem "dentro do dia 28" com colheita depois do dia 28. Árvore: 784 combinações (7 árvores × 4 estações × 28 dias). **Corrigido pela T-50.**
+4. Inverno + primavera: 4 fatos mudam de veredito em 84 de 8.288 combinações (74 fatos × 4 estações × 28 dias). Avocado, inverno dia 20: hoje inviável, correto viável. Avocado, primavera dia 25: hoje viável, correto inviável. **Corrigido pela T-50.**
+5. Rebrota nula: `factsFor` (linha 239) mostra "Não rebrota" para nulo. Hoje não ocorre (0 nulos), mas o tipo aceita `null`. **Corrigido pela T-50.**
 
 ## Decidido
 
@@ -72,7 +72,7 @@ Ordem das estações: primavera 0, verão 1, outono 2, inverno 3. Dia de 1 a 28.
 3. Converter H: estação = `((H − 1) ÷ 28) mod 4`; dia = `((H − 1) mod 28) + 1`; anos a somar = `(H − 1) ÷ 112`, com divisão inteira.
 4. Janela: começa na estação sem antecessora na lista, no ciclo do ano (`winter,spring` começa no inverno). Tem 28 dias por estação.
 5. Terra e planta frutífera: viável quando `28 × ((índice − início) mod 4) + dia + N ≤ 28 × número de estações`.
-6. Árvore: colheita em `P + 28`. Não morre. Frutifica só na estação dela.
+6. Árvore: amadurece em `P + N`, com N da fonte (28 no catálogo). Não morre. Frutifica só na estação dela. Para árvore, o dia calculado é o de amadurecer, não o de colheita; a primeira fruta fica para B.
 7. Estufa e oceano: a regra de morte não se aplica. Ver P-CAL.2 e P-CAL.3.
 
 Exemplos (conferidos por script e à mão):
@@ -83,9 +83,9 @@ Exemplos (conferidos por script e à mão):
 - Avocado (inverno e primavera, 10 dias), inverno dia 20: P = 104 e H = 114, **primavera, dia 2, ano seguinte**. Na janela de 56 dias, a colheita cai no dia 30. Viável.
 - Avocado, primavera dia 25: na janela, 28 + 25 + 10 = 63 > 56. Inviável. A planta morre no fim da primavera; a colheita cairia em verão, dia 7.
 - Snowdrop (primavera e inverno, 12 dias), inverno dia 20: P = 104 e H = 116, **primavera, dia 4, ano seguinte**. Viável. Hoje sai inviável.
-- Durian (árvore, primavera, 28 dias), primavera dia 10: H = 38, **verão, dia 10**.
+- Durian (árvore, primavera, 28 dias), primavera dia 10: H = 38, **amadurece no verão, dia 10**. Como árvore só frutifica na estação dela, a frase "Fora da estação dela, a árvore não frutifica." aparece porque ela amadurece fora da primavera. Se plantada no inverno dia 10, amadurece na primavera, dia 10, ano seguinte, e a frase não aparece.
 
-Motivo proposto: "Plantio na primavera, dia 10, com 20 dias: colhe no verão, dia 2." Se passar da janela, acrescenta que a planta morre antes da colheita.
+Motivo proposto: "Plantio na Primavera, dia 10, com 20 dias: colhe no Verão, dia 2." Se passar da janela, acrescenta que a planta morre antes da colheita. Nome de estação vem do catálogo, com preposição pelo id (na Primavera; no Verão, no Outono, no Inverno).
 
 ### (a) Rebrotas restantes
 
@@ -176,7 +176,7 @@ Bloco "Colheita" na ficha, só para item com fato de plantio:
 (a)
 
 - RF-CAL.1: converter o plantio em estação, dia e anos a somar, com a regra de Proposta (a), inclusive janela que cruza o fim do ano. A janela começa na estação sem antecessora na lista, não na ordem do ano.
-- RF-CAL.2: o motivo mostra estação e dia de colheita. "dentro do dia 28" e "passa do dia 28" saem.
+- RF-CAL.2: o motivo mostra estação e dia de colheita. "dentro do dia 28" e "passa do dia 28" saem. Exceção: cultura fora da estação, sem estufa, não tem dia de colheita (`harvest` nulo), porque não pode ser plantada; estufa, oceano e árvore mantêm o dia.
 - RF-CAL.3: árvore não usa 28 como padrão. Rebrota nula mostra "não informado na fonte", nunca "Não rebrota". Sem dado de crescimento, a árvore mostra "não informado na fonte" e não é viável.
 - RF-CAL.4: `harvestDay` sai de `PlantingRow` e vira estação, dia e anos a somar. Os testes mudam, com o delta declarado.
 
@@ -238,7 +238,7 @@ Bloco "Colheita" na ficha, só para item com fato de plantio:
 ## Camadas e estado pessoal
 
 - **Types:** `PlantingFact` ganha rendimento e custo com status. `PlantingRow` ganha colheita (estação, dia, anos), rebrotas e lucro, cada um nulo quando faltar dado. `SeasonId` vem da refatoração (RF-REF.2).
-- **Config:** 28 dias, 112 dias, ordem das estações e horizonte da árvore saem de `plantings.ts` (hoje `LAST_SEASON_DAY`).
+- **Config:** 28 dias e 112 dias ficam em `service/calendar.ts`, junto de `CALENDAR_SEASONS`, que já guardava a ordem das estações. O horizonte da árvore vem de `growthDays` da fonte, sem constante. Não foi criado módulo em `config/`.
 - **Repository:** `catalog-load.ts` lê rendimento e custo com status. Nulo não vira zero.
 - **Service:** regra de dia, janela, rebrota e lucro. A ficha de colheita vem por `getItem`.
 - **Runtime:** `listPlantings` e `getItem` só repassam.

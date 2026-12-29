@@ -12,6 +12,10 @@ import { resolveDisplayName } from './display-name.ts'
 
 export const CALENDAR_SEASONS: CalendarSeasonId[] = ['spring', 'summer', 'fall', 'winter']
 
+export const DAYS_PER_SEASON = 28
+
+export const DAYS_PER_YEAR = DAYS_PER_SEASON * CALENDAR_SEASONS.length
+
 export const TOWN_RANK_ORDER = ['F', 'E', 'D', 'C', 'B', 'A', 'S'] as const
 
 const SEASON_FALLBACK: Record<CalendarSeasonId, string> = {
@@ -199,7 +203,7 @@ export function validateCalendarInput(
 ): CalendarValidationResult {
   const text = messages[language]
   const day = parseInteger(input.day)
-  if (day == null || day < 1 || day > 28) {
+  if (day == null || day < 1 || day > DAYS_PER_SEASON) {
     return { ok: false, error: { field: 'day', message: text.day } }
   }
 

@@ -31,6 +31,12 @@ export type SellPriceFact = {
   amountStatus: string
 }
 
+export type PlantingHarvest = {
+  season: CalendarSeasonId
+  day: number
+  years: number
+}
+
 export type PlantingRow = {
   itemId: string
   displayName: DisplayName
@@ -38,7 +44,7 @@ export type PlantingRow = {
   cropKind: string
   cropKindLabel: string
   growthDays: number | null
-  harvestDay: number | null
+  harvest: PlantingHarvest | null
   regrows: boolean | null
   regrowIntervalDays: number | null
   seasons: string[]

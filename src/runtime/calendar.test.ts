@@ -54,9 +54,9 @@ test('no dia 20 o semente lista Turnip viável e Cauliflower inviável, sem lucr
 
   expect(listed.needsDate).toBe(false)
   expect(turnip?.growthDays).toBe(4)
-  expect(turnip?.harvestDay).toBe(24)
+  expect(turnip?.harvest).toEqual({ season: 'spring', day: 24, years: 0 })
   expect(cauliflower?.growthDays).toBe(10)
-  expect(cauliflower?.harvestDay).toBe(30)
+  expect(cauliflower?.harvest).toEqual({ season: 'summer', day: 2, years: 0 })
   expect(serialized).not.toContain('lucro')
   expect(serialized).not.toContain('profit')
 })
