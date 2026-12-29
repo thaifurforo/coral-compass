@@ -19,11 +19,11 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
-| Scrape prévio de dados e assets (inclui aniversário do NPC e membros dos grupos "Qualquer…") | data | proposta | Chrome com sessão real na wiki | [scrape-previo.md](./data/scrape-previo.md) |
-| Refatoração do domínio e do catálogo | chore | proposta | scrape prévio, exceto o fato universal de presente | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
+| Captura prévia de dados e assets (inclui aniversário do NPC e membros dos grupos "Qualquer…") | data | captura feita em 28/12/2026; ingestão pendente | Chrome com sessão real na wiki | [scrape-previo.md](./data/scrape-previo.md) |
+| Refatoração do domínio e do catálogo | chore | proposta | ingestão da captura prévia, exceto o fato universal de presente | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
 | Correção dos grupos "Qualquer…" e das receitas da Gosma de Replicação | fix | proposta | coordenação com as issues 136, 137, 138 e 144; scrape para os membros, os grupos aceitos pela Gosma e o tempo (a remoção das 8 receitas não depende dele); antes de Receitas desbloqueadas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md), seção 7 |
 | Receita como forma de obter o item, sem nome nem ícone duplicados | chore | proposta | correção dos grupos; issues 132 e 135–138 concluídas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
-| Validar rendimentos reais das culturas com a usuária | data | pendência | scrape prévio; depois, atualizar os dados (P-SCR2) | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
+| Validar rendimentos reais das culturas com a usuária | data | pendência | ingestão da captura prévia; depois, atualizar os dados (P-SCR2) | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
 
 ### 2. Receitas e ficha do item
 
@@ -32,7 +32,7 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 | Receitas desbloqueadas, marcação manual | feature | aprovado | correção dos grupos (ou leitura que ignora os ids removidos) | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
 | Ficha única do item | enhancement | aprovado | — | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
 | Filtro de tipo na aba Receitas | enhancement | aprovado | — | [receitas-e-ficha.md](./features/receitas-e-ficha.md) |
-| Lista dos itens de um grupo "Qualquer…" na ficha | feature | proposta | sem scrape; membros que faltam vêm da correção dos grupos | [receitas-e-ficha.md](./features/receitas-e-ficha.md), seção 4 |
+| Lista dos itens de um grupo "Qualquer…" na ficha | feature | proposta | sem captura nova; membros que faltam vêm da correção dos grupos | [receitas-e-ficha.md](./features/receitas-e-ficha.md), seção 4 |
 
 ### 3. Inventário e busca
 
@@ -47,17 +47,17 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
-| Página nova do calendário, com lucro mínimo (PM-04) | enhancement | proposta; P-CAL.1 e P-CAL.4 decididas | custo da semente, do scrape (rendimento sem fonte conta 1, P-SCR2) | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
+| Página nova do calendário, com lucro mínimo (PM-04) | enhancement | proposta; P-CAL.1 e P-CAL.4 decididas | custo da semente, da ingestão da captura prévia (rendimento sem fonte conta 1, P-SCR2) | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
 | Dados de colheita na ficha do item | enhancement | proposta | — | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
-| Aniversários do dia no Calendário | feature | proposta | scrape de aniversário do NPC; campo `birthday` em `CatalogNpc`; ficha do NPC, para o link | [calendario-e-colheita.md](./features/calendario-e-colheita.md), seção própria |
+| Aniversários do dia no Calendário | feature | proposta | ingestão do aniversário do NPC, já capturado; campo `birthday` em `CatalogNpc`; ficha do NPC, para o link | [calendario-e-colheita.md](./features/calendario-e-colheita.md), seção própria |
 
 ### 5. NPCs e presentes
 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
 | Presentes que valem para todos os NPCs, hoje descartados na ingestão (T-52, issue 149) | fix | aprovado | issue 144 concluída; fato universal no catálogo | [npc-e-presentes.md](./features/npc-e-presentes.md) |
-| Demais presentes e itens que faltam no catálogo | data | proposta | scrape prévio | [npc-e-presentes.md](./features/npc-e-presentes.md) |
-| Lista, busca e filtro de NPC, ficha do NPC, ilustrações e aniversário | feature | proposta; P-PN1, P-PN4 e P-PN5 decididas | scrape prévio (ilustração e aniversário) | [npc-e-presentes.md](./features/npc-e-presentes.md) |
+| Demais presentes e itens que faltam no catálogo | data | proposta | ingestão da captura prévia | [npc-e-presentes.md](./features/npc-e-presentes.md) |
+| Lista, busca e filtro de NPC, ficha do NPC, ilustrações e aniversário | feature | proposta; P-PN1, P-PN4 e P-PN5 decididas | ingestão da captura prévia (ilustração e aniversário) | [npc-e-presentes.md](./features/npc-e-presentes.md) |
 
 ### 6. Interface visual
 
@@ -79,7 +79,7 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 É uma proposta. Itens da mesma linha podem andar em paralelo, respeitando os arquivos em comum.
 
-1. Presentes que valem para todos os NPCs; scrape prévio (com aniversário e membros dos grupos).
+1. Presentes que valem para todos os NPCs; ingestão da captura prévia (com aniversário e membros dos grupos).
 2. Correção dos grupos "Qualquer…" e da Gosma, coordenada com as issues 136–138 e 144 e antes de Receitas desbloqueadas; receita como forma de obter o item, de preferência antes da ficha única; receitas e ficha do item, com a lista do grupo; preferência e filtros de pendentes; refatoração do catálogo, só no recorte que o scrape justificar.
 3. Demais presentes e itens que faltam; validação dos rendimentos com a usuária; base com Tailwind e shadcn/ui; arte do banner, quando a usuária escolher.
 4. Lista e ficha de NPC, seguidas dos aniversários do dia; página nova do calendário e dados de colheita; interface visual; alerta de pendência do estoque, depois dos filtros de pendentes.

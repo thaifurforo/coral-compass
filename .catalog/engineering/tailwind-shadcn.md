@@ -24,7 +24,7 @@ Conferido no código em 28/12/2026:
 
 ## Decidido
 
-Adoção incremental, como base técnica das melhorias visuais, depois do scrape/refatoração de dados e antes das melhorias visuais. Não é migração integral de uma vez.
+Adoção incremental, como base técnica das melhorias visuais, depois da ingestão e refatoração de dados e antes das melhorias visuais. Não é migração integral de uma vez.
 
 ## Proposta
 

@@ -99,3 +99,5 @@ chrome.exe --remote-debugging-port=9222 --user-data-dir="<perfil-dedicado>"
 5. Grave o resultado em `.ingest/`. A ingestão seguinte lê esses arquivos locais.
 
 O script `scripts/fetch-item-type-scrape.mjs` segue esse fluxo. `scripts/ingest-item-types.mjs` só lê o scrape local. A conferência na Fandom pode usar fetch comum.
+
+A captura ampla de texto e de ilustrações de personagem (issue 158) segue o mesmo fluxo em `scripts/fetch-wiki-pages.mjs` e `scripts/fetch-npc-assets.mjs`, com as partes puras em `scripts/wiki-capture-utils.mjs`.

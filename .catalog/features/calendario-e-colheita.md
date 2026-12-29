@@ -1,7 +1,7 @@
 # Calendário e colheita
 
 **Classificação:** fix (entrega A); enhancement (entregas B e C)
-**Estado:** entrega A entregue pela T-50 (issue 147). B e C seguem em proposta, com decisões de 28/12/2026 (P-CAL.1, P-CAL.4 e P-SCR2). A ficha (C) está pronta para revisão. A página nova (B) depende de custo da semente vindo do scrape. A seção de aniversários (feature) depende do scrape de aniversário.
+**Estado:** entrega A entregue pela T-50 (issue 147). B e C seguem em proposta, com decisões de 28/12/2026 (P-CAL.1, P-CAL.4 e P-SCR2). A ficha (C) está pronta para revisão. A página nova (B) depende da ingestão do custo da semente, já capturado em 28/12/2026. A seção de aniversários (feature) depende da ingestão do aniversário, também capturado.
 **IDs:** RF-CAL.1 a RF-CAL.18; CA-CAL.1 a CA-CAL.24. Absorve PM-04 e substitui CA-74 quando B for entregue. CA-64 também muda com B. RF-11 e CA-62 a CA-75 seguem valendo no restante. P-CAL.2, P-CAL.3 e P-CAL.5 abertas.
 
 ## Objetivo e limite
@@ -12,7 +12,7 @@ Três entregas separáveis, cada uma em pull request próprio. Acima delas, a se
 - **B (enhancement):** página nova do calendário, com item, dia da primeira colheita, rebrotas restantes e lucro mínimo. Absorve PM-04.
 - **C (enhancement):** dados de colheita na ficha do item.
 
-A página não lê save, não diz qual cultura plantar e não calcula lucro por dia. O estado pessoal não muda. Rendimento e custo entram pelo scrape prévio. Sem dado, não se inventa valor.
+A página não lê save, não diz qual cultura plantar e não calcula lucro por dia. O estado pessoal não muda. Rendimento e custo entram pela ingestão da captura prévia. Sem dado, não se inventa valor.
 
 ## Situação atual
 
@@ -57,7 +57,7 @@ Decisões da usuária em 28/12/2026:
 - Árvore frutífera nunca morre: mostrar só a cada quantos dias produz.
 - Lucro mínimo = valor de venda do básico × quantidade que deve render, com rebrotas, menos custo da semente. Árvore: ver P-CAL.1 abaixo.
 - Lucro da árvore (P-CAL.1): uma estação de fruta inteira, com a árvore madura (7 colheitas). Não depende do dia do plantio.
-- Rendimento sem fonte (P-SCR2): conta como 1 unidade no lucro mínimo, com indicação na tela de que é o mínimo suposto. O catálogo guarda o rendimento como ausente, e quem aplica o 1 é o Service. Pendência: validar com a usuária os rendimentos reais e depois atualizar os dados. Custo da semente ausente continua sem lucro calculado.
+- Rendimento sem fonte (P-SCR2): conta como 1 unidade no lucro mínimo, com indicação na tela de que é o mínimo suposto. O catálogo guarda o rendimento como ausente, e quem aplica o 1 é o Service. Na captura de 28/12/2026, só 19 das 89 culturas têm rendimento na prosa da wiki (12 com 2 e 7 com 3, todas frutíferas); as outras 70 ficam sem fonte. Pendência: validar com a usuária os rendimentos reais e depois atualizar os dados. Custo da semente ausente continua sem lucro calculado.
 - "Ainda pode plantar" ordena por lucro mínimo, do maior para o menor; "não informado" no fim; empate por nome (P-CAL.4). Isso substitui a proibição da CA-74 quando B for entregue.
 - PM-04 (ranking e lucro) faz parte desta melhoria. Substitui CA-74.
 - Ficha: estações de plantio e de produção, tempo até a primeira colheita, tempo até as próximas (se houver) e tipo.
@@ -130,7 +130,7 @@ Hoje, "Não amadurece a tempo" junta dois motivos. Na primavera dia 20, sem árv
 - **Fora desta estação:** recolhido por padrão.
 - **Bloqueados:** todo rank acima do jogador, no fim da página, recolhido. Mostra "Desbloqueia no Town Rank X". Rank tem precedência: semente bloqueada aparece só aqui, mesmo fora de estação.
 
-Com Town Rank F, na primavera dia 20: das 14 plantas viáveis, 9 vão para Bloqueados e 5 ficam em Ainda pode plantar (Carrot, Daisy, Peony, Potato e Turnip). Como o catálogo atual não tem custo de semente, todas as cinco mostram lucro "não informado: falta custo da semente", e a ordem cai no nome (empate por nome, RF-CAL.13). Quando o custo entrar pelo scrape, a ordem passa a ser pelo lucro. Bloqueados tem 58 itens no rank F, 38 no E, 20 no D, 1 no C e 0 no B.
+Com Town Rank F, na primavera dia 20: das 14 plantas viáveis, 9 vão para Bloqueados e 5 ficam em Ainda pode plantar (Carrot, Daisy, Peony, Potato e Turnip). Como o catálogo atual não tem custo de semente, todas as cinco mostram lucro "não informado: falta custo da semente", e a ordem cai no nome (empate por nome, RF-CAL.13). Quando o custo entrar pela ingestão, a ordem passa a ser pelo lucro. Bloqueados tem 58 itens no rank F, 38 no E, 20 no D, 1 no C e 0 no B.
 
 Toque no cartão abre a ficha do item (nova origem: Calendário).
 
@@ -232,7 +232,7 @@ Bloco "Colheita" na ficha, só para item com fato de plantio:
 ## Aniversários do dia (feature, proposta)
 
 **Classificação:** feature
-**Estado:** proposta. Depende do scrape de aniversário (RF-SCR.17) e do campo `birthday` em `CatalogNpc` (`npc-e-presentes.md`, RF-PN.20).
+**Estado:** proposta. Depende da ingestão do aniversário capturado (RF-SCR.17) e do campo `birthday` em `CatalogNpc` (`npc-e-presentes.md`, RF-PN.20).
 **IDs:** RF-CAL.14 a RF-CAL.18; CA-CAL.19 a CA-CAL.24 (novos, proposta)
 
 ### Objetivo e limite
@@ -284,17 +284,17 @@ Nenhuma.
 
 ## Dados necessários
 
-| Dado | No catálogo hoje | Captura local ou scrape | Entrega |
+| Dado | No catálogo hoje | Captura prévia | Entrega |
 |---|---|---|---|
 | Preço básico | 89 de 89 | Já existe | B |
 | Dias até a primeira colheita | 89 de 89; 19 fixos (12 frutíferas com 10 e 7 árvores com 28) | Ficha (`growth`) e tabelas; conferir os 19 | A, B, C |
 | Rebrota e intervalo | `regrows` nunca nulo; intervalo em todas as 46 rebrotas; 19 fixos com intervalo 4 | Ficha (`regrowth`), prosa e tabelas | A, B, C |
 | Estações de plantio | Lista única | Ficha e tabelas | A, C |
 | Estações de produção | Não existe | Só se a fonte publicar; não inferir | C |
-| Rendimento por colheita | Não existe | Prosa (Banana: duas por colheita), não normalizado; `yieldPerHarvest` proposto | B. Sem fonte, conta 1 com indicação (P-SCR2); pendência: validar os valores reais com a usuária e depois atualizar os dados |
+| Rendimento por colheita | Não existe | Prosa da wiki em 19 frutíferas (12 com 2, 7 com 3); 70 sem fonte; `yieldPerHarvest` proposto | B. Sem fonte, conta 1 com indicação (P-SCR2); pendência: validar os valores reais com a usuária e depois atualizar os dados |
 | Custo da semente | Não existe | `seed_price` nas 89 fichas; `seedCost` proposto | B |
 | Town Rank | 74 com rank; 15 oceânicos sem | Tabela e ficha | B |
-| Aniversário do NPC | Não existe em `CatalogNpc` (73 NPCs) | Página do NPC (RF-SCR.17); sem dado, "não informado" | Aniversários do dia e ficha do NPC |
+| Aniversário do NPC | Não existe em `CatalogNpc` (73 NPCs) | Página do NPC (RF-SCR.17), capturada; 9 de 73 sem data, "não informado" | Aniversários do dia e ficha do NPC |
 
 ## Camadas e estado pessoal
 
@@ -309,12 +309,12 @@ Nenhuma.
 ## Dependências
 
 - A não depende de nada e deve sair antes de B e C.
-- B depende de A, de custo da semente (scrape prévio) e dos tipos da refatoração (RF-REF.2 e RF-REF.10). Rendimento não bloqueia: sem fonte, conta 1 com indicação (P-SCR2). Sem custo, o lucro sai "não informado" e a página segue.
+- B depende de A, da ingestão do custo da semente (captura prévia) e dos tipos da refatoração (RF-REF.2 e RF-REF.10). Rendimento não bloqueia: sem fonte, conta 1 com indicação (P-SCR2). Sem custo, o lucro sai "não informado" e a página segue.
 - C depende de A só para o texto do dia. Tempo e tipo já existem.
 - A UI de B pode usar Tailwind e shadcn/ui quando a base estiver pronta (`../engineering/tailwind-shadcn.md`).
 - PM-05 (leitura de save): quando existir, a data pode vir do save. Não bloqueia.
 - Ao entregar B, atualizar PRD (CA-74, RF-11 e CA-64), `domain.md` e `interface.md` (Calendário e ficha).
-- Aniversários do dia depende do scrape de aniversário (RF-SCR.17) e do campo `birthday` em `CatalogNpc` (`npc-e-presentes.md`). Não depende de A, B nem C.
+- Aniversários do dia depende da ingestão do aniversário capturado (RF-SCR.17) e do campo `birthday` em `CatalogNpc` (`npc-e-presentes.md`). Não depende de A, B nem C.
 - Pendência de rendimento (P-SCR2): validar com a usuária os rendimentos reais e depois atualizar os dados. Não bloqueia B.
 
 ## Decisões de 28/12/2026

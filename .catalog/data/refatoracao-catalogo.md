@@ -50,15 +50,16 @@ Conferido em `catalog/catalog.json` (`mvp-0.8.0`: 1.097 itens, 73 NPCs, 1.645 pr
 ### 5. Campos de NPC
 
 - `CatalogNpc` é `{ id, termId }`. Não há namorável nem ilustração. `readNpcs` ignora campos extras e `gift-consult.ts` entrega só id e nome.
-- Os 73 NPCs têm nome em pt-BR não confirmado. Não há captura de páginas de NPC: na VM, em 28/12/2026, `coralisland.wiki/wiki/Villagers` deu HTTP 403 do Cloudflare e a Fandom deu 404. Não há lista de namoráveis afirmada.
+- Os 73 NPCs têm nome em pt-BR não confirmado. A captura de 28/12/2026 tem 91 páginas de personagem; 73 entradas do catálogo resolvem para 71 páginas (`Krakatoa` e `Miranjani` não têm página própria). Namorável na wiki: 30 entradas no catálogo, 29 pessoas (Miranjani e Princess Miranjani são uma só); `Raina` é namorável e não está no catálogo. Nenhuma página traz `dateable = No`.
 
 ### 6. Semente ligada ao produto
 
 - `PlantingFact` é indexado pelo produto (`itemId`). Não tem semente, custo, loja nem rendimento.
 - Os 89 fatos são de produtos com qualidade. Só 9 itens têm `seed` no id, e nenhum é semente dos 89. `Banana seedling` não é item do catálogo.
-- A captura local já tem `seed` e `seed_price` nas 89 fichas (Banana: `Banana seedling`, 800). Rendimento e loja aparecem só na prosa e no HTML.
+- A captura de 28/12/2026 tem `seed`, `seed_price` e `{{Shop availability}}` nas 89 páginas de produto (Banana: `Banana seedling`, 800, Sam's General Store, rank E). Rendimento aparece só na prosa, em 19 frutíferas (12 com 2 e 7 com 3); as outras 70 ficam sem fonte.
 - `ingest-mvp-catalog.mjs` fixa 10 dias e rebrota 4 para planta frutífera, e 28 dias e rebrota 4 para árvore frutífera. 15 fatos não têm `townRankRequired`.
 - Casar nome de semente com produto erra em `Lily seeds` e `Lily_(flower)`. O vínculo tem de ser por id explícito.
+- Lírio: `lily` e `lily-flower` apontam para a mesma página da wiki (`Lily (flower)`), mas cada um guarda fatos diferentes. Proposta: unir em `lily`, migrando as preferências de Charles e Yuri, o uso artesanal, o ícone e o vínculo de tipo, e só depois remover `lily-flower` (ver `scrape-previo.md`, Proposta).
 
 ## Decidido
 
@@ -120,7 +121,7 @@ Ficam: o loader manual, a versão exata, a unicidade explícita por par, o catá
 
 **Ideia:** um fato universal por item e grau, sem gravar um par por NPC. As exceções explícitas, inclusive as neutras, são gravadas, porque sem elas a tela mostraria errado. O Service expande.
 
-**Precedência (proposta, a conferir na página `Gifting` do scrape)**, para um NPC e um item:
+**Precedência (confirmada em `Module:Gifted item` em 28/12/2026; a lista de personagens do universal precisa de decisão, ver Risco)**, para um NPC e um item:
 
 1. grau nomeado explícito do par → esse grau;
 2. neutro explícito do par → nada é exibido;
@@ -167,7 +168,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 **Risco:**
 
-- "Todos os NPCs publicados" pode incluir NPC que a wiki não lista como presenteável. Conferir em `Gifting` no scrape.
+- "Todos os NPCs publicados" pode incluir NPC que o módulo da wiki não lista como presenteável. Em 28/12/2026, `Module:Gifted item/data` tem 72 personagens: `Gort` está no catálogo e fora dessa lista, sem seção `Gifting`; `Ratih` e `Judge Ross` estão na lista e fora do catálogo. Decidir antes de publicar o universal (ver `scrape-previo.md`, Desvios).
 - A ingestão depende de `.ingest/`, fora do Git. O JSON versionado é a fonte.
 - Conflito com `catalog/catalog.json` e a versão nas issues 132 e 135–138.
 - A ficha do NPC recebe 381 universais em gosta; por isso o bloco é recolhido.
@@ -241,7 +242,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 **Situação** (`mvp-0.8.1`, conferido por script em 28/12/2026):
 
 - São 32 grupos. `recipe-sushi` pede o grupo `any-fish` (Qualquer Peixe), com 69 membros, entre eles `cod` (Bacalhau). Por isso a ficha do Bacalhau já mostra o Sushi.
-- `any-edible-ingredient` (Qualquer Ingrediente Comestível) tem 0 membros e é usado só por `recipe-stone-soup`.
+- `any-edible-ingredient` (Qualquer Ingrediente Comestível) tem 0 membros e é usado só por `recipe-stone-soup`. A wiki lista 368 páginas em `Edible ingredients`, e 366 estão no catálogo; a lista é candidata, não membro aprovado.
 - 13 grupos não têm ícone: `any-sea-scavengeable`, `any-tree-seed`, `any-flower`, `any-dried-scavengeable`, `any-ore`, `any-gem`, `any-fossil`, `any-artifact`, `any-bar`, `any-kelp`, `any-kelp-essence`, `any-monster-essence` e `any-organic`. Os ícones seguem com as issues 135–138.
 - Oito receitas `recipe-any-*-slime-of-replication` foram criadas por `scripts/ingest-processamento.mjs` (lista `replicationGroups`). Cada uma tem o nome do grupo como nome da receita, um item fixo como resultado (o primeiro membro), quantidade 2 e tempo ausente. Os grupos e os itens fixos são: `any-gem` (Âmbar), `any-fossil` (Quadril de brontossauro), `any-artifact` (Bateria antiga), `any-ore` (Minério de bronze), `any-bar` (Barra de bronze), `any-monster-essence` (Essência de monstro), `any-kelp` (Alga de bronze) e `any-kelp-essence` (Essência de alga de bronze).
 - O texto do jogo, na descrição do item, diz: "Esta Gosma de Replicação pode duplicar itens. É só esperar uns três dias." Logo, o resultado é o mesmo item, duplicado. Isso não é receita.
@@ -251,13 +252,13 @@ giftNeutralExceptions?: GiftNeutralException[]
 **Decidido:**
 
 - Grupo "Qualquer…" é grupo de itens que pode ser usado em uma receita. Nunca é receita. O item cadastrado no grupo aparece nas receitas que pedem o grupo.
-- Membros de grupo: o scrape confere a lista de cada grupo na wiki, com prioridade para `any-edible-ingredient`. Membro sem fonte não é inventado.
-- A lista de grupos aceitos pela Gosma e o tempo são dados a conferir na wiki.
+- Membros de grupo: a captura prévia confere a lista de cada grupo na wiki, com prioridade para `any-edible-ingredient`. Membro sem fonte não é inventado.
+- A lista de grupos aceitos pela Gosma foi conferida na wiki em 28/12/2026 (7 de 8 candidatos); o tempo não tem fonte numérica.
 
 **Proposta:**
 
 1. Remover as 8 receitas `recipe-any-*-slime-of-replication`, seus termos de receita, seus ícones de receita e os 195 usos artesanais derivados delas. Resultado: 524 para 516 receitas, e 310 para 302 de processamento. Cozinha (106) e Criação (108) não mudam.
-2. Duplicação como fato de máquina: a Gosma de Replicação tem a lista de grupos aceitos (os 8 acima são candidatos, a conferir na fonte), quantidade 2 e tempo conforme a fonte. O Service resolve o fato: na ficha de cada item membro desses grupos, a linha "Pode ser duplicado na Gosma de Replicação"; na ficha da Gosma, a lista de grupos aceitos. O fato não cria receita e não entra em "Como obter" nem em "Usos". A quantidade 2 hoje é premissa do script; ela precisa vir da fonte.
+2. Duplicação como fato de máquina: a Gosma de Replicação tem a lista de grupos aceitos (a wiki confirma 7 dos 8 candidatos; `any-monster-essence` não aparece na página; `metais` corresponde a `any-bar` por nome, a conferir), quantidade 2 e tempo conforme a fonte (a wiki não dá tabela de tempo, só diz que depende do preço). O Service resolve o fato: na ficha de cada item membro desses grupos, a linha "Pode ser duplicado na Gosma de Replicação"; na ficha da Gosma, a lista de grupos aceitos. O fato não cria receita e não entra em "Como obter" nem em "Usos". A quantidade 2 hoje é premissa do script; ela precisa vir da fonte.
 3. Membros: conferir cada grupo na wiki (RF-REF.26 e RF-SCR.18), com prioridade para `any-edible-ingredient`. Membro sem fonte não entra.
 4. Script: `scripts/ingest-processamento.mjs` cria as 8 receitas e grava `CATALOG_VERSION = 'mvp-0.6.0'`. Rodá-lo sem ajuste recria as receitas e regride a versão do manifesto. A entrega ajusta o script ou não o roda. A versão sobe no mesmo PR, como nas demais mudanças de catálogo.
 5. Os números que mudam em `features/receitas-e-ficha.md` valem depois desta entrega, e estão indicados lá.
@@ -281,14 +282,14 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 **Dados necessários:**
 
-- Lista de grupos aceitos pela Gosma e tempo: wiki e texto do jogo, a conferir. Sem fonte, o fato não aparece.
+- Lista de grupos aceitos pela Gosma: conferida na wiki em 28/12/2026 (7 dos 8 candidatos). Tempo: a wiki não dá tabela, só diz que depende do preço. Sem fonte numérica, o fato não aparece.
 - Quantidade 2: fonte. Até conferir, é premissa do script e não aparece como fato.
 
 **Dependências:**
 
 - Vem antes de Receitas desbloqueadas, ou a leitura ignora os ids removidos (RF-REF.23).
 - Coordena com as issues 136, 137, 138 e 144. Vem antes da proposta 6.
-- Os membros, os grupos aceitos e o tempo dependem do scrape (RF-SCR.18). A remoção das 8 receitas não depende.
+- Os membros e os grupos aceitos pela Gosma já estão na captura de 28/12/2026 e dependem da ingestão. O tempo não tem fonte numérica na wiki (RF-SCR.18). A remoção das 8 receitas não depende disso.
 
 **Risco:** médio-baixo. Remove dados publicados que nenhuma receita de cozinha usa. Toca a aba Receitas (8 linhas somem) e a ficha dos 195 itens, que perdem o uso fixo. O fato de duplicação só aparece nos itens de grupo aceito confirmado pela fonte.
 
@@ -317,8 +318,8 @@ giftNeutralExceptions?: GiftNeutralException[]
 
 ### Ordem
 
-0. **Presentes universais e exceções (proposta 3).** Não depende da captura nova nem de P-SCR1 ou P-SCR2. Depende só da precedência, conferida depois em `Gifting`; se ela divergir, muda o dado e o resolvedor, não o contrato. Pode ser o primeiro PR de catálogo, com versão própria, coordenado com as issues 132 e 135–138.
-1. Captura prévia em [`scrape-previo.md`](./scrape-previo.md) e aprovação do relatório. Sem ela, NPC, semente, loja e rendimento não têm dado.
+0. **Presentes universais e exceções (proposta 3).** Não depende da captura nova nem de P-SCR1 ou P-SCR2. Depende só da precedência, já conferida em `Module:Gifted item` (28/12/2026); a lista de personagens do universal (Gort) segue para decisão. Pode ser o primeiro PR de catálogo, com versão própria, coordenado com as issues 132 e 135–138.
+1. Ingestão da captura prévia de 28/12/2026 em [`scrape-previo.md`](./scrape-previo.md) e aprovação do relatório. Sem ela, NPC, semente, loja e rendimento não têm dado.
 2. `seasons` e resolvedor de preço, juntos ou separados, cada um com migração e versão.
 3. Campos de NPC e de plantio, cada um com migração e versão.
 4. Correção dos grupos "Qualquer…" e das receitas da Gosma (seção 7), em pull request `fix` próprio. Pode vir antes da proposta 6 e antes de Receitas desbloqueadas.
@@ -382,7 +383,7 @@ Proposta CA-REF.1 a CA-REF.19 (CA-REF.20 a CA-REF.24 estão na seção 7):
 
 ## Dados necessários
 
-Sem captura nova. A parte universal vem da captura local existente; o resto, de [`scrape-previo.md`](./scrape-previo.md).
+Sem captura nova. A parte universal vem da captura local existente; o resto, da captura de 28/12/2026 ([`scrape-previo.md`](./scrape-previo.md)).
 
 | Mudança | Dado | Origem | Se faltar |
 |---|---|---|---|
@@ -390,7 +391,7 @@ Sem captura nova. A parte universal vem da captura local existente; o resto, de 
 | Preço compartilhado | `itemPrices` (1.529 linhas; 272 ausentes) | Catálogo e ficha | `missing`; cálculo só com `basic` |
 | Versão exata | `manifest.catalogVersion` e versão do build | Catálogo e `app.ts` | Catálogo inválido; sem fallback |
 | Presentes nominais | 1.645 pares e pares novos | `Gifting`, NPCs, catálogo | Conflito vai ao relatório; não sobrescrever |
-| Universal por item | 441 itens (381, 57, 3); 137 sem preferência | Captura local; precedência em `Gifting` | Sem universal, nada muda no item |
+| Universal por item | 441 itens (381, 57, 3); 137 sem preferência | Captura local; precedência em `Module:Gifted item` | Sem universal, nada muda no item |
 | Exceções neutras | 329 em itens com universal | Captura local | Sem exceção, o NPC neutro veria o universal (erro) |
 | NPC: namorável, ilustração e aniversário | Fato com fonte; asset com URL, fonte e tipo; aniversário com estação e dia | Página do NPC (bloqueada na VM) | `dateable: null`; `missing`, sem caminho; aniversário `missing`, mostrado como "não informado" |
 | NPC: nome pt-BR | Texto do jogo | `Game.locres` | Inglês com aviso |
@@ -416,7 +417,7 @@ Estado pessoal (inventário, preferências, museu, ofertas, escopo e `knownGiftF
 ## Decisões de 28/12/2026
 
 - **P-REF2 (sementes):** as 89 sementes não viram itens agora. A recomendação de manter o vínculo, o custo, a loja e o rank no fato de plantio, com termo de semente e termo de lugar, fica como proposta.
-- **P-REF4 (Gosma de Replicação):** respondida pelo texto do jogo, não pela usuária: a Gosma duplica o item. Grupos aceitos, quantidade e tempo exato seguem a conferir na wiki.
+- **P-REF4 (Gosma de Replicação):** respondida pelo texto do jogo, não pela usuária: a Gosma duplica o item. A lista de grupos aceitos foi conferida na wiki (7 de 8); quantidade e tempo exato seguem a conferir na fonte.
 - **P-REF5 (receita genérica na aba Receitas):** grupo não é receita, então a pergunta deixa de existir quando a seção 7 for entregue. CA-REC.13 vale sem exceção.
 
 ## Perguntas abertas
