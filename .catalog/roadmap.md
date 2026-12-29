@@ -47,17 +47,16 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
-| Correção do dia de colheita acima de 28 | fix | proposta | — | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
-| Página nova do calendário, com lucro mínimo (PM-04) | enhancement | proposta; P-CAL.1 e P-CAL.4 decididas | correção do dia; custo da semente, do scrape (rendimento sem fonte conta 1, P-SCR2) | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
-| Dados de colheita na ficha do item | enhancement | proposta | correção do dia | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
-| Aniversários do dia no Calendário | feature | proposta | scrape de aniversário do NPC; campo `birthday` em `CatalogNpc` | [calendario-e-colheita.md](./features/calendario-e-colheita.md), seção própria |
+| Página nova do calendário, com lucro mínimo (PM-04) | enhancement | proposta; P-CAL.1 e P-CAL.4 decididas | custo da semente, do scrape (rendimento sem fonte conta 1, P-SCR2) | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
+| Dados de colheita na ficha do item | enhancement | proposta | — | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
+| Aniversários do dia no Calendário | feature | proposta | scrape de aniversário do NPC; campo `birthday` em `CatalogNpc`; ficha do NPC, para o link | [calendario-e-colheita.md](./features/calendario-e-colheita.md), seção própria |
 
 ### 5. NPCs e presentes
 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
-| Presentes que valem para todos os NPCs, hoje descartados na ingestão | fix | proposta; P-PRE1 decidida | fato universal no catálogo | [npc-e-presentes.md](./features/npc-e-presentes.md) |
-| Demais presentes e itens que faltam no catálogo (T-52, issue 149) | data | proposta | scrape prévio | [npc-e-presentes.md](./features/npc-e-presentes.md) |
+| Presentes que valem para todos os NPCs, hoje descartados na ingestão (T-52, issue 149) | fix | aprovado | issue 144 concluída; fato universal no catálogo | [npc-e-presentes.md](./features/npc-e-presentes.md) |
+| Demais presentes e itens que faltam no catálogo | data | proposta | scrape prévio | [npc-e-presentes.md](./features/npc-e-presentes.md) |
 | Lista, busca e filtro de NPC, ficha do NPC, ilustrações e aniversário | feature | proposta; P-PN1, P-PN4 e P-PN5 decididas | scrape prévio (ilustração e aniversário) | [npc-e-presentes.md](./features/npc-e-presentes.md) |
 
 ### 6. Interface visual
@@ -80,10 +79,10 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 É uma proposta. Itens da mesma linha podem andar em paralelo, respeitando os arquivos em comum.
 
-1. Correção do dia de colheita; presentes que valem para todos os NPCs; scrape prévio (com aniversário e membros dos grupos). A validação dos rendimentos com a usuária corre em paralelo.
+1. Presentes que valem para todos os NPCs; scrape prévio (com aniversário e membros dos grupos).
 2. Correção dos grupos "Qualquer…" e da Gosma, coordenada com as issues 136–138 e 144 e antes de Receitas desbloqueadas; receita como forma de obter o item, de preferência antes da ficha única; receitas e ficha do item, com a lista do grupo; preferência e filtros de pendentes; refatoração do catálogo, só no recorte que o scrape justificar.
-3. Demais presentes e itens que faltam (T-52, issue 149); aniversários do dia; base com Tailwind e shadcn/ui; arte do banner, quando a usuária escolher.
-4. Lista e ficha de NPC; página nova do calendário e dados de colheita; interface visual; alerta de pendência do estoque, depois dos filtros de pendentes.
+3. Demais presentes e itens que faltam; validação dos rendimentos com a usuária; base com Tailwind e shadcn/ui; arte do banner, quando a usuária escolher.
+4. Lista e ficha de NPC, seguidas dos aniversários do dia; página nova do calendário e dados de colheita; interface visual; alerta de pendência do estoque, depois dos filtros de pendentes.
 5. PM-07, depois de acertar com PM-05 como a quantidade é gravada.
 
 A leitura de save segue em frente própria. PM-14 e receitas pelo save só começam depois dela.
@@ -98,4 +97,5 @@ PM-03, PM-06b, PM-08, PM-09 e PM-11, além de conta online e da migração do ar
 - PM-02: Inventário só com o estoque e Busca com o catálogo completo.
 - PM-06a: presentes de NPC, com a aba Presentes e o bloco na ficha do item.
 - PM-13: estado visual dos botões de doação e de oferta.
+- Correção do dia de colheita acima de 28, com estação e ano seguinte (T-50, issue 147).
 - Busca sem acentuação (T-51): a busca de item, de estoque e de receita ignora acento, no nome em inglês e no pt-BR resolvido.
