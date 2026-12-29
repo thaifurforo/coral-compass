@@ -11,6 +11,7 @@ import type { UiLanguage } from './date-summary.ts'
 import { personalErrorText, type WriteError } from './error-text.ts'
 import { MarkStateButton } from './MarkStateButton.tsx'
 import { QuantityField } from './QuantityField.tsx'
+import { sheetControlKey } from './sheet-stack.ts'
 
 function CatalogIcon({
   icon,
@@ -41,6 +42,10 @@ function priceLabel(amount: number | null, status: string, language: UiLanguage)
   return String(amount)
 }
 
+function usesControlKey(index: number): string {
+  return sheetControlKey('use', index)
+}
+
 function recipeUseLabel(use: ItemSheet['uses'][number]): string {
   const parts = [use.recipeName.text]
   if (use.groupName) {
@@ -69,7 +74,7 @@ export function ItemSheetScreen({
   started: StartedApp
   onStartedChange: (started: StartedApp) => void
   onBack: () => void
-  onOpenRecipe: (recipeId: string) => void
+  onOpenRecipe: (recipeId: string, controlKey: string) => void
   backLabel?: string
 }) {
   const text = copy[language]
@@ -91,7 +96,7 @@ export function ItemSheetScreen({
         <button className="button" type="button" onClick={onBack}>
           {backLabel ?? text.backToSearch}
         </button>
-        <p className="alert">{text.itemMissing}</p>
+        <p className="alert" data-sheet-title>{text.itemMissing}</p>
       </section>
     )
   }
@@ -106,7 +111,7 @@ export function ItemSheetScreen({
       <div className="sheet-heading">
         <CatalogIcon icon={item.icon} name={item.displayName.text} language={language} />
         <div>
-          <h1>{item.displayName.text}</h1>
+          <h1 data-sheet-title>{item.displayName.text}</h1>
           {language === 'pt-BR' && !item.displayName.ptBrResolved ? (
             <p className="alert">{text.ptBrUnconfirmed}</p>
           ) : null}
@@ -171,12 +176,13 @@ export function ItemSheetScreen({
             <p className="body-text">{text.noRecipeUse}</p>
           ) : (
             <ul className="use-list">
-              {item.uses.map((use) => (
+              {item.uses.map((use, index) => (
                 <li key={`${use.recipeId}-${use.via}-${use.groupName?.text ?? 'name'}`}>
                   <button
                     className="use-button"
                     type="button"
-                    onClick={() => onOpenRecipe(use.recipeId)}
+                    data-sheet-control={usesControlKey(index)}
+                    onClick={() => onOpenRecipe(use.recipeId, usesControlKey(index))}
                   >
                     <CatalogIcon icon={use.recipeIcon} name={use.recipeName.text} language={language} />
                     {use.groupIcon ? (

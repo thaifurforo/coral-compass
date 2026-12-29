@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useLayoutEffect, useMemo, useState } from 'react'
 import {
   getItemListControls,
   setItemListControls,
@@ -24,13 +24,24 @@ import { inventoryEmptyListMessage, listFiltersActive } from './item-list-ui.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { personalErrorText, type WriteError } from './error-text.ts'
 import { QuantityField } from './QuantityField.tsx'
-import { useSheetStack } from './sheet-stack.ts'
+import { sheetControlKey } from './sheet-stack.ts'
+import { focusTitle, revealFocusTarget, screenTitle, useSheetStack } from './use-sheet-stack.ts'
 import { SheetStackView } from './sheet-stack-view.tsx'
 
 type InventoryScreenProps = {
   started: StartedApp
   language: UiLanguage
   onStartedChange: (started: StartedApp) => void
+}
+
+type RemovedRowFocus = {
+  row: HTMLLIElement
+  next: HTMLElement | null
+  previous: HTMLElement | null
+}
+
+function rowControls(row: Element | null) {
+  return Array.from(row?.querySelectorAll<HTMLElement>('button, input') ?? [])
 }
 
 function masteryLevelFromInput(raw: string): unknown {
@@ -83,6 +94,38 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
   const [masteryDrafts, setMasteryDrafts] = useState<Record<string, string>>({})
   const [masteryError, setMasteryError] = useState(false)
   const [persistError, setPersistError] = useState<WriteError | null>(null)
+  const [removedRowFocus, setRemovedRowFocus] = useState<RemovedRowFocus | null>(null)
+
+  useLayoutEffect(() => {
+    if (!removedRowFocus || removedRowFocus.row.isConnected || document.activeElement !== document.body) {
+      return
+    }
+    const target = [removedRowFocus.next, removedRowFocus.previous].find((control) => control?.isConnected)
+    if (target) {
+      revealFocusTarget(target)
+      target.focus({ preventScroll: true })
+    } else {
+      const title = screenTitle()
+      if (title) {
+        revealFocusTarget(title)
+        focusTitle(title)
+      }
+    }
+  }, [removedRowFocus])
+
+  function rememberRemovedRow(control: HTMLElement, nextFocus: EventTarget | null) {
+    const row = control.closest('li')
+    if (!row || (nextFocus && (!(nextFocus instanceof HTMLElement) || !row.contains(nextFocus)))) {
+      return
+    }
+
+    const index = rowControls(row).indexOf(nextFocus instanceof HTMLElement ? nextFocus : control)
+    setRemovedRowFocus({
+      row,
+      next: rowControls(row.nextElementSibling)[index] ?? null,
+      previous: rowControls(row.previousElementSibling)[index] ?? null,
+    })
+  }
 
   const unconfirmedItems = language === 'pt-BR' && items.some((item) => !item.displayName.ptBrResolved)
   const unconfirmedUtensils =
@@ -215,12 +258,14 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
       <ul className="inventory-list">
         {items.map((item) => {
           const inputId = `quantity-${item.itemId}`
+          const controlKey = sheetControlKey('inventory', item.itemId)
           return (
             <li key={item.itemId} className="inventory-row">
               <button
                 className="inventory-open"
                 type="button"
-                onClick={() => sheets.openItem(item.itemId)}
+                data-sheet-control={controlKey}
+                onClick={() => sheets.openItem(item.itemId, controlKey)}
               >
                 <GameIcon
                   path={item.icon.status === 'informed' ? item.icon.path : null}
@@ -238,6 +283,7 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
                 started={started}
                 onStartedChange={onStartedChange}
                 inputId={inputId}
+                onZero={rememberRemovedRow}
               />
             </li>
           )

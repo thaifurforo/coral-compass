@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { setInventoryQuantity } from '../runtime/inventory.ts'
 import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
@@ -14,6 +14,7 @@ type QuantityFieldProps = {
   started: StartedApp
   onStartedChange: (started: StartedApp) => void
   inputId: string
+  onZero?: (control: HTMLElement, nextFocus: EventTarget | null) => void
 }
 
 export function QuantityField({
@@ -24,15 +25,17 @@ export function QuantityField({
   started,
   onStartedChange,
   inputId,
+  onZero,
 }: QuantityFieldProps) {
   const text = copy[language]
   const [draft, setDraft] = useState<string | null>(null)
   const [quantityError, setQuantityError] = useState(false)
   const [persistError, setPersistError] = useState<WriteError | null>(null)
+  const increaseButton = useRef<HTMLButtonElement>(null)
   const value = draft ?? String(quantity)
   const displayedQuantity = quantityFromDraft(draft, quantity)
 
-  function persist(nextQuantity: unknown) {
+  function persist(nextQuantity: unknown, control: HTMLElement, nextFocus: EventTarget | null) {
     const result = setInventoryQuantity({ itemId, quantity: nextQuantity }, { started })
 
     if (!result.ok) {
@@ -42,23 +45,35 @@ export function QuantityField({
         setQuantityError(true)
         setPersistError(null)
       }
-      setDraft(String(quantity))
+      setDraft(null)
       return false
     }
 
     setQuantityError(false)
     setPersistError(null)
     setDraft(null)
+    if (nextQuantity === 0) {
+      onZero?.(control, nextFocus)
+    }
     onStartedChange(result.started)
     return true
   }
 
-  function step(delta: -1 | 1) {
+  function step(delta: -1 | 1, control: HTMLButtonElement) {
     const next = quantityAfterStep(displayedQuantity, delta)
     if (next === displayedQuantity && delta === -1) {
       return
     }
-    persist(next)
+    const active = document.activeElement
+    if (persist(next, control, active) && next === 0 && !onZero && active === control) {
+      increaseButton.current?.focus({ preventScroll: true })
+    }
+  }
+
+  function commitDraft(control: HTMLInputElement, nextFocus: EventTarget | null) {
+    if (draft !== null) {
+      persist(quantityFromInput(draft), control, nextFocus)
+    }
   }
 
   return (
@@ -72,7 +87,7 @@ export function QuantityField({
           className="quantity-step"
           aria-label={text.decreaseQuantity}
           disabled={displayedQuantity <= 0}
-          onClick={() => step(-1)}
+          onClick={(event) => step(-1, event.currentTarget)}
         >
           −
         </button>
@@ -84,18 +99,20 @@ export function QuantityField({
           aria-label={`${text.quantity} ${name}`}
           value={value}
           onChange={(event) => setDraft(event.target.value)}
-          onBlur={() => persist(quantityFromInput(value))}
+          onBlur={(event) => commitDraft(event.currentTarget, event.relatedTarget)}
           onKeyDown={(event) => {
             if (event.key === 'Enter') {
-              event.currentTarget.blur()
+              event.preventDefault()
+              commitDraft(event.currentTarget, event.currentTarget)
             }
           }}
         />
         <button
+          ref={increaseButton}
           type="button"
           className="quantity-step"
           aria-label={text.increaseQuantity}
-          onClick={() => step(1)}
+          onClick={(event) => step(1, event.currentTarget)}
         >
           +
         </button>
