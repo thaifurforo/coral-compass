@@ -21,12 +21,17 @@ import {
   marcarBloqueados,
   mensagemBloqueio,
   mesclarPaginasApi,
+  namespacesIncompletos,
   paginaValida,
   parametrosComContinuacao,
+  podarCache,
   reagirResposta,
+  registrarBloqueio,
+  resumoSemTexto,
   retomadaDeNamespace,
   selecionarIlustracoes,
   tipoImagem,
+  titulosDaEnumeracao,
   titulosPendentes,
 } from './wiki-capture-utils.mjs'
 
@@ -55,7 +60,7 @@ test('página sem revisão ou marcada como ausente não entra no acumulado', () 
 })
 
 test('retoma o namespace do cursor salvo e pula o que já está concluído', () => {
-  const enumeracao = { 0: { concluida: false, continuacao: { apcontinue: 'Wheat' }, titulos: [] }, 10: { concluida: true, continuacao: null, titulos: [] } }
+  const enumeracao = { 0: { concluido: false, continuacao: { apcontinue: 'Wheat' }, titulos: [] }, 10: { concluido: true, continuacao: null, titulos: [] } }
   assert.deepEqual(retomadaDeNamespace(enumeracao, 0), { concluido: false, continuacao: { apcontinue: 'Wheat' } })
   assert.deepEqual(retomadaDeNamespace(enumeracao, 10), { concluido: true, continuacao: null })
   assert.deepEqual(retomadaDeNamespace(enumeracao, 14), { concluido: false, continuacao: null })
@@ -243,3 +248,56 @@ test('leitura de JSON recusa resposta HTML do Cloudflare', () => {
 test('o conjunto de namespaces é o da captura: artigo, predefinição, categoria e módulo', () => {
   assert.deepEqual(NAMESPACES_TEXTO, [0, 10, 14, 828])
 })
+
+test('enumeração parcial lista os namespaces que faltam e os títulos já listados', () => {
+  const enumeracao = {
+    namespaces: {
+      0: { concluido: true, continuacao: null, titulos: ['A', 'B'] },
+      10: { concluido: false, continuacao: { apcontinue: 'Template:M' }, titulos: ['Template:L'] },
+    },
+  }
+  assert.deepEqual(namespacesIncompletos(enumeracao, [0, 10, 14]), [10, 14])
+  assert.deepEqual(titulosDaEnumeracao(enumeracao, [0, 10, 14]), ['A', 'B', 'Template:L'])
+})
+
+test('poda remove do cache a página que sumiu da enumeração e mantém as demais', () => {
+  const estado = {
+    paginas: { A: { title: 'A' }, B: { title: 'B' } },
+    ausentes: { B: { motivo: 'x' }, C: { motivo: 'y' } },
+  }
+  assert.deepEqual(podarCache(estado, ['A']), ['B'])
+  assert.deepEqual(Object.keys(estado.paginas), ['A'])
+  assert.deepEqual(Object.keys(estado.ausentes), [])
+})
+
+test('texto vazio é contado e listado; página com texto não entra', () => {
+  const paginas = {
+    'Game Map': { title: 'Game Map', wikitext: '' },
+    Alice: { title: 'Alice', wikitext: 'texto' },
+    Salmet: { title: 'Salmet', wikitext: '' },
+  }
+  assert.deepEqual(resumoSemTexto(paginas), { quantidade: 2, titulos: ['Game Map', 'Salmet'] })
+  assert.deepEqual(resumoSemTexto({}), { quantidade: 0, titulos: [] })
+})
+
+test('registro de bloqueio grava cada título pendente como blocked e os namespaces incompletos', () => {
+  const registro = registrarBloqueio({
+    http: 403,
+    pagina: 'lote de páginas',
+    horario: '2026-12-28T10:00:00.000Z',
+    pendentes: ['C', 'D'],
+    namespacesIncompletos: [10, 828],
+  })
+  assert.deepEqual(registro, {
+    http: 403,
+    pagina: 'lote de páginas',
+    horario: '2026-12-28T10:00:00.000Z',
+    status: 'blocked',
+    titulos: [
+      { titulo: 'C', status: 'blocked' },
+      { titulo: 'D', status: 'blocked' },
+    ],
+    namespacesIncompletos: [10, 828],
+  })
+})
+

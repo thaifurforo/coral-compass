@@ -21,7 +21,7 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 |---|---|---|---|---|
 | Captura prévia de dados e assets (inclui aniversário do NPC e membros dos grupos "Qualquer…") | data | captura feita em 28/12/2026; ingestão pendente | Chrome com sessão real na wiki | [scrape-previo.md](./data/scrape-previo.md) |
 | Refatoração do domínio e do catálogo | chore | proposta | ingestão da captura prévia, exceto o fato universal de presente | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
-| Correção dos grupos "Qualquer…" e das receitas da Gosma de Replicação | fix | proposta | coordenação com as issues 136, 137, 138 e 144; scrape para os membros, os grupos aceitos pela Gosma e o tempo (a remoção das 8 receitas não depende dele); antes de Receitas desbloqueadas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md), seção 7 |
+| Correção dos grupos "Qualquer…" e das receitas da Gosma de Replicação | fix | proposta | coordenação com as issues 136, 137, 138 e 144; ingestão para os membros, os grupos aceitos pela Gosma e o tempo (a remoção das 8 receitas não depende dele); antes de Receitas desbloqueadas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md), seção 7 |
 | Receita como forma de obter o item, sem nome nem ícone duplicados | chore | proposta | correção dos grupos; issues 132 e 135–138 concluídas | [refatoracao-catalogo.md](./data/refatoracao-catalogo.md) |
 | Validar rendimentos reais das culturas com a usuária | data | pendência | ingestão da captura prévia; depois, atualizar os dados (P-SCR2) | [calendario-e-colheita.md](./features/calendario-e-colheita.md) |
 

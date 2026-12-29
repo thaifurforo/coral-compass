@@ -143,7 +143,7 @@ export function mesclarPaginasApi(acumulado, paginas) {
 export function retomadaDeNamespace(enumeracao, ns) {
   const estado = enumeracao?.[ns]
   return {
-    concluido: Boolean(estado?.concluida),
+    concluido: Boolean(estado?.concluido),
     continuacao: estado?.continuacao ?? null,
   }
 }
@@ -353,4 +353,54 @@ export function marcarBloqueados(entradas, { http, pagina, horario }) {
       ? { ...entrada, status: 'blocked', http, pagina, horario, motivo: `HTTP ${http} do Cloudflare` }
       : entrada,
   )
+}
+
+export function namespacesIncompletos(enumeracao, namespaces = NAMESPACES_TEXTO) {
+  return namespaces.filter((ns) => !enumeracao?.namespaces?.[ns]?.concluido)
+}
+
+export function titulosDaEnumeracao(enumeracao, namespaces = NAMESPACES_TEXTO) {
+  const titulos = new Set()
+  for (const ns of namespaces) {
+    for (const titulo of enumeracao?.namespaces?.[ns]?.titulos ?? []) {
+      titulos.add(titulo)
+    }
+  }
+  return [...titulos]
+}
+
+export function podarCache(estado, titulos) {
+  const vivos = new Set(titulos)
+  const removidos = []
+  for (const titulo of Object.keys(estado.paginas)) {
+    if (!vivos.has(titulo)) {
+      delete estado.paginas[titulo]
+      removidos.push(titulo)
+    }
+  }
+  for (const titulo of Object.keys(estado.ausentes)) {
+    if (!vivos.has(titulo)) {
+      delete estado.ausentes[titulo]
+    }
+  }
+  return removidos.sort()
+}
+
+export function resumoSemTexto(paginas) {
+  const titulos = Object.values(paginas)
+    .filter((pagina) => pagina.wikitext === '')
+    .map((pagina) => pagina.title)
+    .sort()
+  return { quantidade: titulos.length, titulos }
+}
+
+export function registrarBloqueio({ http, pagina, horario, pendentes = [], namespacesIncompletos: incompletos = [] }) {
+  return {
+    http,
+    pagina,
+    horario,
+    status: 'blocked',
+    titulos: pendentes.map((titulo) => ({ titulo, status: 'blocked' })),
+    namespacesIncompletos: [...incompletos],
+  }
 }

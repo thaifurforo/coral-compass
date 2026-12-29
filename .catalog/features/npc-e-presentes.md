@@ -2,7 +2,7 @@
 
 **Classificação:** enhancement
 **Estado:** proposta, com decisões de 28/12/2026. Os requisitos que seguem exatamente uma decisão estão marcados como decidido no texto; o restante é proposta até a usuária dar ok.
-**IDs:** RF-PN.1 a RF-PN.20, CA-PN.1 a CA-PN.18 (proposta; RF-PN.7, RF-PN.20 e RF-PN.6 seguem decisões); RF-PRE, CA-PRE (novos, proposta — completude dos presentes); P-PN1, P-PN4, P-PN5 e P-PRE1 respondidas em 28/12/2026; P-PN2, P-PN3 e P-PN6 abertas
+**IDs:** RF-PN.1 a RF-PN.20, CA-PN.1 a CA-PN.18 (proposta; RF-PN.7, RF-PN.20 e RF-PN.6 seguem decisões); RF-PRE, CA-PRE (novos, proposta — completude dos presentes); P-PN1, P-PN4, P-PN5 e P-PRE1 respondidas em 28/12/2026; P-PN2, P-PN3, P-PN6 e P-PN7 abertas
 
 ## Objetivo e limite
 
@@ -27,8 +27,8 @@ Conferido no código e no catálogo (`catalog/catalog.json`, versão `mvp-0.8.0`
 
 Causa principal encontrada na captura local: a ingestão descarta a preferência `universal`. Em `scripts/wiki-npc-gift-utils.mjs`, `SKIP_NPC_TOKENS` inclui `universal` (junto de `everyone`, `all`, `every villager`, `every character`), e `resolveNpcId` devolve nulo para esses tokens — eles nunca viram preferência no catálogo.
 
-- Na captura local há **441 itens** com preferência universal nos graus visíveis — 381 em gosta (`like`), 57 em não gosta (`dislike`), 3 em odeia (`hate`) e 0 em ama (`love`). São itens que a wiki declara para todos os NPCs (com as exceções explícitas do item, ver RF-PRE), mas que hoje não aparecem para ninguém por causa desse descarte.
-- Destes 441, **137 não têm nenhuma preferência no catálogo hoje**. Os demais têm só os fatos explícitos por NPC já publicados; falta a parte universal.
+- Na captura de 28/12/2026 há **443 itens** com preferência universal nos graus visíveis — 381 em gosta (`like`), 58 em não gosta (`dislike`), 4 em odeia (`hate`) e 0 em ama (`love`). (A captura antiga dava 441; a diferença são `polyphemus-moth` e `silver-arowana`, que não estavam capturados antes. Ver `scrape-previo.md`.) São itens que a wiki declara para todos os NPCs (com as exceções explícitas do item, ver RF-PRE), mas que hoje não aparecem para ninguém por causa desse descarte.
+- Destes 443, **139 não têm nenhuma preferência no catálogo hoje**. Os demais têm só os fatos explícitos por NPC já publicados; falta a parte universal.
 - A regra "só entra presente cujo item já está no catálogo" continua como causa secundária: item fora do catálogo fica invisível nas duas telas.
 - Outros **547 itens do catálogo não têm nenhum grau de presente capturado**: 520 cuja página não foi capturada, 22 com página capturada sem o bloco `Gifting` e 5 com o bloco vazio. Para esses itens, a captura local não registra quem gosta ou não gosta — a resposta só vem com a ingestão da captura prévia (entrega b).
 
@@ -110,9 +110,9 @@ Duas entregas, nesta ordem:
 **Entrega (a) — preferências universais já capturadas, sem depender de nova captura**
 
 - Causa principal (ver Situação atual): a ingestão descarta o token `universal` em `SKIP_NPC_TOKENS`. A entrega (a) publica essas preferências a partir da captura já existente.
-- Escopo conferido na captura: 441 itens nos graus visíveis (gosta 381, não gosta 57, odeia 3, ama 0); 137 deles não têm nenhuma preferência no catálogo hoje.
-- Regra da preferência universal (proposta): ela vale para **todos os NPCs publicados**, exceto os que o próprio item cita explicitamente em outro grau — **inclusive em neutro**. A citação explícita prevalece sobre a universal. Essa precedência foi conferida em `Module:Gifted item` (28/12/2026). A lista de personagens que o módulo usa para o universal tem 72 nomes e não inclui Gort, que está no catálogo; a regra vale para esses 72 até a decisão sobre Gort (ver `scrape-previo.md`, Desvios).
-- Exemplo: `Almond flour` aparece como "gosta" para todos os 73 NPCs, salvo algum NPC que o item cite explicitamente em outro grau.
+- Escopo conferido na captura: 443 itens nos graus visíveis (gosta 381, não gosta 58, odeia 4, ama 0); 139 deles não têm nenhuma preferência no catálogo hoje.
+- Regra da preferência universal (proposta): ela vale para **os 71 personagens do escopo**, exceto os que o próprio item cita explicitamente em outro grau — **inclusive em neutro**. A citação explícita prevalece sobre a universal. Essa precedência foi conferida em `Module:Gifted item` (28/12/2026). O módulo lista 72 nomes; Ratih e Judge Ross ficam fora por não estarem no catálogo; Gort entra por decisão da usuária (ver Decidido). Ver `scrape-previo.md`, Desvios.
+- Exemplo: `Almond flour` aparece como "gosta" para os 71 personagens do escopo, salvo algum que o item cite explicitamente em outro grau. `Artichoke` aparece como "gosta" para 65 personagens; Jack ama, Leah, Raj e Scott não gostam, e Macy e Pablo ficam neutros e ocultos.
 - O Service resolve a expansão e a precedência; a UI não expande "universal", não classifica e não aplica exceção. O escopo wiki / save-known continua valendo sobre o resultado (RF-PN.13).
 
 **Entrega (b) — completar com a captura prévia**
@@ -125,9 +125,10 @@ Duas entregas, nesta ordem:
 
 **Efeito na tela (proposta, ver P-PRE1)**
 
-- Com a entrega (a), cada NPC passa a ter centenas de itens em "gosta" (são 381 itens universais nesse grau), além dos universais de "não gosta" (57) e "odeia" (3).
+- Com a entrega (a), cada NPC passa a ter centenas de itens em "gosta" (são 381 itens universais nesse grau), além dos universais de "não gosta" (58) e "odeia" (4).
 - Na ficha do NPC, dentro de cada grau: primeiro os presentes **próprios** do NPC; depois, recolhidos, os que **valem para todos**. Abrir o recolhido mostra esses itens com a mesma regra de estoque e de abertura da ficha do item.
 - Na ficha do item, preferência universal vira o resumo "Todos gostam, exceto …" no grau correspondente, em vez de uma linha por NPC. As exceções explícitas continuam listadas individualmente, com o seu grau. Fato neutro explícito só entra na lista de exceções, sem grau exibido — o neutro continua oculto.
+- Referência visual (preferência da usuária, 28/12/2026): o modelo da Fandom em `Template:Gift prefs`, com os itens próprios de cada grau e um bloco recolhido de presentes que valem para todos. Rótulos pt-BR propostos como texto de interface, a aprovar: "Todos gostam, exceto …" (gosta), "Todos não gostam, exceto …" (não gosta) e "Todos odeiam, exceto …" (odeia). São textos da interface, não nomes do jogo.
 
 ## Requisitos
 
@@ -157,8 +158,8 @@ Proposta RF-PN.1 a RF-PN.20 (decidido onde marcado):
 Proposta nova RF-PRE (completude em duas entregas):
 
 - RF-PRE.1: a entrega final é a completude: todo item que a wiki lista para um NPC nos quatro graus existe no catálogo publicado. A entrega (a) não depende dela e publica antes as preferências universais.
-- RF-PRE.2 (entrega a): as preferências `universal` já capturadas são publicadas a partir da captura existente, sem esperar nova captura. Escopo conferido: 441 itens nos graus visíveis (gosta 381, não gosta 57, odeia 3, ama 0), sendo 137 sem nenhuma preferência no catálogo hoje.
-- RF-PRE.3 (precedência proposta): a preferência universal vale para todos os NPCs publicados, exceto os que o item cita explicitamente em outro grau, inclusive neutro. A citação explícita prevalece. A regra foi conferida em `Module:Gifted item` (28/12/2026); Gort fica fora da lista de personagens do módulo, e isso precisa de decisão antes da publicação (`scrape-previo.md`, Desvios). O Service resolve a expansão e a precedência; a UI não expande, não classifica e não aplica exceção.
+- RF-PRE.2 (entrega a): as preferências `universal` já capturadas são publicadas a partir da captura existente, sem esperar nova captura. Escopo conferido: 443 itens nos graus visíveis (gosta 381, não gosta 58, odeia 4, ama 0), sendo 139 sem nenhuma preferência no catálogo hoje.
+- RF-PRE.3 (precedência proposta): a preferência universal vale para os 71 personagens do escopo, exceto os que o item cita explicitamente em outro grau, inclusive neutro. A citação explícita prevalece. A regra foi conferida em `Module:Gifted item` (28/12/2026). Gort entra pela decisão da usuária (Decidido); Ratih e Judge Ross ficam fora por não estarem no catálogo (`scrape-previo.md`, Desvios). O Service resolve a expansão e a precedência; a UI não expande, não classifica e não aplica exceção.
 - RF-PRE.4: todo item publicado na entrega (a) ou na final aparece na aba Presentes, na ficha do NPC e na ficha do item, no grau correto, respeitando o escopo wiki / save-known vigente. Na ficha do item, a parte universal aparece como resumo (RF-PRE.9), não como uma linha por NPC.
 - RF-PRE.5: o grau neutro continua oculto: nenhum fato neutro ganha linha nem grau nas telas. Um fato neutro explícito só atua como exceção à preferência universal (RF-PRE.3), sem grau exibido.
 - RF-PRE.6 (entrega b): a ingestão da captura de 28/12/2026 completa os presentes: os 8 itens citados fora do catálogo, a seção `Gifting` das páginas de item e a conferência nas páginas de NPC. Antes, os 517 itens do catálogo sem página de mesmo nome são conferidos.
@@ -193,7 +194,7 @@ Proposta CA-PN.1 a CA-PN.17:
 Proposta nova CA-PRE:
 
 - CA-PRE.1 (entrega a): `Almond flour` aparece como "gosta" para todos os 73 NPCs na ficha de cada NPC e como resumo "Todos gostam, exceto …" na ficha do item, sem depender de nova captura. Se algum NPC for citado pelo item em outro grau, esse NPC sai do resumo e aparece só no grau explícito dele.
-- CA-PRE.2 (entrega a): os 441 itens universais dos graus visíveis (gosta 381, não gosta 57, odeia 3, ama 0) aparecem para todos os NPCs, ressalvadas as exceções explícitas; os 137 que hoje não têm preferência nenhuma passam a aparecer. Nenhum fato universal é aplicado à UI pela tela: quem expande é o Service (RF-PRE.3).
+- CA-PRE.2 (entrega a): os 443 itens universais dos graus visíveis (gosta 381, não gosta 58, odeia 4, ama 0) aparecem para os 71 personagens do escopo, ressalvadas as exceções explícitas; os 139 que hoje não têm preferência nenhuma passam a aparecer. Nenhum fato universal é aplicado à UI pela tela: quem expande é o Service (RF-PRE.3).
 - CA-PRE.3 (entrega b, completude): para um NPC conferido na captura nova, cada item dos quatro graus aparece na aba Presentes e na ficha do item no mesmo grau da captura — inclusive item que hoje não aparece por não estar no catálogo, depois de ingerido. Os 520 itens sem página capturada e os 27 sem grau nenhum estão cobertos por essa conferência.
 - CA-PRE.4: o relatório de faltantes fecha a conta: itens da captura nos quatro graus = itens publicados no catálogo + itens listados como faltantes, por tipo e por grau, com a causa de cada ausência (a principal é o descarte de `universal`). Faltante continua fora das telas até a ingestão, sem ser inventado; sem fechar essa conta, a completude final não é declarada.
 - CA-PRE.5: um item listado pela wiki só como neutro para um NPC não aparece com grau na aba Presentes nem na ficha do item desse NPC. Se houver preferência universal para o mesmo item, esse NPC entra só na lista de exceções do resumo, sem linha de grau.
@@ -230,7 +231,7 @@ Permanecem os textos já aprovados de Presentes: Gifts, Configurações, os dois
 
 - Fato namorável, aniversário (estação e dia) e ilustração representativa por NPC, ingeridos da ficha do personagem na wiki preferida, com a fonte registrada; a ilustração como asset versionado no catálogo. O aniversário vem também da captura das páginas de NPC (`../data/scrape-previo.md`, RF-SCR.17).
 - A lista completa de presentes por NPC e grau, a partir da captura prévia em `../data/scrape-previo.md`, com os itens que faltam no catálogo e o relatório por tipo e grau (RF-PRE.7).
-- Os fatos universais já capturados (441 itens nos graus visíveis), para a entrega (a) sem nova captura. Hoje a ingestão os descarta em `SKIP_NPC_TOKENS` (`scripts/wiki-npc-gift-utils.mjs`); a entrega (a) passa a registrá-los para o Service expandir.
+- Os fatos universais já capturados (443 itens nos graus visíveis), para a entrega (a) sem nova captura. Hoje a ingestão os descarta em `SKIP_NPC_TOKENS` (`scripts/wiki-npc-gift-utils.mjs`); a entrega (a) passa a registrá-los para o Service expandir.
 - Os 520 itens do catálogo sem página capturada e os 27 com página capturada e sem grau nenhum, para a entrega (b).
 - Hoje `CatalogNpc` não tem nenhum dos campos novos (namorável, ilustração e aniversário), e a ingestão leu só o campo Gifting das fichas de item.
 
@@ -253,6 +254,7 @@ Types → Config → Repository → Service → Runtime → UI. O fato namoráve
 - **P-PN4 (NPC sem o fato de namorável):** aparece só em Todos. O filtro tem três opções, e "Sem informação" não é opção (RF-PN.6, CA-PN.4).
 - **P-PN5 (conteúdo da ficha do NPC):** ilustração, nome, tag de namorável, presentes e aniversário (estação e dia, ou "Não informado"). A frase que excluía aniversário saiu. Moradia e outros fatos continuam fora; cada um seria feature nova.
 - **P-PRE1 (universais):** presentes próprios primeiro e os que valem para todos recolhidos na ficha do NPC; na ficha do item, "Todos gostam, exceto …" (RF-PRE.8, RF-PRE.9).
+- **Gort (presentes, 28/12/2026, só para o Gort):** os presentes gerais valem para o Gort, e os próprios dele vêm da lista da Fandom. Para os demais personagens, a divergência entre as fontes segue P-PN7.
 
 ## Perguntas abertas
 
@@ -270,3 +272,16 @@ Recomendação: sim, três opções, como em RF-PN.3.
 
 A ilustração representativa foi pedida em 28/12/2026 e substitui a proposta anterior de deixar o NPC só com o nome. Proposta: é a arte principal do personagem na ficha da wiki preferida, registrada na ingestão com o arquivo de origem; se a página tiver mais de uma imagem (retrato, corpo inteiro, por exemplo), a captura registra qual foi escolhida. A mesma ilustração vale para a lista de Presentes, a ficha do NPC e o bloco Presentes de NPC da ficha do item.
 Recomendação: arte principal da ficha do personagem, a mesma nos três lugares, com a escolha registrada na captura.
+
+**P-PN7. Quando a wiki oficial e a Fandom divergem sobre um presente, qual fonte vale?**
+
+A regra atual diz que a Fandom só confere divergência, e a wiki oficial prevalece. A usuária decidiu, em 28/12/2026, que o Gort usa a lista da Fandom (ver Decidido). Para os demais, a conferência mostra 4.064 pares diferentes: 733 vêm de presente próprio do personagem e 3.331 da regra geral de 48 itens (`scrape-previo.md`, "Conferência na Fandom").
+
+Recomendação, em ordem:
+
+1. A oficial prevalece quando informa um grau próprio para o personagem ou para o item.
+2. Quando a oficial só tem a regra geral do item e a Fandom traz um grau próprio para o personagem, usa-se o da Fandom, com fonte registrada.
+3. Item cuja regra geral a oficial não informa (`sem regra`, como os kimchis) usa a regra geral da Fandom, com fonte registrada.
+4. O resto fica com a oficial.
+
+Essa recomendação muda a regra "a Fandom só confere divergência" que está em `AGENTS.md`, `.catalog/architecture.md`, `.catalog/domain.md`, `.catalog/tech-solution.md`, `.catalog/interface.md` e `catalog/README.md`. Esses arquivos não foram alterados nesta rodada; se a usuária aprovar, a mudança entra junto com a decisão.

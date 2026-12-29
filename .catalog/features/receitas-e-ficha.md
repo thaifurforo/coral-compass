@@ -126,7 +126,7 @@ Conferido no código e no catálogo (`mvp-0.8.0`):
 - `src/types/catalog.ts`: `ItemSheet` tem `uses` e `artisanUses`; não tem a receita produtora. `RecipeSheet` é um tipo separado, da ficha da receita.
 - `src/ui/RecipesScreen.tsx`: escolher uma receita na lista abre a ficha da receita.
 - Catálogo: 1.097 itens. Contando o membro de grupo como ingrediente: 563 itens só são ingrediente, 353 só são produto, 153 são os dois e 28 não são nenhum dos dois. Há 17 itens com mais de uma receita de produção e 9 receitas cujo nome é diferente do nome do item produzido (em inglês ou em português). Os mesmos números valem em `mvp-0.8.1`.
-- Depois da correção dos grupos (`refatoracao-catalogo.md`, seção 7), valem estes números: 393 só ingrediente, 353 só produto, 147 nos dois e 204 que não são nem ingrediente nem produto. Desses 204, 173 são membros dos grupos da Gosma confirmados pela wiki e só recebem o fato de duplicação com essa confirmação; os outros 31 já não têm uso. `any-monster-essence` não aparece na página da Gosma, então não entra nessa conta (ver `../data/scrape-previo.md`). Há 15 itens com mais de uma receita de produção e 1 receita com nome diferente.
+- Depois da correção dos grupos (`refatoracao-catalogo.md`, seção 7), valem estes números: 393 só ingrediente, 353 só produto, 147 nos dois e 204 que não são nem ingrediente nem produto. Desses 204, 173 são membros dos grupos da Gosma que a wiki confirma (`any-bar` por inferência, a confirmar) e só recebem o fato de duplicação com essa confirmação; os outros 31 já não têm uso. `any-monster-essence` não aparece na página da Gosma, então não entra nessa conta (ver `../data/scrape-previo.md`). Há 15 itens com mais de uma receita de produção e 1 receita com nome diferente.
 
 ## Decidido
 
