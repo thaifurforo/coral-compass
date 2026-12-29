@@ -18,7 +18,7 @@ Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receita
 - Tracking: [.catalog/project-tracking.md](.catalog/project-tracking.md)
 - Workflow automático: [.catalog/workflow-automatico.md](.catalog/workflow-automatico.md)
 - Issues: [thaifurforo/coral-compass](https://github.com/thaifurforo/coral-compass/issues)
-- Épicos (milestones): lista **vigente, não fechada** em [.catalog/project-tracking.md](.catalog/project-tracking.md); hoje inclui MVP, Consulta e progresso, Melhorias de Documentação e Ajustes e fixes. Feature ou conjunto de features novo pode virar épico novo no GitHub.
+- Épicos (milestones): lista **vigente, não fechada** em [.catalog/project-tracking.md](.catalog/project-tracking.md). A lista distingue épicos finalizáveis — iniciativa, onda, jornada ou release — de três perpétuos: Documentação, Ajustes e fixes e Melhorias e dívidas técnicas.
 - Quadro: [Coral Compass](https://github.com/users/thaifurforo/projects/4)
 - Configuração do harness: [harness.config.yaml](harness.config.yaml)
 - Skills do harness e demais skills do projeto: pasta local `.agents/skills`, fora do repositório
