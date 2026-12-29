@@ -196,39 +196,52 @@ export function hasValidCalendar(state: PlayerState, catalog: CatalogDocument): 
   ).ok
 }
 
+export function calendarErrorText(
+  field: CalendarValidationError['field'],
+  catalog: CatalogDocument,
+  language: AppLanguage,
+): string {
+  const text = messages[language]
+  return field === 'season'
+    ? text.season(CALENDAR_SEASONS.map((id) => resolveSeasonName(catalog, id, language).text))
+    : text[field]
+}
+
 export function validateCalendarInput(
   input: CalendarInput,
   catalog: CatalogDocument,
   language: AppLanguage,
 ): CalendarValidationResult {
-  const text = messages[language]
+  const reject = (field: CalendarValidationError['field']): CalendarValidationResult => ({
+    ok: false,
+    error: { field, message: calendarErrorText(field, catalog, language) },
+  })
   const day = parseInteger(input.day)
   if (day == null || day < 1 || day > DAYS_PER_SEASON) {
-    return { ok: false, error: { field: 'day', message: text.day } }
+    return reject('day')
   }
 
   const season = normalizeSeason(input.season)
   if (!season) {
-    const names = CALENDAR_SEASONS.map((id) => resolveSeasonName(catalog, id, language).text)
-    return { ok: false, error: { field: 'season', message: text.season(names) } }
+    return reject('season')
   }
 
   const year = parseInteger(input.year)
   if (year == null || year < 1) {
-    return { ok: false, error: { field: 'year', message: text.year } }
+    return reject('year')
   }
 
   const townRank = normalizeTownRank(input.townRank)
   const allowedRanks = catalogTownRanks(catalog)
   if (!townRank || (allowedRanks.length > 0 && !allowedRanks.includes(townRank))) {
-    return { ok: false, error: { field: 'townRank', message: text.townRank } }
+    return reject('townRank')
   }
 
   if (typeof input.greenhouseUnlocked !== 'boolean') {
-    return { ok: false, error: { field: 'greenhouseUnlocked', message: text.greenhouseUnlocked } }
+    return reject('greenhouseUnlocked')
   }
   if (typeof input.oceanFarmUnlocked !== 'boolean') {
-    return { ok: false, error: { field: 'oceanFarmUnlocked', message: text.oceanFarmUnlocked } }
+    return reject('oceanFarmUnlocked')
   }
 
   return {

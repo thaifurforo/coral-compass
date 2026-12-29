@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { getCalendarForm, listPlantings, setCalendar } from '../runtime/calendar.ts'
-import type { CalendarFormView, PlantingRow } from '../types/calendar.ts'
+import { getCalendarErrorText, getCalendarForm, listPlantings, setCalendar } from '../runtime/calendar.ts'
+import type { CalendarValidationError, PlantingRow } from '../types/calendar.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
 
@@ -46,14 +46,14 @@ function PlantingCard({ row, altPrefix, missingLabel, unconfirmedLabel }: { row:
 
 export function CalendarScreen({ language, onCalendarSaved }: CalendarScreenProps) {
   const text = copy[language]
-  const [form, setForm] = useState<CalendarFormView | null>(() => getCalendarForm(language))
+  const form = getCalendarForm(language)
   const [dayInput, setDayInput] = useState(form?.day != null ? String(form.day) : '')
   const [yearInput, setYearInput] = useState(form?.year != null ? String(form.year) : '')
   const [season, setSeason] = useState(form?.season ?? form?.seasons[0]?.id ?? 'spring')
   const [townRank, setTownRank] = useState(form?.townRank ?? form?.townRanks[0]?.id ?? '')
   const [greenhouseUnlocked, setGreenhouseUnlocked] = useState(form?.greenhouseUnlocked ?? false)
   const [oceanFarmUnlocked, setOceanFarmUnlocked] = useState(form?.oceanFarmUnlocked ?? false)
-  const [error, setError] = useState<string | null>(null)
+  const [errorField, setErrorField] = useState<CalendarValidationError['field'] | null>(null)
   const listed = listPlantings(language)
 
   function apply(next?: Partial<{ greenhouseUnlocked: boolean; oceanFarmUnlocked: boolean }>) {
@@ -70,7 +70,7 @@ export function CalendarScreen({ language, onCalendarSaved }: CalendarScreenProp
     )
 
     if (!result.ok) {
-      setError(result.error.message)
+      setErrorField(result.error.field)
       setDayInput(result.personalState.day != null ? String(result.personalState.day) : '')
       setYearInput(result.personalState.year != null ? String(result.personalState.year) : '')
       setSeason(result.personalState.season ?? season)
@@ -80,9 +80,7 @@ export function CalendarScreen({ language, onCalendarSaved }: CalendarScreenProp
       return
     }
 
-    setError(null)
-    const nextForm = getCalendarForm(language)
-    setForm(nextForm)
+    setErrorField(null)
     onCalendarSaved({
       day: result.personalState.day,
       season: result.personalState.season,
@@ -174,7 +172,7 @@ export function CalendarScreen({ language, onCalendarSaved }: CalendarScreenProp
           {text.calendarApply}
         </button>
       </form>
-      {error ? <p className="alert" role="alert">{error}</p> : null}
+      {errorField ? <p className="alert" role="alert">{getCalendarErrorText(errorField, language)}</p> : null}
       {language === 'pt-BR' && form &&
       [...form.seasons, ...form.townRanks].some((option) => !option.displayName.ptBrResolved) ? (
         <p className="alert">{text.calendarUnconfirmed}</p>

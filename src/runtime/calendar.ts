@@ -1,4 +1,4 @@
-import { applyCalendar, calendarFormView } from '../service/calendar.ts'
+import { applyCalendar, calendarErrorText, calendarFormView } from '../service/calendar.ts'
 import { listPlantings as listPlantingsFromCatalog } from '../service/plantings.ts'
 import type { AppLanguage, CatalogDocument } from '../types/catalog.ts'
 import type { CalendarFormView, CalendarInput, CalendarValidationError, PlantingList } from '../types/calendar.ts'
@@ -36,6 +36,13 @@ export function getCalendarForm(language: AppLanguage): CalendarFormView | null 
   return calendarFormView(session.state, session.catalog, language)
 }
 
+export function getCalendarErrorText(field: CalendarValidationError['field'], language: AppLanguage): string {
+  if (!session) {
+    return language === 'en' ? 'The catalog is not loaded.' : 'O catálogo ainda não foi carregado.'
+  }
+  return calendarErrorText(field, session.catalog, language)
+}
+
 export type SetCalendarResult =
   | {
       ok: true
@@ -52,7 +59,7 @@ export function setCalendar(input: CalendarInput, language: AppLanguage): SetCal
   if (!session) {
     return {
       ok: false,
-      error: { field: 'day', message: language === 'en' ? 'The catalog is not loaded.' : 'O catálogo ainda não foi carregado.' },
+      error: { field: 'day', message: getCalendarErrorText('day', language) },
       personalState: { ...emptyPersonalState(), language },
     }
   }

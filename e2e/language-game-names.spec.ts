@@ -203,6 +203,54 @@ test.describe('idioma', () => {
     }
   })
 
+  test('trocar o idioma no Calendário traduz erro e resultados e mantém os campos não aplicados', async ({ page }) => {
+    await gotoTab(page, 'calendario')
+    const day = page.locator('#calendar-day')
+    const year = page.locator('#calendar-year')
+    const season = page.locator('#calendar-season')
+    const submit = page.locator('.calendar-form button[type="submit"]')
+    const turnip = page.locator('.planting-viable .planting-row').filter({ has: page.locator('img[alt$=": Nabo"], img[alt$=": Turnip"]') })
+
+    await day.fill('29')
+    await year.fill('1')
+    await submit.click()
+    await expect(page.getByRole('alert')).toHaveText('Dia precisa ser um inteiro de 1 a 28.')
+    await chooseLanguage(page, 'en')
+    await expect(page.getByRole('alert')).toHaveText('Day must be an integer from 1 to 28.')
+    await chooseLanguage(page, 'pt-BR')
+
+    await day.fill('20')
+    await year.fill('1')
+    await submit.click()
+    await expect(turnip).toContainText('Plantio na Primavera, dia 20')
+    await day.fill('29')
+    await submit.click()
+    await expect(page.getByRole('alert')).toHaveText('Dia precisa ser um inteiro de 1 a 28.')
+    const before = await storedState(page)
+
+    await day.fill('7')
+    await year.fill('3')
+    await season.selectOption('winter')
+    await chooseLanguage(page, 'en')
+
+    await expect(page.getByRole('alert')).toHaveText('Day must be an integer from 1 to 28.')
+    await expect(day).toHaveValue('7')
+    await expect(year).toHaveValue('3')
+    await expect(season).toHaveValue('winter')
+    await expect(season.locator('option')).toHaveText(['Spring', 'Summer', 'Fall', 'Winter'])
+    await expect(turnip.getByRole('heading')).toHaveText('Turnip')
+    await expect(turnip).toContainText('Planting in Spring, day 20')
+    await expect(page.locator('main')).not.toContainText(/Plantio|Primavera|Colheita/i)
+    expect(await storedState(page)).toEqual({ ...before, language: 'en' })
+
+    await chooseLanguage(page, 'pt-BR')
+    await expect(page.getByRole('alert')).toHaveText('Dia precisa ser um inteiro de 1 a 28.')
+    await expect(day).toHaveValue('7')
+    await expect(season.locator('option')).toHaveText(['Primavera', 'Verão', 'Outono', 'Inverno'])
+    await expect(turnip).toContainText('Plantio na Primavera, dia 20')
+    expect(await storedState(page)).toEqual(before)
+  })
+
   test('arquivo inválido é anunciado, acompanha o idioma e mantém o estado pessoal', async ({ page }) => {
     await setTurnipQuantityFromSearch(page, '3')
     const before = await storedState(page)

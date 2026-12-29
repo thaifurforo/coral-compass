@@ -429,7 +429,6 @@ export function App() {
           />
         ) : (
           <CalendarScreen
-            key={language}
             language={language}
             onCalendarSaved={(date) => {
               setStarted((current) => {
