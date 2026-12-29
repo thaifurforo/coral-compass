@@ -126,7 +126,7 @@ Conferido no código e no catálogo (`mvp-0.8.0`):
 - `src/types/catalog.ts`: `ItemSheet` tem `uses` e `artisanUses`; não tem a receita produtora. `RecipeSheet` é um tipo separado, da ficha da receita.
 - `src/ui/RecipesScreen.tsx`: escolher uma receita na lista abre a ficha da receita.
 - Catálogo: 1.097 itens. Contando o membro de grupo como ingrediente: 563 itens só são ingrediente, 353 só são produto, 153 são os dois e 28 não são nenhum dos dois. Há 17 itens com mais de uma receita de produção e 9 receitas cujo nome é diferente do nome do item produzido (em inglês ou em português). Os mesmos números valem em `mvp-0.8.1`.
-- Depois da correção dos grupos (`refatoracao-catalogo.md`, seção 7), valem estes números: 393 só ingrediente, 353 só produto, 147 nos dois e 204 que não são nem ingrediente nem produto. Desses 204, 176 são membros dos grupos da Gosma e recebem o fato de duplicação; 28 ficam sem uso. Há 15 itens com mais de uma receita de produção e 1 receita com nome diferente.
+- Depois da correção dos grupos (`refatoracao-catalogo.md`, seção 7), valem estes números: 393 só ingrediente, 353 só produto, 147 nos dois e 204 que não são nem ingrediente nem produto. Desses 204, 176 são membros dos grupos candidatos da Gosma e só recebem o fato de duplicação se a fonte confirmar o grupo; os outros 28 já não tinham uso. Há 15 itens com mais de uma receita de produção e 1 receita com nome diferente.
 
 ## Decidido
 
@@ -137,7 +137,7 @@ Conferido no código e no catálogo (`mvp-0.8.0`):
 
 ## Proposta
 
-Item membro de grupo aceito pela Gosma de Replicação mostra a linha "Pode ser duplicado na Gosma de Replicação", em texto. Essa linha não entra em "Como obter" nem em "Usos", porque a duplicação é fato de máquina, não receita (`refatoracao-catalogo.md`, seção 7). O aviso "Este item não entra em receitas..." aparece só quando o item também não tem duplicação. Este ponto é proposta.
+Item membro de grupo aceito pela Gosma de Replicação mostra a linha "Pode ser duplicado na Gosma de Replicação", em texto. Essa linha não entra em "Como obter" nem em "Usos", porque a duplicação é fato de máquina, não receita (`refatoracao-catalogo.md`, seção 7). O aviso "Este item não entra em receitas..." aparece só quando o item também não tem duplicação. Este ponto é proposta. Texto proposto: "Pode ser duplicado na Gosma de Replicação." / "Can be duplicated in the Slime of Replication."
 
 ## Textos aprovados
 
@@ -149,7 +149,6 @@ Item membro de grupo aceito pela Gosma de Replicação mostra a linha "Pode ser 
 | Nome da receita, quando difere do item | Receita | Recipe |
 | Mais de uma receita de produção | Este item pode ser obtido por mais de uma receita. | This item can be obtained from more than one recipe. |
 | Item sem uso em receita | Este item não entra em receitas de cozinha, Criação ou processamento. | This item is not used in cooking, crafting or processing recipes. |
-| Fato de duplicação (proposta) | Pode ser duplicado na Gosma de Replicação. | Can be duplicated in the Slime of Replication. |
 | Voltar à ficha de onde o item foi aberto | Voltar à ficha | Back to item sheet |
 | Abrir a ficha do item produzido | Abre a ficha do item | Opens the item sheet |
 

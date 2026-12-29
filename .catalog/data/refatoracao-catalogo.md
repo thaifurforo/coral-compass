@@ -290,7 +290,7 @@ giftNeutralExceptions?: GiftNeutralException[]
 - Coordena com as issues 136, 137, 138 e 144. Vem antes da proposta 6.
 - Os membros, os grupos aceitos e o tempo dependem do scrape (RF-SCR.18). A remoção das 8 receitas não depende.
 
-**Risco:** médio-baixo. Remove dados publicados que nenhuma receita de cozinha usa. Toca a aba Receitas (8 linhas somem) e a ficha dos 195 itens, que trocam o uso fixo pelo fato de duplicação.
+**Risco:** médio-baixo. Remove dados publicados que nenhuma receita de cozinha usa. Toca a aba Receitas (8 linhas somem) e a ficha dos 195 itens, que perdem o uso fixo. O fato de duplicação só aparece nos itens de grupo aceito confirmado pela fonte.
 
 **Prova:** golden dos 516 ids restantes e dos nomes e ícones deles, iguais antes e depois. Ficha dos 195 itens sem receita da Gosma. `validate-seed` e os testes de contagem passam. Contagens de `features/receitas-e-ficha.md` conferidas por script.
 
@@ -377,7 +377,7 @@ Proposta CA-REF.1 a CA-REF.19 (CA-REF.20 a CA-REF.24 estão na seção 7):
 - CA-REF.15: `knownGiftFacts` com `ben:almond-flour:like` resolve o par; chave de neutro do mesmo item não aparece; nenhuma chave curinga é aceita.
 - CA-REF.16: as 516 receitas que restam não têm grupo como resultado. 515 têm `termId` nulo e mostram nome e ícone do item produzido; `recipe-sauteed-chard` mantém o seu nome, e a ficha mostra o item e a receita. O golden de nome e ícone não muda para essas 516.
 - CA-REF.17: loader e `validate-seed` recusam receita sem item produzido. Não existe campo de grupo como resultado, e a ficha de Âmbar não mostra nenhuma receita da Gosma.
-- CA-REF.18: os 649 usos artesanais comuns derivados são iguais aos gravados hoje. Os 195 usos das 8 receitas da Gosma saem do catálogo e aparecem só como fato de duplicação (seção 7). O caso `lily-flower` tem decisão registrada.
+- CA-REF.18: os 649 usos artesanais comuns derivados são iguais aos gravados hoje. Os 195 usos das 8 receitas da Gosma saem do catálogo. O fato de duplicação (seção 7) aparece só para grupo e membro confirmados pela fonte. O caso `lily-flower` tem decisão registrada.
 - CA-REF.19: `resin` mostra as três receitas; o conjunto de ids de receita é o das 516 que restam; item sem receita nem plantio mostra a forma de obter como não informada.
 
 ## Dados necessários
