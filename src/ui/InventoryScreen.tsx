@@ -23,9 +23,9 @@ import { ItemListControlsPanel } from './ItemListControlsPanel.tsx'
 import { inventoryEmptyListMessage, listFiltersActive } from './item-list-ui.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { personalErrorText, type WriteError } from './error-text.ts'
-import { ItemSheetScreen } from './item-sheet.tsx'
 import { QuantityField } from './QuantityField.tsx'
-import { RecipeSheetScreen } from './recipe-sheet.tsx'
+import { useSheetStack } from './sheet-stack.ts'
+import { SheetStackView } from './sheet-stack-view.tsx'
 
 type InventoryScreenProps = {
   started: StartedApp
@@ -65,9 +65,7 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
   const text = copy[language]
   const [query, setQuery] = useState('')
   const [listControls, setListControlsState] = useState<ItemListControls>(() => getItemListControls())
-  const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
-  const [openRecipeId, setOpenRecipeId] = useState<string | null>(null)
-  const [recipeItemId, setRecipeItemId] = useState<string | null>(null)
+  const sheets = useSheetStack()
   const typeOptions = useMemo(() => listItemTypeFilterOptions(language), [language])
   const groupOptions = useMemo(() => listIngredientGroupFilterOptions(language), [language])
 
@@ -152,47 +150,18 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
     onStartedChange(result.started)
   }
 
-  if (recipeItemId && openRecipeId) {
+  if (sheets.top) {
     return (
-      <ItemSheetScreen
-        itemId={recipeItemId}
+      <SheetStackView
+        stack={sheets.stack}
         language={language}
         started={started}
         onStartedChange={onStartedChange}
-        onBack={() => setRecipeItemId(null)}
-        onOpenRecipe={setOpenRecipeId}
-        backLabel={text.backToRecipe}
-      />
-    )
-  }
-
-  if (selectedItemId && openRecipeId) {
-    return (
-      <RecipeSheetScreen
-        recipeId={openRecipeId}
-        language={language}
-        started={started}
-        onStartedChange={onStartedChange}
-        onBack={() => setOpenRecipeId(null)}
-        onOpenItem={setRecipeItemId}
-      />
-    )
-  }
-
-  if (selectedItemId) {
-    return (
-      <ItemSheetScreen
-        itemId={selectedItemId}
-        language={language}
-        started={started}
-        onStartedChange={onStartedChange}
-        onBack={() => {
-          setSelectedItemId(null)
-          setOpenRecipeId(null)
-          setRecipeItemId(null)
-        }}
-        onOpenRecipe={setOpenRecipeId}
-        backLabel={text.backToInventory}
+        rootLabel={text.backToInventory}
+        onOpenItem={sheets.openItem}
+        onOpenRecipe={sheets.openRecipe}
+        onBack={sheets.back}
+        onToggleGroupRow={sheets.toggleGroupRow}
       />
     )
   }
@@ -251,7 +220,7 @@ export function InventoryScreen({ started, language, onStartedChange }: Inventor
               <button
                 className="inventory-open"
                 type="button"
-                onClick={() => setSelectedItemId(item.itemId)}
+                onClick={() => sheets.openItem(item.itemId)}
               >
                 <GameIcon
                   path={item.icon.status === 'informed' ? item.icon.path : null}
