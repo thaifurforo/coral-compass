@@ -4,10 +4,26 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { pngStructureIssue } from './audit-catalog.mjs'
 
 const CAPTURED_AT = '2026-12-28'
+const REVIEW_CAPTURED_AT = '2026-12-29'
 const FILE_PAGE = 'https://coralisland.wiki/wiki/File:'
+const MANUAL_ICON_TERMS = new Set(['any-bar', 'any-gem', 'any-kelp', 'any-kelp-essence', 'any-organic'])
+const MANUAL_EXCEPTION = 'Exceção aprovada pela mantenedora em 2026-12-29: agrupamento de ícones reais do jogo em uma só imagem, feito com auxílio de IA apenas como conveniência de edição. A montagem poderia ter sido feita em um editor de imagens; nada foi gerado pela IA.'
+const GAME_ICON_EVIDENCE = 'Resposta da mantenedora ao lote de revisão em 2026-12-29: imagem extraída do jogo; a Fandom pode ser registrada como extraída do jogo.'
 
 function wikiFile(termId, title, evidence) {
   return { termId, origin: 'wiki', reference: `${FILE_PAGE}${title}`, evidence }
+}
+
+function gameIcon(termId, reference = GAME_ICON_EVIDENCE, evidence = GAME_ICON_EVIDENCE) {
+  return { termId, origin: 'game', reference, evidence, capturedAt: REVIEW_CAPTURED_AT }
+}
+
+function manualIcon(termId, reference) {
+  return { termId, origin: 'manual', reference: reference ?? MANUAL_EXCEPTION, evidence: MANUAL_EXCEPTION, capturedAt: REVIEW_CAPTURED_AT }
+}
+
+function reuseIcon(termId, targetTermId, evidence) {
+  return { termId, origin: 'reuse', targetTermId, reference: evidence, evidence }
 }
 
 const DRIED_SEA_ITEMS = [
@@ -58,6 +74,24 @@ export const ICON_CANDIDATES = [
   ...dehydratorProducts(DRIED_SEA_ITEMS, 'Conferência da mantenedora na tela do jogo em 2026-12-28: os itens do mar secos usam este desenho. A página Artisan Equipment o chama de Dried Snack.'),
   ...dehydratorProducts(MUSHROOM_CHIPS, 'A página Artisan Equipment usa este arquivo para Mushroom Chips. Produto não visto na tela do jogo; na Fandom, o arquivo do produto redireciona para Seafood jerky.png.'),
   ...dehydratorProducts(FANDOM_ONLY_CHIPS, 'Produto não visto na tela do jogo nem nomeado na wiki oficial. Só a Fandom confirma: o arquivo do produto redireciona para Seafood jerky.png.'),
+  gameIcon('pickled-labu', 'Fandom: https://coralisland.fandom.com/wiki/Pickled_labu?file=Pickled_labu.png. Imagem extraída do jogo.'),
+  gameIcon('pickled-marinip', 'Fandom: https://coralisland.fandom.com/wiki/Pickled_marinip. Imagem extraída do jogo; a mantenedora confirmou que é a mesma ilustração de Pickled pink coralcap.'),
+  gameIcon('pickled-pink-coralcap', 'Fandom: https://coralisland.fandom.com/wiki/Pickled_pink_coralcap?file=Pickled_pink_coralcap.png. Imagem extraída do jogo; a mantenedora confirmou que é a mesma ilustração de Pickled marinip.'),
+  gameIcon('pickled-pumpkin', 'Resposta da mantenedora ao lote de revisão em 2026-12-29: imagem extraída do jogo; a mantenedora confirmou que é a mesma ilustração de Pickled sweet potato.'),
+  gameIcon('pickled-sweet-potato', 'Fandom: https://coralisland.fandom.com/wiki/Pickled_pumpkin?file=Pickled_pumpkin.png. Imagem extraída do jogo; a mantenedora confirmou que é a mesma ilustração de Pickled pumpkin.'),
+  gameIcon('pickled-wasabi', 'Fandom: https://coralisland.fandom.com/wiki/Pickled_wasabi. Imagem extraída do jogo.'),
+  gameIcon('any-artifact', 'Fandom: https://coralisland.fandom.com/wiki/Artifact_(group)?file=Any_artifact.png. Imagem extraída do jogo.'),
+  gameIcon('any-fossil', 'Fandom: https://coralisland.fandom.com/wiki/Fossil_(group). Imagem extraída do jogo.'),
+  manualIcon('any-bar', 'Composição de ícones reais das barras do jogo em uma só imagem.'),
+  manualIcon('any-gem', 'Composição de ícones reais dos subgrupos de gemas do jogo em uma só imagem.'),
+  manualIcon('any-kelp', 'Composição de ícones reais dos kelps do jogo em uma só imagem.'),
+  manualIcon('any-kelp-essence', 'Composição de ícones reais das essências de alga do jogo em uma só imagem.'),
+  manualIcon('any-organic', 'Composição de ícones reais dos orgânicos do jogo em uma só imagem.'),
+  reuseIcon('mahogany-tree', 'mahogany-seeds', 'A mantenedora aprovou em 2026-12-29 reutilizar o ícone da semente, como a wiki faz; a árvore não tem ícone próprio no jogo nem na wiki.'),
+  reuseIcon('maple-tree', 'maple-seeds', 'A mantenedora aprovou em 2026-12-29 reutilizar o ícone da semente, como a wiki faz; a árvore não tem ícone próprio no jogo nem na wiki.'),
+  reuseIcon('oak-tree', 'oak-seeds', 'A mantenedora aprovou em 2026-12-29 reutilizar o ícone da semente, como a wiki faz; a árvore não tem ícone próprio no jogo nem na wiki.'),
+  reuseIcon('pine-tree', 'pine-cone', 'A mantenedora aprovou em 2026-12-29 reutilizar o ícone da semente, como a wiki faz; a árvore não tem ícone próprio no jogo nem na wiki.'),
+  reuseIcon('poplar-tree', 'poplar-seeds', 'A mantenedora aprovou em 2026-12-29 reutilizar o ícone da semente, como a wiki faz; a árvore não tem ícone próprio no jogo nem na wiki.'),
 ]
 
 function fold(value) {
@@ -74,8 +108,31 @@ function fileTitle(reference) {
   return fold(name.replace(/\.[a-z]+$/i, '').replace(/^\d+(?=[a-z])/i, ''))
 }
 
-function candidateIssue(candidate, term, terms) {
-  if (candidate.origin !== 'wiki' || !String(candidate.reference).startsWith(FILE_PAGE)) return 'origem-invalida'
+function reuseIconOf(icons, targetTermId) {
+  const icon = icons.get(targetTermId)
+  return icon?.iconStatus === 'informed' && icon.assetPath && icon.sourceId
+    ? { assetPath: icon.assetPath, sourceId: icon.sourceId }
+    : null
+}
+
+function candidateIssue(candidate, term, terms, icons) {
+  if (!['wiki', 'game', 'manual', 'reuse'].includes(candidate.origin)) return 'origem-invalida'
+  if (candidate.origin === 'reuse') {
+    if (!candidate.evidence) return 'vinculo-nao-comprovado'
+    if (!candidate.targetTermId) return 'referencia-invalida'
+    return reuseIconOf(icons, candidate.targetTermId) ? null : 'imagem-reaproveitada-ausente'
+  }
+  if (candidate.origin === 'game' || candidate.origin === 'manual') {
+    if (!candidate.evidence) return 'vinculo-nao-comprovado'
+    if (!candidate.reference) return 'referencia-invalida'
+    if (candidate.origin === 'manual' && (term.kind !== 'ingredient-group' || !MANUAL_ICON_TERMS.has(term.id))) {
+      return 'origem-invalida'
+    }
+    if (!candidate.bytes) return 'arquivo-ausente'
+    const issue = pngStructureIssue(candidate.bytes)
+    return issue === 'arquivo-invalido' ? 'imagem-ilegivel' : issue
+  }
+  if (!String(candidate.reference).startsWith(FILE_PAGE)) return 'origem-invalida'
   const title = fileTitle(candidate.reference)
   if (!title) return 'referencia-invalida'
   if (title !== fold(term.nameEn)) {
@@ -124,11 +181,29 @@ export function resolveIconCandidates(catalog, candidates) {
       pending.push({ termId, reason: 'termo-desconhecido' })
       continue
     }
-    const checked = options.map((candidate) => ({ candidate, issue: candidateIssue(candidate, term, catalog.terms) }))
+    const checked = options.map((candidate) => ({ candidate, issue: candidateIssue(candidate, term, catalog.terms, icons) }))
     const valid = checked.filter((entry) => !entry.issue).map((entry) => entry.candidate)
-    if (valid.length > 0 && valid.every((candidate) => valid[0].bytes.equals(candidate.bytes))) {
-      const { reference, bytes, image = { id: termId, name: term.nameEn } } = valid[0]
-      accepted.push({ termId, image, assetPath: `icons/${image.id}.png`, reference, bytes })
+    const images = valid.filter((candidate) => candidate.origin !== 'reuse')
+    const reused = valid.filter((candidate) => candidate.origin === 'reuse')
+    const reuseIcons = reused.map((candidate) => reuseIconOf(icons, candidate.targetTermId))
+    const sameImage = images.every((candidate) => images[0].bytes.equals(candidate.bytes))
+    const sameReuse = reuseIcons.every((icon) =>
+      icon.assetPath === reuseIcons[0].assetPath && icon.sourceId === reuseIcons[0].sourceId)
+    if (valid.length > 0 && !(images.length > 0 && reused.length > 0) && sameImage && sameReuse) {
+      if (images.length > 0) {
+        const { origin, reference, bytes, evidence, capturedAt, image = { id: termId, name: term.nameEn } } = images[0]
+        accepted.push({ termId, origin, image, assetPath: `icons/${image.id}.png`, reference, evidence, capturedAt, bytes })
+      } else {
+        const { targetTermId } = reused[0]
+        accepted.push({
+          termId,
+          origin: 'reuse',
+          targetTermId,
+          ...reuseIcons[0],
+          reference: reused[0].reference,
+          evidence: reused[0].evidence,
+        })
+      }
       continue
     }
     const reason = valid.length > 0 ? 'candidatos-divergentes' : checked[0]?.issue ?? 'sem-imagem-na-fonte'
@@ -141,9 +216,27 @@ export function applyIconCandidates(catalog, { accepted, links }) {
   const sources = new Map(catalog.sources.map((source) => [source.id, source]))
   const icons = new Map(catalog.icons.map((icon) => [icon.termId, icon]))
 
-  for (const { termId, image, assetPath, reference } of accepted) {
-    const sourceId = `wiki-${image.id}-file`
-    sources.set(sourceId, { id: sourceId, name: `${image.name} icon`, kind: 'wiki', url: reference, capturedAt: CAPTURED_AT })
+  for (const entry of accepted) {
+    const { termId } = entry
+    if (entry.origin === 'reuse') {
+      icons.set(termId, { termId, assetPath: entry.assetPath, iconStatus: 'informed', sourceId: entry.sourceId })
+      continue
+    }
+    const { image, assetPath, reference, capturedAt = CAPTURED_AT } = entry
+    const origin = entry.origin ?? 'wiki'
+    let sourceId
+    let source
+    if (origin === 'game') {
+      sourceId = `game-icon-${image.id}`
+      source = { id: sourceId, name: `${image.name} (extraído do jogo)`, kind: 'game-icon', capturedAt }
+    } else if (origin === 'manual') {
+      sourceId = `manual-icon-${image.id}`
+      source = { id: sourceId, name: `${image.name} (composição manual de ícones do jogo)`, kind: 'manual-icon', capturedAt }
+    } else {
+      sourceId = `wiki-${image.id}-file`
+      source = { id: sourceId, name: `${image.name} icon`, kind: 'wiki', url: reference, capturedAt }
+    }
+    sources.set(sourceId, source)
     icons.set(termId, { termId, assetPath, iconStatus: 'informed', sourceId })
   }
   for (const { recipeTermId, termId } of links) {
@@ -161,12 +254,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
 
   const candidates = ICON_CANDIDATES.map((candidate) => {
+    if (candidate.origin === 'reuse') return candidate
     const file = [captureDir, iconsDir].map((dir) => join(dir, `${candidate.image?.id ?? candidate.termId}.png`)).find((path) => existsSync(path))
     return { ...candidate, bytes: file && readFileSync(file) }
   })
   const result = resolveIconCandidates(catalog, candidates)
 
-  const images = new Map(result.accepted.map(({ image, bytes }) => [image.id, bytes]))
+  const images = new Map(result.accepted.filter((entry) => entry.bytes).map(({ image, bytes }) => [image.id, bytes]))
   for (const [id, bytes] of images) {
     writeFileSync(join(iconsDir, `${id}.png`), bytes)
   }

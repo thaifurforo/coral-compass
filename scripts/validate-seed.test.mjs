@@ -75,7 +75,6 @@ test('os fatos do semente apontam para coralisland.wiki', () => {
     ...catalog.terms.filter((term) => term.ptBrStatus === 'unconfirmed').map((term) => term.sourceId),
     ...catalog.itemPrices.map((price) => price.sourceId),
     ...catalog.plantingFacts.map((fact) => fact.sourceId),
-    ...catalog.icons.map((icon) => icon.sourceId),
     ...catalog.fieldTraces.filter((trace) => trace.fieldName !== 'namePtBr').map((trace) => trace.sourceId),
   ]
   for (const sourceId of wikiIds) {
@@ -86,6 +85,21 @@ test('os fatos do semente apontam para coralisland.wiki', () => {
         source.url.startsWith('https://coralisland.fandom.com/'),
       true,
       `fonte ${sourceId} precisa vir de coralisland.wiki ou da conferência Fandom`,
+    )
+  }
+  for (const icon of catalog.icons.filter((entry) => entry.iconStatus === 'informed')) {
+    const source = sources.get(icon.sourceId)
+    assert.equal(Boolean(source), true, `fonte ausente: ${icon.sourceId}`)
+    if (source.kind === 'game-icon' || source.kind === 'manual-icon') {
+      assert.equal(source.url, undefined, `fonte ${source.id} de ${source.kind} não pode ter URL`)
+      continue
+    }
+    assert.equal(source.kind, 'wiki', `fonte ${source.id} precisa ser wiki, game-icon ou manual-icon`)
+    assert.equal(
+      source.url.startsWith('https://coralisland.wiki/') ||
+        source.url.startsWith('https://coralisland.fandom.com/'),
+      true,
+      `fonte ${source.id} precisa vir de coralisland.wiki ou da conferência Fandom`,
     )
   }
 })
@@ -112,7 +126,7 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.8')
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.9')
   assert.equal(catalog.items.length, 1095)
   for (const id of required) {
     assert.equal(items.has(id), true, id)

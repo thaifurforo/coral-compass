@@ -37,11 +37,12 @@ test('termo sem ícone no catálogo devolve missing', () => {
   expect(resolved).toEqual({ status: 'missing' })
 })
 
-test('catálogo publicado: item e receita usam a mesma imagem e grupo sem imagem própria continua ausente', () => {
+test('catálogo publicado: item, receita e grupo usam a imagem publicada', () => {
   const { icons } = JSON.parse(readFileSync('catalog/catalog.json', 'utf8')) as { icons: GameIcon[] }
 
   expect(resolveGameIcon('glue-trap', icons)).toEqual({ status: 'informed', path: '/catalog/icons/glue-trap.png' })
   expect(resolveGameIcon('recipe-glue-trap', icons)).toEqual(resolveGameIcon('glue-trap', icons))
   expect(resolveGameIcon('any-flower', icons)).toEqual({ status: 'informed', path: '/catalog/icons/any-flower.png' })
-  expect(resolveGameIcon('any-gem', icons)).toEqual({ status: 'missing' })
+  expect(resolveGameIcon('any-gem', icons)).toEqual({ status: 'informed', path: '/catalog/icons/any-gem.png' })
+  expect(icons.some((icon) => icon.iconStatus === 'missing')).toBe(false)
 })
