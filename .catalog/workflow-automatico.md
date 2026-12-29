@@ -31,7 +31,7 @@ Neste ciclo, a suíte Playwright já existente cobre jornadas do aplicativo e ro
 
 ## Papéis e modelos
 
-Cada papel abaixo é uma sessão própria. Review, testes unitários, testes funcionais, e2e e QA são feitos por agentes diferentes do implementador. As sessões não compartilham memória. Para cada papel, inclusive implementação, escolher dinamicamente o modelo disponível de menor custo que passe nos casos de referência daquele papel e tenha capacidade mínima para a tarefa. Registrar nome/versão do modelo, consumo ou custo informado pela plataforma e motivo. Não presumir que uma sessão pode ser retirada enquanto seu critério ainda depender dela.
+Cada papel abaixo é uma sessão própria. Review, testes unitários, testes funcionais, e2e e QA são feitos por agentes diferentes do implementador. As sessões não compartilham memória. Para cada papel, inclusive implementação, escolher dinamicamente um modelo disponível que passe nos casos de referência daquele papel e tenha capacidade mínima para a tarefa. Entre os que atendem, vale a ordem do arquivo local; sem ela, o de menor custo dentro da faixa. As regras estão em [Seleção e alternância de modelos](#seleção-e-alternância-de-modelos), e as referências a menor custo neste documento seguem essa precedência. Registrar nome/versão do modelo, consumo ou custo informado pela plataforma e motivo. Não presumir que uma sessão pode ser retirada enquanto seu critério ainda depender dela.
 
 | Papel | Modelo | Faz | Não faz |
 |---|---|---|---|
@@ -58,7 +58,7 @@ O modelo muda conforme o tipo de tarefa. Este documento define as faixas e as re
 | `implementacao-revisao` | Especificação, planejamento, implementação, revisão e documentação | Modelo forte em código e julgamento | Esperar e avisar a usuária |
 | `dificil` | Ambiguidade, risco alto ou resultado insuficiente nas outras faixas | Modelo de maior capacidade | Esperar e avisar a usuária |
 
-A tabela vale com ou sem arquivo local. "Sem opção disponível" inclui cota esgotada, modelo fora do ar e modelo sem capacidade para o papel.
+A tabela vale com ou sem arquivo local, e o arquivo não muda a última coluna. "Sem opção disponível" inclui cota esgotada, modelo fora do ar e modelo sem capacidade para o papel.
 
 Todo candidato precisa ter a capacidade mínima e passar nos casos de referência do **papel original** da tarefa. Isso vale para o primeiro da lista, para cada troca, para a mudança de faixa e para a escolha sem arquivo local. Um modelo usado em QA, por exemplo, atende aos casos de QA mesmo quando vem da faixa `implementacao-revisao`. Candidato que não atende é pulado, com o motivo registrado.
 
@@ -83,20 +83,17 @@ tarefas:
     modelos:
       - conta-a/modelo-forte
       - conta-b/modelo-forte
-    sem-cota: esperar
   dificil:
     modelos:
       - conta-b/modelo-de-maior-capacidade
       - conta-a/modelo-forte
-    sem-cota: esperar
 ```
 
-- A ordem da lista é a prioridade definida pela usuária. Ela parte do modelo gratuito ou mais barato que atenda à faixa e pode ser diferente em `dificil`.
+- A ordem da lista é a prioridade definida pela usuária e prevalece sobre o menor custo. Ela parte do modelo gratuito ou mais barato que atenda à faixa e pode ser diferente em `dificil`.
 - As alternativas devem incluir contas diferentes, para que o fim de uma cota não pare o ciclo.
-- `sem-cota: esperar` é opcional. Em `busca` e `testes-qa`, ele troca o uso da outra faixa pela espera. Em `implementacao-revisao` e `dificil`, só repete o padrão da tabela.
 - O arquivo não guarda chave, token nem outra credencial.
 - Para as tarefas deste repositório, ele prevalece sobre a configuração geral da ferramenta de agentes.
-- Se o arquivo não existir ou não tiver a faixa, o orquestrador escolhe o modelo disponível de menor custo que atenda ao papel, registra a escolha e propõe à usuária criar ou completar o arquivo. A falta dele não bloqueia o ciclo.
+- Se o arquivo não existir ou não tiver a faixa, o orquestrador escolhe, dentro da faixa aplicável, o modelo disponível de menor custo que atenda ao papel, registra a escolha e propõe à usuária criar ou completar o arquivo. A falta dele não bloqueia o ciclo.
 
 #### Alternância
 
