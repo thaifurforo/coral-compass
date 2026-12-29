@@ -92,6 +92,36 @@ test.describe('idioma', () => {
     }
   })
 
+  test('os demais desbloqueios editoriais aparecem nas fichas e, quando pendentes, nas listas', async ({ page }) => {
+    const cases = [
+      { query: 'Makeshift chest', pt: 'Disponível desde o início', en: 'Started with', listed: false },
+      { query: 'Lumina sprinkler I', pt: 'Desenvolva na Câmara do Oráculo, depois de desbloquear a fazenda subaquática.', en: "Develop at Oracle's Chamber, after unlocking underwater farming.", listed: true },
+      { query: 'Solar core', pt: 'Desbloqueie a fazenda subaquática', en: 'Unlock underwater farm', listed: true },
+      { query: 'Extractor', pt: 'Colete uma Alga de bronze', en: 'harvest a Bronze kelp', listed: true },
+      { query: 'Furnace', pt: 'Minere um Minério de bronze', en: 'mine a Bronze ore', listed: true },
+      { query: 'Weather conch', pt: 'Complete a missão "Canção do Mar"', en: 'Complete Song of the Sea quest', listed: true },
+    ]
+    for (const language of ['pt-BR', 'en'] as const) {
+      await chooseLanguage(page, language)
+      await gotoTab(page, 'receitas', language)
+      for (const { query, pt, en, listed } of cases) {
+        const unlock = language === 'en' ? en : pt
+        await page.locator('#recipe-name').fill(query)
+        const row = page.locator('.recipe-row').first()
+        await expect(row).toBeVisible()
+        if (listed) {
+          await expect(row.locator('.recipe-missing')).toContainText(unlock)
+          await expect(row.getByText(UNCONFIRMED)).toHaveCount(0)
+        }
+        await row.click()
+        const heading = page.getByRole('heading', { name: language === 'en' ? 'Unlock' : 'Desbloqueio', level: 2 })
+        await expect(heading.locator('xpath=following-sibling::p[1]')).toHaveText(unlock)
+        await expect(page.locator('.recipe-sheet > .alert', { hasText: UNCONFIRMED })).toHaveCount(0)
+        await page.getByRole('button', { name: language === 'en' ? 'Back to recipes' : 'Voltar às receitas' }).click()
+      }
+    }
+  })
+
   test('trocar o idioma mantém o estado pessoal', async ({ page }) => {
     await setTurnipQuantityFromSearch(page, '3')
     await page.getByRole('button', { name: 'Vender', exact: true }).click()

@@ -134,6 +134,9 @@ test('não conta como pendência o desbloqueio com tradução editorial válida'
 
   delete unlock.ptBrReference;
   assert.equal(auditCatalog(catalog, catalogRoot).totals.unlockRecipes, 2);
+  unlock.ptBrReference = 'decisão';
+  unlock.ptBrSourceId = 'source-ok';
+  assert.equal(auditCatalog(catalog, catalogRoot).totals.unlockRecipes, 2);
 });
 
 test('audita o catálogo corrente com contagens derivadas e sem fixar números históricos', async () => {
