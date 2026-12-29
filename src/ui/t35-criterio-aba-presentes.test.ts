@@ -140,7 +140,7 @@ test('RF-PM-06a.9 limite: a UI não calcula estoque; usa a marca devolvida', () 
 
 test('RF-PM-06a.10 e CA-PM-06a.7 feliz: escolher o item da lista abre a ficha', () => {
   const gifts = source('GiftsScreen.tsx')
-  expect(gifts).toContain('onOpen(item.itemId)')
+  expect(gifts).toContain('onOpen(item.itemId, controlKey)')
   expect(gifts).toContain('onOpen={sheets.openItem}')
   expect(source('sheet-stack-view.tsx')).toContain('<ItemSheetScreen')
   expect(source('sheet-stack-view.tsx')).toContain('itemId={top.id}')
