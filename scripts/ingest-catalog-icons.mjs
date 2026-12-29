@@ -10,6 +10,26 @@ function wikiFile(termId, title, evidence) {
   return { termId, origin: 'wiki', reference: `${FILE_PAGE}${title}`, evidence }
 }
 
+const DRIED_SEA_ITEMS = [
+  'dried-amber-pen-shell', 'dried-bay-scallop', 'dried-belon-oyster', 'dried-black-sea-urchin', 'dried-blood-clam',
+  'dried-blue-mussel', 'dried-blue-oyster', 'dried-calico-scallop', 'dried-cherrystone-clam', 'dried-duck-mussel',
+  'dried-eastern-oyster', 'dried-geoduck', 'dried-gooseneck-barnacle', 'dried-green-lip-mussel',
+  'dried-green-sea-urchin', 'dried-heart-urchin', 'dried-horse-mussel', 'dried-jackknife-clam', 'dried-king-scallop',
+  'dried-kumamoto-oyster', 'dried-mediterranean-scallop', 'dried-olympia-oyster', 'dried-pacific-oyster',
+  'dried-patagonian-scallop', 'dried-purple-urchin', 'dried-quahog', 'dried-queen-scallop', 'dried-razor-clam',
+  'dried-red-sea-urchin', 'dried-steamer-clam', 'dried-zebra-mussel',
+]
+const MUSHROOM_CHIPS = ['black-trumpet-chips', 'matsutake-chips', 'morel-chips', 'sea-mushroom-chips', 'shiitake-chips']
+const FANDOM_ONLY_CHIPS = ['arame-chips', 'coral-cap-chips', 'kombu-chips', 'sea-grapes-chips', 'sea-lettuce-chips', 'seaweed-chips']
+
+/** O jogo usa um só desenho para os produtos do Dehydrator, então os termos dividem arquivo e fonte. */
+function dehydratorProducts(termIds, evidence) {
+  return termIds.map((termId) => ({
+    ...wikiFile(termId, '221Seafood_jerky.png', evidence),
+    image: { id: 'seafood-jerky', name: 'Seafood jerky' },
+  }))
+}
+
 /** `evidence` é exigida quando o título do arquivo na wiki não é o nome do termo. */
 export const ICON_CANDIDATES = [
   wikiFile('decoy', '349Chicken_Decoy_trap.png', 'A página Cave of memories mostra este arquivo com o nome Decoy.'),
@@ -25,16 +45,19 @@ export const ICON_CANDIDATES = [
   wikiFile('large-century-ostrich-egg', 'Large_ostritch_century_egg.png', 'A página Artisan Equipment mostra este arquivo com o nome Large Century Ostritch Egg, grafia da wiki para ostrich.'),
   wikiFile('black-sea-urchin', 'Black_urchin_sea.png', 'A página Underwater Farming usa este arquivo. A wiki nomeia Green urchin sea e Red urchin sea na mesma ordem para Green sea urchin e Red sea urchin.'),
   wikiFile('goat-yogurt', 'Goat_yoghurt.png', 'O arquivo tem o nome do item na grafia yoghurt.'),
-  wikiFile('pickled-bluecole', 'Bluecole_pickles.png', 'O arquivo nomeia a conserva desta cultura.'),
+  wikiFile('pickled-bluecole', 'Bluecole_pickles.png', 'O arquivo nomeia a conserva desta cultura. Ressalva: a página Artisan Equipment também o usa como ilustração genérica, com o nome Ocean Pickled Vegetable.'),
   wikiFile('pickled-red-reefbud', 'Red_reefbud_pickles.png', 'O arquivo nomeia a conserva desta cultura.'),
   wikiFile('pickled-spring-sealeaf', 'Spring_sealeaf_pickles.png', 'O arquivo nomeia a conserva desta cultura.'),
-  wikiFile('pickled-twinshade-sealeaf', 'Twinshade_sealeaf_pickles.png', 'O arquivo nomeia a conserva desta cultura.'),
+  wikiFile('pickled-twinshade-sealeaf', 'Twinshade_sealeaf_pickles.png', 'O arquivo nomeia a conserva desta cultura. Ressalva: a página Artisan Equipment também o usa como ilustração genérica, com o nome Any Ocean pickles.'),
   wikiFile('any-sea-scavengeable', 'Any_sea_scavengeable.png'),
   wikiFile('any-tree-seed', 'Any_tree_seed.webp'),
   wikiFile('any-flower', 'Any_flower.png'),
   wikiFile('any-ore', 'Any_ore.png'),
   wikiFile('any-monster-essence', 'Any_monster_essence.png'),
   wikiFile('any-dried-scavengeable', 'Dried_scavengeable.png', 'A página Lake Temple mostra este arquivo para o ingrediente Any dried scavengeable.'),
+  ...dehydratorProducts(DRIED_SEA_ITEMS, 'Conferência da mantenedora na tela do jogo em 2026-12-28: os itens do mar secos usam este desenho. A página Artisan Equipment o chama de Dried Snack.'),
+  ...dehydratorProducts(MUSHROOM_CHIPS, 'A página Artisan Equipment usa este arquivo para Mushroom Chips. Produto não visto na tela do jogo; na Fandom, o arquivo do produto redireciona para Seafood jerky.png.'),
+  ...dehydratorProducts(FANDOM_ONLY_CHIPS, 'Produto não visto na tela do jogo nem nomeado na wiki oficial. Só a Fandom confirma: o arquivo do produto redireciona para Seafood jerky.png.'),
 ]
 
 function fold(value) {
@@ -42,14 +65,19 @@ function fold(value) {
 }
 
 function fileTitle(reference) {
-  if (!String(reference).startsWith(FILE_PAGE)) return null
-  const name = decodeURIComponent(reference.slice(FILE_PAGE.length))
+  let name
+  try {
+    name = decodeURIComponent(reference.slice(FILE_PAGE.length))
+  } catch {
+    return ''
+  }
   return fold(name.replace(/\.[a-z]+$/i, '').replace(/^\d+(?=[a-z])/i, ''))
 }
 
 function candidateIssue(candidate, term, terms) {
-  const title = candidate.origin === 'wiki' ? fileTitle(candidate.reference) : null
-  if (!title) return 'origem-invalida'
+  if (candidate.origin !== 'wiki' || !String(candidate.reference).startsWith(FILE_PAGE)) return 'origem-invalida'
+  const title = fileTitle(candidate.reference)
+  if (!title) return 'referencia-invalida'
   if (title !== fold(term.nameEn)) {
     const namesOtherTerm = terms.some((entry) =>
       ['item', 'machine', 'ingredient-group'].includes(entry.kind) && fold(entry.nameEn) === title)
@@ -98,8 +126,8 @@ export function resolveIconCandidates(catalog, candidates) {
     const checked = options.map((candidate) => ({ candidate, issue: candidateIssue(candidate, term, catalog.terms) }))
     const valid = checked.filter((entry) => !entry.issue).map((entry) => entry.candidate)
     if (valid.length > 0 && valid.every((candidate) => valid[0].bytes.equals(candidate.bytes))) {
-      const { reference, bytes } = valid[0]
-      accepted.push({ termId, nameEn: term.nameEn, assetPath: `icons/${termId}.png`, reference, bytes })
+      const { reference, bytes, image = { id: termId, name: term.nameEn } } = valid[0]
+      accepted.push({ termId, image, assetPath: `icons/${image.id}.png`, reference, bytes })
       continue
     }
     const reason = valid.length > 0 ? 'candidatos-divergentes' : checked[0]?.issue ?? 'sem-imagem-na-fonte'
@@ -109,21 +137,19 @@ export function resolveIconCandidates(catalog, candidates) {
 }
 
 export function applyIconCandidates(catalog, { accepted, links }) {
-  const sources = [...catalog.sources]
+  const sources = new Map(catalog.sources.map((source) => [source.id, source]))
   const icons = new Map(catalog.icons.map((icon) => [icon.termId, icon]))
 
-  for (const { termId, nameEn, assetPath, reference } of accepted) {
-    const sourceId = `wiki-${termId}-file`
-    if (!sources.some((source) => source.id === sourceId)) {
-      sources.push({ id: sourceId, name: `${nameEn} icon`, kind: 'wiki', url: reference, capturedAt: CAPTURED_AT })
-    }
+  for (const { termId, image, assetPath, reference } of accepted) {
+    const sourceId = `wiki-${image.id}-file`
+    sources.set(sourceId, { id: sourceId, name: `${image.name} icon`, kind: 'wiki', url: reference, capturedAt: CAPTURED_AT })
     icons.set(termId, { termId, assetPath, iconStatus: 'informed', sourceId })
   }
   for (const { recipeTermId, termId } of links) {
     const icon = icons.get(termId)
     if (icon?.iconStatus === 'informed') icons.set(recipeTermId, { ...icon, termId: recipeTermId })
   }
-  return { ...catalog, sources, icons: [...icons.values()] }
+  return { ...catalog, sources: [...sources.values()], icons: [...icons.values()] }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -134,16 +160,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
 
   const candidates = ICON_CANDIDATES.map((candidate) => {
-    const file = [captureDir, iconsDir].map((dir) => join(dir, `${candidate.termId}.png`)).find((path) => existsSync(path))
+    const file = [captureDir, iconsDir].map((dir) => join(dir, `${candidate.image?.id ?? candidate.termId}.png`)).find((path) => existsSync(path))
     return { ...candidate, bytes: file && readFileSync(file) }
   })
   const result = resolveIconCandidates(catalog, candidates)
 
-  for (const { termId, bytes } of result.accepted) {
-    writeFileSync(join(iconsDir, `${termId}.png`), bytes)
+  const images = new Map(result.accepted.map(({ image, bytes }) => [image.id, bytes]))
+  for (const [id, bytes] of images) {
+    writeFileSync(join(iconsDir, `${id}.png`), bytes)
   }
   writeFileSync(catalogPath, `${JSON.stringify(applyIconCandidates(catalog, result), null, 2)}\n`)
   mkdirSync(join(root, '.ingest'), { recursive: true })
   writeFileSync(join(root, '.ingest', 'icon-pending.json'), `${JSON.stringify({ pending: result.pending, links: result.links }, null, 2)}\n`)
-  console.log(`aceitas=${result.accepted.length} pendentes=${result.pending.length} receitas-vinculadas=${result.links.length}`)
+  console.log(`termos-aceitos=${result.accepted.length} imagens=${images.size} pendentes=${result.pending.length} receitas-vinculadas=${result.links.length}`)
 }

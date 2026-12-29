@@ -11572,6 +11572,13 @@
       "kind": "wiki",
       "url": "https://coralisland.wiki/wiki/File:Bluecole_pickles.png",
       "capturedAt": "2026-12-28"
+    },
+    {
+      "id": "wiki-seafood-jerky-file",
+      "name": "Seafood jerky icon",
+      "kind": "wiki",
+      "url": "https://coralisland.wiki/wiki/File:221Seafood_jerky.png",
+      "capturedAt": "2026-12-28"
     }
   ],
   "terms": [
@@ -74399,8 +74406,9 @@
     },
     {
       "termId": "arame-chips",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "auto-fertilizer",
@@ -74458,8 +74466,9 @@
     },
     {
       "termId": "black-trumpet-chips",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "blue-oyster",
@@ -74517,8 +74526,9 @@
     },
     {
       "termId": "coral-cap-chips",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "crawler-trap",
@@ -74558,163 +74568,195 @@
     },
     {
       "termId": "dried-amber-pen-shell",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-bay-scallop",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-belon-oyster",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-black-sea-urchin",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-blood-clam",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-blue-mussel",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-blue-oyster",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-calico-scallop",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-cherrystone-clam",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-duck-mussel",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-eastern-oyster",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-geoduck",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-gooseneck-barnacle",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-green-lip-mussel",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-green-sea-urchin",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-heart-urchin",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-horse-mussel",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-jackknife-clam",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-king-scallop",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-kumamoto-oyster",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-mediterranean-scallop",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-olympia-oyster",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-pacific-oyster",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-patagonian-scallop",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-purple-urchin",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-quahog",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-queen-scallop",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-razor-clam",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-red-sea-urchin",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "sea-mushroom-chips",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-steamer-clam",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "dried-zebra-mussel",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "earth-essence",
@@ -74958,8 +75000,9 @@
     },
     {
       "termId": "kombu-chips",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "kumamoto-oyster",
@@ -75041,8 +75084,9 @@
     },
     {
       "termId": "matsutake-chips",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "mediterranean-scallop",
@@ -75058,8 +75102,9 @@
     },
     {
       "termId": "morel-chips",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "mushroom-log",
@@ -75207,8 +75252,9 @@
     },
     {
       "termId": "sea-grapes-chips",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "sea-lettuce",
@@ -75218,13 +75264,15 @@
     },
     {
       "termId": "sea-lettuce-chips",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "seaweed-chips",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "seed-maker",
@@ -75234,8 +75282,9 @@
     },
     {
       "termId": "shiitake-chips",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "shock-trap",
@@ -77584,213 +77633,255 @@
     },
     {
       "termId": "recipe-arame-chips-dehydrator-arame",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-black-trumpet-chips-dehydrator-black-trumpet",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-coral-cap-chips-dehydrator-pink-coralcap",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-amber-pen-shell-dehydrator-amber-pen-shell",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-bay-scallop-dehydrator-bay-scallop",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-belon-oyster-dehydrator-belon-oyster",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-black-sea-urchin-dehydrator-black-sea-urchin",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-blood-clam-dehydrator-blood-clam",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-blue-mussel-dehydrator-blue-mussel",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-blue-oyster-dehydrator-blue-oyster",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-calico-scallop-dehydrator-calico-scallop",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-cherrystone-clam-dehydrator-cherrystone-clam",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-duck-mussel-dehydrator-duck-mussel",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-eastern-oyster-dehydrator-eastern-oyster",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-geoduck-dehydrator-geoduck",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-gooseneck-barnacle-dehydrator-gooseneck-barnacle",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-green-lip-mussel-dehydrator-green-lip-mussel",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-green-sea-urchin-dehydrator-green-sea-urchin",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-heart-urchin-dehydrator-heart-urchin",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-horse-mussel-dehydrator-horse-mussel",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-jackknife-clam-dehydrator-jackknife-clam",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-king-scallop-dehydrator-king-scallop",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-kumamoto-oyster-dehydrator-kumamoto-oyster",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-mediterranean-scallop-dehydrator-mediterranean-scallop",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-olympia-oyster-dehydrator-olympia-oyster",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-pacific-oyster-dehydrator-pacific-oyster",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-patagonian-scallop-dehydrator-patagonian-scallop",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-purple-urchin-dehydrator-purple-urchin",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-quahog-dehydrator-quahog",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-queen-scallop-dehydrator-queen-scallop",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-razor-clam-dehydrator-razor-clam",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-red-sea-urchin-dehydrator-red-sea-urchin",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-sea-mushroom-chips-dehydrator-sea-mushroom",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-steamer-clam-dehydrator-steamer-clam",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-dried-zebra-mussel-dehydrator-zebra-mussel",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-kombu-chips-dehydrator-kombu",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-matsutake-chips-dehydrator-matsutake",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-morel-chips-dehydrator-morel",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-sea-grapes-chips-dehydrator-sea-grapes",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-sea-lettuce-chips-dehydrator-sea-lettuce",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-seaweed-chips-dehydrator-seaweed",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-shiitake-chips-dehydrator-shiitake",
-      "iconStatus": "missing",
-      "sourceId": "wiki-crafting"
+      "assetPath": "icons/seafood-jerky.png",
+      "iconStatus": "informed",
+      "sourceId": "wiki-seafood-jerky-file"
     },
     {
       "termId": "recipe-hay-dehydrator-fiber",

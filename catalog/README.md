@@ -168,22 +168,35 @@ O nome Town Rank, no rótulo e nos avisos do Calendário, também continua em in
 
 Execute `npm run audit:catalog` ou `node scripts/audit-catalog.mjs`. O comando lê o catálogo e os ícones locais, imprime os totais e grava `.ingest/audit-catalog.json` com ordem estável. A auditoria funciona sem rede e o relatório fica fora do Git.
 
-Cada lacuna identifica a entidade, o campo e o motivo. O relatório distingue tradução sem confirmação, inglês registrado para revalidação, evidência insuficiente e fonte ausente. Para ícones, distingue a ausência de imagem no catálogo de um arquivo ausente ou inválido. A verificação local dos PNGs confere a assinatura, as dimensões, a presença de dados de imagem e a integridade dos blocos. Os desbloqueios de texto livre são agrupados pelo original e trazem os IDs das receitas. Para uma receita sem ícone próprio com produto no catálogo, o relatório registra o vínculo com o produto para reaproveitar sua imagem.
+Cada lacuna identifica a entidade, o campo e o motivo. O relatório distingue tradução sem confirmação, inglês registrado para revalidação, evidência insuficiente e fonte ausente. Para ícones, distingue a ausência de imagem no catálogo de um arquivo ausente ou inválido. A verificação local dos PNGs confere a assinatura, as dimensões, a integridade dos blocos e se os dados de imagem descomprimem no tamanho que o cabeçalho declara. Os desbloqueios de texto livre são agrupados pelo original e trazem os IDs das receitas. Para uma receita sem ícone próprio com produto no catálogo, o relatório registra o vínculo com o produto para reaproveitar sua imagem.
 
-Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.3`, há 60 alvos de imagem, sendo 53 itens e 7 grupos, e 42 receitas com vínculo com o produto. Há 9 termos sem confirmação, contando os 7 de desbloqueio. Os desbloqueios continuam também agrupados pelo original, como `texto-a-localizar`. Os 72 registros de inglês continuam listados em `englishReview`, porque a auditoria conta todo `game-shows-english`, inclusive o já conferido na tela.
+Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.3`, há 18 alvos de imagem, sendo 11 itens e 7 grupos, e nenhuma receita sem ícone. Há 9 termos sem confirmação, contando os 7 de desbloqueio. Os desbloqueios continuam também agrupados pelo original, como `texto-a-localizar`. Os 72 registros de inglês continuam listados em `englishReview`, porque a auditoria conta todo `game-shows-english`, inclusive o já conferido na tela.
 
 ## Ícones recuperados
 
-A ingestão fica em `scripts/ingest-catalog-icons.mjs` e não acessa a rede. Os candidatos ficam no próprio script, com o termo, o endereço do arquivo na wiki e a evidência do vínculo quando o título do arquivo não é o nome do termo. A imagem de cada candidato é lida de `.ingest/icons/<termo>.png`, salva antes pela sessão do Chrome em 128 × 128, ou de `catalog/icons/`, se já publicada. O comando recusa imagem ilegível, sem vínculo comprovado ou com o nome de outro termo, grava as pendências em `.ingest/icon-pending.json` e não muda versão, data nem notas. Executar de novo não altera o catálogo.
+A ingestão fica em `scripts/ingest-catalog-icons.mjs` e não acessa a rede. Os candidatos ficam no próprio script, com o termo, o endereço do arquivo na wiki e a evidência do vínculo quando o título do arquivo não é o nome do termo. A imagem de cada candidato é lida de `.ingest/icons/<imagem>.png`, em que `<imagem>` é o termo ou o nome do desenho dividido por vários termos, salva antes pela sessão do Chrome em 128 × 128, ou de `catalog/icons/`, se já publicada. O comando recusa imagem ilegível, referência malformada, vínculo sem comprovação e arquivo com o nome de outro termo, grava as pendências em `.ingest/icon-pending.json` e não muda versão, data nem notas. Executar de novo não altera o catálogo.
 
-Receita e item produzido contam como um só pedido e apontam para o mesmo arquivo. A fonte de cada imagem é a página do arquivo em `coralisland.wiki`, no registro `wiki-<termo>-file`.
+Receita e item produzido contam como um só pedido e apontam para o mesmo arquivo. A fonte de cada imagem é a página do arquivo em `coralisland.wiki`, no registro `wiki-<imagem>-file`. Quando a referência do candidato muda, a fonte muda junto. A validação recusa receita sem ícone, ou com imagem de conteúdo diferente da do produto, e grupo com a imagem de um item. Receita que produz um grupo fica fora dessa regra.
 
-Em `mvp-0.8.2` havia 130 registros `missing`: os 83 alvos do inventário inicial, 70 itens e 13 grupos, e as 47 receitas que esses itens produzem. Nenhum outro tipo de termo tem registro de ícone. Entraram 23 imagens, de 17 itens e 6 grupos, e 5 receitas passaram a usar a imagem do produto. Restam 102 registros `missing`: 53 itens, 7 grupos e 42 receitas.
+Em `mvp-0.8.2` havia 130 registros `missing`: os 83 alvos do inventário inicial, 70 itens e 13 grupos, e as 47 receitas que esses itens produzem. Nenhum outro tipo de termo tem registro de ícone. Entraram 24 imagens, para 59 itens e 6 grupos, e as 47 receitas passaram a usar a imagem do produto. Restam 18 registros `missing`: 11 itens e 7 grupos.
 
-- Itens: Decoy, Glue trap, Shock trap, Slime trap, Spring trap, Poplar seeds, Mahogany seeds, Mushroom tree seeds, Large buffalo milk, Large ostrich mayonnaise, Large century ostrich egg, Black sea urchin, Goat yogurt, Pickled bluecole, Pickled red reefbud, Pickled spring sealeaf e Pickled twinshade sealeaf.
+- Itens: Decoy, Glue trap, Shock trap, Slime trap, Spring trap, Poplar seeds, Mahogany seeds, Mushroom tree seeds, Large buffalo milk, Large ostrich mayonnaise, Large century ostrich egg, Black sea urchin, Goat yogurt, Pickled bluecole, Pickled red reefbud, Pickled spring sealeaf, Pickled twinshade sealeaf e os 42 [produtos do Dehydrator](#produtos-do-dehydrator).
 - Grupos: Any sea scavengeable, Any tree seed, Any flower, Any ore, Any Monster Essence e Any Dried Scavengeables. A página Lake Temple liga `Dried_scavengeable.png` ao ingrediente Any dried scavengeable. O desenho é o mesmo pote de `221Seafood_jerky.png`, que a página Artisan Equipment chama de Dried Snack; o vínculo com o grupo vem da página, não do desenho.
+- Ressalva: a página Artisan Equipment também usa `Bluecole_pickles.png` como Ocean Pickled Vegetable e `Twinshade_sealeaf_pickles.png` como Any Ocean pickles, ilustrações genéricas. O vínculo com Pickled bluecole e Pickled twinshade sealeaf vem do nome do arquivo, que traz a cultura.
 
 A instalação local do jogo só tem os pacotes fechados, sem imagem de item aberta. Nada foi extraído dela.
+
+### Produtos do Dehydrator
+
+Os 42 produtos secos e chips e as 42 receitas deles dividem `catalog/icons/seafood-jerky.png`, com uma só fonte, `wiki-seafood-jerky-file`. O arquivo de origem é `221Seafood_jerky.png`, em `coralisland.wiki`. Hay mantém o ícone próprio. A evidência não é a mesma para todos:
+
+| Produtos | Quantidade | Evidência |
+|---|---:|---|
+| Itens do mar secos, de Dried amber pen shell a Dried zebra mussel | 31 | A mantenedora viu na tela do jogo, em 2026-12-28, o mesmo pote de vidro com tampa de cortiça entre os produtos. A página Artisan Equipment usa o arquivo como Dried Snack |
+| Black trumpet, Matsutake, Morel, Sea mushroom e Shiitake chips | 5 | A página Artisan Equipment usa o arquivo como Mushroom Chips. Não foram vistos na tela |
+| Arame, Kombu, Sea grapes, Sea lettuce, Seaweed e Coral cap chips | 6 | Só a Fandom confirma. Não foram vistos na tela, e a wiki oficial não os nomeia |
+
+Na Fandom, os arquivos dos 42 produtos redirecionam para `Seafood jerky.png`. Ela serve de conferência; a imagem publicada é a da wiki oficial.
 
 ### Ícones pendentes
 
@@ -191,7 +204,6 @@ A instalação local do jogo só tem os pacotes fechados, sem imagem de item abe
 |---|---:|---|---|
 | Pickled labu, Pickled marinip, Pickled pink coralcap, Pickled pumpkin, Pickled sweet potato e Pickled wasabi | 6 itens | A página Artisan product pede um arquivo que não existe. `Pink_pickles.png` não diz de qual cultura é | Item no jogo |
 | Maple tree, Oak tree, Pine tree, Poplar tree e Mahogany tree | 5 itens | A wiki não tem imagem das duas primeiras e mostra a pinha ou a semente no lugar das outras três | Árvore no jogo |
-| Produtos secos e chips do Dehydrator | 42 itens e 42 receitas | A página Artisan Equipment mostra `221Seafood_jerky.png` como Dried Snack e Mushroom Chips, sem ligar a imagem a cada produto | Inventário do jogo, para confirmar se todos usam o mesmo ícone |
 | Any gem, Any Fossil, Any Artifact, Any bar, Any kelp, Any kelp essence e Any Organic | 7 grupos | A wiki não tem imagem do grupo. Imagem de um membro não representa o grupo | Tela da receita no jogo |
 
 ## Ingestão

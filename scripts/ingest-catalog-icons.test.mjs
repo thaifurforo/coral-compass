@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import test from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { crc32, deflateSync } from 'node:zlib'
+import { hasPngStructure } from './audit-catalog.mjs'
 import { applyIconCandidates, ICON_CANDIDATES, resolveIconCandidates } from './ingest-catalog-icons.mjs'
 
 const png = readFileSync(new URL('../catalog/icons/turnip.png', import.meta.url))
@@ -43,6 +49,58 @@ function reasonOf(result, termId) {
   return result.pending.find((entry) => entry.termId === termId)?.reason
 }
 
+function pngChunk(type, data) {
+  const body = Buffer.concat([Buffer.from(type, 'ascii'), data])
+  const length = Buffer.alloc(4)
+  const checksum = Buffer.alloc(4)
+  length.writeUInt32BE(data.length)
+  checksum.writeUInt32BE(crc32(body))
+  return Buffer.concat([length, body, checksum])
+}
+
+function syntheticPng(size, imageData) {
+  const header = Buffer.from([0, 0, 0, size, 0, 0, 0, size, 8, 6, 0, 0, 0])
+  return Buffer.concat([
+    Buffer.from('89504e470d0a1a0a', 'hex'),
+    pngChunk('IHDR', header),
+    pngChunk('IDAT', imageData),
+    pngChunk('IEND', Buffer.alloc(0)),
+  ])
+}
+
+function runIngestion(t, { captured, published } = {}) {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'coral-icons-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  for (const dir of ['scripts', 'catalog/icons']) mkdirSync(join(root, dir), { recursive: true })
+  for (const name of ['ingest-catalog-icons.mjs', 'audit-catalog.mjs', 'validate-seed.mjs']) {
+    copyFileSync(fileURLToPath(new URL(name, import.meta.url)), join(root, 'scripts', name))
+  }
+
+  const catalogPath = join(root, 'catalog', 'catalog.json')
+  const iconPath = join(root, 'catalog', 'icons', 'glue-trap.png')
+  const catalog = published
+    ? applyIconCandidates(fixture(), resolveIconCandidates(fixture(), [candidate('glue-trap', '417Glue_trap.png')]))
+    : fixture()
+  writeFileSync(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`)
+  if (published) writeFileSync(iconPath, published)
+  if (captured) {
+    mkdirSync(join(root, '.ingest', 'icons'), { recursive: true })
+    writeFileSync(join(root, '.ingest', 'icons', 'glue-trap.png'), captured)
+  }
+
+  const run = () => execFileSync(process.execPath, [join(root, 'scripts', 'ingest-catalog-icons.mjs')], { stdio: 'pipe' })
+  const before = readFileSync(catalogPath, 'utf8')
+  run()
+  return {
+    root,
+    run,
+    before,
+    iconPath,
+    readCatalog: () => readFileSync(catalogPath, 'utf8'),
+    pending: () => JSON.parse(readFileSync(join(root, '.ingest', 'icon-pending.json'), 'utf8')),
+  }
+}
+
 test('receita e item produzido geram um só pedido de imagem', () => {
   const catalog = fixture()
   const result = resolveIconCandidates(catalog, [])
@@ -70,6 +128,19 @@ test('candidatos iguais do item e da receita viram uma imagem e um vínculo comu
   assert.deepEqual(recipeIcon, itemIcon)
   assert.equal(itemIcon.assetPath, 'icons/glue-trap.png')
   assert.equal(published.sources.find((source) => source.id === itemIcon.sourceId).url, 'https://coralisland.wiki/wiki/File:417Glue_trap.png')
+})
+
+test('receita que produz um grupo não herda a imagem do item de referência', () => {
+  const catalog = fixture()
+  catalog.terms.push({ id: 'recipe-any-flower', kind: 'recipe', nameEn: 'Any flower' })
+  catalog.recipes.push({
+    id: 'recipe-any-flower', termId: 'recipe-any-flower', outputItemId: 'daisy', outputGroupId: 'any-flower',
+  })
+  catalog.icons.push({ termId: 'recipe-any-flower', iconStatus: 'missing', sourceId: 'wiki-crafting' })
+  const result = resolveIconCandidates(catalog, [])
+
+  assert.equal(result.links.some((link) => link.recipeId === 'recipe-any-flower'), false)
+  assert.equal(iconOf(applyIconCandidates(catalog, result), 'recipe-any-flower').iconStatus, 'missing')
 })
 
 test('imagens diferentes para o mesmo produto ficam pendentes', () => {
@@ -122,6 +193,110 @@ test('imagem ilegível, ausente ou ligada ao ID errado é rejeitada', () => {
   assert.equal(reasonOf(unknown, 'nao-existe'), 'termo-desconhecido')
 })
 
+test('imagem de dimensão zero é rejeitada e a menor imagem legível é aceita', () => {
+  const pixel = deflateSync(Buffer.alloc(5))
+  const empty = resolveIconCandidates(fixture(), [candidate('glue-trap', 'Glue_trap.png', { bytes: syntheticPng(0, pixel) })])
+  const smallest = resolveIconCandidates(fixture(), [candidate('glue-trap', 'Glue_trap.png', { bytes: syntheticPng(1, pixel) })])
+
+  assert.deepEqual(empty.accepted, [])
+  assert.equal(reasonOf(empty, 'glue-trap'), 'imagem-ilegivel')
+  assert.deepEqual(smallest.accepted.map((entry) => entry.termId), ['glue-trap'])
+})
+
+test('imagem com blocos íntegros e pixels que não decodificam é rejeitada', () => {
+  const pixels = deflateSync(Buffer.alloc(128 * (1 + 128 * 4)))
+  for (const imageData of [Buffer.from('sem pixels'), pixels.subarray(0, pixels.length >> 1)]) {
+    const result = resolveIconCandidates(fixture(), [
+      candidate('glue-trap', 'Glue_trap.png', { bytes: syntheticPng(128, imageData) }),
+    ])
+    assert.deepEqual(result.accepted, [])
+    assert.equal(reasonOf(result, 'glue-trap'), 'imagem-ilegivel')
+  }
+})
+
+test('imagem com mais ou menos pixels do que o cabeçalho declara é rejeitada e a entrelaçada é aceita', () => {
+  for (const extra of [-1, 1]) {
+    assert.equal(hasPngStructure(syntheticPng(128, deflateSync(Buffer.alloc(128 * (1 + 128 * 4) + extra)))), false)
+  }
+
+  const interlaced = Buffer.concat([
+    Buffer.from('89504e470d0a1a0a', 'hex'),
+    pngChunk('IHDR', Buffer.from([0, 0, 0, 2, 0, 0, 0, 2, 8, 6, 0, 0, 1])),
+    pngChunk('IDAT', deflateSync(Buffer.alloc((1 + 4) + (1 + 4) + (1 + 8)))),
+    pngChunk('IEND', Buffer.alloc(0)),
+  ])
+  assert.equal(hasPngStructure(interlaced), true)
+})
+
+test('referência malformada vira pendência com motivo, sem exceção', () => {
+  for (const title of ['Any%ZZ.png', '']) {
+    const result = resolveIconCandidates(fixture(), [candidate('any-flower', title)])
+    assert.deepEqual(result.accepted, [])
+    assert.equal(reasonOf(result, 'any-flower'), 'referencia-invalida')
+  }
+})
+
+test('trocar a referência do candidato atualiza a fonte junto com a imagem', () => {
+  const resolve = (catalog, fields) => applyIconCandidates(catalog, resolveIconCandidates(catalog, [candidate('glue-trap', ...fields)]))
+  const first = resolve(fixture(), ['Glue_trap.png'])
+  const second = resolve(first, ['417Glue_trap.png', { bytes: otherPng }])
+  const sources = second.sources.filter((source) => source.id === iconOf(second, 'glue-trap').sourceId)
+
+  assert.deepEqual(sources.map((source) => source.url), ['https://coralisland.wiki/wiki/File:417Glue_trap.png'])
+  assert.equal(second.sources.length, first.sources.length)
+})
+
+test('termos com o mesmo desenho dividem arquivo e fonte', () => {
+  const shared = { image: { id: 'shared', name: 'Shared' }, evidence: 'O jogo usa o mesmo desenho.' }
+  const catalog = applyIconCandidates(fixture(), resolveIconCandidates(fixture(), [
+    candidate('glue-trap', 'Shared.png', shared),
+    candidate('any-flower', 'Shared.png', shared),
+  ]))
+  for (const termId of ['glue-trap', 'recipe-glue-trap', 'any-flower']) {
+    assert.deepEqual(iconOf(catalog, termId), {
+      termId, assetPath: 'icons/shared.png', iconStatus: 'informed', sourceId: 'wiki-shared-file',
+    })
+  }
+  assert.equal(catalog.sources.filter((source) => source.id === 'wiki-shared-file').length, 1)
+})
+
+test('os 42 produtos do Dehydrator e suas receitas usam um só arquivo e uma só fonte', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../catalog/catalog.json', import.meta.url), 'utf8'))
+  const recipes = catalog.recipes.filter((recipe) => recipe.machineId === 'dehydrator' && recipe.outputItemId !== 'hay')
+  const termIds = recipes.flatMap((recipe) => [recipe.termId, recipe.outputItemId])
+
+  assert.equal(new Set(termIds).size, 84)
+  for (const termId of termIds) {
+    assert.deepEqual(iconOf(catalog, termId), {
+      termId, assetPath: 'icons/seafood-jerky.png', iconStatus: 'informed', sourceId: 'wiki-seafood-jerky-file',
+    })
+  }
+  assert.equal(iconOf(catalog, 'hay').assetPath, 'icons/hay.png')
+  assert.equal(iconOf(catalog, 'any-dried-scavengeable').assetPath, 'icons/any-dried-scavengeable.png')
+})
+
+test('todos os PNG publicados decodificam', () => {
+  const dir = new URL('../catalog/icons/', import.meta.url)
+  assert.deepEqual(readdirSync(dir).filter((name) => !hasPngStructure(readFileSync(new URL(name, dir)))), [])
+})
+
+test('entre dois candidatos do mesmo termo, só o válido é publicado, em qualquer ordem', () => {
+  const valid = candidate('glue-trap', '417Glue_trap.png')
+  const rejected = [
+    candidate('glue-trap', 'Daisy.png', { bytes: otherPng }),
+    candidate('glue-trap', 'Glue_trap.png', { bytes: Buffer.from('<html>403</html>') }),
+  ]
+  for (const other of rejected) {
+    for (const candidates of [[valid, other], [other, valid]]) {
+      const result = resolveIconCandidates(fixture(), candidates)
+      assert.equal(result.accepted.length, 1)
+      assert.equal(result.accepted[0].reference, valid.reference)
+      assert.ok(result.accepted[0].bytes.equals(png))
+      assert.equal(reasonOf(result, 'glue-trap'), undefined)
+    }
+  }
+})
+
 test('nome de arquivo diferente só vale com a evidência registrada', () => {
   const result = resolveIconCandidates(fixture(), [
     candidate('glue-trap', 'Sticky_thing.png', { evidence: 'A página Crafting rotula o arquivo como Glue trap.' }),
@@ -138,6 +313,40 @@ test('resolver não altera a entrada e aplicar duas vezes dá o mesmo catálogo'
 
   assert.deepEqual(catalog, before)
   assert.deepEqual(twice, once)
+})
+
+test('comando publica a captura e, sem .ingest/, repetir não muda nada', (t) => {
+  const ingestion = runIngestion(t, { captured: png })
+  const published = ingestion.readCatalog()
+  const catalog = JSON.parse(published)
+
+  assert.ok(readFileSync(ingestion.iconPath).equals(png))
+  assert.equal(iconOf(catalog, 'glue-trap').iconStatus, 'informed')
+  assert.equal(iconOf(catalog, 'recipe-glue-trap').assetPath, 'icons/glue-trap.png')
+
+  rmSync(join(ingestion.root, '.ingest'), { recursive: true })
+  ingestion.run()
+  assert.equal(ingestion.readCatalog(), published)
+  assert.equal(reasonOf(ingestion.pending(), 'glue-trap'), undefined)
+  assert.ok(readFileSync(ingestion.iconPath).equals(png))
+})
+
+test('comando sem captura nem imagem publicada mantém o catálogo e registra a pendência', (t) => {
+  const ingestion = runIngestion(t)
+
+  assert.equal(ingestion.readCatalog(), ingestion.before)
+  assert.equal(existsSync(ingestion.iconPath), false)
+  assert.equal(reasonOf(ingestion.pending(), 'glue-trap'), 'arquivo-ausente')
+  assert.equal(reasonOf(ingestion.pending(), 'any-flower'), 'arquivo-ausente')
+  assert.equal(reasonOf(ingestion.pending(), 'decoy'), 'termo-desconhecido')
+})
+
+test('captura corrompida não substitui a imagem já publicada', (t) => {
+  const ingestion = runIngestion(t, { captured: Buffer.from('<html>403</html>'), published: png })
+
+  assert.equal(ingestion.readCatalog(), ingestion.before)
+  assert.ok(readFileSync(ingestion.iconPath).equals(png))
+  assert.equal(reasonOf(ingestion.pending(), 'glue-trap'), 'imagem-ilegivel')
 })
 
 test('catálogo publicado já contém o resultado da ingestão', () => {
