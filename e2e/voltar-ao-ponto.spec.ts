@@ -37,9 +37,9 @@ async function expectSheetOpened(page: Page) {
     .poll(() =>
       page.evaluate(() => {
         const sheet = document.querySelector('.item-sheet, .recipe-sheet')
-        const top = sheet?.getBoundingClientRect().top ?? Number.NaN
-        const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
-        return Math.abs(top) <= 2 || atEnd
+        const top = (sheet?.getBoundingClientRect().top ?? Number.NaN) + window.scrollY
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        return Math.abs(window.scrollY - Math.min(top, max)) <= 2
       }),
     )
     .toBe(true)
@@ -74,6 +74,13 @@ async function recipeSushi(page: Page) {
   return page.locator('.recipe-row').filter({ hasText: 'Sushi' }).first()
 }
 
+async function clickTwiceInOneTurn(control: Locator) {
+  await control.evaluate((button: HTMLButtonElement) => {
+    button.click()
+    button.click()
+  })
+}
+
 for (const viewport of viewports) {
   test.describe(`voltar ao mesmo ponto da tela, ${viewport.name}`, () => {
     test.use({ viewport: { width: viewport.width, height: viewport.height } })
@@ -81,6 +88,168 @@ for (const viewport of viewports) {
     test.beforeEach(async ({ page }) => {
       await resetPlayerState(page)
       await openApp(page)
+    })
+
+    test('a primeira montagem deixa o foco no corpo da página', async ({ page }) => {
+      await expect(page.locator('body')).toBeFocused()
+      await expectScrollY(page, 0)
+    })
+
+    test('abrir duas vezes no mesmo turno empilha só uma ficha', async ({ page }) => {
+      const sushi = await recipeSushi(page)
+      await sushi.click()
+      const group = page.getByRole('button', { name: 'Qualquer Peixe' })
+      await group.click()
+      const cod = await groupMember(page, group, 'Bacalhau')
+
+      await clickTwiceInOneTurn(cod)
+      await expectSheetOpened(page)
+      const back = page.getByRole('button', { name: 'Voltar à receita', exact: true })
+      await back.click()
+      await expect(cod).toBeFocused()
+    })
+
+    test('voltar duas vezes no mesmo turno desempilha só uma ficha', async ({ page }) => {
+      await (await recipeSushi(page)).click()
+      const group = page.getByRole('button', { name: 'Qualquer Peixe' })
+      await group.click()
+      const cod = await groupMember(page, group, 'Bacalhau')
+      await cod.click()
+
+      const back = page.getByRole('button', { name: 'Voltar à receita', exact: true })
+      await clickTwiceInOneTurn(back)
+      await expect(cod).toBeFocused()
+      await expect(page.locator('[data-sheet-title]')).toHaveText('Sushi')
+    })
+
+    test('Busca: voltar traz o Nabo reordenado para a área visível com o mínimo de rolagem', async ({ page }) => {
+      await page.locator('#search-sort').selectOption('quantity-desc')
+      const turnip = page.locator('.search-result').filter({
+        has: page.getByText('Nabo', { exact: true }),
+      })
+      const savedY = await openFromList(page, turnip)
+      expect(savedY).toBeGreaterThan(viewport.height)
+      await page.getByRole('button', { name: 'Aumentar quantidade' }).click()
+      await page.getByRole('button', { name: 'Voltar à busca', exact: true }).click()
+      await expect(turnip).toBeFocused()
+      await expect.poll(() => turnip.evaluate((element) => element.getBoundingClientRect().top))
+        .toBeGreaterThanOrEqual(-SCROLL_TOLERANCE)
+      await expect.poll(() => turnip.evaluate((element) => element.getBoundingClientRect().top))
+        .toBeLessThanOrEqual(SCROLL_TOLERANCE)
+    })
+
+    const removals = [
+      { mode: 'clique', index: 1, next: 'Nabo' },
+      { mode: 'teclado', index: 2, next: 'Bacalhau' },
+      { mode: 'zero digitado', index: 0, next: 'Bacalhau' },
+    ] as const
+
+    for (const { mode, index, next } of removals) {
+      test(`Inventário: remoção por ${mode} foca o controle equivalente de ${next}`, async ({ page }) => {
+        for (const name of ['Arroz', 'Bacalhau', 'Nabo']) {
+          await searchItem(page, name)
+          await setItemQuantityInSearch(page, new RegExp(`^${name}$`), '1')
+        }
+        await gotoTab(page, 'inventario')
+        const rows = page.locator('.inventory-row').filter({ has: page.locator('.inventory-open') })
+        const removedRow = rows.nth(index)
+        const nextRow = rows.filter({ has: page.locator('.inventory-open').filter({ hasText: next }) })
+        const control = mode === 'zero digitado'
+          ? removedRow.getByRole('textbox')
+          : removedRow.getByRole('button', { name: 'Diminuir quantidade' })
+        const nextControl = mode === 'zero digitado'
+          ? nextRow.getByRole('textbox', { name: `Quantidade ${next}` })
+          : nextRow.getByRole('button', { name: 'Diminuir quantidade' })
+
+        await control.scrollIntoViewIfNeeded()
+        const y = await scrollY(page)
+        if (mode === 'zero digitado') {
+          await control.fill('0')
+          await control.press('Enter')
+        } else if (mode === 'teclado') {
+          await control.press('Enter')
+        } else {
+          await control.click()
+        }
+        await expect(rows).toHaveCount(2)
+        await expect(nextControl).toBeFocused()
+        await expectScrollY(page, y)
+      })
+    }
+
+    test('Inventário: ao zerar o último item, foca o título sem alterar a rolagem', async ({ page }) => {
+      await searchItem(page, 'Arroz')
+      await setItemQuantityInSearch(page, /^Arroz$/, '1')
+      await gotoTab(page, 'inventario')
+      const riceQuantity = page.getByRole('textbox', { name: 'Quantidade Arroz' })
+      await riceQuantity.scrollIntoViewIfNeeded()
+      await riceQuantity.fill('0')
+      const savedY = await scrollY(page)
+      await riceQuantity.press('Enter')
+      await expect(riceQuantity).toHaveCount(0)
+      await expect(page.getByRole('heading', { name: 'Inventário', level: 1 })).toBeFocused()
+      await expectScrollY(page, savedY)
+    })
+
+    test('Inventário: zerar ao sair do campo preserva o foco recebido fora da linha', async ({ page }) => {
+      await searchItem(page, 'Arroz')
+      await setItemQuantityInSearch(page, /^Arroz$/, '1')
+      await gotoTab(page, 'inventario')
+      const riceQuantity = page.getByRole('textbox', { name: 'Quantidade Arroz' })
+      await riceQuantity.fill('0')
+      const filter = page.locator('#inventory-item-name')
+      await filter.click()
+      await expect(riceQuantity).toHaveCount(0)
+      await expect(filter).toBeFocused()
+    })
+
+    test('Busca e ficha mantêm o item quando o estoque é zerado', async ({ page }) => {
+      await searchItem(page, 'Arroz')
+      await setItemQuantityInSearch(page, /^Arroz$/, '1')
+      const row = page.locator('.search-hit-row').filter({
+        has: page.locator('.search-result-name', { hasText: /^Arroz$/ }),
+      })
+      const listQuantity = row.getByRole('textbox', { name: 'Quantidade Arroz' })
+      await listQuantity.fill('0')
+      await listQuantity.press('Enter')
+      await expect(listQuantity).toHaveValue('0')
+      await row.getByRole('button', { name: 'Aumentar quantidade' }).click()
+      await row.locator('.search-result').click()
+      const sheetQuantity = page.getByRole('textbox', { name: 'Quantidade Arroz' })
+      await sheetQuantity.fill('0')
+      await sheetQuantity.press('Enter')
+      await expect(sheetQuantity).toHaveValue('0')
+      await expect(page.locator('[data-sheet-title]')).toHaveText('Arroz')
+    })
+
+    test('Receitas: voltar foca a ocorrência que abriu o mesmo item em dois grupos', async ({ page }) => {
+      await gotoTab(page, 'receitas')
+      await page.locator('#recipe-name').fill('Torta de frutas')
+      await page.locator('.recipe-row').filter({ hasText: 'Torta de frutas' }).first().click()
+
+      const groups = page.getByRole('button', { name: 'Qualquer Fruta' })
+      await expect(groups).toHaveCount(2)
+      for (const group of await groups.all()) {
+        await group.click()
+        const avocado = await groupMember(page, group, 'Abacate')
+        const y = await openFromList(page, avocado)
+        await backTo(page, 'Voltar à receita', avocado, y)
+      }
+    })
+
+    test('sair de uma ficha pela aba preserva foco e rolagem da troca', async ({ page }) => {
+      await (await recipeSushi(page)).click()
+      await expectSheetOpened(page)
+      const y = await scrollY(page)
+      const searchTab = page.locator('nav.tabs').getByRole('button', { name: 'Busca', exact: true })
+      await searchTab.evaluate((button: HTMLButtonElement) => {
+        button.focus({ preventScroll: true })
+        button.click()
+      })
+      await expect(searchTab).toHaveAttribute('aria-current', 'page')
+      await expect(searchTab).toBeFocused()
+      await expect(page.locator('[data-sheet-title]')).toHaveCount(0)
+      await expectScrollY(page, y)
     })
 
     test('Receitas: cada voltar devolve a rolagem e o foco, passo a passo', async ({ page }) => {
@@ -203,9 +372,11 @@ for (const viewport of viewports) {
 
       const group = page.getByRole('button', { name: 'Qualquer Peixe' })
       await group.scrollIntoViewIfNeeded()
+      await group.focus()
       const beforeGroup = await scrollY(page)
-      await group.click()
+      await group.press('Enter')
       await expect(group).toHaveAttribute('aria-expanded', 'true')
+      await expect(group).toBeFocused()
       await expectScrollY(page, beforeGroup)
 
       const listId = await group.getAttribute('aria-controls')
@@ -276,6 +447,7 @@ for (const viewport of viewports) {
 
       await gotoTab(page, 'inventario')
       const peixeAnjo = page.locator('.inventory-open').filter({ hasText: 'Peixe-anjo' })
+      await peixeAnjo.evaluate((element) => element.scrollIntoView({ block: 'start' }))
       await peixeAnjo.click()
       await expectSheetOpened(page)
 
@@ -285,7 +457,9 @@ for (const viewport of viewports) {
       await expect(page.getByRole('heading', { name: 'Peixe-anjo', level: 1 })).toBeVisible()
 
       await page.getByRole('button', { name: 'Voltar ao inventário', exact: true }).click()
-      await expect(page.getByRole('heading', { name: 'Inventário', level: 1 })).toBeFocused()
+      const title = page.getByRole('heading', { name: 'Inventário', level: 1 })
+      await expect(title).toBeFocused()
+      await expect(title).toBeInViewport({ ratio: 1 })
       await expect(page.locator('.inventory-open').filter({ hasText: 'Peixe-anjo' })).toHaveCount(0)
     })
 

@@ -9,6 +9,43 @@ export type SheetEntry =
 
 export type SheetStack = readonly SheetEntry[]
 
+type SheetTransition = { kind: 'idle' } | { kind: 'open' } | { kind: 'back'; origin: SheetOrigin }
+
+type SheetNavigation = {
+  stack: SheetStack
+  transition: SheetTransition
+}
+
+type SheetAction =
+  | { kind: 'open'; sheet: SheetEntry['kind']; id: string; origin: SheetOrigin; seen: SheetTransition }
+  | { kind: 'back'; seen: SheetTransition }
+  | { kind: 'toggleGroupRow'; row: number }
+  | { kind: 'clear' }
+
+export const initialSheetNavigation: SheetNavigation = { stack: [], transition: { kind: 'idle' } }
+
+export function reduceSheetNavigation(state: SheetNavigation, action: SheetAction): SheetNavigation {
+  if (action.kind === 'clear') {
+    return { stack: [], transition: { kind: 'idle' } }
+  }
+  if (action.kind === 'toggleGroupRow') {
+    return { ...state, stack: toggleGroupRow(state.stack, action.row) }
+  }
+  // Só a primeira navegação disparada pela mesma tela renderizada vale.
+  if (action.seen !== state.transition) {
+    return state
+  }
+  if (action.kind === 'open') {
+    const push = action.sheet === 'item' ? pushItem : pushRecipe
+    return { stack: push(state.stack, action.id, action.origin), transition: { kind: 'open' } }
+  }
+
+  const origin = topOrigin(state.stack)
+  return origin
+    ? { stack: popSheet(state.stack), transition: { kind: 'back', origin } }
+    : state
+}
+
 export type SheetBackLabels = {
   recipe: string
   item: string

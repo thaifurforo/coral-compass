@@ -223,9 +223,11 @@ Arquivo inválido: “Arquivo inválido. O estado atual foi mantido.” O botão
 
 ### Voltar da ficha
 
-Busca, Receitas, Inventário e Presentes abrem as fichas numa pilha. Voltar tira só a ficha do topo e leva a tela de volta ao ponto em que a pessoa estava. Ao abrir uma ficha, a tela sobe ao topo dela e o foco vai para o título da ficha. Ao voltar, a rolagem volta à posição guardada na origem (a lista da tela ou a ficha de baixo) e o foco vai para o controle que abriu a ficha: linha da lista, nome, uso ou presente. Controle que não existe mais, por exemplo um item que saiu da lista filtrada, leva o foco ao título da ficha de baixo ou ao título da tela, sem erro.
+Busca, Receitas, Inventário e Presentes abrem as fichas numa pilha. Voltar tira só a ficha do topo e leva a tela de volta ao ponto em que a pessoa estava. Ao abrir uma ficha, a tela sobe ao topo dela e o foco vai para o título da ficha. Ao voltar, a rolagem volta à posição guardada na origem (a lista da tela ou a ficha de baixo) e o foco vai para o controle que abriu a ficha: linha da lista, nome, uso ou presente. Se o controle tiver sumido, o foco vai para o título da ficha de baixo ou da tela. Se o destino do foco ficar fora da área visível, por exemplo após mudar a ordem da lista, a tela rola só o necessário para mostrá-lo.
 
-Abrir e voltar são os únicos gatilhos que movem a rolagem e o foco. Alterar estoque, abrir um grupo, trocar o idioma ou trocar de aba não movem a tela nem o foco. A regra vale em desktop e em 360 px, e a navegação só por teclado segue a mesma ordem.
+Alterar o estoque, abrir um grupo, trocar o idioma ou trocar de aba não dispara a restauração de foco e rolagem da pilha. Se zerar o estoque na lista do Inventário remover a linha que tinha o foco, o foco vai para o controle equivalente da linha seguinte, da anterior ou para o título se a lista ficar vazia, sem rolar. A regra vale em desktop e em 360 px, com teclado ou clique.
+
+A troca de idioma fecha uma ficha aberta em Receitas. Preservar essa ficha fica na issue #155.
 
 ## 6. Estados comuns
 

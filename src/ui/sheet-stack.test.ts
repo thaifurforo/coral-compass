@@ -1,8 +1,10 @@
 import { expect, test } from 'vitest'
 import {
   popSheet,
+  initialSheetNavigation,
   pushItem,
   pushRecipe,
+  reduceSheetNavigation,
   sheetBackLabel,
   sheetControlKey,
   toggleGroupRow,
@@ -15,6 +17,53 @@ import {
 const labels = { recipe: 'Voltar à receita', item: 'Voltar à ficha', root: 'Voltar à busca' }
 const fromRoot: SheetOrigin = { scrollY: 1240, controlKey: 'search:cod' }
 const fromRecipe: SheetOrigin = { scrollY: 980, controlKey: 'member:2:bacalhau' }
+
+test('só a primeira abertura da mesma ficha renderizada entra na pilha e guarda sua origem', () => {
+  const seen = initialSheetNavigation.transition
+  const opened = reduceSheetNavigation(initialSheetNavigation, {
+    kind: 'open', sheet: 'recipe', id: 'recipe-sushi', origin: fromRoot, seen,
+  })
+  const repeated = reduceSheetNavigation(opened, {
+    kind: 'open', sheet: 'recipe', id: 'recipe-sushi', origin: fromRecipe, seen,
+  })
+
+  expect(repeated).toBe(opened)
+  expect(topOrigin(opened.stack)).toBe(fromRoot)
+  expect(opened.transition.kind).toBe('open')
+})
+
+test('voltar agrupado retira uma só ficha e mantém sua origem para restaurar o foco', () => {
+  const recipe = reduceSheetNavigation(initialSheetNavigation, {
+    kind: 'open', sheet: 'recipe', id: 'recipe-sushi', origin: fromRoot,
+    seen: initialSheetNavigation.transition,
+  })
+  const item = reduceSheetNavigation(recipe, {
+    kind: 'open', sheet: 'item', id: 'cod', origin: fromRecipe, seen: recipe.transition,
+  })
+  const back = { kind: 'back', seen: item.transition } as const
+  const returned = reduceSheetNavigation(item, back)
+
+  expect(reduceSheetNavigation(returned, back)).toBe(returned)
+  expect(returned.stack).toEqual(recipe.stack)
+  expect(returned.transition).toEqual({ kind: 'back', origin: fromRecipe })
+})
+
+test('abrir grupo mantém a transição e limpar a pilha descarta a origem pendente', () => {
+  const recipe = reduceSheetNavigation(initialSheetNavigation, {
+    kind: 'open', sheet: 'recipe', id: 'recipe-sushi', origin: fromRoot,
+    seen: initialSheetNavigation.transition,
+  })
+  const group = reduceSheetNavigation(recipe, { kind: 'toggleGroupRow', row: 2 })
+  expect(group.transition).toBe(recipe.transition)
+  expect(topSheet(group.stack)).toMatchObject({ openRow: 2 })
+
+  const returned = reduceSheetNavigation(group, { kind: 'back', seen: group.transition })
+  const cleared = reduceSheetNavigation(returned, { kind: 'clear' })
+  expect(cleared).toEqual({ stack: [], transition: { kind: 'idle' } })
+  expect(reduceSheetNavigation(cleared, {
+    kind: 'open', sheet: 'item', id: 'cod', origin: fromRecipe, seen: group.transition,
+  })).toBe(cleared)
+})
 
 test('a chave do controle junta as partes, de modo que o mesmo item em posições diferentes tem chaves diferentes', () => {
   expect(sheetControlKey('ingredient', 2, 'member', 'cod')).toBe('ingredient:2:member:cod')

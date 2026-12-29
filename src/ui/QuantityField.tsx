@@ -14,6 +14,7 @@ type QuantityFieldProps = {
   started: StartedApp
   onStartedChange: (started: StartedApp) => void
   inputId: string
+  onZero?: (control: HTMLElement, nextFocus: EventTarget | null) => void
 }
 
 export function QuantityField({
@@ -24,6 +25,7 @@ export function QuantityField({
   started,
   onStartedChange,
   inputId,
+  onZero,
 }: QuantityFieldProps) {
   const text = copy[language]
   const [draft, setDraft] = useState<string | null>(null)
@@ -32,7 +34,7 @@ export function QuantityField({
   const value = draft ?? String(quantity)
   const displayedQuantity = quantityFromDraft(draft, quantity)
 
-  function persist(nextQuantity: unknown) {
+  function persist(nextQuantity: unknown, control: HTMLElement, nextFocus: EventTarget | null) {
     const result = setInventoryQuantity({ itemId, quantity: nextQuantity }, { started })
 
     if (!result.ok) {
@@ -49,16 +51,19 @@ export function QuantityField({
     setQuantityError(false)
     setPersistError(null)
     setDraft(null)
+    if (nextQuantity === 0) {
+      onZero?.(control, nextFocus)
+    }
     onStartedChange(result.started)
     return true
   }
 
-  function step(delta: -1 | 1) {
+  function step(delta: -1 | 1, control: HTMLButtonElement) {
     const next = quantityAfterStep(displayedQuantity, delta)
     if (next === displayedQuantity && delta === -1) {
       return
     }
-    persist(next)
+    persist(next, control, document.activeElement)
   }
 
   return (
@@ -72,7 +77,7 @@ export function QuantityField({
           className="quantity-step"
           aria-label={text.decreaseQuantity}
           disabled={displayedQuantity <= 0}
-          onClick={() => step(-1)}
+          onClick={(event) => step(-1, event.currentTarget)}
         >
           −
         </button>
@@ -84,7 +89,7 @@ export function QuantityField({
           aria-label={`${text.quantity} ${name}`}
           value={value}
           onChange={(event) => setDraft(event.target.value)}
-          onBlur={() => persist(quantityFromInput(value))}
+          onBlur={(event) => persist(quantityFromInput(value), event.currentTarget, event.relatedTarget)}
           onKeyDown={(event) => {
             if (event.key === 'Enter') {
               event.currentTarget.blur()
@@ -95,7 +100,7 @@ export function QuantityField({
           type="button"
           className="quantity-step"
           aria-label={text.increaseQuantity}
-          onClick={() => step(1)}
+          onClick={(event) => step(1, event.currentTarget)}
         >
           +
         </button>

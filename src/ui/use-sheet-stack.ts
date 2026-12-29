@@ -1,74 +1,55 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useReducer, useRef } from 'react'
 import {
-  popSheet,
-  pushItem,
-  pushRecipe,
-  toggleGroupRow,
-  topOrigin,
+  initialSheetNavigation,
+  reduceSheetNavigation,
   topSheet,
-  type SheetOrigin,
-  type SheetStack,
+  type SheetEntry,
 } from './sheet-stack.ts'
 
-type PendingFocus = { kind: 'open' } | { kind: 'back'; origin: SheetOrigin }
-
 export function useSheetStack() {
-  const [stack, setStack] = useState<SheetStack>([])
-  const pending = useRef<PendingFocus | null>(null)
+  const [{ stack, transition }, dispatch] = useReducer(reduceSheetNavigation, initialSheetNavigation)
+  const applied = useRef(transition)
 
   useLayoutEffect(() => {
-    const focus = pending.current
-    pending.current = null
-    if (focus) {
-      applyPendingFocus(focus)
+    if (applied.current === transition) {
+      return
     }
-  })
+    applied.current = transition
+
+    if (transition.kind === 'open') {
+      const title = sheetTitle()
+      if (title) {
+        window.scrollTo(0, sheetTopOffset(title))
+        focusTitle(title)
+      }
+    } else if (transition.kind === 'back') {
+      window.scrollTo(0, transition.origin.scrollY)
+      const control = findControl(transition.origin.controlKey)
+      const target = control ?? sheetTitle() ?? screenTitle()
+      if (target) {
+        target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+        if (control) {
+          control.focus({ preventScroll: true })
+        } else {
+          focusTitle(target)
+        }
+      }
+    }
+  }, [transition])
+
+  function open(sheet: SheetEntry['kind'], id: string, controlKey: string) {
+    const origin = { scrollY: window.scrollY, controlKey }
+    dispatch({ kind: 'open', sheet, id, origin, seen: transition })
+  }
 
   return {
     stack,
     top: topSheet(stack),
-    openItem: (itemId: string, controlKey: string) => {
-      const origin = { scrollY: window.scrollY, controlKey }
-      pending.current = { kind: 'open' }
-      setStack((current) => pushItem(current, itemId, origin))
-    },
-    openRecipe: (recipeId: string, controlKey: string) => {
-      const origin = { scrollY: window.scrollY, controlKey }
-      pending.current = { kind: 'open' }
-      setStack((current) => pushRecipe(current, recipeId, origin))
-    },
-    back: () => {
-      const origin = topOrigin(stack)
-      if (!origin) {
-        return
-      }
-      pending.current = { kind: 'back', origin }
-      setStack((current) => popSheet(current))
-    },
-    toggleGroupRow: (row: number) => setStack((current) => toggleGroupRow(current, row)),
-    clear: () => setStack([]),
-  }
-}
-
-function applyPendingFocus(focus: PendingFocus) {
-  if (focus.kind === 'open') {
-    const title = sheetTitle()
-    if (title) {
-      window.scrollTo(0, sheetTopOffset(title))
-      focusTitle(title)
-    }
-    return
-  }
-
-  window.scrollTo(0, focus.origin.scrollY)
-  const control = findControl(focus.origin.controlKey)
-  if (control) {
-    control.focus({ preventScroll: true })
-    return
-  }
-  const fallback = sheetTitle() ?? screenTitle()
-  if (fallback) {
-    focusTitle(fallback)
+    openItem: (id: string, controlKey: string) => open('item', id, controlKey),
+    openRecipe: (id: string, controlKey: string) => open('recipe', id, controlKey),
+    back: () => dispatch({ kind: 'back', seen: transition }),
+    toggleGroupRow: (row: number) => dispatch({ kind: 'toggleGroupRow', row }),
+    clear: () => dispatch({ kind: 'clear' }),
   }
 }
 
@@ -76,7 +57,7 @@ function sheetTitle(): HTMLElement | null {
   return document.querySelector<HTMLElement>('[data-sheet-title]')
 }
 
-function screenTitle(): HTMLElement | null {
+export function screenTitle(): HTMLElement | null {
   return document.querySelector<HTMLElement>('main .screen-heading h1')
 }
 
@@ -90,7 +71,7 @@ function sheetTopOffset(title: HTMLElement): number {
   return sheet.getBoundingClientRect().top + window.scrollY
 }
 
-function focusTitle(title: HTMLElement) {
+export function focusTitle(title: HTMLElement) {
   title.tabIndex = -1
   title.focus({ preventScroll: true })
 }
