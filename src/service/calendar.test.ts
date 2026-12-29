@@ -132,3 +132,17 @@ test('o catálogo publicado oferece Town Rank de F a B', async () => {
 
   expect(catalogTownRanks(loaded.catalog)).toEqual(['F', 'E', 'D', 'C', 'B'])
 })
+
+test('a mensagem de estação inválida usa os nomes do catálogo no idioma pedido', async () => {
+  const loaded = await loadCatalog(createFileCatalogReader(catalogRoot))
+  if (!loaded.ok) {
+    throw new Error('catálogo publicado não carregou')
+  }
+  const message = (language: 'pt-BR' | 'en') => {
+    const result = validateCalendarInput({ ...validInput, season: 'monsoon' }, loaded.catalog, language)
+    return result.ok ? null : result.error.message
+  }
+
+  expect(message('pt-BR')).toBe('Estação precisa ser Primavera, Verão, Outono ou Inverno.')
+  expect(message('en')).toBe('Season must be Spring, Summer, Fall or Winter.')
+})

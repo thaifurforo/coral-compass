@@ -24,7 +24,7 @@ const SEASON_FALLBACK: Record<CalendarSeasonId, string> = {
 const messages = {
   'pt-BR': {
     day: 'Dia precisa ser um inteiro de 1 a 28.',
-    season: 'Estação precisa ser Spring, Summer, Fall ou Winter.',
+    season: (names: string[]) => `Estação precisa ser ${names.slice(0, -1).join(', ')} ou ${names.at(-1)}.`,
     year: 'Ano precisa ser um inteiro maior ou igual a 1.',
     townRank: 'Town Rank precisa ser um rank usado pela fonte para liberar semente.',
     greenhouseUnlocked: 'Estufa precisa ser marcada como liberada ou não liberada.',
@@ -32,7 +32,7 @@ const messages = {
   },
   en: {
     day: 'Day must be an integer from 1 to 28.',
-    season: 'Season must be Spring, Summer, Fall or Winter.',
+    season: (names: string[]) => `Season must be ${names.slice(0, -1).join(', ')} or ${names.at(-1)}.`,
     year: 'Year must be an integer greater than or equal to 1.',
     townRank: 'Town Rank must be a rank used by the source to unlock a seed.',
     greenhouseUnlocked: 'Greenhouse must be marked as unlocked or locked.',
@@ -205,7 +205,8 @@ export function validateCalendarInput(
 
   const season = normalizeSeason(input.season)
   if (!season) {
-    return { ok: false, error: { field: 'season', message: text.season } }
+    const names = CALENDAR_SEASONS.map((id) => resolveSeasonName(catalog, id, language).text)
+    return { ok: false, error: { field: 'season', message: text.season(names) } }
   }
 
   const year = parseInteger(input.year)

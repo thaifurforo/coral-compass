@@ -423,6 +423,7 @@ ensureSource(catalog, {
   capturedAt: CAPTURED_AT,
 })
 
+const publishedRecipes = new Map(catalog.recipes.map((recipe) => [recipe.id, recipe]))
 const craftingRecipeIds = new Set(
   catalog.recipes.filter((recipe) => recipe.kind === 'crafting').map((recipe) => recipe.id),
 )
@@ -513,6 +514,7 @@ for (const row of rows) {
     iconStatus: productIcon?.iconStatus === 'informed' ? 'informed' : 'missing',
     sourceId: productIcon?.sourceId || sourceId,
   })
+  const publishedRecipe = publishedRecipes.get(recipeId)
   catalog.recipes.push({
     id: recipeId,
     termId: recipeId,
@@ -524,6 +526,7 @@ for (const row of rows) {
     unlockMasteryId: unlock.masteryId ?? null,
     unlockLevel: unlock.level ?? null,
     unlockText: unlock.text,
+    unlockTermId: publishedRecipe?.unlockText === unlock.text ? publishedRecipe.unlockTermId : undefined,
   })
   resolved.forEach((ingredient, index) => {
     catalog.recipeIngredients.push({

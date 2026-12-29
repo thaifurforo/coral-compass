@@ -16,17 +16,17 @@ type CalendarScreenProps = {
   }) => void
 }
 
-function PlantingIcon({ row, missingLabel }: { row: PlantingRow; missingLabel: string }) {
+function PlantingIcon({ row, altPrefix, missingLabel }: { row: PlantingRow; altPrefix: string; missingLabel: string }) {
   if (row.icon.status === 'informed') {
-    return <img className="game-icon" src={row.icon.path} alt={`Ícone do jogo: ${row.displayName.text}`} />
+    return <img className="game-icon" src={row.icon.path} alt={`${altPrefix} ${row.displayName.text}`} />
   }
   return <p className="alert">{missingLabel}</p>
 }
 
-function PlantingCard({ row, missingLabel, unconfirmedLabel }: { row: PlantingRow; missingLabel: string; unconfirmedLabel: string }) {
+function PlantingCard({ row, altPrefix, missingLabel, unconfirmedLabel }: { row: PlantingRow; altPrefix: string; missingLabel: string; unconfirmedLabel: string }) {
   return (
     <article className="planting-row">
-      <PlantingIcon row={row} missingLabel={missingLabel} />
+      <PlantingIcon row={row} altPrefix={altPrefix} missingLabel={missingLabel} />
       <div>
         <h3>{row.displayName.text}</h3>
         {!row.displayName.ptBrResolved && row.displayName.language === 'pt-BR' ? (
@@ -174,7 +174,7 @@ export function CalendarScreen({ language, onCalendarSaved }: CalendarScreenProp
           {text.calendarApply}
         </button>
       </form>
-      {error ? <p className="alert">{error}</p> : null}
+      {error ? <p className="alert" role="alert">{error}</p> : null}
       {language === 'pt-BR' && form &&
       [...form.seasons, ...form.townRanks].some((option) => !option.displayName.ptBrResolved) ? (
         <p className="alert">{text.calendarUnconfirmed}</p>
@@ -189,6 +189,7 @@ export function CalendarScreen({ language, onCalendarSaved }: CalendarScreenProp
               <PlantingCard
                 key={row.itemId}
                 row={row}
+                altPrefix={text.gameIconAlt}
                 missingLabel={text.calendarIconMissing}
                 unconfirmedLabel={text.calendarUnconfirmed}
               />
@@ -201,6 +202,7 @@ export function CalendarScreen({ language, onCalendarSaved }: CalendarScreenProp
               <PlantingCard
                 key={row.itemId}
                 row={row}
+                altPrefix={text.gameIconAlt}
                 missingLabel={text.calendarIconMissing}
                 unconfirmedLabel={text.calendarUnconfirmed}
               />

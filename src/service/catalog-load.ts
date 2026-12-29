@@ -4,6 +4,7 @@ import type {
   CatalogDocument,
   CatalogItem,
   CatalogLoadError,
+  CatalogLoadErrorCode,
   CatalogMachine,
   CatalogMastery,
   CatalogNpc,
@@ -32,9 +33,9 @@ export type CatalogLoadResult =
   | { ok: true; catalog: CatalogDocument }
   | { ok: false; error: CatalogLoadError }
 
-const failure = (message: string): CatalogLoadResult => ({
+const failure = (message: string, code: CatalogLoadErrorCode = 'invalid'): CatalogLoadResult => ({
   ok: false,
-  error: { message, items: [] },
+  error: { code, message, items: [] },
 })
 
 const CROP_KINDS: CropKind[] = ['land', 'fruit-plant', 'fruit-tree', 'ocean']
@@ -263,6 +264,7 @@ function readRecipes(value: unknown): CatalogRecipe[] | null {
     const unlockMasteryId = asNullableString(entry.unlockMasteryId)
     const unlockLevel = asNullableNumber(entry.unlockLevel)
     const unlockText = asNullableString(entry.unlockText)
+    const unlockTermId = asNullableString(entry.unlockTermId)
     if (
       !id ||
       !termId ||
@@ -270,7 +272,8 @@ function readRecipes(value: unknown): CatalogRecipe[] | null {
       !RECIPE_KINDS.includes(kind as RecipeKind) ||
       !outputItemId ||
       !outputQuantity ||
-      utensilId === undefined
+      utensilId === undefined ||
+      unlockTermId === undefined
     ) {
       return null
     }
@@ -306,6 +309,7 @@ function readRecipes(value: unknown): CatalogRecipe[] | null {
       unlockMasteryId: unlockMasteryId ?? null,
       unlockLevel: unlockLevel ?? null,
       unlockText: unlockText ?? null,
+      ...(unlockTermId ? { unlockTermId } : {}),
     })
   }
   return recipes
@@ -661,7 +665,7 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   try {
     raw = await reader.readCatalogText()
   } catch {
-    return failure('Não foi possível carregar o catálogo. Os itens não foram inventados.')
+    return failure('Não foi possível carregar o catálogo. Os itens não foram inventados.', 'unreadable')
   }
 
   let parsed: unknown
@@ -682,7 +686,7 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
   }
 
   if (catalogVersion !== EXPECTED_CATALOG_VERSION) {
-    return failure('A versão do catálogo não é a esperada. Os itens não foram inventados.')
+    return failure('A versão do catálogo não é a esperada. Os itens não foram inventados.', 'version-mismatch')
   }
 
   if (!Array.isArray(parsed.sources) || !Array.isArray(parsed.terms)) {
@@ -762,6 +766,12 @@ export async function loadCatalog(reader: CatalogReader): Promise<CatalogLoadRes
 
   for (const member of itemTypeMembers) {
     if (!itemIds.has(member.itemId) || !typeIds.has(member.typeId)) {
+      return failure('O catálogo está inválido. Os itens não foram inventados.')
+    }
+  }
+
+  for (const recipe of recipes) {
+    if (recipe.unlockTermId && termsById.get(recipe.unlockTermId)?.kind !== 'unlock') {
       return failure('O catálogo está inválido. Os itens não foram inventados.')
     }
   }

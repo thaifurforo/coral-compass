@@ -60,7 +60,7 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.1')
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.2')
   assert.equal(catalog.items.length, 1097)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
@@ -328,7 +328,41 @@ test('os nomes conferidos na tela têm o texto, a fonte e os totais por categori
   })
 
   const pending = catalog.terms.filter((term) => term.ptBrStatus === 'unconfirmed')
-  assert.deepEqual(pending.map((term) => term.id).sort(), ['krakatoa', 'miranjani'])
+  assert.deepEqual(
+    pending.filter((term) => term.kind !== 'unlock').map((term) => term.id).sort(),
+    ['krakatoa', 'miranjani'],
+  )
+})
+
+test('os 7 desbloqueios compartilhados têm termo pendente com o original e cobrem 22 receitas', () => {
+  const catalog = loadCatalog(catalogPath)
+  const unlocks = catalog.terms.filter((term) => term.kind === 'unlock')
+  const linked = catalog.recipes.filter((recipe) => recipe.unlockTermId)
+  assert.equal(unlocks.length, 7)
+  assert.equal(linked.length, 22)
+  assert.deepEqual(
+    new Set(linked.map((recipe) => recipe.id)),
+    new Set(catalog.recipes.filter((recipe) => recipe.kind === 'crafting' && recipe.unlockKind !== 'mastery').map((recipe) => recipe.id)),
+  )
+  for (const term of unlocks) {
+    assert.deepEqual([term.ptBrStatus, term.namePtBr, term.sourceId], ['unconfirmed', null, 'wiki-crafting'], term.id)
+    assert.equal(linked.some((recipe) => recipe.unlockTermId === term.id), true, term.id)
+  }
+})
+
+test('falha quando o termo do desbloqueio não existe, é de outro tipo, diverge do original ou está em Domínio', () => {
+  for (const [recipeId, change] of [
+    ['recipe-furnace', { unlockTermId: 'unlock-inexistente' }],
+    ['recipe-furnace', { unlockTermId: 'turnip' }],
+    ['recipe-furnace', { unlockText: 'Outro texto' }],
+    ['recipe-bee-house', { unlockTermId: 'unlock-lings-lab', unlockText: 'Lings Lab' }],
+  ]) {
+    const catalog = loadCatalog(catalogPath)
+    Object.assign(catalog.recipes.find((recipe) => recipe.id === recipeId), change)
+    const errors = validateSeed(catalog, catalogRoot)
+    assert.equal(errors.length, 1, JSON.stringify(change))
+    assert.match(errors[0], new RegExp(`desbloqueio de ${recipeId}`))
+  }
 })
 
 test('nome conferido na tela ou preservado tem um só rastro, com a fonte efetiva', () => {
