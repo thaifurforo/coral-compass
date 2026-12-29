@@ -2,7 +2,7 @@
 
 **Classificação:** enhancement
 **Estado:** proposta, com decisões de 28/12/2026. Os requisitos que seguem exatamente uma decisão estão marcados como decidido no texto; o restante é proposta até a usuária dar ok.
-**IDs:** RF-PN.1 a RF-PN.20, CA-PN.1 a CA-PN.18 (proposta; RF-PN.7, RF-PN.20 e RF-PN.6 seguem decisões); RF-PRE, CA-PRE (novos, proposta — completude dos presentes); P-PN1, P-PN4, P-PN5, P-PN7 e P-PRE1 respondidas em 28/12/2026; P-PN2, P-PN3, P-PN6 e P-PRE2 abertas
+**IDs:** RF-PN.1 a RF-PN.20, CA-PN.1 a CA-PN.18 (proposta; RF-PN.7, RF-PN.20 e RF-PN.6 seguem decisões); RF-PRE, CA-PRE (novos, proposta — completude dos presentes); P-PN1, P-PN4, P-PN5, P-PN7, P-PRE1 e P-PRE2 respondidas em 28/12/2026; P-PN2, P-PN3 e P-PN6 abertas
 
 ## Objetivo e limite
 
@@ -77,7 +77,7 @@ Exemplos conferidos na captura de 28/12/2026:
 - **Artichoke kimchi:** a oficial não tem geral. Na oficial, Anne, Jack e Lily amam; Aaliyah odeia. Ben e Gort gostam pela geral da Fandom.
 - **Barley × Ben e Gort:** geral oficial gosta e geral da Fandom não gosta. Ben gosta; o item vai para conferência. Gort não gosta.
 - **Giant isopod:** aparece na lista oficial `Critter`, sem ficha própria. As tabelas oficiais de Agung e Princess Miranjani dizem que eles odeiam; a de Queen Nanda Devi diz que ela não gosta. A Fandom traz geral não gosta e confirma os graus de Agung e Miranjani. Ben e Gort não gostam pela geral da Fandom.
-- **Beer × Archie:** odeia pelo passo (b). A seção `Gifts` de Archie lista Beer em `Hate`, apesar do geral neutro na ficha de Beer. A Fandom confirma o grau próprio.
+- **Beer × Archie:** odeia pelo passo (c). Na Fandom, `Hated gift by Archie` é próprio, porque a geral é gosta. A ficha oficial de Beer só dá geral neutro. A seção `Gifts` de Archie tem uma linha `Beer` em `Hate`, com ingrediente e máquina de Beer, mas com o ícone de `Aged Beer`. A identidade da linha vai para conferência e não conta como grau próprio oficial até ser confirmada.
 - **Amaranth × Eva:** gosta pelo passo (c). A ficha oficial dá geral gosta e não cita Eva; a tabela de Eva não lista Amaranth, que é grão e não faz parte de `any-vegetable`. Na Fandom, `Liked gift by Eva` é próprio porque a geral é `Item universally disliked`. O próprio da Fandom prevalece sobre a geral oficial, mesmo com o mesmo grau final.
 - **Pear juice × Gort:** sem informação. A Fandom não informa grau próprio nem geral.
 - **Pear juice × Ben:** gosta, só pela geral oficial. Nenhuma fonte dá grau próprio; a Fandom não tem geral.
@@ -134,9 +134,17 @@ As fontes de membros são candidatas. Onde a captura só traz tabela, rótulo ou
 
 **Linhas gerais:** `Universal Love(d)` (66 páginas), `Universal Like(d)` (12), `Universal Decent Gifts` (52, mais Yuri com exceção explícita), `Universal Neutral Gifts` (74), `Universal Dislike(d)` (74), `Universal Bad Gifts` (62) e `Universal Hate(d)` (9). São referências à geral, sem grau próprio. `Decent gifts` de Millie também precisa ser ligado à geral, e não a um grupo de itens. Em Yuri, preserve o recorte sem flores nessa linha; a própria página tem uma linha de flores com grau próprio.
 
-**Grafias para mapear na ingestão:** `Bok coy` → `Bok choy`; `Brussels sprouts` de Aaliyah → ficha `Brussel sprouts`; `Lion Fish` → `Lionfish`; `Sauteed chards` → `Sauteed chard`; `Chocolate chip muffin` → `Chocolate chip muffins`; `Moon Cake` → `Mooncake`; `Fried tempe` → `Fried tempeh`; `Sunny side-up` / `Sunny-side-up` → `Sunny-side-up eggs`; `Pineapple upside down-cake` → `Pineapple upside-down cake`; `Float Critter Scent` → `Floating critter scent`; `Crawling Critter Trap` → `Crawler trap` (ícone homônimo); `Compass` → `Ancient compass` (ícone da linha). Confirmar `Floating Critter Trap` × `Float trap`, `Black Honey`, `Mermoo Milk`, `Warp Sesajen`, `Black rose`, `Deepvoid Ink` e as variantes de `Pearl` antes de ligar a IDs. Usar coluna, ícone e tipo, inclusive quando rótulo e ícone divergem, como `Beer` na página de Archie.
+**Grafias para mapear na ingestão:** `Bok coy` → `Bok choy`; `Brussels sprouts` de Aaliyah → ficha `Brussel sprouts`; `Lion Fish` → `Lionfish`; `Sauteed chards` → `Sauteed chard`; `Chocolate chip muffin` → `Chocolate chip muffins`; `Moon Cake` → `Mooncake`; `Fried tempe` → `Fried tempeh`; `Sunny side-up` / `Sunny-side-up` → `Sunny-side-up eggs`; `Pineapple upside down-cake` → `Pineapple upside-down cake`; `Float Critter Scent` → `Floating critter scent`; `Crawling Critter Trap` → `Crawler trap` (ícone homônimo); `Compass` → `Ancient compass` (ícone da linha). Confirmar `Floating Critter Trap` × `Float trap`, `Black Honey`, `Mermoo Milk`, `Warp Sesajen`, `Black rose`, `Deepvoid Ink` e as variantes de `Pearl` antes de ligar a IDs. Usar coluna, ícone e tipo, inclusive quando rótulo e ícone divergem. Linha com divergência, como `Beer` na página de Archie, vai para conferência antes de gerar grau.
 
-**Proposta — P-PRE2:** aprovar novos IDs em `ingredientGroups` para os conjuntos sem equivalente, com membros rastreáveis em `ingredientGroupMembers` vindos das categorias oficiais e das listas que confirmem os recortes. Quais IDs novos devem ser criados? O modelo precisa distinguir grupos exclusivos de presentes dos grupos de receitas, guardar a fonte dos membros e registrar, por linha de `Gifts`, personagem, grupo, grau, fonte e exceções por item. Grupos exclusivos de presentes não entram em receitas nem no filtro Grupo, inclusive na conta de itens sem grupo. Até a aprovação, a linha sem grupo ou sem membros confirmados não gera grau próprio por grupo. Os demais fatos do par continuam sujeitos à [regra por par](#regra-por-par-de-presente).
+**P-PRE2, decidido em 28/12/2026:** os conjuntos sem equivalente viram grupos novos em `ingredientGroups` e `ingredientGroupMembers`, a mesma lista das receitas, com uma marca de uso só em presentes.
+
+- O grupo com a marca não aparece no filtro Grupo da Busca e do Inventário, e seus membros continuam contando como "Sem grupo" se não tiverem outro grupo. Nenhuma receita o usa.
+- Como a tela de presentes mostra os itens, o grupo marcado não precisa de nome em pt-BR nem de ícone publicados. A ausência não gera aviso na tela.
+- Tirar a marca de um grupo útil no filtro, como vinho, geleia ou suco, é decisão posterior da usuária e exige nome e ícone.
+- Só entra grupo com membros confirmados nas categorias ou listas oficiais. A ingestão guarda a fonte dos membros e, por linha de `Gifts`, personagem, grupo, grau, fonte e exceções.
+- Linha ambígua, como `Any water creature` e `Minerals` de Luke, não gera grau e vai para uma lista a decidir com a usuária. Os demais fatos do par seguem a [regra por par](#regra-por-par-de-presente).
+
+O nome do campo da marca e os ids dos grupos ficam para a implementação (T-52, issue 149).
 
 ## Proposta
 

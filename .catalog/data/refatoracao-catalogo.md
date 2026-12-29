@@ -121,7 +121,7 @@ Ficam: o loader manual, a versão exata, a unicidade explícita por par, o catá
 
 **Ideia:** a ingestão aplica a [regra por par](../features/npc-e-presentes.md#decidido). Guarde fatos gerais com seu escopo e registre os pares que precisam de resultado próprio, fonte distinta ou exclusão. O Service expande sem gravar uma cópia do fato geral para cada personagem.
 
-Linhas de grupo reutilizam `ingredientGroups` e `ingredientGroupMembers`. O [levantamento da captura](../features/npc-e-presentes.md#grupos-na-captura-oficial) registra os mapeamentos e a proposta P-PRE2 para grupos exclusivos de presentes.
+Linhas de grupo reutilizam `ingredientGroups` e `ingredientGroupMembers`. O [levantamento da captura](../features/npc-e-presentes.md#grupos-na-captura-oficial) registra os mapeamentos e a decisão P-PRE2: grupo novo entra na mesma lista, com marca de uso só em presentes.
 
 **Tipos (`src/types/catalog.ts`):**
 

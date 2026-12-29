@@ -124,8 +124,8 @@ A comparação usa a categoria da wiki com o nome do grupo (o script `analyze-wi
 Conferência local em Node.js sobre `wiki-pages.json` e os 1.097 itens do catálogo. A fila tem 517 IDs sem título igual após normalizar caixa, espaços e sublinhados. Para ficha alternativa, conferimos redirecionamentos, título do infobox, sufixos, overrides e grafias, exigindo identidade compatível com o tipo e o contexto. Para tabela, conferimos nomes de células e links e aceitamos variantes quando o ícone e a linha identificam o item. Comentários ficam de fora. A [evidência por ID](scrape-previo-itens.csv) registra o tipo e os grupos publicados, a página oficial e a linha encontrada.
 
 - **0 fichas sob outro título confirmadas** para os 517 IDs.
-- **378 itens com evidência em tabela:** 373 por célula ou link compatível e 5 identificados pelos ícones nas linhas de `Slamet`, `King Krakatoa` e `Tahat` (armadilha rasteira, aroma de animais aquáticos flutuantes e três tamanhos de isca). Entre os 373 estão `Gold fish` na lista de artefatos, `Giant clam` na tabela `Types` de `Clam (group)` e `Sprinkler I` por link em `Quest`.
-- **139 sem ficha ou tabela confirmada**, incluindo `brussel-sprout`, que tem uso em receita confirmado. A contagem cobre as evidências examinadas no texto capturado. Não comprova ausência de menção em prosa ou de linhas geradas por predefinições.
+- **379 itens com evidência em tabela:** 374 por célula ou link compatível e 5 identificados pelos ícones nas linhas de `Slamet`, `King Krakatoa` e `Tahat` (armadilha rasteira, aroma de animais aquáticos flutuantes e três tamanhos de isca). Entre os 374 estão `Gold fish` na lista de artefatos, `Giant clam` na tabela `Types` de `Clam (group)` e `Sprinkler I` por link em `Quest`.
+- **138 sem ficha ou tabela confirmada**, incluindo `brussel-sprout`, que tem uso em receita confirmado. A contagem cobre as evidências examinadas no texto capturado. Não comprova ausência de menção em prosa ou de linhas geradas por predefinições.
 
 | ID do catálogo | Evidência |
 |---|---|
