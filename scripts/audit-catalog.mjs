@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { crc32 } from 'node:zlib'
+import { crc32, inflateSync } from 'node:zlib'
 import { catalogRootFromFile, loadCatalog, ptBrIssue } from './validate-seed.mjs'
 
 const PNG_SIGNATURE = Buffer.from('89504e470d0a1a0a', 'hex')
@@ -17,7 +17,31 @@ function isCatalogPath(path) {
     && path.split('/').every((part) => part && part !== '.' && part !== '..')
 }
 
-function hasPngStructure(bytes) {
+const PNG_CHANNELS = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }
+const FULL_IMAGE = [[0, 0, 1, 1]]
+const ADAM7_PASSES = [[0, 0, 8, 8], [4, 0, 8, 8], [0, 4, 4, 8], [2, 0, 4, 4], [0, 2, 2, 4], [1, 0, 2, 2], [0, 1, 1, 2]]
+
+function pixelDataSize(bytes) {
+  const width = bytes.readUInt32BE(16)
+  const height = bytes.readUInt32BE(20)
+  const bitsPerPixel = bytes[24] * PNG_CHANNELS[bytes[25]]
+  return (bytes[28] === 1 ? ADAM7_PASSES : FULL_IMAGE).reduce((total, [left, top, stepX, stepY]) => {
+    const columns = Math.ceil((width - left) / stepX)
+    const rows = Math.ceil((height - top) / stepY)
+    return columns > 0 && rows > 0 ? total + rows * (1 + Math.ceil(columns * bitsPerPixel / 8)) : total
+  }, 0)
+}
+
+function hasPixelData(bytes, imageData) {
+  const size = pixelDataSize(bytes)
+  try {
+    return inflateSync(Buffer.concat(imageData), { maxOutputLength: size }).length === size
+  } catch {
+    return false
+  }
+}
+
+export function hasPngStructure(bytes) {
   if (bytes.length < 45
     || !bytes.subarray(0, 8).equals(PNG_SIGNATURE)
     || bytes.readUInt32BE(8) !== 13
@@ -27,7 +51,7 @@ function hasPngStructure(bytes) {
     return false
   }
 
-  let hasImageData = false
+  const imageData = []
   for (let offset = 8; offset + 12 <= bytes.length;) {
     const length = bytes.readUInt32BE(offset)
     const dataEnd = offset + 8 + length
@@ -36,10 +60,10 @@ function hasPngStructure(bytes) {
 
     const type = bytes.toString('ascii', offset + 4, offset + 8)
     if (type === 'IEND') {
-      return hasImageData && chunkEnd === bytes.length && bytes.subarray(offset).equals(PNG_END)
+      return chunkEnd === bytes.length && bytes.subarray(offset).equals(PNG_END) && hasPixelData(bytes, imageData)
     }
     if (crc32(bytes.subarray(offset + 4, dataEnd)) !== bytes.readUInt32BE(dataEnd)) return false
-    if (type === 'IDAT' && length > 0) hasImageData = true
+    if (type === 'IDAT') imageData.push(bytes.subarray(offset + 8, dataEnd))
     offset = chunkEnd
   }
   return false

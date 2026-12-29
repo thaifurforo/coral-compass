@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -60,7 +60,7 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.2')
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.3')
   assert.equal(catalog.items.length, 1097)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
@@ -397,6 +397,54 @@ test('falha quando um ícone informado não tem arquivo', () => {
   catalog.icons[0].assetPath = 'icons/arquivo-ausente.webp'
   const errors = validateSeed(catalog, catalogRoot)
   assert.equal(errors.some((error) => error.includes('arquivo local')), true)
+})
+
+test('falha quando a receita fica sem o ícone do item que produz', () => {
+  const catalog = loadCatalog(catalogPath)
+  const icon = catalog.icons.find((entry) => entry.termId === 'recipe-glue-trap')
+  icon.iconStatus = 'missing'
+  delete icon.assetPath
+  const errors = validateSeed(catalog, catalogRoot)
+  assert.deepEqual(errors, ['A receita recipe-glue-trap precisa do mesmo ícone do item que produz.'])
+})
+
+test('falha quando a receita não tem registro de ícone ou mostra outra imagem', () => {
+  const expected = ['A receita recipe-glue-trap precisa do mesmo ícone do item que produz.']
+  const absent = loadCatalog(catalogPath)
+  absent.icons = absent.icons.filter((entry) => entry.termId !== 'recipe-glue-trap')
+  assert.deepEqual(validateSeed(absent, catalogRoot), expected)
+
+  const other = loadCatalog(catalogPath)
+  other.icons.find((entry) => entry.termId === 'recipe-glue-trap').assetPath = 'icons/decoy.png'
+  assert.deepEqual(validateSeed(other, catalogRoot), expected)
+})
+
+test('aceita cópia idêntica em outro caminho e ignora receita que produz grupo', () => {
+  const catalog = loadCatalog(catalogPath)
+  const iconOf = (termId) => catalog.icons.find((entry) => entry.termId === termId)
+  const copy = catalog.recipes.find((recipe) => !recipe.outputGroupId
+    && iconOf(recipe.termId).assetPath !== iconOf(recipe.outputItemId).assetPath)
+  assert.ok(copy)
+  assert.deepEqual(validateSeed(catalog, catalogRoot), [])
+
+  iconOf('recipe-any-gem-slime-of-replication').assetPath = 'icons/decoy.png'
+  assert.deepEqual(validateSeed(catalog, catalogRoot), [])
+})
+
+test('falha quando um grupo usa uma cópia do ícone de um item em outro caminho', (t) => {
+  const catalog = loadCatalog(catalogPath)
+  const root = mkdtempSync(join(tmpdir(), 'coral-grupo-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  cpSync(join(catalogRoot, 'icons'), join(root, 'icons'), { recursive: true })
+  copyFileSync(join(root, 'icons', 'daisy.png'), join(root, 'icons', 'any-flower.png'))
+  assert.deepEqual(validateSeed(catalog, root), ['O grupo any-flower não pode usar o ícone de um item.'])
+})
+
+test('falha quando um grupo usa o ícone de um item', () => {
+  const catalog = loadCatalog(catalogPath)
+  catalog.icons.find((entry) => entry.termId === 'any-flower').assetPath = 'icons/daisy.png'
+  const errors = validateSeed(catalog, catalogRoot)
+  assert.deepEqual(errors, ['O grupo any-flower não pode usar o ícone de um item.'])
 })
 
 test('falha quando um nome pt-BR confirmado não aponta para fonte do jogo', () => {
