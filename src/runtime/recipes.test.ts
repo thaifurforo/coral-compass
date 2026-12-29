@@ -344,6 +344,16 @@ const SHARED_UNLOCKS: Record<string, string[]> = {
   'Complete Song of the Sea quest': ['recipe-weather-conch'],
 }
 
+const APPROVED_UNLOCKS: Record<string, string> = {
+  'Started with': 'Disponível desde o início',
+  'Lings Lab': 'Laboratório da Ling',
+  "Develop at Oracle's Chamber, after unlocking underwater farming.": 'Desenvolva na Câmara do Oráculo, depois de desbloquear a fazenda subaquática.',
+  'Unlock underwater farm': 'Desbloqueie a fazenda subaquática',
+  'harvest a Bronze kelp': 'Colete uma Alga de bronze',
+  'mine a Bronze ore': 'Minere um Minério de bronze',
+  'Complete Song of the Sea quest': 'Complete a missão "Canção do Mar"',
+}
+
 test('T-46: os 7 textos de desbloqueio apontam para um termo só e cobrem as 22 receitas', async () => {
   const { started } = await startSeed()
   if (!started.ok) {
@@ -397,7 +407,7 @@ test('T-46: lista e ficha mostram o mesmo desbloqueio em toda receita, nos dois 
   }
 })
 
-test('T-46: texto sem confirmação mostra o original com aviso e Domínio continua com o nível', async () => {
+test('T-57: desbloqueios editoriais são resolvidos em pt-BR sem confirmação oficial', async () => {
   await startSeed()
   const names = (language: 'pt-BR' | 'en') =>
     new Map(Object.values(listRecipeReadiness({ language })).flat().map((entry) => [entry.id, entry.unlockName]))
@@ -406,7 +416,7 @@ test('T-46: texto sem confirmação mostra o original com aviso e Domínio conti
 
   for (const [text, ids] of Object.entries(SHARED_UNLOCKS)) {
     for (const id of ids) {
-      expect(pt.get(id)).toEqual({ text, language: 'pt-BR', ptBrConfirmed: false, ptBrResolved: false })
+      expect(pt.get(id)).toEqual({ text: APPROVED_UNLOCKS[text], language: 'pt-BR', ptBrConfirmed: false, ptBrResolved: true })
       expect(en.get(id)?.text).toBe(text)
     }
   }

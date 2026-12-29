@@ -247,7 +247,7 @@ sequenceDiagram
   UI->>RT: setCalendar
   RT->>S: Validar data
   UI->>RT: listPlantings
-  RT->>S: Aplicar D+N, estacao, estufa, rank e fazenda submarina
+  RT->>S: Aplicar D+N, estacao, estufa, rank e fazenda subaquática
   S-->>UI: Viaveis e inviaveis com motivo e referencia do icone
 ```
 

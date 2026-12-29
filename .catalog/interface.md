@@ -201,7 +201,7 @@ Não há nesta release interruptor de leitura de save, botão Sincronizar nem es
 
 Mockup: [assets/interface/mockup-calendario.png](./assets/interface/mockup-calendario.png).
 
-Campos: dia, estação, ano, Town Rank, estufa liberada e fazenda submarina liberada. Nome de estação e de rank segue o idioma. Dia fora de 1 a 28 mostra “Dia precisa ser um inteiro de 1 a 28.” e o último valor válido permanece.
+Campos: dia, estação, ano, Classificação da Cidade, estufa liberada e fazenda subaquática liberada. Em inglês, os rótulos correspondentes são “Town Rank” e “Ocean farm unlocked”. Nome de estação e nível da classificação seguem o idioma. Dia fora de 1 a 28 mostra “Dia precisa ser um inteiro de 1 a 28.” e o último valor válido permanece.
 
 A lista separa “Ainda pode plantar” e “Não amadurece a tempo”. Cada linha mostra os fatos do RF-11 e o motivo em texto. A lista não ordena por lucro. Sem data válida, o calendário pede a data e não lista plantio.
 

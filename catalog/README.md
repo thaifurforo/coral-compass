@@ -1,12 +1,12 @@
 # Catálogo do MVP
 
-Versão: `mvp-0.8.3`
+Versão: `mvp-0.8.4`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26. Os tipos de item foram relidos nessa wiki em 2026-12-27. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. Ícones seguem a ordem jogo local, wiki oficial e anexo manual quando ainda pendentes. As fontes são `game-icon`, `wiki` e `manual-icon`. O arquivo publicado fica em `catalog/icons/`. Item, receita ou termo sem arquivo fica com `iconStatus` `missing`. Ilustração representativa não é usada.
 
 Os ícones, os nomes e os demais conteúdos de Coral Island pertencem aos respectivos titulares. O catálogo registra a fonte de cada arquivo. Esta publicação é de um guia comunitário não oficial e não concede licença sobre a arte do jogo.
 
-O jogo instalado localmente tem prioridade para nomes e ícones. A wiki oficial rege os demais fatos e a Fandom só confere divergências. Texto localizado só é comprovado por demonstração do jogo. Os nomes em pt-BR deste catálogo vêm do `Game.locres` da instalação local, nas pastas `en` e `pt-BR`, ou da [conferência na tela do jogo](#conferência-na-tela-do-jogo). O cruzamento usa o inglês do catálogo, a chave e o contexto de cada tipo de termo. Texto de outro contexto não nomeia o termo. Capitalização diferente casa com o texto do jogo. Quando a chave automática não era única, o nome publicado foi conferido na revisão. A presença no arquivo de localização não prova a exibição, e campo vazio não prova que o jogo mostra o inglês. Por isso a captura só gera sugestões para revisão. O dump da localização não entra no repositório. Sem comprovação no jogo, usar lote manual com sugestões e campo livre ou pedir imagem, nunca ilustração representativa.
+O jogo instalado localmente tem prioridade para nomes e ícones. A wiki oficial rege os demais fatos e a Fandom só confere divergências. Texto localizado só é comprovado por demonstração do jogo. Os nomes oficiais em pt-BR deste catálogo vêm do `Game.locres` da instalação local, nas pastas `en` e `pt-BR`, ou da [conferência na tela do jogo](#conferência-na-tela-do-jogo). O cruzamento usa o inglês do catálogo, a chave e o contexto de cada tipo de termo. Texto de outro contexto não nomeia o termo. Capitalização diferente casa com o texto do jogo. Quando a chave automática não era única, o nome publicado foi conferido na revisão. A presença no arquivo de localização não prova a exibição, e campo vazio não prova que o jogo mostra o inglês. Por isso a captura só gera sugestões para revisão. O dump da localização não entra no repositório. Sem comprovação no jogo, usar lote manual com sugestões e campo livre ou pedir imagem, nunca ilustração representativa.
 
 `GameTerm.sourceId` registra a fonte original. `ptBrSourceId` opcional registra a fonte do nome em pt-BR. Registros oficiais antigos podem usar `sourceId` como fallback. `ptBrStatus` pode ser `confirmed`, `game-shows-english`, `editorial-approved`, `preserved-name` ou `unconfirmed`. Os estados oficiais exigem fonte `game-text`. `game-shows-english` exige o mesmo texto de `nameEn`. `editorial-approved` e `preserved-name` exigem, respectivamente, fontes `editorial` e `preserved-name` em `ptBrSourceId`, além de `ptBrReference` não vazia, registrando decisão e referência sem dados pessoais. Nome editorial precisa ser válido como nome do jogo. Nome preservado só vale para NPC inequívoco idêntico a `nameEn`. Títulos exigem revisão. `DisplayName.ptBrConfirmed` é verdadeiro somente para nomes oficiais. `ptBrResolved` inclui nomes oficiais, editoriais aprovados e preservados. Em pt-BR, nome não resolvido mostra o original e aviso. Em inglês sempre se mostra o original.
 
@@ -141,7 +141,7 @@ Os grupos são Any gem (Qualquer gema), Any bar (Qualquer barra), Any kelp (Qual
 
 Outros 67 NPCs têm nome próprio sem título e mantêm a grafia original, com `preserved-name`, fonte `npc-preserved-name` e a chave ou a página de referência em `ptBrReference`. Esse estado não afirma que o nome foi conferido na tela.
 
-Com isso, o catálogo tem 1667 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name` e 9 `unconfirmed`. Os pendentes são `krakatoa` e `miranjani`, tratados na [issue #144](https://github.com/thaifurforo/coral-compass/issues/144), e os 7 [desbloqueios compartilhados](#desbloqueios-compartilhados).
+O catálogo tem 1667 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name`, 7 `editorial-approved` e 2 `unconfirmed`. Os pendentes são `krakatoa` e `miranjani`, tratados na [issue #144](https://github.com/thaifurforo/coral-compass/issues/144).
 
 Cada termo com `ptBrSourceId` tem um só rastro `namePtBr` em `fieldTraces`, com essa mesma fonte. O rastro anterior foi substituído, porque o domínio aceita um rastro por campo.
 
@@ -149,20 +149,20 @@ Cada termo com `ptBrSourceId` tem um só rastro `namePtBr` em `fieldTraces`, com
 
 Receita do menu Criação cujo desbloqueio não é um nível de Domínio aponta para um termo do tipo `unlock` em `unlockTermId`. O campo é opcional. `unlockText` continua com o original da fonte, e o `nameEn` do termo precisa ser igual a ele. O nível de Domínio continua em `unlockMasteryId` e `unlockLevel`, sem esse termo.
 
-Os 7 textos vêm da tabela Crafting de `coralisland.wiki` e nenhum foi demonstrado na tela do jogo. Todos ficam `unconfirmed`: em pt-BR, o aplicativo mostra o original e o aviso. A presença do texto no arquivo do jogo não serve de confirmação.
+Os 7 textos vêm da tabela Crafting de `coralisland.wiki`. A mantenedora aprovou as traduções em 28/12/2026 na [issue #161](https://github.com/thaifurforo/coral-compass/issues/161). Só os nomes do jogo citados nas frases foram conferidos no texto do jogo. As frases usam `editorial-approved`, com fonte `editorial-t57-2026-12-28`. Em pt-BR, a lista e a ficha mostram a tradução sem aviso; em inglês, mostram o original.
 
-| Termo | Original | Receitas |
-|---|---|---:|
-| `unlock-started-with` | Started with | 8 |
-| `unlock-lings-lab` | Lings Lab | 3 |
-| `unlock-oracles-chamber` | Develop at Oracle's Chamber, after unlocking underwater farming. | 7 |
-| `unlock-underwater-farm` | Unlock underwater farm | 1 |
-| `unlock-harvest-bronze-kelp` | harvest a Bronze kelp | 1 |
-| `unlock-mine-bronze-ore` | mine a Bronze ore | 1 |
-| `unlock-song-of-the-sea` | Complete Song of the Sea quest | 1 |
-| Total | | 22 |
+| Termo | Original | pt-BR | Receitas |
+|---|---|---|---:|
+| `unlock-started-with` | Started with | Disponível desde o início | 8 |
+| `unlock-lings-lab` | Lings Lab | Laboratório da Ling | 3 |
+| `unlock-oracles-chamber` | Develop at Oracle's Chamber, after unlocking underwater farming. | Desenvolva na Câmara do Oráculo, depois de desbloquear a fazenda subaquática. | 7 |
+| `unlock-underwater-farm` | Unlock underwater farm | Desbloqueie a fazenda subaquática | 1 |
+| `unlock-harvest-bronze-kelp` | harvest a Bronze kelp | Colete uma Alga de bronze | 1 |
+| `unlock-mine-bronze-ore` | mine a Bronze ore | Minere um Minério de bronze | 1 |
+| `unlock-song-of-the-sea` | Complete Song of the Sea quest | Complete a missão "Canção do Mar" | 1 |
+| Total | | | 22 |
 
-O nome Town Rank, no rótulo e nos avisos do Calendário, também continua em inglês nos dois idiomas até a conferência na tela. Ele fica nos textos da interface e não tem termo no catálogo.
+O Calendário usa “Classificação da Cidade” e “Fazenda subaquática liberada” em pt-BR. Os rótulos “Town Rank” e “Ocean farm unlocked” continuam em inglês. São textos da interface, sem termos correspondentes no catálogo.
 
 ## Auditoria de traduções e ícones
 
@@ -170,7 +170,7 @@ Execute `npm run audit:catalog` ou `node scripts/audit-catalog.mjs`. O comando l
 
 Cada lacuna identifica a entidade, o campo e o motivo. O relatório distingue tradução sem confirmação, inglês registrado para revalidação, evidência insuficiente e fonte ausente. Para ícones, distingue a ausência de imagem no catálogo de um arquivo ausente ou inválido. A verificação local dos PNGs confere a assinatura, as dimensões, a integridade dos blocos e se os dados de imagem descomprimem no tamanho que o cabeçalho declara. Os desbloqueios de texto livre são agrupados pelo original e trazem os IDs das receitas. Para uma receita sem ícone próprio com produto no catálogo, o relatório registra o vínculo com o produto para reaproveitar sua imagem.
 
-Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.3`, há 18 alvos de imagem, sendo 11 itens e 7 grupos, e nenhuma receita sem ícone. Há 9 termos sem confirmação, contando os 7 de desbloqueio. Os desbloqueios continuam também agrupados pelo original, como `texto-a-localizar`. Os 72 registros de inglês continuam listados em `englishReview`, porque a auditoria conta todo `game-shows-english`, inclusive o já conferido na tela.
+Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.4`, há 18 alvos de imagem, sendo 11 itens e 7 grupos, nenhuma receita sem ícone e 2 termos `unconfirmed`. Nenhum desbloqueio fica pendente como `texto-a-localizar`. Os 72 registros de inglês continuam listados em `englishReview`, porque a auditoria conta todo `game-shows-english`, inclusive o já conferido na tela.
 
 ## Ícones recuperados
 
@@ -214,8 +214,8 @@ O efeito de cada ingestão sobre os nomes em pt-BR varia:
 
 - `scripts/ingest-criacao.mjs`, `scripts/ingest-item-types.mjs` e `scripts/ingest-npc-gifts.mjs` recriam termos e restauram a decisão de idioma já publicada quando o id, o tipo de termo e o nome em inglês são os mesmos. Termo novo entra como `unconfirmed` até a revisão. `scripts/ingest-criacao.mjs` também mantém `unlockTermId` quando a receita continua com o mesmo `unlockText`; com outro texto, a receita fica sem o termo até a revisão.
 - `scripts/ingest-consulta-crafting.mjs` não recria termo existente. Termo novo entra como `unconfirmed`.
-- `scripts/ingest-processamento.mjs` mantém os termos existentes. Receita ainda sem nome confirmado recebe o nome, o estado e a fonte do grupo ou do item que produz, se ele já tiver nome `confirmed` ou `game-shows-english`.
+- `scripts/ingest-processamento.mjs` mantém os termos existentes. Só receita com nome `unconfirmed` pode receber o nome, o estado e a fonte do grupo ou do item que produz, se ele já tiver nome `confirmed` ou `game-shows-english`.
 - `scripts/ingest-beach-shells.mjs` grava nas 7 conchas e em Ground beetle o nome e o estado que o mapeador encontra na captura, mesmo que já exista um nome publicado.
-- `scripts/ingest-mvp-catalog.mjs` recria o catálogo inteiro, com todos os termos `unconfirmed`, e não restaura nomes.
+- `scripts/ingest-mvp-catalog.mjs` recria o catálogo inteiro, com todos os termos `unconfirmed`, e não restaura nomes nem recria os termos `unlock`.
 
 Essas ingestões gravam direto em `catalog/catalog.json`, com a versão fixa de cada script, menor que a publicada. Antes de publicar, confira a versão, a data e as notas do manifesto e revise o diff.

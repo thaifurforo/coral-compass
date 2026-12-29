@@ -31,7 +31,7 @@ O MVP é um catálogo consultável com estado pessoal persistido. Ele não lê s
 ### In
 - Aplicativo web, usável em desktop e celular.
 - Busca de item por nome, inclusive busca parcial, no nome em inglês e no nome em pt-BR do jogo. Com o campo vazio, a aba Busca lista o catálogo completo e mostra caixa de quantidade por item.
-- Seleção de idioma do aplicativo, com padrão pt-BR. Todo nome que o jogo mostra segue o idioma escolhido, não só o nome do item: receita, utensílio de cozinha, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina, Domínio, local e demais termos do jogo. Em pt-BR, o texto é o do jogo. Em inglês, é o nome original. No jogo, o menu de fabricação aparece como Criação, e o progresso que libera craft aparece como Domínio.
+- Seleção de idioma do aplicativo, com padrão pt-BR. Todo nome que o jogo mostra segue o idioma escolhido, não só o nome do item: receita, utensílio de cozinha, oferta, altar, grupo de ingrediente, qualidade, estação, Classificação da Cidade, máquina, Domínio, local e demais termos do jogo. Em pt-BR, o texto é o do jogo. Em inglês, é o nome original. No jogo, o menu de fabricação aparece como Criação, e o progresso que libera craft aparece como Domínio.
 - Ficha do item com preço de venda em Basic, Bronze, Silver, Gold e Osmium, quando a qualidade se aplica, ou indicação de que o item não tem qualidade ou não pode ser vendido.
 - Usos do item em receitas de cozinha, do menu Criação e de processamento em máquina, com caminho até a receita.
 - Usos artesanais como fato na ficha, por exemplo Turnip virar picles no Mason jar, derivados da mesma fonte da receita de processamento, sem planejador de máquinas.
@@ -45,7 +45,7 @@ O MVP é um catálogo consultável com estado pessoal persistido. Ele não lê s
 - Marcação de quais máquinas a jogadora já possui.
 - Registro do nível de cada Domínio: Farming, Ranching, Foraging, Mining, Diving, Catching, Fishing e Combat. Em pt-BR, o jogo mostra Agricultura, Pecuária, Coleta, Mineração, Mergulho, Captura, Pesca e Combate.
 - Listas de receitas prontas, quase prontas e bloqueadas.
-- Registro de dia, estação, ano, Town Rank, estufa liberada e fazenda submarina liberada.
+- Registro de dia, estação, ano, Classificação da Cidade, estufa liberada e fazenda subaquática liberada.
 - Calendário de plantio com fatos: dias de crescimento, rebrota, estações, preço base e preço por qualidade, e se a primeira colheita ainda cabe na janela.
 - Persistência no navegador, entre sessões, de doações, ofertas, preferências, inventário, utensílios, máquinas, níveis de Domínio, data, desbloqueios informados e idioma escolhido.
 - Exportação e importação desse estado em arquivo local.
@@ -68,7 +68,7 @@ Entram no catálogo os itens de consulta e crafting: os que tenham pelo menos um
 
 O catálogo cobre culturas de terra, plantas frutíferas, árvores frutíferas, culturas oceânicas, itens doáveis no museu e itens pedidos pelas ofertas do Lake Temple, inclusive ofertas de Guardian.
 
-Todo termo que o jogo nomeia e que o aplicativo mostra guarda o nome original em inglês e o nome em pt-BR como aparece no jogo. Isso inclui item, receita, utensílio de cozinha, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina, Domínio e local do jogo. Guia comunitário, wiki em português e tradução literal não substituem o texto do jogo.
+Todo termo que o jogo nomeia e que o aplicativo mostra guarda o nome original em inglês e o nome em pt-BR como aparece no jogo. Isso inclui item, receita, utensílio de cozinha, oferta, altar, grupo de ingrediente, qualidade, estação, Classificação da Cidade, máquina, Domínio e local do jogo. Guia comunitário, wiki em português e tradução literal não substituem o texto do jogo.
 
 ## 3. Personas
 
@@ -222,17 +222,17 @@ O sistema deve classificar receitas de cozinha, do menu Criação e de processam
 - [ ] CA-53: a classificação muda quando o inventário, os utensílios, as máquinas ou os níveis de Domínio mudam.
 - [ ] CA-54: receita do menu Criação e receita de processamento não exigem utensílio de cozinha.
 - [ ] CA-97: craft do menu Criação cujo desbloqueio pede nível de Domínio só conta como liberado quando o nível informado for maior ou igual ao pedido. Nível não informado não libera esse craft.
-- [ ] CA-98: craft com desbloqueio inicial conta como liberado. Craft cujo requisito já está no MVP, como fazenda submarina liberada, usa essa marcação. Outro requisito, como laboratório, missão, DLC ou amizade, aparece na ficha e não entra como pronto enquanto o MVP não registrar esse desbloqueio.
+- [ ] CA-98: craft com desbloqueio inicial conta como liberado. Craft cujo requisito já está no MVP, como fazenda subaquática liberada, usa essa marcação. Outro requisito, como laboratório, missão, DLC ou amizade, aparece na ficha e não entra como pronto enquanto o MVP não registrar esse desbloqueio.
 
 ### RF-10 — Registrar data e desbloqueios
-O sistema deve permitir informar dia, estação, ano, Town Rank, se a estufa está liberada e se a fazenda submarina está liberada.
+O sistema deve permitir informar dia, estação, ano, Classificação da Cidade, se a estufa está liberada e se a fazenda subaquática está liberada.
 
 **Critérios de aceite**
 - [ ] CA-55: dia aceita somente inteiro de 1 a 28.
 - [ ] CA-56: estação aceita Spring, Summer, Fall e Winter. O nome exibido da estação segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
 - [ ] CA-57: ano aceita inteiro maior ou igual a 1.
-- [ ] CA-58: Town Rank aceita os ranks usados pela fonte para liberar semente. O nome exibido do rank segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
-- [ ] CA-59: estufa e fazenda submarina são marcações independentes de liberado ou não liberado.
+- [ ] CA-58: a Classificação da Cidade aceita os níveis usados pela fonte para liberar sementes. O nome exibido do nível segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
+- [ ] CA-59: estufa e fazenda subaquática são marcações independentes de liberado ou não liberado.
 - [ ] CA-60: data, rank e desbloqueios continuam depois de fechar e reabrir o aplicativo no mesmo navegador.
 - [ ] CA-61: valor fora da faixa é recusado e o último valor válido permanece.
 
@@ -241,25 +241,25 @@ O sistema deve listar o que pode ser plantado na data informada e separar o que 
 
 **Critérios de aceite**
 - [ ] CA-62: a lista inclui culturas de terra, plantas frutíferas e árvores frutíferas.
-- [ ] CA-63: culturas oceânicas entram na lista somente quando a fazenda submarina está marcada como liberada.
+- [ ] CA-63: culturas oceânicas entram na lista somente quando a fazenda subaquática está marcada como liberada.
 - [ ] CA-64: cada linha mostra nome, tipo, dias até a primeira colheita, se rebrota, intervalo de rebrota quando houver, estações, preço Basic e preços por qualidade.
-- [ ] CA-65: semente cujo Town Rank exigido é maior que o rank informado aparece marcada como ainda bloqueada.
+- [ ] CA-65: semente cujo nível exigido na Classificação da Cidade é maior que o nível informado aparece marcada como ainda bloqueada.
 - [ ] CA-66: cultura de terra de uma estação só é viável se a estação atual for a dela e a primeira colheita couber até o dia 28.
 - [ ] CA-67: a wiki conta o dia do plantio no tempo de crescimento. Se a cultura leva N dias e é plantada no dia D, a primeira colheita cai no dia D+N, contado a partir do início da estação; passando de 28, cai na estação seguinte, no dia D+N−28. Ela é viável nessa estação quando D+N for no máximo 28.
 - [ ] CA-68: cultura de duas estações continua viável na segunda estação, mesmo depois do dia 28 da primeira, desde que a colheita caiba nas duas.
 - [ ] CA-69: com a estufa marcada como liberada, cultura de terra não é tratada como morta na virada da estação.
 - [ ] CA-70: árvore frutífera leva 28 dias para amadurecer, não morre fora de estação e só frutifica na estação dela. A lista mostra esses fatos e não a trata como cultura que morre na virada.
 - [ ] CA-71: planta frutífera usa os dias de crescimento e as duas estações informados pela fonte, e morre quando essa janela acaba, salvo na estufa.
-- [ ] CA-72: cultura oceânica não depende da estação e só pode ser plantada na fazenda submarina.
+- [ ] CA-72: cultura oceânica não depende da estação e só pode ser plantada na fazenda subaquática.
 - [ ] CA-73: a lista separa o que é viável do que não amadurece a tempo, com o motivo em texto.
 - [ ] CA-74: a lista não calcula lucro, lucro por dia nem recomendação de qual cultura plantar.
 - [ ] CA-75: exemplo de aceite: no dia 20 de uma estação, cultura de 10 dias que só cresce naquela estação aparece como inviável, porque 20+10 passa de 28. Cultura de 4 dias da mesma estação aparece como viável, porque 20+4 é 24.
 
 ### RF-12 — Persistir o estado pessoal
-O sistema deve persistir, no mesmo navegador, marcações de museu, ofertas do templo, preferências, inventário, utensílios, máquinas, níveis de Domínio, data, Town Rank, desbloqueios e idioma escolhido.
+O sistema deve persistir, no mesmo navegador, marcações de museu, ofertas do templo, preferências, inventário, utensílios, máquinas, níveis de Domínio, data, Classificação da Cidade, desbloqueios e idioma escolhido.
 
 **Critérios de aceite**
-- [ ] CA-76: depois de recarregar a página, doações, ofertas, preferências, inventário, utensílios, máquinas, níveis de Domínio, data, rank, estufa, fazenda submarina e idioma permanecem.
+- [ ] CA-76: depois de recarregar a página, doações, ofertas, preferências, inventário, utensílios, máquinas, níveis de Domínio, data, rank, estufa, fazenda subaquática e idioma permanecem.
 - [ ] CA-77: o catálogo do jogo não depende desse estado pessoal para ser consultado.
 - [ ] CA-78: limpar o estado pessoal não apaga o catálogo.
 
@@ -274,7 +274,7 @@ O sistema deve exportar e importar o estado pessoal em arquivo, para reduzir a p
 - [ ] CA-99: a importação de um arquivo do schema anterior, sem máquinas nem Domínio, restaura o restante e deixa máquinas vazias e Domínios não informados.
 
 ### RF-14 — Selecionar o idioma
-O sistema deve permitir escolher o idioma do aplicativo entre pt-BR e inglês. O padrão é pt-BR. Todo nome do jogo mostrado pelo aplicativo deve aparecer no idioma escolhido. Isso vale para item, receita, utensílio de cozinha, ingrediente, oferta, altar, grupo de ingrediente, qualidade, estação, Town Rank, máquina, Domínio, local do jogo e qualquer outro termo que o jogo nomeia. O texto em pt-BR deve ser o do jogo, não uma tradução literal do inglês. Texto próprio da interface, como botão e mensagem, também acompanha o idioma, mas não é nome do jogo.
+O sistema deve permitir escolher o idioma do aplicativo entre pt-BR e inglês. O padrão é pt-BR. Todo nome do jogo mostrado pelo aplicativo deve aparecer no idioma escolhido. Isso vale para item, receita, utensílio de cozinha, ingrediente, oferta, altar, grupo de ingrediente, qualidade, estação, Classificação da Cidade, máquina, Domínio, local do jogo e qualquer outro termo que o jogo nomeia. O texto em pt-BR deve ser o do jogo, não uma tradução literal do inglês. Texto próprio da interface, como botão e mensagem, também acompanha o idioma, mas não é nome do jogo.
 
 **Critérios de aceite**
 - [ ] CA-84: na primeira abertura, sem idioma salvo, o aplicativo usa pt-BR.
@@ -320,7 +320,7 @@ Cada preço, receita, doação, oferta, regra de plantio e texto do jogo em pt-B
 
 1. A jogadora abre o aplicativo. Na primeira vez, o idioma é pt-BR.
 2. Se quiser, troca o idioma para inglês ou volta para pt-BR.
-3. Informa dia, estação, ano e Town Rank, e marca se a estufa e a fazenda submarina já estão liberadas.
+3. Informa dia, estação, ano e Classificação da Cidade, e marca se a estufa e a fazenda subaquática já estão liberadas.
 4. Busca um item pelo nome em pt-BR do jogo ou pelo nome em inglês e abre a ficha.
 5. Lê preço por qualidade, usos em receita, museu, templo e preferência.
 6. Marca doação de museu, conclui oferta do templo ou altera a preferência vender ou manter.

@@ -89,7 +89,7 @@ const copy = {
     missingGrowth: 'Dias até a primeira colheita: não informado na fonte.',
     missingFact: 'não informado na fonte',
     missingRegrow: 'Rebrota: não informado na fonte.',
-    locked: 'Semente ainda bloqueada pelo Town Rank.',
+    locked: 'Semente ainda bloqueada pela Classificação da Cidade.',
     harvestVerb: 'colhe',
     matureVerb: 'amadurece',
     harvest: ({ verb, sow, sowDay, growth, harvest, harvestDay, years }: HarvestText) =>
@@ -103,7 +103,7 @@ const copy = {
     fruitTree: (growth: number) =>
       `Árvore frutífera leva ${countPt(growth)} para amadurecer, não morre fora de estação e só frutifica na estação dela.`,
     fruitTreeOffSeason: 'Fora da estação dela, a árvore não frutifica.',
-    ocean: 'Cultura oceânica não depende da estação e só pode ser plantada na fazenda submarina.',
+    ocean: 'Cultura oceânica não depende da estação e só pode ser plantada na fazenda subaquática.',
     noRegrow: 'Não rebrota.',
     regrow: (interval: number | null) =>
       interval == null ? 'Rebrota.' : interval === 1 ? 'Rebrota a cada dia.' : `Rebrota a cada ${interval} dias.`,

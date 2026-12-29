@@ -117,6 +117,25 @@ test('deduplica textos de desbloqueio repetidos, preservando a contagem de recei
   assert.equal(result.totals.unlockRecipes, 2);
 });
 
+test('não conta como pendência o desbloqueio com tradução editorial válida', () => {
+  const catalog = fixture();
+  catalog.sources.push({ id: 'editorial', kind: 'editorial' });
+  const unlock = {
+    id: 'unlock', kind: 'unlock', nameEn: 'Reach Town Rank C', namePtBr: 'Alcance a Classificação da Cidade C',
+    ptBrStatus: 'editorial-approved', sourceId: 'source-ok', ptBrSourceId: 'editorial', ptBrReference: 'decisão',
+  };
+  catalog.terms.push(unlock);
+  catalog.recipes[0].unlockTermId = unlock.id;
+
+  const result = auditCatalog(catalog, catalogRoot);
+  assert.equal(result.totals.unlockTexts, 1);
+  assert.equal(result.totals.unlockRecipes, 1);
+  assert.deepEqual(result.gaps.find((gap) => gap.kind === 'unlock')?.recipeIds, ['recipe-b']);
+
+  delete unlock.ptBrReference;
+  assert.equal(auditCatalog(catalog, catalogRoot).totals.unlockRecipes, 2);
+});
+
 test('audita o catálogo corrente com contagens derivadas e sem fixar números históricos', async () => {
   const catalog = JSON.parse(await readFile(path.resolve('catalog/catalog.json'), 'utf8'));
   const result = auditCatalog(catalog, catalogRoot);
