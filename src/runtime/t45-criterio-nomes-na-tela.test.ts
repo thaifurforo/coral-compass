@@ -148,12 +148,15 @@ test('T-61: fatos dos dois itens permanecem vinculados sem usos duplicados', () 
 test.each(['pt-BR', 'en'] as const)('T-61: calendário não mostra couve-de-bruxelas em nenhuma estação em %s', (language) => {
   const rows = []
   for (const season of ['spring', 'summer', 'fall', 'winter'] as const) {
-    expect(setCalendar({ day: 1, season, year: 1, townRank: 'D', greenhouseUnlocked: false, oceanFarmUnlocked: false }, language).ok).toBe(true)
+    const applied = setCalendar({ day: 1, season, year: 1, townRank: 'D', greenhouseUnlocked: false, oceanFarmUnlocked: false }, language)
+    expect(applied.ok).toBe(true)
+    expect(applied.personalState.season).toBe(season)
     const calendar = listPlantings(language)
     rows.push(...calendar.viable, ...calendar.unviable)
   }
   const matches = rows.filter((entry) => entry.itemId === 'brussel-sprouts' || entry.itemId === 'brussel-sprout')
   expect(matches).toEqual([])
+  expect(catalog.plantingFacts.filter((fact) => fact.itemId === 'brussel-sprouts' || fact.itemId === 'brussel-sprout')).toEqual([])
 })
 
 test('T-45 feliz: todo item e toda receita do catálogo abre em pt-BR sem aviso e em inglês com o original', () => {

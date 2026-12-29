@@ -124,7 +124,7 @@ export function validateSeed(catalog, catalogRoot) {
     const wikiTitle = wikiTitleFromOfficialUrl(source?.url)
     if (source?.kind === 'wiki' && !wikiTitle) {
       errors.push(`A fonte wiki do ícone do item ${itemId} precisa apontar para coralisland.wiki.`)
-    } else if (npcTitles.has(wikiTitle)) {
+    } else if (wikiTitle && npcTitles.has(wikiTitle[0].toUpperCase() + wikiTitle.slice(1))) {
       errors.push(`O ícone do item ${itemId} não pode vir da página de um NPC.`)
     }
   }
