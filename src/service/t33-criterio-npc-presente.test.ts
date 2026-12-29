@@ -93,8 +93,8 @@ test('CA-PM-06a.2 feliz: a carga publica NPCs e preferências na versão esperad
     return
   }
 
-  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.4')
-  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.4')
+  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.5')
+  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.5')
   expect(loaded.catalog.npcs?.length).toBeGreaterThan(0)
   expect(loaded.catalog.giftPreferences?.length).toBeGreaterThan(0)
 })
@@ -282,8 +282,8 @@ test('RF-PM-06a.13 e CA-PM-06a.9 feliz: item e grau confirmados usam o texto do 
   const love = resolveDisplayName(terms.get('gift-grade-love')!, 'pt-BR')
   expect(love).toMatchObject({ text: 'Adora', ptBrConfirmed: true, ptBrResolved: true })
 
-  const krakatoa = resolveDisplayName(terms.get('krakatoa')!, 'pt-BR')
-  expect(krakatoa).toMatchObject({ text: 'Krakatoa', ptBrConfirmed: false, ptBrResolved: false })
+  const pending = resolveDisplayName({ id: 'npc-example', kind: 'npc', nameEn: 'Example NPC', namePtBr: null, ptBrStatus: 'unconfirmed', sourceId: 'wiki-official-gifts' }, 'pt-BR')
+  expect(pending).toMatchObject({ text: 'Example NPC', ptBrConfirmed: false, ptBrResolved: false })
 })
 
 test('CA-PM-06a.9 falha: em inglês o aviso de pt-BR não aparece', () => {

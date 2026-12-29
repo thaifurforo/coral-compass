@@ -36,8 +36,8 @@ test('a versão do catálogo sobe em relação a mvp-0.7.0', async () => {
     return
   }
 
-  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.4')
-  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.4')
+  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.5')
+  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.5')
   expect(loaded.catalog.manifest.catalogVersion > 'mvp-0.7.0').toBe(true)
   expect(loaded.catalog.npcs?.length).toBeGreaterThan(0)
   expect(loaded.catalog.giftPreferences?.length).toBeGreaterThan(0)
@@ -100,14 +100,16 @@ test('a relação publicada confere com o snapshot local da wiki quando disponí
       .map((term) => term.id),
   )
   const expected = new Map<string, string>()
+  const npcAliases = new Map([['krakatoa', 'king-krakatoa'], ['miranjani', 'princess-miranjani']])
   const npcIdForName = (name: string) => {
-    const base = name
+    const slug = name
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
       .replace(/['’]/g, '')
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '')
+    const base = npcAliases.get(name) ?? slug
     return reservedTermIds.has(base) ? `${base}-npc` : base
   }
   for (const row of ficha.items ?? []) {

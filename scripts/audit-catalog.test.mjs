@@ -213,26 +213,19 @@ test('receita que produz um grupo não usa a imagem de um membro como atalho', (
   assert.ok(batch.entries.some((entry) => entry.category === 'icons' && entry.id === 'recipe-a'));
 });
 
-test('encaminha nomes duplicados à issue de unificação e só pede revisão do inglês sem evidência', () => {
+test('só pede revisão do inglês sem evidência', () => {
   const catalog = fixture();
   catalog.sources.push({ id: 'game-text', kind: 'game-text', name: 'Conferência na tela' });
   catalog.terms.push(
-    { id: 'krakatoa', kind: 'npc', nameEn: 'Krakatoa', ptBrStatus: 'unconfirmed', sourceId: 'source-ok' },
-    { id: 'king-krakatoa', kind: 'npc', nameEn: 'King Krakatoa', namePtBr: 'Rei Krakatoa', ptBrStatus: 'confirmed', sourceId: 'source-ok', ptBrSourceId: 'game-text' },
     { id: 'proven-english', kind: 'item', nameEn: 'Sea Horse', namePtBr: 'Sea Horse', ptBrStatus: 'game-shows-english', sourceId: 'game-text' },
   );
   const audit = auditCatalog(catalog, catalogRoot);
   const batch = auditScript.buildReviewBatch(audit, 'revisão');
-  const npc = batch.entries.find((entry) => entry.id === 'krakatoa');
 
   assert.equal(audit.totals.englishReview, 2);
   assert.equal(audit.gaps.find((gap) => gap.id === 'proven-english').reason, 'ingles-comprovado');
   assert.ok(!batch.entries.some((entry) => entry.id === 'proven-english'));
   assert.match(batch.entries.find((entry) => entry.id === 'intentional-english').reason, /evidência/i);
-  assert.match(npc.issue, /\/issues\/144$/);
-  assert.match(npc.reason, /Rei Krakatoa/);
-  assert.match(npc.suggestions[0], /Rei Krakatoa/);
-  assert.ok(npc.links.some((link) => link.id === 'king-krakatoa'));
   assert.equal(batch.totals.translations.assessed, catalog.terms.length + 1);
   for (const { assessed, resolved, pending, duplicateRequests } of Object.values(batch.totals)) {
     assert.equal(resolved + pending, assessed);
@@ -242,7 +235,6 @@ test('encaminha nomes duplicados à issue de unificação e só pede revisão do
   const markdown = auditScript.renderReviewBatch(batch);
   assert.match(markdown, /Outro texto.*: _/);
   assert.match(markdown, /imagem.*do próprio jogo ou da wiki oficial/i);
-  assert.match(markdown, /\[.*#144.*\]\(https:\/\/github\.com\/thaifurforo\/coral-compass\/issues\/144\)/);
 });
 
 test('lote vazio exclui nome preservado e aprovação editorial com referência válida', () => {
@@ -312,17 +304,16 @@ test('pede arquivos identificados para ícones de item, grupo e receita sem prod
   }
 });
 
-test('oferece alternativas e campo livre para tradução pendente encaminhada à unificação', () => {
+test('oferece alternativas e campo livre para tradução pendente', () => {
   const catalog = fixture();
   catalog.sources.push({ id: 'game-text', kind: 'game-text' });
   catalog.terms.push(
-    { id: 'krakatoa', kind: 'npc', nameEn: 'Krakatoa', ptBrStatus: 'unconfirmed', sourceId: 'source-ok' },
-    { id: 'king-krakatoa', kind: 'npc', nameEn: 'King Krakatoa', namePtBr: 'Rei Krakatoa', ptBrStatus: 'confirmed', sourceId: 'game-text' },
+    { id: 'npc-example', kind: 'npc', nameEn: 'Example NPC', ptBrStatus: 'unconfirmed', sourceId: 'source-ok' },
   );
 
   const batch = auditScript.buildReviewBatch(auditCatalog(catalog, catalogRoot), 'revisão');
-  const entry = batch.entries.find((candidate) => candidate.id === 'krakatoa');
-  const section = auditScript.renderReviewBatch(batch).split('### Krakatoa')[1]?.split('### ')[0];
+  const entry = batch.entries.find((candidate) => candidate.id === 'npc-example');
+  const section = auditScript.renderReviewBatch(batch).split('### Example NPC')[1]?.split('### ')[0];
 
   assert.ok(entry.suggestions?.length >= 2, 'toda tradução pendente deve oferecer alternativas');
   assert.match(section, /Outro texto ou observação: _+/);

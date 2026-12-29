@@ -48,6 +48,29 @@ test('sem estado salvo devolve documento nulo', () => {
   expect(restored).toEqual({ ok: true, document: null })
 })
 
+test('a leitura reúne os ids antigos de presente sem alterar chaves desconhecidas ou inválidas', () => {
+  const knownGiftFacts = [
+    'krakatoa:cockle:love',
+    'king-krakatoa:cockle:love',
+    'miranjani:archer:like',
+    'npc-novo:item-novo:love',
+    'krakatoa::love',
+    'miranjani:archer:neutral',
+    'krakatoa:cockle:love:extra',
+  ]
+  const storage = createMemoryPersonalStorage({
+    [PERSONAL_STORAGE_KEY]: JSON.stringify({ ...savedState, knownGiftFacts }),
+  })
+
+  expect(createPersonalStateRepository(storage).read()).toEqual({
+    ok: true,
+    document: {
+      ...savedState,
+      knownGiftFacts: ['king-krakatoa:cockle:love', 'princess-miranjani:archer:like', ...knownGiftFacts.slice(3)],
+    },
+  })
+})
+
 test('estado do schema 1 gravado no navegador é lido com máquinas vazias e Domínio não informado', () => {
   const schema1 = {
     schemaVersion: 1,

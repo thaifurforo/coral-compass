@@ -60,7 +60,7 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.4')
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.5')
   assert.equal(catalog.items.length, 1097)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
@@ -328,10 +328,7 @@ test('os nomes conferidos na tela têm o texto, a fonte e os totais por categori
   })
 
   const pending = catalog.terms.filter((term) => term.ptBrStatus === 'unconfirmed')
-  assert.deepEqual(
-    pending.filter((term) => term.kind !== 'unlock').map((term) => term.id).sort(),
-    ['krakatoa', 'miranjani'],
-  )
+  assert.deepEqual(pending, [])
 })
 
 test('os 7 desbloqueios compartilhados têm aprovação editorial, preservam a fonte original e cobrem 22 receitas', () => {
@@ -481,8 +478,8 @@ test('valida fontes próprias dos nomes e aceita fallback legado para fontes ofi
 
 test('editorial-approved exige fonte editorial separada e referência não vazia', () => {
   const catalog = loadCatalog(catalogPath)
-  const term = catalog.terms.find((entry) => entry.ptBrStatus === 'unconfirmed')
-  assert.ok(term)
+  const term = { id: 'npc-example', kind: 'npc', nameEn: 'Example NPC', sourceId: 'wiki-official-gifts' }
+  catalog.terms.push(term)
   catalog.sources.push({ id: 'test-editorial-source', kind: 'editorial', url: 'https://example.test/reference' })
   term.ptBrStatus = 'editorial-approved'
   term.namePtBr = 'Nome revisado'
@@ -524,8 +521,8 @@ test('preserved-name exige fonte preserved-name, referência e NPC com nome idê
 
 test('unconfirmed exige nome vazio e ptBrResolved não presume tradução', () => {
   const catalog = loadCatalog(catalogPath)
-  const term = catalog.terms.find((entry) => entry.ptBrStatus === 'unconfirmed')
-  assert.ok(term)
+  const term = { id: 'npc-example', kind: 'npc', nameEn: 'Example NPC', ptBrStatus: 'unconfirmed', sourceId: 'wiki-official-gifts' }
+  catalog.terms.push(term)
   term.namePtBr = 'Tradução sem confirmação'
   assert.ok(validateSeed(catalog, catalogRoot).some((error) => error.includes(`termo ${term.id}`)))
   term.namePtBr = null

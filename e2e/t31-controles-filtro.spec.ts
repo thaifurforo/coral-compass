@@ -115,6 +115,18 @@ test.describe('T-31 controles de filtro e ordenação', () => {
   })
 
   test('aviso de pt-BR não aparece nos filtros confirmados e aparece no NPC pendente', async ({ page }) => {
+    await page.route('**/catalog.json*', async (route) => {
+      const response = await route.fetch()
+      const catalog = await response.json()
+      const ben = catalog.terms.find((term: { id: string }) => term.id === 'ben')
+      ben.nameEn = 'Example NPC'
+      ben.namePtBr = null
+      ben.ptBrStatus = 'unconfirmed'
+      delete ben.ptBrSourceId
+      delete ben.ptBrReference
+      await route.fulfill({ response, json: catalog })
+    })
+    await page.reload()
     await expect(
       page.getByText('Texto em pt-BR não confirmado. A tela mostra o nome em inglês.'),
     ).toHaveCount(0)
@@ -124,7 +136,7 @@ test.describe('T-31 controles de filtro e ordenação', () => {
     ).toHaveCount(0)
 
     await gotoTab(page, 'presentes')
-    await page.locator('#gift-npc').selectOption('krakatoa')
+    await page.locator('#gift-npc').selectOption({ label: 'Example NPC' })
     await expect(
       page.getByText('Texto em pt-BR não confirmado. A tela mostra o nome em inglês.').first(),
     ).toBeVisible()

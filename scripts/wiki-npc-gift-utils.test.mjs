@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import test from 'node:test'
 import {
   collectGiftPreferencesFromGifting,
@@ -54,4 +58,42 @@ test('não publica item fora do catálogo', () => {
     itemIds: new Set(['banana']),
   })
   assert.equal(rows.length, 0)
+})
+
+test('resolve os dois nomes sem título para os ids canônicos', () => {
+  assert.equal(resolveNpcId('Krakatoa'), resolveNpcId('King Krakatoa'))
+  assert.equal(resolveNpcId('Miranjani'), resolveNpcId('Princess Miranjani'))
+  assert.equal(resolveNpcId('Jovem Krakatoa'), 'jovem-krakatoa')
+})
+
+test('ingestão une grafias da mesma ficha e recusa conflito de grau entre elas', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'coral-npc-gifts-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  for (const dir of ['scripts', 'catalog', '.ingest']) mkdirSync(join(root, dir))
+  for (const file of [
+    'ingest-npc-gifts.mjs', 'wiki-npc-gift-utils.mjs', 'wiki-item-type-utils.mjs',
+    'item-wiki-title-overrides.mjs', 'map-game-ptbr.mjs', 'validate-seed.mjs',
+  ]) {
+    copyFileSync(new URL(file, import.meta.url), join(root, 'scripts', file))
+  }
+  const catalogPath = join(root, 'catalog', 'catalog.json')
+  writeFileSync(catalogPath, JSON.stringify({ terms: [], items: [{ id: 'cockle' }], sources: [] }))
+  const run = (gifting) => {
+    writeFileSync(join(root, '.ingest', 'item-wiki-ficha.json'), JSON.stringify({
+      items: [{ itemId: 'cockle', wikiTitle: 'Cockle', gifting }],
+    }))
+    return spawnSync(process.execPath, [join(root, 'scripts', 'ingest-npc-gifts.mjs')], { encoding: 'utf8' })
+  }
+
+  const success = run({ love: ['Krakatoa', 'King Krakatoa', 'Miranjani'] })
+  assert.equal(success.status, 0, success.stderr)
+  const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
+  assert.deepEqual(catalog.giftPreferences.map(({ npcId, grade }) => [npcId, grade]), [
+    ['king-krakatoa', 'love'], ['princess-miranjani', 'love'],
+  ])
+  assert.equal(catalog.terms.find(({ id }) => id === 'princess-miranjani').nameEn, 'Princess Miranjani')
+
+  const conflict = run({ love: ['Miranjani'], like: ['Princess Miranjani'] })
+  assert.equal(conflict.status, 1)
+  assert.match(conflict.stderr, /Conflito de grau para princess-miranjani e cockle: love versus like/)
 })

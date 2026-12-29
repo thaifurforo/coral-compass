@@ -146,7 +146,7 @@ test('T-45 feliz: graus de presente aparecem com o texto do jogo na aba e na fic
   ])
 })
 
-test('T-45 limite: NPC com título usa o nome da tela, Lily não vira flor e só os dois apelidos pendentes avisam', () => {
+test('T-45 limite: NPC com título usa o nome da tela, Lily não vira flor e o catálogo não tem NPC pendente', () => {
   for (const [id, english, portuguese] of [
     ['chieftain', 'Chieftain', 'Chefe'],
     ['king-krakatoa', 'King Krakatoa', 'Rei Krakatoa'],
@@ -159,14 +159,22 @@ test('T-45 limite: NPC com título usa o nome da tela, Lily não vira flor e só
   }
   expect(itemName('lily', 'pt-BR')?.text).toBe('Lírio')
 
-  const pending = listGiftNpcs('pt-BR').filter((npc) => displayNameWarningVisible(npc.displayName))
-  expect(pending.map((npc) => [npc.id, npc.displayName.text])).toEqual([
-    ['krakatoa', 'Krakatoa'],
-    ['miranjani', 'Miranjani'],
-  ])
-  for (const [id, text] of [['krakatoa', 'Krakatoa'], ['miranjani', 'Miranjani']]) {
-    const gifts = getNpcGifts({ npcId: id, language: 'pt-BR' })
-    expect(gifts.ok && shown(gifts.gifts.npcName)).toEqual({ text, warning: true })
-    expect(npcName(id, 'en')).toEqual({ text, warning: false })
+  expect(listGiftNpcs('pt-BR').filter((npc) => displayNameWarningVisible(npc.displayName))).toEqual([])
+})
+
+test('T-49: os dois personagens aparecem uma vez na lista e têm todos os presentes nos dois idiomas', () => {
+  for (const [id, name, totals] of [
+    ['king-krakatoa', 'Krakatoa', [['love', 7], ['like', 5]]],
+    ['princess-miranjani', 'Miranjani', [['love', 17], ['like', 3]]],
+  ] as const) {
+    for (const language of ['pt-BR', 'en'] as const) {
+      const matches = listGiftNpcs(language).filter((npc) => npc.displayName.text.includes(name))
+      expect(matches.map((npc) => npc.id)).toEqual([id])
+      const result = getNpcGifts({ npcId: id, language })
+      expect(result.ok && result.gifts.groups.map((group) => [group.grade, group.items.length])).toEqual(totals)
+      const shell = getItem({ itemId: 'clam-shell', language })
+      expect(shell.ok && shell.item.giftPreferences.filter((row) => row.npcName.text.includes(name))
+        .map((row) => [row.npcId, row.grade])).toEqual([[id, 'love']])
+    }
   }
 })

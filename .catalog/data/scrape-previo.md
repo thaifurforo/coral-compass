@@ -10,14 +10,25 @@ Definir a captura prévia de dados e assets da wiki oficial em `.ingest/` antes 
 
 Fora: publicar dados, traduzir nomes, escolher ícone na UI, ler save/exportação pessoal, baixar a wiki inteira sem relação com as features e contornar o Cloudflare. A wiki oficial rege os fatos; a Fandom confere divergência, exceto nos presentes de NPC, que seguem a regra por par em `../features/npc-e-presentes.md` (Decidido); pt-BR só com texto do jogo; `.ingest/` fica fora do Git.
 
-## Situação atual
+## Situação na captura
 
 Conferido no código e em `catalog/catalog.json` (`mvp-0.8.0`) em 28/12/2026:
 
 - Catálogo: 1.097 itens, 14 tipos, 570 vínculos item-tipo, 73 NPCs e 1.645 preferências (601 ama, 191 gosta, 340 não gosta, 513 odeia), 394 itens distintos, sem par duplicado nem grau neutro. Termos de 73 NPCs e 4 graus com `ptBrStatus: 'unconfirmed'` e `namePtBr` nulo; `CatalogNpc` é `{ id, termId }`. `GIFT_KNOWLEDGE_FROM_SAVE_ENABLED = false`; leitura de save é de outra frente de trabalho. `catalog/README.md` exclui roupa, móvel, recado e cosmético, salvo receita publicada; tradução e ícones são das issues 132 e 135–138 (outra frente).
 - Captura antiga (`item-wiki-ficha.json`, situação histórica): 1.097 páginas, 577 capturadas e 520 ausentes; das capturadas, 550 têm algum grau de presente, 5 têm o bloco `Gifting` vazio e 22 não têm o bloco; 570 tipos, 569 preços de venda, 545 `How to obtain`. O final guarda wikitext e `ficha` (tipos, infobox, preços, `unlockRequirements`, `growthTime`, `season`, `howToObtain`, `gifting`). A captura antiga guardava o HTML renderizado só no parcial `officialHtml`, e apagá-lo perdia prosa e lojas. A captura de texto de 28/12/2026 não guarda HTML (RF-SCR.3, ver Desvios). Os 89 itens de plantio têm `seed`, `seed_price` e `growth`; 46 têm `regrowth`. O HTML traz prosa e loja (Banana: rendimento de duas frutas, Sam's General Store no rank E), mas `extractOfficialFicha` não promove rendimento, loja, vínculo de semente nem tipo de página. A captura antiga usava `connectOverCDP` em `http://127.0.0.1:9222` e `/w/api.php` (sem `launch()`), partia de `catalog.items` e não tinha páginas de NPC, `Gifting`, namoráveis nem ilustração. Na VM em 28/12/2026, `coralisland.wiki/wiki/Villagers` deu HTTP 403 do Cloudflare e a Fandom `Villagers` deu 404; nada de namorável foi afirmado a partir dessa tentativa. Colisão: `Lily` lida como personagem e `Lily_(flower)` como item; o catálogo usa o override `Lily_(flower)` e a ingestão precisa validar o tipo de página.
 
-### Medição dos presentes universais
+## Conferência da T-49 (29/12/2026)
+
+A captura oficial em `wiki-pages.json` contém [King Krakatoa](https://coralisland.wiki/wiki/King_Krakatoa) (página 2738, revisão 26964) e [Princess Miranjani](https://coralisland.wiki/wiki/Princess_Miranjani) (página 2737, revisão 26962). Os títulos `Krakatoa` e `Miranjani` não aparecem como páginas próprias nem como redirecionamentos no arquivo. `Module:Gifted item/data` (revisão 29242) só lista as grafias com título. Na ficha da princesa, `Heart Events` usa `Miranjani` e diz que ela se apresenta como princesa; na ficha do rei, `Gifts` lista `All Seashells` em `Love`, como nas sete fichas de concha que usam `Krakatoa` sem título. As sete fichas também usam `Miranjani` sem título, em linha com `All Seashells` em `Love` na página da princesa. A evidência da captura e a conferência na tela do jogo da [issue #144](https://github.com/thaifurforo/coral-compass/issues/144) sustentam os dois vínculos.
+
+Conferência individual: nas 32 preferências abaixo, o grau nominal coincide entre `item-wiki-ficha.json` (27/12/2026) e `{{Gifted item}}` em `wiki-pages.json` (29/12/2026). Cada preferência conservou a fonte e o rastro da ficha do item. A linha geral `All Ocean Artisan` em `Like` na página da princesa não especifica graus para geleias individuais; as fichas explicitam `Love` para as nove geleias publicadas.
+
+- **Rei Krakatoa, 12:** ama Clam shell, Cockle, Flame scallop, Junonia shell, Murex, Purple cowry shell e Sunray venus shell; gosta de Goldglow jam, Sea spud jam, Soka jam, Solar core e Sproutfruit jam.
+- **Princesa Miranjani, 20:** ama Black beauty eggplant, Clam shell, Cockle, Coral tall kaya jam, De mer kaya jam, Flame scallop, Goldglow jam, Junonia shell, Kaya jam, Macapuno kaya jam, Murex, Olive jam, Purple cowry shell, Sea spud jam, Soka jam, Sproutfruit jam e Sunray venus shell; gosta de Arapaima, Archer e Solar core.
+
+Os **15** presentes próprios de Miranjani na comparação histórica são os pares nominais oficiais entre os **525** itens encontrados nas duas fontes: 12 `love` e 3 `like`. O catálogo reúne **20** pares oficiais, acrescentando os cinco `love` fora da interseção: Coral tall kaya jam, De mer kaya jam, Kaya jam, Macapuno kaya jam e Olive jam. No catálogo anterior, os mesmos 20 pares estavam divididos entre 9 de `miranjani` e 11 de `princess-miranjani`. A união preserva os 1.645 pares publicados e deixa 71 NPCs em `mvp-0.8.5`.
+
+## Medição dos presentes universais
 
 Recontado com o mesmo método sobre duas capturas: a de 28/12/2026 (`.ingest/wiki-pages.json`, sem as páginas `Fish Test/...`) e a antiga (`.ingest/item-wiki-ficha.json`, só itens capturados). **Os números vigentes são os da captura nova.**
 
@@ -47,7 +58,7 @@ Diferença, item por item (captura antiga para a nova):
 ### Escopo do universal e cálculo derivado
 
 - **Escopo: 71 personagens distintos.** `Module:Gifted item/data` lista 72 nomes. Ratih e Judge Ross não estão no catálogo e ficam fora. Os 70 restantes estão no catálogo. Gort entra por decisão da usuária (ver Decidido), e o total é 71.
-- **Entradas duplicadas:** `krakatoa` (Krakatoa) e `miranjani` (Miranjani) são a mesma personagem que `king-krakatoa` e `princess-miranjani`. Ficam fora do escopo. Têm 16 linhas nominais próprias, das quais 6 em itens universais visíveis. A união depende da refatoração (ver Desvios).
+- **Entradas duplicadas:** a medição histórica excluiu `krakatoa` e `miranjani` como cadastros separados. Esses dois ids tinham 16 linhas nominais próprias, das quais 6 em itens universais visíveis. A [T-49](#conferência-da-t-49-29122026) reuniu os cadastros em 29/12/2026.
 - **Pares:** os pares resolvidos pelo universal não são somados nesta página. A regra por par está em `../features/npc-e-presentes.md` (Decidido), e o cálculo dos pares é da ingestão (T-52, issue 149). Contagens de fonte: 443 itens com universal visível, 139 sem preferência, 333 neutros, 1.149 linhas nominais do escopo.
 - Exemplos com a regra por par (Almond flour, Artichoke, kimchi, cevada e gigante): em `../features/npc-e-presentes.md`, Decidido.
 
@@ -152,7 +163,7 @@ Números:
 - **Pares iguais:** 32.686 de 36.750 (70 personagens × 525 itens), **88,94%**. O total de 36.750 exclui Takeba, que não tem dado na Fandom, e inclui o Gort. Correspondência parcial de `fairy rose` (Miranjani, gosta e ama) conta como igual, porque um dos dois graus coincide com a regra geral.
 - **Pares diferentes:** 4.064, incluídos os 83 do Gort. Desses, 733 vêm da regra do personagem e 3.331 da regra geral dos 48 itens abaixo, na comparação dos 70 personagens.
 - **Presentes próprios na wiki oficial:** Nanda Devi 6, Olan 5, Etna 12, Slamet 5, Tahat 12, Giu 2, Gort 2 (explícitos) e Miranjani 15. Nesses personagens, a diferença concentra-se no que a Fandom lista como próprio. A Fandom lista para cada personagem quase todo item comum (522 de 525) como presente explícito, por isso essa coluna sozinha não diz nada.
-- **Miranjani:** a Fandom traz **51** itens que ela ama (categoria "Loved gift by Miranjani"). A wiki oficial tem 15 presentes próprios dela.
+- **Miranjani:** a Fandom traz **51** itens que ela ama (categoria "Loved gift by Miranjani"). A wiki oficial tem 15 presentes próprios dela nesse recorte comum às duas fontes; veja a [conferência da T-49](#conferência-da-t-49-29122026) para os 20 publicados.
 - **Conflito interno da Fandom:** `fairy rose` tem gosta e ama para Miranjani nas categorias. Ver a proposta em [Decidido](../features/npc-e-presentes.md#decidido).
 - **Gort na Fandom:** 54 ama, 522 gosta, 215 neutro, 186 não gosta, 124 odeia (contagem de categorias de itens, sem a regra geral). A decisão da usuária está em Decidido.
 
@@ -293,7 +304,7 @@ Takeba fica fora da tabela e da soma: não tem categoria nominal de presente na 
 - **Página de personagem:** 92 no texto bruto e 91 fora de comentário. O manifesto de imagens tinha 272 entradas por causa da página `Dateable Character's Recommend`, que repetia cinco arquivos e tinha o infobox só em comentário. Sem ela, são 263 pares.
 - **Imagens ausentes:** o manifesto antigo marcou 8 entradas como ausentes. Duas (`Denali portrait.png` e `Princess Miranjani portrait.png`) existem sob a grafia com sublinhado (`Denali_portrait.png` e `Princess_Miranjani_portrait.png`), que a mesma execução capturou. O protótipo indexava a resposta pela grafia normalizada; quando as duas grafias estavam no mesmo lote, a chave com espaço se perdia. A captura nova normaliza as chaves antes de consultar. Ficam 4 sem arquivo na API.
 - **Lista de personagens (RF-SCR.4, CA-SCR.16):** `Module:Gifted item/data` lista 72 nomes. `Ratih` e `Judge Ross` estão na lista e fora do catálogo; `Ratih` tem página com a frase "does not have gifting preferences" e `Judge Ross` não tem infobox. `Gort` está no catálogo e fora da lista. Ele não tem seção `Gifts` ativa: ela só existe dentro de comentário. Ele entra por decisão da usuária. Escopo: 71 personagens.
-- **`Krakatoa` e `Miranjani`:** entradas do catálogo duplicadas de `King Krakatoa` e `Princess Miranjani` (sem página própria). Ficam fora do escopo de 71 até a união, cuja decisão é da refatoração. A duplicata de `Miranjani` é a da issue 144. Para `Krakatoa`, a conferência é a mesma.
+- **`Krakatoa` e `Miranjani`:** a captura contou 71 páginas de personagens do catálogo, pois os dois cadastros sem título não tinham página própria. A [T-49](#conferência-da-t-49-29122026) resolveu as duplicatas em 29/12/2026.
 - **Página `Gifting`:** não existe. As menções nos documentos do repositório foram corrigidas para a seção `==Gifting==` e para `{{Gifted item}}`.
 - **Rendimento:** 12 frutíferas com dois e 7 com três (19 no total). O número anterior, 13 e 6, estava errado.
 - **Texto igual ao do protótipo (relato da execução):** não verificado de forma independente. O worktree e o CAP têm o mesmo `wiki-pages.json` (SHA-256); a saída do protótipo não foi guardada separadamente, então essa comparação não foi feita.
@@ -305,7 +316,6 @@ Takeba fica fora da tabela e da soma: não tem categoria nominal de presente na 
 - **Aniversário de Jack e Kira:** `birthday` fica `missing` nas duas fichas, como a wiki diz. Texto proposto para a ficha: "Não comemora aniversários." Não é decisão da usuária: a regra vale só para esses dois, com o motivo da própria página.
 - **Lírio:** `lily-flower` e `lily` são a mesma página da wiki (`Lily (flower)`). Proposta: unir em `lily`, migrando as preferências de Charles e Yuri (odeia), o uso artesanal (mel de lírio), o ícone e o vínculo de tipo; depois remover `lily-flower`. A remoção depende dessa migração e da revisão da usuária.
 - **Gosma:** com os 7 grupos aceitos (seis por nome e `any-bar` por inferência), os candidatos sem uso passam de 176 para 173. A diferença são 3 itens cuja única ligação com a Gosma era o grupo `any-monster-essence`, que a página da Gosma não cita. O número depende de `any-bar` ser confirmado.
-- **Entradas duplicadas `krakatoa` e `miranjani`:** proposta de unir às entradas de `king-krakatoa` e `princess-miranjani`, com as 16 linhas nominais próprias revisadas antes. Não decidida.
 
 ## Decidido
 
@@ -393,7 +403,7 @@ Proposta CA-SCR.1 a CA-SCR.19:
 - CA-SCR.8: o caso `Lily` resolve `Lily_(flower)` como item e a página de personagem como NPC; tipo divergente vira `mismatch` no manifesto.
 - CA-SCR.9: para os 89 produtos, registra semente, custo, loja, rank, crescimento, rebrota, estações e rendimento com status. Banana resolve `Banana seedling`, 800, Sam's General Store, rank E e rendimento 2; rendimento não informado fica `missing` no catálogo e não vira 1 como fato. O lucro mínimo usa 1 com indicação (P-SCR2).
 - CA-SCR.10: cada asset baixado existe em `.ingest/assets/`, é imagem válida e tem manifesto com origem, data, tipo, dimensões e hash; asset ausente fica ausente, sem substituto inventado.
-- CA-SCR.11: a captura não altera `catalog/catalog.json`; os 73 NPCs, 1.645 preferências e nomes em pt-BR continuam iguais; `.gitignore` impede `.ingest/` no diff.
+- CA-SCR.11: a captura não altera `catalog/catalog.json`; NPCs, preferências e nomes em pt-BR permanecem iguais aos da versão usada na captura; `.gitignore` impede `.ingest/` no diff.
 - CA-SCR.12: na VM com Cloudflare, o relatório registra HTTP 403, motivo e captura pulada; a captura real só ocorre na máquina da usuária após abrir o Chrome e passar pela verificação.
 - CA-SCR.13: relatórios separam bruto de campo normalizado e não contêm cookie, token, chave, DLL, caminho local, nome de usuário ou dado pessoal.
 - CA-SCR.14: a conferência da Fandom, quando responder, registra divergência sem trocar o valor oficial, salvo nos presentes de NPC, pela regra por par em `../features/npc-e-presentes.md` (Decidido); 404 ou falha não interrompe a captura oficial.
@@ -404,6 +414,8 @@ Proposta CA-SCR.1 a CA-SCR.19:
 - CA-SCR.19: duas execuções seguidas: a segunda refaz a enumeração; página nova entra, página removida sai, e página com cache válido não é buscada de novo. Coberto por `scripts/wiki-capture-texto.test.mjs`.
 
 ## Dados necessários
+
+As contagens da coluna de dados publicados nesta matriz descrevem `mvp-0.8.0`, antes da [T-49](#conferência-da-t-49-29122026) e da revisão de idioma.
 
 "Existe no catálogo?" olha o modelo e o JSON de `mvp-0.8.0`; "Já capturado?" olha a captura local e os scripts atuais.
 
