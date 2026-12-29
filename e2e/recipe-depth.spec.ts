@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 import {
   gotoTab,
   openApp,
+  readPlayerStateBytes,
   resetPlayerState,
   searchItem,
   setItemQuantityInSearch,
@@ -48,6 +49,54 @@ test.describe('profundidade de fichas', () => {
     await page.getByRole('button', { name: 'Voltar às receitas' }).click()
     await expect(page.getByRole('heading', { name: 'Receitas', level: 1 })).toBeVisible()
     await expect(page.locator('#recipe-name')).toHaveValue('Sushi')
+  })
+
+  test('Receitas: troca o idioma com ficha, grupo, busca e erro de ingrediente abertos', async ({ page }) => {
+    const language = page.locator('#language-select')
+    await language.selectOption('en')
+    await language.selectOption('pt-BR')
+    const saved = await readPlayerStateBytes(page)
+    expect(saved).toContain('"language":"pt-BR"')
+
+    await gotoTab(page, 'receitas')
+    const query = page.locator('#recipe-name')
+    await query.fill('Sush')
+    await page.locator('.recipe-row').filter({ hasText: 'Sushi' }).click()
+    const groupPt = page.getByRole('button', { name: 'Qualquer Peixe', exact: true })
+    await groupPt.click()
+    await expect((await groupList(page, groupPt)).getByRole('button', { name: /^(Bacalhau|Peixe-anjo)\./ }))
+      .toHaveText(['Bacalhau', 'Peixe-anjo'])
+    const ricePt = page.getByRole('textbox', { name: 'Quantidade Arroz', exact: true })
+    await ricePt.fill('-1')
+    await ricePt.press('Enter')
+    const alert = page.getByRole('alert')
+    await expect(alert).toHaveText('A quantidade precisa ser um inteiro maior ou igual a zero.')
+    expect(await readPlayerStateBytes(page)).toBe(saved)
+
+    await language.selectOption('en')
+    await expect(page.getByRole('button', { name: 'Back to recipes' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Ingredients' })).toBeVisible()
+    const group = page.getByRole('button', { name: 'Any fish', exact: true })
+    await expect(group).toHaveAttribute('aria-expanded', 'true')
+    await expect((await groupList(page, group)).getByRole('button', { name: /^(Angelfish|Cod)\./ }))
+      .toHaveText(['Angelfish', 'Cod'])
+    await expect(page.getByRole('textbox', { name: 'Quantity Rice', exact: true })).toHaveValue('0')
+    await expect(alert).toHaveText('Quantity must be an integer greater than or equal to zero.')
+    expect(await readPlayerStateBytes(page)).toBe(saved?.replace('"language":"pt-BR"', '"language":"en"'))
+
+    await language.selectOption('pt-BR')
+    await expect(ricePt).toHaveValue('0')
+    await expect(alert).toHaveText('A quantidade precisa ser um inteiro maior ou igual a zero.')
+    await expect(groupPt).toHaveAttribute('aria-expanded', 'true')
+    await expect((await groupList(page, groupPt)).getByRole('button', { name: /^(Bacalhau|Peixe-anjo)\./ }))
+      .toHaveText(['Bacalhau', 'Peixe-anjo'])
+    expect(await readPlayerStateBytes(page)).toBe(saved)
+
+    await language.selectOption('en')
+    await page.getByRole('button', { name: 'Back to recipes' }).click()
+    await expect(query).toHaveValue('Sush')
+    await expect(page.locator('.recipe-row')).toHaveCount(1)
+    await expect(page.locator('.recipe-row')).toContainText('Rice')
   })
 
   test('Busca: Arroz → Usos → Sushi → Qualquer Peixe → Bacalhau → Usos → Sushi → Qualquer Peixe → Salmão, e voltar até a busca', async ({ page }) => {

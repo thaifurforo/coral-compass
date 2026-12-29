@@ -227,7 +227,7 @@ Busca, Receitas, Inventário e Presentes abrem as fichas numa pilha. Voltar tira
 
 Alterar o estoque, abrir um grupo, trocar o idioma ou trocar de aba não dispara a restauração de foco e rolagem da pilha. Enter confirma a quantidade sem tirar o foco do campo. Se o botão de diminuir estiver focado e zerar o estoque, o foco vai para o botão de aumentar da mesma linha, sem rolar. Se zerar o estoque na lista do Inventário remover a linha que tinha o foco, o foco vai para o controle equivalente da linha seguinte, da anterior ou para o título se a lista ficar vazia. A tela só rola se esse destino estiver fora da área visível, e só o necessário para mostrá-lo. A regra vale em desktop e em 360 px, com teclado ou clique.
 
-A troca de idioma fecha uma ficha aberta em Receitas. Preservar essa ficha fica na issue #155.
+A troca de idioma mantém a busca, a ficha aberta em Receitas, a lista de ingredientes expandida e o aviso de quantidade, com os textos no novo idioma.
 
 ## 6. Estados comuns
 
@@ -265,6 +265,8 @@ Carregamento do catálogo é local e curto. Mesmo assim, a abertura não pode pa
 ## 8. Idioma na interface
 
 Textos de botão, estado, mensagem e rótulo acessível acompanham o idioma. Erro de gravação e de carga do catálogo é escolhido pelo código do erro, não pela mensagem interna. A interface não traduz nomes do jogo. O catálogo resolve os nomes conforme domínio: o jogo local precede a wiki oficial, e só demonstração do jogo comprova texto localizado. Quando faltar comprovação, a coleta usa lote manual com sugestões e campo livre ou pede imagem. Nunca usa ilustração representativa. A Fandom só confere divergência. Nomes editoriais aprovados e preservados aparecem apenas com a referência registrada exigida pelo contrato.
+
+O aviso de falha de gravação aparece uma vez, permanece no topo da janela durante a rolagem e é anunciado a cada nova falha. Em janelas pequenas ou com zoom, o aviso tem altura limitada e pode ser rolado pelo teclado para ler a mensagem inteira. A validação de quantidade continua junto ao campo.
 
 ## 9. Gate de arquitetura
 

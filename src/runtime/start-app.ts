@@ -34,6 +34,7 @@ export type StartedApp = {
 
 export type FailedStart = {
   ok: false
+  language: AppLanguage
   error: CatalogLoadError
 }
 
@@ -61,17 +62,17 @@ export type { PersonalExportFile, PersonalStateError, PlayerState } from '../typ
 export async function startApp(options: StartAppOptions = {}): Promise<StartAppResult> {
   const reader = options.catalogReader ?? createBrowserCatalogReader()
   const loaded = await loadCatalog(reader)
+  const restored = resolvePersonalStateRepository(options).read()
+  const personalState = restored.ok && restored.document ? restored.document : emptyPersonalState()
 
   if (!loaded.ok) {
     clearAppSession()
     clearCalendarSession()
-    return loaded
+    return { ...loaded, language: personalState.language }
   }
 
   resetItemListControls()
 
-  const restored = resolvePersonalStateRepository(options).read()
-  const personalState = restored.ok && restored.document ? restored.document : emptyPersonalState()
   const persistenceError = restored.ok ? null : restored.error
   rememberCalendarSession(loaded.catalog, personalState, options)
 

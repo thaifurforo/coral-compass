@@ -8,7 +8,8 @@ import {
 import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
-import { personalErrorText, type WriteError } from './error-text.ts'
+import { personalErrorText } from './error-text.ts'
+import { useReportWriteError } from './personal-write.ts'
 import { MarkStateButton } from './MarkStateButton.tsx'
 import { QuantityField } from './QuantityField.tsx'
 import { sheetControlKey } from './sheet-stack.ts'
@@ -78,15 +79,16 @@ export function ItemSheetScreen({
   backLabel?: string
 }) {
   const text = copy[language]
-  const [persistError, setPersistError] = useState<WriteError | null>(null)
+  const [validationError, setValidationError] = useState<{ message: string } | null>(null)
+  const reportWriteError = useReportWriteError()
   const result = getItem({ itemId, language })
 
   function applyWrite(next: ReturnType<typeof setPreference>) {
     if (!next.ok) {
-      setPersistError(next.error)
+      setValidationError(reportWriteError(next.error))
       return
     }
-    setPersistError(null)
+    setValidationError(null)
     onStartedChange(next.started)
   }
 
@@ -123,7 +125,7 @@ export function ItemSheetScreen({
         </div>
       </div>
 
-      {persistError ? <p className="alert" role="alert">{personalErrorText(persistError, language)}</p> : null}
+      {validationError ? <p className="alert" role="alert">{personalErrorText(validationError, language)}</p> : null}
 
       <section className="sheet-block">
         <h2>{text.stockTitle}</h2>

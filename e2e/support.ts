@@ -27,6 +27,10 @@ const TABS_NAV = {
 export type TabKey = keyof typeof TAB_LABELS_PT
 export type E2eUiLanguage = keyof typeof TABS_NAV
 
+export function readPlayerStateBytes(page: Page) {
+  return page.evaluate((key) => localStorage.getItem(key), PLAYER_STATE_STORAGE_KEY)
+}
+
 export async function resetPlayerState(page: Page) {
   await page.goto('/')
   await page.evaluate((key) => {

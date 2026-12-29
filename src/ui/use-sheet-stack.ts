@@ -19,7 +19,8 @@ export function useSheetStack() {
     if (transition.kind === 'open') {
       const title = sheetTitle()
       if (title) {
-        window.scrollTo(0, sheetTopOffset(title))
+        const sheet = title.closest('section') ?? title
+        sheet.scrollIntoView({ block: 'start', inline: 'nearest' })
         focusTitle(title)
       }
     } else if (transition.kind === 'back') {
@@ -66,11 +67,6 @@ function findControl(controlKey: string): HTMLElement | null {
   return Array.from(controls).find((control) => control.dataset.sheetControl === controlKey) ?? null
 }
 
-function sheetTopOffset(title: HTMLElement): number {
-  const sheet = title.closest('section') ?? title
-  return sheet.getBoundingClientRect().top + window.scrollY
-}
-
 export function focusTitle(title: HTMLElement) {
   title.tabIndex = -1
   title.focus({ preventScroll: true })
@@ -78,8 +74,11 @@ export function focusTitle(title: HTMLElement) {
 
 export function revealFocusTarget(target: HTMLElement) {
   const { top, bottom, left, right } = target.getBoundingClientRect()
-  const { clientHeight, clientWidth } = document.documentElement
-  if (top < 0 || bottom > clientHeight || left < 0 || right > clientWidth) {
+  const root = document.documentElement
+  const { scrollPaddingTop, scrollPaddingBottom } = getComputedStyle(root)
+  const topPadding = Number.parseFloat(scrollPaddingTop) || 0
+  const bottomPadding = Number.parseFloat(scrollPaddingBottom) || 0
+  if (top < topPadding || bottom > root.clientHeight - bottomPadding || left < 0 || right > root.clientWidth) {
     target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
 }
