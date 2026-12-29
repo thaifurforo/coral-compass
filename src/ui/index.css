@@ -548,12 +548,23 @@ h1 {
   place-items: center;
 }
 
+:root:has(.persistence-alert) {
+  scroll-padding-top: calc(var(--persistence-alert-height, 0px) + 4px);
+  scroll-padding-bottom: 4px;
+}
+
 .persistence-alert {
   position: sticky;
   top: 0;
   z-index: 1;
+  max-height: 36dvh;
+  overflow: auto;
   padding: var(--space) var(--space-screen);
   overflow-wrap: anywhere;
+}
+
+.persistence-alert:focus-visible {
+  outline-offset: -3px;
 }
 
 .alert {

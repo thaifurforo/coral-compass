@@ -138,3 +138,76 @@ test('aviso e controle cabem em 320 × 300 após recusa na limpeza e no Calendá
   await apply.click()
   await expectVisibleAlert(page, alert, apply)
 })
+
+async function showPersistenceAlert(page: Page) {
+  await openApp(page)
+  await openPersonalState(page)
+  await page.getByRole('button', { name: 'Limpar estado' }).click()
+  await blockWrites(page)
+  await page.getByRole('button', { name: 'Confirmar limpeza' }).click()
+  const alert = page.getByRole('alert').filter({ hasText: quota })
+  await expect(alert).toHaveCount(1)
+  return alert
+}
+
+async function partiallyCover(button: Locator) {
+  return button.evaluate((element) => {
+    const notice = document.querySelector('.persistence-alert')!.getBoundingClientRect()
+    window.scrollBy(0, element.getBoundingClientRect().top - notice.bottom + 12)
+    const { top, bottom, left, width } = element.getBoundingClientRect()
+    const x = left + width / 2
+    const y = notice.bottom + 2
+    return { x, y, partial: top < notice.bottom && bottom > y && element.contains(document.elementFromPoint(x, y)) }
+  })
+}
+
+test('clique real na parte visível de um botão parcialmente encoberto abre Configurações', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 500 })
+  await showPersistenceAlert(page)
+  const settings = page.getByRole('button', { name: 'Configurações', exact: true })
+  const { x, y, partial } = await partiallyCover(settings)
+  expect(partial).toBe(true)
+  const before = await page.evaluate(() => window.scrollY)
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  expect(await page.evaluate(() => window.scrollY)).toBe(before)
+  await page.mouse.up()
+  await expect(page.getByRole('heading', { name: 'Configurações', exact: true })).toBeVisible()
+})
+
+test('Tab e Shift+Tab revelam o foco atrás do aviso', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 420 })
+  const alert = await showPersistenceAlert(page)
+  const settings = page.getByRole('button', { name: 'Configurações', exact: true })
+  const exportButton = page.getByRole('button', { name: 'Exportar', exact: true })
+  await settings.focus()
+  expect((await partiallyCover(exportButton)).partial).toBe(true)
+  await page.keyboard.press('Tab')
+  await expectVisibleAlert(page, alert, exportButton)
+  expect((await partiallyCover(settings)).partial).toBe(true)
+  await page.keyboard.press('Shift+Tab')
+  await expectVisibleAlert(page, alert, settings)
+})
+
+test.describe('aviso a 200% de zoom em 320 × 300', () => {
+  // Metade da janela CSS com escala de dispositivo 2 mantém a captura em 320 × 300.
+  test.use({ viewport: { width: 160, height: 150 }, deviceScaleFactor: 2 })
+
+  test('limita a altura e permite ler o texto completo pelo teclado', async ({ page }) => {
+    const alert = await showPersistenceAlert(page)
+    const region = page.locator('.persistence-alert')
+    const box = (await region.boundingBox())!
+    expect(box.height).toBeLessThanOrEqual(60)
+    expect(box.x + box.width).toBeLessThanOrEqual(160)
+    await expect(region).toHaveAttribute('tabindex', '0')
+    await region.focus()
+    await expect(region).toBeFocused()
+    await page.keyboard.press('End')
+    await expect.poll(() => region.evaluate((element) => ({
+      scrolled: element.scrollTop > 0,
+      endVisible: element.scrollTop + element.clientHeight >= element.scrollHeight - 1,
+    }))).toEqual({ scrolled: true, endVisible: true })
+    await expect(alert).toContainText('O catálogo continua disponível.')
+    await page.screenshot({ path: test.info().outputPath('aviso-zoom-200.png') })
+  })
+})

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { rememberAppSession } from '../runtime/app-session.ts'
 import { getCalendarForm, rememberCalendarSession } from '../runtime/calendar.ts'
 import { publicAssetUrl } from '../runtime/public-assets.ts'
@@ -89,6 +89,20 @@ function downloadPersonalFile(file: PersonalExportFile) {
   URL.revokeObjectURL(url)
 }
 
+function observePersistenceAlert(alert: HTMLDivElement | null) {
+  if (!alert) return
+
+  const { style } = document.documentElement
+  const updateHeight = () => style.setProperty('--persistence-alert-height', `${Math.ceil(alert.getBoundingClientRect().height)}px`)
+  updateHeight()
+  const observer = new ResizeObserver(updateHeight)
+  observer.observe(alert)
+  return () => {
+    observer.disconnect()
+    style.removeProperty('--persistence-alert-height')
+  }
+}
+
 export function App() {
   const [started, setStarted] = useState<StartAppResult | null>(null)
   const [language, setLanguage] = useState<UiLanguage>('pt-BR')
@@ -125,13 +139,6 @@ export function App() {
     },
     language,
   )
-
-  useLayoutEffect(() => {
-    const active = document.activeElement
-    if (persistenceError && active instanceof HTMLElement && active !== document.body) {
-      revealFocusTarget(active)
-    }
-  }, [persistenceError, persistenceAttempt, language])
 
   function chooseLanguage(next: string) {
     if (!isAppLanguage(next)) {
@@ -242,11 +249,15 @@ export function App() {
   }
 
   const app = (
-    <div className="app-shell" onFocusCapture={(event) => {
-      if (persistenceError && event.target instanceof HTMLElement) revealFocusTarget(event.target)
+    <div className="app-shell" onKeyUp={(event) => {
+      const { key, target } = event
+      if (persistenceError && (key === 'Tab' || key === 'Enter') &&
+        target instanceof HTMLElement && target.matches(':focus-visible') && !target.closest('.persistence-alert')) {
+        revealFocusTarget(target)
+      }
     }}>
       {persistenceError ? (
-        <div className="status-state persistence-alert">
+        <div className="status-state persistence-alert" ref={observePersistenceAlert} tabIndex={0}>
           <p key={persistenceAttempt} className="alert" role="alert">
             {personalErrorText(persistenceError, language)}
           </p>
