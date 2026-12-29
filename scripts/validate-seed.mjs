@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { wikiTitleFromName, wikiTitleFromOfficialUrl } from './wiki-item-type-utils.mjs'
 
 const STARTING_UTENSILS = [
   'seasoning-set',
@@ -102,6 +103,31 @@ export function validateSeed(catalog, catalogRoot) {
 
   const icons = new Map((catalog.icons ?? []).map((icon) => [icon.termId, icon]))
   const itemTermIds = new Map((catalog.items ?? []).map((item) => [item.id, item.termId]))
+  const npcTitles = new Set((catalog.npcs ?? [])
+    .map((npc) => terms.get(npc.termId)?.nameEn)
+    .filter(hasText)
+    .map(wikiTitleFromName))
+  const itemsByPtBrName = new Map()
+  for (const [itemId, termId] of itemTermIds) {
+    const name = terms.get(termId)?.namePtBr
+    if (hasText(name)) {
+      const key = name.trim().toLocaleLowerCase('pt-BR').normalize('NFC')
+      if (itemsByPtBrName.has(key)) {
+        errors.push(`Nome pt-BR de item repetido: ${name} (${itemsByPtBrName.get(key)}, ${itemId}).`)
+      } else {
+        itemsByPtBrName.set(key, itemId)
+      }
+    }
+    const icon = icons.get(termId)
+    if (icon?.iconStatus !== 'informed') continue
+    const source = sources.get(icon.sourceId)
+    const wikiTitle = wikiTitleFromOfficialUrl(source?.url)
+    if (source?.kind === 'wiki' && !wikiTitle) {
+      errors.push(`A fonte wiki do ícone do item ${itemId} precisa apontar para coralisland.wiki.`)
+    } else if (wikiTitle && npcTitles.has(wikiTitle[0].toUpperCase() + wikiTitle.slice(1))) {
+      errors.push(`O ícone do item ${itemId} não pode vir da página de um NPC.`)
+    }
+  }
   const itemAssets = new Set([...itemTermIds.values()].map((termId) => icons.get(termId)?.assetPath).filter(Boolean))
   for (const recipe of catalog.recipes ?? []) {
     if (recipe.outputGroupId) continue

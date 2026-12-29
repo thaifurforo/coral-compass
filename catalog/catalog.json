@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "catalogVersion": "mvp-0.8.5",
+    "catalogVersion": "mvp-0.8.6",
     "generatedAt": "2026-12-28",
     "notes": "Catálogo com NPCs e preferências de presente pelo campo Gifting da ficha em coralisland.wiki, tipos de item, itens de consulta e crafting, receitas do menu Criação e receitas de processamento. Grupos de ingrediente de mvp-0.6.1 preservados. Grau neutro não entra. Só entra presente cujo item já está no catálogo. Nomes em pt-BR confirmados pelo Game.locres quando disponível."
   },
@@ -437,13 +437,6 @@
       "name": "Jackfruit",
       "kind": "wiki",
       "url": "https://coralisland.wiki/wiki/Jackfruit",
-      "capturedAt": "2026-12-27"
-    },
-    {
-      "id": "wiki-lily",
-      "name": "Lily",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Lily",
       "capturedAt": "2026-12-27"
     },
     {
@@ -5779,13 +5772,6 @@
       "kind": "wiki",
       "url": "https://coralisland.wiki/wiki/Black_beauty_eggplant",
       "capturedAt": "2026-12-27"
-    },
-    {
-      "id": "wiki-brussel-sprout",
-      "name": "Brussel sprout",
-      "kind": "wiki",
-      "url": "https://coralisland.wiki/wiki/Brussel_sprout",
-      "capturedAt": "2026-12-26"
     },
     {
       "id": "wiki-pineapple-jam",
@@ -17626,14 +17612,6 @@
       "sourceId": "game-text-coral-island"
     },
     {
-      "id": "lily-flower",
-      "kind": "item",
-      "nameEn": "Lily (flower)",
-      "namePtBr": "Lírio",
-      "ptBrStatus": "confirmed",
-      "sourceId": "game-text-coral-island"
-    },
-    {
       "id": "marinethorn-blossom-honey",
       "kind": "item",
       "nameEn": "Marinethorn blossom honey",
@@ -18294,14 +18272,6 @@
       "kind": "item",
       "nameEn": "Black beauty eggplant",
       "namePtBr": "Berinjela black beauty",
-      "ptBrStatus": "confirmed",
-      "sourceId": "game-text-coral-island"
-    },
-    {
-      "id": "brussel-sprout",
-      "kind": "item",
-      "nameEn": "Brussel sprout",
-      "namePtBr": "Couve-de-bruxelas",
       "ptBrStatus": "confirmed",
       "sourceId": "game-text-coral-island"
     },
@@ -27249,13 +27219,6 @@
       "museumDonatable": true
     },
     {
-      "id": "brussel-sprout",
-      "termId": "brussel-sprout",
-      "sellable": false,
-      "hasQuality": false,
-      "museumDonatable": false
-    },
-    {
       "id": "brussel-sprouts",
       "termId": "brussel-sprouts",
       "sellable": false,
@@ -30109,13 +30072,6 @@
       "termId": "lily",
       "sellable": true,
       "hasQuality": true,
-      "museumDonatable": false
-    },
-    {
-      "id": "lily-flower",
-      "termId": "lily-flower",
-      "sellable": false,
-      "hasQuality": false,
       "museumDonatable": false
     },
     {
@@ -60081,7 +60037,7 @@
       "recipeId": "recipe-pickled-brussel-sprouts-mason-jar-brussel-sprout",
       "position": 1,
       "quantity": 1,
-      "itemId": "brussel-sprout",
+      "itemId": "brussel-sprouts",
       "groupId": null,
       "alternativeKey": null
     },
@@ -63601,12 +63557,6 @@
       "sourceId": "wiki-artisan"
     },
     {
-      "itemId": "lily-flower",
-      "machineTermId": "bee-house",
-      "productItemId": "lily-honey",
-      "sourceId": "wiki-artisan"
-    },
-    {
       "itemId": "lily",
       "machineTermId": "bee-house",
       "productItemId": "lily-honey",
@@ -66403,7 +66353,7 @@
       "sourceId": "wiki-artisan"
     },
     {
-      "itemId": "brussel-sprout",
+      "itemId": "brussel-sprouts",
       "machineTermId": "mason-jar",
       "productItemId": "pickled-brussel-sprouts",
       "sourceId": "wiki-artisan"
@@ -68644,9 +68594,9 @@
     },
     {
       "termId": "lily",
-      "assetPath": "icons/lily.png",
+      "assetPath": "icons/lily-flower.png",
       "iconStatus": "informed",
-      "sourceId": "wiki-lily"
+      "sourceId": "wiki-lily-flower"
     },
     {
       "termId": "mango",
@@ -72711,12 +72661,6 @@
       "sourceId": "wiki-larkspur"
     },
     {
-      "termId": "lily-flower",
-      "assetPath": "icons/lily-flower.png",
-      "iconStatus": "informed",
-      "sourceId": "wiki-lily-flower"
-    },
-    {
       "termId": "marinethorn-blossom-honey",
       "assetPath": "icons/marinethorn-blossom-honey.png",
       "iconStatus": "informed",
@@ -73213,12 +73157,6 @@
       "assetPath": "icons/black-beauty-eggplant.png",
       "iconStatus": "informed",
       "sourceId": "wiki-black-beauty-eggplant"
-    },
-    {
-      "termId": "brussel-sprout",
-      "assetPath": "icons/brussel-sprout.png",
-      "iconStatus": "informed",
-      "sourceId": "wiki-brussel-sprout"
     },
     {
       "termId": "pineapple-jam",
@@ -94824,12 +94762,6 @@
     },
     {
       "entityKind": "term",
-      "entityId": "lily-flower",
-      "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
-    },
-    {
-      "entityKind": "term",
       "entityId": "marinethorn-blossom-honey",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
@@ -95323,12 +95255,6 @@
     {
       "entityKind": "term",
       "entityId": "black-beauty-eggplant",
-      "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
-    },
-    {
-      "entityKind": "term",
-      "entityId": "brussel-sprout",
       "fieldName": "namePtBr",
       "sourceId": "game-text-coral-island"
     },
@@ -100644,12 +100570,6 @@
     },
     {
       "entityKind": "term",
-      "entityId": "human",
-      "fieldName": "nameEn",
-      "sourceId": "wiki-lily"
-    },
-    {
-      "entityKind": "term",
       "entityId": "herb",
       "fieldName": "nameEn",
       "sourceId": "wiki-tea-leaf"
@@ -102450,8 +102370,8 @@
     },
     {
       "entityKind": "item",
-      "entityId": "lily-flower",
-      "fieldName": "itemType",
+      "entityId": "lily",
+      "fieldName": "icon",
       "sourceId": "wiki-lily-flower"
     },
     {
@@ -106950,7 +106870,7 @@
     },
     {
       "entityKind": "item",
-      "entityId": "lily-flower",
+      "entityId": "lily",
       "fieldName": "giftPreference",
       "sourceId": "wiki-lily-flower"
     },
@@ -110217,10 +110137,6 @@
     {
       "itemId": "lettuce",
       "typeId": "vegetable"
-    },
-    {
-      "itemId": "lily-flower",
-      "typeId": "flower"
     },
     {
       "itemId": "lily-honey",
@@ -118317,7 +118233,7 @@
     },
     {
       "npcId": "charles",
-      "itemId": "lily-flower",
+      "itemId": "lily",
       "grade": "hate",
       "sourceId": "wiki-lily-flower"
     },
@@ -126303,7 +126219,7 @@
     },
     {
       "npcId": "yuri",
-      "itemId": "lily-flower",
+      "itemId": "lily",
       "grade": "hate",
       "sourceId": "wiki-lily-flower"
     },

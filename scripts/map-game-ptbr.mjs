@@ -59,7 +59,6 @@ export const REVIEWED_PTBR = {
   'brussel-sprouts-kimchi': 'Kimchi de couve-de-bruxelas',
   'pickled-brussel-sprouts': 'Couve-de-bruxelas em conserva',
   larkspur: 'Esporinha dobrada',
-  'lily-flower': 'Lírio',
   'large-goat-milk': 'Leite grande de cabra',
   'large-llama-wool': 'Lã grande de lhama',
   'poplar-tree': 'Álamo',

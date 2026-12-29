@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { applyGamePtBr, restorePublishedPtBr, summarizePtBr } from './map-game-ptbr.mjs'
+import { canonicalItemWikiRows } from './item-wiki-title-overrides.mjs'
 import {
   resolveTypeTermId,
   slug,
@@ -66,7 +67,7 @@ if (!Array.isArray(catalog.fieldTraces)) {
   catalog.fieldTraces = []
 }
 
-for (const row of scrape.entries) {
+for (const row of canonicalItemWikiRows(scrape.entries).values()) {
   if (!itemIds.has(row.itemId)) {
     continue
   }

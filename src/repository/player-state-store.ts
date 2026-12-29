@@ -31,6 +31,11 @@ const GIFT_NPC_ID_ALIASES = new Map([
   ['miranjani', 'princess-miranjani'],
 ])
 
+const ITEM_ID_ALIASES = new Map([
+  ['lily-flower', 'lily'],
+  ['brussel-sprout', 'brussel-sprouts'],
+])
+
 function persistError(code: PersonalStateError['code'], message: string): PersonalStateError {
   return { code, message }
 }
@@ -89,22 +94,19 @@ function readKnownGiftFacts(value: unknown): string[] {
   if (!Array.isArray(value) || value.some((entry) => typeof entry !== 'string')) {
     return []
   }
-  const knownFacts: string[] = []
-  const mergedFacts = new Set<string>()
-  for (const key of value as string[]) {
-    const match = /^(krakatoa|king-krakatoa|miranjani|princess-miranjani):([a-z0-9]+(?:-[a-z0-9]+)*):(love|like|dislike|hate)$/.exec(key)
-    if (!match) {
-      knownFacts.push(key)
-      continue
-    }
+  const seen = new Map<string, 'legacy' | 'current'>()
+  return (value as string[]).flatMap((key) => {
+    const match = /^([a-z0-9]+(?:-[a-z0-9]+)*):([a-z0-9]+(?:-[a-z0-9]+)*):(love|like|dislike|hate)$/.exec(key)
+    if (!match) return [key]
     const [, npcId, itemId, grade] = match
-    const currentKey = `${GIFT_NPC_ID_ALIASES.get(npcId) ?? npcId}:${itemId}:${grade}`
-    if (!mergedFacts.has(currentKey)) {
-      mergedFacts.add(currentKey)
-      knownFacts.push(currentKey)
-    }
-  }
-  return knownFacts
+    const currentKey = `${GIFT_NPC_ID_ALIASES.get(npcId) ?? npcId}:${ITEM_ID_ALIASES.get(itemId) ?? itemId}:${grade}`
+    const previous = seen.get(currentKey)
+    const version = currentKey === key ? 'current' : 'legacy'
+    if (version === 'legacy' && previous) return []
+    seen.set(currentKey, version)
+    // O primeiro registro atual pode já ter sido emitido no lugar da chave antiga.
+    return previous === 'legacy' ? [] : [currentKey]
+  })
 }
 
 function readPreferenceRecord(value: unknown): Record<string, 'sell' | 'keep'> | null {
@@ -180,6 +182,25 @@ function readSharedPlayerFields(parsed: Record<string, unknown>): Omit<
 
   if (!inventory || !ownedUtensils || !museumMarks || !offeringMarks || !preferences) {
     return null
+  }
+
+  for (const [oldId, currentId] of ITEM_ID_ALIASES) {
+    if (Object.hasOwn(inventory, oldId)) {
+      const quantity = (inventory[currentId] ?? 0) + inventory[oldId]
+      if (!Number.isSafeInteger(quantity)) {
+        return null
+      }
+      inventory[currentId] = quantity
+      delete inventory[oldId]
+    }
+    if (Object.hasOwn(museumMarks, oldId)) {
+      museumMarks[currentId] = museumMarks[currentId] === true || museumMarks[oldId]
+      delete museumMarks[oldId]
+    }
+    if (Object.hasOwn(preferences, oldId)) {
+      preferences[currentId] ??= preferences[oldId]
+      delete preferences[oldId]
+    }
   }
 
   return {

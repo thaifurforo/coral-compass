@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { canonicalMergedItemName } from './item-wiki-title-overrides.mjs'
 import { applyGamePtBr, restorePublishedPtBr, summarizePtBr } from './map-game-ptbr.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -201,7 +202,7 @@ function canonicalName(name) {
   const trimmed = String(name)
     .replace(/\s*[×x]\s*\d+\s*$/i, '')
     .trim()
-  return NAME_ALIASES[fold(trimmed)] || trimmed
+  return NAME_ALIASES[fold(trimmed)] || canonicalMergedItemName(trimmed)
 }
 
 function parseYield(name) {
@@ -215,19 +216,20 @@ function parseIngredients(text, names = []) {
     const seen = new Set()
     const unique = []
     for (const rawName of names) {
-      const name = canonicalName(rawName.replace(/^File:/i, '').replace(/\.png$/i, ''))
+      const label = rawName.replace(/^File:/i, '').replace(/\.png$/i, '').trim()
+      const name = canonicalName(label)
       const key = fold(name)
       if (!name || seen.has(key)) {
         continue
       }
       seen.add(key)
-      unique.push(name)
+      unique.push({ name, label })
     }
-    return unique.map((name) => {
-      const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    return unique.map(({ name, label }) => {
+      const escaped = [label, name].map((value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')
       const quantityMatch =
-        source.match(new RegExp(`${escaped}\\s*[×x]\\s*(\\d+)`, 'i')) ||
-        source.match(new RegExp(`${escaped}\\s+(\\d+)\\s*x`, 'i'))
+        source.match(new RegExp(`(?:${escaped})\\s*[×x]\\s*(\\d+)`, 'i')) ||
+        source.match(new RegExp(`(?:${escaped})\\s+(\\d+)\\s*x`, 'i'))
       return { name, quantity: quantityMatch ? Number(quantityMatch[1]) : 1 }
     })
   }

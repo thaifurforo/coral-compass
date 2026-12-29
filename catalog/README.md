@@ -1,6 +1,6 @@
 # Catálogo do MVP
 
-Versão: `mvp-0.8.5`
+Versão: `mvp-0.8.6`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26. Os tipos de item foram relidos nessa wiki em 2026-12-27. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. Ícones seguem a ordem jogo local, wiki oficial e anexo manual quando ainda pendentes. As fontes são `game-icon`, `wiki` e `manual-icon`. O arquivo publicado fica em `catalog/icons/`. Item, receita ou termo sem arquivo fica com `iconStatus` `missing`. Ilustração representativa não é usada.
 
@@ -40,7 +40,7 @@ A conferência ao vivo desses fatos, quando o gate pede abrir a ficha em `corali
 
 ## O que entrou
 
-O catálogo publicado tem 1097 itens, 14 tipos de item, 570 vínculos item–tipo pelo campo Type da ficha, 108 receitas do menu Criação e 310 receitas de processamento.
+O catálogo publicado tem 1.095 itens, 14 tipos de item, 569 vínculos item–tipo pelo campo Type da ficha, 108 receitas do menu Criação e 310 receitas de processamento. Em 29/12/2026, a [T-61](https://github.com/thaifurforo/coral-compass/issues/171) reuniu `lily-flower` em `lily` e `brussel-sprout` em `brussel-sprouts`. O ícone do Lírio vem de `Lily (flower)` e a personagem Lily permanece em Presentes. A ficha `Brussel sprouts` informa preço 30; o preço continua sem publicação no catálogo desta versão.
 
 Os tipos vêm do campo Type da ficha em `coralisland.wiki`. Item sem Type publicado fica sem tipo. Um item pode ter mais de um tipo quando a ficha publica mais de um valor. Os grupos de ingrediente publicados em `mvp-0.6.1` permanecem sem republicação nesta versão. Nome de tipo em pt-BR só entra confirmado quando a fonte for o texto do jogo. Os 14 tipos foram confirmados na conferência na tela.
 
@@ -140,7 +140,7 @@ Os grupos são Any gem (Qualquer gema), Any bar (Qualquer barra), Any kelp (Qual
 
 Outros 67 NPCs têm nome próprio sem título e mantêm a grafia original, com `preserved-name`, fonte `npc-preserved-name` e a chave ou a página de referência em `ptBrReference`. Esse estado não afirma que o nome foi conferido na tela.
 
-O catálogo tem 1.667 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name`, 7 `editorial-approved` e nenhum `unconfirmed`. Em 29/12/2026, a [T-49](https://github.com/thaifurforo/coral-compass/issues/144) reuniu os cadastros duplicados de Rei Krakatoa e Princesa Miranjani. Ficaram 71 NPCs e 1.645 preferências de presente. Veja a [conferência na wiki oficial](../.catalog/data/scrape-previo.md#conferência-da-t-49-29122026).
+O catálogo tem 1.665 termos `confirmed`, 72 `game-shows-english`, 67 `preserved-name`, 7 `editorial-approved` e nenhum `unconfirmed`. Em 29/12/2026, a [T-49](https://github.com/thaifurforo/coral-compass/issues/144) reuniu os cadastros duplicados de Rei Krakatoa e Princesa Miranjani. Ficaram 71 NPCs e 1.645 preferências de presente. Veja a [conferência na wiki oficial](../.catalog/data/scrape-previo.md#conferência-da-t-49-29122026).
 
 Cada termo com `ptBrSourceId` tem um só rastro `namePtBr` em `fieldTraces`, com essa mesma fonte. O rastro anterior foi substituído, porque o domínio aceita um rastro por campo.
 
@@ -169,7 +169,7 @@ Execute `npm run audit:catalog` ou `node scripts/audit-catalog.mjs`. O comando l
 
 Cada lacuna identifica a entidade, o campo e o motivo e separa as fontes cadastradas das tentativas e resultados registrados. O relatório distingue tradução sem confirmação, inglês comprovado, evidência insuficiente e fonte ausente. Para ícones, distingue a ausência de imagem no catálogo de um arquivo ausente ou inválido. A verificação local dos PNGs confere a assinatura, as dimensões, a integridade dos blocos e se os dados de imagem descomprimem no tamanho que o cabeçalho declara. Os desbloqueios pendentes são agrupados pelo original e trazem os vínculos e os candidatos divergentes. Se uma receita não tiver PNG utilizável e o produto já tiver, o lote registra um ajuste interno de vínculo. Se os dois não tiverem PNG utilizável, o lote pede um só anexo para o produto.
 
-Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.5`, há 18 alvos de imagem, sendo 11 itens e 7 grupos, nenhuma receita sem ícone e nenhuma tradução pendente. `englishReview` conta todo `game-shows-english`: os 72 atuais foram comprovados na tela em pt-BR e não requerem tradução nem decisão da mantenedora.
+Na revisão da T-43, a auditoria confirmou os totais do inventário preliminar. Havia 95 termos sem confirmação, 72 registros de inglês para revalidar, 7 textos de desbloqueio usados por 22 receitas e 83 alvos de imagem, sendo 70 itens e 13 grupos. Outras 47 receitas tinham vínculo com o produto. A auditoria recalcula os totais a cada execução. Em `mvp-0.8.6`, há 18 alvos de imagem, sendo 11 itens e 7 grupos, nenhuma receita sem ícone e nenhuma tradução pendente. `englishReview` conta todo `game-shows-english`: os 72 atuais foram comprovados na tela em pt-BR e não requerem tradução nem decisão da mantenedora.
 
 ### Como responder ao lote local
 

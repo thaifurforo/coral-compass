@@ -10,6 +10,48 @@ const here = dirname(fileURLToPath(import.meta.url))
 const catalogRoot = join(here, '..', 'catalog')
 const catalogPath = join(catalogRoot, 'catalog.json')
 
+test('recusa nome pt-BR repetido entre itens', () => {
+  const catalog = loadCatalog(catalogPath)
+  catalog.terms.find((term) => term.id === 'turnip').namePtBr = 'Lírio'
+  assert.ok(validateSeed(catalog, catalogRoot).some((error) => /Lírio.+lily.+turnip|Lírio.+turnip.+lily/.test(error)))
+})
+
+test('recusa nomes pt-BR equivalentes em NFC, sem espaços externos e sem diferença de caixa', () => {
+  const catalog = loadCatalog(catalogPath)
+  const term = catalog.terms.find(({ id }) => id === 'turnip')
+  const name = `  ${'LÍRIO'.normalize('NFD')}  `
+  term.namePtBr = name
+  assert.ok(validateSeed(catalog, catalogRoot).some((error) => /Nome pt-BR de item repetido:.*(?:lily.+turnip|turnip.+lily)/.test(error)))
+  assert.equal(term.namePtBr, name)
+})
+
+test('recusa ícone de item cuja fonte é a página de um NPC', () => {
+  const catalog = loadCatalog(catalogPath)
+  catalog.sources = catalog.sources.filter((source) => source.id !== 'wiki-lily')
+  catalog.sources.push({ id: 'wiki-lily', kind: 'wiki', url: 'https://coralisland.wiki/wiki/Lily' })
+  catalog.icons.find((icon) => icon.termId === 'lily').sourceId = 'wiki-lily'
+  assert.ok(validateSeed(catalog, catalogRoot).includes('O ícone do item lily não pode vir da página de um NPC.'))
+})
+
+test('distingue páginas de NPC, ficha da flor e domínio que imita o caminho da wiki', () => {
+  const catalog = loadCatalog(catalogPath)
+  const icon = catalog.icons.find(({ termId }) => termId === 'lily')
+  const source = { id: 'wiki-teste-t61', kind: 'wiki' }
+  catalog.sources.push(source)
+  icon.sourceId = source.id
+  for (const [url, expected] of [
+    ['https://coralisland.wiki/wiki/Lily?oldid=123#Gifts', 'O ícone do item lily não pode vir da página de um NPC.'],
+    ['https://coralisland.wiki/wiki/lily', 'O ícone do item lily não pode vir da página de um NPC.'],
+    ['https://coralisland.wiki/wiki/lily_(flower)', null],
+    ['https://coralisland.wiki/wiki/King%20Krakatoa', 'O ícone do item lily não pode vir da página de um NPC.'],
+    ['https://coralisland.wiki/wiki/Lily_%28flower%29?oldid=123', null],
+    ['https://example.test/coralisland.wiki/wiki/Lily', 'A fonte wiki do ícone do item lily precisa apontar para coralisland.wiki.'],
+  ]) {
+    source.url = url
+    assert.deepEqual(validateSeed(catalog, catalogRoot), expected ? [expected] : [], url)
+  }
+})
+
 test('o semente publicado tem versão, termos obrigatórios, fonte e arquivo de ícone', () => {
   const catalog = loadCatalog(catalogPath)
   const errors = validateSeed(catalog, catalogRoot)
@@ -60,8 +102,8 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.5')
-  assert.equal(catalog.items.length, 1097)
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.6')
+  assert.equal(catalog.items.length, 1095)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
     const term = terms.get(id)

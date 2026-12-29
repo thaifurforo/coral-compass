@@ -51,7 +51,7 @@ Diferença, item por item (captura antiga para a nova):
   - `silver-arowana` (Silver arowana): universal não gosta; neutro Theo e Jim; gosta Bree e Eleanor; odeia Alice, Chaem, Leah, Millie, Paul, Randy e Suki. Sem preferência no catálogo.
 - **Efeitos:** 441 + 2 = 443 itens; não gosta 57 + 1 = 58; odeia 3 + 1 = 4; sem preferência 137 + 2 = 139; exceções neutras 329 + 4 = 333 (Archie, Grog, Theo e Jim). As linhas nominais (1.155) não mudam, porque os dois itens não têm linha no catálogo.
 - **Nada sai e nenhum grau muda** entre as duas capturas.
-- `lily-flower` continua entre os 443: "Lily (flower)" é mapeada para `lily-flower` pelo override, como na ingestão. Não é mudança.
+- Na contagem desta captura, a ficha `Lily (flower)` entrou entre os 443 pelo id `lily-flower`. Desde a T-61, a ingestão usa `lily` para a mesma ficha.
 - Universal neutro: 71 nos itens do catálogo, nas duas capturas. A diferença de 73 para 71 é só o total de páginas (Feather e Gesha coffee bean, fora do catálogo).
 - `Fish Test/Red snapper` e `Fish Test/Snakehead` são páginas de teste e ficam fora dos números.
 
@@ -105,7 +105,7 @@ Conferidos com `node` sobre `.ingest/wiki-pages.json` (captura de texto, 28/12/2
 | Categoria inteira fora | tipos dos 6 itens válidos | `Animal product` já tem 24 itens no catálogo; `Seed` não é tipo do catálogo (sementes não viram itens, P-REF2); `food` não é tipo do catálogo |
 | Itens do catálogo sem página de mesmo nome | título normalizado | 517 de 1.097; ver a conferência abaixo |
 | Lily | `Lily` (infobox `character`) e `Lily (flower)` (infobox `item`, `\|title = Lily`) | a página do item é `Lily (flower)`; semente `Lily seeds`, `seed_price = 60`, rank D |
-| Lírio no catálogo | `catalog.json` | `lily`: plantio, grupos `any-flower` e `any-organic`, venda e qualidade. `lily-flower`: preferências de Charles e Yuri (odeia), uso artesanal (abelheira, mel de lírio), ícone e tipo. As duas entradas usam a mesma página |
+| Lírio no catálogo antes da T-61 | `catalog.json` | `lily`: plantio, grupos `any-flower` e `any-organic`, venda e qualidade. `lily-flower`: preferências de Charles e Yuri (odeia), uso artesanal (abelheira, mel de lírio), ícone e tipo. As duas entradas representam a mesma flor; o ícone antigo de `lily` vinha da página da personagem. |
 | Gosma de Replicação | `Cultivation artisan`, seção "Slime of Replication" | aceita gemas (`gem`), artefatos (`artifact`), fósseis (`fossils`), minérios (`ore`), metais (`metals`), alga (`kelp`) e essência de alga (`Kelp Essences`); o tempo depende do preço do item e o mais raro demora mais; não há tabela |
 | Grupos aceitos pela Gosma (seção 7) | comparação com os 8 candidatos | 7 aceitos: seis por correspondência direta de nome (`any-gem`, `any-fossil`, `any-artifact`, `any-ore`, `any-kelp` e `any-kelp-essence`) e `any-bar` por inferência a partir de "metals", a confirmar. `any-monster-essence` não aparece na página |
 | `any-edible-ingredient` | categoria `Edible ingredients` | 368 páginas; 366 estão no catálogo; fora: Large starlet milk e Small starlet milk. Todas têm `health` na ficha. A categoria vem da predefinição de infobox (`Infobox item` e `Infobox crop`: `{{#if:{{{health\|}}}\|...Edible ingredients}}`) |
@@ -146,7 +146,7 @@ Conferência local em Node.js sobre `wiki-pages.json` e os 1.097 itens do catál
 | `brussel-sprouts` | `Brussel sprouts` (Couve-de-bruxelas): tipo `scavengeable`, grupos `any-vegetable` e `any-organic`, oferta `winter-sesajen`, uso na composteira e cinco preferências publicadas. A ficha oficial é a do plural. Aaliyah usa a grafia `Brussels sprouts` na sua tabela. |
 | `lily` e `lily-flower` | Ambos se referem à ficha `Lily (flower)` e estão fora da fila. `lily` guarda plantio, grupos, venda e qualidade; `lily-flower` guarda presentes, uso artesanal, ícone e tipo. `Lily` sem sufixo é personagem. |
 
-Proposta: conferir no jogo se `brussel-sprout` e `brussel-sprouts` são o mesmo item antes de unificar IDs ou transferir fatos. A unificação de `lily` e `lily-flower` também permanece proposta.
+**Decidido em 29/12/2026 — [T-61](https://github.com/thaifurforo/coral-compass/issues/171):** a Couve-de-bruxelas tem uma ficha oficial (`Brussel sprouts`) e um item de inventário no texto do jogo (`54102`). Fica `brussel-sprouts`, com o ícone e os fatos da ficha e o uso em conserva do id antigo. O id da receita permanece. O Lírio fica em `lily`, com a imagem de `Lily (flower)` e os fatos dos dois cadastros. Charles e Yuri odeiam a flor. A personagem Lily permanece em Presentes. Os ids antigos continuam aceitos na leitura e na importação do estado pessoal.
 
 Há dados de presentes nas tabelas oficiais. Pelo menos 41 itens da fila aparecem pelo nome em seções `Gifts` de personagens. Por exemplo, Agung e Princess Miranjani odeiam `Giant isopod`. `Universal Gifts` traz regras gerais por grupo; `Gem`, `Artifact`, `Fossil` e `Fish` também trazem regras ou exceções na prosa. A ingestão precisa conferir a aplicabilidade desses dados por par. A revisão de 2023 de `Universal Gifts`, por exemplo, diverge da ficha oficial de `Barley`. Os 415 itens da fila com dado na Fandom não são 415 ausências oficiais. Vale a [regra por par](../features/npc-e-presentes.md#regra-por-par-de-presente).
 
@@ -314,7 +314,7 @@ Takeba fica fora da tabela e da soma: não tem categoria nominal de presente na 
 ### Proposta a partir dos fatos (não decidida)
 
 - **Aniversário de Jack e Kira:** `birthday` fica `missing` nas duas fichas, como a wiki diz. Texto proposto para a ficha: "Não comemora aniversários." Não é decisão da usuária: a regra vale só para esses dois, com o motivo da própria página.
-- **Lírio:** `lily-flower` e `lily` são a mesma página da wiki (`Lily (flower)`). Proposta: unir em `lily`, migrando as preferências de Charles e Yuri (odeia), o uso artesanal (mel de lírio), o ícone e o vínculo de tipo; depois remover `lily-flower`. A remoção depende dessa migração e da revisão da usuária.
+- **Lírio:** em 29/12/2026, a T-61 reuniu `lily-flower` em `lily`. O vínculo de tipo e o uso na abelheira foram deduplicados; a flor recebeu seu ícone e os presentes publicados para Charles e Yuri.
 - **Gosma:** com os 7 grupos aceitos (seis por nome e `any-bar` por inferência), os candidatos sem uso passam de 176 para 173. A diferença são 3 itens cuja única ligação com a Gosma era o grupo `any-monster-essence`, que a página da Gosma não cita. O número depende de `any-bar` ser confirmado.
 
 ## Decidido

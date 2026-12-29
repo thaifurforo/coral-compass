@@ -13,21 +13,19 @@ export function slug(name) {
 }
 
 export function wikiTitleFromName(nameEn) {
-  return String(nameEn).trim().replace(/ /g, '_')
+  return String(nameEn).normalize('NFC').replaceAll('_', ' ').trim().replace(/ +/g, '_')
 }
 
 export function wikiTitleFromOfficialUrl(url) {
-  if (!url || !url.includes('coralisland.wiki/wiki/')) {
-    return null
-  }
-  const encoded = url.split('/wiki/')[1]?.split('#')[0]
-  if (!encoded) {
-    return null
-  }
+  if (typeof url !== 'string') return null
   try {
-    return decodeURIComponent(encoded.replace(/\+/g, ' '))
+    const { hostname, protocol, pathname } = new URL(url)
+    if (hostname !== 'coralisland.wiki' || !['https:', 'http:'].includes(protocol) || !pathname.startsWith('/wiki/')) {
+      return null
+    }
+    return wikiTitleFromName(decodeURIComponent(pathname.slice('/wiki/'.length))) || null
   } catch {
-    return encoded.replace(/_/g, ' ')
+    return null
   }
 }
 

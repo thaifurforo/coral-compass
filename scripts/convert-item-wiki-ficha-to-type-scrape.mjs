@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { wikiTitleOverrideForItem } from './item-wiki-title-overrides.mjs'
+import { canonicalItemWikiRows } from './item-wiki-title-overrides.mjs'
 import { typesMatch } from './wiki-item-type-utils.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -12,31 +12,12 @@ if (!inputPath) {
 }
 
 const ficha = JSON.parse(readFileSync(inputPath, 'utf8'))
-const items = ficha.items ?? []
-const pagesByTitle = new Map((ficha.pages ?? []).map((page) => [page.wikiTitle, page]))
-const itemsById = new Map(items.map((row) => [row.itemId, row]))
-
-function officialTypesForEntry(row) {
-  const overrideTitle = wikiTitleOverrideForItem(row.itemId)
-  const wikiTitle = overrideTitle ?? row.wikiTitle
-  if (overrideTitle) {
-    const page = pagesByTitle.get(overrideTitle)
-    if (Array.isArray(page?.ficha?.types) && page.ficha.types.length > 0) {
-      return { wikiTitle, officialTypes: page.ficha.types }
-    }
-    const twin = row.itemId === 'lily' ? itemsById.get('lily-flower') : null
-    if (twin?.types?.length) {
-      return { wikiTitle, officialTypes: twin.types }
-    }
-  }
-  return { wikiTitle, officialTypes: Array.isArray(row.types) ? row.types : [] }
-}
-
-const entries = items.map((row) => {
-  const { wikiTitle, officialTypes } = officialTypesForEntry(row)
-  const overridden = Boolean(wikiTitleOverrideForItem(row.itemId))
-  const fandomTypes = overridden ? [] : Array.isArray(row.fandomTypes) ? row.fandomTypes : []
-  const fandomCaptured = overridden ? false : fandomTypes.length > 0
+const items = canonicalItemWikiRows(ficha.items ?? [], ficha.pages)
+const entries = [...items.values()].map((row) => {
+  const { wikiTitle } = row
+  const officialTypes = Array.isArray(row.types) ? row.types : []
+  const fandomTypes = Array.isArray(row.fandomTypes) ? row.fandomTypes : []
+  const fandomCaptured = fandomTypes.length > 0
   const diverges =
     officialTypes.length > 0 &&
     fandomCaptured &&

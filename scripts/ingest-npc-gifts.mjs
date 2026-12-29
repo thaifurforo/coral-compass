@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { applyGamePtBr, restorePublishedPtBr, summarizePtBr } from './map-game-ptbr.mjs'
+import { canonicalItemWikiRows } from './item-wiki-title-overrides.mjs'
 import {
   collectGiftPreferencesFromGifting,
   giftGradeLabelEn,
@@ -18,7 +19,7 @@ const catalogPath = join(root, 'catalog', 'catalog.json')
 const fichaPath = join(root, '.ingest', 'item-wiki-ficha.json')
 const entriesPath = join(root, '.ingest', 'game-locres', 'entries.json')
 const CAPTURED_AT = '2026-12-27'
-const CATALOG_VERSION = 'mvp-0.8.5'
+const CATALOG_VERSION = 'mvp-0.8.6'
 
 function wikiUrl(title) {
   return `https://coralisland.wiki/wiki/${encodeURIComponent(title.replace(/ /g, '_')).replace(/%2F/g, '/')}`
@@ -74,7 +75,7 @@ const itemIds = new Set(catalog.items.map((item) => item.id))
 const termsById = new Map(catalog.terms.map((term) => [term.id, term]))
 const reservedTermIds = new Set(catalog.terms.map((term) => term.id))
 const sourcesById = new Map(catalog.sources.map((source) => [source.id, source]))
-const fichaByItemId = new Map((ficha.items ?? []).map((row) => [row.itemId, row]))
+const fichaByItemId = canonicalItemWikiRows(ficha.items ?? [], ficha.pages)
 
 if (!Array.isArray(catalog.fieldTraces)) {
   catalog.fieldTraces = []

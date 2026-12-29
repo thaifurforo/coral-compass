@@ -71,6 +71,21 @@ test('a leitura reúne os ids antigos de presente sem alterar chaves desconhecid
   })
 })
 
+test('a leitura só deduplica chaves de presente que receberam uma conversão de id', () => {
+  const kept = ['charles:lily:hate', 'aaliyah:brussel-sprouts:hate', 'king-krakatoa:cockle:love']
+  const current = 'yuri:lily:hate'
+  const storage = createMemoryPersonalStorage({
+    [PERSONAL_STORAGE_KEY]: JSON.stringify({
+      ...savedState,
+      knownGiftFacts: [...kept, current, ...kept, current, 'yuri:lily-flower:hate'],
+    }),
+  })
+  expect(createPersonalStateRepository(storage).read()).toEqual({
+    ok: true,
+    document: { ...savedState, knownGiftFacts: [...kept, current, ...kept, current] },
+  })
+})
+
 test('T-49: leitura do navegador descarta array de presentes com elemento inválido', () => {
   const storage = createMemoryPersonalStorage({
     [PERSONAL_STORAGE_KEY]: JSON.stringify({ ...savedState, knownGiftFacts: ['miranjani:archer:like', 1] }),
@@ -111,6 +126,46 @@ test('estado do schema 1 gravado no navegador é lido com máquinas vazias e Dom
   expect(restored.document?.ownedUtensils).toEqual(['pot'])
   expect(restored.document?.ownedMachines).toEqual([])
   expect(restored.document?.masteryLevels).toEqual(emptyMasteryLevels())
+})
+
+test('a leitura reúne itens antigos sem perder estoque, preferências ou marcações', () => {
+  const state = {
+    ...savedState,
+    inventory: { lily: 2, 'lily-flower': 3, 'brussel-sprout': 4, 'item-novo': 5 },
+    preferences: { 'lily-flower': 'sell', lily: 'keep', 'brussel-sprout': 'sell' },
+    museumMarks: { lily: false, 'lily-flower': true, 'brussel-sprout': false },
+    offeringMarks: { 'winter-sesajen': true },
+    knownGiftFacts: ['charles:lily-flower:hate', 'charles:lily:hate', 'krakatoa:brussel-sprout:love', 'yuri:lily-flower:neutral'],
+  }
+  const storage = createMemoryPersonalStorage({ [PERSONAL_STORAGE_KEY]: JSON.stringify(state) })
+  expect(createPersonalStateRepository(storage).read()).toEqual({
+    ok: true,
+    document: {
+      ...state,
+      inventory: { lily: 5, 'brussel-sprouts': 4, 'item-novo': 5 },
+      preferences: { lily: 'keep', 'brussel-sprouts': 'sell' },
+      museumMarks: { lily: true, 'brussel-sprouts': false },
+      knownGiftFacts: ['charles:lily:hate', 'king-krakatoa:brussel-sprouts:love', 'yuri:lily-flower:neutral'],
+    },
+  })
+})
+
+test('a leitura aceita a soma até o maior inteiro seguro e recusa acima dele', () => {
+  const storage = createMemoryPersonalStorage()
+  const repository = createPersonalStateRepository(storage)
+  const lily = Number.MAX_SAFE_INTEGER - 1
+  for (const oldQuantity of [1, 2]) {
+    storage.setItem(PERSONAL_STORAGE_KEY, JSON.stringify({
+      ...savedState,
+      inventory: { lily, 'lily-flower': oldQuantity },
+    }))
+    const result = repository.read()
+    if (oldQuantity === 1) {
+      expect(result).toMatchObject({ ok: true, document: { inventory: { lily: Number.MAX_SAFE_INTEGER } } })
+    } else {
+      expect(result).toMatchObject({ ok: false, error: { code: 'invalid-document' } })
+    }
+  }
 })
 
 test('quota estourada devolve erro explícito e preserva o documento anterior', () => {
