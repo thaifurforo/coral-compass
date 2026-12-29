@@ -93,8 +93,8 @@ test('CA-PM-06a.2 feliz: a carga publica NPCs e preferências na versão esperad
     return
   }
 
-  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.2')
-  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.2')
+  expect(loaded.catalog.manifest.catalogVersion).toBe('mvp-0.8.3')
+  expect(EXPECTED_CATALOG_VERSION).toBe('mvp-0.8.3')
   expect(loaded.catalog.npcs?.length).toBeGreaterThan(0)
   expect(loaded.catalog.giftPreferences?.length).toBeGreaterThan(0)
 })

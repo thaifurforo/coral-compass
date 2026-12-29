@@ -1,0 +1,75 @@
+import { expect, test, type Locator, type Page } from '@playwright/test'
+import { gotoTab, openApp, resetPlayerState, searchItem } from './support.ts'
+
+const MISSING_ICON = 'O ícone não está no catálogo.'
+
+function searchRow(page: Page, name: string) {
+  return page.locator('.search-result').filter({ has: page.getByText(name, { exact: true }) })
+}
+
+function ingredientRow(page: Page, name: string) {
+  return page.locator('.ingredient-list > .ingredient-row').filter({ has: page.getByText(name, { exact: true }) })
+}
+
+async function openRecipe(page: Page, name: string) {
+  await page.locator('#recipe-name').fill(name)
+  await page.locator('.recipe-row').filter({ has: page.getByText(name, { exact: true }) }).click()
+  await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible()
+}
+
+async function expectLoadedIcon(scope: Locator, name: string, file: string) {
+  const icon = scope.getByRole('img', { name: `Ícone do jogo: ${name}`, exact: true })
+  await expect(icon).toHaveAttribute('src', `/coral-compass/catalog/icons/${file}`)
+  await icon.scrollIntoViewIfNeeded()
+  await expect.poll(() => icon.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+  await expect(scope.getByText(MISSING_ICON)).toHaveCount(0)
+}
+
+async function expectMissingIcon(scope: Locator) {
+  await expect(scope.getByText(MISSING_ICON)).toBeVisible()
+  await expect(scope.getByRole('img')).toHaveCount(0)
+}
+
+test.describe('ícones recuperados', () => {
+  test.beforeEach(async ({ page }) => {
+    await resetPlayerState(page)
+    await openApp(page)
+  })
+
+  test('item recuperado carrega a imagem na lista, na ficha e na receita, com um só pedido', async ({ page }) => {
+    const requests: string[] = []
+    page.on('request', (request) => {
+      if (/\/icons\/(recipe-)?decoy\.png$/.test(request.url())) requests.push(request.url())
+    })
+    await page.reload()
+
+    await searchItem(page, 'Engodo')
+    await expectLoadedIcon(searchRow(page, 'Engodo'), 'Engodo', 'decoy.png')
+    await searchRow(page, 'Engodo').click()
+    await expectLoadedIcon(page.locator('.sheet-heading'), 'Engodo', 'decoy.png')
+
+    await gotoTab(page, 'receitas')
+    await openRecipe(page, 'Engodo')
+    await expectLoadedIcon(page.locator('.sheet-heading'), 'Engodo', 'decoy.png')
+    expect(requests).toHaveLength(1)
+  })
+
+  test('item sem imagem mantém o nome e o aviso na lista e na ficha', async ({ page }) => {
+    await searchItem(page, 'Abóbora em Conserva')
+    await expectMissingIcon(searchRow(page, 'Abóbora em Conserva'))
+    await searchRow(page, 'Abóbora em Conserva').click()
+
+    await expect(page.getByRole('heading', { name: 'Abóbora em Conserva', level: 1 })).toBeVisible()
+    await expectMissingIcon(page.locator('.sheet-heading'))
+  })
+
+  test('grupo com imagem própria mostra o ícone e grupo sem imagem mantém nome e aviso', async ({ page }) => {
+    await gotoTab(page, 'receitas')
+    await openRecipe(page, 'Aroma para criaturas rastejantes')
+    await expectLoadedIcon(ingredientRow(page, 'Qualquer Flor'), 'Qualquer Flor', 'any-flower.png')
+
+    await page.getByRole('button', { name: 'Voltar às receitas' }).click()
+    await openRecipe(page, 'Qualquer gema')
+    await expectMissingIcon(ingredientRow(page, 'Qualquer gema'))
+  })
+})
