@@ -115,8 +115,11 @@ export function ItemSheetScreen({
           {language === 'pt-BR' && !item.displayName.ptBrResolved ? (
             <p className="alert">{text.ptBrUnconfirmed}</p>
           ) : null}
-          {item.icon.status === 'missing' ? <p className="alert">{text.iconMissing}</p> : null}
-          <p className="support">{text.itemSheetIconHint}</p>
+          {item.icon.status === 'missing' ? (
+            <p className="alert">{text.iconMissing}</p>
+          ) : (
+            <p className="support">{text.itemSheetIconHint}</p>
+          )}
         </div>
       </div>
 

@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { crc32, deflateSync } from 'node:zlib'
+import zlib, { crc32, deflateSync } from 'node:zlib'
 import { hasPngStructure } from './audit-catalog.mjs'
 import { applyIconCandidates, ICON_CANDIDATES, resolveIconCandidates } from './ingest-catalog-icons.mjs'
 
@@ -58,8 +59,10 @@ function pngChunk(type, data) {
   return Buffer.concat([length, body, checksum])
 }
 
-function syntheticPng(size, imageData) {
-  const header = Buffer.from([0, 0, 0, size, 0, 0, 0, size, 8, 6, 0, 0, 0])
+function syntheticPng(size, imageData, { width = size, height = size, depth = 8, color = 6 } = {}) {
+  const header = Buffer.from([0, 0, 0, 0, 0, 0, 0, 0, depth, color, 0, 0, 0])
+  header.writeUInt32BE(width, 0)
+  header.writeUInt32BE(height, 4)
   return Buffer.concat([
     Buffer.from('89504e470d0a1a0a', 'hex'),
     pngChunk('IHDR', header),
@@ -201,6 +204,33 @@ test('imagem de dimensão zero é rejeitada e a menor imagem legível é aceita'
   assert.deepEqual(empty.accepted, [])
   assert.equal(reasonOf(empty, 'glue-trap'), 'imagem-ilegivel')
   assert.deepEqual(smallest.accepted.map((entry) => entry.termId), ['glue-trap'])
+})
+
+test('recusa dimensões, cor e profundidade inválidas antes de tentar descomprimir', (t) => {
+  const inflate = t.mock.method(zlib, 'inflateSync')
+  syncBuiltinESMExports()
+  try {
+    for (const header of [
+      { width: 1025 }, { height: 1025 }, { color: 5 }, { depth: 3, color: 0 },
+      { depth: 4, color: 6 }, { depth: 16, color: 3 },
+    ]) {
+      const bytes = syntheticPng(1, deflateSync(Buffer.alloc(1 + 1025 * 4)), header)
+      assert.equal(hasPngStructure(bytes), false, JSON.stringify(header))
+      assert.equal(inflate.mock.callCount(), 0, JSON.stringify(header))
+    }
+    const atLimit = syntheticPng(1, deflateSync(Buffer.alloc(1 + 1024 * 4)), { width: 1024 })
+    assert.equal(hasPngStructure(atLimit), true)
+    assert.equal(inflate.mock.callCount(), 1)
+  } finally {
+    t.mock.restoreAll()
+    syncBuiltinESMExports()
+  }
+})
+
+test('a ingestão registra cabeçalho PNG truncado com motivo específico', () => {
+  const result = resolveIconCandidates(fixture(), [candidate('glue-trap', 'Glue_trap.png', { bytes: png.subarray(0, 24) })])
+  assert.deepEqual(result.accepted, [])
+  assert.equal(reasonOf(result, 'glue-trap'), 'cabecalho-png-truncado')
 })
 
 test('imagem com blocos íntegros e pixels que não decodificam é rejeitada', () => {

@@ -60,7 +60,15 @@ test.describe('ícones recuperados', () => {
     await searchRow(page, 'Abóbora em Conserva').click()
 
     await expect(page.getByRole('heading', { name: 'Abóbora em Conserva', level: 1 })).toBeVisible()
-    await expectMissingIcon(page.locator('.sheet-heading'))
+    const sheet = page.locator('.sheet-heading')
+    await expectMissingIcon(sheet)
+    await expect(sheet.getByText('Este é o ícone do jogo, disponível na wiki.', { exact: true })).toHaveCount(0)
+
+    await page.locator('#language-select').selectOption('en')
+    await expect(sheet.getByRole('heading', { name: 'Pickled pumpkin', exact: true })).toBeVisible()
+    await expect(sheet.getByText('The icon is not in the catalog.', { exact: true })).toBeVisible()
+    await expect(sheet.getByText('This is the game icon, available on the wiki.', { exact: true })).toHaveCount(0)
+    await expect(sheet.getByRole('img')).toHaveCount(0)
   })
 
   test('grupo com imagem própria mostra o ícone e grupo sem imagem mantém nome e aviso', async ({ page }) => {

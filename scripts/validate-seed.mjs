@@ -58,16 +58,33 @@ export function hasNpcTitle(name) {
   return /^(?:Chieftain|King|Queen|Princess)\b/i.test(name.trim())
 }
 
-function sameImage(catalogRoot, assetPath, otherPath) {
-  if (assetPath === otherPath) return true
-  const [file, other] = [assetPath, otherPath].map((path) => join(catalogRoot, path))
-  return existsSync(file) && existsSync(other)
-    && statSync(file).size === statSync(other).size
-    && readFileSync(file).equals(readFileSync(other))
+function informedAsset(icon) {
+  return icon?.iconStatus === 'informed' ? icon.assetPath || null : null
 }
 
 export function validateSeed(catalog, catalogRoot) {
   const errors = []
+  const imageSizes = new Map()
+  const imageBytes = new Map()
+
+  function imageSize(file) {
+    if (!imageSizes.has(file)) imageSizes.set(file, statSync(file, { throwIfNoEntry: false })?.size)
+    return imageSizes.get(file)
+  }
+
+  function readImage(file) {
+    if (!imageBytes.has(file)) imageBytes.set(file, readFileSync(file))
+    return imageBytes.get(file)
+  }
+
+  function sameImage(assetPath, otherPath) {
+    if (assetPath === otherPath) return true
+    const file = join(catalogRoot, assetPath)
+    const other = join(catalogRoot, otherPath)
+    const size = imageSize(file)
+    return size !== undefined && size === imageSize(other) && readImage(file).equals(readImage(other))
+  }
+
   const version = catalog?.manifest?.catalogVersion
   if (typeof version !== 'string' || version.trim() === '') {
     errors.push('O manifesto precisa de catalogVersion.')
@@ -131,20 +148,16 @@ export function validateSeed(catalog, catalogRoot) {
   const itemAssets = new Set([...itemTermIds.values()].map((termId) => icons.get(termId)?.assetPath).filter(Boolean))
   for (const recipe of catalog.recipes ?? []) {
     if (recipe.outputGroupId) continue
-    const productIcon = icons.get(itemTermIds.get(recipe.outputItemId))
-    const recipeIcon = icons.get(recipe.termId)
-    if (!productIcon) continue
-    const matches = productIcon.iconStatus === 'informed' && productIcon.assetPath
-      ? recipeIcon?.iconStatus === 'informed' && recipeIcon.assetPath
-        && sameImage(catalogRoot, recipeIcon.assetPath, productIcon.assetPath)
-      : recipeIcon
+    const productAsset = informedAsset(icons.get(itemTermIds.get(recipe.outputItemId)))
+    const recipeAsset = informedAsset(icons.get(recipe.termId))
+    const matches = productAsset && recipeAsset ? sameImage(recipeAsset, productAsset) : productAsset === recipeAsset
     if (!matches) {
       errors.push(`A receita ${recipe.id} precisa do mesmo ícone do item que produz.`)
     }
   }
   for (const group of catalog.ingredientGroups ?? []) {
     const groupAsset = icons.get(group.termId)?.assetPath
-    if (groupAsset && [...itemAssets].some((asset) => sameImage(catalogRoot, groupAsset, asset))) {
+    if (groupAsset && [...itemAssets].some((asset) => sameImage(groupAsset, asset))) {
       errors.push(`O grupo ${group.id} não pode usar o ícone de um item.`)
     }
   }

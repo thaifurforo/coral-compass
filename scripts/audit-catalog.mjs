@@ -34,6 +34,7 @@ const REVIEW_REASON = {
   'icone-ausente': 'O catálogo não tem um ícone próprio verificável para este alvo.',
   'arquivo-ausente': 'O arquivo PNG registrado não foi encontrado.',
   'arquivo-invalido': 'O arquivo registrado não é um PNG válido no catálogo.',
+  'cabecalho-png-truncado': 'O cabeçalho PNG (IHDR) está truncado.',
   'fonte-ausente': 'A origem do ícone não está registrada corretamente.',
 }
 
@@ -47,6 +48,9 @@ function isCatalogPath(path) {
 }
 
 const PNG_CHANNELS = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }
+const PNG_DEPTHS_BY_COLOR = { 0: [1, 2, 4, 8, 16], 2: [8, 16], 3: [1, 2, 4, 8], 4: [8, 16], 6: [8, 16] }
+// Dobro da maior dimensão dos ícones publicados (512 px por lado).
+const MAX_ICON_DIMENSION = 1024
 const FULL_IMAGE = [[0, 0, 1, 1]]
 const ADAM7_PASSES = [[0, 0, 8, 8], [4, 0, 8, 8], [0, 4, 4, 8], [2, 0, 4, 4], [0, 2, 2, 4], [1, 0, 2, 2], [0, 1, 1, 2]]
 
@@ -71,13 +75,19 @@ function hasPixelData(bytes, imageData) {
 }
 
 export function hasPngStructure(bytes) {
-  if (bytes.length < 45
-    || !bytes.subarray(0, 8).equals(PNG_SIGNATURE)
-    || bytes.readUInt32BE(8) !== 13
-    || bytes.toString('ascii', 12, 16) !== 'IHDR'
-    || bytes.readUInt32BE(16) === 0
-    || bytes.readUInt32BE(20) === 0) {
-    return false
+  return pngStructureIssue(bytes) === null
+}
+
+export function pngStructureIssue(bytes) {
+  if (!bytes.subarray(0, 8).equals(PNG_SIGNATURE)) return 'arquivo-invalido'
+  if (bytes.length < 33) return 'cabecalho-png-truncado'
+
+  const width = bytes.readUInt32BE(16)
+  const height = bytes.readUInt32BE(20)
+  if (bytes.readUInt32BE(8) !== 13 || bytes.toString('ascii', 12, 16) !== 'IHDR'
+    || width < 1 || height < 1 || width > MAX_ICON_DIMENSION || height > MAX_ICON_DIMENSION
+    || !PNG_DEPTHS_BY_COLOR[bytes[25]]?.includes(bytes[24])) {
+    return 'arquivo-invalido'
   }
 
   const imageData = []
@@ -85,17 +95,18 @@ export function hasPngStructure(bytes) {
     const length = bytes.readUInt32BE(offset)
     const dataEnd = offset + 8 + length
     const chunkEnd = dataEnd + 4
-    if (chunkEnd > bytes.length) return false
+    if (chunkEnd > bytes.length) return 'arquivo-invalido'
 
     const type = bytes.toString('ascii', offset + 4, offset + 8)
     if (type === 'IEND') {
-      return chunkEnd === bytes.length && bytes.subarray(offset).equals(PNG_END) && hasPixelData(bytes, imageData)
+      const valid = chunkEnd === bytes.length && bytes.subarray(offset).equals(PNG_END) && hasPixelData(bytes, imageData)
+      return valid ? null : 'arquivo-invalido'
     }
-    if (crc32(bytes.subarray(offset + 4, dataEnd)) !== bytes.readUInt32BE(dataEnd)) return false
+    if (crc32(bytes.subarray(offset + 4, dataEnd)) !== bytes.readUInt32BE(dataEnd)) return 'arquivo-invalido'
     if (type === 'IDAT') imageData.push(bytes.subarray(offset + 8, dataEnd))
     offset = chunkEnd
   }
-  return false
+  return 'arquivo-invalido'
 }
 
 function checkIconFile(catalogRoot, assetPath) {
@@ -109,8 +120,8 @@ function checkIconFile(catalogRoot, assetPath) {
     if (catalogPath === '..' || catalogPath.startsWith(`..${sep}`) || isAbsolute(catalogPath)) {
       return 'arquivo-invalido'
     }
-    if (statSync(file).isFile() && /\.png$/i.test(assetPath) && hasPngStructure(readFileSync(file))) {
-      return null
+    if (statSync(file).isFile() && /\.png$/i.test(assetPath)) {
+      return pngStructureIssue(readFileSync(file))
     }
     return 'arquivo-invalido'
   } catch (error) {
@@ -311,6 +322,7 @@ export function auditCatalog(catalog, catalogRoot) {
     const result = iconIssue(gap.termId)
     const localResult = {
       'arquivo-invalido': 'PNG inválido',
+      'cabecalho-png-truncado': 'cabeçalho PNG (IHDR) truncado',
       'arquivo-ausente': 'PNG registrado não encontrado',
       'icone-ausente': 'nenhum PNG indicado',
     }
@@ -402,7 +414,7 @@ export function auditCatalog(catalog, catalogRoot) {
         entry.kind === 'recipe' && entry.field === 'assetPath' && !links.has(entry.id)).length,
       missingSources: entries.filter((entry) => entry.reason === 'fonte-ausente').length,
       missingIconFiles: entries.filter((entry) => entry.reason === 'arquivo-ausente').length,
-      invalidIconFiles: entries.filter((entry) => entry.reason === 'arquivo-invalido').length,
+      invalidIconFiles: entries.filter((entry) => ['arquivo-invalido', 'cabecalho-png-truncado'].includes(entry.reason)).length,
     },
   }
 }

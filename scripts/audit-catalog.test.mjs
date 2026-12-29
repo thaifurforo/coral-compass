@@ -89,6 +89,19 @@ test('rejeita PNG sem bloco IDAT', async () => {
   }
 });
 
+test('registra cabeçalho PNG truncado com motivo específico', async (t) => {
+  const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'coral-audit-'));
+  t.after(() => rm(tempRoot, { recursive: true, force: true }));
+  const catalog = fixture();
+  const header = await readFile(path.join(catalogRoot, 'icons', 'turnip.png'));
+  await writeFile(path.join(tempRoot, 'missing.png'), header.subarray(0, 24));
+
+  const result = auditCatalog(catalog, tempRoot);
+
+  assert.ok(result.gaps.some((gap) => gap.kind === 'item' && gap.id === 'product' && gap.reason === 'cabecalho-png-truncado'));
+  assert.equal(result.totals.invalidIconFiles, 2);
+});
+
 test('separa tradução ausente, fonte inexistente e inglês intencional', () => {
   const result = auditCatalog(fixture(), catalogRoot);
   const gapFor = (id, field) => result.gaps.find((gap) => gap.id === id && gap.field === field);
