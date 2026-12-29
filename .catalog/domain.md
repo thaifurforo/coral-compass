@@ -21,7 +21,7 @@ CREATE TABLE knowledge_source (
 
 CREATE TABLE game_term (
   id TEXT PRIMARY KEY,
-  kind TEXT NOT NULL, -- item | recipe | utensil | offering | altar | ingredient-group | item-type | quality | season | town-rank | machine | mastery | place | npc | gift-grade
+  kind TEXT NOT NULL, -- item | recipe | utensil | offering | altar | ingredient-group | item-type | quality | season | town-rank | machine | mastery | place | npc | gift-grade | unlock
   name_en TEXT NOT NULL,
   name_pt_br TEXT,
   pt_br_status TEXT NOT NULL, -- confirmed | game-shows-english | editorial-approved | preserved-name | unconfirmed
@@ -118,12 +118,14 @@ CREATE TABLE recipe (
   unlock_kind TEXT, -- mastery | initially | lab | oracle | quest | harvest | mine | ocean-farm | other
   unlock_mastery_id TEXT,
   unlock_level INTEGER,
-  unlock_text TEXT,
+  unlock_text TEXT, -- original da fonte
+  unlock_term_id TEXT, -- termo unlock do desbloqueio compartilhado; ausente em Domínio
   processing_time TEXT,
   processing_time_status TEXT, -- informed | missing
   output_item_id TEXT NOT NULL,
   output_quantity INTEGER NOT NULL,
-  FOREIGN KEY (term_id) REFERENCES game_term(id)
+  FOREIGN KEY (term_id) REFERENCES game_term(id),
+  FOREIGN KEY (unlock_term_id) REFERENCES game_term(id)
 );
 
 CREATE TABLE recipe_ingredient (
@@ -293,7 +295,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 
 ## Relacionamentos
 
-- Um `GameTerm` nomeia um item, receita, utensílio, oferta, altar, grupo de ingrediente, tipo de item, qualidade, estação, rank, máquina, Domínio, local, NPC ou grau de presente.
+- Um `GameTerm` nomeia um item, receita, utensílio, oferta, altar, grupo de ingrediente, tipo de item, qualidade, estação, rank, máquina, Domínio, local, NPC, grau de presente ou desbloqueio compartilhado.
 - Um `Npc` tem termo próprio. `gift_preference` liga `npc_id`, `item_id` e `grade`. Só entram itens que já existem em `item`. Preferência neutra ou não publicada na fonte não entra no catálogo.
 - Um `GameIcon` pertence ao termo de item, receita, grupo de ingrediente, utensílio ou máquina. O caminho só existe quando `icon_status` for `informed`.
 - Um item pode ter preços por qualidade, usos artesanais, fato de plantio, marca de museu e preferência.
@@ -325,6 +327,7 @@ Preferência ausente significa “sem preferência”. Quantidade ausente signif
 - Quase pronta: faltam no máximo 2 ingredientes distintos, ou falta só o utensílio, a máquina ou o Domínio. Faltar um desses requisitos e 1 ou 2 ingredientes continua quase pronta. Faltar 3 ou mais ingredientes distintos é bloqueada.
 - Falta de quantidade conta como falta daquele ingrediente.
 - Receita do menu Criação e receita de processamento não exigem utensílio de cozinha.
+- Desbloqueio compartilhado de receita do menu Criação aponta para um termo `unlock` em `unlockTermId`, opcional. O `nameEn` do termo é igual ao `unlockText`, que continua guardando o original da fonte. O Service resolve o nome uma vez, com a regra de nome exibido, e devolve o mesmo `unlockName` na lista e na ficha. Domínio não usa esse termo: o nome é composto pelo Domínio e pelo nível. Sem termo, vale o original como não confirmado. O termo só nomeia o desbloqueio; quem libera o craft é `unlockKind`.
 - Craft do menu Criação com requisito de Domínio só libera quando o nível informado for maior ou igual ao pedido. Nível não informado não libera.
 - Craft com desbloqueio inicial conta como liberado. Fazenda submarina já registrada no MVP cobre o requisito de fazenda submarina. Laboratório, missão, DLC e amizade aparecem na ficha e não entram como prontos enquanto o MVP não registrar esse desbloqueio.
 - Sem rendimento informado na fonte, a receita não entra no catálogo.

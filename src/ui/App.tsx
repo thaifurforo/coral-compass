@@ -17,6 +17,7 @@ import { getGiftScope } from '../runtime/gift-settings.ts'
 import { CalendarScreen } from './CalendarScreen.tsx'
 import { copy } from './copy.ts'
 import { dateSummaryText, type UiLanguage } from './date-summary.ts'
+import { catalogErrorText, personalErrorText, type WriteError } from './error-text.ts'
 import { GiftsScreen } from './GiftsScreen.tsx'
 import { InventoryScreen } from './InventoryScreen.tsx'
 import { RecipesScreen } from './RecipesScreen.tsx'
@@ -90,7 +91,7 @@ export function App() {
   const [tab, setTab] = useState<TabId>('busca')
   const [personalOpen, setPersonalOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
-  const [personalMessage, setPersonalMessage] = useState<string | null>(null)
+  const [personalError, setPersonalError] = useState<WriteError | null>(null)
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false)
 
   useEffect(() => {
@@ -165,11 +166,11 @@ export function App() {
   function handleDownloadCopy() {
     const exported = exportPlayerState()
     if (!exported.ok) {
-      setPersonalMessage(exported.error.message)
+      setPersonalError(exported.error)
       return
     }
     downloadPersonalFile(exported.file)
-    setPersonalMessage(null)
+    setPersonalError(null)
   }
 
   async function handleImportFile(file: File | undefined) {
@@ -180,26 +181,24 @@ export function App() {
     const contents = await file.text()
     const imported = importPlayerState(contents)
     if (!imported.ok) {
-      setPersonalMessage(
-        imported.error.code === 'invalid-file' ? text.invalidImport : imported.error.message,
-      )
+      setPersonalError(imported.error)
       return
     }
 
     applyPersonalState(imported.personalState)
-    setPersonalMessage(null)
+    setPersonalError(null)
     setClearConfirmOpen(false)
   }
 
   function handleClearState() {
     const cleared = clearPlayerState()
     if (!cleared.ok) {
-      setPersonalMessage(cleared.error.message)
+      setPersonalError(cleared.error)
       return
     }
 
     applyPersonalState(cleared.personalState)
-    setPersonalMessage(null)
+    setPersonalError(null)
     setClearConfirmOpen(false)
   }
 
@@ -244,7 +243,7 @@ export function App() {
             onClick={() => {
               setPersonalOpen(true)
               setSettingsOpen(false)
-              setPersonalMessage(null)
+              setPersonalError(null)
               setClearConfirmOpen(false)
             }}
           >
@@ -280,7 +279,9 @@ export function App() {
       <main className="content">
         {started?.ok && started.persistenceError ? (
           <section className="status-state">
-            <p className="alert">{started.persistenceError.message}</p>
+            <p className="alert" role="alert">
+              {personalErrorText(started.persistenceError, language)}
+            </p>
           </section>
         ) : null}
         {!started ? (
@@ -334,7 +335,7 @@ export function App() {
                 type="button"
                 onClick={() => {
                   setClearConfirmOpen(true)
-                  setPersonalMessage(null)
+                  setPersonalError(null)
                 }}
               >
                 {text.clearState}
@@ -357,11 +358,17 @@ export function App() {
                 </div>
               </div>
             ) : null}
-            {personalMessage ? <p className="alert">{personalMessage}</p> : null}
+            {personalError ? (
+              <p className="alert" role="alert">
+                {personalErrorText(personalError, language)}
+              </p>
+            ) : null}
           </section>
         ) : !started.ok ? (
           <section className="status-state">
-            <p className="alert">{started.error.message}</p>
+            <p className="alert" role="alert">
+              {catalogErrorText(started.error, language)}
+            </p>
           </section>
         ) : tab === 'busca' ? (
           <SearchScreen
@@ -422,7 +429,6 @@ export function App() {
           />
         ) : (
           <CalendarScreen
-            key={language}
             language={language}
             onCalendarSaved={(date) => {
               setStarted((current) => {

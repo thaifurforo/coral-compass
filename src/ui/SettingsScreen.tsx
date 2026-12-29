@@ -4,6 +4,7 @@ import type { StartedApp } from '../runtime/start-app.ts'
 import type { GiftScope } from '../types/player-state.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
+import { personalErrorText, type WriteError } from './error-text.ts'
 
 type SettingsScreenProps = {
   language: UiLanguage
@@ -21,7 +22,7 @@ export function SettingsScreen({
   onBack,
 }: SettingsScreenProps) {
   const text = copy[language]
-  const [persistError, setPersistError] = useState<string | null>(null)
+  const [persistError, setPersistError] = useState<WriteError | null>(null)
 
   function chooseScope(next: GiftScope) {
     if (next === giftScope) {
@@ -29,7 +30,7 @@ export function SettingsScreen({
     }
     const result = setGiftScope(next, { started })
     if (!result.ok) {
-      setPersistError(result.error.message)
+      setPersistError(result.error)
       return
     }
     setPersistError(null)
@@ -65,7 +66,7 @@ export function SettingsScreen({
           <label htmlFor="gift-scope-save">{text.giftScopeSave}</label>
         </div>
       </fieldset>
-      {persistError ? <p className="alert">{persistError}</p> : null}
+      {persistError ? <p className="alert" role="alert">{personalErrorText(persistError, language)}</p> : null}
     </section>
   )
 }

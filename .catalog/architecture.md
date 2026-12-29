@@ -103,7 +103,7 @@ No GitHub Pages, o aplicativo, o catálogo e os ícones ficam sob `/coral-compas
 ### `startApp`
 Entrada: nenhuma.
 Saída: idioma, estado pessoal, versão do catálogo.
-Erro: catálogo ausente ou inválido. A tela explica a falha e não inventa itens.
+Erro: catálogo ausente, inválido ou de outra versão, com `code` `unreadable`, `invalid` ou `version-mismatch`. A tela explica a falha no idioma atual pelo código e não inventa itens.
 
 ### `setLanguage`
 Entrada: `{ language: "pt-BR" | "en" }`
@@ -166,7 +166,7 @@ Saída das máquinas: cada máquina do catálogo, se está marcada e a referênc
 Saída dos Domínios: cada Domínio do catálogo, o nível gravado ou não informado, e o nome de exibição.
 
 ### `listRecipeReadiness`
-Saída: receitas prontas, quase prontas e bloqueadas, com o que falta, o nome de exibição e a referência do ícone da receita.
+Saída: receitas prontas, quase prontas e bloqueadas, com o que falta, o nome de exibição, a referência do ícone da receita e `unlockName`, o nome do desbloqueio quando for do menu Criação ou `null`. É o mesmo nome que `getRecipe` devolve.
 
 ### `setCalendar`
 Entrada: `{ day, season, year, townRank, greenhouseUnlocked, oceanFarmUnlocked }`

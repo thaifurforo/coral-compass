@@ -28,7 +28,7 @@ const SEASON_FALLBACK: Record<CalendarSeasonId, string> = {
 const messages = {
   'pt-BR': {
     day: 'Dia precisa ser um inteiro de 1 a 28.',
-    season: 'Estação precisa ser Spring, Summer, Fall ou Winter.',
+    season: (names: string[]) => `Estação precisa ser ${names.slice(0, -1).join(', ')} ou ${names.at(-1)}.`,
     year: 'Ano precisa ser um inteiro maior ou igual a 1.',
     townRank: 'Town Rank precisa ser um rank usado pela fonte para liberar semente.',
     greenhouseUnlocked: 'Estufa precisa ser marcada como liberada ou não liberada.',
@@ -36,7 +36,7 @@ const messages = {
   },
   en: {
     day: 'Day must be an integer from 1 to 28.',
-    season: 'Season must be Spring, Summer, Fall or Winter.',
+    season: (names: string[]) => `Season must be ${names.slice(0, -1).join(', ')} or ${names.at(-1)}.`,
     year: 'Year must be an integer greater than or equal to 1.',
     townRank: 'Town Rank must be a rank used by the source to unlock a seed.',
     greenhouseUnlocked: 'Greenhouse must be marked as unlocked or locked.',
@@ -196,38 +196,52 @@ export function hasValidCalendar(state: PlayerState, catalog: CatalogDocument): 
   ).ok
 }
 
+export function calendarErrorText(
+  field: CalendarValidationError['field'],
+  catalog: CatalogDocument,
+  language: AppLanguage,
+): string {
+  const text = messages[language]
+  return field === 'season'
+    ? text.season(CALENDAR_SEASONS.map((id) => resolveSeasonName(catalog, id, language).text))
+    : text[field]
+}
+
 export function validateCalendarInput(
   input: CalendarInput,
   catalog: CatalogDocument,
   language: AppLanguage,
 ): CalendarValidationResult {
-  const text = messages[language]
+  const reject = (field: CalendarValidationError['field']): CalendarValidationResult => ({
+    ok: false,
+    error: { field, message: calendarErrorText(field, catalog, language) },
+  })
   const day = parseInteger(input.day)
   if (day == null || day < 1 || day > DAYS_PER_SEASON) {
-    return { ok: false, error: { field: 'day', message: text.day } }
+    return reject('day')
   }
 
   const season = normalizeSeason(input.season)
   if (!season) {
-    return { ok: false, error: { field: 'season', message: text.season } }
+    return reject('season')
   }
 
   const year = parseInteger(input.year)
   if (year == null || year < 1) {
-    return { ok: false, error: { field: 'year', message: text.year } }
+    return reject('year')
   }
 
   const townRank = normalizeTownRank(input.townRank)
   const allowedRanks = catalogTownRanks(catalog)
   if (!townRank || (allowedRanks.length > 0 && !allowedRanks.includes(townRank))) {
-    return { ok: false, error: { field: 'townRank', message: text.townRank } }
+    return reject('townRank')
   }
 
   if (typeof input.greenhouseUnlocked !== 'boolean') {
-    return { ok: false, error: { field: 'greenhouseUnlocked', message: text.greenhouseUnlocked } }
+    return reject('greenhouseUnlocked')
   }
   if (typeof input.oceanFarmUnlocked !== 'boolean') {
-    return { ok: false, error: { field: 'oceanFarmUnlocked', message: text.oceanFarmUnlocked } }
+    return reject('oceanFarmUnlocked')
   }
 
   return {
