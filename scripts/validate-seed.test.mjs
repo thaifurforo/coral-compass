@@ -460,6 +460,17 @@ test('falha quando a receita fica sem o ícone do item que produz', () => {
   assert.deepEqual(errors, ['A receita recipe-glue-trap precisa do mesmo ícone do item que produz.'])
 })
 
+test('exige registro de ícone da receita quando o produto está sem ícone', () => {
+  const catalog = loadCatalog(catalogPath)
+  const recipe = catalog.recipes.find(({ outputGroupId }) => !outputGroupId)
+  const product = catalog.items.find(({ id }) => id === recipe.outputItemId)
+  const productIcon = catalog.icons.find(({ termId }) => termId === product.termId)
+  productIcon.iconStatus = 'missing'
+  productIcon.assetPath = null
+  catalog.icons = catalog.icons.filter(({ termId }) => termId !== recipe.termId)
+  assert.ok(validateSeed(catalog, catalogRoot).includes(`A receita ${recipe.id} precisa do mesmo ícone do item que produz.`))
+})
+
 test('recusa receita informada quando o ícone do produto está ausente ou sem registro', () => {
   const catalog = loadCatalog(catalogPath)
   const icon = catalog.icons.find((entry) => entry.termId === 'glue-trap')
@@ -520,6 +531,20 @@ test('lê cada arquivo comparado uma só vez, mesmo quando receitas usam os mesm
     t.mock.restoreAll()
     syncBuiltinESMExports()
   }
+})
+
+test('validações seguidas percebem alteração do arquivo de imagem', (t) => {
+  const catalog = loadCatalog(catalogPath)
+  const root = mkdtempSync(join(tmpdir(), 'coral-cache-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  cpSync(join(catalogRoot, 'icons'), join(root, 'icons'), { recursive: true })
+  const image = join(root, 'icons', 'recipe-burrito.png')
+
+  assert.deepEqual(validateSeed(catalog, root), [])
+  const original = fs.readFileSync(image)
+  original[original.length - 1] ^= 0xff
+  writeFileSync(image, original)
+  assert.deepEqual(validateSeed(catalog, root), ['A receita recipe-burrito precisa do mesmo ícone do item que produz.'])
 })
 
 test('falha quando um grupo usa uma cópia do ícone de um item em outro caminho', (t) => {

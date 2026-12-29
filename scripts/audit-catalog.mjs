@@ -47,6 +47,7 @@ function isCatalogPath(path) {
     && path.split('/').every((part) => part && part !== '.' && part !== '..')
 }
 
+const PNG_IHDR = Buffer.from([0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52])
 const PNG_CHANNELS = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }
 const PNG_DEPTHS_BY_COLOR = { 0: [1, 2, 4, 8, 16], 2: [8, 16], 3: [1, 2, 4, 8], 4: [8, 16], 6: [8, 16] }
 // Dobro da maior dimensão dos ícones publicados (512 px por lado).
@@ -80,12 +81,13 @@ export function hasPngStructure(bytes) {
 
 export function pngStructureIssue(bytes) {
   if (!bytes.subarray(0, 8).equals(PNG_SIGNATURE)) return 'arquivo-invalido'
+  const header = bytes.subarray(8, 16)
+  if (!header.equals(PNG_IHDR.subarray(0, header.length))) return 'arquivo-invalido'
   if (bytes.length < 33) return 'cabecalho-png-truncado'
 
   const width = bytes.readUInt32BE(16)
   const height = bytes.readUInt32BE(20)
-  if (bytes.readUInt32BE(8) !== 13 || bytes.toString('ascii', 12, 16) !== 'IHDR'
-    || width < 1 || height < 1 || width > MAX_ICON_DIMENSION || height > MAX_ICON_DIMENSION
+  if (width < 1 || height < 1 || width > MAX_ICON_DIMENSION || height > MAX_ICON_DIMENSION
     || !PNG_DEPTHS_BY_COLOR[bytes[25]]?.includes(bytes[24])) {
     return 'arquivo-invalido'
   }

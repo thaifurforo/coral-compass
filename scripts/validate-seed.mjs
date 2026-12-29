@@ -148,9 +148,13 @@ export function validateSeed(catalog, catalogRoot) {
   const itemAssets = new Set([...itemTermIds.values()].map((termId) => icons.get(termId)?.assetPath).filter(Boolean))
   for (const recipe of catalog.recipes ?? []) {
     if (recipe.outputGroupId) continue
-    const productAsset = informedAsset(icons.get(itemTermIds.get(recipe.outputItemId)))
-    const recipeAsset = informedAsset(icons.get(recipe.termId))
-    const matches = productAsset && recipeAsset ? sameImage(recipeAsset, productAsset) : productAsset === recipeAsset
+    const productIcon = icons.get(itemTermIds.get(recipe.outputItemId))
+    const recipeIcon = icons.get(recipe.termId)
+    const productAsset = informedAsset(productIcon)
+    const recipeAsset = informedAsset(recipeIcon)
+    const matches = productAsset && recipeAsset
+      ? sameImage(recipeAsset, productAsset)
+      : productAsset === recipeAsset && (!productIcon || recipeIcon)
     if (!matches) {
       errors.push(`A receita ${recipe.id} precisa do mesmo ícone do item que produz.`)
     }

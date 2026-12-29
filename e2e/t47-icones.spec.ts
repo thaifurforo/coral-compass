@@ -71,6 +71,18 @@ test.describe('ícones recuperados', () => {
     await expect(sheet.getByRole('img')).toHaveCount(0)
   })
 
+  test('ficha com imagem preserva a orientação nos dois idiomas', async ({ page }) => {
+    await searchItem(page, 'Engodo')
+    await searchRow(page, 'Engodo').click()
+    const sheet = page.locator('.sheet-heading')
+    await expectLoadedIcon(sheet, 'Engodo', 'decoy.png')
+    await expect(sheet.getByText('Este é o ícone do jogo, disponível na wiki.', { exact: true })).toBeVisible()
+    await page.locator('#language-select').selectOption('en')
+    await expect(sheet.getByText('This is the game icon, available on the wiki.', { exact: true })).toBeVisible()
+    await expect(sheet.getByText('The icon is not in the catalog.', { exact: true })).toHaveCount(0)
+    await expect(sheet.getByRole('img')).toBeVisible()
+  })
+
   test('grupo com imagem própria mostra o ícone e grupo sem imagem mantém nome e aviso', async ({ page }) => {
     await gotoTab(page, 'receitas')
     await openRecipe(page, 'Aroma para criaturas rastejantes')

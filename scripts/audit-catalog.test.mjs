@@ -89,6 +89,17 @@ test('rejeita PNG sem bloco IDAT', async () => {
   }
 });
 
+test('só chama de truncado o cabeçalho que começa como IHDR', async () => {
+  const { pngStructureIssue } = await import('./audit-catalog.mjs');
+  const signature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const truncated = Buffer.concat([signature, Buffer.from([0, 0, 0, 13]), Buffer.from('IHDR'), Buffer.alloc(4)]);
+  const otherChunk = Buffer.concat([signature, Buffer.alloc(4), Buffer.from('IDAT'), Buffer.alloc(4)]);
+
+  assert.equal(pngStructureIssue(signature), 'cabecalho-png-truncado');
+  assert.equal(pngStructureIssue(truncated), 'cabecalho-png-truncado');
+  assert.equal(pngStructureIssue(otherChunk), 'arquivo-invalido');
+});
+
 test('registra cabeçalho PNG truncado com motivo específico', async (t) => {
   const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'coral-audit-'));
   t.after(() => rm(tempRoot, { recursive: true, force: true }));
