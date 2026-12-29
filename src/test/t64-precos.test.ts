@@ -34,6 +34,9 @@ test('T-64: ficha publicada mostra qualidades, preços da fonte e ausência nos 
     expect(rows(render('almond-flour'))).toEqual(names.map((name, i) => [name, ['290', '330', '375', '430', '575'][i]]))
     expect(rows(render('apple-pie'))).toEqual(names.map((name, i) => [name, ['191', '220', '239', '287', '382'][i]]))
     expect(rows(render('brussel-sprouts'))).toEqual(names.map((name, i) => [name, ['30', '35', '39', '45', '60'][i]]))
+    expect(rows(render('cotton-cloth'))).toEqual(names.map((name, i) => [name, ['210', '242', '273', '315', '420'][i]]))
+    expect(rows(render('gourmet-salt'))).toEqual(names.map((name, i) => [name, ['40', '46', '52', '60', '80'][i]]))
+    expect(rows(render('llama-yarn'))).toEqual(names.map((name, i) => [name, ['1165', '1340', '1515', '1748', '2330'][i]]))
     expect(rows(render('bone'))).toEqual([[language === 'pt-BR' ? 'Preço único' : 'Single price', '15']])
 
     const missing = render('cheese-press')

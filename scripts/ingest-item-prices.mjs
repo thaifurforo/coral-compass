@@ -63,22 +63,21 @@ function indexPages(pages) {
   return { find, resolve }
 }
 
-function foodFactors(template) {
-  const food = removerComentarios(template?.wikitext).split(/^\s*\|Food\s*=/m)[1] ?? ''
-  const factors = new Map([...food.matchAll(/\|(Bronze|Silver|Gold|Osmium)\|[BSGO]\s*=\s*\{\{formatnum:\{\{#expr:\{\{\{2\|\}\}\}\*(\d+)(?:\.(\d{1,2}))?\s*round0\b/g)]
+function priceFactors(template, branch) {
+  const text = removerComentarios(template?.wikitext)
+    .split(/^\s*\|(?=Food\s*=|#default\s*=)/m).find((block) => block.startsWith(branch)) ?? ''
+  return new Map([...text.matchAll(/\|(Bronze|Silver|Gold|Osmium)\|[BSGO]\s*=\s*\{\{formatnum:\{\{#expr:\{\{\{2\|\}\}\}\*(\d+)(?:\.(\d{1,2}))?\s*round0\b/g)]
     .map(([, quality, whole, fraction = '']) => [quality.toLowerCase(), Number(whole) * 100 + Number(fraction.padEnd(2, '0'))]))
-  if (factors.size !== QUALITIES.length - 1) throw new Error('Modelo Template:Sell prices sem a regra Food esperada.')
-  return factors
 }
 
-function displayedFoodPrice(base, factor) {
+function displayedPrice(base, factor) {
   // Preços de venda ingeridos são positivos: somar 50 faz a metade ir para longe de zero.
   const amount = Number((BigInt(base) * BigInt(factor) + 50n) / 100n)
   if (!Number.isSafeInteger(amount)) throw new Error('Preço exibido fora do intervalo de inteiros seguros.')
   return amount
 }
 
-function infoboxEvidence(page, foodMultipliers) {
+function infoboxEvidence(page, foodMultipliers, standardModels) {
   const { name, params } = parseFirstInfobox(removerComentarios(page.wikitext))
   const kind = name?.toLowerCase()
   if (!kind) return { reason: 'no-infobox' }
@@ -92,9 +91,13 @@ function infoboxEvidence(page, foodMultipliers) {
     if (!usesFoodModel || params[quality]) return []
     if (!foodMultipliers) throw new Error('A captura precisa conter Template:Sell prices para reproduzir os preços de pratos.')
     displayedQualities.push(quality)
-    return [[quality, displayedFoodPrice(base, foodMultipliers.get(quality))]]
+    return [[quality, displayedPrice(base, foodMultipliers.get(quality))]]
   })
-  const hasQuality = upper.length > 0 || params.diff_quality === '1' || kind === 'infobox food'
+  const renderedPrices = base > 0 && (kind === 'infobox scavenge' || params.diff_quality === '1')
+    ? (standardModels.get(kind) ?? []).flatMap(([quality, factor]) =>
+      params[quality] ? [] : [[quality, displayedPrice(base, factor)]])
+    : []
+  const hasQuality = upper.length > 0 || renderedPrices.length > 0 || params.diff_quality === '1' || kind === 'infobox food'
   // Esses dois modelos renderizam o literal sell=0 como Unsellable.
   const unsellable = /^(?:unsellable|cannot be sold|not sellable)$/i.test(params.sell ?? '')
   const zeroMeansUnsellable = ['infobox item', 'infobox caught'].includes(kind) && params.sell === '0'
@@ -104,7 +107,7 @@ function infoboxEvidence(page, foodMultipliers) {
     return { reason: params.sell?.trim() ? 'non-numeric-price' : 'no-price', qualityInformed: params.diff_quality === '1' }
   }
   const prices = [...(base > 0 ? [[hasQuality ? 'basic' : 'single', base]] : []), ...upper]
-  return { page, kind, hasQuality, sellable: true, prices, displayedQualities }
+  return { page, kind, hasQuality, sellable: true, prices, displayedQualities, renderedPrices }
 }
 
 // Colunas verificadas por título e cabeçalho; nunca ler preço de compra, insumo ou fórmula de grupo.
@@ -112,7 +115,11 @@ const TABLES = [
   { title: 'Forageable', kind: 'tabela Ocean Forageable', header: /!Season\s*\n!Basic Price[\s\S]*StarBronze[\s\S]*StarSilver[\s\S]*StarGold[\s\S]*StarOsmium/, name: 1, start: 3, qualities: QUALITIES },
   { title: 'Monster Loot', kind: 'tabela Monster Loot', header: /!Used in crafting\?\s*\n!'''Sell Price'''/, name: 1, start: 4, qualities: ['single'] },
   { title: 'Recycling Center', kind: 'tabela Recycling Center', header: /!Reward\s*\n!.*\|Sell price/i, name: 1, start: 2, qualities: ['single'] },
-  { title: 'Artisan Equipment', kind: 'tabela Artisan Equipment', header: /!\s*Ingredient\s*\n!\s*Processing Time\s*\n!\s*(?:Basic )?Item Price/i, name: 0, start: 3, qualities: ['basic'] },
+  { title: 'Artisan Equipment', kind: 'tabela Artisan Equipment', header: /!\s*Ingredient\s*\n!\s*Processing Time\s*\n!\s*(?:Basic )?Item Price/i, name: 0, start: 3, qualities: ['single'],
+    // Variantes -a a -d no texto do jogo: item_41355, 41178, 41359, 41337, 41028 e 42011, na ordem abaixo.
+    qualityNames: new Set(['fermented buffalo cheese wheel', 'fermented goat cheese wheel', 'large century ostrich egg',
+      'large ostrich mayonnaise', 'syrup', 'wool cloth']),
+  },
   { title: 'Insect', kind: 'tabela Insect: insetos', header: /Basic <br> Price[\s\S]*StarBronze[\s\S]*StarSilver[\s\S]*StarGold[\s\S]*StarOsmium/, name: 1, start: 2, qualities: QUALITIES },
   { title: 'Insect', kind: 'tabela Insect: pratos', header: /!Restores\s*\n!.*\|Sell Price[\s\S]*StarBronze[\s\S]*StarSilver[\s\S]*StarGold[\s\S]*StarOsmium/, name: 1, start: 5, qualities: QUALITIES },
 ]
@@ -135,22 +142,26 @@ function tableItemName(cell, title, firstCell, ingredient) {
 
 function indexTablePrices(index) {
   const byName = new Map()
-  for (const { title, kind, header, name, start, qualities } of TABLES) {
+  for (const { title, kind, header, name, start, qualities, qualityNames } of TABLES) {
     const page = index.find(title)
     if (!page) continue
     for (const [, body] of removerComentarios(page.wikitext).matchAll(/\{\|[^\n]*\n([\s\S]*?)\n\|\}/g)) {
       const [head, ...rows] = body.split(/^\|-.*$/m).filter((part) => part.trim())
       if (!header.test(head)) continue
-      const declaresBasic = qualities.length > 1 || /^!\s*Basic Item Price\s*$/im.test(head)
+      const basicColumn = qualities.length > 1 || /^!\s*Basic Item Price\s*$/im.test(head)
       for (const row of rows) {
         const cells = [...row.matchAll(/^[|!]+([^\n]*)/gm)].map(([, cell]) =>
           cell.trim().replace(/^style="[^"]*"\s*\|\s*/i, ''))
         const itemName = tableItemName(cells[name] ?? '', title, cells[0], cells[1])
-        const prices = qualities.map((quality, i) => [quality, coinAmount(cells[start + i])])
-        if (!itemName || prices.some(([, amount]) => !(amount > 0))) continue
+        if (!itemName) continue
         const key = nameKey(itemName)
+        const declaresBasic = basicColumn || Boolean(qualityNames?.has(key))
+        const prices = (declaresBasic && qualities[0] === 'single' ? ['basic'] : qualities)
+          .map((quality, i) => [quality, coinAmount(cells[start + i])])
+          .filter(([, amount]) => amount > 0)
+        if (!prices.length) continue
         const matches = byName.get(key) ?? []
-        matches.push({ page, kind, hasQuality: qualities[0] !== 'single', sellable: true, prices, declaresBasic })
+        matches.push({ page, kind, hasQuality: declaresBasic, sellable: true, prices })
         byName.set(key, matches)
       }
     }
@@ -167,6 +178,54 @@ function priceDifferences(published, evidence) {
     const old = published.find((row) => comparableQuality(row.quality) === comparableQuality(quality))
     return old?.amount != null && old.amount !== amount ? [{ quality: old.quality, old: old.amount, wiki: amount }] : []
   })
+}
+
+function priceEvidence(ficha, tables) {
+  const single = ficha.prices?.find(([quality]) => quality === 'single')?.[1]
+  const confirmedBasic = tables.find((table) => table.hasQuality &&
+    table.prices.some(([quality, amount]) => quality === 'basic' && amount === single))
+  const hasQuality = Boolean(ficha.hasQuality || ficha.qualityInformed || confirmedBasic ||
+    (single === undefined && tables.some((table) => table.hasQuality)))
+  const primary = confirmedBasic ?? (ficha.page ? ficha : tables.find((table) => table.hasQuality === hasQuality))
+  const articlePrices = new Map((ficha.prices ?? []).map(([quality, amount]) => [
+    confirmedBasic ? 'basic' : quality, { amount, source: confirmedBasic ?? ficha },
+  ]))
+  const reference = new Map([...articlePrices].map(([quality, price]) => [comparableQuality(quality), price]))
+  const rendered = new Map(ficha.renderedPrices)
+  for (const [quality, amount] of rendered) reference.set(quality, { amount, source: ficha })
+  const tablePrices = new Map()
+  const conflicts = new Set()
+  const tableDivergences = []
+
+  for (const table of tables) {
+    const differences = []
+    for (const [quality, amount] of table.prices) {
+      const candidate = tablePrices.get(quality)
+      const prior = reference.get(comparableQuality(quality)) ?? candidate
+      if (prior && prior.amount !== amount) {
+        differences.push({ quality, old: prior.amount, wiki: amount, source: prior.source.page.title })
+      }
+
+      if (!candidate) tablePrices.set(quality, { amount, source: table })
+      else if (candidate.amount !== amount) conflicts.add(quality)
+    }
+    if (differences.length || ficha.sellable === false) tableDivergences.push({ table: table.page.title, differences })
+  }
+
+  if (ficha.sellable === false) return { evidence: ficha, hasQuality: ficha.hasQuality, tableDivergences }
+  const selected = (hasQuality ? QUALITIES : ['single']).flatMap((quality) => {
+    const price = articlePrices.get(quality) ?? (rendered.has(quality) || conflicts.has(quality) ? undefined : tablePrices.get(quality))
+    return price ? [[quality, price]] : []
+  })
+  const missingReason = conflicts.size ? 'conflicting-tables'
+    : hasQuality && tablePrices.has('single') ? 'quality-not-specified' : ficha.reason
+  if (!selected.length) return { hasQuality, tableDivergences, missingReason }
+
+  return {
+    evidence: { ...primary, hasQuality, prices: selected.map(([quality, { amount }]) => [quality, amount]),
+      priceSources: new Map(selected.map(([quality, { source }]) => [quality, source])) },
+    hasQuality, confirmedBasic, tableDivergences,
+  }
 }
 
 export function ingestItemPrices(input, capture, olderCapture) {
@@ -192,8 +251,22 @@ export function ingestItemPrices(input, capture, olderCapture) {
   }
   if (catalog.manifest.catalogVersion === 'mvp-0.8.6') catalog.manifest.catalogVersion = 'mvp-0.8.7'
   const index = indexPages(pages.filter((page) => page.ns === 0))
-  const foodTemplate = pages.find((page) => page.ns === 10 && page.title === 'Template:Sell prices')
-  const foodMultipliers = foodTemplate && foodFactors(foodTemplate)
+  const templates = new Map(pages.filter((page) => page.ns === 10).map((page) => [page.title.toLowerCase(), page]))
+  const foodTemplate = templates.get('template:sell prices')
+  const foodMultipliers = foodTemplate && priceFactors(foodTemplate, 'Food')
+  if (foodMultipliers && foodMultipliers.size !== QUALITIES.length - 1) {
+    throw new Error('Modelo Template:Sell prices sem a regra Food esperada.')
+  }
+  const standardFactors = priceFactors(foodTemplate, '#default')
+  const standardModels = new Map()
+  // Quando o modelo oficial coincide com a RF-02, a ficha já representa essas qualidades via cálculo no Service.
+  for (const kind of ['infobox item', 'infobox scavenge']) {
+    const text = removerComentarios(templates.get(`template:${kind}`)?.wikitext)
+    const prices = [['bronze', 115, 'B'], ['silver', 130, 'S'], ['gold', 150, 'G'], ['osmium', 200, 'O']]
+      .filter(([quality, factor, key]) => standardFactors.get(quality) === factor &&
+        text.includes(`{{Sell prices|${key}|{{{sell|}}}}}`))
+    standardModels.set(kind, prices)
+  }
   const older = indexPages(capturedOlderPages.map((page) => ({ ...page, title: page.wikiTitle })))
   const tablePrices = indexTablePrices(index)
   const names = new Map(catalog.terms.map((term) => [term.id, term.nameEn]))
@@ -229,28 +302,12 @@ export function ingestItemPrices(input, capture, olderCapture) {
     const currentPage = index.resolve(title)
     const olderPage = currentPage ? undefined : older.resolve(title)
     const page = currentPage ?? olderPage
-    const ficha = page ? infoboxEvidence(page, foodMultipliers) : { reason: 'no-page' }
+    const ficha = page ? infoboxEvidence(page, foodMultipliers, standardModels) : { reason: 'no-page' }
     const table = tablePrices.get(nameKey(name)) ?? []
-    const bestTable = table.find((entry) => entry.hasQuality) ?? table[0]
-    const tableConflict = bestTable && table.some((entry) => priceDifferences(
-      bestTable.prices.map(([quality, amount]) => ({ quality, amount })), entry,
-    ).length)
-    const price = ficha.prices?.find(([quality]) => quality === 'single')?.[1]
-    const confirmedBasic = price === undefined ? undefined : table.find((entry) =>
-      entry.declaresBasic && entry.prices.some(([quality, amount]) => quality === 'basic' && amount === price))
-    const evidence = confirmedBasic
-      ? { ...confirmedBasic, prices: [['basic', price]] }
-      : ficha.page ? ficha : tableConflict ? null : bestTable
+    const { evidence, confirmedBasic, hasQuality, tableDivergences, missingReason } = priceEvidence(ficha, table)
     const info = { itemId: item.id, name, title: evidence?.page.title ?? page?.title ?? null }
     const published = publishedByItem[item.id] ?? []
-    for (const alternate of table) {
-      if (alternate === evidence || alternate === confirmedBasic) continue
-      const reference = evidence?.prices.map(([quality, amount]) => ({ quality, amount })) ?? published
-      const differences = priceDifferences(reference, alternate)
-      if (differences.length || evidence?.sellable === false) {
-        report.tableDivergences.push({ ...info, table: alternate.page.title, differences })
-      }
-    }
+    report.tableDivergences.push(...tableDivergences.map((entry) => ({ ...info, ...entry })))
     // A ficha nominal prevalece sobre tabelas de resumo; comparar o publicado com a melhor evidência.
     if (published.length) {
       if (ficha.kind === 'infobox food') {
@@ -269,15 +326,15 @@ export function ingestItemPrices(input, capture, olderCapture) {
     }
     if (!evidence) {
       item.sellable = null
+      if (hasQuality) item.hasQuality = true
       if (ficha.qualityInformed) {
-        item.hasQuality = true
         recordTrace(item.id, 'hasQuality', registerSource(page, (olderPage ? olderCapture : capture).capturedAt))
       }
-      report.missing.push({ ...info, reason: tableConflict ? 'conflicting-tables' : ficha.reason })
+      report.missing.push({ ...info, reason: missingReason })
       continue
     }
 
-    const { kind, prices, hasQuality, sellable, displayedQualities = [] } = evidence
+    const { kind, prices, sellable, displayedQualities = [], priceSources } = evidence
     const capturedAt = (evidence.page === olderPage ? olderCapture : capture).capturedAt
     const sourceId = registerSource(evidence.page, capturedAt)
     const url = catalog.sources.find((source) => source.id === sourceId).url
@@ -285,12 +342,18 @@ export function ingestItemPrices(input, capture, olderCapture) {
     item.hasQuality = hasQuality
     recordTrace(item.id, sellable ? 'sellPrice' : 'sellable', sourceId)
     if (confirmedBasic) recordTrace(item.id, 'hasQuality', sourceId)
+    if (ficha.qualityInformed) {
+      recordTrace(item.id, 'hasQuality', registerSource(page, (olderPage ? olderCapture : capture).capturedAt))
+    }
     if (displayedQualities.length) {
       const templateId = registerSource(foodTemplate, capture.capturedAt)
       recordTrace(item.id, 'sellPriceFromFoodTemplate', templateId)
     }
     for (const [quality, amount] of prices) {
-      catalog.itemPrices.push({ itemId: item.id, quality, amount, amountStatus: 'informed', sourceId })
+      const pricePage = priceSources.get(quality).page
+      const priceSourceId = pricePage === evidence.page ? sourceId
+        : registerSource(pricePage, (pricePage === olderPage ? olderCapture : capture).capturedAt)
+      catalog.itemPrices.push({ itemId: item.id, quality, amount, amountStatus: 'informed', sourceId: priceSourceId })
     }
     const outcome = sellable ? report.added : report.notSellable
     outcome.push({ ...info, kind, url, revision: evidence.page.revid ?? null, prices, hasQuality, displayedQualities })
