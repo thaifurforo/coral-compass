@@ -3,7 +3,9 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { auditCatalog } from './audit-catalog.mjs';
+import * as auditScript from './audit-catalog.mjs';
+
+const { auditCatalog } = auditScript;
 
 const catalogRoot = path.resolve('catalog');
 
@@ -147,7 +149,8 @@ test('audita o catálogo corrente com contagens derivadas e sem fixar números h
   const itemTermIds = new Set(catalog.items.map((item) => item.termId));
   const groupTermIds = new Set(catalog.ingredientGroups.map((group) => group.termId));
   const missingIconTermIds = new Set(catalog.icons.filter((icon) => icon.iconStatus === 'missing').map((icon) => icon.termId));
-  const recipeLinks = catalog.recipes.filter((recipe) => recipe.outputItemId && !catalog.icons.some((icon) => icon.termId === recipe.termId && icon.iconStatus !== 'missing'));
+  const recipeLinks = catalog.recipes.filter((recipe) => !recipe.outputGroupId && recipe.outputItemId
+    && !catalog.icons.some((icon) => icon.termId === recipe.termId && icon.iconStatus !== 'missing'));
 
   assert.equal(result.totals.unconfirmed, missingTranslations);
   assert.equal(result.totals.englishReview, englishReview);
@@ -155,4 +158,259 @@ test('audita o catálogo corrente com contagens derivadas e sem fixar números h
   assert.equal(result.totals.groupIcons, [...groupTermIds].filter((id) => missingIconTermIds.has(id)).length);
   assert.equal(result.totals.recipeLinks, recipeLinks.length);
   assert.equal(result.links.length, recipeLinks.length);
+});
+
+test('pede uma imagem por item e reúne os vínculos com as receitas', () => {
+  const catalog = fixture();
+  const audit = auditCatalog(catalog, catalogRoot);
+  const batch = auditScript.buildReviewBatch(audit, 'revisão-a');
+  const requests = batch.entries.filter((entry) => entry.category === 'icons');
+  const product = requests.find((entry) => entry.id === 'product');
+  const translation = batch.entries.find((entry) => entry.category === 'translations' && entry.id === 'missing-translation');
+
+  assert.equal(batch.revision, 'revisão-a');
+  assert.equal(requests.length, 2);
+  assert.equal(product.original, 'Missing Translation');
+  assert.deepEqual(product.links.filter((link) => link.kind === 'recipe').map((link) => link.id), ['recipe-a', 'recipe-b']);
+  assert.match(product.attachment, /\.ingest\/review-attachments\/item-product\.png/);
+  assert.ok(product.context.some((context) => context.includes('Busca')));
+  assert.ok(product.attemptedSources.length > 0);
+  assert.ok(translation.suggestions.length >= 2);
+  assert.ok(batch.entries.find((entry) => entry.id === 'missing-source').suggestions.some((suggestion) =>
+    suggestion.includes('Sem Fonte') && suggestion.includes('não confirmado')));
+  assert.deepEqual(batch.totals.icons, { assessed: 2, resolved: 0, pending: 2, duplicateRequests: 0 });
+
+  catalog.recipes.reverse();
+  catalog.terms.reverse();
+  assert.deepEqual(auditScript.buildReviewBatch(auditCatalog(catalog, catalogRoot), 'revisão-a'), batch);
+  catalog.terms.find((term) => term.id === 'missing-translation').nameEn = 'Updated original';
+  const next = auditScript.buildReviewBatch(auditCatalog(catalog, catalogRoot), 'revisão-b');
+  assert.equal(next.entries.find((entry) => entry.id === 'product').key, product.key);
+  assert.equal(next.entries.find((entry) => entry.id === 'missing-translation').key, translation.key);
+});
+
+test('desbloqueio já vinculado a termo pendente gera só um pedido, com todas as receitas', () => {
+  const catalog = fixture();
+  catalog.terms.push({ id: 'rank-c', kind: 'unlock', nameEn: 'Reach Town Rank C', ptBrStatus: 'unconfirmed', sourceId: 'source-ok' });
+  catalog.recipes[0].unlockTermId = 'rank-c';
+  const audit = auditCatalog(catalog, catalogRoot);
+  const batch = auditScript.buildReviewBatch(audit, 'revisão');
+  const requests = batch.entries.filter((entry) => entry.original === 'Reach Town Rank C');
+
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].id, 'rank-c');
+  assert.deepEqual(requests[0].links.map((link) => link.id), ['recipe-a', 'recipe-b']);
+  assert.equal(batch.totals.translations.assessed, catalog.terms.length);
+});
+
+test('receita que produz um grupo não usa a imagem de um membro como atalho', () => {
+  const catalog = fixture();
+  catalog.recipes[0].outputGroupId = 'group';
+  const audit = auditCatalog(catalog, catalogRoot);
+  const batch = auditScript.buildReviewBatch(audit, 'revisão');
+
+  assert.ok(!audit.links.some((link) => link.recipeId === 'recipe-a'));
+  assert.ok(batch.entries.some((entry) => entry.category === 'icons' && entry.id === 'recipe-a'));
+});
+
+test('encaminha nomes duplicados à issue de unificação e só pede revisão do inglês sem evidência', () => {
+  const catalog = fixture();
+  catalog.sources.push({ id: 'game-text', kind: 'game-text', name: 'Conferência na tela' });
+  catalog.terms.push(
+    { id: 'krakatoa', kind: 'npc', nameEn: 'Krakatoa', ptBrStatus: 'unconfirmed', sourceId: 'source-ok' },
+    { id: 'king-krakatoa', kind: 'npc', nameEn: 'King Krakatoa', namePtBr: 'Rei Krakatoa', ptBrStatus: 'confirmed', sourceId: 'source-ok', ptBrSourceId: 'game-text' },
+    { id: 'proven-english', kind: 'item', nameEn: 'Sea Horse', namePtBr: 'Sea Horse', ptBrStatus: 'game-shows-english', sourceId: 'game-text' },
+  );
+  const audit = auditCatalog(catalog, catalogRoot);
+  const batch = auditScript.buildReviewBatch(audit, 'revisão');
+  const npc = batch.entries.find((entry) => entry.id === 'krakatoa');
+
+  assert.equal(audit.totals.englishReview, 2);
+  assert.equal(audit.gaps.find((gap) => gap.id === 'proven-english').reason, 'ingles-comprovado');
+  assert.ok(!batch.entries.some((entry) => entry.id === 'proven-english'));
+  assert.match(batch.entries.find((entry) => entry.id === 'intentional-english').reason, /evidência/i);
+  assert.match(npc.issue, /\/issues\/144$/);
+  assert.match(npc.reason, /Rei Krakatoa/);
+  assert.match(npc.suggestions[0], /Rei Krakatoa/);
+  assert.ok(npc.links.some((link) => link.id === 'king-krakatoa'));
+  assert.equal(batch.totals.translations.assessed, catalog.terms.length + 1);
+  for (const { assessed, resolved, pending, duplicateRequests } of Object.values(batch.totals)) {
+    assert.equal(resolved + pending, assessed);
+    assert.equal(duplicateRequests, 0);
+  }
+
+  const markdown = auditScript.renderReviewBatch(batch);
+  assert.match(markdown, /Outro texto.*: _/);
+  assert.match(markdown, /imagem.*do próprio jogo ou da wiki oficial/i);
+  assert.match(markdown, /\[.*#144.*\]\(https:\/\/github\.com\/thaifurforo\/coral-compass\/issues\/144\)/);
+});
+
+test('lote vazio exclui nome preservado e aprovação editorial com referência válida', () => {
+  const catalog = {
+    sources: [
+      { id: 'wiki', kind: 'wiki' },
+      { id: 'preserved', kind: 'preserved-name' },
+      { id: 'editorial', kind: 'editorial' },
+    ],
+    terms: [
+      { id: 'alice', kind: 'npc', nameEn: 'Alice', namePtBr: 'Alice', ptBrStatus: 'preserved-name', sourceId: 'wiki', ptBrSourceId: 'preserved', ptBrReference: 'nome próprio' },
+      { id: 'unlock', kind: 'unlock', nameEn: 'Started with', namePtBr: 'Disponível desde o início', ptBrStatus: 'editorial-approved', sourceId: 'wiki', ptBrSourceId: 'editorial', ptBrReference: 'aprovação registrada' },
+    ],
+  };
+  const batch = auditScript.buildReviewBatch(auditCatalog(catalog, catalogRoot), 'revisão');
+
+  assert.deepEqual(batch.entries, []);
+  assert.deepEqual(batch.totals.translations, { assessed: 2, resolved: 2, pending: 0, duplicateRequests: 0 });
+  assert.deepEqual(batch.totals.icons, { assessed: 0, resolved: 0, pending: 0, duplicateRequests: 0 });
+  assert.match(auditScript.renderReviewBatch(batch), /Nenhuma pendência/);
+});
+
+test('inclui aprovação editorial com fonte errada no lote de traduções', () => {
+  const catalog = {
+    sources: [{ id: 'wiki', kind: 'wiki' }],
+    terms: [{ id: 'unlock', kind: 'unlock', nameEn: 'Started with', namePtBr: 'Desde o início', ptBrStatus: 'editorial-approved', sourceId: 'wiki', ptBrSourceId: 'wiki', ptBrReference: 'aprovação registrada' }],
+  };
+
+  const batch = auditScript.buildReviewBatch(auditCatalog(catalog, catalogRoot), 'revisão');
+  const entry = batch.entries.find((candidate) => candidate.id === 'unlock');
+
+  assert.equal(entry.category, 'translations');
+  assert.match(entry.reason, /evidência/i);
+  assert.ok(entry.suggestions.some((suggestion) => suggestion.includes('Desde o início')));
+});
+
+test('oferece alternativas contextualizadas e campo livre para termo comum não confirmado', () => {
+  const batch = auditScript.buildReviewBatch(auditCatalog(fixture(), catalogRoot), 'revisão');
+  const entry = batch.entries.find((candidate) => candidate.id === 'missing-translation');
+  const section = auditScript.renderReviewBatch(batch).split('### Missing Translation')[1].split('### ')[0];
+
+  assert.equal(entry.category, 'translations');
+  assert.ok(entry.suggestions.length >= 2);
+  assert.ok(entry.suggestions.some((suggestion) => suggestion.includes(entry.context[0])));
+  assert.match(section, /Outro texto ou observação: _+/);
+});
+
+test('pede arquivos identificados para ícones de item, grupo e receita sem produto', () => {
+  const catalog = fixture();
+  catalog.items[0].id = 'produto / especial';
+  catalog.recipes[0].outputItemId = 'produto / especial';
+  catalog.recipes[1].outputItemId = 'produto / especial';
+  catalog.recipes.push({ id: 'sem-produto', termId: 'receita-sem-produto', kind: 'crafting' });
+  catalog.terms.push({ id: 'receita-sem-produto', kind: 'recipe', nameEn: 'Standalone Recipe', ptBrStatus: 'unconfirmed', sourceId: 'source-ok' });
+
+  const batch = auditScript.buildReviewBatch(auditCatalog(catalog, catalogRoot), 'revisão');
+  const icons = batch.entries.filter((entry) => entry.category === 'icons');
+
+  for (const [kind, id, filename] of [
+    ['item', 'produto / especial', 'item-produto%20%2F%20especial.png'],
+    ['ingredient-group', 'group', 'ingredient-group-group.png'],
+    ['recipe', 'sem-produto', 'recipe-sem-produto.png'],
+  ]) {
+    const entry = icons.find((candidate) => candidate.kind === kind && candidate.id === id);
+    assert.ok(entry, `deve pedir o ícone de ${kind}`);
+    assert.ok(entry.attachment.includes(`.ingest/review-attachments/${filename}`));
+  }
+});
+
+test('oferece alternativas e campo livre para tradução pendente encaminhada à unificação', () => {
+  const catalog = fixture();
+  catalog.sources.push({ id: 'game-text', kind: 'game-text' });
+  catalog.terms.push(
+    { id: 'krakatoa', kind: 'npc', nameEn: 'Krakatoa', ptBrStatus: 'unconfirmed', sourceId: 'source-ok' },
+    { id: 'king-krakatoa', kind: 'npc', nameEn: 'King Krakatoa', namePtBr: 'Rei Krakatoa', ptBrStatus: 'confirmed', sourceId: 'game-text' },
+  );
+
+  const batch = auditScript.buildReviewBatch(auditCatalog(catalog, catalogRoot), 'revisão');
+  const entry = batch.entries.find((candidate) => candidate.id === 'krakatoa');
+  const section = auditScript.renderReviewBatch(batch).split('### Krakatoa')[1]?.split('### ')[0];
+
+  assert.ok(entry.suggestions?.length >= 2, 'toda tradução pendente deve oferecer alternativas');
+  assert.match(section, /Outro texto ou observação: _+/);
+});
+
+test('balanço acusa pedido omitido ou repetido depois de emitido', () => {
+  const audit = auditCatalog(fixture(), catalogRoot);
+  const batch = auditScript.buildReviewBatch(audit, 'revisão');
+  const icons = batch.entries.filter(({ category }) => category === 'icons');
+  const omitted = auditScript.summarizeReview(audit, batch.entries.filter((entry) => entry !== icons[0])).icons;
+  const repeated = auditScript.summarizeReview(audit, [...batch.entries, icons[0]]).icons;
+
+  assert.equal(omitted.assessed, 2);
+  assert.equal(omitted.resolved, 0);
+  assert.notEqual(omitted.resolved + omitted.pending, omitted.assessed);
+  assert.equal(repeated.duplicateRequests, 1);
+  assert.match(auditScript.renderReviewBatch({ ...batch, totals: { ...batch.totals, icons: omitted } }), /Balanço de ícones não fecha/);
+});
+
+test('PNG utilizável no produto encaminha receita ausente ou inválida para ajuste interno', async () => {
+  const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'coral-audit-'));
+  try {
+    const catalog = fixture();
+    await writeFile(path.join(tempRoot, 'product.png'), await readFile(path.join(catalogRoot, 'icons/seafood-jerky.png')));
+    catalog.icons[0].assetPath = 'product.png';
+    catalog.recipes[1].termId = 'recipe-b';
+    catalog.icons.push({ termId: 'recipe-b', iconStatus: 'informed', assetPath: 'bad.png', sourceId: 'source-ok' });
+    await writeFile(path.join(tempRoot, 'bad.png'), 'Não é PNG');
+
+    const audit = auditCatalog(catalog, tempRoot);
+    const batch = auditScript.buildReviewBatch(audit, 'revisão');
+    const adjustments = batch.entries.filter((entry) => entry.adjustment);
+    assert.deepEqual(adjustments.map(({ id }) => id), ['recipe-a', 'recipe-b']);
+    assert.ok(adjustments.every((entry) => !entry.attachment && entry.adjustment.includes('product.png')));
+    assert.ok(!batch.entries.some((entry) => entry.category === 'icons' && entry.id === 'product'));
+    assert.deepEqual(batch.totals.icons, { assessed: 4, resolved: 1, pending: 3, duplicateRequests: 0 });
+  assert.ok(audit.review.icons.targets.some((entry) => entry.adjustment && entry.id === 'recipe-a'));
+    assert.match(auditScript.renderReviewBatch(batch), /ajustes internos: 2/);
+    const section = auditScript.renderReviewBatch(batch).split('## Ajustes internos')[1];
+    assert.match(section, /não precisam de resposta/);
+    assert.doesNotMatch(section, /Anexo:/);
+  } finally {
+    await rm(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('desbloqueios com o mesmo original reúnem IDs, receitas e candidatos divergentes', () => {
+  const catalog = fixture();
+  const original = 'Reach Town Rank C';
+  for (const [index, candidate] of ['Atinja o nível C', 'Alcance a classificação C'].entries()) {
+    const id = `rank-${index}`;
+    catalog.terms.push({ id, kind: 'unlock', nameEn: original, namePtBr: candidate, ptBrStatus: 'unconfirmed', sourceId: 'source-ok' });
+    catalog.recipes[index].unlockTermId = id;
+  }
+  catalog.recipes.push({ id: 'recipe-c', termId: 'intentional-english', kind: 'crafting', unlockText: original });
+  catalog.sources.push({ id: 'unlock-trace', name: 'Tabela de criação', kind: 'wiki' });
+  catalog.fieldTraces.push({ entityKind: 'recipe', entityId: 'recipe-c', fieldName: 'unlock', sourceId: 'unlock-trace' });
+
+  const batch = auditScript.buildReviewBatch(auditCatalog(catalog, catalogRoot), 'revisão');
+  const requests = batch.entries.filter((entry) => entry.original === original);
+  assert.equal(requests.length, 1);
+  assert.deepEqual(requests[0].links.map((link) => link.id), ['recipe-a', 'recipe-b', 'recipe-c', 'rank-0', 'rank-1']);
+  assert.match(requests[0].reason, /divergentes/i);
+  assert.match(requests[0].suggestions.join(' '), /Atinja o nível C/);
+  assert.match(requests[0].suggestions.join(' '), /Alcance a classificação C/);
+  assert.ok(requests[0].registeredSources.includes('Wiki oficial: Tabela de criação'));
+  assert.deepEqual(requests[0].attemptedSources, []);
+  assert.equal(batch.totals.translations.assessed, catalog.terms.length - 1);
+});
+
+test('Markdown separa fonte cadastrada, tentativa e resultado e explica como devolver o lote', () => {
+  const batch = auditScript.buildReviewBatch(auditCatalog(fixture(), catalogRoot), 'revisão');
+  const translation = batch.entries.find(({ id }) => id === 'missing-translation');
+  const group = batch.entries.find(({ id }) => id === 'group');
+  assert.deepEqual(translation.attemptedSources, []);
+  assert.ok(translation.registeredSources.some((source) => source.includes('Fonte')));
+  assert.ok(group.attemptedSources.some((source) => source.includes('PNG inválido')));
+  assert.ok(!group.attemptedSources.some((source) => source.includes('Wiki oficial')));
+
+  const markdown = auditScript.renderReviewBatch(batch);
+  assert.match(markdown, /Fontes cadastradas: /);
+  assert.match(markdown, /Tentativas e resultados: Sem registro/);
+  assert.match(markdown.split('## Balanço')[0], /\.ingest\/review-batch-respondido\.md[\s\S]*\.ingest\/review-attachments\/[\s\S]*privado/);
+
+  const documented = {
+    terms: [{ id: 'any-gem', kind: 'ingredient-group', nameEn: 'Any gem', ptBrStatus: 'unconfirmed' }],
+    ingredientGroups: [{ id: 'any-gem', termId: 'any-gem' }],
+  };
+  const documentedBatch = auditScript.buildReviewBatch(auditCatalog(documented, catalogRoot), 'revisão');
+  assert.match(auditScript.renderReviewBatch(documentedBatch), /Wiki oficial — sem imagem própria do grupo/);
 });
