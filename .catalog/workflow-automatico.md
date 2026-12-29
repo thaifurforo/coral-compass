@@ -51,12 +51,16 @@ O implementador pode rodar lint, typecheck e os testes já existentes para não 
 
 O modelo muda conforme o tipo de tarefa. Este documento define as faixas e as regras. Os modelos de cada faixa ficam só no arquivo local de configuração, porque dependem das contas e das cotas de quem executa o ciclo.
 
-| Faixa | Tarefas e papéis | Capacidade esperada | Sem cota em nenhuma opção |
+| Faixa | Tarefas e papéis | Capacidade esperada | Sem opção disponível |
 |---|---|---|---|
-| `busca` | Busca, leitura e conferência simples, em apoio a qualquer papel | Modelo leve; gratuito quando atender | Usar a faixa `implementacao-revisao` |
-| `testes-qa` | Autor de testes e QA, incluindo E2E | Modelo intermediário, que opere ferramentas e navegador | Usar a faixa `implementacao-revisao` |
-| `implementacao-revisao` | Especificação, planejamento, implementação, revisão e documentação | Modelo forte em código e julgamento | Esperar a cota e avisar a usuária |
-| `dificil` | Ambiguidade, risco alto ou resultado insuficiente nas outras faixas | Modelo de maior capacidade | Esperar a cota e avisar a usuária |
+| `busca` | Busca, leitura e conferência simples, em apoio a qualquer papel | Modelo leve; gratuito quando atender | Usar a faixa `implementacao-revisao`; sem opção nela, esperar e avisar a usuária |
+| `testes-qa` | Autor de testes e QA, incluindo E2E | Modelo intermediário, que opere ferramentas e navegador | Usar a faixa `implementacao-revisao`; sem opção nela, esperar e avisar a usuária |
+| `implementacao-revisao` | Especificação, planejamento, implementação, revisão e documentação | Modelo forte em código e julgamento | Esperar e avisar a usuária |
+| `dificil` | Ambiguidade, risco alto ou resultado insuficiente nas outras faixas | Modelo de maior capacidade | Esperar e avisar a usuária |
+
+A tabela vale com ou sem arquivo local. "Sem opção disponível" inclui cota esgotada, modelo fora do ar e modelo sem capacidade para o papel.
+
+Todo candidato precisa ter a capacidade mínima e passar nos casos de referência do **papel original** da tarefa. Isso vale para o primeiro da lista, para cada troca, para a mudança de faixa e para a escolha sem arquivo local. Um modelo usado em QA, por exemplo, atende aos casos de QA mesmo quando vem da faixa `implementacao-revisao`. Candidato que não atende é pulado, com o motivo registrado.
 
 O orquestrador usa o modelo da conversa em que o ciclo roda e não segue essa tabela.
 
@@ -89,17 +93,19 @@ tarefas:
 
 - A ordem da lista é a prioridade definida pela usuária. Ela parte do modelo gratuito ou mais barato que atenda à faixa e pode ser diferente em `dificil`.
 - As alternativas devem incluir contas diferentes, para que o fim de uma cota não pare o ciclo.
+- `sem-cota: esperar` é opcional. Em `busca` e `testes-qa`, ele troca o uso da outra faixa pela espera. Em `implementacao-revisao` e `dificil`, só repete o padrão da tabela.
 - O arquivo não guarda chave, token nem outra credencial.
 - Para as tarefas deste repositório, ele prevalece sobre a configuração geral da ferramenta de agentes.
 - Se o arquivo não existir ou não tiver a faixa, o orquestrador escolhe o modelo disponível de menor custo que atenda ao papel, registra a escolha e propõe à usuária criar ou completar o arquivo. A falta dele não bloqueia o ciclo.
 
 #### Alternância
 
-1. O orquestrador começa pelo primeiro modelo da faixa.
+1. O orquestrador começa pelo primeiro modelo da faixa que atenda ao papel.
 2. Se a cota acabar ou o modelo ficar indisponível, ele confere o que a sessão interrompida já alterou e abre outra com o modelo seguinte. A sessão nova recebe só o contexto permitido em [Isolamento](#isolamento).
 3. A conta sem cota não é tentada de novo no mesmo ciclo, salvo se a cota voltar.
-4. Resultado errado ou incompleto não se resolve com outro modelo da mesma faixa. A tarefa sobe para `dificil`.
-5. Com `sem-cota: esperar`, o ciclo para nessa tarefa e avisa a usuária. Não se troca por um modelo sem capacidade comprovada.
+4. Resultado errado ou incompleto não se resolve com outro modelo da mesma faixa. A tarefa sobe para `dificil`. Se o resultado insuficiente já veio de `dificil`, o ciclo para nessa tarefa e pergunta à usuária.
+5. Sem opção disponível, vale a última coluna da tabela. Ao esperar, o ciclo para nessa tarefa e avisa a usuária. Não se troca por um modelo sem capacidade comprovada.
+6. Trocar de sessão por cota ou indisponibilidade não conta como rodada de correção. Mudar de modelo ou de faixa também não zera a contagem: o mesmo Blocker continua limitado a três rodadas.
 
 Trocar de modelo não dispensa gate, evidência nem sessão independente. Quem revisa ou testa continua em sessão diferente de quem implementou, mesmo que o modelo seja o mesmo. Levantamento feito na faixa `busca` é ponto de partida e precisa ser conferido no código antes de virar decisão.
 
