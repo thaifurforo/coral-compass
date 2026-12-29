@@ -44,7 +44,7 @@ export function listPublishedIngredientGroupOptions(
   catalog: CatalogDocument,
   language: AppLanguage,
 ): ItemListFilterOption[] {
-  const options = catalog.ingredientGroups.map((group) => ({
+  const options = catalog.ingredientGroups.filter((group) => !group.giftOnly).map((group) => ({
     id: group.id,
     displayName: displayForTerm(catalog, group.termId, language),
   }))

@@ -1,6 +1,6 @@
 # Catálogo do MVP
 
-Versão: `mvp-0.8.8`
+Versão: `mvp-0.8.9`
 
 A ingestão leu `coralisland.wiki` em 2026-12-26. Os tipos de item foram relidos nessa wiki em 2026-12-27. A wiki Fandom permanece como conferência. O aplicativo não consulta a wiki em tempo de uso. Ícones seguem a ordem jogo local, wiki oficial e anexo manual quando ainda pendentes. As fontes são `game-icon`, `wiki` e `manual-icon`. O arquivo publicado fica em `catalog/icons/`. Item, receita ou termo sem arquivo fica com `iconStatus` `missing`. Ilustração representativa não é usada.
 
@@ -267,7 +267,7 @@ A ingestão dos itens de consulta e crafting fica em `scripts/ingest-consulta-cr
 
 O efeito de cada ingestão sobre os nomes em pt-BR varia:
 
-- `scripts/ingest-criacao.mjs`, `scripts/ingest-item-types.mjs` e `scripts/ingest-npc-gifts.mjs` recriam termos e restauram a decisão de idioma já publicada quando o id, o tipo de termo e o nome em inglês são os mesmos. Termo novo entra como `unconfirmed` até a revisão. `scripts/ingest-criacao.mjs` também mantém `unlockTermId` quando a receita continua com o mesmo `unlockText`; com outro texto, a receita fica sem o termo até a revisão.
+- `scripts/ingest-criacao.mjs` e `scripts/ingest-item-types.mjs` recriam termos e restauram a decisão de idioma já publicada quando o id, o tipo de termo e o nome em inglês são os mesmos. Termo novo entra como `unconfirmed` até a revisão. `scripts/ingest-criacao.mjs` também mantém `unlockTermId` quando a receita continua com o mesmo `unlockText`; com outro texto, a receita fica sem o termo até a revisão. `scripts/ingest-npc-gifts.mjs` preserva diretamente os termos e usa as [capturas locais da T-52](../.catalog/data/conferencia-t52-presentes.md#reprodução-offline).
 - `scripts/ingest-consulta-crafting.mjs` não recria termo existente. Termo novo entra como `unconfirmed`.
 - `scripts/ingest-processamento.mjs` mantém o manifesto e os termos existentes. Só receita com nome `unconfirmed` pode receber o nome, o estado e a fonte do item que produz, se ele já tiver nome `confirmed` ou `game-shows-english`.
 - `scripts/ingest-beach-shells.mjs` grava nas 7 conchas e em Ground beetle o nome e o estado que o mapeador encontra na captura, mesmo que já exista um nome publicado.

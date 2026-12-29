@@ -408,7 +408,7 @@ const REINGESTIONS = {
     kept: term('fruit', 'item-type', 'Fruit', { namePtBr: 'Fruta', ptBrStatus: 'confirmed', ptBrSourceId: 'tela' }),
   },
   'ingest-npc-gifts.mjs': {
-    helpers: ['wiki-npc-gift-utils.mjs'],
+    helpers: ['wiki-npc-gift-utils.mjs', 'wiki-npc-gift-groups.mjs'],
     kept: term('ben', 'npc', 'Ben', { namePtBr: 'Ben', ptBrStatus: 'preserved-name', ptBrSourceId: 'preservado', ptBrReference: 'decisão' }),
   },
   'ingest-criacao.mjs': {
@@ -431,6 +431,7 @@ for (const [script, { helpers, kept }] of Object.entries(REINGESTIONS)) {
         ...(kept.id === old.id ? [] : [old]),
       ],
       items: [{ id: 'old', termId: 'old' }, { id: 'banana', termId: 'banana' }],
+      npcs: [{ id: 'ben', termId: 'ben' }], giftPreferences: [], plantingFacts: [],
       icons: [], itemPrices: [], ingredientGroups: [], ingredientGroupMembers: [], recipeIngredients: [],
       recipes: [{ id: 'recipe-old', termId: 'recipe-old', kind: 'crafting', outputItemId: 'old', outputQuantity: 1 }],
       fieldTraces: [trace, editorialUnlockTrace],
@@ -438,9 +439,15 @@ for (const [script, { helpers, kept }] of Object.entries(REINGESTIONS)) {
     project.write('catalog/catalog.json', catalog)
     project.write('.ingest/game-locres/entries.json', entries)
     project.write('.ingest/item-type-wiki.json', { entries: [{ itemId: 'banana', wikiTitle: 'Banana', officialTypes: ['Fruit'] }] })
-    project.write('.ingest/item-wiki-ficha.json', {
-      capturedAt: '2026-12-27', items: [{ itemId: 'banana', wikiTitle: 'Banana', gifting: { love: ['Ben'] } }],
+    project.write('.ingest/wiki-pages.json', {
+      capturedAt: '2026-12-29',
+      pages: {
+        'Module:Gifted item': { ns: 828, wikitext: "local order = {'love', 'like', 'neutral', 'dislike', 'hate'}" },
+        'Module:Gifted item/data': { ns: 828, wikitext: "return {'Ben'}" },
+        Banana: { ns: 0, revid: 1, categories: [], wikitext: '{{Gifted item|love=Ben}}' },
+      },
     })
+    project.write('.ingest/fandom-gift-categories.json', {})
     project.write('.ingest/crafting-wiki.json', {
       recipes: [{ name: 'Old', ingredientText: 'Banana × 1', ingredients: ['Banana'], source: 'Farming level 1' }],
     })

@@ -1,0 +1,92 @@
+# T-52 — Conferência dos presentes
+
+[Issue #149](https://github.com/thaifurforo/coral-compass/issues/149) · catálogo `mvp-0.8.9` · [regra por par](../features/npc-e-presentes.md#regra-por-par-de-presente)
+
+## Resultado da ingestão
+
+Foram avaliados 1.095 itens e 71 personagens. A captura oficial contém 553 fichas de itens do catálogo com `Gifted item` e 1.339 linhas de `Gifts` em 74 páginas. As tabelas de Raina e de Archie, Oliver, Valentina e Zoe nas variantes `Teen` ficaram fora do elenco; os 70 personagens do módulo oficial presentes no catálogo mantiveram seus IDs, e Gort usa só a Fandom. A captura da Fandom associa categorias de presentes a 947 itens do catálogo. Os 443 gerais oficiais visíveis são 381 gosta, 58 não gosta e 4 odeia; 139 desses itens não tinham preferência publicada. A oficial também tem 71 gerais neutras.
+
+| Passo | Pares | Visíveis | Neutros | Sem informação |
+|---|---:|---:|---:|---:|
+| (a) Gort | 1.095 | 772 | 172 | 151 |
+| (b) Próprio oficial | 8.932 | 7.694 | 1.222 | 16 |
+| (c) Próprio Fandom | 231 | 102 | 128 | 1 |
+| (d) Geral oficial | 29.159 | 25.255 | 3.904 | 0 |
+| (e) Geral Fandom | 29.585 | 22.096 | 7.489 | 0 |
+| (f) Sem evidência | 8.743 | 0 | 0 | 8.743 |
+| **Total** | **77.745** | **55.919** | **12.915** | **8.911** |
+
+Entre os visíveis, 7.836 são próprios e 48.083, gerais. Por grau: 1.833 ama, 32.950 gosta, 11.605 não gosta e 9.531 odeia. Frente ao catálogo anterior, 1.643 pares mantiveram grau e fonte lógica; Gort × `Arapaima` e `Archer` mantiveram gosta e passaram da oficial para a Fandom. Entraram 54.274 pares visíveis, sem remoção nem mudança de grau dos anteriores.
+
+O seed guarda 1.458 registros gerais e 9.203 registros por par, dos quais 17 são bloqueios. São 37 grupos novos com membros confirmados, e 287 linhas de grupo reconhecidas. Em bytes UTF-8, o catálogo passou de 2.629.218 para 4.001.660 no JSON compacto, de 3.650.958 para 5.626.679 no JSON identado e de 230.742 para 325.818 no gzip do compacto (Node).
+
+No Chromium a 360 px, a abertura dos 490 gerais no grau gosta de Antonio foi medida em 76 ms entre o acionamento e o segundo quadro de renderização: 163 nós com as listas fechadas, 3.104 após abrir. Esse é um ensaio local, não uma meta de tempo. A lista é montada ao abrir, com imagens sob demanda, sem corte de itens. O maior total visível é de Princess Miranjani (889).
+
+## Divergências nas regras gerais de duas fontes
+
+A coluna oficial identifica a revisão de `Gifted item`; a Fandom é a categoria `Item universally …` capturada em 28/12/2026. A divergência não é sinônimo de ausência em uma das wikis e não troca a precedência por par.
+
+| Ficha oficial (revisão) | Oficial | Fandom |
+|---|---|---|
+| [Amaranth](https://coralisland.wiki/wiki/Amaranth?oldid=15092) | gosta | [não gosta](https://coralisland.fandom.com/wiki/Amaranth) |
+| [Barley](https://coralisland.wiki/wiki/Barley?oldid=15094) | gosta | [não gosta](https://coralisland.fandom.com/wiki/Barley) |
+| [Barley beer](https://coralisland.wiki/wiki/Barley_beer?oldid=25447) | neutro | [gosta](https://coralisland.fandom.com/wiki/Barley_beer) |
+| [Beer](https://coralisland.wiki/wiki/Beer?oldid=25444) | neutro | [gosta](https://coralisland.fandom.com/wiki/Beer) |
+| [Coffee](https://coralisland.wiki/wiki/Coffee?oldid=25461) | neutro | [gosta](https://coralisland.fandom.com/wiki/Coffee) |
+| [Daffodil](https://coralisland.wiki/wiki/Daffodil?oldid=29515) | neutro | [gosta](https://coralisland.fandom.com/wiki/Daffodil) |
+| [Green tea](https://coralisland.wiki/wiki/Green_tea?oldid=25441) | neutro | [gosta](https://coralisland.fandom.com/wiki/Green_tea) |
+| [Helixpur blossom honey](https://coralisland.wiki/wiki/Helixpur_blossom_honey?oldid=29331) | gosta | [neutro](https://coralisland.fandom.com/wiki/Helixpur_blossom_honey) |
+| [Large gesha coffee](https://coralisland.wiki/wiki/Large_gesha_coffee?oldid=25446) | neutro | [gosta](https://coralisland.fandom.com/wiki/Large_gesha_coffee) |
+| [Mango](https://coralisland.wiki/wiki/Mango?oldid=22748) | gosta | [neutro](https://coralisland.fandom.com/wiki/Mango) |
+| [Marinethorn blossom honey](https://coralisland.wiki/wiki/Marinethorn_blossom_honey?oldid=29330) | gosta | [neutro](https://coralisland.fandom.com/wiki/Marinethorn_blossom_honey) |
+| [Papaya juice](https://coralisland.wiki/wiki/Papaya_juice?oldid=29879) | gosta | [neutro](https://coralisland.fandom.com/wiki/Papaya_juice) |
+| [Petalia honey](https://coralisland.wiki/wiki/Petalia_honey?oldid=25058) | gosta | [neutro](https://coralisland.fandom.com/wiki/Petalia_honey) |
+| [Pickled eggplant](https://coralisland.wiki/wiki/Pickled_eggplant?oldid=23142) | gosta | [neutro](https://coralisland.fandom.com/wiki/Pickled_eggplant) |
+| [Soybean](https://coralisland.wiki/wiki/Soybean?oldid=22982) | gosta | [não gosta](https://coralisland.fandom.com/wiki/Soybean) |
+| [Wheat](https://coralisland.wiki/wiki/Wheat?oldid=15095) | gosta | [não gosta](https://coralisland.fandom.com/wiki/Wheat) |
+
+## Pares sem grau publicado por conflito
+
+| Personagem × itens | Evidência para conferência |
+|---|---|
+| Denali × Bluebell blossom honey, Helixpur blossom honey, Marinethorn blossom honey e Petalia honey | [Denali § Gifts, rev. 26960](https://coralisland.wiki/wiki/Denali?oldid=26960#Gifts): `Any Underwater Honey` ama e `All Ocean Artisan` gosta. As fichas e receitas ligam os méis às flores oceânicas. |
+| Semeru × Bluebell blossom, Helixpur blossom, Marinethorn blossom e Petalia | [Semeru § Gifts, rev. 26963](https://coralisland.wiki/wiki/Semeru?oldid=26963#Gifts): `All Underwater Flower` gosta e `All Underwater Crops` é neutro; os itens têm evidência de ambas as categorias. |
+| Macy × Coconut e Mangosteen | [Macy § Gifts, rev. 26941](https://coralisland.wiki/wiki/Macy?oldid=26941#Gifts): `All gatherable items` neutro e `All fruits` não gosta. |
+| Raj × Tomato | [Raj § Gifts, rev. 15502](https://coralisland.wiki/wiki/Raj?oldid=15502#Gifts): `All fruits` gosta e `All vegetables` não gosta; os dois grupos de ingrediente contêm Tomato. |
+| Archie × Beer | [Archie § Gifts, rev. 19877](https://coralisland.wiki/wiki/Archie?oldid=19877#Gifts): linha `Beer` em ódio, com trigo e barril, mas ícone de `Aged Beer`, que está fora do catálogo. [Ficha da Fandom](https://coralisland.fandom.com/wiki/Beer): categoria nominal de ódio. |
+| Archie × Coconut e Coral tall coconut | [Archie § Gifts, rev. 19877](https://coralisland.wiki/wiki/Archie?oldid=19877#Gifts): linha neutra `Coconut` com ícone de `Coral Tall Coconut`. |
+| Jack × Black truffle oil | [Jack § Gifts, rev. 26211](https://coralisland.wiki/wiki/Jack?oldid=26211#Gifts): nome e ícone `Kimchi`, mas descrição de Black truffle oil. Nos kimchis com ficha individual oficial para Jack, o próprio por item prevalece. |
+| Noah × Yogurt | [Yogurt, rev. 21891](https://coralisland.wiki/wiki/Yogurt?oldid=21891) dá neutro; [Noah § Gifts, rev. 19880](https://coralisland.wiki/wiki/Noah?oldid=19880#Gifts) dá odeia. |
+| Princess Miranjani × Fairy rose | [Fairy rose na Fandom](https://coralisland.fandom.com/wiki/Fairy_rose), categorias nominais `Liked gift by Miranjani` e `Loved gift by Miranjani`. |
+
+## Alcances e vínculos a decidir
+
+A tabela reúne as dúvidas de alcance da conferência. As páginas citadas são as seções `Gifts` da captura oficial, salvo quando outra página é indicada na coluna de evidência.
+
+| Linha | Evidência e lacuna |
+|---|---|
+| `All Shells` / `All Seashells` / `Shells` | `Shells` prova seis membros; `Beach scavengeables` prova sete e inclui Flame scallop. Emma usa ícone de mexilhão para `All Shells`; a linha dela ficou de fora. |
+| `All Cloth` | Emma mostra Cotton cloth e o ícone de Wool Cloth. Só Cotton cloth está confirmado na categoria `Cloths`. |
+| `Wine`, `All wine`, `All Ocean Wine`, `Underwater Wine`, `Land Wine` | As linhas de Archie, King Krakatoa, Semeru e outros NPCs não geram grupos vazios. A tabela do barril não trouxe membros de vinho já publicados. |
+| `Pickled (item) green` | Pablo tem essa redação; a categoria `Pickles` não explica o recorte `green`. |
+| `All alcohols` | Chieftain cita álcool; `Drinks` também contém bebidas sem álcool. Falta definir o recorte, inclusive envelhecidos. |
+| `All Yogurt` | Ben, Erika, Frank e Joko citam o grupo. A ficha de Yogurt não delimita o conjunto completo, inclusive Goat yogurt. |
+| `All food` | Grog cita comida; `Food` e `Cooked dishes` não demonstram a abrangência dessa linha. |
+| `All Dried Snacks` | Tahat cita o grupo; a página `Dehydrator` distingue chips de petiscos marinhos e a captura da categoria da máquina só registra Hay. |
+| `All fruit trees` | Scott não distingue frutos, árvores e mudas. A linha de Leah diz `All fruit tree fruits` e usa os frutos confirmados por `Fruit tree` e `Sapling crops`. |
+| `Any water creature` | Gong não delimita se a linha inclui peixes e coletáveis ou só os animais de `Critter`. |
+| `Peppers` | Oliver cita pimentas, sem recorte próprio da categoria `Vegetables` que comprove todos os membros. |
+| `All traps` | Chieftain não delimita as armadilhas de captura e de combate que aparecem separadas em `Crafting`. |
+| `All seeds`, `Seeds`, `All Human Clothing` | Linhas de Chieftain, Giu, Grog, Groo, Gong e Agung. A captura não comprova membros publicados para essas linhas. |
+| `All Garbage` | Betty cita lixo. `Recycling Center` distingue entradas e prêmios e não prova o conjunto citado. |
+| `All geode`, `Nodes` | Linhas de Grog e Scott. Os ícones e a lista `Fossil § Fossil Node` não dão membro publicado. |
+| `Dinosaur bones` | A linha de Archie não delimita os ossos; a lista `Fossil` também cobre outros animais. |
+| `Minerals` | Luke não traz ícone nem delimita minérios e gemas. O mapeamento a minério vale só para a linha que mostra `Any ore`. |
+
+O relatório bruto conserva 85 linhas sem vínculo, inclusive as ocorrências dos grupos acima e as variações de escrita. Entre as identidades pendentes estão `Floating Critter Trap` (Slamet), `Mermoo Milk` (Agung), `Black Honey` e `Warp Sesajen` (Cho Oyu), `Black rose` (Noah), `Deepvoid Ink` (Rysy) e `Pearl`/`Black Pearl`/`White Pearl` nas tabelas de vários NPCs. O caso `Grass`, exceção da linha de vegetais de Pablo, não tem ID no catálogo. `Universal Decent Gifts, except Flowers` de Yuri referencia a geral e tem uma linha própria de flores na mesma tabela. Nessas filas não se cria grau por semelhança de nomes.
+
+**Para a usuária:** a redação pt-BR/EN e o contador das gerais estão adequados? Nas fontes ambíguas, qual é o alcance dos grupos no jogo e qual o item ou grau efetivo dos pares da conferência? Os itens ausentes do catálogo e a conta de completude de RF-PRE.6/7 ficam para a entrega (b).
+
+## Reprodução offline
+
+`node scripts/ingest-npc-gifts.mjs --capture <pasta-da-captura> --report <pasta-do-relatório> --baseline <seed-anterior>` lê `wiki-pages.json` e `fandom-gift-categories.json`. `--catalog` permite apontar para uma cópia do seed. A captura é só leitura. O catálogo versionado é a saída; `resumo.json`, `por-personagem.json`, `conferencia.json`, `grupos-e-membros.json`, `deltas.json` e `pares.json` ficam na pasta de relatório. As linhas brutas guardam página, revisão, grau e exclusões; o relatório de membros associa cada item à evidência de categoria, lista ou receita. A captura original e suas limitações estão em [Captura prévia](scrape-previo.md).

@@ -88,8 +88,8 @@ function usesFor(
       recipeIcon: iconForTerm(catalog, recipe.termId),
       kind: recipe.kind,
       via: named ? 'name' : 'group',
-      groupName: group ? displayForTerm(catalog, group.termId, language) : null,
-      groupIcon: group ? iconForTerm(catalog, group.termId) : null,
+      groupName: group?.termId ? displayForTerm(catalog, group.termId, language) : null,
+      groupIcon: group?.termId ? iconForTerm(catalog, group.termId) : null,
       utensilName: utensil ? displayForTerm(catalog, utensil.termId, language) : null,
       utensilIcon: utensil ? iconForTerm(catalog, utensil.termId) : null,
       machineName: machine ? displayForTerm(catalog, machine.termId, language) : null,
@@ -237,6 +237,7 @@ export function getItem(input: {
       preference: preferenceFor(personalState, item.id),
       quantity: personalState.inventory[item.id] ?? 0,
       giftPreferences: gifts.preferences,
+      giftUniversal: gifts.giftUniversal,
       giftSaveReadingNotice: gifts.giftSaveReadingNotice,
     },
   }

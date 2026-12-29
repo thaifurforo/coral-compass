@@ -1,0 +1,75 @@
+import { expect, test } from '@playwright/test'
+import { gotoTab, openApp, resetPlayerState } from './support.ts'
+
+for (const width of [360, 1280]) {
+  for (const language of ['pt-BR', 'en'] as const) {
+    test(`T-52: próprios, gerais, resumo e volta em ${language} a ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 820 })
+      await resetPlayerState(page)
+      await openApp(page)
+      if (language === 'en') await page.locator('#language-select').selectOption('en')
+      await gotoTab(page, 'presentes', language)
+      await page.locator('#gift-npc').selectOption('ben')
+
+      const pt = language === 'pt-BR'
+      const likes = page.locator('.gift-group').filter({ has: page.getByRole('heading', { name: pt ? 'Gosta' : 'Like', exact: true }) })
+      const toggle = likes.getByRole('button', { name: pt ? 'Que valem para todos (389)' : 'That apply to everyone (389)' })
+      const general = likes.locator('.gift-universal-list')
+      const ownArtichoke = likes.locator(`button[data-sheet-control$=":artichoke"]`)
+      await expect(ownArtichoke).toBeVisible()
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+      await expect(general).toHaveCount(0)
+      expect(await ownArtichoke.evaluate((button) => Boolean(button.closest('ul')?.nextElementSibling?.matches('.gift-universal-toggle')))).toBe(true)
+      await toggle.focus()
+      await toggle.press('Enter')
+      await expect(general.locator('li')).toHaveCount(389)
+      await expect(general.locator('img').first()).toHaveAttribute('loading', 'lazy')
+      await expect(general.locator(`button[data-sheet-control$=":artichoke"]`)).toHaveCount(0)
+
+      const almond = general.locator(`button[data-sheet-control$=":almond-flour"]`)
+      await almond.scrollIntoViewIfNeeded()
+      await almond.focus()
+      const before = await page.evaluate(() => window.scrollY)
+      await almond.press('Enter')
+      await expect(page.locator('[data-sheet-title]')).toBeFocused()
+      const gifts = page.locator('.sheet-block').filter({ has: page.getByRole('heading', { name: pt ? 'Presentes de NPC' : 'NPC gifts', exact: true }) })
+      await expect(gifts.getByText(pt ? 'Todos gostam, exceto Emily, Olan e Sunny' : 'Everyone likes it, except Emily, Olan, and Sunny')).toBeVisible()
+      await expect(gifts.locator('.gift-preference-row')).toHaveCount(2)
+      await expect(gifts.locator('.gift-preference-row').filter({ hasText: 'Olan' })).toHaveCount(0)
+
+      const back = page.getByRole('button', { name: pt ? 'Voltar aos presentes' : /Back to gifts/i })
+      await back.click()
+      await expect(almond).toBeFocused()
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+      expect(Math.abs(await page.evaluate(() => window.scrollY) - before)).toBeLessThan(4)
+
+      await general.locator(`button[data-sheet-control$=":ball-of-goop"]`).click()
+      await expect(gifts.getByText(pt ? 'Todos gostam' : 'Everyone likes it', { exact: true })).toBeVisible()
+      await expect(gifts.locator('.gift-preference-row')).toHaveCount(0)
+      await expect(gifts.getByText(pt ? 'Nenhum presente publicado para este item.' : 'No gift preference is published for this item.')).toHaveCount(0)
+      await back.click()
+      await page.locator('#gift-npc').selectOption('antonio')
+      await expect(likes.locator('.gift-universal-toggle')).toHaveAttribute('aria-expanded', 'false')
+      await expect(general).toHaveCount(0)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    })
+  }
+}
+
+test('T-52: mede a maior lista geral ao abrir em 360 px', async ({ page }, info) => {
+  await page.setViewportSize({ width: 360, height: 820 })
+  await resetPlayerState(page)
+  await openApp(page)
+  await gotoTab(page, 'presentes')
+  await page.locator('#gift-npc').selectOption('antonio')
+  const toggle = page.getByRole('button', { name: 'Que valem para todos (490)' })
+  const measures = await toggle.evaluate(async (button: HTMLButtonElement) => {
+    const closedNodes = document.querySelectorAll('*').length
+    const start = performance.now()
+    button.click()
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+    return { closedNodes, openNodes: document.querySelectorAll('*').length, openingMs: Math.round(performance.now() - start) }
+  })
+  await expect(page.locator('.gift-universal-list > li')).toHaveCount(490)
+  await info.attach('escala-360px', { body: JSON.stringify(measures), contentType: 'application/json' })
+})

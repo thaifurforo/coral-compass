@@ -237,6 +237,7 @@ export function auditCatalog(catalog, catalogRoot) {
     auditIcon('item', item, iconIssue(item.termId))
   }
   for (const group of groups.values()) {
+    if (group.giftOnly) continue
     auditIcon('ingredient-group', group, iconIssue(group.termId))
   }
 
@@ -288,6 +289,20 @@ export function auditCatalog(catalog, catalogRoot) {
     return { kind: 'recipe', id, name: terms.get(recipe?.termId)?.nameEn ?? id }
   }
 
+  function effectiveGiftCount(npcId) {
+    const grades = new Map()
+    for (const row of catalog.giftUniversalPreferences ?? []) {
+      if (row.npcIds ? row.npcIds.includes(npcId) : !row.excludedNpcIds?.includes(npcId)) {
+        grades.set(row.itemId, row.grade)
+      }
+    }
+    for (const row of catalog.giftPreferences ?? []) {
+      if (row.npcId === npcId) grades.set(row.itemId, row.grade)
+    }
+    return [...grades.values()].filter((grade) => ['love', 'like', 'dislike', 'hate'].includes(grade)).length
+  }
+  const giftCounts = new Map((catalog.npcs ?? []).map(({ id }) => [id, effectiveGiftCount(id)]))
+
   function describeTarget(kind, id, termId, recipeIds) {
     const associatedRecipes = [...recipeIds]
     for (const recipe of recipes.values()) {
@@ -304,7 +319,7 @@ export function auditCatalog(catalog, catalogRoot) {
     }
     const context = [CONTEXT[kind] ?? 'Termo no catálogo']
     if (kind === 'npc') {
-      const count = (catalog.giftPreferences ?? []).filter((preference) => preference.npcId === id).length
+      const count = giftCounts.get(id) ?? 0
       context.push(`Preferências de presente neste cadastro: ${count}.`)
     }
     return { context, links: uniqueSorted(associatedRecipes).map(recipeLink) }
@@ -412,6 +427,7 @@ export function auditCatalog(catalog, catalogRoot) {
       groupIcons,
       iconTargets: itemIcons + groupIcons,
       recipeLinks: links.size,
+      visibleGiftPreferences: [...giftCounts.values()].reduce((sum, count) => sum + count, 0),
       recipeIcons: entries.filter((entry) =>
         entry.kind === 'recipe' && entry.field === 'assetPath' && !links.has(entry.id)).length,
       missingSources: entries.filter((entry) => entry.reason === 'fonte-ausente').length,

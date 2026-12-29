@@ -11,6 +11,21 @@ const here = dirname(fileURLToPath(import.meta.url))
 const catalogRoot = join(here, '..', 'catalog')
 const catalogPath = join(catalogRoot, 'catalog.json')
 
+test('aceita o seed com gerais, neutros, bloqueios e grupos exclusivos', () => {
+  assert.deepEqual(validateSeed(loadCatalog(catalogPath), catalogRoot), [])
+})
+
+test('recusa geral sobreposta ou com exclusão desconhecida e receita com grupo de presentes', () => {
+  const catalog = loadCatalog(catalogPath)
+  const original = catalog.giftUniversalPreferences[0]
+  catalog.giftUniversalPreferences.push({ ...original }, { ...original, npcIds: undefined, excludedNpcIds: ['fantasma'] })
+  catalog.recipeIngredients[0].groupId = 'gift-jam'
+  const errors = validateSeed(catalog, catalogRoot)
+  assert.match(errors.join('\n'), /Geral sobreposta/)
+  assert.match(errors.join('\n'), /Escopo de presente geral inválido/)
+  assert.match(errors.join('\n'), /Grupo só de presentes/)
+})
+
 test('recusa item vendável sem preço e item de venda proibida com preço', () => {
   const catalog = loadCatalog(catalogPath)
   catalog.items.find((item) => item.id === 'turnip').sellable = false
@@ -112,7 +127,7 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
     'aging-barrel',
   ]
 
-  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.8')
+  assert.equal(catalog.manifest.catalogVersion, 'mvp-0.8.9')
   assert.equal(catalog.items.length, 1095)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
@@ -258,10 +273,11 @@ test('o catálogo publica tipos de item com fonte e preserva grupos de ingredien
     assert.equal(source?.url?.startsWith('https://coralisland.wiki/'), true, member.itemId)
   }
 
+  const recipeGroupIds = new Set(catalog.ingredientGroups.filter((group) => !group.giftOnly).map(({ id }) => id))
   for (const id of ['turnip', 'banana', 'shrimp']) {
     assert.deepEqual(
       catalog.ingredientGroupMembers
-        .filter((member) => member.itemId === id)
+        .filter((member) => member.itemId === id && recipeGroupIds.has(member.groupId))
         .map((member) => member.groupId)
         .sort(),
       id === 'turnip'

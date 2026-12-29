@@ -172,12 +172,12 @@ test('CA-PM-06a.8 falha: validateSeed recusa grau inválido', () => {
   catalog.giftPreferences.push({
     npcId: 'ben',
     itemId: 'turnip',
-    grade: 'neutral',
+    grade: 'não é grau',
     sourceId: catalog.giftPreferences[0].sourceId,
   })
   const errors = validateSeed(catalog, catalogRoot)
   assert.equal(
-    errors.some((error) => error.includes('neutral')),
+    errors.some((error) => error.includes('não é grau')),
     true,
   )
 })

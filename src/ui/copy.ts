@@ -15,6 +15,7 @@ export const copy = {
     giftsHint:
       'Escolha um NPC para ver o que ele ama, gosta, não gosta e odeia.',
     giftNpcLabel: 'NPC',
+    giftUniversalToggle: 'Que valem para todos',
     giftNpcPlaceholder: 'Escolha um NPC',
     backToGifts: 'Voltar aos presentes',
     giftPreferencesTitle: 'Presentes de NPC',
@@ -199,6 +200,7 @@ export const copy = {
     giftsTitle: 'Gifts',
     giftsHint: 'Choose an NPC to see what they love, like, dislike, and hate.',
     giftNpcLabel: 'NPC',
+    giftUniversalToggle: 'That apply to everyone',
     giftNpcPlaceholder: 'Choose an NPC',
     backToGifts: 'Back to gifts',
     giftPreferencesTitle: 'NPC gifts',
