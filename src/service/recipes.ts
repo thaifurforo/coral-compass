@@ -13,8 +13,9 @@ import type {
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
 import { defaultGiftPersonalFields } from './gift-consult.ts'
 import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
-import { resolveDisplayName, resolvedPtBrName } from './display-name.ts'
+import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
+import { normalizeSearchText, termMatchesSearch } from './search-text.ts'
 import { resolveUnlockName } from './unlock-name.ts'
 
 const MIN_SEARCH_LENGTH = 2
@@ -102,19 +103,6 @@ export type RecipeReadinessList = {
 type IngredientSlot = {
   quantity: number
   rows: CatalogRecipeIngredient[]
-}
-
-function normalize(value: string): string {
-  return value.trim().toLocaleLowerCase()
-}
-
-function matchesQuery(term: GameTerm, query: string): boolean {
-  if (normalize(term.nameEn).includes(query)) {
-    return true
-  }
-
-  const ptBrName = resolvedPtBrName(term)
-  return ptBrName !== null && normalize(ptBrName).includes(query)
 }
 
 function termById(catalog: CatalogDocument, termId: string): GameTerm | undefined {
@@ -391,7 +379,7 @@ export function searchRecipes(input: {
   query: string
   language: AppLanguage
 }): RecipeSearchResult {
-  const query = normalize(input.query)
+  const query = normalizeSearchText(input.query)
   if (query.length < MIN_SEARCH_LENGTH) {
     return { status: 'idle', hits: [] }
   }
@@ -401,7 +389,7 @@ export function searchRecipes(input: {
 
   for (const recipe of input.catalog.recipes) {
     const term = termsById.get(recipe.termId)
-    if (!term || !matchesQuery(term, query)) {
+    if (!term || !termMatchesSearch(term, query)) {
       continue
     }
 

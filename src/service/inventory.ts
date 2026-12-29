@@ -7,7 +7,7 @@ import type {
   ResolvedGameIcon,
 } from '../types/catalog.ts'
 import type { PlayerState } from '../types/player-state.ts'
-import { resolveDisplayName, resolvedPtBrName } from './display-name.ts'
+import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 import {
   applyDisplayNameCollisions,
@@ -17,6 +17,7 @@ import {
   resolveListControls,
   sortItemListRows,
 } from './item-list.ts'
+import { normalizeSearchText, termMatchesSearch } from './search-text.ts'
 
 export const INVALID_QUANTITY_MESSAGE =
   'A quantidade precisa ser um inteiro maior ou igual a zero.'
@@ -71,19 +72,6 @@ function termById(catalog: CatalogDocument, termId: string): GameTerm | undefine
   return catalog.terms.find((term) => term.id === termId)
 }
 
-function normalizeName(value: string): string {
-  return value.trim().toLocaleLowerCase()
-}
-
-function matchesInventoryQuery(term: GameTerm, query: string): boolean {
-  if (normalizeName(term.nameEn).includes(query)) {
-    return true
-  }
-
-  const ptBrName = resolvedPtBrName(term)
-  return ptBrName !== null && normalizeName(ptBrName).includes(query)
-}
-
 function displayForTerm(
   catalog: CatalogDocument,
   termId: string,
@@ -107,7 +95,7 @@ export function listInventory(
   query = '',
   listControls?: ItemListControls,
 ): InventoryListEntry[] {
-  const normalized = normalizeName(query)
+  const normalized = normalizeSearchText(query)
   const controls = resolveListControls(listControls)
   const indexes = buildItemListIndexes(catalog)
   const listed: Array<InventoryListEntry & { nameEn: string }> = []
@@ -121,7 +109,7 @@ export function listInventory(
     if (!term) {
       continue
     }
-    if (normalized.length > 0 && !matchesInventoryQuery(term, normalized)) {
+    if (normalized.length > 0 && !termMatchesSearch(term, normalized)) {
       continue
     }
     if (!matchesItemTypeFilter(item.id, controls.typeFilter, indexes)) {

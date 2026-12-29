@@ -20,4 +20,12 @@ test.describe('busca e ficha do item', () => {
     await expect(page.getByRole('heading', { name: 'Buscar item', level: 1 })).toBeVisible()
     await expect(page.getByLabel('Nome do item')).toHaveValue('n')
   })
+
+  test('busca sem acento acha Abóbora', async ({ page }) => {
+    await searchItem(page, 'abobora')
+    const hit = page
+      .locator('.search-result')
+      .filter({ has: page.locator('.search-result-name', { hasText: /^Abóbora$/ }) })
+    await expect(hit).toBeVisible()
+  })
 })

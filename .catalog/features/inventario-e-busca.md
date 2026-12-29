@@ -1,6 +1,6 @@
 # Inventário e busca
 
-**Estado:** proposta. Nada aqui está aprovado para código.
+**Estado:** (a) entregue pela T-51 (issue 148). (b), (c) e (d) seguem em proposta: nada delas está aprovado para código.
 **IDs:** RF-INV.1 a RF-INV.21, CA-INV.1 a CA-INV.19, P-INV-1 a P-INV-9. PM-07 mantém o ID.
 
 Quatro entregas separáveis, nesta ordem: (a) busca sem acento; (b) preferência na lista e filtro por preferência; (c) filtros de pendentes do museu e do templo; (d) PM-07, inventário por qualidade. Cada uma pode sair em pull request próprio.
@@ -11,16 +11,16 @@ Fatos do catálogo conferidos em `catalog/catalog.json` em 28/12/2026.
 
 ## (a) Busca sem acento
 
-**Classificação:** enhancement · **Estado:** proposta · **IDs:** RF-INV.1 a RF-INV.4, CA-INV.1 a CA-INV.4
+**Classificação:** enhancement · **Estado:** entregue pela T-51 (issue 148) · **IDs:** RF-INV.1 a RF-INV.4, CA-INV.1 a CA-INV.4
 
 ### Objetivo e limite
 
 Achar item, item do estoque e receita sem digitar acento. Muda só a comparação de texto. Não muda a regra de nome nem a busca por trecho.
 
-### Situação atual
+### Situação antes da T-51
 
-- A mesma comparação está copiada em `src/service/search-items.ts`, `src/service/inventory.ts` e `src/service/recipes.ts`. Todas fazem `trim()` e `toLocaleLowerCase()` e testam trecho no nome em inglês e no pt-BR de `resolvedPtBrName` (`src/service/display-name.ts`).
-- Nenhuma cópia tira acento. "abo" não contém "abó", então Abóbora não aparece. Hoje "abo" retorna 16 itens, todos por causa de Nabo, Quiabo, Naborinho ou "rabo" em nomes de borboleta e de cavalo-marinho.
+- A mesma comparação estava copiada em `src/service/search-items.ts`, `src/service/inventory.ts` e `src/service/recipes.ts`. Todas faziam `trim()` e `toLocaleLowerCase()` e testavam trecho no nome em inglês e no pt-BR de `resolvedPtBrName` (`src/service/display-name.ts`).
+- Nenhuma cópia tirava acento. "abo" não contém "abó", então Abóbora não aparecia. Antes da T-51, "abo" retornava 16 itens, todos por causa de Nabo, Quiabo, Naborinho ou "rabo" em nomes de borboleta e de cavalo-marinho.
 - A ordenação alfabética já ignora acento (`compareAlphabeticOrder` em `src/service/item-list.ts`).
 - Catálogo: 1.097 itens; 329 têm acento no nome pt-BR. Todos têm nome pt-BR resolvido (1.059 confirmados e 38 `game-shows-english`). Os 95 sem resolução são de NPC (73), grau (4), grupo de ingrediente (4) e tipo de item (14).
 
@@ -29,15 +29,15 @@ Achar item, item do estoque e receita sem digitar acento. Muda só a comparaçã
 - "abo" exibe "Abóbora" (pedido da usuária).
 - Busca em pt-BR só usa nome resolvido pela regra vigente. O nome em inglês continua pesquisável.
 
-### Proposta
+### Entregue
 
-Uma função única no Service, em `src/service/search-text.ts`:
+Uma função única no Service, em `src/service/search-text.ts`, entregue pela T-51:
 
 - `normalizeSearchText(value)`: `trim()`, `toLocaleLowerCase()`, decomposição NFD e remoção das marcas de acento (`\p{M}`).
 - `termMatchesSearch(term, query)`: compara a busca normalizada com o nome em inglês e com `resolvedPtBrName(term)`, ambos normalizados, por trecho.
-- `searchItems`, `listInventory` e `searchRecipes` passam a usar essa função. As três cópias locais saem.
+- `searchItems`, `listInventory` e `searchRecipes` usam essa função. As três cópias locais saíram.
 
-Efeito: "abo" passa de 16 para 21 itens. Entram Abóbora, Abóbora-do-mar, Abóbora em Conserva, Kimchi de Abóbora e Torta de abóbora. "abobora" sem acento acha esses cinco itens.
+Efeito: "abo" passou de 16 para 21 itens. Entraram Abóbora, Abóbora-do-mar, Abóbora em Conserva, Kimchi de Abóbora e Torta de abóbora. "abobora" sem acento acha esses cinco itens.
 
 ### Requisitos
 
