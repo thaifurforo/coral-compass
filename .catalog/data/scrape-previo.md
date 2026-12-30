@@ -132,6 +132,8 @@ A comparação usa a categoria da wiki com o nome do grupo (o script `analyze-wi
 
 ### Conferência dos 517 itens sem página de mesmo nome
 
+A [entrega (b) de completude dos presentes](completude-presentes.md#itens-já-publicados-e-linhas-de-gifts) atualiza a situação dos 517 IDs após a T-61 e a #194; o levantamento abaixo é histórico.
+
 Conferência local em Node.js sobre `wiki-pages.json` e os 1.097 itens do catálogo. A fila tem 517 IDs sem título igual após normalizar caixa, espaços e sublinhados. Para ficha alternativa, conferimos redirecionamentos, título do infobox, sufixos, overrides e grafias, exigindo identidade compatível com o tipo e o contexto. Para tabela, conferimos nomes de células e links e aceitamos variantes quando o ícone e a linha identificam o item. Comentários ficam de fora. A [evidência por ID](scrape-previo-itens.csv) registra o tipo e os grupos publicados, a página oficial e a linha encontrada.
 
 - **0 fichas sob outro título confirmadas** para os 517 IDs.

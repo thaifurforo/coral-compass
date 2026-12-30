@@ -266,7 +266,7 @@ Proposta nova RF-PRE (completude em duas entregas):
 - RF-PRE.4: todo item publicado na entrega (a) ou na final aparece na aba Presentes, na ficha do NPC e na ficha do item, no grau correto, respeitando o escopo wiki / save-known vigente. Na ficha do item, a parte universal aparece como resumo (RF-PRE.9), não como uma linha por NPC.
 - RF-PRE.5: a UI não mostra linha nem grau para um resultado oculto pela regra de RF-PRE.3.
 - RF-PRE.6 (entrega b): avaliar os seis itens candidatos fora do catálogo, descartar as duas páginas de teste e usar a conferência dos 517 itens sem página de mesmo nome. Aplicar RF-PRE.3.
-- RF-PRE.7: existe relatório do que falta, por tipo de item e por grau, fechando a conta captura = catálogo + faltantes, com a causa de cada ausência. A captura de referência é `../data/scrape-previo.md`.
+- RF-PRE.7: existe [relatório do que falta](../data/completude-presentes.md), por tipo de item e por grau, fechando a conta captura = catálogo + faltantes, com a causa de cada ausência. A captura de referência é `../data/scrape-previo.md`.
 - RF-PRE.8 (efeito na tela, decidido — P-PRE1): na ficha do NPC, dentro de cada grau, os presentes próprios vêm primeiro e os que valem para todos vêm depois, recolhidos.
 - RF-PRE.9 (efeito na tela, decidido — P-PRE1): na ficha do item, a preferência universal aparece como "Todos <grau no plural>, exceto …", seguida das exceções explícitas como linhas individuais. Sem exceção, fica só o resumo.
 - RF-PRE.10: item ausente do catálogo não é inventado na interface. A UI não busca a wiki na consulta.

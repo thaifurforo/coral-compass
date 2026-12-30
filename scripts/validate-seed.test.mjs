@@ -178,7 +178,7 @@ test('o catálogo publica itens de consulta e crafting com fonte, ícone e texto
   ]
 
   assert.equal(catalog.manifest.catalogVersion, 'mvp-0.9.0')
-  assert.equal(catalog.items.length, 1095)
+  assert.equal(catalog.items.length, 1164)
   for (const id of required) {
     assert.equal(items.has(id), true, id)
     const term = terms.get(id)
@@ -466,7 +466,10 @@ test('os nomes conferidos na tela têm o texto, a fonte e os totais por categori
   })
 
   const pending = catalog.terms.filter((term) => term.ptBrStatus === 'unconfirmed')
-  assert.deepEqual(pending, [])
+  const newItemTerms = catalog.terms.filter((term) => term.sourceId?.startsWith('wiki-presente-'))
+  assert.equal(newItemTerms.length, 69)
+  assert.deepEqual(pending, newItemTerms)
+  assert.equal(pending.every((term) => term.kind === 'item' && term.namePtBr === null), true)
 })
 
 test('os 7 desbloqueios compartilhados têm aprovação editorial, preservam a fonte original e cobrem 22 receitas', () => {

@@ -129,7 +129,7 @@ export function resolveGiftPair({
 }
 
 function fold(value) {
-  return String(value).trim().replace(/['’]/g, "'").toLocaleLowerCase('en')
+  return String(value).trim().replace(/’/g, "'").toLocaleLowerCase('en')
 }
 
 export function isSkippableNpcToken(name) {

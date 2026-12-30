@@ -25,6 +25,12 @@ const itemAliases = {
   'c.i. jo': 'ci jo', // Tipo Artifacts, lista Artifact e ícone CI JO.
 }
 
+const fandomAliases = {
+  'banded woollybear': 'banded wollybear', // Insect: Banded Wollybear; Game.locres: mesmo inseto.
+  'eight-armed sea star': 'eight-armed starfish', // Critter: Eight-Armed Starfish.
+  'green lipped mussel': 'green lip mussel', // Forageable e grupo Mussel.
+}
+
 function append(map, key, value) {
   if (!map.has(key)) map.set(key, [])
   map.get(key).push(value)
@@ -116,15 +122,20 @@ function officialItems(pages, itemFor, npcFor, officialScope, officialSource, re
   return { facts, categories, inputs, associations }
 }
 
-function fandomItems(snapshot, itemFor, npcFor, associations) {
+function fandomItems(snapshot, itemFor, npcFor, associations, report) {
   const facts = new Map()
   for (const title of sorted(Object.keys(snapshot))) {
+    if (/^Fish Test\//i.test(title)) continue
     const suffix = title.match(/^(.+) \((flower|fish|item)\)$/i)
     const exactAssociation = [...(associations.get(title) ?? [])]
-    const itemId = itemFor(title) ?? (suffix && exactAssociation.includes(itemFor(suffix[1])) ? itemFor(suffix[1]) : null)
-    if (!itemId) continue
     const parsed = fandomGiftFacts(snapshot[title], npcFor, { wiki: 'fandom', page: title, capturedAt: FANDOM_CAPTURE_DATE })
     if (!parsed.general.length && !parsed.own.size) continue
+    const itemId = itemFor(fandomAliases[giftTitleKey(title)] ?? title)
+      ?? (suffix && exactAssociation.includes(itemFor(suffix[1])) ? itemFor(suffix[1]) : null)
+    if (!itemId) {
+      report.unlinkedFandomPages.push(title)
+      continue
+    }
     if (facts.has(itemId)) throw new Error(`Mais de uma ficha da Fandom de presentes para ${itemId}.`)
     facts.set(itemId, parsed)
   }
@@ -160,7 +171,7 @@ function characterFacts({ pages, npcFor, itemFor, groupData, officialSource, rep
         .map(([, icon]) => giftTitleKey(icon.trim().replace(/^\d+|\.[^.]+$/g, '')))
       let groupId = groupData.labels.get(base)
       if (base === 'minerals' && icons.includes('any ore')) groupId = 'any-ore'
-      if (base === 'oil (made from coconut/canola)') groupId = 'any-oil'
+      if (base === 'oil (made from coconut/canola)') groupId = 'coconut-or-canola-oil'
       if (base === 'a creamy spread.' && ['mayonnaise', 'duck mayonnaise', 'quail mayonnaise'].every((icon) => icons.includes(icon))) groupId = 'any-mayonnaise'
 
       if (groupId) {
@@ -189,7 +200,9 @@ function characterFacts({ pages, npcFor, itemFor, groupData, officialSource, rep
 
   const exclusionAliases = { beets: 'beet', 'tea leafs': 'tea leaf', amaranths: 'amaranth' }
   for (const row of groupRows) {
-    const members = groupData.groups.get(row.groupId)?.members ?? groupData.existing.get(row.groupId) ?? new Set()
+    const members = row.groupId === 'coconut-or-canola-oil'
+      ? new Set([itemFor('Canola oil'), itemFor('Coconut oil')].filter(Boolean))
+      : groupData.groups.get(row.groupId)?.members ?? groupData.existing.get(row.groupId) ?? new Set()
     const excluded = new Set()
     if (row.exclusions === 'the ones eva likes') {
       for (const id of members.keys()) {
@@ -204,7 +217,6 @@ function characterFacts({ pages, npcFor, itemFor, groupData, officialSource, rep
     }
     row.excludedItemIds = sorted(excluded)
     for (const id of members.keys()) {
-      if (row.label === 'Oil (made from coconut/canola)' && ![itemFor('Canola oil'), itemFor('Coconut oil')].includes(id)) continue
       if (!excluded.has(id)) append(groupFacts, pairKey(row.npcId, id), row)
     }
   }
@@ -226,10 +238,10 @@ export function ingestNpcGifts(catalog, snapshot, fandomSnapshot, baseline = cat
   })
   const report = {
     excludedCharacterPages: {}, generalReferencesWithExclusions: [], unlinkedRows: [], unlinkedExclusions: [],
-    ambiguousRows: [], conflictingPairs: [], generalDisagreements: [], itemIdentities: [],
+    ambiguousRows: [], conflictingPairs: [], generalDisagreements: [], itemIdentities: [], unlinkedFandomPages: [],
   }
   const official = officialItems(pages, itemFor, npcFor, officialScope, officialSource, report)
-  const fandom = fandomItems(fandomSnapshot, itemFor, npcFor, official.associations)
+  const fandom = fandomItems(fandomSnapshot, itemFor, npcFor, official.associations, report)
   const originalGroups = catalog.ingredientGroups.filter((group) => !group.giftOnly)
   const originalGroupIds = new Set(originalGroups.map(({ id }) => id))
   const originalMembers = catalog.ingredientGroupMembers.filter(({ groupId }) => originalGroupIds.has(groupId))
@@ -366,6 +378,11 @@ export function ingestNpcGifts(catalog, snapshot, fandomSnapshot, baseline = cat
   summary.bytes = { compact: Buffer.byteLength(compact), pretty: Buffer.byteLength(`${JSON.stringify(output, null, 2)}\n`), gzip: gzipSync(compact).length }
   return {
     output, summary, deltas, report, pairs,
+    itemEvidence: {
+      officialPages: official.associations,
+      officialGiftItems: new Set(official.facts.keys()),
+      fandomGiftItems: new Set(fandom.keys()),
+    },
     byCharacter: Object.fromEntries([...byNpc].map(([id, rows]) => [id, {
       grades: byGrade(rows), steps: byStep(rows), visible: tally(rows.filter(isVisible).map(({ kind }) => kind)),
     }])),

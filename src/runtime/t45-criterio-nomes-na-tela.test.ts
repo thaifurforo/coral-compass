@@ -155,7 +155,7 @@ test.each(['pt-BR', 'en'] as const)('T-61: calendário não mostra couve-de-brux
   expect(catalog.plantingFacts.filter((fact) => fact.itemId === 'brussel-sprouts' || fact.itemId === 'brussel-sprout')).toEqual([])
 })
 
-test('T-45 feliz: todo item e toda receita do catálogo abre em pt-BR sem aviso e em inglês com o original', () => {
+test('T-45: em pt-BR só os novos presentes aguardam nome; em inglês aparece o original', () => {
   const nameEn = new Map(catalog.terms.map((term) => [term.id, term.nameEn]))
   const warnings: string[] = []
   const wrongEnglish: string[] = []
@@ -171,7 +171,8 @@ test('T-45 feliz: todo item e toda receita do catálogo abre em pt-BR sem aviso 
     const termId = catalog.recipes.find((recipe) => recipe.id === entry.id)?.termId ?? ''
     if (entry.displayName.text !== nameEn.get(termId)) wrongEnglish.push(entry.id)
   }
-  expect(warnings).toEqual([])
+  const awaitingReview = catalog.terms.filter((term) => term.sourceId?.startsWith('wiki-presente-')).map(({ id }) => id)
+  expect(warnings.sort()).toEqual(awaitingReview.sort())
   expect(wrongEnglish).toEqual([])
 })
 
