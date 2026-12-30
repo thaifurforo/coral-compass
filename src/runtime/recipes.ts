@@ -1,8 +1,15 @@
 import {
   getRecipe as getRecipeFromCatalog,
+  getRecipeProduct as getRecipeProductFromCatalog,
+  listRecipeProducts as listRecipeProductsFromCatalog,
   listRecipeReadiness as listRecipeReadinessFromCatalog,
   searchRecipes as searchCatalogRecipes,
+  UNKNOWN_RECIPE_MESSAGE,
   type RecipeGroupMemberView,
+  type RecipeProductBlock,
+  type RecipeProductEntry,
+  type RecipeProductList,
+  type RecipeProductSheetResult,
   type RecipeReadinessEntry,
   type RecipeReadinessList,
   type RecipeSheet,
@@ -13,6 +20,10 @@ import { currentAppSession } from './app-session.ts'
 
 export type {
   RecipeGroupMemberView,
+  RecipeProductBlock,
+  RecipeProductEntry,
+  RecipeProductList,
+  RecipeProductSheetResult,
   RecipeReadinessEntry,
   RecipeReadinessList,
   RecipeSearchHit,
@@ -49,6 +60,34 @@ export function getRecipe(input: { recipeId: string; language?: AppLanguage }): 
   return getRecipeFromCatalog({
     catalog: session.catalog,
     recipeId: input.recipeId,
+    language: input.language ?? session.language,
+    personalState: session.personalState,
+  })
+}
+
+export function getRecipeProduct(input: { recipeId: string; language?: AppLanguage }): RecipeProductSheetResult {
+  const session = currentAppSession()
+  if (!session) {
+    return { ok: false, error: { message: UNKNOWN_RECIPE_MESSAGE } }
+  }
+
+  return getRecipeProductFromCatalog({
+    catalog: session.catalog,
+    recipeId: input.recipeId,
+    language: input.language ?? session.language,
+    personalState: session.personalState,
+  })
+}
+
+export function listRecipeProducts(input: { query?: string; language?: AppLanguage }): RecipeProductList {
+  const session = currentAppSession()
+  if (!session) {
+    return { ready: [], almost: [], blocked: [], searchStatus: 'idle' }
+  }
+
+  return listRecipeProductsFromCatalog({
+    catalog: session.catalog,
+    query: input.query,
     language: input.language ?? session.language,
     personalState: session.personalState,
   })

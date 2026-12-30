@@ -14,7 +14,7 @@ type SheetStackViewProps = {
   onOpenItem: (itemId: string, controlKey: string) => void
   onOpenRecipe: (recipeId: string, controlKey: string) => void
   onBack: () => void
-  onToggleGroupRow: (row: number) => void
+  onToggleGroupRow: (row: string) => void
 }
 
 export function SheetStackView({

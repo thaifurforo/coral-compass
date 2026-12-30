@@ -331,6 +331,13 @@ Nenhuma.
 
 ---
 
+# 5. Um produto por linha em Receitas (issue 197)
+
+- A lista e a busca exibem uma linha por item produzido. Para produtos com vários métodos, a busca considera tanto o nome do produto quanto os nomes dos métodos. Saídas que não identificam um item individual mantêm uma linha por receita.
+- O produto entra no melhor dos blocos de disponibilidade que um método completo alcança. Em caso de empate, a linha usa o método com menos faltas; persistindo o empate, mantém a ordem do catálogo.
+- A ficha de receita aberta pela lista ou por um vínculo de Usos mostra todos os métodos do produto. Métodos completos de um ingrediente podem compartilhar um bloco quando máquina, utensílio, rendimento, tempo e desbloqueio são iguais. Cada alternativa mantém sua quantidade e seu estoque. Conjuntos de vários ingredientes ficam separados.
+- Voltar restaura o foco na origem mesmo quando uma alteração de estoque muda o método que representa o produto na lista.
+
 ## Rastreabilidade
 
 Os textos completos de RF-RD.1 a RF-RD.22, CA-RD.1 a CA-RD.22, RF-FU.1 a RF-FU.21, CA-FU.1 a CA-FU.20, RF-FT.1 a RF-FT.18 e CA-FT.1 a CA-FT.22 estavam em documentos de origem que não foram encontrados nesta migração. Este arquivo preserva as decisões e os textos aprovados que esses documentos declaram, e **não inventa** o texto dos requisitos e critérios originais.

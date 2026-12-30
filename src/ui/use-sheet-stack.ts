@@ -49,7 +49,7 @@ export function useSheetStack() {
     openItem: (id: string, controlKey: string) => open('item', id, controlKey),
     openRecipe: (id: string, controlKey: string) => open('recipe', id, controlKey),
     back: () => dispatch({ kind: 'back', seen: transition }),
-    toggleGroupRow: (row: number) => dispatch({ kind: 'toggleGroupRow', row }),
+    toggleGroupRow: (row: string) => dispatch({ kind: 'toggleGroupRow', row }),
     clear: () => dispatch({ kind: 'clear' }),
   }
 }
