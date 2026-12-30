@@ -277,7 +277,9 @@ export function App() {
         </div>
       </header>
 
-      <img className="scene" src={publicAssetUrl('concept-cena.png')} alt="" />
+      <div className="scene-band">
+        <img className="scene" src={publicAssetUrl('banner-c.jpg')} alt="" />
+      </div>
 
       <nav className="tabs" aria-label={text.tabsNav}>
         {TAB_ORDER.map((item) => {
