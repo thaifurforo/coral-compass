@@ -195,6 +195,10 @@ h2 {
   flex: 1;
 }
 
+.recipe-sheet .ingredient-body > .ingredient-list {
+  max-width: 100%;
+}
+
 .ingredient-label {
   display: flex;
   flex-wrap: wrap;
@@ -685,7 +689,8 @@ h1 {
 }
 
 .item-sheet,
-.recipe-sheet {
+.recipe-sheet,
+.recipe-method {
   display: flex;
   flex-direction: column;
   gap: var(--space-section);
