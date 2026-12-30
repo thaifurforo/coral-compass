@@ -411,7 +411,7 @@ const REINGESTIONS = {
     kept: term('fruit', 'item-type', 'Fruit', { namePtBr: 'Fruta', ptBrStatus: 'confirmed', ptBrSourceId: 'tela' }),
   },
   'ingest-npc-gifts.mjs': {
-    helpers: ['wiki-npc-gift-utils.mjs', 'wiki-npc-gift-groups.mjs', 't52-gift-confirmations.mjs'],
+    helpers: ['wiki-npc-gift-utils.mjs', 'wiki-npc-gift-groups.mjs', 't52-gift-confirmations.mjs', 'gift-completeness-items.mjs'],
     kept: term('ben', 'npc', 'Ben', { namePtBr: 'Ben', ptBrStatus: 'preserved-name', ptBrSourceId: 'preservado', ptBrReference: 'decisão' }),
   },
   'ingest-criacao.mjs': {

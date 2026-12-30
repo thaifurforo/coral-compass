@@ -92,6 +92,48 @@ test('Eva mantém Amaranth entre os próprios em Gosta apesar da geral Não gost
   expect(amaranth.preferences).toContainEqual(expect.objectContaining({ npcId: 'eva', grade: 'like' }))
 })
 
+test.each([
+  ['antonio', 'gesha-coffee', 'love', 'Antonio', 27466],
+  ['ben', 'buffalo-cheese', 'dislike', 'Ben', 20565],
+  ['ben', 'ostrich-mayonnaise', 'dislike', 'Ben', 20565],
+  ['kenny', 'mermoo-cheese-wheel', 'hate', 'Kenny', 16331],
+  ['joko', 'large-cara-mayonnaise', 'hate', 'Joko', 26213],
+  ['ben', 'buffalo-milk', 'dislike', 'Ben', 20565],
+  ['emma', 'large-wool-cloth', 'love', 'Emma', 26207],
+  ['olan', 'black-oil', 'like', 'Olan', 26968],
+] as const)('expõe %s × %s como preferência própria oficial nas duas consultas', async (npcId, itemId, grade, page, revision) => {
+  const document = await catalog()
+  const input = { catalog: document, language: 'pt-BR' as const, personalState: state }
+  const fact = document.giftPreferences?.find((row) => row.itemId === itemId && row.npcId === npcId)
+  expect(fact).toMatchObject({ grade, kind: 'own' })
+  expect(document.sources.find(({ id }) => id === fact?.sourceId)).toMatchObject({
+    url: `https://coralisland.wiki/wiki/${page}`, revision,
+  })
+  const npc = getNpcGifts({ ...input, npcId })
+  if (!npc.ok) throw new Error(npc.error.message)
+  expect(npc.gifts.groups.find((group) => group.grade === grade)?.items).toContainEqual(expect.objectContaining({ itemId }))
+  const item = giftPreferencesForItem({ ...input, itemId })
+  expect(item.preferences).toContainEqual(expect.objectContaining({ npcId, grade }))
+})
+
+test('os grupos de presentes não tratam café envelhecido ou queijo fermentado como produto direto', async () => {
+  const document = await catalog()
+  for (const [npcId, itemId] of [
+    ['antonio', 'aged-gesha-coffee'], ['ben', 'fermented-cheese'], ['dinda', 'ostrich-mayonnaise'],
+    ['emma', 'seashroud-yarn'], ['gong', 'black-pearl'], ['gong', 'century-ostrich-egg'],
+  ]) {
+    const own = document.giftPreferences?.find((row) => row.npcId === npcId && row.itemId === itemId)
+    expect(own?.sourceId).not.toBe(`gift-oficial-npc-${npcId}`)
+  }
+  for (const itemId of ['gesha-coffee', 'buffalo-cheese', 'ostrich-mayonnaise']) {
+    expect(document.items.find(({ id }) => id === itemId)?.museumDonatable).toBe(false)
+    expect(document.giftPreferences?.find(({ npcId, itemId: id }) => npcId === 'gort' && id === itemId)).toBeUndefined()
+    const general = document.giftUniversalPreferences?.find(({ itemId: id, npcIds, excludedNpcIds }) =>
+      id === itemId && (npcIds?.includes('gort') ?? !excludedNpcIds?.includes('gort')))
+    expect(general).toMatchObject({ grade: 'like', sourceId: `gift-fandom-${itemId}` })
+  }
+})
+
 test('RF-PRE.3: as duas consultas expõem os mesmos pares visíveis em todo o catálogo', async () => {
   const document = await catalog()
   const input = { catalog: document, language: 'en' as const, personalState: state }
@@ -123,7 +165,7 @@ test('RF-PRE.3: as duas consultas expõem os mesmos pares visíveis em todo o ca
       byItem.set(key, row.grade)
     }
   }
-  expect(byNpc.size).toBe(59_027)
+  expect(byNpc.size).toBe(59_194)
   expect(byItem.size).toBe(byNpc.size)
   expect([...byNpc].filter(([key, grade]) => byItem.get(key) !== grade)).toEqual([])
 })

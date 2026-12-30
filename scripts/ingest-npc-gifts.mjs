@@ -171,7 +171,7 @@ function characterFacts({ pages, npcFor, itemFor, groupData, officialSource, rep
         .map(([, icon]) => giftTitleKey(icon.trim().replace(/^\d+|\.[^.]+$/g, '')))
       let groupId = groupData.labels.get(base)
       if (base === 'minerals' && icons.includes('any ore')) groupId = 'any-ore'
-      if (base === 'oil (made from coconut/canola)') groupId = 'any-oil'
+      if (base === 'oil (made from coconut/canola)') groupId = 'coconut-or-canola-oil'
       if (base === 'a creamy spread.' && ['mayonnaise', 'duck mayonnaise', 'quail mayonnaise'].every((icon) => icons.includes(icon))) groupId = 'any-mayonnaise'
 
       if (groupId) {
@@ -200,7 +200,9 @@ function characterFacts({ pages, npcFor, itemFor, groupData, officialSource, rep
 
   const exclusionAliases = { beets: 'beet', 'tea leafs': 'tea leaf', amaranths: 'amaranth' }
   for (const row of groupRows) {
-    const members = groupData.groups.get(row.groupId)?.members ?? groupData.existing.get(row.groupId) ?? new Set()
+    const members = row.groupId === 'coconut-or-canola-oil'
+      ? new Set([itemFor('Canola oil'), itemFor('Coconut oil')].filter(Boolean))
+      : groupData.groups.get(row.groupId)?.members ?? groupData.existing.get(row.groupId) ?? new Set()
     const excluded = new Set()
     if (row.exclusions === 'the ones eva likes') {
       for (const id of members.keys()) {
@@ -215,7 +217,6 @@ function characterFacts({ pages, npcFor, itemFor, groupData, officialSource, rep
     }
     row.excludedItemIds = sorted(excluded)
     for (const id of members.keys()) {
-      if (row.label === 'Oil (made from coconut/canola)' && ![itemFor('Canola oil'), itemFor('Coconut oil')].includes(id)) continue
       if (!excluded.has(id)) append(groupFacts, pairKey(row.npcId, id), row)
     }
   }

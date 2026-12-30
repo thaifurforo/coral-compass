@@ -10,10 +10,46 @@ import { GIFT_GRADES, giftTitleKey, wikiTableRows, withoutWikiComments } from '.
 import { slug } from './wiki-item-type-utils.mjs'
 
 const inventory = (entries) => entries.filter(({ ns }) => ns === 'DT_InventoryItems')
+const inventoryKey = (key) => `item_${key}_name`
 const wikiUrl = (page) => `https://coralisland.wiki/wiki/${encodeURIComponent(page.replaceAll(' ', '_'))}`
 const positiveInteger = (text) => {
   const amount = Number(text?.trim().match(/^([\d,]+)(?:\s*\{\{g\}\})?$/i)?.[1].replaceAll(',', ''))
   return Number.isSafeInteger(amount) && amount > 0 ? amount : null
+}
+
+const museumLists = {
+  Artifacts: 'artifacts', Fossil: 'fossils', Gem: 'gems',
+  Fish: 'fish', Insect: 'insects', 'Ocean Critters': 'critters',
+}
+
+export function museumDonationItems(snapshot, readList) {
+  const page = snapshot.pages['Museum Donation']
+  if (page?.ns !== 0 || page.redirect || !Number.isSafeInteger(page.revid) || typeof page.wikitext !== 'string') {
+    throw new Error('Fonte oficial Museum Donation ausente ou malformada.')
+  }
+  const counts = new Map()
+  for (const { cells, table } of wikiTableRows(withoutWikiComments(page.wikitext))) {
+    if (!/^!Activity\s*\n!Amount\s*\n!Pointsper Activity\s*$/mi.test(table[1])) continue
+    const category = cells[0].trim().match(/^Museum - (.+)$/i)?.[1]
+    if (!Object.hasOwn(museumLists, category)) continue
+    const count = positiveInteger(cells[1])
+    if (count === null || counts.has(category)) throw new Error(`Contagem inválida em Museum Donation: ${category}.`)
+    counts.set(category, count)
+  }
+  if (counts.size !== Object.keys(museumLists).length) throw new Error('Categorias incompletas em Museum Donation.')
+  const ids = new Set()
+  for (const [category, list] of Object.entries(museumLists)) {
+    const data = readList(list)
+    if (data?.count !== counts.get(category) || !Array.isArray(data.rows) || data.rows.length !== data.count) {
+      throw new Error(`Lista de doação ausente ou malformada: ${list}.`)
+    }
+    for (const row of data.rows) {
+      const id = typeof row?.name === 'string' && slug(canonicalMergedItemName(row.name))
+      if (!id || ids.has(id)) throw new Error(`Nome inválido ou duplicado na lista de doação: ${list}.`)
+      ids.add(id)
+    }
+  }
+  return ids
 }
 
 function artisanPrice(text, entry) {
@@ -30,15 +66,19 @@ function artisanPrice(text, entry) {
   return price
 }
 
-export function addGiftItems(catalog, snapshot, locres, additions = giftItems) {
+export function addGiftItems(catalog, snapshot, locres, museumItems, additions = giftItems) {
   const output = structuredClone(catalog)
   const entries = inventory(locres)
-  const existing = new Set(output.items.map(({ id }) => id))
+  const existing = new Map(output.items.map((item) => [item.id, item]))
   for (const entry of additions) {
     const id = slug(entry.title)
-    if (existing.has(id)) continue
+    const museumDonatable = museumItems.has(id)
+    if (existing.has(id)) {
+      if (existing.get(id).museumDonatable !== museumDonatable) throw new Error(`Doação divergente para ${entry.title}.`)
+      continue
+    }
     const matches = entries.filter(({ en, key }) => /^item_\d+_name$/.test(key)
-      && (!entry.itemKey || key === `item_${entry.itemKey}_name`)
+      && (!entry.itemKey || key === inventoryKey(entry.itemKey))
       && giftTitleKey(en) === giftTitleKey(entry.inventoryName ?? entry.title))
     if (matches.length !== 1 || output.terms.some((term) => term.id === id)) {
       throw new Error(`Identidade de inventário sem chave única: ${entry.title}.`)
@@ -64,9 +104,10 @@ export function addGiftItems(catalog, snapshot, locres, additions = giftItems) {
       capturedAt: snapshot.capturedAt.slice(0, 10), revision: page.revid,
     })
     output.terms.push({ id, kind: 'item', nameEn: entry.title, namePtBr: null, ptBrStatus: 'unconfirmed', sourceId })
-    output.items.push({ id, termId: id, sellable: price === null ? null : true, hasQuality, museumDonatable: false })
+    const item = { id, termId: id, sellable: price === null ? null : true, hasQuality, museumDonatable }
+    output.items.push(item)
     output.icons.push({ termId: id, iconStatus: 'missing' })
-    existing.add(id)
+    existing.set(id, item)
     const trace = (fieldName) => output.fieldTraces.push({ entityKind: 'item', entityId: id, fieldName, sourceId })
     if (price !== null) {
       output.itemPrices.push({ itemId: id, quality: hasQuality ? 'basic' : 'single', amount: price, amountStatus: 'informed', sourceId })
@@ -184,17 +225,25 @@ const unresolvedLabels = {
   'all dried snacks': 'Dehydrator distingue chips de petiscos marinhos; falta delimitar o grupo.',
 }
 
-function rowCause(row) {
+export function rowCause(row) {
   const label = giftTitleKey(row.label)
   if (label.includes('wine')) return 'O barril lista a regra de processamento, mas a captura não comprova os membros deste recorte.'
-  if (row.npcId === 'archie') return 'A #194 confirma o par nominal; a divergência entre nome e ícone continua registrada.'
+  if (row.npcId === 'archie' && ['coconut', 'beer'].includes(label)) return 'A #194 confirma o par nominal; a divergência entre nome e ícone continua registrada.'
   if (row.npcId === 'jack' && label === 'kimchi') return 'A #194 confirma Black truffle oil; a linha não permite aplicar o grau aos kimchis.'
   return unresolvedLabels[label] ?? 'Falta confirmar o vínculo individual.'
 }
 
-function analyze(catalog, snapshot, fandom, locres, history, result) {
-  const namedCandidates = new Map(missingGiftItems.map((entry) => [giftTitleKey(entry.title), entry]))
-  const localNames = new Set(inventory(locres).filter(({ key }) => /^item_\d+_name$/.test(key)).map(({ en }) => giftTitleKey(en)))
+export function analyze(catalog, snapshot, fandom, locres, history, result) {
+  const entries = inventory(locres).filter(({ key }) => /^item_\d+_name$/.test(key))
+  const namedCandidates = new Map(missingGiftItems.map((entry) => {
+    const name = giftTitleKey(entry.title)
+    const matches = entry.itemKey ? entries.filter(({ key }) => key === inventoryKey(entry.itemKey)) : []
+    if (entry.itemKey && (matches.length !== 1 || giftTitleKey(matches[0].en) !== name)) {
+      throw new Error(`Lacuna com identidade de inventário divergente: ${entry.title}.`)
+    }
+    return [name, { ...entry, hasInventoryName: Boolean(entry.itemKey) }]
+  }))
+  const localNames = new Set(entries.map(({ en }) => giftTitleKey(en)))
   for (const title of result.report.unlinkedFandomPages) {
     if (excludedFandomPages.has(title) || namedCandidates.has(giftTitleKey(title))) continue
     const hasInventoryName = localNames.has(giftTitleKey(title))
@@ -233,7 +282,6 @@ function analyze(catalog, snapshot, fandom, locres, history, result) {
       const origin = [...sources].map(([source, npcs]) => `${source}${npcs.length ? `: ${npcs.join(', ')}` : ''}`)
       const fan = fandomTitle.get(giftTitleKey(title))
       if (fan && !origin.length) origin.push(`fandom: ${fan}`)
-      if (title === 'Coconut oil') origin.push('oficial: Oil press (rev. 27020); jogo: #194, ressalva de Macy')
       return [title, type, grade, hasInventoryName ? 'nome no inventário' : 'identidade a conferir',
         origin.join('; '), reason]
     })
@@ -257,7 +305,8 @@ function run() {
   const wiki = read(join(values.capture, 'wiki-pages.json'))
   const fandom = read(join(values.capture, 'fandom-gift-categories.json'))
   const locres = read(join(values.capture, 'game-locres', 'entries.json'))
-  const catalog = addGiftItems(read(values.catalog), wiki, locres)
+  const museumItems = museumDonationItems(wiki, (list) => read(join(values.capture, `${list}.clean.json`)))
+  const catalog = addGiftItems(read(values.catalog), wiki, locres, museumItems)
   const result = ingestNpcGifts(catalog, wiki, fandom)
   const history = readFileSync(join(data, 'scrape-previo-itens.csv'), 'utf8')
   const coverage = analyze(result.output, wiki, fandom, locres, history, result)

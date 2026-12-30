@@ -74519,6 +74519,22 @@
       "termId": "any-organic"
     },
     {
+      "id": "gift-egg",
+      "giftOnly": true
+    },
+    {
+      "id": "gift-milk",
+      "giftOnly": true
+    },
+    {
+      "id": "gift-cheese",
+      "giftOnly": true
+    },
+    {
+      "id": "gift-mayonnaise",
+      "giftOnly": true
+    },
+    {
       "id": "gift-jam",
       "giftOnly": true
     },
@@ -78501,6 +78517,174 @@
       "itemId": "small-starlet-milk"
     },
     {
+      "groupId": "gift-egg",
+      "itemId": "cara-egg"
+    },
+    {
+      "groupId": "gift-egg",
+      "itemId": "duck-egg"
+    },
+    {
+      "groupId": "gift-egg",
+      "itemId": "egg"
+    },
+    {
+      "groupId": "gift-egg",
+      "itemId": "golden-egg"
+    },
+    {
+      "groupId": "gift-egg",
+      "itemId": "large-cara-egg"
+    },
+    {
+      "groupId": "gift-egg",
+      "itemId": "large-duck-egg"
+    },
+    {
+      "groupId": "gift-egg",
+      "itemId": "large-egg"
+    },
+    {
+      "groupId": "gift-egg",
+      "itemId": "large-golden-egg"
+    },
+    {
+      "groupId": "gift-egg",
+      "itemId": "large-ostrich-egg"
+    },
+    {
+      "groupId": "gift-egg",
+      "itemId": "large-quail-egg"
+    },
+    {
+      "groupId": "gift-egg",
+      "itemId": "large-starlet-egg"
+    },
+    {
+      "groupId": "gift-egg",
+      "itemId": "ostrich-egg"
+    },
+    {
+      "groupId": "gift-egg",
+      "itemId": "quail-egg"
+    },
+    {
+      "groupId": "gift-egg",
+      "itemId": "small-starlet-egg"
+    },
+    {
+      "groupId": "gift-milk",
+      "itemId": "buffalo-milk"
+    },
+    {
+      "groupId": "gift-milk",
+      "itemId": "goat-milk"
+    },
+    {
+      "groupId": "gift-milk",
+      "itemId": "golden-milk"
+    },
+    {
+      "groupId": "gift-milk",
+      "itemId": "large-goat-milk"
+    },
+    {
+      "groupId": "gift-milk",
+      "itemId": "large-golden-milk"
+    },
+    {
+      "groupId": "gift-milk",
+      "itemId": "large-mermoo-milk"
+    },
+    {
+      "groupId": "gift-milk",
+      "itemId": "large-milk"
+    },
+    {
+      "groupId": "gift-milk",
+      "itemId": "large-starlet-milk"
+    },
+    {
+      "groupId": "gift-milk",
+      "itemId": "mermoo-milk"
+    },
+    {
+      "groupId": "gift-milk",
+      "itemId": "milk"
+    },
+    {
+      "groupId": "gift-milk",
+      "itemId": "small-starlet-milk"
+    },
+    {
+      "groupId": "gift-cheese",
+      "itemId": "buffalo-cheese"
+    },
+    {
+      "groupId": "gift-cheese",
+      "itemId": "buffalo-cheese-wheel"
+    },
+    {
+      "groupId": "gift-cheese",
+      "itemId": "cheese"
+    },
+    {
+      "groupId": "gift-cheese",
+      "itemId": "cheese-wheel"
+    },
+    {
+      "groupId": "gift-cheese",
+      "itemId": "goat-cheese"
+    },
+    {
+      "groupId": "gift-cheese",
+      "itemId": "goat-cheese-wheel"
+    },
+    {
+      "groupId": "gift-cheese",
+      "itemId": "mermoo-cheese"
+    },
+    {
+      "groupId": "gift-cheese",
+      "itemId": "mermoo-cheese-wheel"
+    },
+    {
+      "groupId": "gift-mayonnaise",
+      "itemId": "cara-mayonnaise"
+    },
+    {
+      "groupId": "gift-mayonnaise",
+      "itemId": "duck-mayonnaise"
+    },
+    {
+      "groupId": "gift-mayonnaise",
+      "itemId": "large-cara-mayonnaise"
+    },
+    {
+      "groupId": "gift-mayonnaise",
+      "itemId": "large-duck-mayonnaise"
+    },
+    {
+      "groupId": "gift-mayonnaise",
+      "itemId": "large-mayonnaise"
+    },
+    {
+      "groupId": "gift-mayonnaise",
+      "itemId": "large-quail-mayonnaise"
+    },
+    {
+      "groupId": "gift-mayonnaise",
+      "itemId": "mayonnaise"
+    },
+    {
+      "groupId": "gift-mayonnaise",
+      "itemId": "ostrich-mayonnaise"
+    },
+    {
+      "groupId": "gift-mayonnaise",
+      "itemId": "quail-mayonnaise"
+    },
+    {
       "groupId": "gift-jam",
       "itemId": "apple-jam"
     },
@@ -79526,6 +79710,30 @@
     },
     {
       "groupId": "gift-artisan",
+      "itemId": "aged-barley-beer"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "aged-beer"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "aged-coffee"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "aged-gesha-coffee"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "aged-large-gesha-coffee"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "aged-sake"
+    },
+    {
+      "groupId": "gift-artisan",
       "itemId": "almond-flour"
     },
     {
@@ -79594,6 +79802,10 @@
     },
     {
       "groupId": "gift-artisan",
+      "itemId": "black-oil"
+    },
+    {
+      "groupId": "gift-artisan",
       "itemId": "black-truffle-oil"
     },
     {
@@ -79638,6 +79850,18 @@
     },
     {
       "groupId": "gift-artisan",
+      "itemId": "buffalo-butter"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "buffalo-cheese"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "buffalo-cheese-wheel"
+    },
+    {
+      "groupId": "gift-artisan",
       "itemId": "butter"
     },
     {
@@ -79670,6 +79894,10 @@
     },
     {
       "groupId": "gift-artisan",
+      "itemId": "cara-mayonnaise"
+    },
+    {
+      "groupId": "gift-artisan",
       "itemId": "carrot-kimchi"
     },
     {
@@ -79679,6 +79907,26 @@
     {
       "groupId": "gift-artisan",
       "itemId": "celery-kimchi"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "century-cara-egg"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "century-duck-egg"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "century-egg"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "century-ostrich-egg"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "century-quail-egg"
     },
     {
       "groupId": "gift-artisan",
@@ -79786,6 +80034,18 @@
     },
     {
       "groupId": "gift-artisan",
+      "itemId": "fermented-cheese"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "fermented-cheese-wheel"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "fermented-goat-cheese"
+    },
+    {
+      "groupId": "gift-artisan",
       "itemId": "fig-jam"
     },
     {
@@ -79799,6 +80059,10 @@
     {
       "groupId": "gift-artisan",
       "itemId": "garlic-kimchi"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "gesha-coffee"
     },
     {
       "groupId": "gift-artisan",
@@ -79894,7 +80158,35 @@
     },
     {
       "groupId": "gift-artisan",
+      "itemId": "large-black-oil"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "large-buffalo-butter"
+    },
+    {
+      "groupId": "gift-artisan",
       "itemId": "large-butter"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "large-cara-mayonnaise"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "large-century-cara-egg"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "large-century-duck-egg"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "large-century-egg"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "large-century-quail-egg"
     },
     {
       "groupId": "gift-artisan",
@@ -79918,7 +80210,15 @@
     },
     {
       "groupId": "gift-artisan",
+      "itemId": "large-mermoo-butter"
+    },
+    {
+      "groupId": "gift-artisan",
       "itemId": "large-quail-mayonnaise"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "large-salted-cara-egg"
     },
     {
       "groupId": "gift-artisan",
@@ -79930,7 +80230,19 @@
     },
     {
       "groupId": "gift-artisan",
+      "itemId": "large-salted-ostrich-egg"
+    },
+    {
+      "groupId": "gift-artisan",
       "itemId": "large-salted-quail-egg"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "large-seashroud-yarn"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "large-wool-cloth"
     },
     {
       "groupId": "gift-artisan",
@@ -80018,6 +80330,18 @@
     },
     {
       "groupId": "gift-artisan",
+      "itemId": "mermoo-butter"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "mermoo-cheese"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "mermoo-cheese-wheel"
+    },
+    {
+      "groupId": "gift-artisan",
       "itemId": "nutty-sap"
     },
     {
@@ -80047,6 +80371,10 @@
     {
       "groupId": "gift-artisan",
       "itemId": "orchid-mead"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "ostrich-mayonnaise"
     },
     {
       "groupId": "gift-artisan",
@@ -80270,6 +80598,10 @@
     },
     {
       "groupId": "gift-artisan",
+      "itemId": "rice-vinegar"
+    },
+    {
+      "groupId": "gift-artisan",
       "itemId": "rose-hip-jam"
     },
     {
@@ -80286,6 +80618,10 @@
     },
     {
       "groupId": "gift-artisan",
+      "itemId": "salted-cara-egg"
+    },
+    {
+      "groupId": "gift-artisan",
       "itemId": "salted-duck-egg"
     },
     {
@@ -80294,11 +80630,19 @@
     },
     {
       "groupId": "gift-artisan",
+      "itemId": "salted-ostrich-egg"
+    },
+    {
+      "groupId": "gift-artisan",
       "itemId": "salted-quail-egg"
     },
     {
       "groupId": "gift-artisan",
       "itemId": "sea-spud-jam"
+    },
+    {
+      "groupId": "gift-artisan",
+      "itemId": "seashroud-yarn"
     },
     {
       "groupId": "gift-artisan",
@@ -80738,6 +81082,14 @@
     },
     {
       "groupId": "gift-animal-product",
+      "itemId": "buffalo-milk"
+    },
+    {
+      "groupId": "gift-animal-product",
+      "itemId": "cara-egg"
+    },
+    {
+      "groupId": "gift-animal-product",
       "itemId": "duck-egg"
     },
     {
@@ -80763,6 +81115,10 @@
     {
       "groupId": "gift-animal-product",
       "itemId": "golden-milk"
+    },
+    {
+      "groupId": "gift-animal-product",
+      "itemId": "large-cara-egg"
     },
     {
       "groupId": "gift-animal-product",
@@ -80798,7 +81154,15 @@
     },
     {
       "groupId": "gift-animal-product",
+      "itemId": "large-mermoo-milk"
+    },
+    {
+      "groupId": "gift-animal-product",
       "itemId": "large-milk"
+    },
+    {
+      "groupId": "gift-animal-product",
+      "itemId": "large-ostrich-egg"
     },
     {
       "groupId": "gift-animal-product",
@@ -80822,7 +81186,15 @@
     },
     {
       "groupId": "gift-animal-product",
+      "itemId": "mermoo-milk"
+    },
+    {
+      "groupId": "gift-animal-product",
       "itemId": "milk"
+    },
+    {
+      "groupId": "gift-animal-product",
+      "itemId": "ostrich-egg"
     },
     {
       "groupId": "gift-animal-product",
@@ -80907,6 +81279,10 @@
     {
       "groupId": "gift-cloth",
       "itemId": "cotton-cloth"
+    },
+    {
+      "groupId": "gift-cloth",
+      "itemId": "large-wool-cloth"
     },
     {
       "groupId": "gift-land-crop",
@@ -81890,6 +82266,30 @@
     },
     {
       "groupId": "gift-land-artisan",
+      "itemId": "aged-barley-beer"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "aged-beer"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "aged-coffee"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "aged-gesha-coffee"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "aged-large-gesha-coffee"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "aged-sake"
+    },
+    {
+      "groupId": "gift-land-artisan",
       "itemId": "almond-flour"
     },
     {
@@ -81990,6 +82390,18 @@
     },
     {
       "groupId": "gift-land-artisan",
+      "itemId": "buffalo-butter"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "buffalo-cheese"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "buffalo-cheese-wheel"
+    },
+    {
+      "groupId": "gift-land-artisan",
       "itemId": "butter"
     },
     {
@@ -82031,6 +82443,22 @@
     {
       "groupId": "gift-land-artisan",
       "itemId": "celery-kimchi"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "century-duck-egg"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "century-egg"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "century-ostrich-egg"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "century-quail-egg"
     },
     {
       "groupId": "gift-land-artisan",
@@ -82138,6 +82566,18 @@
     },
     {
       "groupId": "gift-land-artisan",
+      "itemId": "fermented-cheese"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "fermented-cheese-wheel"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "fermented-goat-cheese"
+    },
+    {
+      "groupId": "gift-land-artisan",
       "itemId": "fig-jam"
     },
     {
@@ -82151,6 +82591,10 @@
     {
       "groupId": "gift-land-artisan",
       "itemId": "garlic-kimchi"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "gesha-coffee"
     },
     {
       "groupId": "gift-land-artisan",
@@ -82230,7 +82674,23 @@
     },
     {
       "groupId": "gift-land-artisan",
+      "itemId": "large-buffalo-butter"
+    },
+    {
+      "groupId": "gift-land-artisan",
       "itemId": "large-butter"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "large-century-duck-egg"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "large-century-egg"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "large-century-quail-egg"
     },
     {
       "groupId": "gift-land-artisan",
@@ -82266,7 +82726,15 @@
     },
     {
       "groupId": "gift-land-artisan",
+      "itemId": "large-salted-ostrich-egg"
+    },
+    {
+      "groupId": "gift-land-artisan",
       "itemId": "large-salted-quail-egg"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "large-wool-cloth"
     },
     {
       "groupId": "gift-land-artisan",
@@ -82367,6 +82835,10 @@
     {
       "groupId": "gift-land-artisan",
       "itemId": "orchid-mead"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "ostrich-mayonnaise"
     },
     {
       "groupId": "gift-land-artisan",
@@ -82566,6 +83038,10 @@
     },
     {
       "groupId": "gift-land-artisan",
+      "itemId": "rice-vinegar"
+    },
+    {
+      "groupId": "gift-land-artisan",
       "itemId": "rose-hip-jam"
     },
     {
@@ -82587,6 +83063,10 @@
     {
       "groupId": "gift-land-artisan",
       "itemId": "salted-egg"
+    },
+    {
+      "groupId": "gift-land-artisan",
+      "itemId": "salted-ostrich-egg"
     },
     {
       "groupId": "gift-land-artisan",
@@ -82698,7 +83178,19 @@
     },
     {
       "groupId": "gift-ocean-artisan",
+      "itemId": "black-oil"
+    },
+    {
+      "groupId": "gift-ocean-artisan",
       "itemId": "bluebell-blossom-honey"
+    },
+    {
+      "groupId": "gift-ocean-artisan",
+      "itemId": "cara-mayonnaise"
+    },
+    {
+      "groupId": "gift-ocean-artisan",
+      "itemId": "century-cara-egg"
     },
     {
       "groupId": "gift-ocean-artisan",
@@ -82710,7 +83202,43 @@
     },
     {
       "groupId": "gift-ocean-artisan",
+      "itemId": "large-black-oil"
+    },
+    {
+      "groupId": "gift-ocean-artisan",
+      "itemId": "large-cara-mayonnaise"
+    },
+    {
+      "groupId": "gift-ocean-artisan",
+      "itemId": "large-century-cara-egg"
+    },
+    {
+      "groupId": "gift-ocean-artisan",
+      "itemId": "large-mermoo-butter"
+    },
+    {
+      "groupId": "gift-ocean-artisan",
+      "itemId": "large-salted-cara-egg"
+    },
+    {
+      "groupId": "gift-ocean-artisan",
+      "itemId": "large-seashroud-yarn"
+    },
+    {
+      "groupId": "gift-ocean-artisan",
       "itemId": "marinethorn-blossom-honey"
+    },
+    {
+      "groupId": "gift-ocean-artisan",
+      "itemId": "mermoo-butter"
+    },
+    {
+      "groupId": "gift-ocean-artisan",
+      "itemId": "mermoo-cheese"
+    },
+    {
+      "groupId": "gift-ocean-artisan",
+      "itemId": "mermoo-cheese-wheel"
     },
     {
       "groupId": "gift-ocean-artisan",
@@ -82718,7 +83246,15 @@
     },
     {
       "groupId": "gift-ocean-artisan",
+      "itemId": "salted-cara-egg"
+    },
+    {
+      "groupId": "gift-ocean-artisan",
       "itemId": "sea-spud-jam"
+    },
+    {
+      "groupId": "gift-ocean-artisan",
+      "itemId": "seashroud-yarn"
     },
     {
       "groupId": "gift-ocean-artisan",
@@ -83043,6 +83579,10 @@
     {
       "groupId": "gift-coffee",
       "itemId": "coffee"
+    },
+    {
+      "groupId": "gift-coffee",
+      "itemId": "gesha-coffee"
     },
     {
       "groupId": "gift-coffee",
@@ -143219,37 +143759,37 @@
       "entityKind": "item",
       "entityId": "aged-barley-beer",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-aged-barley-beer"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
       "entityId": "aged-beer",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-aged-beer"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
       "entityId": "aged-coffee",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-aged-coffee"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
       "entityId": "aged-gesha-coffee",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-aged-gesha-coffee"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
       "entityId": "aged-large-gesha-coffee",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-aged-large-gesha-coffee"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
       "entityId": "aged-sake",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-aged-sake"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
@@ -143657,7 +144197,7 @@
       "entityKind": "item",
       "entityId": "black-oil",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-black-oil"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
@@ -143999,25 +144539,25 @@
       "entityKind": "item",
       "entityId": "buffalo-butter",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-buffalo-butter"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
       "entityId": "buffalo-cheese",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-buffalo-cheese"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
       "entityId": "buffalo-cheese-wheel",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-buffalo-cheese-wheel"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
       "entityId": "buffalo-milk",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-buffalo-milk"
+      "sourceId": "gift-oficial-npc-theo"
     },
     {
       "entityKind": "item",
@@ -144125,13 +144665,13 @@
       "entityKind": "item",
       "entityId": "cara-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-cara-egg"
+      "sourceId": "gift-oficial-npc-yuri"
     },
     {
       "entityKind": "item",
       "entityId": "cara-mayonnaise",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-cara-mayonnaise"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
@@ -144227,31 +144767,31 @@
       "entityKind": "item",
       "entityId": "century-cara-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-century-cara-egg"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
       "entityId": "century-duck-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-century-duck-egg"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
       "entityId": "century-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-century-egg"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
       "entityId": "century-ostrich-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-century-ostrich-egg"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
       "entityId": "century-quail-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-century-quail-egg"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
@@ -145085,19 +145625,19 @@
       "entityKind": "item",
       "entityId": "fermented-cheese",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-fermented-cheese"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
       "entityId": "fermented-cheese-wheel",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-fermented-cheese-wheel"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
       "entityId": "fermented-goat-cheese",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-fermented-goat-cheese"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
@@ -146183,13 +146723,13 @@
       "entityKind": "item",
       "entityId": "large-black-oil",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-black-oil"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
       "entityId": "large-buffalo-butter",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-buffalo-butter"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
@@ -146207,31 +146747,31 @@
       "entityKind": "item",
       "entityId": "large-cara-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-cara-egg"
+      "sourceId": "gift-oficial-npc-yuri"
     },
     {
       "entityKind": "item",
       "entityId": "large-cara-mayonnaise",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-cara-mayonnaise"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
       "entityId": "large-century-cara-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-century-cara-egg"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
       "entityId": "large-century-duck-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-century-duck-egg"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
       "entityId": "large-century-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-century-egg"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
@@ -146243,7 +146783,7 @@
       "entityKind": "item",
       "entityId": "large-century-quail-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-century-quail-egg"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
@@ -146339,13 +146879,13 @@
       "entityKind": "item",
       "entityId": "large-mermoo-butter",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-mermoo-butter"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
       "entityId": "large-mermoo-milk",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-mermoo-milk"
+      "sourceId": "gift-oficial-npc-theo"
     },
     {
       "entityKind": "item",
@@ -146357,7 +146897,7 @@
       "entityKind": "item",
       "entityId": "large-ostrich-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-ostrich-egg"
+      "sourceId": "gift-oficial-npc-yuri"
     },
     {
       "entityKind": "item",
@@ -146381,7 +146921,7 @@
       "entityKind": "item",
       "entityId": "large-salted-cara-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-salted-cara-egg"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
@@ -146399,7 +146939,7 @@
       "entityKind": "item",
       "entityId": "large-salted-ostrich-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-salted-ostrich-egg"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
@@ -146411,7 +146951,7 @@
       "entityKind": "item",
       "entityId": "large-seashroud-yarn",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-seashroud-yarn"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
@@ -146435,7 +146975,7 @@
       "entityKind": "item",
       "entityId": "large-wool-cloth",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-large-wool-cloth"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
@@ -146831,25 +147371,25 @@
       "entityKind": "item",
       "entityId": "mermoo-butter",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-mermoo-butter"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
       "entityId": "mermoo-cheese",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-mermoo-cheese"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
       "entityId": "mermoo-cheese-wheel",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-mermoo-cheese-wheel"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
       "entityId": "mermoo-milk",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-npc-agung"
+      "sourceId": "gift-oficial-npc-theo"
     },
     {
       "entityKind": "item",
@@ -147137,13 +147677,13 @@
       "entityKind": "item",
       "entityId": "ostrich-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-ostrich-egg"
+      "sourceId": "gift-oficial-npc-yuri"
     },
     {
       "entityKind": "item",
       "entityId": "ostrich-mayonnaise",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-ostrich-mayonnaise"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
@@ -148037,7 +148577,7 @@
       "entityKind": "item",
       "entityId": "rice-vinegar",
       "fieldName": "giftPreference",
-      "sourceId": "gift-oficial-npc-etna"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
@@ -148169,7 +148709,7 @@
       "entityKind": "item",
       "entityId": "salted-cara-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-salted-cara-egg"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
@@ -148187,7 +148727,7 @@
       "entityKind": "item",
       "entityId": "salted-ostrich-egg",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-salted-ostrich-egg"
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "entityKind": "item",
@@ -148325,7 +148865,7 @@
       "entityKind": "item",
       "entityId": "seashroud-yarn",
       "fieldName": "giftPreference",
-      "sourceId": "gift-fandom-seashroud-yarn"
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "entityKind": "item",
@@ -157379,6 +157919,62 @@
   ],
   "giftPreferences": [
     {
+      "npcId": "aaliyah",
+      "itemId": "aged-barley-beer",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "aged-barley-beer",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "aged-barley-beer",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "aged-beer",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "aged-beer",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "aged-beer",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "aged-coffee",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "aged-coffee",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
       "npcId": "mark",
       "itemId": "aged-coffee",
       "grade": "hate",
@@ -157386,11 +157982,39 @@
       "sourceId": "gift-fandom-aged-coffee"
     },
     {
+      "npcId": "olan",
+      "itemId": "aged-coffee",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "aged-gesha-coffee",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "aged-gesha-coffee",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
       "npcId": "mark",
       "itemId": "aged-gesha-coffee",
       "grade": "hate",
       "kind": "own",
       "sourceId": "gift-fandom-aged-gesha-coffee"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "aged-gesha-coffee",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "npcId": "semeru",
@@ -157400,6 +158024,20 @@
       "sourceId": "gift-fandom-aged-gesha-coffee"
     },
     {
+      "npcId": "aaliyah",
+      "itemId": "aged-large-gesha-coffee",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "aged-large-gesha-coffee",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
       "npcId": "mark",
       "itemId": "aged-large-gesha-coffee",
       "grade": "hate",
@@ -157407,11 +158045,39 @@
       "sourceId": "gift-fandom-aged-large-gesha-coffee"
     },
     {
+      "npcId": "olan",
+      "itemId": "aged-large-gesha-coffee",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
       "npcId": "semeru",
       "itemId": "aged-large-gesha-coffee",
       "grade": "love",
       "kind": "own",
       "sourceId": "gift-fandom-aged-large-gesha-coffee"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "aged-sake",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "aged-sake",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "aged-sake",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "npcId": "aaliyah",
@@ -162188,11 +162854,102 @@
       "sourceId": "gift-oficial-npc-olan"
     },
     {
+      "npcId": "aaliyah",
+      "itemId": "black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "cho-oyu",
+      "itemId": "black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-cho-oyu"
+    },
+    {
+      "npcId": "denali",
+      "itemId": "black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-denali"
+    },
+    {
       "npcId": "etna",
       "itemId": "black-oil",
       "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-black-oil"
+      "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-princess-miranjani"
+    },
+    {
+      "npcId": "queen-nanda-devi",
+      "itemId": "black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-queen-nanda-devi"
+    },
+    {
+      "npcId": "rysy",
+      "itemId": "black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-rysy"
+    },
+    {
+      "npcId": "semeru",
+      "itemId": "black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-semeru"
+    },
+    {
+      "npcId": "slamet",
+      "itemId": "black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-slamet"
+    },
+    {
+      "npcId": "tahat",
+      "itemId": "black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "npcId": "agung",
@@ -165758,25 +166515,130 @@
       "sourceId": "gift-oficial-brussel-sprouts-kimchi"
     },
     {
-      "npcId": "agung",
-      "itemId": "buffalo-milk",
+      "npcId": "aaliyah",
+      "itemId": "buffalo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "buffalo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "buffalo-butter",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "buffalo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "buffalo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "ben",
+      "itemId": "buffalo-cheese",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-buffalo-milk"
+      "sourceId": "gift-oficial-npc-ben"
+    },
+    {
+      "npcId": "kenny",
+      "itemId": "buffalo-cheese",
+      "grade": "hate",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-kenny"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "buffalo-cheese",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "buffalo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "buffalo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "ben",
+      "itemId": "buffalo-cheese-wheel",
+      "grade": "dislike",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-ben"
+    },
+    {
+      "npcId": "kenny",
+      "itemId": "buffalo-cheese-wheel",
+      "grade": "hate",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-kenny"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "buffalo-cheese-wheel",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "buffalo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "anne",
+      "itemId": "buffalo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-anne"
+    },
+    {
+      "npcId": "archie",
+      "itemId": "buffalo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-archie"
     },
     {
       "npcId": "ben",
       "itemId": "buffalo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-buffalo-milk"
+      "sourceId": "gift-oficial-npc-ben"
     },
     {
       "npcId": "betty",
       "itemId": "buffalo-milk",
-      "grade": "neutral",
+      "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-buffalo-milk"
+      "sourceId": "gift-oficial-npc-betty"
     },
     {
       "npcId": "bree",
@@ -165790,7 +166652,7 @@
       "itemId": "buffalo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-buffalo-milk"
+      "sourceId": "gift-oficial-npc-charles"
     },
     {
       "npcId": "connor",
@@ -165804,14 +166666,42 @@
       "itemId": "buffalo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-buffalo-milk"
+      "sourceId": "gift-oficial-npc-denali"
     },
     {
       "npcId": "dinda",
       "itemId": "buffalo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-buffalo-milk"
+      "sourceId": "gift-oficial-npc-dinda"
+    },
+    {
+      "npcId": "emma",
+      "itemId": "buffalo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-emma"
+    },
+    {
+      "npcId": "frank",
+      "itemId": "buffalo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-frank"
+    },
+    {
+      "npcId": "gong",
+      "itemId": "buffalo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-gong"
+    },
+    {
+      "npcId": "jim",
+      "itemId": "buffalo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-jim"
     },
     {
       "npcId": "joko",
@@ -165825,49 +166715,84 @@
       "itemId": "buffalo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-buffalo-milk"
+      "sourceId": "gift-oficial-npc-kenny"
     },
     {
       "npcId": "king-krakatoa",
       "itemId": "buffalo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-buffalo-milk"
+      "sourceId": "gift-oficial-npc-king-krakatoa"
     },
     {
       "npcId": "leah",
       "itemId": "buffalo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-buffalo-milk"
+      "sourceId": "gift-oficial-npc-leah"
+    },
+    {
+      "npcId": "ling",
+      "itemId": "buffalo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-ling"
+    },
+    {
+      "npcId": "luke",
+      "itemId": "buffalo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-luke"
+    },
+    {
+      "npcId": "macy",
+      "itemId": "buffalo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-macy"
     },
     {
       "npcId": "princess-miranjani",
       "itemId": "buffalo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-buffalo-milk"
+      "sourceId": "gift-oficial-npc-princess-miranjani"
     },
     {
       "npcId": "randy",
       "itemId": "buffalo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-buffalo-milk"
+      "sourceId": "gift-oficial-npc-randy"
+    },
+    {
+      "npcId": "scott",
+      "itemId": "buffalo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-scott"
+    },
+    {
+      "npcId": "sunny",
+      "itemId": "buffalo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-sunny"
     },
     {
       "npcId": "surya",
       "itemId": "buffalo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-buffalo-milk"
+      "sourceId": "gift-oficial-npc-surya"
     },
     {
       "npcId": "theo",
       "itemId": "buffalo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-buffalo-milk"
+      "sourceId": "gift-oficial-npc-theo"
     },
     {
       "npcId": "valentina",
@@ -166700,7 +167625,14 @@
       "itemId": "cara-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-cara-egg"
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "anne",
+      "itemId": "cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-anne"
     },
     {
       "npcId": "archie",
@@ -166714,7 +167646,7 @@
       "itemId": "cara-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-cara-egg"
+      "sourceId": "gift-oficial-npc-ben"
     },
     {
       "npcId": "betty",
@@ -166738,11 +167670,18 @@
       "sourceId": "gift-fandom-cara-egg"
     },
     {
+      "npcId": "connor",
+      "itemId": "cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-connor"
+    },
+    {
       "npcId": "denali",
       "itemId": "cara-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-cara-egg"
+      "sourceId": "gift-oficial-npc-denali"
     },
     {
       "npcId": "frank",
@@ -166752,46 +167691,109 @@
       "sourceId": "gift-fandom-cara-egg"
     },
     {
+      "npcId": "gong",
+      "itemId": "cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-gong"
+    },
+    {
+      "npcId": "jim",
+      "itemId": "cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-jim"
+    },
+    {
+      "npcId": "joko",
+      "itemId": "cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-joko"
+    },
+    {
       "npcId": "kenny",
       "itemId": "cara-egg",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-cara-egg"
+      "sourceId": "gift-oficial-npc-kenny"
     },
     {
       "npcId": "king-krakatoa",
       "itemId": "cara-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-cara-egg"
+      "sourceId": "gift-oficial-npc-king-krakatoa"
     },
     {
       "npcId": "leah",
       "itemId": "cara-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-cara-egg"
+      "sourceId": "gift-oficial-npc-leah"
     },
     {
       "npcId": "lily-npc",
       "itemId": "cara-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-cara-egg"
+      "sourceId": "gift-oficial-npc-lily"
+    },
+    {
+      "npcId": "ling",
+      "itemId": "cara-egg",
+      "grade": "dislike",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-ling"
+    },
+    {
+      "npcId": "luke",
+      "itemId": "cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-luke"
+    },
+    {
+      "npcId": "millie",
+      "itemId": "cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-millie"
+    },
+    {
+      "npcId": "noah",
+      "itemId": "cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-noah"
     },
     {
       "npcId": "princess-miranjani",
       "itemId": "cara-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-cara-egg"
+      "sourceId": "gift-oficial-npc-princess-miranjani"
     },
     {
       "npcId": "rafael",
       "itemId": "cara-egg",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-cara-egg"
+      "sourceId": "gift-oficial-npc-rafael"
+    },
+    {
+      "npcId": "randy",
+      "itemId": "cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-randy"
+    },
+    {
+      "npcId": "suki",
+      "itemId": "cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-suki"
     },
     {
       "npcId": "sunny",
@@ -166801,11 +167803,25 @@
       "sourceId": "gift-fandom-cara-egg"
     },
     {
+      "npcId": "valentina",
+      "itemId": "cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-valentina"
+    },
+    {
       "npcId": "walter",
       "itemId": "cara-egg",
       "grade": "neutral",
       "kind": "own",
       "sourceId": "gift-fandom-cara-egg"
+    },
+    {
+      "npcId": "yuri",
+      "itemId": "cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-yuri"
     },
     {
       "npcId": "zoe",
@@ -166815,11 +167831,116 @@
       "sourceId": "gift-fandom-cara-egg"
     },
     {
+      "npcId": "aaliyah",
+      "itemId": "cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "ben",
+      "itemId": "cara-mayonnaise",
+      "grade": "dislike",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-ben"
+    },
+    {
+      "npcId": "cho-oyu",
+      "itemId": "cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-cho-oyu"
+    },
+    {
+      "npcId": "denali",
+      "itemId": "cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-denali"
+    },
+    {
       "npcId": "etna",
       "itemId": "cara-mayonnaise",
       "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-cara-mayonnaise"
+      "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "joko",
+      "itemId": "cara-mayonnaise",
+      "grade": "hate",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-joko"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-princess-miranjani"
+    },
+    {
+      "npcId": "queen-nanda-devi",
+      "itemId": "cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-queen-nanda-devi"
+    },
+    {
+      "npcId": "rysy",
+      "itemId": "cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-rysy"
+    },
+    {
+      "npcId": "semeru",
+      "itemId": "cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-semeru"
+    },
+    {
+      "npcId": "slamet",
+      "itemId": "cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-slamet"
+    },
+    {
+      "npcId": "tahat",
+      "itemId": "cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "npcId": "aaliyah",
@@ -167949,11 +169070,186 @@
       "sourceId": "gift-oficial-npc-grog"
     },
     {
+      "npcId": "aaliyah",
+      "itemId": "century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "cho-oyu",
+      "itemId": "century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-cho-oyu"
+    },
+    {
+      "npcId": "denali",
+      "itemId": "century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-denali"
+    },
+    {
       "npcId": "etna",
       "itemId": "century-cara-egg",
       "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-century-cara-egg"
+      "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-princess-miranjani"
+    },
+    {
+      "npcId": "queen-nanda-devi",
+      "itemId": "century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-queen-nanda-devi"
+    },
+    {
+      "npcId": "rysy",
+      "itemId": "century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-rysy"
+    },
+    {
+      "npcId": "semeru",
+      "itemId": "century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-semeru"
+    },
+    {
+      "npcId": "slamet",
+      "itemId": "century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-slamet"
+    },
+    {
+      "npcId": "tahat",
+      "itemId": "century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-tahat"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "century-duck-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "century-duck-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "century-duck-egg",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "century-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "century-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "century-egg",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "century-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "century-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "century-ostrich-egg",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "century-quail-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "century-quail-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "century-quail-egg",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "npcId": "agung",
@@ -175677,6 +176973,69 @@
       "sourceId": "gift-oficial-feather"
     },
     {
+      "npcId": "aaliyah",
+      "itemId": "fermented-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "fermented-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "fermented-cheese",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "fermented-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "fermented-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "fermented-cheese-wheel",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "fermented-goat-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "fermented-goat-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "fermented-goat-cheese",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
       "npcId": "raj",
       "itemId": "fertilizer-i",
       "grade": "dislike",
@@ -178673,11 +180032,32 @@
       "sourceId": "gift-oficial-npc-aaliyah"
     },
     {
+      "npcId": "alice",
+      "itemId": "gesha-coffee",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "antonio",
+      "itemId": "gesha-coffee",
+      "grade": "love",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-antonio"
+    },
+    {
       "npcId": "mark",
       "itemId": "gesha-coffee",
       "grade": "hate",
       "kind": "own",
       "sourceId": "gift-fandom-gesha-coffee"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "gesha-coffee",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "npcId": "princess-miranjani",
@@ -187570,11 +188950,123 @@
       "sourceId": "gift-oficial-npc-grog"
     },
     {
+      "npcId": "aaliyah",
+      "itemId": "large-black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "large-black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "large-black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "cho-oyu",
+      "itemId": "large-black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-cho-oyu"
+    },
+    {
+      "npcId": "denali",
+      "itemId": "large-black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-denali"
+    },
+    {
       "npcId": "etna",
       "itemId": "large-black-oil",
       "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-large-black-oil"
+      "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "large-black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "large-black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "large-black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-princess-miranjani"
+    },
+    {
+      "npcId": "queen-nanda-devi",
+      "itemId": "large-black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-queen-nanda-devi"
+    },
+    {
+      "npcId": "rysy",
+      "itemId": "large-black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-rysy"
+    },
+    {
+      "npcId": "semeru",
+      "itemId": "large-black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-semeru"
+    },
+    {
+      "npcId": "slamet",
+      "itemId": "large-black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-slamet"
+    },
+    {
+      "npcId": "tahat",
+      "itemId": "large-black-oil",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-tahat"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "large-buffalo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "large-buffalo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "large-buffalo-butter",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "npcId": "agung",
@@ -187749,7 +189241,14 @@
       "itemId": "large-cara-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-cara-egg"
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "anne",
+      "itemId": "large-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-anne"
     },
     {
       "npcId": "archie",
@@ -187763,7 +189262,7 @@
       "itemId": "large-cara-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-cara-egg"
+      "sourceId": "gift-oficial-npc-ben"
     },
     {
       "npcId": "betty",
@@ -187787,11 +189286,18 @@
       "sourceId": "gift-fandom-large-cara-egg"
     },
     {
+      "npcId": "connor",
+      "itemId": "large-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-connor"
+    },
+    {
       "npcId": "denali",
       "itemId": "large-cara-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-cara-egg"
+      "sourceId": "gift-oficial-npc-denali"
     },
     {
       "npcId": "frank",
@@ -187801,46 +189307,109 @@
       "sourceId": "gift-fandom-large-cara-egg"
     },
     {
+      "npcId": "gong",
+      "itemId": "large-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-gong"
+    },
+    {
+      "npcId": "jim",
+      "itemId": "large-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-jim"
+    },
+    {
+      "npcId": "joko",
+      "itemId": "large-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-joko"
+    },
+    {
       "npcId": "kenny",
       "itemId": "large-cara-egg",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-large-cara-egg"
+      "sourceId": "gift-oficial-npc-kenny"
     },
     {
       "npcId": "king-krakatoa",
       "itemId": "large-cara-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-cara-egg"
+      "sourceId": "gift-oficial-npc-king-krakatoa"
     },
     {
       "npcId": "leah",
       "itemId": "large-cara-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-cara-egg"
+      "sourceId": "gift-oficial-npc-leah"
     },
     {
       "npcId": "lily-npc",
       "itemId": "large-cara-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-cara-egg"
+      "sourceId": "gift-oficial-npc-lily"
+    },
+    {
+      "npcId": "ling",
+      "itemId": "large-cara-egg",
+      "grade": "dislike",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-ling"
+    },
+    {
+      "npcId": "luke",
+      "itemId": "large-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-luke"
+    },
+    {
+      "npcId": "millie",
+      "itemId": "large-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-millie"
+    },
+    {
+      "npcId": "noah",
+      "itemId": "large-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-noah"
     },
     {
       "npcId": "princess-miranjani",
       "itemId": "large-cara-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-cara-egg"
+      "sourceId": "gift-oficial-npc-princess-miranjani"
     },
     {
       "npcId": "rafael",
       "itemId": "large-cara-egg",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-large-cara-egg"
+      "sourceId": "gift-oficial-npc-rafael"
+    },
+    {
+      "npcId": "randy",
+      "itemId": "large-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-randy"
+    },
+    {
+      "npcId": "suki",
+      "itemId": "large-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-suki"
     },
     {
       "npcId": "sunny",
@@ -187850,11 +189419,25 @@
       "sourceId": "gift-fandom-large-cara-egg"
     },
     {
+      "npcId": "valentina",
+      "itemId": "large-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-valentina"
+    },
+    {
       "npcId": "walter",
       "itemId": "large-cara-egg",
       "grade": "neutral",
       "kind": "own",
       "sourceId": "gift-fandom-large-cara-egg"
+    },
+    {
+      "npcId": "yuri",
+      "itemId": "large-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-yuri"
     },
     {
       "npcId": "zoe",
@@ -187864,18 +189447,277 @@
       "sourceId": "gift-fandom-large-cara-egg"
     },
     {
+      "npcId": "aaliyah",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "ben",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "dislike",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-ben"
+    },
+    {
+      "npcId": "cho-oyu",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-cho-oyu"
+    },
+    {
+      "npcId": "denali",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-denali"
+    },
+    {
       "npcId": "etna",
       "itemId": "large-cara-mayonnaise",
       "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-large-cara-mayonnaise"
+      "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "joko",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "hate",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-joko"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-princess-miranjani"
+    },
+    {
+      "npcId": "queen-nanda-devi",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-queen-nanda-devi"
+    },
+    {
+      "npcId": "rysy",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-rysy"
+    },
+    {
+      "npcId": "semeru",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-semeru"
+    },
+    {
+      "npcId": "slamet",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-slamet"
+    },
+    {
+      "npcId": "tahat",
+      "itemId": "large-cara-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-tahat"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "large-century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "large-century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "large-century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "cho-oyu",
+      "itemId": "large-century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-cho-oyu"
+    },
+    {
+      "npcId": "denali",
+      "itemId": "large-century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-denali"
     },
     {
       "npcId": "etna",
       "itemId": "large-century-cara-egg",
       "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-large-century-cara-egg"
+      "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "large-century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "large-century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "large-century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-princess-miranjani"
+    },
+    {
+      "npcId": "queen-nanda-devi",
+      "itemId": "large-century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-queen-nanda-devi"
+    },
+    {
+      "npcId": "rysy",
+      "itemId": "large-century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-rysy"
+    },
+    {
+      "npcId": "semeru",
+      "itemId": "large-century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-semeru"
+    },
+    {
+      "npcId": "slamet",
+      "itemId": "large-century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-slamet"
+    },
+    {
+      "npcId": "tahat",
+      "itemId": "large-century-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-tahat"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "large-century-duck-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "large-century-duck-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "large-century-duck-egg",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "large-century-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "large-century-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "large-century-egg",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "large-century-quail-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "large-century-quail-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "large-century-quail-egg",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "npcId": "agung",
@@ -189446,32 +191288,137 @@
       "sourceId": "gift-oficial-npc-olan"
     },
     {
+      "npcId": "aaliyah",
+      "itemId": "large-mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "large-mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "large-mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "cho-oyu",
+      "itemId": "large-mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-cho-oyu"
+    },
+    {
+      "npcId": "denali",
+      "itemId": "large-mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-denali"
+    },
+    {
       "npcId": "etna",
       "itemId": "large-mermoo-butter",
       "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-large-mermoo-butter"
+      "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "large-mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "large-mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "large-mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-princess-miranjani"
+    },
+    {
+      "npcId": "queen-nanda-devi",
+      "itemId": "large-mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-queen-nanda-devi"
+    },
+    {
+      "npcId": "rysy",
+      "itemId": "large-mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-rysy"
+    },
+    {
+      "npcId": "semeru",
+      "itemId": "large-mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-semeru"
+    },
+    {
+      "npcId": "slamet",
+      "itemId": "large-mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-slamet"
+    },
+    {
+      "npcId": "tahat",
+      "itemId": "large-mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "npcId": "agung",
       "itemId": "large-mermoo-milk",
-      "grade": "love",
+      "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-large-mermoo-milk"
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "anne",
+      "itemId": "large-mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-anne"
+    },
+    {
+      "npcId": "archie",
+      "itemId": "large-mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-archie"
     },
     {
       "npcId": "ben",
       "itemId": "large-mermoo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-mermoo-milk"
+      "sourceId": "gift-oficial-npc-ben"
     },
     {
       "npcId": "betty",
       "itemId": "large-mermoo-milk",
-      "grade": "neutral",
+      "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-large-mermoo-milk"
+      "sourceId": "gift-oficial-npc-betty"
     },
     {
       "npcId": "bree",
@@ -189485,7 +191432,7 @@
       "itemId": "large-mermoo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-large-mermoo-milk"
+      "sourceId": "gift-oficial-npc-charles"
     },
     {
       "npcId": "connor",
@@ -189499,14 +191446,42 @@
       "itemId": "large-mermoo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-mermoo-milk"
+      "sourceId": "gift-oficial-npc-denali"
     },
     {
       "npcId": "dinda",
       "itemId": "large-mermoo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-mermoo-milk"
+      "sourceId": "gift-oficial-npc-dinda"
+    },
+    {
+      "npcId": "emma",
+      "itemId": "large-mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-emma"
+    },
+    {
+      "npcId": "frank",
+      "itemId": "large-mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-frank"
+    },
+    {
+      "npcId": "gong",
+      "itemId": "large-mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-gong"
+    },
+    {
+      "npcId": "jim",
+      "itemId": "large-mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-jim"
     },
     {
       "npcId": "joko",
@@ -189520,49 +191495,84 @@
       "itemId": "large-mermoo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-large-mermoo-milk"
+      "sourceId": "gift-oficial-npc-kenny"
     },
     {
       "npcId": "king-krakatoa",
       "itemId": "large-mermoo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-mermoo-milk"
+      "sourceId": "gift-oficial-npc-king-krakatoa"
     },
     {
       "npcId": "leah",
       "itemId": "large-mermoo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-mermoo-milk"
+      "sourceId": "gift-oficial-npc-leah"
+    },
+    {
+      "npcId": "ling",
+      "itemId": "large-mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-ling"
+    },
+    {
+      "npcId": "luke",
+      "itemId": "large-mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-luke"
+    },
+    {
+      "npcId": "macy",
+      "itemId": "large-mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-macy"
     },
     {
       "npcId": "princess-miranjani",
       "itemId": "large-mermoo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-mermoo-milk"
+      "sourceId": "gift-oficial-npc-princess-miranjani"
     },
     {
       "npcId": "randy",
       "itemId": "large-mermoo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-large-mermoo-milk"
+      "sourceId": "gift-oficial-npc-randy"
+    },
+    {
+      "npcId": "scott",
+      "itemId": "large-mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-scott"
+    },
+    {
+      "npcId": "sunny",
+      "itemId": "large-mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-sunny"
     },
     {
       "npcId": "surya",
       "itemId": "large-mermoo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-large-mermoo-milk"
+      "sourceId": "gift-oficial-npc-surya"
     },
     {
       "npcId": "theo",
       "itemId": "large-mermoo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-large-mermoo-milk"
+      "sourceId": "gift-oficial-npc-theo"
     },
     {
       "npcId": "valentina",
@@ -189828,7 +191838,14 @@
       "itemId": "large-ostrich-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-ostrich-egg"
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "anne",
+      "itemId": "large-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-anne"
     },
     {
       "npcId": "archie",
@@ -189842,7 +191859,7 @@
       "itemId": "large-ostrich-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-ostrich-egg"
+      "sourceId": "gift-oficial-npc-ben"
     },
     {
       "npcId": "betty",
@@ -189866,11 +191883,18 @@
       "sourceId": "gift-fandom-large-ostrich-egg"
     },
     {
+      "npcId": "connor",
+      "itemId": "large-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-connor"
+    },
+    {
       "npcId": "denali",
       "itemId": "large-ostrich-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-ostrich-egg"
+      "sourceId": "gift-oficial-npc-denali"
     },
     {
       "npcId": "frank",
@@ -189880,46 +191904,109 @@
       "sourceId": "gift-fandom-large-ostrich-egg"
     },
     {
+      "npcId": "gong",
+      "itemId": "large-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-gong"
+    },
+    {
+      "npcId": "jim",
+      "itemId": "large-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-jim"
+    },
+    {
+      "npcId": "joko",
+      "itemId": "large-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-joko"
+    },
+    {
       "npcId": "kenny",
       "itemId": "large-ostrich-egg",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-large-ostrich-egg"
+      "sourceId": "gift-oficial-npc-kenny"
     },
     {
       "npcId": "king-krakatoa",
       "itemId": "large-ostrich-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-ostrich-egg"
+      "sourceId": "gift-oficial-npc-king-krakatoa"
     },
     {
       "npcId": "leah",
       "itemId": "large-ostrich-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-ostrich-egg"
+      "sourceId": "gift-oficial-npc-leah"
     },
     {
       "npcId": "lily-npc",
       "itemId": "large-ostrich-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-ostrich-egg"
+      "sourceId": "gift-oficial-npc-lily"
+    },
+    {
+      "npcId": "ling",
+      "itemId": "large-ostrich-egg",
+      "grade": "dislike",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-ling"
+    },
+    {
+      "npcId": "luke",
+      "itemId": "large-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-luke"
+    },
+    {
+      "npcId": "millie",
+      "itemId": "large-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-millie"
+    },
+    {
+      "npcId": "noah",
+      "itemId": "large-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-noah"
     },
     {
       "npcId": "princess-miranjani",
       "itemId": "large-ostrich-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-large-ostrich-egg"
+      "sourceId": "gift-oficial-npc-princess-miranjani"
     },
     {
       "npcId": "rafael",
       "itemId": "large-ostrich-egg",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-large-ostrich-egg"
+      "sourceId": "gift-oficial-npc-rafael"
+    },
+    {
+      "npcId": "randy",
+      "itemId": "large-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-randy"
+    },
+    {
+      "npcId": "suki",
+      "itemId": "large-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-suki"
     },
     {
       "npcId": "sunny",
@@ -189929,11 +192016,25 @@
       "sourceId": "gift-fandom-large-ostrich-egg"
     },
     {
+      "npcId": "valentina",
+      "itemId": "large-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-valentina"
+    },
+    {
       "npcId": "walter",
       "itemId": "large-ostrich-egg",
       "grade": "neutral",
       "kind": "own",
       "sourceId": "gift-fandom-large-ostrich-egg"
+    },
+    {
+      "npcId": "yuri",
+      "itemId": "large-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-yuri"
     },
     {
       "npcId": "zoe",
@@ -190223,11 +192324,102 @@
       "sourceId": "gift-oficial-npc-olan"
     },
     {
+      "npcId": "aaliyah",
+      "itemId": "large-salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "large-salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "large-salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "cho-oyu",
+      "itemId": "large-salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-cho-oyu"
+    },
+    {
+      "npcId": "denali",
+      "itemId": "large-salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-denali"
+    },
+    {
       "npcId": "etna",
       "itemId": "large-salted-cara-egg",
       "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-large-salted-cara-egg"
+      "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "large-salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "large-salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "large-salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-princess-miranjani"
+    },
+    {
+      "npcId": "queen-nanda-devi",
+      "itemId": "large-salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-queen-nanda-devi"
+    },
+    {
+      "npcId": "rysy",
+      "itemId": "large-salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-rysy"
+    },
+    {
+      "npcId": "semeru",
+      "itemId": "large-salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-semeru"
+    },
+    {
+      "npcId": "slamet",
+      "itemId": "large-salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-slamet"
+    },
+    {
+      "npcId": "tahat",
+      "itemId": "large-salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "npcId": "aaliyah",
@@ -190273,6 +192465,27 @@
     },
     {
       "npcId": "aaliyah",
+      "itemId": "large-salted-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "large-salted-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "large-salted-ostrich-egg",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
       "itemId": "large-salted-quail-egg",
       "grade": "like",
       "kind": "own",
@@ -190291,13 +192504,104 @@
       "grade": "neutral",
       "kind": "own",
       "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "large-seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "large-seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "large-seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "cho-oyu",
+      "itemId": "large-seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-cho-oyu"
+    },
+    {
+      "npcId": "denali",
+      "itemId": "large-seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-denali"
     },
     {
       "npcId": "etna",
       "itemId": "large-seashroud-yarn",
       "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-large-seashroud-yarn"
+      "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "large-seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "large-seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "large-seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-princess-miranjani"
+    },
+    {
+      "npcId": "queen-nanda-devi",
+      "itemId": "large-seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-queen-nanda-devi"
+    },
+    {
+      "npcId": "rysy",
+      "itemId": "large-seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-rysy"
+    },
+    {
+      "npcId": "semeru",
+      "itemId": "large-seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-semeru"
+    },
+    {
+      "npcId": "slamet",
+      "itemId": "large-seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-slamet"
+    },
+    {
+      "npcId": "tahat",
+      "itemId": "large-seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "npcId": "agung",
@@ -190718,6 +193022,34 @@
       "grade": "like",
       "kind": "own",
       "sourceId": "gift-oficial-large-wool"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "large-wool-cloth",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "large-wool-cloth",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "emma",
+      "itemId": "large-wool-cloth",
+      "grade": "love",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-emma"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "large-wool-cloth",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "npcId": "agung",
@@ -194962,25 +197294,326 @@
       "sourceId": "gift-oficial-npc-walter"
     },
     {
+      "npcId": "aaliyah",
+      "itemId": "mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "cho-oyu",
+      "itemId": "mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-cho-oyu"
+    },
+    {
+      "npcId": "denali",
+      "itemId": "mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-denali"
+    },
+    {
       "npcId": "etna",
       "itemId": "mermoo-butter",
       "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-butter"
+      "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-princess-miranjani"
+    },
+    {
+      "npcId": "queen-nanda-devi",
+      "itemId": "mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-queen-nanda-devi"
+    },
+    {
+      "npcId": "rysy",
+      "itemId": "mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-rysy"
+    },
+    {
+      "npcId": "semeru",
+      "itemId": "mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-semeru"
+    },
+    {
+      "npcId": "slamet",
+      "itemId": "mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-slamet"
+    },
+    {
+      "npcId": "tahat",
+      "itemId": "mermoo-butter",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-tahat"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "mermoo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "mermoo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "mermoo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "ben",
+      "itemId": "mermoo-cheese",
+      "grade": "dislike",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-ben"
+    },
+    {
+      "npcId": "cho-oyu",
+      "itemId": "mermoo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-cho-oyu"
+    },
+    {
+      "npcId": "denali",
+      "itemId": "mermoo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-denali"
     },
     {
       "npcId": "etna",
       "itemId": "mermoo-cheese",
       "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-cheese"
+      "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "kenny",
+      "itemId": "mermoo-cheese",
+      "grade": "hate",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-kenny"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "mermoo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "mermoo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "mermoo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-princess-miranjani"
+    },
+    {
+      "npcId": "queen-nanda-devi",
+      "itemId": "mermoo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-queen-nanda-devi"
+    },
+    {
+      "npcId": "rysy",
+      "itemId": "mermoo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-rysy"
+    },
+    {
+      "npcId": "semeru",
+      "itemId": "mermoo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-semeru"
+    },
+    {
+      "npcId": "slamet",
+      "itemId": "mermoo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-slamet"
+    },
+    {
+      "npcId": "tahat",
+      "itemId": "mermoo-cheese",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-tahat"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "ben",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "dislike",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-ben"
+    },
+    {
+      "npcId": "cho-oyu",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-cho-oyu"
+    },
+    {
+      "npcId": "denali",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-denali"
     },
     {
       "npcId": "etna",
       "itemId": "mermoo-cheese-wheel",
       "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-cheese-wheel"
+      "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "kenny",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "hate",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-kenny"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-princess-miranjani"
+    },
+    {
+      "npcId": "queen-nanda-devi",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-queen-nanda-devi"
+    },
+    {
+      "npcId": "rysy",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-rysy"
+    },
+    {
+      "npcId": "semeru",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-semeru"
+    },
+    {
+      "npcId": "slamet",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-slamet"
+    },
+    {
+      "npcId": "tahat",
+      "itemId": "mermoo-cheese-wheel",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "npcId": "agung",
@@ -194990,18 +197623,32 @@
       "sourceId": "gift-oficial-npc-agung"
     },
     {
+      "npcId": "anne",
+      "itemId": "mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-anne"
+    },
+    {
+      "npcId": "archie",
+      "itemId": "mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-archie"
+    },
+    {
       "npcId": "ben",
       "itemId": "mermoo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-milk"
+      "sourceId": "gift-oficial-npc-ben"
     },
     {
       "npcId": "betty",
       "itemId": "mermoo-milk",
-      "grade": "neutral",
+      "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-milk"
+      "sourceId": "gift-oficial-npc-betty"
     },
     {
       "npcId": "bree",
@@ -195015,7 +197662,7 @@
       "itemId": "mermoo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-milk"
+      "sourceId": "gift-oficial-npc-charles"
     },
     {
       "npcId": "connor",
@@ -195029,14 +197676,42 @@
       "itemId": "mermoo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-milk"
+      "sourceId": "gift-oficial-npc-denali"
     },
     {
       "npcId": "dinda",
       "itemId": "mermoo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-milk"
+      "sourceId": "gift-oficial-npc-dinda"
+    },
+    {
+      "npcId": "emma",
+      "itemId": "mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-emma"
+    },
+    {
+      "npcId": "frank",
+      "itemId": "mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-frank"
+    },
+    {
+      "npcId": "gong",
+      "itemId": "mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-gong"
+    },
+    {
+      "npcId": "jim",
+      "itemId": "mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-jim"
     },
     {
       "npcId": "joko",
@@ -195050,49 +197725,84 @@
       "itemId": "mermoo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-milk"
+      "sourceId": "gift-oficial-npc-kenny"
     },
     {
       "npcId": "king-krakatoa",
       "itemId": "mermoo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-milk"
+      "sourceId": "gift-oficial-npc-king-krakatoa"
     },
     {
       "npcId": "leah",
       "itemId": "mermoo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-milk"
+      "sourceId": "gift-oficial-npc-leah"
+    },
+    {
+      "npcId": "ling",
+      "itemId": "mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-ling"
+    },
+    {
+      "npcId": "luke",
+      "itemId": "mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-luke"
+    },
+    {
+      "npcId": "macy",
+      "itemId": "mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-macy"
     },
     {
       "npcId": "princess-miranjani",
       "itemId": "mermoo-milk",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-milk"
+      "sourceId": "gift-oficial-npc-princess-miranjani"
     },
     {
       "npcId": "randy",
       "itemId": "mermoo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-milk"
+      "sourceId": "gift-oficial-npc-randy"
+    },
+    {
+      "npcId": "scott",
+      "itemId": "mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-scott"
+    },
+    {
+      "npcId": "sunny",
+      "itemId": "mermoo-milk",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-sunny"
     },
     {
       "npcId": "surya",
       "itemId": "mermoo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-milk"
+      "sourceId": "gift-oficial-npc-surya"
     },
     {
       "npcId": "theo",
       "itemId": "mermoo-milk",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-mermoo-milk"
+      "sourceId": "gift-oficial-npc-theo"
     },
     {
       "npcId": "valentina",
@@ -198060,7 +200770,14 @@
       "itemId": "ostrich-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-ostrich-egg"
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "anne",
+      "itemId": "ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-anne"
     },
     {
       "npcId": "archie",
@@ -198074,7 +200791,7 @@
       "itemId": "ostrich-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-ostrich-egg"
+      "sourceId": "gift-oficial-npc-ben"
     },
     {
       "npcId": "betty",
@@ -198098,11 +200815,18 @@
       "sourceId": "gift-fandom-ostrich-egg"
     },
     {
+      "npcId": "connor",
+      "itemId": "ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-connor"
+    },
+    {
       "npcId": "denali",
       "itemId": "ostrich-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-ostrich-egg"
+      "sourceId": "gift-oficial-npc-denali"
     },
     {
       "npcId": "frank",
@@ -198112,46 +200836,109 @@
       "sourceId": "gift-fandom-ostrich-egg"
     },
     {
+      "npcId": "gong",
+      "itemId": "ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-gong"
+    },
+    {
+      "npcId": "jim",
+      "itemId": "ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-jim"
+    },
+    {
+      "npcId": "joko",
+      "itemId": "ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-joko"
+    },
+    {
       "npcId": "kenny",
       "itemId": "ostrich-egg",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-ostrich-egg"
+      "sourceId": "gift-oficial-npc-kenny"
     },
     {
       "npcId": "king-krakatoa",
       "itemId": "ostrich-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-ostrich-egg"
+      "sourceId": "gift-oficial-npc-king-krakatoa"
     },
     {
       "npcId": "leah",
       "itemId": "ostrich-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-ostrich-egg"
+      "sourceId": "gift-oficial-npc-leah"
     },
     {
       "npcId": "lily-npc",
       "itemId": "ostrich-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-ostrich-egg"
+      "sourceId": "gift-oficial-npc-lily"
+    },
+    {
+      "npcId": "ling",
+      "itemId": "ostrich-egg",
+      "grade": "dislike",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-ling"
+    },
+    {
+      "npcId": "luke",
+      "itemId": "ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-luke"
+    },
+    {
+      "npcId": "millie",
+      "itemId": "ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-millie"
+    },
+    {
+      "npcId": "noah",
+      "itemId": "ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-noah"
     },
     {
       "npcId": "princess-miranjani",
       "itemId": "ostrich-egg",
       "grade": "dislike",
       "kind": "own",
-      "sourceId": "gift-fandom-ostrich-egg"
+      "sourceId": "gift-oficial-npc-princess-miranjani"
     },
     {
       "npcId": "rafael",
       "itemId": "ostrich-egg",
       "grade": "hate",
       "kind": "own",
-      "sourceId": "gift-fandom-ostrich-egg"
+      "sourceId": "gift-oficial-npc-rafael"
+    },
+    {
+      "npcId": "randy",
+      "itemId": "ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-randy"
+    },
+    {
+      "npcId": "suki",
+      "itemId": "ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-suki"
     },
     {
       "npcId": "sunny",
@@ -198161,6 +200948,13 @@
       "sourceId": "gift-fandom-ostrich-egg"
     },
     {
+      "npcId": "valentina",
+      "itemId": "ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-valentina"
+    },
+    {
       "npcId": "walter",
       "itemId": "ostrich-egg",
       "grade": "neutral",
@@ -198168,11 +200962,53 @@
       "sourceId": "gift-fandom-ostrich-egg"
     },
     {
+      "npcId": "yuri",
+      "itemId": "ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-yuri"
+    },
+    {
       "npcId": "zoe",
       "itemId": "ostrich-egg",
       "grade": "neutral",
       "kind": "own",
       "sourceId": "gift-fandom-ostrich-egg"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "ostrich-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "ostrich-mayonnaise",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "ben",
+      "itemId": "ostrich-mayonnaise",
+      "grade": "dislike",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-ben"
+    },
+    {
+      "npcId": "joko",
+      "itemId": "ostrich-mayonnaise",
+      "grade": "hate",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-joko"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "ostrich-mayonnaise",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "npcId": "aaliyah",
@@ -207940,11 +210776,32 @@
       "sourceId": "gift-oficial-npc-sunny"
     },
     {
+      "npcId": "aaliyah",
+      "itemId": "rice-vinegar",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "rice-vinegar",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
       "npcId": "etna",
       "itemId": "rice-vinegar",
       "grade": "hate",
       "kind": "own",
       "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "rice-vinegar",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
     },
     {
       "npcId": "aaliyah",
@@ -209438,11 +212295,102 @@
       "sourceId": "gift-oficial-npc-queen-nanda-devi"
     },
     {
+      "npcId": "aaliyah",
+      "itemId": "salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "cho-oyu",
+      "itemId": "salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-cho-oyu"
+    },
+    {
+      "npcId": "denali",
+      "itemId": "salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-denali"
+    },
+    {
       "npcId": "etna",
       "itemId": "salted-cara-egg",
       "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-salted-cara-egg"
+      "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-princess-miranjani"
+    },
+    {
+      "npcId": "queen-nanda-devi",
+      "itemId": "salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-queen-nanda-devi"
+    },
+    {
+      "npcId": "rysy",
+      "itemId": "salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-rysy"
+    },
+    {
+      "npcId": "semeru",
+      "itemId": "salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-semeru"
+    },
+    {
+      "npcId": "slamet",
+      "itemId": "salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-slamet"
+    },
+    {
+      "npcId": "tahat",
+      "itemId": "salted-cara-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "npcId": "aaliyah",
@@ -209482,6 +212430,27 @@
     {
       "npcId": "olan",
       "itemId": "salted-egg",
+      "grade": "neutral",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "aaliyah",
+      "itemId": "salted-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "salted-ostrich-egg",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "salted-ostrich-egg",
       "grade": "neutral",
       "kind": "own",
       "sourceId": "gift-oficial-npc-olan"
@@ -210929,11 +213898,102 @@
       "sourceId": "gift-oficial-npc-tahat"
     },
     {
+      "npcId": "aaliyah",
+      "itemId": "seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-aaliyah"
+    },
+    {
+      "npcId": "agung",
+      "itemId": "seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-agung"
+    },
+    {
+      "npcId": "alice",
+      "itemId": "seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-alice"
+    },
+    {
+      "npcId": "cho-oyu",
+      "itemId": "seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-cho-oyu"
+    },
+    {
+      "npcId": "denali",
+      "itemId": "seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-denali"
+    },
+    {
       "npcId": "etna",
       "itemId": "seashroud-yarn",
       "grade": "like",
       "kind": "own",
-      "sourceId": "gift-fandom-seashroud-yarn"
+      "sourceId": "gift-oficial-npc-etna"
+    },
+    {
+      "npcId": "king-krakatoa",
+      "itemId": "seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-king-krakatoa"
+    },
+    {
+      "npcId": "olan",
+      "itemId": "seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-olan"
+    },
+    {
+      "npcId": "princess-miranjani",
+      "itemId": "seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-princess-miranjani"
+    },
+    {
+      "npcId": "queen-nanda-devi",
+      "itemId": "seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-queen-nanda-devi"
+    },
+    {
+      "npcId": "rysy",
+      "itemId": "seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-rysy"
+    },
+    {
+      "npcId": "semeru",
+      "itemId": "seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-semeru"
+    },
+    {
+      "npcId": "slamet",
+      "itemId": "seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-slamet"
+    },
+    {
+      "npcId": "tahat",
+      "itemId": "seashroud-yarn",
+      "grade": "like",
+      "kind": "own",
+      "sourceId": "gift-oficial-npc-tahat"
     },
     {
       "npcId": "jack",

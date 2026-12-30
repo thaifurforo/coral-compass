@@ -1,3 +1,4 @@
+import { giftItems } from './gift-completeness-items.mjs'
 import { giftTitleKey, wikiTableRows, withoutWikiComments } from './wiki-npc-gift-utils.mjs'
 
 const existingLabels = {
@@ -42,11 +43,23 @@ export function confirmedGiftGroups({ catalog, pages, categories, inputs, itemFo
   const bind = (id, names) => {
     for (const name of names.split('|')) labels.set(giftTitleKey(name), id)
   }
-  const add = (id, names, members, evidence) => {
+  const extraMembers = new Map()
+  for (const entry of giftItems) {
+    if (!entry.giftGroups || !pages[entry.page]) continue
+    const itemId = itemFor(entry.title)
+    if (!itemId) continue
+    for (const groupId of entry.giftGroups) {
+      if (!extraMembers.has(groupId)) extraMembers.set(groupId, new Map())
+      extraMembers.get(groupId).set(itemId, entry.page)
+    }
+  }
+  const add = (id, names, baseMembers, evidence) => {
+    const extra = extraMembers.get(id)
+    const members = extra ? new Map([...baseMembers, ...extra]) : baseMembers
     if (members.size === 0) return
     const groupId = `gift-${id}`
     bind(groupId, names)
-    groups.set(groupId, { labels: names.split('|'), members, evidence })
+    groups.set(groupId, { labels: names.split('|'), members, evidence: extra ? `${evidence}; linhas nominais da captura oficial por membro` : evidence })
   }
   const category = (name) => categories.get(name) ?? new Map()
   for (const { groupId, itemId } of catalog.ingredientGroupMembers) {
@@ -54,6 +67,11 @@ export function confirmedGiftGroups({ catalog, pages, categories, inputs, itemFo
     existing.get(groupId).add(itemId)
   }
   for (const [id, names] of Object.entries(existingLabels)) bind(`any-${id}`, names)
+  for (const id of ['egg', 'milk', 'cheese', 'mayonnaise']) {
+    if (!extraMembers.has(id)) continue
+    const baseMembers = new Map([...(existing.get(`any-${id}`) ?? [])].map((itemId) => [itemId, `any-${id}`]))
+    add(id, existingLabels[id], baseMembers, `Membros existentes de any-${id}`)
+  }
   for (const [id, names, name] of categoryGroups) add(id, names, category(name), `Categoria oficial: ${name}`)
 
   const ocean = category('Ocean crops')
@@ -132,6 +150,6 @@ export function confirmedGiftGroups({ catalog, pages, categories, inputs, itemFo
   const drinks = category('Drinks')
   const keg = category('Crafted with keg')
   add('beer', 'Any beer', subset(drinks, (id) => keg.has(id) && ['beer', 'barley-beer'].includes(id)), 'Drinks e Crafted with keg, trigo/cevada')
-  add('coffee', 'All coffee', subset(drinks, (id) => keg.has(id) && ['coffee', 'large-gesha-coffee'].includes(id)), 'Drinks e Crafted with keg, Coffee bean e Large gesha coffee bean')
+  add('coffee', 'All coffee', subset(drinks, (id) => keg.has(id) && ['coffee', 'large-gesha-coffee'].includes(id)), 'Keg e All coffee § Antonio: bebidas feitas diretamente de Any Coffee Bean')
   return { existing, groups, labels }
 }
