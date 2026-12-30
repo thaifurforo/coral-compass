@@ -1,9 +1,5 @@
 import { useState } from 'react'
-import {
-  listRecipeReadiness,
-  searchRecipes,
-  type RecipeReadinessEntry,
-} from '../runtime/recipes.ts'
+import { listRecipeProducts, type RecipeProductEntry } from '../runtime/recipes.ts'
 import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
@@ -62,7 +58,7 @@ function RecipeIcon({
   )
 }
 
-function missingLabel(entry: RecipeReadinessEntry, language: UiLanguage): string | null {
+function missingLabel(entry: RecipeProductEntry, language: UiLanguage): string | null {
   if (entry.missing.length === 0) {
     return null
   }
@@ -75,14 +71,14 @@ function RecipeRow({
   showMissing,
   onOpen,
 }: {
-  entry: RecipeReadinessEntry
+  entry: RecipeProductEntry
   language: UiLanguage
   showMissing: boolean
   onOpen: (recipeId: string, controlKey: string) => void
 }) {
   const text = copy[language]
   const missing = showMissing ? missingLabel(entry, language) : null
-  const controlKey = sheetControlKey('recipe', entry.id)
+  const controlKey = sheetControlKey('recipe', entry.key)
 
   return (
     <li>
@@ -122,7 +118,7 @@ function RecipeBlock({
 }: {
   title: string
   tone: 'ready' | 'almost' | 'blocked'
-  entries: RecipeReadinessEntry[]
+  entries: RecipeProductEntry[]
   language: UiLanguage
   emptyText?: string
   showMissing: boolean
@@ -136,7 +132,7 @@ function RecipeBlock({
         <ul className="recipe-list">
           {entries.map((entry) => (
             <RecipeRow
-              key={entry.id}
+              key={entry.key}
               entry={entry}
               language={language}
               showMissing={showMissing}
@@ -149,26 +145,10 @@ function RecipeBlock({
   )
 }
 
-function filterEntries(
-  entries: RecipeReadinessEntry[],
-  allowedIds: Set<string> | null,
-): RecipeReadinessEntry[] {
-  if (!allowedIds) {
-    return entries
-  }
-  return entries.filter((entry) => allowedIds.has(entry.id))
-}
-
 export function RecipesScreen({ language, started, onStartedChange }: RecipesScreenProps) {
   const text = copy[language]
   const [query, setQuery] = useState('')
   const sheets = useSheetStack()
-  const search = searchRecipes({ query, language })
-  const readiness = listRecipeReadiness({ language })
-  const allowedIds = search.status === 'results' ? new Set(search.hits.map((hit) => hit.id)) : null
-  const ready = filterEntries(readiness.ready, allowedIds)
-  const almost = filterEntries(readiness.almost, allowedIds)
-  const blocked = filterEntries(readiness.blocked, allowedIds)
 
   if (sheets.top) {
     return (
@@ -185,6 +165,8 @@ export function RecipesScreen({ language, started, onStartedChange }: RecipesScr
       />
     )
   }
+
+  const { ready, almost, blocked, searchStatus } = listRecipeProducts({ query, language })
 
   return (
     <section>
@@ -203,23 +185,10 @@ export function RecipesScreen({ language, started, onStartedChange }: RecipesScr
           type="text"
           autoComplete="off"
           value={query}
-          onChange={(event) => {
-            const next = event.target.value
-            setQuery(next)
-            const result = searchRecipes({ query: next, language })
-            const root = sheets.stack[0]
-            if (
-              result.status === 'no-result' ||
-              (result.status === 'results' &&
-                root?.kind === 'recipe' &&
-                !result.hits.some((hit) => hit.id === root.id))
-            ) {
-              sheets.clear()
-            }
-          }}
+          onChange={(event) => setQuery(event.target.value)}
         />
       </div>
-      {search.status === 'no-result' ? (
+      {searchStatus === 'no-result' ? (
         <div className="empty-state">
           <EmptyIllustration />
           <p className="body-text">{text.recipesNoResult}</p>

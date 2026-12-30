@@ -1,4 +1,10 @@
-import { getRecipe, type RecipeGroupMemberView, type RecipeSheet } from '../runtime/recipes.ts'
+import { Fragment } from 'react'
+import {
+  getRecipeProduct,
+  type RecipeGroupMemberView,
+  type RecipeProductBlock,
+  type RecipeSheet,
+} from '../runtime/recipes.ts'
 import type { StartedApp } from '../runtime/start-app.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
@@ -150,6 +156,15 @@ export function RecipeGroupItems({
   )
 }
 
+type RecipeIngredientProps = {
+  language: UiLanguage
+  started: StartedApp
+  onStartedChange: (started: StartedApp) => void
+  onOpenItem?: (itemId: string, controlKey: string) => void
+  openRow: string | null
+  onToggleGroupRow: (row: string) => void
+}
+
 export function RecipeSheetScreen({
   recipeId,
   language,
@@ -160,19 +175,13 @@ export function RecipeSheetScreen({
   openRow,
   onToggleGroupRow,
   backLabel,
-}: {
+}: RecipeIngredientProps & {
   recipeId: string
-  language: UiLanguage
-  started: StartedApp
-  onStartedChange: (started: StartedApp) => void
   onBack: () => void
-  onOpenItem?: (itemId: string, controlKey: string) => void
-  openRow: number | null
-  onToggleGroupRow: (row: number) => void
   backLabel?: string
 }) {
   const text = copy[language]
-  const result = getRecipe({ recipeId, language })
+  const result = getRecipeProduct({ recipeId, language })
 
   if (!result.ok) {
     return (
@@ -185,13 +194,8 @@ export function RecipeSheetScreen({
     )
   }
 
-  const recipe = result.recipe
-  const kindLabel =
-    recipe.kind === 'crafting'
-      ? text.craftingKind
-      : recipe.kind === 'processing'
-        ? text.processingKind
-        : text.cookingKind
+  const { product } = result
+  const multipleBlocks = product.blocks.length > 1
 
   return (
     <section className="recipe-sheet">
@@ -199,140 +203,219 @@ export function RecipeSheetScreen({
         {backLabel ?? text.backToItem}
       </button>
       <div className="sheet-heading">
-        <CatalogIcon icon={recipe.icon} name={recipe.displayName.text} language={language} />
+        <CatalogIcon icon={product.icon} name={product.displayName.text} language={language} />
         <div>
           <h1 data-sheet-title>
             <ItemNameLink
-              itemId={recipe.outputItemId}
-              name={recipe.displayName.text}
+              itemId={product.outputItemId}
+              name={product.displayName.text}
               language={language}
               onOpenItem={onOpenItem}
               controlKey="output"
             />
           </h1>
-          {language === 'pt-BR' && !recipe.displayName.ptBrResolved ? (
+          {language === 'pt-BR' && !product.displayName.ptBrResolved ? (
             <p className="alert">{text.ptBrUnconfirmed}</p>
           ) : null}
-          {recipe.icon.status === 'missing' ? <p className="alert">{text.iconMissing}</p> : null}
+          {product.icon.status === 'missing' ? <p className="alert">{text.iconMissing}</p> : null}
         </div>
       </div>
-      <p className="body-text">
-        {kindLabel} · {text.recipeYield} {recipe.outputQuantity}
-      </p>
+      {!multipleBlocks ? <RecipeYield recipe={product.blocks[0][0]} language={language} /> : null}
       <IngredientStock
-        itemId={recipe.outputItemId}
-        name={recipe.displayName.text}
-        ownedQuantity={recipe.ownedQuantity}
+        itemId={product.outputItemId}
+        name={product.displayName.text}
+        ownedQuantity={product.ownedQuantity}
         language={language}
         started={started}
         onStartedChange={onStartedChange}
-        inputId={`recipe-output-${recipe.outputItemId}`}
+        inputId={`recipe-output-${product.outputItemId}`}
       />
-      <h2>{text.ingredientsTitle}</h2>
-      <ul className="ingredient-list">
-        {recipe.ingredients.map((ingredient, index) => {
-          const groupId = ingredient.groupId
-          const groupListId = `recipe-group-items-${recipe.id}-${index}`
-          const groupOpen = groupId !== null && openRow === index
+      {product.blocks.map((block, index) => {
+        const details = (
+          <RecipeMethodDetails
+            block={block}
+            productName={product.displayName.text}
+            nested={multipleBlocks}
+            language={language}
+            started={started}
+            onStartedChange={onStartedChange}
+            onOpenItem={onOpenItem}
+            openRow={openRow}
+            onToggleGroupRow={onToggleGroupRow}
+          />
+        )
+        if (!multipleBlocks) return <Fragment key={block[0].id}>{details}</Fragment>
 
-          return (
-            <li key={groupListId} className="ingredient-row">
-              <CatalogIcon
-                icon={ingredient.icon}
-                name={ingredient.displayName.text}
-                language={language}
-              />
-              <div className="ingredient-body">
-                <span className="ingredient-label">
-                  {groupId !== null ? (
-                    <button
-                      className="sheet-link"
-                      type="button"
-                      aria-expanded={groupOpen}
-                      aria-controls={groupListId}
-                      onClick={() => onToggleGroupRow(index)}
-                    >
-                      {ingredient.displayName.text}
-                    </button>
-                  ) : (
-                    <ItemNameLink
-                      itemId={ingredient.itemId}
-                      name={ingredient.displayName.text}
-                      language={language}
-                      onOpenItem={onOpenItem}
-                      controlKey={sheetControlKey('ingredient', index)}
-                    />
-                  )}
-                  <span>· {ingredient.quantity}</span>
-                </span>
-                {language === 'pt-BR' && !ingredient.displayName.ptBrResolved ? (
-                  <span className="alert">{text.ptBrUnconfirmed}</span>
-                ) : null}
-                {ingredient.icon.status === 'missing' ? (
-                  <span className="alert">{text.iconMissing}</span>
-                ) : null}
-                {ingredient.kind === 'alternative' && ingredient.alternatives ? (
-                  <ul className="ingredient-list">
-                    {ingredient.alternatives.map((alternative) => (
-                      <li key={alternative.id} className="ingredient-row">
-                        <CatalogIcon
-                          icon={alternative.icon}
-                          name={alternative.displayName.text}
-                          language={language}
-                        />
-                        <div className="ingredient-body">
-                          <ItemNameLink
-                            itemId={alternative.itemId}
-                            name={alternative.displayName.text}
-                            language={language}
-                            onOpenItem={onOpenItem}
-                      controlKey={sheetControlKey('alternative', index, alternative.id)}
-                          />
-                          {language === 'pt-BR' && !alternative.displayName.ptBrResolved ? (
-                            <span className="alert">{text.ptBrUnconfirmed}</span>
-                          ) : null}
-                          <IngredientStock
-                            itemId={alternative.itemId}
-                            name={alternative.displayName.text}
-                            ownedQuantity={alternative.ownedQuantity}
-                            language={language}
-                            started={started}
-                            onStartedChange={onStartedChange}
-                            inputId={`recipe-alternative-${recipe.id}-${index}-${alternative.id}`}
-                          />
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
+        const headingId = `recipe-method-${block[0].id}`
+        return (
+          <section className="sheet-block recipe-method" key={block[0].id} aria-labelledby={headingId}>
+            <h2 id={headingId}>{text.recipeMethod} {index + 1}</h2>
+            <RecipeYield recipe={block[0]} language={language} />
+            {details}
+          </section>
+        )
+      })}
+      <p className="support">{text.recipeIconHint}</p>
+    </section>
+  )
+}
+
+function RecipeYield({ recipe, language }: { recipe: RecipeSheet; language: UiLanguage }) {
+  const text = copy[language]
+  const kindLabels = {
+    crafting: text.craftingKind,
+    processing: text.processingKind,
+    cooking: text.cookingKind,
+  }
+  return (
+    <p className="body-text">
+      {kindLabels[recipe.kind]} · {text.recipeYield} {recipe.outputQuantity}
+    </p>
+  )
+}
+
+function RecipeIngredients({
+  recipe,
+  language,
+  started,
+  onStartedChange,
+  onOpenItem,
+  openRow,
+  onToggleGroupRow,
+}: RecipeIngredientProps & { recipe: RecipeSheet }) {
+  const text = copy[language]
+  return (
+    <ul className="ingredient-list">
+      {recipe.ingredients.map((ingredient, index) => {
+        const groupId = ingredient.groupId
+        const groupListId = `recipe-group-items-${recipe.id}-${index}`
+        const rowKey = sheetControlKey('ingredient', recipe.id, index)
+        const groupOpen = groupId !== null && openRow === rowKey
+
+        return (
+          <li key={groupListId} className="ingredient-row">
+            <CatalogIcon
+              icon={ingredient.icon}
+              name={ingredient.displayName.text}
+              language={language}
+            />
+            <div className="ingredient-body">
+              <span className="ingredient-label">
+                {groupId !== null ? (
+                  <button
+                    className="sheet-link"
+                    type="button"
+                    aria-expanded={groupOpen}
+                    aria-controls={groupListId}
+                    onClick={() => onToggleGroupRow(rowKey)}
+                  >
+                    {ingredient.displayName.text}
+                  </button>
                 ) : (
-                  <IngredientStock
+                  <ItemNameLink
                     itemId={ingredient.itemId}
                     name={ingredient.displayName.text}
-                    ownedQuantity={ingredient.ownedQuantity}
-                    language={language}
-                    started={started}
-                    onStartedChange={onStartedChange}
-                    inputId={`recipe-ingredient-${recipe.id}-${index}`}
-                  />
-                )}
-                {groupId !== null ? (
-                  <RecipeGroupItems
-                    id={groupListId}
-                    open={groupOpen}
-                    members={ingredient.members ?? []}
                     language={language}
                     onOpenItem={onOpenItem}
-                    controlKeyPrefix={sheetControlKey('ingredient', index, 'member')}
+                    controlKey={rowKey}
                   />
-                ) : null}
-              </div>
-            </li>
-          )
-        })}
-      </ul>
+                )}
+                <span>· {ingredient.quantity}</span>
+              </span>
+              {language === 'pt-BR' && !ingredient.displayName.ptBrResolved ? (
+                <span className="alert">{text.ptBrUnconfirmed}</span>
+              ) : null}
+              {ingredient.icon.status === 'missing' ? (
+                <span className="alert">{text.iconMissing}</span>
+              ) : null}
+              {ingredient.kind === 'alternative' && ingredient.alternatives ? (
+                <ul className="ingredient-list">
+                  {ingredient.alternatives.map((alternative) => (
+                    <li key={alternative.id} className="ingredient-row">
+                      <CatalogIcon
+                        icon={alternative.icon}
+                        name={alternative.displayName.text}
+                        language={language}
+                      />
+                      <div className="ingredient-body">
+                        <ItemNameLink
+                          itemId={alternative.itemId}
+                          name={alternative.displayName.text}
+                          language={language}
+                          onOpenItem={onOpenItem}
+                          controlKey={sheetControlKey(rowKey, 'alternative', alternative.id)}
+                        />
+                        {language === 'pt-BR' && !alternative.displayName.ptBrResolved ? (
+                          <span className="alert">{text.ptBrUnconfirmed}</span>
+                        ) : null}
+                        <IngredientStock
+                          itemId={alternative.itemId}
+                          name={alternative.displayName.text}
+                          ownedQuantity={alternative.ownedQuantity}
+                          language={language}
+                          started={started}
+                          onStartedChange={onStartedChange}
+                          inputId={`recipe-alternative-${recipe.id}-${index}-${alternative.id}`}
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <IngredientStock
+                  itemId={ingredient.itemId}
+                  name={ingredient.displayName.text}
+                  ownedQuantity={ingredient.ownedQuantity}
+                  language={language}
+                  started={started}
+                  onStartedChange={onStartedChange}
+                  inputId={`recipe-ingredient-${recipe.id}-${index}`}
+                />
+              )}
+              {groupId !== null ? (
+                <RecipeGroupItems
+                  id={groupListId}
+                  open={groupOpen}
+                  members={ingredient.members ?? []}
+                  language={language}
+                  onOpenItem={onOpenItem}
+                  controlKeyPrefix={sheetControlKey(rowKey, 'member')}
+                />
+              ) : null}
+            </div>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+function RecipeMethodDetails({
+  block,
+  productName,
+  nested,
+  ...ingredientsProps
+}: RecipeIngredientProps & { block: RecipeProductBlock; productName: string; nested: boolean }) {
+  const [recipe] = block
+  const { language } = ingredientsProps
+  const text = copy[language]
+  const Heading = nested ? 'h3' : 'h2'
+
+  return (
+    <>
+      <Heading>{text.ingredientsTitle}</Heading>
+      {block.map((method, index) => (
+        <Fragment key={method.id}>
+          {index > 0 ? <p className="body-text">{text.recipeOr}</p> : null}
+          {method.displayName.text !== productName ? (
+            <p className="body-text">{method.displayName.text}</p>
+          ) : null}
+          <RecipeIngredients recipe={method} {...ingredientsProps} />
+        </Fragment>
+      ))}
       {recipe.utensil ? (
         <>
-          <h2>{text.utensilTitle}</h2>
+          <Heading>{text.utensilTitle}</Heading>
           <p className="ingredient-row">
             <CatalogIcon
               icon={recipe.utensil.icon}
@@ -348,7 +431,7 @@ export function RecipeSheetScreen({
       ) : null}
       {recipe.machine ? (
         <>
-          <h2>{text.machineTitle}</h2>
+          <Heading>{text.machineTitle}</Heading>
           <p className="ingredient-row">
             <CatalogIcon
               icon={recipe.machine.icon}
@@ -364,7 +447,7 @@ export function RecipeSheetScreen({
       ) : null}
       {recipe.kind === 'processing' ? (
         <>
-          <h2>{text.processingTimeTitle}</h2>
+          <Heading>{text.processingTimeTitle}</Heading>
           <p className="body-text">
             {recipe.processingTimeStatus === 'informed' && recipe.processingTime
               ? recipe.processingTime
@@ -374,14 +457,13 @@ export function RecipeSheetScreen({
       ) : null}
       {recipe.unlock ? (
         <>
-          <h2>{text.unlockTitle}</h2>
+          <Heading>{text.unlockTitle}</Heading>
           <p className="body-text">{recipe.unlock.displayName.text}</p>
           {language === 'pt-BR' && !recipe.unlock.displayName.ptBrResolved ? (
             <p className="alert">{text.ptBrUnconfirmed}</p>
           ) : null}
         </>
       ) : null}
-      <p className="support">{text.recipeIconHint}</p>
-    </section>
+    </>
   )
 }

@@ -17,12 +17,6 @@ async function openRecipe(page: Page, name: string) {
   await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible()
 }
 
-async function openCompostRecipe(page: Page) {
-  await page.locator('#recipe-name').fill('Adubo')
-  await page.locator('.recipe-row').filter({ hasText: 'Qualquer Produto Orgânico' }).click()
-  await expect(page.getByRole('heading', { name: 'Adubo', level: 1 })).toBeVisible()
-}
-
 async function expectLoadedIcon(scope: Locator, name: string, file: string) {
   const icon = scope.getByRole('img', { name: `Ícone do jogo: ${name}`, exact: true })
   await expect(icon).toHaveAttribute('src', `/coral-compass/catalog/icons/${file}`)
@@ -135,7 +129,7 @@ test.describe('ícones recuperados', () => {
     await expectLoadedIcon(page.locator('.sheet-heading'), 'Árvore de bordo', 'maple-seeds.png')
 
     await gotoTab(page, 'receitas')
-    await openCompostRecipe(page)
+    await openRecipe(page, 'Adubo')
     await expectLoadedIcon(ingredientRow(page, 'Qualquer Produto Orgânico'), 'Qualquer Produto Orgânico', 'any-organic.png')
   })
 
@@ -145,7 +139,7 @@ test.describe('ícones recuperados', () => {
     await expectLoadedIcon(ingredientRow(page, 'Qualquer Flor'), 'Qualquer Flor', 'any-flower.png')
 
     await page.getByRole('button', { name: 'Voltar às receitas' }).click()
-    await openCompostRecipe(page)
+    await openRecipe(page, 'Adubo')
     await expectLoadedIcon(ingredientRow(page, 'Qualquer Produto Orgânico'), 'Qualquer Produto Orgânico', 'any-organic.png')
   })
 
@@ -153,7 +147,7 @@ test.describe('ícones recuperados', () => {
     await markIconsMissing(page, ['any-organic'])
     await openApp(page)
     await gotoTab(page, 'receitas')
-    await openCompostRecipe(page)
+    await openRecipe(page, 'Adubo')
     await expectMissingIcon(ingredientRow(page, 'Qualquer Produto Orgânico'))
   })
 })

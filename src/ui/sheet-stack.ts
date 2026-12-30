@@ -5,7 +5,7 @@ export type SheetOrigin = {
 
 export type SheetEntry =
   | { kind: 'item'; id: string; origin: SheetOrigin }
-  | { kind: 'recipe'; id: string; openRow: number | null; origin: SheetOrigin }
+  | { kind: 'recipe'; id: string; openRow: string | null; origin: SheetOrigin }
 
 export type SheetStack = readonly SheetEntry[]
 
@@ -19,7 +19,7 @@ type SheetNavigation = {
 type SheetAction =
   | { kind: 'open'; sheet: SheetEntry['kind']; id: string; origin: SheetOrigin; seen: SheetTransition }
   | { kind: 'back'; seen: SheetTransition }
-  | { kind: 'toggleGroupRow'; row: number }
+  | { kind: 'toggleGroupRow'; row: string }
   | { kind: 'clear' }
 
 export const initialSheetNavigation: SheetNavigation = { stack: [], transition: { kind: 'idle' } }
@@ -76,7 +76,7 @@ export function popSheet(stack: SheetStack): SheetStack {
   return stack.slice(0, -1)
 }
 
-export function toggleGroupRow(stack: SheetStack, row: number): SheetStack {
+export function toggleGroupRow(stack: SheetStack, row: string): SheetStack {
   const top = topSheet(stack)
   if (!top || top.kind !== 'recipe') {
     return [...stack]
