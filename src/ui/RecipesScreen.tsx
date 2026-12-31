@@ -216,35 +216,32 @@ export function RecipesScreen({ language, started, onStartedChange }: RecipesScr
           <EmptyIllustration />
           <p className="body-text">{text.recipesNoResult}</p>
         </div>
-      ) : (
-        <>
-          <RecipeBlock
-            title={text.recipesReady}
-            tone="ready"
-            entries={ready}
-            language={language}
-            emptyText={text.recipesNoneReady}
-            showMissing={false}
-            onOpen={sheets.openRecipe}
-          />
-          <RecipeBlock
-            title={text.recipesAlmost}
-            tone="almost"
-            entries={almost}
-            language={language}
-            showMissing
-            onOpen={sheets.openRecipe}
-          />
-          <RecipeBlock
-            title={text.recipesBlocked}
-            tone="blocked"
-            entries={blocked}
-            language={language}
-            showMissing
-            onOpen={sheets.openRecipe}
-          />
-        </>
-      )}
+      ) : null}
+      <RecipeBlock
+        title={text.recipesReady}
+        tone="ready"
+        entries={ready}
+        language={language}
+        emptyText={noResult ? undefined : text.recipesNoneReady}
+        showMissing={false}
+        onOpen={sheets.openRecipe}
+      />
+      <RecipeBlock
+        title={text.recipesAlmost}
+        tone="almost"
+        entries={almost}
+        language={language}
+        showMissing
+        onOpen={sheets.openRecipe}
+      />
+      <RecipeBlock
+        title={text.recipesBlocked}
+        tone="blocked"
+        entries={blocked}
+        language={language}
+        showMissing
+        onOpen={sheets.openRecipe}
+      />
     </section>
   )
 }
