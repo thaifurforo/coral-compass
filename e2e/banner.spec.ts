@@ -16,23 +16,30 @@ test.describe('banner decorativo', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440)
   })
 
-  test('exibe a arte inteira em 1440 e 1920 com a faixa ocupando a largura toda', async ({ page }) => {
+  test('mantém a geometria e a área visível do banner em 1440 e 1920', async ({ page }) => {
     const banner = page.locator('img.scene')
     const band = page.locator('.scene-band')
     for (const width of [1440, 1920]) {
       await page.setViewportSize({ width, height: 900 })
+      expect(await page.evaluate(() => window.innerWidth)).toBe(width)
+      await expect(banner).toBeVisible()
+      await expect(banner).toHaveCSS('object-fit', 'cover')
+      await expect.poll(() => banner.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
       const box = (await banner.boundingBox())!
       const bandBox = (await band.boundingBox())!
       const natural = await banner.evaluate((image: HTMLImageElement) => ({
         width: image.naturalWidth,
         height: image.naturalHeight,
       }))
+      expect(natural.height).toBeGreaterThan(0)
       expect(box.height).toBe(72)
-      expect(box.width).toBeLessThanOrEqual(480)
+      expect(box.width).toBe(480)
       expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(1)
       expect(bandBox.width).toBe(width)
-      const paintedHeight = (box.width * natural.height) / natural.width
-      expect(box.height / paintedHeight).toBeGreaterThanOrEqual(0.9)
+      expect(Math.abs(bandBox.x)).toBeLessThanOrEqual(1)
+      const scale = Math.max(box.width / natural.width, box.height / natural.height)
+      expect(box.width / (natural.width * scale)).toBeGreaterThanOrEqual(0.9)
+      expect(box.height / (natural.height * scale)).toBeGreaterThanOrEqual(0.9)
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     }
   })
