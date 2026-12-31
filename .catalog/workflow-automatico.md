@@ -191,6 +191,16 @@ O autor de testes escreve casos a partir do critério de aceite. Se o código e 
 
 QA usa dado de fixture ou o catálogo publicado. Não usa save, export real nem progresso pessoal.
 
+## Contexto das sessões
+
+A sessão principal (orquestrador) é nova a cada entrega separável, após encerrar o PR e os gates aplicáveis, ou em ponto seguro quando ficar longa. Se a continuidade exigir a mesma sessão, usar compactação seletiva, sem compactar a cada turno nem alterar configuração global. Nenhum job ativo é perdido ou abandonado: só trocar de sessão quando houver dono e acompanhamento claros.
+
+O handoff local é não versionado, tem no máximo uma tela e só existe quando houver trabalho a retomar. Registra objetivo, decisões vigentes, issue/PR/base/head, gates e links, próximo passo, bloqueios e atividades com IDs. O GitHub é a fonte de verdade: conferir estado e reconciliar jobs, runs e sessões antes de agir, sem duplicar trabalho. O handoff local não substitui o handoff de cada papel nem quebra o isolamento entre eles.
+
+Na sessão principal ficam veredito, SHA, achados e links; logs, capturas e diffs ficam nas fontes. Avisos que não exigem ação são agrupados, e a espera é por evento ou check determinístico, sem ocupar agente nem duplicar execuções. Decisões e bloqueios são reportados assim que surgirem.
+
+A orquestração de rotina pode usar modelo econômico quando capaz; o modelo gratuito do OpenCode só é usado para conteúdo público e elegível. Isso não muda perfis, modelos padrão, roteamento nem a política de papéis, e o julgamento mantém a capacidade exigida. Medir por entrega chamadas, tokens de entrada e de cache, tempo e retrabalho; registrar a cota quando isolável e marcá-la como desconhecida se não houver o dado, sem inferir custo a partir de gráfico agregado ou de tokens nem alegar ganho por enquanto. Nada aqui altera CI, gates, reaproveitamento de prova ou dispensa de mudança só de documentação.
+
 ## Fluxo de um ciclo
 
 ```text
