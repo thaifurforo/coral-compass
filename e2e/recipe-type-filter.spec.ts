@@ -117,6 +117,9 @@ for (const labels of [
     await expect(page.getByText(labels.empty, { exact: true })).toBeVisible()
     await type.selectOption({ label: labels.all })
     await expect(page.locator('.recipe-row')).toHaveCount(1)
+    await page.locator('#recipe-name').fill('xyz-receita-inexistente-xyz')
+    await expect(page.locator('.recipe-row')).toHaveCount(0)
+    await expect(page.getByText(labels.empty, { exact: true })).toBeVisible()
   })
 }
 

@@ -39,8 +39,9 @@ test('a busca do inventário acompanha o idioma da interface', () => {
 
 test('os estados de receita acompanham o idioma da interface', () => {
   expect(copy['pt-BR'].recipesNoneReady).toBe('Nenhuma receita pronta com o inventário atual.')
-  expect(copy['pt-BR'].recipesNoResult).toBe('Nenhuma receita com esse nome. Tente outro trecho.')
+  expect(copy['pt-BR'].recipesNoResult).toBe('Nenhuma receita desse tipo com esse filtro.')
   expect(copy.en.recipesNoneReady).toBe('No recipe is ready with the current inventory.')
+  expect(copy.en.recipesNoResult).toBe('No recipe of that type with this filter.')
 })
 
 test('os textos de filtro e ordenação acompanham o idioma da interface', () => {
