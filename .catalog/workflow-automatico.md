@@ -199,7 +199,7 @@ O handoff local é não versionado, tem no máximo uma tela e só existe quando 
 
 Na sessão principal ficam veredito, SHA, achados e links; logs, capturas e diffs ficam nas fontes. Avisos que não exigem ação são agrupados, e a espera é por evento ou check determinístico, sem ocupar agente nem duplicar execuções. Decisões e bloqueios são reportados assim que surgirem.
 
-A orquestração de rotina pode usar modelo econômico quando capaz; o modelo gratuito do OpenCode só é usado para conteúdo público e elegível. Isso não muda perfis, modelos padrão, roteamento nem a política de papéis, e o julgamento mantém a capacidade exigida. Medir por entrega chamadas, tokens de entrada e de cache, tempo e retrabalho; registrar a cota quando isolável e marcá-la como desconhecida se não houver o dado, sem inferir custo a partir de gráfico agregado ou de tokens nem alegar ganho por enquanto. Nada aqui altera CI, gates, reaproveitamento de prova ou dispensa de mudança só de documentação.
+A orquestração de rotina prioriza o modelo econômico elegível, começando por opção gratuita quando ela atender à tarefa e o conteúdo for público. Isso não muda perfis, modelos padrão, roteamento nem a política de papéis, e o julgamento mantém a capacidade exigida. Medir por entrega chamadas, tokens de entrada e leituras de cache, tempo e retrabalho; registrar a cota quando isolável e marcá-la como desconhecida se não houver o dado. Tratar preços públicos por token como estimativa separada: gráficos agregados e contagens de tokens não demonstram custo real nem economia de cota por entrega. Nada aqui altera CI, gates, reaproveitamento de prova ou dispensa de mudança só de documentação.
 
 ## Fluxo de um ciclo
 
