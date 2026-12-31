@@ -47,6 +47,12 @@ Cada papel abaixo é uma sessão própria. Review, testes unitários, testes fun
 
 O implementador pode antecipar higiene focada (lint, typecheck e testes já existentes afetados pela mudança) para não abrir pull request quebrado. Essa execução é higiene e não substitui gate. O autor de testes independente confirma ou amplia a suíte e registra a evidência na identidade do CI definida em [Gates](#gates); pode usar o CI do pull request como execução determinística única quando a prova corresponder a essa identidade e condição, nos termos de [Gates pontuais e mudança só de documentação](#gates-pontuais-e-mudança-só-de-documentação), e não repete a execução já comprovada, salvo falha, instabilidade, mudança de identidade/condição ou evidência insuficiente.
 
+### Investigação e leitura
+
+Depois deste documento, o agente pode consultar outros arquivos do projeto, mas prioriza agrupar buscas e leituras exploratórias em subagentes investigativos, somente leitura. Eles usam a faixa `busca` de [Seleção e alternância de modelos](#seleção-e-alternância-de-modelos) e a ordem de modelos vigente, sem abrir novos subagentes para o mesmo levantamento. Cada subagente devolve um resumo curto com os caminhos, as linhas relevantes e as lacunas encontradas.
+
+Uma leitura pontual pode ser feita diretamente quando abrir outra sessão custar mais do que a própria leitura. O implementador e quem julga um gate conferem na fonte os trechos que sustentam sua decisão; o resumo do subagente é ponto de partida, não evidência de gate.
+
 ### Seleção e alternância de modelos
 
 O modelo muda conforme o tipo de tarefa. Este documento define as faixas e as regras. Os modelos de cada faixa ficam só no arquivo local de configuração, porque dependem das contas e das cotas de quem executa o ciclo.
