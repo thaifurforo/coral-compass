@@ -215,7 +215,7 @@ export function RecipesScreen({ language, started, onStartedChange }: RecipesScr
         </div>
       ) : (
         <>
-          {noTypeResult ? <p className="body-text">{text.recipeTypeNoResult}</p> : null}
+          {noTypeResult ? <p className="body-text">{text.recipesNoResult}</p> : null}
           <RecipeBlock
             title={text.recipesReady}
             tone="ready"
