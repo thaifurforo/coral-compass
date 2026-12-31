@@ -15,7 +15,7 @@ import {
   type RecipeSheet,
   type RecipeSheetResult,
 } from '../service/recipes.ts'
-import type { AppLanguage, RecipeSearchHit, RecipeSearchResult } from '../types/catalog.ts'
+import type { AppLanguage, RecipeKind, RecipeSearchHit, RecipeSearchResult } from '../types/catalog.ts'
 import { currentAppSession } from './app-session.ts'
 
 export type {
@@ -79,7 +79,7 @@ export function getRecipeProduct(input: { recipeId: string; language?: AppLangua
   })
 }
 
-export function listRecipeProducts(input: { query?: string; language?: AppLanguage }): RecipeProductList {
+export function listRecipeProducts(input: { query?: string; language?: AppLanguage; kind?: RecipeKind }): RecipeProductList {
   const session = currentAppSession()
   if (!session) {
     return { ready: [], almost: [], blocked: [], searchStatus: 'idle' }
@@ -88,6 +88,7 @@ export function listRecipeProducts(input: { query?: string; language?: AppLangua
   return listRecipeProductsFromCatalog({
     catalog: session.catalog,
     query: input.query,
+    kind: input.kind,
     language: input.language ?? session.language,
     personalState: session.personalState,
   })
