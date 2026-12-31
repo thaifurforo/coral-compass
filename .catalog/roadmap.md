@@ -63,8 +63,8 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 | Iniciativa | Classificação | Estado | Depende de | Módulo |
 |---|---|---|---|---|
 | Base incremental com Tailwind e shadcn/ui | chore | proposta | ingestão da captura prévia e eventual refatoração do catálogo | [tailwind-shadcn.md](./engineering/tailwind-shadcn.md) |
-| Banner (altura e corte), barra superior, ícones, Museu/Templo e preferência | enhancement | proposta; P-UX1 decidida | base com Tailwind e shadcn/ui | [interface-visual.md](./features/interface-visual.md) |
-| Arte nova do banner, escolhida pela usuária entre opções | enhancement | proposta; P-UX2 decidida | escolha da usuária; pode sair separada da altura e do corte | [interface-visual.md](./features/interface-visual.md), seção 1 |
+| Barra superior, ícones, Museu/Templo e preferência | enhancement | proposta; P-UX1 decidida | base com Tailwind e shadcn/ui | [interface-visual.md](./features/interface-visual.md) |
+| Arte C do banner, altura e recorte | enhancement | implementada na #203 | — | [interface-visual.md](./features/interface-visual.md), seção 1 |
 
 ### 7. Leitura de save
 
@@ -80,7 +80,7 @@ Classificações: `feature`, `enhancement`, `fix`, `chore`, `release`, `data` e 
 
 1. Preferências gerais de presentes após a #144; ingestão da captura prévia (com aniversário e membros dos grupos).
 2. Correção dos grupos "Qualquer…" e da Gosma, coordenada com as issues 136–138 e 144 e antes de Receitas desbloqueadas; receita como forma de obter o item, de preferência antes da ficha única; receitas e ficha do item, com a lista do grupo; preferência e filtros de pendentes; refatoração do catálogo, só no recorte que a captura justificar.
-3. Demais presentes e itens que faltam; validação dos rendimentos com a usuária; base com Tailwind e shadcn/ui; arte do banner, quando a usuária escolher.
+3. Demais presentes e itens que faltam; validação dos rendimentos com a usuária; base com Tailwind e shadcn/ui.
 4. Lista e ficha de NPC, seguidas dos aniversários do dia; página nova do calendário e dados de colheita; interface visual; alerta de pendência do estoque, depois dos filtros de pendentes.
 5. PM-07, depois de acertar com PM-05 como a quantidade é gravada.
 

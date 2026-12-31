@@ -1,10 +1,10 @@
 # Melhorias visuais da interface
 
 **Classificação:** enhancement
-**Estado:** proposta, com P-UX1 e P-UX2 decididas em 28/12/2026. Os demais itens seguem em proposta até a usuária dar ok.
+**Estado:** banner da seção 1 implementado na issue #203. Os demais itens seguem em proposta, com P-UX1 decidida em 28/12/2026.
 **IDs:** RF-UX, CA-UX
 
-Este módulo reúne cinco entregas separáveis. Cada uma pode entrar sozinha, em pull request próprio. A intenção foi definida pela usuária em 28/12/2026. O desenho concreto abaixo é proposta e precisa de ok.
+Este módulo reúne cinco entregas separáveis. Cada uma pode entrar sozinha, em pull request próprio. A intenção foi definida pela usuária em 28/12/2026.
 
 Contraste mínimo de texto e de ícone informativo: 4,5:1. Pares já conferidos nos tokens atuais: `--ink` `#325d5b` sobre `--paper` `#fffaf4` = 7,09:1; `--muted` `#407c78` sobre `--paper` = 4,63:1; `--sky-deep` `#3e7976` sobre `--paper` = 4,82:1 e sobre `--sky-soft` `#e5faf8` = 4,61:1. Nenhuma proposta abaixo cria cor nova de texto. Foco visível continua o atual: `:focus-visible` com contorno de 3px em `--sky-deep` e deslocamento de 2px (`src/ui/index.css`). Alvo de toque mínimo mantém `min-height: 40px` dos controles atuais.
 
@@ -18,60 +18,67 @@ Ordem: esta melhoria visual vem depois da fundação incremental de Tailwind e s
 
 ## 1. Banner do topo
 
-### Situação atual
+### Situação anterior ao PR (histórico)
 
-- O banner é uma imagem só: `<img className="scene">` com `concept-cena.png`, `alt=""` (decorativa), em `src/ui/App.tsx`.
-- No CSS, `.scene` tem altura fixa de 120px, largura total e `object-fit: cover` (`src/ui/index.css`). A imagem é cortada no centro em qualquer largura.
-- A imagem atual é uma faixa de formas simples em turquesa, sem coral, bússola ou elemento do jogo. Em telas largas ela estica por corte; em telas estreitas o corte central pode esconder o sol e as formas das pontas.
-- Ela fica entre o cabeçalho e as abas, sem relação visual com a marca. A marca está 56px, circular, acima dela.
+- O banner era uma imagem só: `<img className="scene">` com `concept-cena.png`, `alt=""` (decorativa), em `src/ui/App.tsx`.
+- No CSS, `.scene` tinha altura fixa de 120px, largura total e `object-fit: cover` (`src/ui/index.css`). A imagem era cortada no centro em qualquer largura.
+- A imagem anterior era uma faixa de formas simples em turquesa, sem coral, bússola ou elemento do jogo. Em telas largas ela esticava por corte; em telas estreitas o corte central podia esconder o sol e as formas das pontas.
+- Ela ficava entre o cabeçalho e as abas, sem relação visual com a marca. A marca está 56px, circular, acima dela.
+
+### Implementação (issue #203)
+
+- Alternativa C aprovada: banner decorativo (`alt=""`, fora da leitura de tela), sem texto, botão nem informação exclusiva.
+- Asset público JPEG `public/banner-c.jpg`, referenciado por `publicAssetUrl('banner-c.jpg')` em `<img className="scene">` dentro de `.scene-band`, entre o cabeçalho e as abas (`src/ui/App.tsx`).
+- Altura de 72px no desktop e 48px no celular (até 640px); as cinco abas continuam logo abaixo do banner. No desktop, o JPEG fica centralizado com até 480px de largura sobre um fundo decorativo de largura total em degradê de céu e mar, sem cortar o sol nem a silhueta principal dos corais; no celular, a imagem mantém a largura total e 48px de altura.
+- Recorte CSS: `.scene` usa `object-fit: cover`, `object-position: 50% 49.3%` e máscara lateral (12px no desktop e 24px no celular); `.scene-band` aplica o degradê de céu e mar no desktop e degradês de `--paper` no topo e na base em `src/ui/index.css`.
 
 ### Decidido
 
 Melhorar o banner de cenário genérico no topo. Decidido em 28/12/2026 (P-UX2, mudou): o banner ganha arte nova, original, que converse com a logo, com o estilo de arte geral do jogo e com a identidade visual do aplicativo. A usuária escolhe entre opções antes de aplicar. A arte não copia arte do jogo. Altura e corte continuam no escopo. A arte pode sair como entrega separada, para não travar o resto.
 
-### Proposta
+### Aprovado para esta entrega
 
-Manter uma faixa ilustrada, mais baixa e com papel claro: cenário como pano de fundo decorativo, sem texto e sem informação. Três mudanças concretas:
+Manter uma faixa ilustrada, mais baixa e com papel claro: cenário como pano de fundo decorativo, sem texto e sem informação. A alternativa C aprovada aplica três mudanças concretas:
 
-1. Altura menor no desktop (proposta: 72px) e menor ainda no celular (proposta: 48px), para o conteúdo útil subir.
-2. Composição ancorada: manter sol e formas principais sempre visíveis por `object-position` ajustado, em vez de corte central fixo. A arte nova (decidida) usa as cores já aprovadas do logo (`--coral-start`, `--coral-end`, `--sky`, `--cream`), é original, e é escolhida pela usuária entre opções antes de entrar no projeto.
-3. Transição suave entre o fundo do cabeçalho (`--paper`) e a faixa, sem borda dura nova.
+1. Altura de 72px no desktop e de 48px no celular, para o conteúdo útil subir.
+2. Composição ancorada com recorte CSS para manter o sol e as formas principais visíveis. A arte C segue a paleta aprovada do logo (`--coral-start`, `--coral-end`, `--sky`, `--cream`).
+3. Transição suave entre o fundo do cabeçalho (`--paper`) e a faixa, sem borda dura nova, com fundo em degradê de céu e mar no desktop e degradês no topo e na base de `.scene-band`.
 
 Esboço em texto:
 
 ```text
-ANTES
+ANTES (anterior ao PR, histórico)
 [logo 56px] Coral Compass ............ [Idioma] [Dia 20 · ...] [Config.] [Exportar]
 [ faixa turquesa de 120px, corte central, formas cortadas nas pontas          ]
 [ Busca | Presentes | Receitas | Inventário | Calendário                     ]
 
-DEPOIS
+DEPOIS (alternativa C aprovada)
 [logo 56px] Coral Compass ............ [Idioma] [Dia 20 · ...] [Config.] [Exportar]
-[ faixa decorativa de 72px (48px no celular), sol e coral sempre visíveis     ]
+[ faixa decorativa de 72px (48px no celular), recorte CSS ancorado            ]
 [ Busca | Presentes | Receitas | Inventário | Calendário                     ]
 ```
 
 ### Requisitos
 
 - RF-UX.1: o banner continua decorativo (`alt=""`, fora da leitura de tela) e não carrega texto, botão nem informação exclusiva.
-- RF-UX.2: a altura do banner é menor que os 120px atuais nos dois tamanhos de tela, sem empurrar as abas para fora da primeira dobra no celular.
-- RF-UX.18 (proposta, P-UX2 decidida): a arte nova é original, não copia arte do jogo e só entra no projeto depois que a usuária escolhe entre as opções apresentadas.
-- RF-UX.19 (proposta, P-UX2 decidida): altura e corte continuam no escopo. A entrega da arte nova pode sair separada, em PR próprio, sem travar a altura e o corte.
+- RF-UX.2: a altura do banner é menor que os 120px anteriores ao PR nos dois tamanhos de tela, sem empurrar as abas para fora da primeira dobra no celular.
+- RF-UX.18 (aprovada, P-UX2 decidida): a arte nova é original, não copia arte do jogo e foi aprovada pela usuária na alternativa C.
+- RF-UX.19 (aprovada, P-UX2 decidida): altura e corte continuam no escopo. A arte nova pode sair separada, em PR próprio, sem travar a altura e o corte; nesta entrega, a alternativa C sai junto com a altura e o recorte.
 
 ### Critérios de aceite
 
 - CA-UX.1: em desktop e em celular, o banner ocupa no máximo 72px e 48px, respectivamente, e as cinco abas aparecem logo abaixo dele sem rolagem.
 - CA-UX.2: o banner não tem texto nem controle; leitor de tela não anuncia a imagem.
-- CA-UX.16 (proposta, P-UX2 decidida): antes de aplicar a arte nova, a usuária vê as opções e escolhe uma; sem essa escolha, o banner não muda.
-- CA-UX.17 (proposta, P-UX2 decidida): a arte aplicada usa a paleta aprovada do logo (`--coral-start`, `--coral-end`, `--sky`, `--cream`) e não reproduz imagem do jogo.
+- CA-UX.16 (aprovada, P-UX2 decidida): antes de aplicar a arte nova, a usuária vê as opções e escolhe uma; sem essa escolha, o banner não muda.
+- CA-UX.17 (aprovada, P-UX2 decidida): a arte aplicada usa a paleta aprovada do logo (`--coral-start`, `--coral-end`, `--sky`, `--cream`) e não reproduz imagem do jogo.
 
 ### Dados necessários
 
-Nenhum dado novo do catálogo. A arte nova, se a usuária escolher uma, entra como asset público versionado, com a mesma paleta do design system.
+Nenhum dado novo do catálogo. A arte C aprovada entra como asset público JPEG versionado em `public/banner-c.jpg`, com a mesma paleta do design system.
 
 ### Camadas e estado pessoal
 
-Só UI (`App.tsx`, `index.css` e asset público). Sem mudança de Runtime, Service ou estado pessoal.
+Só UI (`src/ui/App.tsx`, `src/ui/index.css` e `public/banner-c.jpg`). Sem mudança de Runtime, Service ou estado pessoal.
 
 ---
 
