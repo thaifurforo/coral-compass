@@ -1,5 +1,7 @@
 # Coral Compass
 
+Antes de consultar qualquer outro arquivo do projeto, leia [`.catalog/workflow-automatico.md`](.catalog/workflow-automatico.md) e siga a orientação de investigação e seleção de modelos desse documento.
+
 Guia de consulta para Coral Island. O MVP é uma base de dados de itens, receitas e calendário de plantio. A fase 2 pode acrescentar apoio à decisão.
 
 ## Documentos
