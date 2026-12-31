@@ -619,7 +619,7 @@ function productTerm(catalog: CatalogDocument, firstMethod: CatalogRecipe, multi
   return catalog.items.find((item) => item.id === firstMethod.outputItemId)?.termId ?? firstMethod.termId
 }
 
-export function listRecipeProducts(input: ReadinessInput & { query?: string }): RecipeProductList {
+export function listRecipeProducts(input: ReadinessInput & { query?: string; kind?: RecipeKind }): RecipeProductList {
   const query = normalizeSearchText(input.query ?? '')
   const searching = query.length >= MIN_SEARCH_LENGTH
   const products = new Map<string, [CatalogRecipe, ...CatalogRecipe[]]>()
@@ -640,8 +640,10 @@ export function listRecipeProducts(input: ReadinessInput & { query?: string }): 
   }
   const list: RecipeProductList = { ready: [], almost: [], blocked: [], searchStatus: 'idle' }
 
-  for (const [key, methods] of products) {
-    const termId = productTerm(input.catalog, methods[0], methods.length > 1)
+  for (const [key, allMethods] of products) {
+    const methods = input.kind ? allMethods.filter((method) => recipeKind(method) === input.kind) : allMethods
+    if (methods.length === 0) continue
+    const termId = productTerm(input.catalog, allMethods[0], allMethods.length > 1)
     if (searching && !matches(termId) && !methods.some((method) => matches(method.termId))) {
       continue
     }
@@ -655,7 +657,7 @@ export function listRecipeProducts(input: ReadinessInput & { query?: string }): 
       first,
     )
     const entry = { ...best, key }
-    if (methods.length > 1) {
+    if (allMethods.length > 1) {
       entry.displayName = displayForTerm(input.catalog, termId, input.language)
       entry.icon = resolveGameIcon(termId, input.catalog.icons)
     }

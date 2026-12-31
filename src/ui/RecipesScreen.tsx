@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { listRecipeProducts, type RecipeProductEntry } from '../runtime/recipes.ts'
 import type { StartedApp } from '../runtime/start-app.ts'
+import type { RecipeKind } from '../types/catalog.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { GameName } from './GameName.tsx'
@@ -148,6 +149,7 @@ function RecipeBlock({
 export function RecipesScreen({ language, started, onStartedChange }: RecipesScreenProps) {
   const text = copy[language]
   const [query, setQuery] = useState('')
+  const [kind, setKind] = useState<RecipeKind | 'all'>('all')
   const sheets = useSheetStack()
 
   if (sheets.top) {
@@ -166,7 +168,10 @@ export function RecipesScreen({ language, started, onStartedChange }: RecipesScr
     )
   }
 
-  const { ready, almost, blocked, searchStatus } = listRecipeProducts({ query, language })
+  const { ready, almost, blocked, searchStatus } = listRecipeProducts({
+    query, language, kind: kind === 'all' ? undefined : kind,
+  })
+  const noTypeResult = kind !== 'all' && ready.length + almost.length + blocked.length === 0
 
   return (
     <section>
@@ -188,40 +193,53 @@ export function RecipesScreen({ language, started, onStartedChange }: RecipesScr
           onChange={(event) => setQuery(event.target.value)}
         />
       </div>
-      {searchStatus === 'no-result' ? (
+      <div className="field">
+        <label htmlFor="recipe-type">{text.recipeType}</label>
+        <select
+          id="recipe-type"
+          value={kind}
+          aria-describedby="recipe-type-hint"
+          onChange={(event) => setKind(event.target.value as RecipeKind | 'all')}
+        >
+          <option value="all">{text.recipeTypeAll}</option>
+          <option value="cooking">{text.recipeCooking}</option>
+          <option value="crafting">{text.recipeCrafting}</option>
+          <option value="processing">{text.recipeProcessing}</option>
+        </select>
+        <p id="recipe-type-hint" className="support">{text.recipeTypeHint}</p>
+      </div>
+      {searchStatus === 'no-result' && kind === 'all' ? (
         <div className="empty-state">
           <EmptyIllustration />
           <p className="body-text">{text.recipesNoResult}</p>
         </div>
-      ) : (
-        <>
-          <RecipeBlock
-            title={text.recipesReady}
-            tone="ready"
-            entries={ready}
-            language={language}
-            emptyText={text.recipesNoneReady}
-            showMissing={false}
-            onOpen={sheets.openRecipe}
-          />
-          <RecipeBlock
-            title={text.recipesAlmost}
-            tone="almost"
-            entries={almost}
-            language={language}
-            showMissing
-            onOpen={sheets.openRecipe}
-          />
-          <RecipeBlock
-            title={text.recipesBlocked}
-            tone="blocked"
-            entries={blocked}
-            language={language}
-            showMissing
-            onOpen={sheets.openRecipe}
-          />
-        </>
-      )}
+      ) : null}
+      {noTypeResult ? <p className="body-text">{text.recipesNoResult}</p> : null}
+      <RecipeBlock
+        title={text.recipesReady}
+        tone="ready"
+        entries={ready}
+        language={language}
+        emptyText={searchStatus === 'no-result' || noTypeResult ? undefined : text.recipesNoneReady}
+        showMissing={false}
+        onOpen={sheets.openRecipe}
+      />
+      <RecipeBlock
+        title={text.recipesAlmost}
+        tone="almost"
+        entries={almost}
+        language={language}
+        showMissing
+        onOpen={sheets.openRecipe}
+      />
+      <RecipeBlock
+        title={text.recipesBlocked}
+        tone="blocked"
+        entries={blocked}
+        language={language}
+        showMissing
+        onOpen={sheets.openRecipe}
+      />
     </section>
   )
 }

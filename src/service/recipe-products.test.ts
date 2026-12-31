@@ -93,6 +93,68 @@ test.each([
   expect(result.blocked).toEqual([])
 })
 
+test('filtro de processamento mantém o agrupamento e a prontidão do Vidro', () => {
+  const result = listRecipeProducts({
+    catalog,
+    language: 'pt-BR',
+    query: 'Vidro',
+    kind: 'processing',
+    personalState: { ...personalState, inventory: { stone: 10 }, ownedMachines: ['kiln'] },
+  })
+
+  expect(result.ready).toEqual([expect.objectContaining({ id: glassStone, key: 'item:glass' })])
+  expect(result.almost).toEqual([])
+  expect(result.blocked).toEqual([])
+})
+
+test('tipo selecionado restringe os produtos sem alterar a prontidão', () => {
+  const document = {
+    ...catalog,
+    recipes: catalog.recipes.filter(({ id }) => [glassScrap, glassStone, 'recipe-burrito'].includes(id)),
+  }
+  const input = {
+    catalog: document,
+    language: 'pt-BR' as const,
+    personalState: { ...personalState, inventory: { stone: 10 }, ownedMachines: ['kiln'] },
+  }
+  const processing = listRecipeProducts({ ...input, kind: 'processing' })
+  const cooking = listRecipeProducts({ ...input, kind: 'cooking' })
+  const all = listRecipeProducts(input)
+
+  expect(processing.ready.map(({ key }) => key)).toEqual(['item:glass'])
+  expect([...processing.almost, ...processing.blocked]).toEqual([])
+  expect([...cooking.ready, ...cooking.almost, ...cooking.blocked].map(({ key }) => key))
+    .toEqual(['item:burrito'])
+  expect(all.ready.map(({ key }) => key)).toEqual(['item:glass'])
+  expect([...all.ready, ...all.almost, ...all.blocked].map(({ key }) => key).sort())
+    .toEqual(['item:burrito', 'item:glass'])
+})
+
+test('filtro de cozinha e busca por Vidro não têm interseção', () => {
+  const result = listRecipeProducts({
+    catalog,
+    language: 'pt-BR',
+    query: 'Vidro',
+    kind: 'cooking',
+    personalState: { ...personalState, inventory: { stone: 10 }, ownedMachines: ['kiln'] },
+  })
+
+  expect([...result.ready, ...result.almost, ...result.blocked]).toEqual([])
+})
+
+test('tipo omitido mantém o agrupamento e a prontidão do Vidro', () => {
+  const result = listRecipeProducts({
+    catalog,
+    language: 'pt-BR',
+    query: 'Vidro',
+    personalState: { ...personalState, inventory: { stone: 10 }, ownedMachines: ['kiln'] },
+  })
+
+  expect(result.ready).toEqual([expect.objectContaining({ id: glassStone, key: 'item:glass' })])
+  expect(result.almost).toEqual([])
+  expect(result.blocked).toEqual([])
+})
+
 test('Vidro compartilha o preparo, mas preserva as quantidades independentes', () => {
   const { blocks } = product(glassStone)
   expect(blocks).toHaveLength(1)
