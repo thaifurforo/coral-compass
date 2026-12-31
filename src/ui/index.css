@@ -419,6 +419,28 @@ h1 .sheet-link {
   mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
 }
 
+@media (min-width: 641px) {
+  .scene-band {
+    background: linear-gradient(
+      to bottom,
+      #bdeeeb 0%,
+      #c9f2ef 28%,
+      #dff5f2 62%,
+      #e1f5f3 64%,
+      #6fdcd7 64.6%,
+      #71dbd7 78%,
+      #62cdd5 100%
+    );
+  }
+
+  .scene {
+    width: min(100%, 480px);
+    max-width: 480px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  }
+}
+
 .tabs {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

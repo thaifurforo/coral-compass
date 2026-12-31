@@ -29,8 +29,8 @@ Ordem: esta melhoria visual vem depois da fundação incremental de Tailwind e s
 
 - Alternativa C aprovada: banner decorativo (`alt=""`, fora da leitura de tela), sem texto, botão nem informação exclusiva.
 - Asset público JPEG `public/banner-c.jpg`, referenciado por `publicAssetUrl('banner-c.jpg')` em `<img className="scene">` dentro de `.scene-band`, entre o cabeçalho e as abas (`src/ui/App.tsx`).
-- Altura de 72px no desktop e 48px no celular (até 640px), com largura máxima de 1440px centralizada; as cinco abas continuam logo abaixo do banner.
-- Recorte CSS ancorado: `.scene` usa `object-fit: cover`, `object-position: 50% 49.3%`, máscara lateral e degradês de `--paper` no topo e na base de `.scene-band` (`src/ui/index.css`).
+- Altura de 72px no desktop e 48px no celular (até 640px); as cinco abas continuam logo abaixo do banner. No desktop, o JPEG fica centralizado com até 480px de largura sobre um fundo decorativo de largura total em degradê de céu e mar, sem cortar o sol nem a silhueta principal dos corais; no celular, a imagem mantém a largura total e 48px de altura.
+- Recorte CSS: `.scene` usa `object-fit: cover`, `object-position: 50% 49.3%` e máscara lateral (12px no desktop e 24px no celular); `.scene-band` aplica o degradê de céu e mar no desktop e degradês de `--paper` no topo e na base em `src/ui/index.css`.
 
 ### Decidido
 
@@ -42,7 +42,7 @@ Manter uma faixa ilustrada, mais baixa e com papel claro: cenário como pano de 
 
 1. Altura de 72px no desktop e de 48px no celular, para o conteúdo útil subir.
 2. Composição ancorada com recorte CSS para manter o sol e as formas principais visíveis. A arte C segue a paleta aprovada do logo (`--coral-start`, `--coral-end`, `--sky`, `--cream`).
-3. Transição suave entre o fundo do cabeçalho (`--paper`) e a faixa, sem borda dura nova, com degradês no topo e na base de `.scene-band`.
+3. Transição suave entre o fundo do cabeçalho (`--paper`) e a faixa, sem borda dura nova, com fundo em degradê de céu e mar no desktop e degradês no topo e na base de `.scene-band`.
 
 Esboço em texto:
 

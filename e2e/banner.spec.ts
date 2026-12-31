@@ -16,6 +16,27 @@ test.describe('banner decorativo', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440)
   })
 
+  test('exibe a arte inteira em 1440 e 1920 com a faixa ocupando a largura toda', async ({ page }) => {
+    const banner = page.locator('img.scene')
+    const band = page.locator('.scene-band')
+    for (const width of [1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 })
+      const box = (await banner.boundingBox())!
+      const bandBox = (await band.boundingBox())!
+      const natural = await banner.evaluate((image: HTMLImageElement) => ({
+        width: image.naturalWidth,
+        height: image.naturalHeight,
+      }))
+      expect(box.height).toBe(72)
+      expect(box.width).toBeLessThanOrEqual(480)
+      expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(1)
+      expect(bandBox.width).toBe(width)
+      const paintedHeight = (box.width * natural.height) / natural.width
+      expect(box.height / paintedHeight).toBeGreaterThanOrEqual(0.9)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
+  })
+
   test('carrega o JPEG decorativo no build com a base de produção', async ({ page }) => {
     const banner = page.locator('img.scene')
     await expect(banner).toHaveAttribute('alt', '')
