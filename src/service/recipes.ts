@@ -619,11 +619,16 @@ function productTerm(catalog: CatalogDocument, firstMethod: CatalogRecipe, multi
   return catalog.items.find((item) => item.id === firstMethod.outputItemId)?.termId ?? firstMethod.termId
 }
 
-export function listRecipeProducts(input: ReadinessInput & { query?: string }): RecipeProductList {
+export function listRecipeProducts(
+  input: ReadinessInput & { query?: string; kind?: RecipeKind },
+): RecipeProductList {
   const query = normalizeSearchText(input.query ?? '')
   const searching = query.length >= MIN_SEARCH_LENGTH
   const products = new Map<string, [CatalogRecipe, ...CatalogRecipe[]]>()
   for (const recipe of input.catalog.recipes) {
+    if (input.kind && recipeKind(recipe) !== input.kind) {
+      continue
+    }
     const key = recipeProductKey(recipe)
     const methods = products.get(key)
     if (methods) {

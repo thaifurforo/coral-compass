@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { listRecipeProducts, type RecipeProductEntry } from '../runtime/recipes.ts'
 import type { StartedApp } from '../runtime/start-app.ts'
+import type { RecipeKind } from '../types/catalog.ts'
 import { copy } from './copy.ts'
 import type { UiLanguage } from './date-summary.ts'
 import { GameName } from './GameName.tsx'
@@ -145,9 +146,12 @@ function RecipeBlock({
   )
 }
 
+type RecipeKindFilter = 'all' | RecipeKind
+
 export function RecipesScreen({ language, started, onStartedChange }: RecipesScreenProps) {
   const text = copy[language]
   const [query, setQuery] = useState('')
+  const [kindFilter, setKindFilter] = useState<RecipeKindFilter>('all')
   const sheets = useSheetStack()
 
   if (sheets.top) {
@@ -166,7 +170,11 @@ export function RecipesScreen({ language, started, onStartedChange }: RecipesScr
     )
   }
 
-  const { ready, almost, blocked, searchStatus } = listRecipeProducts({ query, language })
+  const kind = kindFilter === 'all' ? undefined : kindFilter
+  const { ready, almost, blocked, searchStatus } = listRecipeProducts({ query, language, kind })
+  const kindActive = kindFilter !== 'all'
+  const hasResults = ready.length > 0 || almost.length > 0 || blocked.length > 0
+  const noResult = searchStatus === 'no-result' || (kindActive && !hasResults)
 
   return (
     <section>
@@ -188,10 +196,27 @@ export function RecipesScreen({ language, started, onStartedChange }: RecipesScr
           onChange={(event) => setQuery(event.target.value)}
         />
       </div>
-      {searchStatus === 'no-result' ? (
+      <div className="field">
+        <label htmlFor="recipe-type">{text.recipesTypeFilter}</label>
+        <select
+          id="recipe-type"
+          value={kindFilter}
+          aria-describedby="recipe-type-hint"
+          onChange={(event) => setKindFilter(event.target.value as RecipeKindFilter)}
+        >
+          <option value="all">{text.recipesTypeAll}</option>
+          <option value="cooking">{text.recipeCooking}</option>
+          <option value="crafting">{text.recipeCrafting}</option>
+          <option value="processing">{text.recipeProcessing}</option>
+        </select>
+        <p className="support" id="recipe-type-hint">{text.recipesTypeHint}</p>
+      </div>
+      {noResult ? (
         <div className="empty-state">
           <EmptyIllustration />
-          <p className="body-text">{text.recipesNoResult}</p>
+          <p className="body-text">
+            {kindActive ? text.recipesTypeNoResult : text.recipesNoResult}
+          </p>
         </div>
       ) : (
         <>
