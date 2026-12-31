@@ -214,9 +214,7 @@ export function RecipesScreen({ language, started, onStartedChange }: RecipesScr
       {noResult ? (
         <div className="empty-state">
           <EmptyIllustration />
-          <p className="body-text">
-            {kindActive ? text.recipesTypeNoResult : text.recipesNoResult}
-          </p>
+          <p className="body-text">{text.recipesNoResult}</p>
         </div>
       ) : (
         <>
