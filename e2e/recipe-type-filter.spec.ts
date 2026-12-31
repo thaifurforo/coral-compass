@@ -100,8 +100,8 @@ test('Todas e cada tipo mantêm os produtos nos três blocos de prontidão', asy
 })
 
 for (const labels of [
-  { language: 'pt-BR', type: 'Tipo', all: 'Todas', cooking: 'Cozinha', processing: 'Processamento', query: 'Vidro', empty: 'Nenhuma receita desse tipo com esse filtro.', support: 'Escolha Todas ou um tipo de receita. A lista mostra um tipo por vez.' },
-  { language: 'en', type: 'Type', all: 'All', cooking: 'Cooking', processing: 'Processing', query: 'Glass', empty: 'No recipe of that type with this filter.', support: 'Choose All or one recipe type. The list shows one type at a time.' },
+  { language: 'pt-BR', type: 'Tipo', all: 'Todas', cooking: 'Cozinha', processing: 'Processamento', query: 'Vidro', empty: 'Nenhuma receita desse tipo com esse filtro.', support: 'Escolha Todas ou um tipo de receita. A lista mostra um tipo por vez.', headings: ['Prontas', 'Quase prontas', 'Bloqueadas'] },
+  { language: 'en', type: 'Type', all: 'All', cooking: 'Cooking', processing: 'Processing', query: 'Glass', empty: 'No recipe of that type with this filter.', support: 'Choose All or one recipe type. The list shows one type at a time.', headings: ['Ready', 'Almost ready', 'Blocked'] },
 ] as const) {
   test(`busca e tipo se combinam e exibem o vazio aprovado (${labels.language})`, async ({ page }) => {
     await seed(page)
@@ -115,11 +115,17 @@ for (const labels of [
     await type.selectOption({ label: labels.cooking })
     await expect(page.locator('.recipe-row')).toHaveCount(0)
     await expect(page.getByText(labels.empty, { exact: true })).toBeVisible()
+    for (const heading of labels.headings) {
+      await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible()
+    }
     await type.selectOption({ label: labels.all })
     await expect(page.locator('.recipe-row')).toHaveCount(1)
     await page.locator('#recipe-name').fill('xyz-receita-inexistente-xyz')
     await expect(page.locator('.recipe-row')).toHaveCount(0)
     await expect(page.getByText(labels.empty, { exact: true })).toBeVisible()
+    for (const heading of labels.headings) {
+      await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible()
+    }
   })
 }
 
