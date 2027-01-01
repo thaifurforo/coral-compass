@@ -326,7 +326,12 @@ export function ItemSheetScreen({
         <section className="sheet-block sheet-block-uses">
           <h2>{text.usesTitle}</h2>
           {item.uses.length === 0 && item.artisanUses.every((use) => use.recipeLinked) ? (
-            <p className="body-text">{text.noRecipeUse}</p>
+            <>
+              <p className="body-text">{text.noRecipeUse}</p>
+              {!item.artisanInformed ? (
+                <p className="alert">{`${text.artisanTitle}: ${text.artisanMissing}.`}</p>
+              ) : null}
+            </>
           ) : (
             <ul className="use-list">
               {item.uses.map((use, index) => (
@@ -398,6 +403,13 @@ export function ItemSheetScreen({
                         <span className="search-result-name">
                           {use.productName.text} · {use.machineName.text}
                         </span>
+                        {language === 'pt-BR' &&
+                        hasUnresolvedPtBr([use.productName, use.machineName]) ? (
+                          <span className="alert">{text.ptBrUnconfirmed}</span>
+                        ) : null}
+                        {hasMissingIcon([use.productIcon, use.machineIcon]) ? (
+                          <span className="alert">{text.iconMissing}</span>
+                        ) : null}
                         <span className="search-result-meta">{text.artisanInfo}</span>
                       </span>
                     </p>

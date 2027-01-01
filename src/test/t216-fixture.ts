@@ -70,7 +70,10 @@ export function t216Catalog(): CatalogDocument {
     term('group-only', 'item', 'Group-only item', 'Item só de grupo'),
     term('linked-product', 'item', 'Linked product', 'Produto ligado'),
     term('unlinked-product', 'item', 'Unlinked product', 'Produto sem receita'),
+    term('unconfirmed-product', 'item', 'Unconfirmed product', 'Produto não confirmado'),
+    term('unconfirmed-machine', 'machine', 'Unconfirmed machine', 'Máquina não confirmada'),
     term('artisan-item', 'item', 'Artisan input', 'Entrada artesanal'),
+    term('warning-item', 'item', 'Warning input', 'Entrada com aviso'),
     term('plain', 'item', 'Plain', 'Simples'),
     term('pot', 'utensil', 'Pot', 'Panela'),
     term('machine-a', 'machine', 'Machine A', 'Máquina A'),
@@ -88,7 +91,11 @@ export function t216Catalog(): CatalogDocument {
     term('recipe-dual-process', 'recipe', 'Dual process', 'Processamento duplo'),
     term('recipe-linked', 'recipe', 'Linked recipe', 'Receita ligada'),
     term('recipe-mystery', 'recipe', 'Mystery recipe', 'Receita mistério'),
-  ]
+  ].map((entry) =>
+    entry.id === 'unconfirmed-product' || entry.id === 'unconfirmed-machine'
+      ? { ...entry, ptBrStatus: 'unconfirmed' }
+      : entry,
+  )
 
   const recipes: CatalogRecipe[] = [
     {
@@ -214,7 +221,9 @@ export function t216Catalog(): CatalogDocument {
       item('group-only'),
       item('linked-product'),
       item('unlinked-product'),
+      item('unconfirmed-product'),
       item('artisan-item'),
+      item('warning-item'),
       item('plain'),
     ],
     utensils: [{ id: 'pot', termId: 'pot' }],
@@ -223,7 +232,11 @@ export function t216Catalog(): CatalogDocument {
       { id: 'machine-b', termId: 'machine-b' },
     ],
     masteries: [],
-    icons: terms.map((entry) => icon(entry.id)),
+    icons: terms.map((entry) =>
+      entry.id === 'unconfirmed-product' || entry.id === 'unconfirmed-machine'
+        ? { termId: entry.id, iconStatus: 'missing' }
+        : icon(entry.id),
+    ),
     itemPrices: [],
     plantingFacts: [],
     recipes,
@@ -262,6 +275,12 @@ export function t216Catalog(): CatalogDocument {
         itemId: 'artisan-item',
         machineTermId: 'machine-b',
         productItemId: 'unlinked-product',
+        sourceId: 'wiki-artisan',
+      },
+      {
+        itemId: 'warning-item',
+        machineTermId: 'unconfirmed-machine',
+        productItemId: 'unconfirmed-product',
         sourceId: 'wiki-artisan',
       },
     ],

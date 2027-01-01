@@ -320,6 +320,40 @@ test('T-216: homônimos continuam separados na produção e nos usos da ficha', 
   }
 })
 
+test('T-216: Usos sem receita nem fato artesanal distingue uso artesanal não informado na fonte', async () => {
+  const catalog = t216Catalog()
+  for (const language of ['pt-BR', 'en'] as const) {
+    const html = await renderFixtureItem(catalog, 'plain', language)
+    const uses = section(html, 'sheet-block-uses')
+
+    expect(uses).toContain(copy[language].noRecipeUse)
+    expect(uses).toContain(`${copy[language].artisanTitle}: ${copy[language].artisanMissing}.`)
+    expect(uses).not.toContain('artisan-info')
+    expect(uses).not.toContain('artisan-row')
+    expect(uses).not.toContain('<button')
+  }
+})
+
+test('T-216: fato artesanal sem receita mostra os avisos de nome pt-BR e ícone indisponível', async () => {
+  const catalog = t216Catalog()
+  for (const language of ['pt-BR', 'en'] as const) {
+    const names = { product: 'Unconfirmed product', machine: 'Unconfirmed machine' }
+    const html = await renderFixtureItem(catalog, 'warning-item', language)
+    const uses = section(html, 'sheet-block-uses')
+
+    expect(uses.match(/class="body-text artisan-info"/g) ?? []).toHaveLength(1)
+    expect(uses).not.toContain('<button')
+    expect(uses).toContain(names.product)
+    expect(uses).toContain(names.machine)
+    expect(uses.split(names.product)).toHaveLength(2)
+    expect(uses.split(names.machine)).toHaveLength(2)
+    expect(uses.split(copy[language].ptBrUnconfirmed)).toHaveLength(
+      language === 'pt-BR' ? 2 : 1,
+    )
+    expect(uses.split(copy[language].iconMissing)).toHaveLength(2)
+  }
+})
+
 test('T-216: Usos e produção não usam superfícies de cor diferentes no CSS', () => {
   const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'ui', 'index.css'), 'utf8')
   expect(css).not.toMatch(/\.sheet-block-uses\s*\{[^}]*background/)
