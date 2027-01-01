@@ -320,6 +320,21 @@ test('T-216: homônimos continuam separados na produção e nos usos da ficha', 
   }
 })
 
+test('T-216: uso artesanal não informado aparece uma vez em Usos mesmo com receitas conhecidas', async () => {
+  const catalog = t216Catalog()
+  for (const language of ['pt-BR', 'en'] as const) {
+    const html = await renderFixtureItem(catalog, 'wood', language)
+    const uses = section(html, 'sheet-block-uses')
+    const warning = `${copy[language].artisanTitle}: ${copy[language].artisanMissing}.`
+
+    expect(uses).toContain(warning)
+    expect(uses.split(warning)).toHaveLength(2)
+    expect(uses).not.toContain(copy[language].noRecipeUse)
+    expect(uses.match(/class="use-button"/g)?.length ?? 0).toBeGreaterThan(0)
+    expect(uses).toContain(language === 'pt-BR' ? 'Produto misto' : 'Mixed product')
+  }
+})
+
 test('T-216: Usos sem receita nem fato artesanal distingue uso artesanal não informado na fonte', async () => {
   const catalog = t216Catalog()
   for (const language of ['pt-BR', 'en'] as const) {

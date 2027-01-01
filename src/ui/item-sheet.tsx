@@ -325,13 +325,11 @@ export function ItemSheetScreen({
 
         <section className="sheet-block sheet-block-uses">
           <h2>{text.usesTitle}</h2>
+          {!item.artisanInformed ? (
+            <p className="alert">{`${text.artisanTitle}: ${text.artisanMissing}.`}</p>
+          ) : null}
           {item.uses.length === 0 && item.artisanUses.every((use) => use.recipeLinked) ? (
-            <>
-              <p className="body-text">{text.noRecipeUse}</p>
-              {!item.artisanInformed ? (
-                <p className="alert">{`${text.artisanTitle}: ${text.artisanMissing}.`}</p>
-              ) : null}
-            </>
+            <p className="body-text">{text.noRecipeUse}</p>
           ) : (
             <ul className="use-list">
               {item.uses.map((use, index) => (
