@@ -59,6 +59,14 @@ const terms: GameTerm[] = [
   term('recipe-qty', 'recipe', 'Hearty soup'),
   term('recipe-blocked', 'recipe', 'Banquet'),
   term('fish-soup', 'item', 'Fish soup'),
+  term('stew-fixture', 'item', 'Turnip stew', {
+    namePtBr: 'Ensopado-fixture',
+    ptBrStatus: 'confirmed',
+    sourceId: 'game-text-fixture',
+  }),
+  term('seafood-plate', 'item', 'Seafood plate'),
+  term('hearty-soup', 'item', 'Hearty soup'),
+  term('banquet', 'item', 'Banquet'),
   term('sake', 'item', 'Sake'),
   term('shrimp', 'item', 'Shrimp'),
   term('crab', 'item', 'Crab'),
@@ -81,6 +89,10 @@ const terms: GameTerm[] = [
 
 const items: CatalogItem[] = [
   item('fish-soup'),
+  item('stew-fixture'),
+  item('seafood-plate'),
+  item('hearty-soup'),
+  item('banquet'),
   item('sake'),
   item('shrimp'),
   item('crab'),
@@ -112,7 +124,7 @@ const recipes: CatalogRecipe[] = [
     termId: 'recipe-confirmed',
     kind: 'cooking',
     utensilId: 'pot',
-    outputItemId: 'turnip',
+    outputItemId: 'stew-fixture',
     outputQuantity: 1,
   },
   {
@@ -163,7 +175,7 @@ const recipes: CatalogRecipe[] = [
     termId: 'recipe-alt',
     kind: 'cooking',
     utensilId: 'pot',
-    outputItemId: 'fish-soup',
+    outputItemId: 'seafood-plate',
     outputQuantity: 1,
   },
   {
@@ -171,7 +183,7 @@ const recipes: CatalogRecipe[] = [
     termId: 'recipe-qty',
     kind: 'cooking',
     utensilId: 'pot',
-    outputItemId: 'fish-soup',
+    outputItemId: 'hearty-soup',
     outputQuantity: 1,
   },
   {
@@ -179,7 +191,7 @@ const recipes: CatalogRecipe[] = [
     termId: 'recipe-blocked',
     kind: 'cooking',
     utensilId: 'pot',
-    outputItemId: 'fish-soup',
+    outputItemId: 'banquet',
     outputQuantity: 1,
   },
 ]

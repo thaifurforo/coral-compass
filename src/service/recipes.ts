@@ -16,6 +16,7 @@ import { emptyMasteryLevels, type PlayerState } from '../types/player-state.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 import { compareAlphabeticOrder } from './item-list.ts'
+import { canonicalRecipeTermId, recipeKindOf } from './recipe-term.ts'
 import { normalizeSearchText, termMatchesSearch } from './search-text.ts'
 import { resolveUnlockName } from './unlock-name.ts'
 
@@ -403,10 +404,7 @@ function missingFromSlot(
 }
 
 function recipeKind(recipe: CatalogRecipe): RecipeKind {
-  if (recipe.kind === 'crafting' || recipe.kind === 'processing') {
-    return recipe.kind
-  }
-  return 'cooking'
+  return recipeKindOf(recipe)
 }
 
 function craftUnlocked(recipe: CatalogRecipe, personalState: PlayerState): boolean {
@@ -441,7 +439,7 @@ export function searchRecipes(input: {
   const hits: RecipeSearchHit[] = []
 
   for (const recipe of input.catalog.recipes) {
-    const term = termsById.get(recipe.termId)
+    const term = termsById.get(canonicalRecipeTermId(input.catalog, recipe))
     if (!term || !termMatchesSearch(term, query)) {
       continue
     }
@@ -449,7 +447,7 @@ export function searchRecipes(input: {
     hits.push({
       id: recipe.id,
       displayName: resolveDisplayName(term, input.language),
-      icon: resolveGameIcon(term.id, input.catalog.icons),
+      icon: resolveGameIcon(recipe.termId, input.catalog.icons),
     })
   }
 
@@ -507,7 +505,7 @@ function recipeSheet(input: RecipeSheetInput, recipe: CatalogRecipe): RecipeShee
 
   return {
     id: recipe.id,
-    displayName: displayForTerm(input.catalog, recipe.termId, input.language),
+    displayName: displayForTerm(input.catalog, canonicalRecipeTermId(input.catalog, recipe), input.language),
     icon: resolveGameIcon(recipe.termId, input.catalog.icons),
     kind,
     outputQuantity: recipe.outputQuantity,
@@ -586,7 +584,7 @@ function recipeReadiness(input: ReadinessInput, recipes: CatalogRecipe[]): Recip
     const requirementMissing = utensilMissing || machineMissing || unlockMissing
     const entry: RecipeReadinessEntry = {
       id: recipe.id,
-      displayName: displayForTerm(input.catalog, recipe.termId, input.language),
+      displayName: displayForTerm(input.catalog, canonicalRecipeTermId(input.catalog, recipe), input.language),
       icon: resolveGameIcon(recipe.termId, input.catalog.icons),
       unlockName,
       missing,
@@ -614,7 +612,20 @@ function recipeProductKey(recipe: CatalogRecipe): string {
     : `recipe:${recipe.id}`
 }
 
-function productTerm(catalog: CatalogDocument, firstMethod: CatalogRecipe, multiple: boolean): string {
+function productDisplayTermId(
+  catalog: CatalogDocument,
+  firstMethod: CatalogRecipe,
+  multiple: boolean,
+): string {
+  if (!multiple) return canonicalRecipeTermId(catalog, firstMethod)
+  return catalog.items.find((item) => item.id === firstMethod.outputItemId)?.termId ?? firstMethod.termId
+}
+
+function productIconTermId(
+  catalog: CatalogDocument,
+  firstMethod: CatalogRecipe,
+  multiple: boolean,
+): string {
   if (!multiple) return firstMethod.termId
   return catalog.items.find((item) => item.id === firstMethod.outputItemId)?.termId ?? firstMethod.termId
 }
@@ -643,8 +654,14 @@ export function listRecipeProducts(input: ReadinessInput & { query?: string; kin
   for (const [key, allMethods] of products) {
     const methods = input.kind ? allMethods.filter((method) => recipeKind(method) === input.kind) : allMethods
     if (methods.length === 0) continue
-    const termId = productTerm(input.catalog, allMethods[0], allMethods.length > 1)
-    if (searching && !matches(termId) && !methods.some((method) => matches(method.termId))) {
+    const multiple = allMethods.length > 1
+    const termId = productDisplayTermId(input.catalog, allMethods[0], multiple)
+    const iconTermId = productIconTermId(input.catalog, allMethods[0], multiple)
+    if (
+      searching &&
+      !matches(termId) &&
+      !methods.some((method) => matches(canonicalRecipeTermId(input.catalog, method)))
+    ) {
       continue
     }
     if (searching) list.searchStatus = 'results'
@@ -657,9 +674,9 @@ export function listRecipeProducts(input: ReadinessInput & { query?: string; kin
       first,
     )
     const entry = { ...best, key }
-    if (allMethods.length > 1) {
+    if (multiple) {
       entry.displayName = displayForTerm(input.catalog, termId, input.language)
-      entry.icon = resolveGameIcon(termId, input.catalog.icons)
+      entry.icon = resolveGameIcon(iconTermId, input.catalog.icons)
     }
     list[status].push(entry)
   }
@@ -697,7 +714,9 @@ export function getRecipeProduct(input: RecipeSheetInput): RecipeProductSheetRes
 
   const key = recipeProductKey(recipe)
   const recipes = input.catalog.recipes.filter((entry) => recipeProductKey(entry) === key)
-  const termId = productTerm(input.catalog, recipes[0], recipes.length > 1)
+  const multiple = recipes.length > 1
+  const displayTermId = productDisplayTermId(input.catalog, recipes[0], multiple)
+  const iconTermId = productIconTermId(input.catalog, recipes[0], multiple)
   const blocks: RecipeProductBlock[] = []
   const sharedBlocks = new Map<string, RecipeProductBlock>()
   for (const entry of recipes) {
@@ -716,8 +735,8 @@ export function getRecipeProduct(input: RecipeSheetInput): RecipeProductSheetRes
   return {
     ok: true,
     product: {
-      displayName: displayForTerm(input.catalog, termId, input.language),
-      icon: resolveGameIcon(termId, input.catalog.icons),
+      displayName: displayForTerm(input.catalog, displayTermId, input.language),
+      icon: resolveGameIcon(iconTermId, input.catalog.icons),
       outputItemId: recipe.outputItemId,
       ownedQuantity: input.personalState ? stockOf(input.personalState, recipe.outputItemId) : 0,
       blocks,

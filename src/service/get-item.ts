@@ -9,6 +9,7 @@ import type {
   ItemMuseum,
   ItemOffering,
   ItemPreference,
+  ItemProducingRecipe,
   ItemRecipeUse,
   RecipeIngredient,
   ResolvedGameIcon,
@@ -19,6 +20,7 @@ import { defaultGiftPersonalFields, giftPreferencesForItem } from './gift-consul
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 import { resolveItemPrices } from './item-prices.ts'
+import { canonicalRecipeTermId, isIndividualCookingRecipe } from './recipe-term.ts'
 
 export const UNKNOWN_ITEM_MESSAGE = 'O item não está no catálogo.'
 
@@ -84,7 +86,7 @@ function usesFor(
 
     uses.push({
       recipeId: recipe.id,
-      recipeName: displayForTerm(catalog, recipe.termId, language),
+      recipeName: displayForTerm(catalog, canonicalRecipeTermId(catalog, recipe), language),
       recipeIcon: iconForTerm(catalog, recipe.termId),
       kind: recipe.kind,
       via: named ? 'name' : 'group',
@@ -98,6 +100,51 @@ function usesFor(
   }
 
   return uses
+}
+
+function producingRecipesFor(
+  catalog: CatalogDocument,
+  item: CatalogItem,
+  language: AppLanguage,
+): ItemProducingRecipe[] {
+  const recipes = []
+  const seen = new Set<string>()
+
+  for (const recipe of catalog.recipes) {
+    if (!isIndividualCookingRecipe(recipe) || recipe.outputItemId !== item.id) {
+      continue
+    }
+    if (seen.has(recipe.id)) {
+      continue
+    }
+    seen.add(recipe.id)
+    recipes.push(recipe)
+  }
+
+  if (recipes.length === 0) {
+    return []
+  }
+
+  if (recipes.length === 1) {
+    const recipe = recipes[0]
+    return [
+      {
+        recipeId: recipe.id,
+        recipeIds: [recipe.id],
+        recipeName: displayForTerm(catalog, canonicalRecipeTermId(catalog, recipe), language),
+        recipeIcon: iconForTerm(catalog, recipe.termId),
+      },
+    ]
+  }
+
+  return [
+    {
+      recipeId: recipes[0].id,
+      recipeIds: recipes.map((recipe) => recipe.id),
+      recipeName: displayForTerm(catalog, item.termId, language),
+      recipeIcon: iconForTerm(catalog, item.termId),
+    },
+  ]
 }
 
 function artisanFor(
@@ -229,6 +276,7 @@ export function getItem(input: {
       sellable: item.sellable,
       hasQuality: item.hasQuality,
       prices: resolveItemPrices({ catalog: input.catalog, item, language: input.language }),
+      producingRecipes: producingRecipesFor(input.catalog, item, input.language),
       uses: usesFor(input.catalog, item, input.language),
       artisanUses: artisan.artisanUses,
       artisanInformed: artisan.artisanInformed,

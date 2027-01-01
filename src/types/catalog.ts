@@ -317,6 +317,13 @@ export type ItemRecipeUse = {
   machineIcon: ResolvedGameIcon | null
 }
 
+export type ItemProducingRecipe = {
+  recipeId: string
+  recipeIds: string[]
+  recipeName: DisplayName
+  recipeIcon: ResolvedGameIcon
+}
+
 export type ItemArtisanUse = {
   productName: DisplayName
   productIcon: ResolvedGameIcon
@@ -345,6 +352,7 @@ export type ItemSheet = {
   sellable: boolean | null
   hasQuality: boolean
   prices: ItemPriceRow[]
+  producingRecipes: ItemProducingRecipe[]
   uses: ItemRecipeUse[]
   artisanUses: ItemArtisanUse[]
   artisanInformed: boolean

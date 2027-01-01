@@ -11,6 +11,7 @@ import type {
 import type { PlayerState } from '../types/player-state.ts'
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
+import { canonicalRecipeTermId } from './recipe-term.ts'
 import { resolveUnlockName } from './unlock-name.ts'
 
 export const UNKNOWN_RECIPE_MESSAGE = 'A receita não está no catálogo.'
@@ -122,7 +123,7 @@ export function getRecipe(input: {
     ok: true,
     recipe: {
       id: recipe.id,
-      displayName: displayForTerm(input.catalog, recipe.termId, input.language),
+      displayName: displayForTerm(input.catalog, canonicalRecipeTermId(input.catalog, recipe), input.language),
       icon: iconForTerm(input.catalog, recipe.termId),
       kind: recipe.kind,
       outputQuantity: recipe.outputQuantity,
