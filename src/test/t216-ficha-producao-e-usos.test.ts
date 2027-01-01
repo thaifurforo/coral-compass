@@ -68,6 +68,11 @@ function section(html: string, className: string): string {
   return match?.[0] ?? ''
 }
 
+function sections(html: string, className: string): string[] {
+  return [...html.matchAll(new RegExp(`<section class="[^"]*${className}[^"]*">[\\s\\S]*?</section>`, 'g'))]
+    .map((match) => match[0])
+}
+
 test('T-216: título e conteúdo de produção seguem o tipo em pt-BR e inglês', async () => {
   for (const language of ['pt-BR', 'en'] as const) {
     const chard = language === 'pt-BR'
@@ -162,7 +167,9 @@ test('T-216: Resina tem um controle por destino e mantém os três métodos com 
       ? { trees: ['Pinheiro', 'Álamo', 'Mogno'], machine: 'Extrator de seiva' }
       : { trees: ['Pine tree', 'Poplar tree', 'Mahogany tree'], machine: 'Tap' }
     const html = await renderItem('resin', language)
-    const production = section(html, 'sheet-block-production')
+    const productionBlocks = sections(html, 'sheet-block-production')
+    expect(productionBlocks).toHaveLength(1)
+    const production = productionBlocks[0]
 
     expect(production.match(/class="production-button"/g) ?? []).toHaveLength(1)
     expect(production).toContain('data-sheet-control="production:0"')
@@ -191,6 +198,91 @@ test('T-216: Resina tem um controle por destino e mantém os três métodos com 
       expect(content).not.toContain(copy[language].recipesAlmost)
       expect(content).not.toContain(copy[language].recipesBlocked)
     }
+  }
+})
+
+test('T-216: Produto duplo mantém blocos de cozinha e processamento com um único controle', async () => {
+  const catalog = t216Catalog()
+  for (const language of ['pt-BR', 'en'] as const) {
+    const names = language === 'pt-BR'
+      ? { cooking: 'Produção na cozinha', processing: 'Processamento', ingredient: 'Fabricado', pot: 'Panela', machine: 'Máquina A' }
+      : { cooking: 'Cooking production', processing: 'Processing', ingredient: 'Crafted', pot: 'Pot', machine: 'Machine A' }
+    const html = await renderFixtureItem(catalog, 'dual-product', language)
+    const blocks = sections(html, 'sheet-block-production')
+
+    expect(blocks).toHaveLength(2)
+    expect(blocks[0]).toContain(`<h2>${names.cooking}</h2>`)
+    expect(blocks[1]).toContain(`<h2>${names.processing}</h2>`)
+    const production = blocks.join('\n')
+    expect(production.match(/class="production-button"/g) ?? []).toHaveLength(1)
+    expect(production).toContain('data-sheet-control="production:0"')
+    expect(production).not.toContain('data-sheet-control="production:1"')
+    expect(blocks[0]).toContain('class="production-button"')
+    expect(blocks[1]).not.toContain('production-button')
+    expect(blocks[0]).toContain(copy[language].productionSharedRecipe)
+    expect(blocks[1]).toContain(copy[language].productionSameRecipe)
+    expect(production.match(/class="production-method"/g) ?? []).toHaveLength(2)
+    expect(production.match(new RegExp(`${names.ingredient} · 1`, 'g')) ?? []).toHaveLength(2)
+    expect(blocks[0]).toContain(names.pot)
+    expect(blocks[1]).toContain(names.machine)
+    expect(production).toContain('/catalog/icons/crafted.png')
+    expect(blocks[0]).toContain('/catalog/icons/pot.png')
+    expect(blocks[1]).toContain('/catalog/icons/machine-a.png')
+  }
+})
+
+test('T-216: Usos identifica relação direta e por grupo no mesmo destino sem duplicar botão', async () => {
+  const catalog = t216Catalog()
+  for (const language of ['pt-BR', 'en'] as const) {
+    const names = language === 'pt-BR'
+      ? { group: 'Qualquer material', pot: 'Panela', machineA: 'Máquina A', machineB: 'Máquina B' }
+      : { group: 'Any material', pot: 'Pot', machineA: 'Machine A', machineB: 'Machine B' }
+    const destinations = language === 'pt-BR'
+      ? [
+          { name: 'Produto misto', equipment: [names.pot] },
+          { name: 'Processado', equipment: [names.machineA, names.machineB] },
+        ]
+      : [
+          { name: 'Mixed product', equipment: [names.pot] },
+          { name: 'Processed', equipment: [names.machineA, names.machineB] },
+        ]
+    const html = await renderFixtureItem(catalog, 'wood', language)
+    const uses = section(html, 'sheet-block-uses')
+    const buttons = uses.match(/<button[\s\S]*?<\/button>/g) ?? []
+
+    for (const destination of destinations) {
+      const matching = buttons.filter((button) => button.includes(destination.name))
+      expect(matching).toHaveLength(1)
+      const button = matching[0]
+      expect(button).toContain(copy[language].useDirectRelation)
+      expect(button).toContain(copy[language].useGroupRelation)
+      expect(button).toContain(names.group)
+      for (const equipment of destination.equipment) {
+        expect(button).toContain(equipment)
+      }
+      expect(button.indexOf(copy[language].useDirectRelation)).toBeLessThan(
+        button.indexOf(copy[language].useGroupRelation),
+      )
+    }
+  }
+})
+
+test('T-216: caminhos normais de uso não ganham rótulos extras de relação', async () => {
+  const catalog = t216Catalog()
+  for (const language of ['pt-BR', 'en'] as const) {
+    const directHtml = await renderItem('pickled-pumpkin', language)
+    const directUses = section(directHtml, 'sheet-block-uses')
+    expect(directUses.match(/class="use-button"/g) ?? []).toHaveLength(1)
+    expect(directUses).not.toContain(copy[language].useDirectRelation)
+    expect(directUses).not.toContain(copy[language].useGroupRelation)
+
+    const groupHtml = await renderFixtureItem(catalog, 'group-only', language)
+    const groupUses = section(groupHtml, 'sheet-block-uses')
+    const groupButtons = groupUses.match(/<button[\s\S]*?<\/button>/g) ?? []
+    expect(groupButtons.length).toBeGreaterThan(0)
+    expect(groupUses).toContain(language === 'pt-BR' ? 'Qualquer material' : 'Any material')
+    expect(groupUses).not.toContain(copy[language].useDirectRelation)
+    expect(groupUses).not.toContain(copy[language].useGroupRelation)
   }
 })
 

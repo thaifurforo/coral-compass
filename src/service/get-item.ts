@@ -286,8 +286,10 @@ function producingRecipesFor(
   }
 
   const productions: ItemProducingRecipe[] = []
+  const destinationsWithControl = new Set<string>()
   for (const [kind, recipes] of groups) {
     const first = recipes[0]
+    const destination = destinationKey(first)
     const productResult = getRecipeProduct({ catalog, recipeId: first.id, language })
     const methodById = new Map<string, ResolvedRecipe>()
     if (productResult.ok) {
@@ -326,8 +328,10 @@ function producingRecipesFor(
         ? productResult.product.icon
         : iconForTerm(catalog, first.termId),
       kind,
+      opensRecipe: !destinationsWithControl.has(destination),
       methods,
     })
+    destinationsWithControl.add(destination)
   }
 
   return productions

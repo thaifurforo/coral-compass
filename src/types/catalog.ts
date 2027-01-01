@@ -361,6 +361,7 @@ export type ItemProducingRecipe = {
   recipeName: DisplayName
   recipeIcon: ResolvedGameIcon
   kind: RecipeKind
+  opensRecipe: boolean
   methods: ItemProductionMethod[]
 }
 

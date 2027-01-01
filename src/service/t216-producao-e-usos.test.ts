@@ -6,6 +6,7 @@ import { t216Catalog } from '../test/t216-fixture.ts'
 import type { CatalogDocument, ItemProducingRecipe, ItemRecipeUse } from '../types/catalog.ts'
 import { loadCatalog } from './catalog-load.ts'
 import { getItem } from './get-item.ts'
+import { getRecipeProduct } from './recipes.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const seedRoot = join(here, '..', '..', 'catalog')
@@ -255,6 +256,44 @@ test('T-216: saída de grupo e tipo desconhecido não viram produção e item se
   expect(plain.uses).toEqual([])
 })
 
+test('T-216: Produto duplo preserva cozinha e processamento com um único controle para o mesmo destino', () => {
+  const catalog = t216Catalog()
+  for (const language of ['pt-BR', 'en'] as const) {
+    const item = sheet(catalog, 'dual-product', language)
+    expect(item.producingRecipes.map((entry) => entry.kind)).toEqual(['cooking', 'processing'])
+    expect(item.producingRecipes.map((entry) => entry.opensRecipe)).toEqual([true, false])
+    expect(item.producingRecipes.map((entry) => entry.recipeIds)).toEqual([
+      ['recipe-dual-cook'],
+      ['recipe-dual-process'],
+    ])
+    expect(item.producingRecipes[0].methods[0]).toMatchObject({
+      recipeId: 'recipe-dual-cook',
+      equipment: [{ kind: 'utensil', displayName: { text: language === 'pt-BR' ? 'Panela' : 'Pot' } }],
+    })
+    expect(item.producingRecipes[1].methods[0]).toMatchObject({
+      recipeId: 'recipe-dual-process',
+      equipment: [{ kind: 'machine', displayName: { text: language === 'pt-BR' ? 'Máquina A' : 'Machine A' } }],
+    })
+
+    for (const recipeId of ['recipe-dual-cook', 'recipe-dual-process']) {
+      const product = getRecipeProduct({ catalog, recipeId, language })
+      expect(product.ok).toBe(true)
+      if (product.ok) {
+        const ids = product.product.blocks.flat().map((recipe) => recipe.id).sort()
+        expect(ids).toEqual(['recipe-dual-cook', 'recipe-dual-process'])
+      }
+    }
+  }
+})
+
+test('T-216: Resina tem três métodos reais sob um único controle no serviço', () => {
+  const item = sheet(publicCatalog, 'resin', 'pt-BR')
+  expect(item.producingRecipes).toHaveLength(1)
+  expect(item.producingRecipes.filter((entry) => entry.opensRecipe)).toHaveLength(1)
+  expect(item.producingRecipes[0].opensRecipe).toBe(true)
+  expect(item.producingRecipes[0].methods).toHaveLength(3)
+})
+
 test('T-216: Processado separa ingredientes e equipamentos por método, sem misturar alternativas', () => {
   const production = producer(t216Catalog(), 'processed', 'pt-BR')
   expect(production.kind).toBe('processing')
@@ -327,6 +366,17 @@ test('T-216: Usos agrega o mesmo destino preservando relação direta, grupo e e
   expect(altUse.recipeIds).toEqual(['recipe-method-b'])
   expect(altUse.equipment).toMatchObject([
     { kind: 'machine', id: 'machine-b', displayName: { text: 'Máquina B' } },
+  ])
+
+  const groupOnly = sheet(catalog, 'group-only', 'pt-BR')
+  const groupOnlyUse = useWithRecipe(groupOnly.uses, 'recipe-method-b')
+  expect(groupOnlyUse.relations).toEqual([
+    {
+      via: 'group',
+      groupId: 'any-material',
+      groupName: expect.objectContaining({ text: 'Qualquer material' }),
+      groupIcon: { status: 'informed', path: '/catalog/icons/any-material.png' },
+    },
   ])
 })
 

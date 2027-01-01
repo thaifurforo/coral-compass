@@ -51,14 +51,26 @@ function productionControlKey(index: number): string {
   return sheetControlKey('production', index)
 }
 
-function recipeUseLabel(use: ItemSheet['uses'][number]): string {
+function recipeUseLabel(use: ItemSheet['uses'][number], language: UiLanguage): string {
+  const text = copy[language]
   const parts = [use.recipeName.text]
   if (use.productName && use.productName.text !== use.recipeName.text) {
     parts.push(use.productName.text)
   }
+  const hasDirect = use.relations.some((relation) => relation.via === 'name')
+  const hasGroup = use.relations.some((relation) => relation.via === 'group')
+  const describeRelations = hasDirect && hasGroup
   for (const relation of use.relations) {
-    if (relation.groupName) {
-      parts.push(relation.groupName.text)
+    if (relation.via === 'name' && describeRelations) {
+      parts.push(text.useDirectRelation)
+    }
+    if (relation.via === 'group') {
+      const groupName = relation.groupName?.text ?? null
+      if (describeRelations) {
+        parts.push(groupName ? `${text.useGroupRelation} ${groupName}` : text.useGroupRelation)
+      } else if (groupName) {
+        parts.push(groupName)
+      }
     }
   }
   for (const equipment of use.equipment) {
@@ -207,31 +219,38 @@ export function ItemSheetScreen({
               key={`${entry.kind}:${entry.recipeId}`}
             >
               <h2>{productionTitle(entry.kind, text)}</h2>
-              <button
-                className="production-button"
-                type="button"
-                data-sheet-control={controlKey}
-                onClick={() => onOpenRecipe(entry.recipeId, controlKey)}
-              >
-                <CatalogIcon
-                  icon={entry.recipeIcon}
-                  name={entry.recipeName.text}
-                  language={language}
-                />
-                <span className="production-button-body">
-                  <span className="search-result-name">{entry.recipeName.text}</span>
-                  {language === 'pt-BR' && !entry.recipeName.ptBrResolved ? (
-                    <span className="alert">{text.ptBrUnconfirmed}</span>
-                  ) : null}
-                  {entry.recipeIcon.status === 'missing' ? (
-                    <span className="alert">{text.iconMissing}</span>
-                  ) : null}
-                  {entry.recipeIds.length > 1 ? (
-                    <span className="search-result-meta">{text.productionMultiple}</span>
-                  ) : null}
-                  <span className="search-result-meta">{text.useOpensRecipe}</span>
-                </span>
-              </button>
+              {entry.opensRecipe ? (
+                <button
+                  className="production-button"
+                  type="button"
+                  data-sheet-control={controlKey}
+                  onClick={() => onOpenRecipe(entry.recipeId, controlKey)}
+                >
+                  <CatalogIcon
+                    icon={entry.recipeIcon}
+                    name={entry.recipeName.text}
+                    language={language}
+                  />
+                  <span className="production-button-body">
+                    <span className="search-result-name">{entry.recipeName.text}</span>
+                    {language === 'pt-BR' && !entry.recipeName.ptBrResolved ? (
+                      <span className="alert">{text.ptBrUnconfirmed}</span>
+                    ) : null}
+                    {entry.recipeIcon.status === 'missing' ? (
+                      <span className="alert">{text.iconMissing}</span>
+                    ) : null}
+                    {entry.recipeIds.length > 1 ? (
+                      <span className="search-result-meta">{text.productionMultiple}</span>
+                    ) : null}
+                    {item.producingRecipes.length > 1 ? (
+                      <span className="search-result-meta">{text.productionSharedRecipe}</span>
+                    ) : null}
+                    <span className="search-result-meta">{text.useOpensRecipe}</span>
+                  </span>
+                </button>
+              ) : (
+                <p className="support production-shared-note">{text.productionSameRecipe}</p>
+              )}
               {entry.methods.map((method) => (
                 <div className="production-method" key={method.recipeId}>
                   <ul className="production-ingredient-list">
@@ -338,7 +357,7 @@ export function ItemSheetScreen({
                       />
                     ))}
                     <span className="use-button-body">
-                      <span className="search-result-name">{recipeUseLabel(use)}</span>
+                      <span className="search-result-name">{recipeUseLabel(use, language)}</span>
                       {language === 'pt-BR' &&
                       hasUnresolvedPtBr([
                         use.recipeName,
