@@ -145,6 +145,8 @@ O sistema deve listar as receitas de cozinha, do menu Criação e de processamen
 - [ ] CA-15: item sem uso em cozinha, no menu Criação ou em processamento informa que não entra nessas receitas.
 - [ ] CA-16: a ficha também mostra uso artesanal conhecido, com o produto e a máquina, quando a fonte tiver esse dado. Esse fato vem da mesma fonte da receita de processamento. O nome do produto e da máquina segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
 
+Além dos usos como ingrediente, a ficha de um produto de cozinha lista separadamente todas as receitas de cozinha que o produzem e permite abrir cada receita, sem duplicar vínculos. A navegação da receita para o item permanece. Na Busca, na lista de receitas e na ficha da receita, o prato `recipe-sauteed-chard` usa o nome canônico "Acelga salteada" em pt-BR e preserva o nome canônico em inglês. Isso não elimina nomes legitimamente diferentes de receita e produto.
+
 ### RF-04 — Informar e marcar doação no museu
 O sistema deve informar se o item pode ser doado no museu e permitir marcar ou desmarcar essa doação.
 

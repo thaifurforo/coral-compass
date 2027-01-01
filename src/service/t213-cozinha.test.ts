@@ -67,3 +67,19 @@ test('cada receita de cozinha do catálogo possui vínculo no item produzido', (
     expect(item.item.producingRecipes.map((entry) => entry.recipeId)).toContain(recipe.id)
   }
 })
+
+test('produtos com o mesmo nome não compartilham receitas e item desconhecido falha', () => {
+  const original = catalog.items.find((entry) => entry.id === 'sauteed-chard')!
+  const recipe = catalog.recipes.find((entry) => entry.id === 'recipe-sauteed-chard')!
+  const document = {
+    ...catalog,
+    items: [...catalog.items, { ...original, id: 'outro-prato' }],
+    recipes: [...catalog.recipes, { ...recipe, id: 'outra-receita', outputItemId: 'outro-prato' }],
+  }
+  const first = getItem({ catalog: document, itemId: original.id, language: 'pt-BR' })
+  const second = getItem({ catalog: document, itemId: 'outro-prato', language: 'pt-BR' })
+  if (!first.ok || !second.ok) throw new Error('Ficha ausente')
+  expect(first.item.producingRecipes.map((entry) => entry.recipeId)).toEqual(['recipe-sauteed-chard'])
+  expect(second.item.producingRecipes.map((entry) => entry.recipeId)).toEqual(['outra-receita'])
+  expect(getItem({ catalog: document, itemId: 'item-inexistente', language: 'pt-BR' }).ok).toBe(false)
+})

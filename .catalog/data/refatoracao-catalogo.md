@@ -199,7 +199,7 @@ Linhas de grupo reutilizam `ingredientGroups` e `ingredientGroupMembers`. O [lev
 
 **Contrato:**
 
-- `CatalogRecipe.termId` vira `string | null`. `null` significa que nome e ícone são os do item produzido. Mantém termo próprio só a receita cujo nome difere do item em inglês ou em pt-BR, hoje `recipe-sauteed-chard`. Assim a ficha única continua mostrando o item e o nome da receita (CA-REC.12). Se o texto do jogo mostrar que os dois nomes são o mesmo, o termo da receita sai. O ícone da `recipe-sauteed-chard` também é o do item.
+- `CatalogRecipe.termId` vira `string | null`. `null` significa que nome e ícone são os do item produzido. Mantém termo próprio para receita cujo nome legitimamente difere do item em inglês ou em pt-BR; assim a ficha única mostra ambos os nomes (CA-REC.12). A divergência histórica de `recipe-sauteed-chard` foi corrigida: receita e item usam "Acelga salteada" em pt-BR, sem alterar o nome canônico em inglês. O ícone também é o do item.
 - `CatalogRecipe.outputItemId` continua `string`. Cada receita tem exatamente um item produzido. `outputGroupId` sai do contrato, porque toda receita passa a produzir um item. A Gosma de Replicação não produz receita de grupo: a duplicação é fato de máquina (seção 7).
 - `kind`, utensílio, máquina, tempo, desbloqueio, quantidade e ingredientes não mudam.
 - **Os ids das 516 receitas que restam não mudam.** A marcação de receita desbloqueada vai gravar esses ids no estado pessoal.
@@ -210,7 +210,7 @@ Linhas de grupo reutilizam `ingredientGroups` e `ingredientGroupMembers`. O [lev
 
 **Risco:** médio-alto. Toca ingestão, loader, `get-item`, `get-recipe`, `recipes`, Busca e fichas, e remove termos e ícones que as issues 132 e 135–138 estão alterando. Por isso, só começa depois delas. As 195 linhas das genéricas saem com as receitas (seção 7). O delta é declarado, não é equivalência.
 
-**Prova:** golden de nome e ícone das 516 receitas igual antes e depois, inclusive `recipe-sauteed-chard`. Os 649 usos artesanais comuns, derivados, são iguais aos gravados. Conjunto de ids de receita idêntico ao das 516 que restam (524 menos as 8 da seção 7). Prontidão das 516 receitas igual para os mesmos estados pessoais de teste.
+**Prova:** golden de nome e ícone das 516 receitas preserva os valores anteriores, considerada a correção canônica de `recipe-sauteed-chard`. Os 649 usos artesanais comuns, derivados, são iguais aos gravados. Conjunto de ids de receita idêntico ao das 516 que restam (524 menos as 8 da seção 7). Prontidão das 516 receitas igual para os mesmos estados pessoais de teste.
 
 ### 7. Grupos "Qualquer…" e receitas da Gosma de Replicação (fix, entrega própria)
 
@@ -327,7 +327,7 @@ Proposta RF-REF.1 a RF-REF.22:
 - RF-REF.15: camadas mantidas (Types, Config, Repository, Service, Runtime, UI); traduções e ícones das issues 132 e 135–138 não são duplicados.
 - RF-REF.16: guardar fatos gerais por item e grau e aplicar a [regra por par](../features/npc-e-presentes.md#decidido). O Service expande o resultado. Na ficha do item a parte geral é um resumo; na ficha do NPC, fica recolhida.
 - RF-REF.17: `knownGiftFacts` continua com chave `npcId:itemId:grade` do par resolvido, sem curinga e sem mudança de schema.
-- RF-REF.18: a receita sem nome próprio usa nome e ícone do item produzido; mantém termo próprio só a que tem nome diferente do item (hoje `recipe-sauteed-chard`).
+- RF-REF.18: a receita sem nome próprio usa nome e ícone do item produzido; mantém termo próprio quando tem nome legitimamente diferente do item.
 - RF-REF.19: cada receita tem exatamente um item produzido (`outputItemId`, string). `outputGroupId` sai do contrato; nenhuma receita produz grupo.
 - RF-REF.20: os ids das receitas que restam são preservados; os 8 ids da Gosma saem pela RF-REF.23.
 - RF-REF.21: `artisanUses` sai do catálogo e o Service deriva o uso artesanal das receitas de máquina. O uso de `lily` já foi reunido pela T-61.
@@ -354,7 +354,7 @@ Proposta CA-REF.1 a CA-REF.19 (CA-REF.20 a CA-REF.24 estão na seção 7):
 - CA-REF.13: cada mudança de contrato tem prova no PR: relatório de migração com contagens, golden antes e depois, deltas e `validate-seed` passando. Campo inválido falha com a mensagem de catálogo inválido e não inventa item.
 - CA-REF.14: avaliar os 443 itens com fato geral oficial visível, incluindo os 139 sem preferência publicada hoje. Os exemplos da [regra por par](../features/npc-e-presentes.md#decidido) conferem. A ingestão calcula as contagens dos 71 personagens após a #144.
 - CA-REF.15: `knownGiftFacts` com `ben:almond-flour:like` resolve o par; chave de neutro do mesmo item não aparece; nenhuma chave curinga é aceita.
-- CA-REF.16: as 516 receitas que restam não têm grupo como resultado. 515 têm `termId` nulo e mostram nome e ícone do item produzido; `recipe-sauteed-chard` mantém o seu nome, e a ficha mostra o item e a receita. O golden de nome e ícone não muda para essas 516.
+- CA-REF.16: as 516 receitas que restam não têm grupo como resultado. As receitas sem nome próprio usam nome e ícone do item produzido; as que tiverem nome legitimamente diferente preservam seu termo. `recipe-sauteed-chard` e seu produto usam "Acelga salteada" em pt-BR. O golden de nome e ícone considera essa correção, preservando os demais nomes e ícones.
 - CA-REF.17: loader e `validate-seed` recusam receita sem item produzido. Não existe campo de grupo como resultado, e a ficha de Âmbar não mostra nenhuma receita da Gosma.
 - CA-REF.18: os 649 usos artesanais comuns derivados são iguais aos gravados hoje. Os 195 usos das 8 receitas da Gosma saem do catálogo. O fato de duplicação (seção 7) aparece só para grupo e membro confirmados pela fonte. O caso `lily-flower` tem decisão registrada.
 - CA-REF.19: `resin` mostra as três receitas; o conjunto de ids de receita é o das 516 que restam; item sem receita nem plantio mostra a forma de obter como não informada.

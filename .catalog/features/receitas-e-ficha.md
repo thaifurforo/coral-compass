@@ -163,7 +163,7 @@ Derivados das decisões acima. Não são os CA-FU originais (ver Rastreabilidade
 - CA-REC.9: abrir um item que só é produto mostra o bloco "Como obter" com a receita que o produz, e não mostra o bloco "Usos" vazio sem explicação.
 - CA-REC.10: abrir um item que só é ingrediente mostra o bloco "Usos" e não mostra "Como obter".
 - CA-REC.11: abrir um item que é produto e ingrediente mostra os dois blocos. Um dos itens com mais de uma receita de produção (17 hoje; 15 depois da correção dos grupos) mostra todas as suas receitas no bloco "Como obter", com o apoio "Este item pode ser obtido por mais de uma receita."
-- CA-REC.12: na receita cujo nome difere do item produzido (`recipe-sauteed-chard`, Acelga Refogada e Acelga salteada), a ficha mostra o item e a linha "Receita" com o nome da receita. Hoje são 9 receitas com nome diferente; depois da correção dos grupos, uma.
+- CA-REC.12: quando o nome da receita legitimamente difere do item produzido, a ficha mostra o item e a linha "Receita" com o nome da receita. `recipe-sauteed-chard` não é exemplo dessa diferença: seu nome canônico em pt-BR é "Acelga salteada", tanto para a receita quanto para o item.
 - CA-REC.13: na lista Receitas, escolher uma receita abre a ficha do item produzido, não uma ficha de receita. A partir de um uso na ficha do item, o clique abre a ficha do item produzido.
 - CA-REC.14: voltar da ficha do item devolve a origem: a busca, o inventário, as receitas ou a ficha anterior, conforme de onde o item foi aberto. Estoque, museu, oferta e preferência continuam editáveis na ficha única.
 
