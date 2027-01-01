@@ -68,7 +68,7 @@ export const REVIEWED_PTBR = {
   'large-ostrich-mayonnaise': 'Maionese grande de avestruz',
   'green-lip-mussel': 'Mexilhão de lábios verdes',
   'recipe-donut': 'Rosquinha',
-  'recipe-sauteed-chard': 'Acelga Refogada',
+  'recipe-sauteed-chard': 'Acelga salteada',
   'ocean-scavengables': 'Espólios do Oceano',
   'fresh-water-fish': 'Peixes de Água Doce',
   'salt-water-fish': 'Peixes de Água Salgada',

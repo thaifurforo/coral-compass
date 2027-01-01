@@ -346,6 +346,7 @@ export type ItemSheet = {
   hasQuality: boolean
   prices: ItemPriceRow[]
   uses: ItemRecipeUse[]
+  producingRecipes: { recipeId: string; recipeName: DisplayName; recipeIcon: ResolvedGameIcon }[]
   artisanUses: ItemArtisanUse[]
   artisanInformed: boolean
   museum: ItemMuseum

@@ -372,7 +372,6 @@ test('o semente confirma Turnip, utensílios e Fish soup pelo texto do jogo', ()
   const reviewed = {
     'any-egg': 'Qualquer Ovo',
     seaweed: 'Alga marinha',
-    'recipe-sauteed-chard': 'Acelga Refogada',
     'ocean-scavengables': 'Espólios do Oceano',
   }
   for (const [id, namePtBr] of Object.entries(reviewed)) {
@@ -381,6 +380,11 @@ test('o semente confirma Turnip, utensílios e Fish soup pelo texto do jogo', ()
     assert.equal(term?.ptBrStatus, 'confirmed', id)
     assert.equal(sources.get(term.sourceId)?.kind, 'game-text', id)
   }
+  const chard = terms.get('recipe-sauteed-chard')
+  assert.equal(chard?.namePtBr, 'Acelga salteada')
+  assert.equal(chard?.ptBrStatus, 'editorial-approved')
+  assert.equal(sources.get(chard?.sourceId)?.kind, 'game-text')
+  assert.equal(sources.get(chard?.ptBrSourceId)?.kind, 'editorial')
 })
 
 test('grupo pode ser ingrediente, mas não resultado nem nome de receita', () => {

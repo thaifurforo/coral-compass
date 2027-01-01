@@ -127,6 +127,31 @@ export function ItemSheetScreen({
 
       {validationError ? <p className="alert" role="alert">{personalErrorText(validationError, language)}</p> : null}
 
+      {item.producingRecipes.length > 0 ? (
+        <section className="sheet-block">
+          <h2>{text.producingRecipesTitle}</h2>
+          <ul className="use-list">
+            {item.producingRecipes.map((recipe, index) => {
+              const controlKey = sheetControlKey('production', index)
+              return (
+                <li key={recipe.recipeId}>
+                  <button className="use-button" type="button" data-sheet-control={controlKey}
+                    onClick={() => onOpenRecipe(recipe.recipeId, controlKey)}>
+                    <CatalogIcon icon={recipe.recipeIcon} name={recipe.recipeName.text} language={language} />
+                    <span className="use-button-body">
+                      <span className="search-result-name">{recipe.recipeName.text}</span>
+                      {language === 'pt-BR' && !recipe.recipeName.ptBrResolved ? <span className="alert">{text.ptBrUnconfirmed}</span> : null}
+                      {recipe.recipeIcon.status === 'missing' ? <span className="alert">{text.iconMissing}</span> : null}
+                      <span className="search-result-meta">{text.useOpensRecipe}</span>
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      ) : null}
+
       <section className="sheet-block">
         <h2>{text.stockTitle}</h2>
         <p className="body-text">

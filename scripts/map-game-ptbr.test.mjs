@@ -210,7 +210,7 @@ test('a lista de nomes revisados permanece íntegra', () => {
   assert.equal(Object.keys(REVIEWED_PTBR).length, 52)
   assert.equal(REVIEWED_PTBR['ocean-scavengables'], 'Espólios do Oceano')
   assert.equal(REVIEWED_PTBR['any-egg'], 'Qualquer Ovo')
-  assert.equal(REVIEWED_PTBR['recipe-sauteed-chard'], 'Acelga Refogada')
+  assert.equal(REVIEWED_PTBR['recipe-sauteed-chard'], 'Acelga salteada')
   assert.equal(REVIEWED_PTBR['sauteed-chard'], 'Acelga salteada')
 })
 

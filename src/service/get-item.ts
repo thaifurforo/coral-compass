@@ -230,6 +230,13 @@ export function getItem(input: {
       hasQuality: item.hasQuality,
       prices: resolveItemPrices({ catalog: input.catalog, item, language: input.language }),
       uses: usesFor(input.catalog, item, input.language),
+      producingRecipes: input.catalog.recipes
+        .filter((recipe) => recipe.kind === 'cooking' && recipe.outputItemId === item.id && !recipe.outputGroupId)
+        .map((recipe) => ({
+          recipeId: recipe.id,
+          recipeName: displayForTerm(input.catalog, recipe.termId, input.language),
+          recipeIcon: iconForTerm(input.catalog, recipe.termId),
+        })),
       artisanUses: artisan.artisanUses,
       artisanInformed: artisan.artisanInformed,
       museum: museumFor(item, personalState),

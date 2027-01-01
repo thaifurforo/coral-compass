@@ -11560,6 +11560,13 @@
       "capturedAt": "2026-12-28"
     },
     {
+      "id": "editorial-receita-acelga-213",
+      "name": "Nome canônico do prato de acelga",
+      "kind": "editorial",
+      "url": "https://github.com/thaifurforo/coral-compass/issues/213",
+      "capturedAt": "2027-01-01"
+    },
+    {
       "id": "editorial-t57-2026-12-28",
       "name": "Aprovação editorial dos desbloqueios compartilhados (T-57)",
       "kind": "editorial",
@@ -35283,9 +35290,11 @@
       "id": "recipe-sauteed-chard",
       "kind": "recipe",
       "nameEn": "Sauteed chard",
-      "namePtBr": "Acelga Refogada",
-      "ptBrStatus": "confirmed",
-      "sourceId": "game-text-coral-island"
+      "namePtBr": "Acelga salteada",
+      "ptBrStatus": "editorial-approved",
+      "sourceId": "game-text-coral-island",
+      "ptBrSourceId": "editorial-receita-acelga-213",
+      "ptBrReference": "Issue #213: nome do item escolhido para o prato; a localização da receita registra Acelga Refogada."
     },
     {
       "id": "recipe-scrambled-eggs",
@@ -130121,7 +130130,7 @@
       "entityKind": "term",
       "entityId": "recipe-sauteed-chard",
       "fieldName": "namePtBr",
-      "sourceId": "game-text-coral-island"
+      "sourceId": "editorial-receita-acelga-213"
     },
     {
       "entityKind": "term",
