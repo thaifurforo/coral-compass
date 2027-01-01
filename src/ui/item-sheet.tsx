@@ -53,16 +53,36 @@ function productionControlKey(index: number): string {
 
 function recipeUseLabel(use: ItemSheet['uses'][number]): string {
   const parts = [use.recipeName.text]
-  if (use.groupName) {
-    parts.push(use.groupName.text)
+  if (use.productName && use.productName.text !== use.recipeName.text) {
+    parts.push(use.productName.text)
   }
-  if (use.utensilName) {
-    parts.push(use.utensilName.text)
+  for (const relation of use.relations) {
+    if (relation.groupName) {
+      parts.push(relation.groupName.text)
+    }
   }
-  if (use.machineName) {
-    parts.push(use.machineName.text)
+  for (const equipment of use.equipment) {
+    parts.push(equipment.displayName.text)
   }
   return parts.join(' · ')
+}
+
+function hasUnresolvedPtBr(names: Array<{ ptBrResolved: boolean } | null>): boolean {
+  return names.some((name) => name !== null && !name.ptBrResolved)
+}
+
+function hasMissingIcon(icons: Array<{ status: string } | null>): boolean {
+  return icons.some((icon) => icon?.status === 'missing')
+}
+
+function productionTitle(kind: string, text: (typeof copy)[UiLanguage]): string {
+  if (kind === 'processing') {
+    return text.processingKind
+  }
+  if (kind === 'crafting') {
+    return text.craftingKind
+  }
+  return text.productionTitle
 }
 
 export function ItemSheetScreen({
@@ -179,49 +199,114 @@ export function ItemSheetScreen({
           ) : null}
         </section>
 
-        {item.producingRecipes.length > 0 ? (
-          <section className="sheet-block sheet-block-production">
-            <h2>{text.productionTitle}</h2>
-            <ul className="use-list">
-              {item.producingRecipes.map((entry, index) => {
-                const controlKey = productionControlKey(index)
-                return (
-                  <li key={entry.recipeId}>
-                    <button
-                      className="production-button"
-                      type="button"
-                      data-sheet-control={controlKey}
-                      onClick={() => onOpenRecipe(entry.recipeId, controlKey)}
-                    >
-                      <CatalogIcon
-                        icon={entry.recipeIcon}
-                        name={entry.recipeName.text}
-                        language={language}
-                      />
-                      <span className="production-button-body">
-                        <span className="search-result-name">{entry.recipeName.text}</span>
-                        {language === 'pt-BR' && !entry.recipeName.ptBrResolved ? (
+        {item.producingRecipes.map((entry, index) => {
+          const controlKey = productionControlKey(index)
+          return (
+            <section
+              className="sheet-block sheet-block-production"
+              key={`${entry.kind}:${entry.recipeId}`}
+            >
+              <h2>{productionTitle(entry.kind, text)}</h2>
+              <button
+                className="production-button"
+                type="button"
+                data-sheet-control={controlKey}
+                onClick={() => onOpenRecipe(entry.recipeId, controlKey)}
+              >
+                <CatalogIcon
+                  icon={entry.recipeIcon}
+                  name={entry.recipeName.text}
+                  language={language}
+                />
+                <span className="production-button-body">
+                  <span className="search-result-name">{entry.recipeName.text}</span>
+                  {language === 'pt-BR' && !entry.recipeName.ptBrResolved ? (
+                    <span className="alert">{text.ptBrUnconfirmed}</span>
+                  ) : null}
+                  {entry.recipeIcon.status === 'missing' ? (
+                    <span className="alert">{text.iconMissing}</span>
+                  ) : null}
+                  {entry.recipeIds.length > 1 ? (
+                    <span className="search-result-meta">{text.productionMultiple}</span>
+                  ) : null}
+                  <span className="search-result-meta">{text.useOpensRecipe}</span>
+                </span>
+              </button>
+              {entry.methods.map((method) => (
+                <div className="production-method" key={method.recipeId}>
+                  <ul className="production-ingredient-list">
+                    {method.ingredients.map((ingredient, ingredientIndex) => (
+                      <li
+                        className="production-ingredient"
+                        key={`${method.recipeId}-${ingredientIndex}`}
+                      >
+                        {ingredient.kind === 'alternative' && ingredient.alternatives?.length ? (
+                          ingredient.alternatives.map((alternative) => (
+                            <CatalogIcon
+                              key={alternative.id}
+                              icon={alternative.icon}
+                              name={alternative.displayName.text}
+                              language={language}
+                            />
+                          ))
+                        ) : (
+                          <CatalogIcon
+                            icon={ingredient.icon}
+                            name={ingredient.displayName.text}
+                            language={language}
+                          />
+                        )}
+                        <span className="production-ingredient-name">
+                          {ingredient.displayName.text} · {ingredient.quantity}
+                        </span>
+                        {language === 'pt-BR' &&
+                        hasUnresolvedPtBr([
+                          ingredient.displayName,
+                          ...(ingredient.alternatives?.map((entry) => entry.displayName) ?? []),
+                        ]) ? (
                           <span className="alert">{text.ptBrUnconfirmed}</span>
                         ) : null}
-                        {entry.recipeIcon.status === 'missing' ? (
+                        {hasMissingIcon([
+                          ingredient.icon,
+                          ...(ingredient.alternatives?.map((entry) => entry.icon) ?? []),
+                        ]) ? (
                           <span className="alert">{text.iconMissing}</span>
                         ) : null}
-                        {entry.recipeIds.length > 1 ? (
-                          <span className="search-result-meta">{text.productionMultiple}</span>
-                        ) : null}
-                        <span className="search-result-meta">{text.useOpensRecipe}</span>
-                      </span>
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-          </section>
-        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                  {method.equipment.length > 0 ? (
+                    <p className="production-equipment">
+                      {method.equipment.map((equipment, equipmentIndex) => (
+                        <span
+                          className="production-equipment-item"
+                          key={`${equipment.kind}:${equipmentIndex}`}
+                        >
+                          <CatalogIcon
+                            icon={equipment.icon}
+                            name={equipment.displayName.text}
+                            language={language}
+                          />
+                          <span>{equipment.displayName.text}</span>
+                          {language === 'pt-BR' && !equipment.displayName.ptBrResolved ? (
+                            <span className="alert">{text.ptBrUnconfirmed}</span>
+                          ) : null}
+                          {equipment.icon.status === 'missing' ? (
+                            <span className="alert">{text.iconMissing}</span>
+                          ) : null}
+                        </span>
+                      ))}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
+            </section>
+          )
+        })}
 
         <section className="sheet-block sheet-block-uses">
           <h2>{text.usesTitle}</h2>
-          {item.uses.length === 0 ? (
+          {item.uses.length === 0 && item.artisanUses.every((use) => use.recipeLinked) ? (
             <p className="body-text">{text.noRecipeUse}</p>
           ) : (
             <ul className="use-list">
@@ -234,39 +319,40 @@ export function ItemSheetScreen({
                     onClick={() => onOpenRecipe(use.recipeId, usesControlKey(index))}
                   >
                     <CatalogIcon icon={use.recipeIcon} name={use.recipeName.text} language={language} />
-                    {use.groupIcon ? (
+                    {use.relations
+                      .filter((relation) => relation.groupIcon !== null)
+                      .map((relation) => (
+                        <CatalogIcon
+                          key={`group:${relation.groupId}`}
+                          icon={relation.groupIcon ?? { status: 'missing' }}
+                          name={relation.groupName?.text ?? ''}
+                          language={language}
+                        />
+                      ))}
+                    {use.equipment.map((equipment) => (
                       <CatalogIcon
-                        icon={use.groupIcon}
-                        name={use.groupName?.text ?? ''}
+                        key={`${equipment.kind}:${equipment.id}`}
+                        icon={equipment.icon}
+                        name={equipment.displayName.text}
                         language={language}
                       />
-                    ) : null}
-                    {use.utensilIcon ? (
-                      <CatalogIcon
-                        icon={use.utensilIcon}
-                        name={use.utensilName?.text ?? ''}
-                        language={language}
-                      />
-                    ) : null}
-                    {use.machineIcon ? (
-                      <CatalogIcon
-                        icon={use.machineIcon}
-                        name={use.machineName?.text ?? ''}
-                        language={language}
-                      />
-                    ) : null}
+                    ))}
                     <span className="use-button-body">
                       <span className="search-result-name">{recipeUseLabel(use)}</span>
                       {language === 'pt-BR' &&
-                      (!use.recipeName.ptBrResolved ||
-                        (use.groupName && !use.groupName.ptBrResolved) ||
-                        (use.utensilName && !use.utensilName.ptBrResolved) ||
-                        (use.machineName && !use.machineName.ptBrResolved)) ? (
+                      hasUnresolvedPtBr([
+                        use.recipeName,
+                        use.productName,
+                        ...use.relations.map((relation) => relation.groupName),
+                        ...use.equipment.map((equipment) => equipment.displayName),
+                      ]) ? (
                         <span className="alert">{text.ptBrUnconfirmed}</span>
                       ) : null}
-                      {[use.recipeIcon, use.groupIcon, use.utensilIcon, use.machineIcon].some(
-                        (icon) => icon?.status === 'missing',
-                      ) ? (
+                      {hasMissingIcon([
+                        use.recipeIcon,
+                        ...use.relations.map((relation) => relation.groupIcon),
+                        ...use.equipment.map((equipment) => equipment.icon),
+                      ]) ? (
                         <span className="alert">{text.iconMissing}</span>
                       ) : null}
                       <span className="search-result-meta">{text.useOpensRecipe}</span>
@@ -274,23 +360,34 @@ export function ItemSheetScreen({
                   </button>
                 </li>
               ))}
+              {item.artisanUses
+                .filter((use) => !use.recipeLinked)
+                .map((use, index) => (
+                  <li key={`artisan:${use.productItemId}:${use.machineTermId}:${index}`}>
+                    <p className="body-text artisan-info">
+                      <CatalogIcon
+                        icon={use.productIcon}
+                        name={use.productName.text}
+                        language={language}
+                      />
+                      <CatalogIcon
+                        icon={use.machineIcon}
+                        name={use.machineName.text}
+                        language={language}
+                      />
+                      <span className="artisan-info-body">
+                        <span className="search-result-name">
+                          {use.productName.text} · {use.machineName.text}
+                        </span>
+                        <span className="search-result-meta">{text.artisanInfo}</span>
+                      </span>
+                    </p>
+                  </li>
+                ))}
             </ul>
           )}
         </section>
       </div>
-
-      <section className="sheet-block">
-        <h2>{text.artisanTitle}</h2>
-        {!item.artisanInformed ? <p className="alert">{text.artisanMissing}</p> : null}
-        {item.artisanUses.map((use) => (
-          <p className="body-text artisan-row" key={`${use.machineName.text}-${use.productName.text}`}>
-            <CatalogIcon icon={use.productIcon} name={use.productName.text} language={language} />
-            <span>
-              {use.productName.text} · {use.machineName.text}
-            </span>
-          </p>
-        ))}
-      </section>
 
       <div className="sheet-grid">
         <section className="sheet-block">

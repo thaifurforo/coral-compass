@@ -1,0 +1,235 @@
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { expect, test } from 'vitest'
+import { createFileCatalogReader } from '../repository/catalog-file-reader.ts'
+import { createMemoryPersonalStorage } from '../repository/memory-storage.ts'
+import { clearAppSession, rememberAppSession } from '../runtime/app-session.ts'
+import { startApp } from '../runtime/start-app.ts'
+import { t216Catalog } from './t216-fixture.ts'
+import type { CatalogDocument } from '../types/catalog.ts'
+import { copy } from '../ui/copy.ts'
+
+const seedRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'catalog')
+const itemScreenPath = '../ui/item-sheet.tsx'
+
+async function startedSeed() {
+  const started = await startApp({
+    catalogReader: createFileCatalogReader(seedRoot),
+    personalStorage: createMemoryPersonalStorage(),
+  })
+  if (!started.ok) throw new Error('Catálogo indisponível')
+  return started
+}
+
+async function renderItem(itemId: string, language: 'pt-BR' | 'en'): Promise<string> {
+  const { ItemSheetScreen } = await import(itemScreenPath)
+  const started = await startedSeed()
+  return renderToStaticMarkup(
+    createElement(ItemSheetScreen, {
+      itemId,
+      language,
+      started,
+      onStartedChange: () => undefined,
+      onBack: () => undefined,
+      onOpenRecipe: () => undefined,
+    }),
+  )
+}
+
+async function renderFixtureItem(
+  catalog: CatalogDocument,
+  itemId: string,
+  language: 'pt-BR' | 'en',
+): Promise<string> {
+  const { ItemSheetScreen } = await import(itemScreenPath)
+  const started = await startedSeed()
+  rememberAppSession({ catalog, language, personalState: started.personalState })
+  try {
+    return renderToStaticMarkup(
+      createElement(ItemSheetScreen, {
+        itemId,
+        language,
+        started,
+        onStartedChange: () => undefined,
+        onBack: () => undefined,
+        onOpenRecipe: () => undefined,
+      }),
+    )
+  } finally {
+    clearAppSession()
+  }
+}
+
+function section(html: string, className: string): string {
+  const match = html.match(new RegExp(`<section class="[^"]*${className}[^"]*">[\\s\\S]*?</section>`))
+  return match?.[0] ?? ''
+}
+
+test('T-216: título e conteúdo de produção seguem o tipo em pt-BR e inglês', async () => {
+  for (const language of ['pt-BR', 'en'] as const) {
+    const chard = language === 'pt-BR'
+      ? { item: 'Acelga salteada', title: 'Produção na cozinha', ingredient: 'Acelga', group: 'Qualquer Óleo', equipment: 'Frigideira de ferro' }
+      : { item: 'Sauteed chard', title: 'Cooking production', ingredient: 'Chard', group: 'Any oil', equipment: 'Skillet' }
+    const chardHtml = await renderItem('sauteed-chard', language)
+    const chardProduction = section(chardHtml, 'sheet-block-production')
+    expect(chardProduction).toContain(`<h2>${chard.title}</h2>`)
+    expect(chardProduction).toContain('class="production-button"')
+    expect(chardProduction).toContain('data-sheet-control="production:0"')
+    expect(chardProduction).toContain(chard.item)
+    expect(chardProduction).toContain(`${chard.ingredient} · 1`)
+    expect(chardProduction).toContain(`${chard.group} · 1`)
+    expect(chardProduction).toContain(chard.equipment)
+    expect(chardProduction).toContain('/catalog/icons/chard.png')
+    expect(chardProduction).toContain('/catalog/icons/any-oil.png')
+    expect(chardProduction).toContain('/catalog/icons/skillet.png')
+    expect(chardProduction).not.toContain(copy[language].inStock)
+
+    const kimchi = language === 'pt-BR'
+      ? { title: 'Processamento', ingredient: 'Abóbora em Conserva', equipment: 'Barril de envelhecimento' }
+      : { title: 'Processing', ingredient: 'Pickled pumpkin', equipment: 'Aging barrel' }
+    const kimchiHtml = await renderItem('pumpkin-kimchi', language)
+    const kimchiProduction = section(kimchiHtml, 'sheet-block-production')
+    expect(kimchiProduction).toContain(`<h2>${kimchi.title}</h2>`)
+    expect(kimchiProduction).toContain(`${kimchi.ingredient} · 1`)
+    expect(kimchiProduction).toContain('/catalog/icons/pickled-pumpkin.png')
+    expect(kimchiProduction).toContain(kimchi.equipment)
+    expect(kimchiProduction).toContain('/catalog/icons/aging-barrel.png')
+    expect(kimchiProduction).not.toContain(copy[language].productionTitle)
+    expect(kimchiHtml).not.toContain(copy[language].cookingKind === 'Cozinha' ? '<h2>Produção na cozinha</h2>' : '<h2>Cooking production</h2>')
+
+    const apiary = language === 'pt-BR'
+      ? { title: 'Criação', wood: 'Madeira', ore: 'Minério de bronze' }
+      : { title: 'Crafting', wood: 'Wood', ore: 'Bronze ore' }
+    const apiaryHtml = await renderItem('bee-house', language)
+    const apiaryProduction = section(apiaryHtml, 'sheet-block-production')
+    expect(apiaryProduction).toContain(`<h2>${apiary.title}</h2>`)
+    expect(apiaryProduction).toContain(`${apiary.wood} · 50`)
+    expect(apiaryProduction).toContain(`${apiary.ore} · 15`)
+    expect(apiaryProduction).toContain('/catalog/icons/wood.png')
+    expect(apiaryProduction).toContain('/catalog/icons/bronze-ore.png')
+    expect(apiaryProduction).not.toContain('production-equipment')
+    expect(apiaryProduction).not.toContain(copy[language].utensilTitle)
+    expect(apiaryProduction).not.toContain(copy[language].machineTitle)
+  }
+})
+
+test('T-216: Usos mostra Kimchi uma vez, sem bloco Uso artesanal, preservando processamento e links', async () => {
+  for (const language of ['pt-BR', 'en'] as const) {
+    const kimchi = language === 'pt-BR' ? 'Kimchi de Abóbora' : 'Pumpkin kimchi'
+    const equipment = language === 'pt-BR' ? 'Barril de envelhecimento' : 'Aging barrel'
+    const html = await renderItem('pickled-pumpkin', language)
+    const uses = section(html, 'sheet-block-uses')
+
+    expect(html).not.toContain(copy[language].artisanTitle)
+    expect(html).not.toContain('artisan-row')
+    expect(uses).toContain('<h2>Usos</h2>'.replace('Usos', language === 'pt-BR' ? 'Usos' : 'Uses'))
+    expect(uses.match(/class="use-button"/g) ?? []).toHaveLength(1)
+    expect(uses).toContain('data-sheet-control="use:0"')
+    expect(uses).not.toContain('data-sheet-control="use:1"')
+    expect(uses).toContain(kimchi)
+    expect(uses).toContain(equipment)
+    expect(uses).toContain('/catalog/icons/aging-barrel.png')
+    expect(uses).toContain(copy[language].useOpensRecipe)
+    expect(uses).not.toContain(copy[language].noRecipeUse)
+  }
+})
+
+test('T-216: fato artesanal sem receita aparece em Usos como informação sem link', async () => {
+  for (const language of ['pt-BR', 'en'] as const) {
+    const html = await renderFixtureItem(t216Catalog(), 'artisan-item', language)
+    const uses = section(html, 'sheet-block-uses')
+    const names = language === 'pt-BR'
+      ? { linked: 'Produto ligado', unlinked: 'Produto sem receita', machineA: 'Máquina A', machineB: 'Máquina B' }
+      : { linked: 'Linked product', unlinked: 'Unlinked product', machineA: 'Machine A', machineB: 'Machine B' }
+
+    expect(html).not.toContain(copy[language].artisanTitle)
+    expect(uses.match(/<button/g) ?? []).toHaveLength(1)
+    expect(uses).toContain(names.linked)
+    expect(uses).toContain(names.machineA)
+    expect(uses).toContain(names.unlinked)
+    expect(uses).toContain(names.machineB)
+    expect(uses).toContain('artisan-info')
+    expect(uses).not.toContain(copy[language].noRecipeUse)
+  }
+})
+
+test('T-216: Resina tem um controle por destino e mantém os três métodos com seus ingredientes e equipamento', async () => {
+  for (const language of ['pt-BR', 'en'] as const) {
+    const names = language === 'pt-BR'
+      ? { trees: ['Pinheiro', 'Álamo', 'Mogno'], machine: 'Extrator de seiva' }
+      : { trees: ['Pine tree', 'Poplar tree', 'Mahogany tree'], machine: 'Tap' }
+    const html = await renderItem('resin', language)
+    const production = section(html, 'sheet-block-production')
+
+    expect(production.match(/class="production-button"/g) ?? []).toHaveLength(1)
+    expect(production).toContain('data-sheet-control="production:0"')
+    expect(production).not.toContain('data-sheet-control="production:1"')
+    expect(production).toContain(copy[language].productionMultiple)
+    expect(production.match(/class="production-method"/g) ?? []).toHaveLength(3)
+    for (const tree of names.trees) {
+      expect(production).toContain(`${tree} · 1`)
+    }
+    expect(production.match(/Extrator de seiva|Tap/g)?.length ?? 0).toBeGreaterThanOrEqual(3)
+    expect(production).toContain('/catalog/icons/pine-cone.png')
+    expect(production).toContain('/catalog/icons/poplar-seeds.png')
+    expect(production).toContain('/catalog/icons/mahogany-seeds.png')
+    expect(production).toContain('/catalog/icons/tap.png')
+
+    const uses = section(html, 'sheet-block-uses')
+    expect(uses).toContain(language === 'pt-BR' ? 'Barril de envelhecimento' : 'Aging barrel')
+    expect(uses).toContain(language === 'pt-BR' ? 'Barril de envelhecimento' : 'Aging barrel')
+    for (const content of [production, uses]) {
+      expect(content).not.toContain(copy[language].inStock)
+      expect(content).not.toContain(copy[language].ownedUtensil)
+      expect(content).not.toContain(copy[language].missingUtensil)
+      expect(content).not.toContain(copy[language].ownedMachine)
+      expect(content).not.toContain(copy[language].missingMachine)
+      expect(content).not.toContain(copy[language].recipesReady)
+      expect(content).not.toContain(copy[language].recipesAlmost)
+      expect(content).not.toContain(copy[language].recipesBlocked)
+    }
+  }
+})
+
+test('T-216: alternativas de ingrediente aparecem com nome, quantidade e ícones sem misturar com outros métodos', async () => {
+  const html = await renderItem('scrap', 'pt-BR')
+  const production = section(html, 'sheet-block-production')
+
+  expect(production).toContain('Processamento')
+  expect(production).toContain('Lixo ou Panfleto · 2')
+  expect(production).toContain('/catalog/icons/trash.png')
+  expect(production).toContain('/catalog/icons/flyer.png')
+  expect(production).toContain('Máquina de reciclagem')
+  expect(production).toContain('/catalog/icons/recycling-machine.png')
+  expect(production).not.toContain('Pinheiro')
+})
+
+test('T-216: homônimos continuam separados na produção e nos usos da ficha', async () => {
+  const catalog = t216Catalog()
+  for (const language of ['pt-BR', 'en'] as const) {
+    const twinA = await renderFixtureItem(catalog, 'twin-a', language)
+    const twinB = await renderFixtureItem(catalog, 'twin-b', language)
+    const productionA = section(twinA, 'sheet-block-production')
+    const productionB = section(twinB, 'sheet-block-production')
+    const usesA = section(twinA, 'sheet-block-uses')
+    const usesB = section(twinB, 'sheet-block-uses')
+
+    expect(productionA).toContain(language === 'pt-BR' ? 'Criação gêmea' : 'Twin craft')
+    expect(productionA).not.toContain(language === 'pt-BR' ? 'Cozinha gêmea' : 'Twin cook')
+    expect(productionB).toContain(language === 'pt-BR' ? 'Cozinha gêmea' : 'Twin cook')
+    expect(productionB).not.toContain(language === 'pt-BR' ? 'Criação gêmea' : 'Twin craft')
+    expect(usesA).toContain(language === 'pt-BR' ? 'Consome A' : 'Consume A')
+    expect(usesA).not.toContain(language === 'pt-BR' ? 'Consome B' : 'Consume B')
+    expect(usesB).toContain(language === 'pt-BR' ? 'Consome B' : 'Consume B')
+    expect(usesB).not.toContain(language === 'pt-BR' ? 'Consome A' : 'Consume A')
+  }
+})
+
+test('T-216: Usos e produção não usam superfícies de cor diferentes no CSS', () => {
+  const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'ui', 'index.css'), 'utf8')
+  expect(css).not.toMatch(/\.sheet-block-uses\s*\{[^}]*background/)
+  expect(css).not.toMatch(/\.sheet-block-production\s*\{[^}]*background/)
+})
