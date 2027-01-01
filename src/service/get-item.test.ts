@@ -488,7 +488,7 @@ test('CA-13: o nome do grupo e da receita segue o idioma', () => {
       if (entry.id === 'any-vegetable') {
         return { ...entry, namePtBr: 'Qualquer vegetal-fixture', ptBrStatus: 'confirmed' }
       }
-      if (entry.id === 'recipe-fish-soup') {
+      if (entry.id === 'fish-soup') {
         return { ...entry, namePtBr: 'Sopa-fixture', ptBrStatus: 'confirmed' }
       }
       return entry

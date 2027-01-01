@@ -779,6 +779,10 @@ h1 {
   background: var(--rose-soft);
 }
 
+.sheet-block-production {
+  background: var(--sky-soft);
+}
+
 .price-table {
   width: 100%;
   border-collapse: collapse;
@@ -810,6 +814,7 @@ h1 {
 }
 
 .use-button,
+.production-button,
 .ingredient-row,
 .artisan-row {
   display: flex;
@@ -817,7 +822,8 @@ h1 {
   gap: 8px;
 }
 
-.use-button {
+.use-button,
+.production-button {
   width: 100%;
   padding: 12px;
   border: 1px solid var(--line);
@@ -828,7 +834,8 @@ h1 {
   cursor: pointer;
 }
 
-.use-button-body {
+.use-button-body,
+.production-button-body {
   display: flex;
   flex-direction: column;
   gap: 4px;

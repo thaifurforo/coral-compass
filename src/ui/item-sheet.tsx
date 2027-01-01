@@ -47,6 +47,10 @@ function usesControlKey(index: number): string {
   return sheetControlKey('use', index)
 }
 
+function productionControlKey(index: number): string {
+  return sheetControlKey('production', index)
+}
+
 function recipeUseLabel(use: ItemSheet['uses'][number]): string {
   const parts = [use.recipeName.text]
   if (use.groupName) {
@@ -174,6 +178,43 @@ export function ItemSheetScreen({
             </table>
           ) : null}
         </section>
+
+        {item.producingRecipes.length > 0 ? (
+          <section className="sheet-block sheet-block-production">
+            <h2>{text.productionTitle}</h2>
+            <ul className="use-list">
+              {item.producingRecipes.map((entry, index) => {
+                const controlKey = productionControlKey(index)
+                return (
+                  <li key={entry.recipeId}>
+                    <button
+                      className="production-button"
+                      type="button"
+                      data-sheet-control={controlKey}
+                      onClick={() => onOpenRecipe(entry.recipeId, controlKey)}
+                    >
+                      <CatalogIcon
+                        icon={entry.recipeIcon}
+                        name={entry.recipeName.text}
+                        language={language}
+                      />
+                      <span className="production-button-body">
+                        <span className="search-result-name">{entry.recipeName.text}</span>
+                        {language === 'pt-BR' && !entry.recipeName.ptBrResolved ? (
+                          <span className="alert">{text.ptBrUnconfirmed}</span>
+                        ) : null}
+                        {entry.recipeIcon.status === 'missing' ? (
+                          <span className="alert">{text.iconMissing}</span>
+                        ) : null}
+                        <span className="search-result-meta">{text.useOpensRecipe}</span>
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        ) : null}
 
         <section className="sheet-block sheet-block-uses">
           <h2>{text.usesTitle}</h2>
