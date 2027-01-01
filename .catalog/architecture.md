@@ -119,7 +119,9 @@ Sem sessão iniciada, `status` é `idle` e `hits` fica vazio. Sem texto na query
 
 ### `getItem`
 Entrada: `{ itemId: string }`
-Saída: ficha com preços, acesso às receitas de cozinha que produzem o item individual, usos como ingrediente, museu, ofertas, preferência de vender ou manter, presentes de NPC (NPC, grau e nomes já resolvidos no idioma atual, filtrados pelo escopo de presentes), aviso de leitura de save quando o escopo for `save-known` e a leitura ainda não existir nesta release, quantidade em estoque, referência do ícone do item e dos nomes de receita, grupo e utensílio mostrados, e fatos ausentes marcados como não informados. O Service resolve os vínculos de produção por `outputItemId`, sem repetir o mesmo id de receita, e reúne os métodos num único acesso à ficha de produto; não confunde produção com uso por nome ou grupo. Quantidade ausente no estado pessoal vale zero.
+Saída: ficha com preços, produção de cozinha, processamento e Criação por tipo e método, usos como ingrediente, museu, ofertas, preferência de vender ou manter, presentes de NPC (NPC, grau e nomes já resolvidos no idioma atual, filtrados pelo escopo de presentes), aviso de leitura de save quando o escopo for `save-known` e a leitura ainda não existir nesta release, quantidade em estoque, nomes e referências de ícones do catálogo e fatos ausentes marcados como não informados. O Service identifica a produção individual por `outputItemId`, preserva ingredientes, quantidades e equipamentos de cada método e resolve usos diretos ou por grupo. Usos de receitas com o mesmo destino são reunidos; fatos artesanais sem receita correspondente permanecem informativos, sem link inventado. A UI apresenta esses fatos no único bloco Usos. Quantidade ausente no estado pessoal vale zero.
+
+O Service mantém os métodos nos blocos de seus tipos e identifica um único acesso de produção por destino, inclusive quando tipos diferentes produzem o mesmo item. A ficha de produto reúne os métodos pelo ID do produto. Em Usos, as relações diretas e por grupo são preservadas; quando ambas coexistem no mesmo destino, a interface identifica as duas.
 Erro: item inexistente.
 
 ### `listGiftNpcs`

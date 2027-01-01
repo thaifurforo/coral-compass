@@ -342,6 +342,8 @@ Nenhuma.
 
 ## Acesso à produção de cozinha e nome da acelga (issue 213)
 
+Registro histórico da issue 213: a issue 216 amplia o acesso de produção para processamento e Criação, conforme o contrato atual em [interface.md](../interface.md). Os itens seguintes preservam a decisão anterior, não o limite atual.
+
 - A ficha do item oferece em "Produção na cozinha" / "Cooking production" um único acesso à ficha do produto individual de cozinha, sem duplicar vínculos. Se houver várias receitas, o acesso avisa "Este item pode ser obtido por mais de uma receita." / "This item can be obtained from more than one recipe.", e a ficha de produto reúne os métodos válidos.
 - "Usos" continua reservado às receitas em que o item é ingrediente, inclusive por grupo; o caminho da receita para o item produzido permanece. O bloco de produção não amplia esse acesso a receitas de Criação ou processamento.
 - Para `recipe-sauteed-chard`, Busca, Receitas e ficha da receita exibem e encontram **Acelga salteada** em pt-BR; o nome canônico em inglês é preservado. O nome anterior "Acelga Refogada" não precisa ser alternativa de busca. Os registros anteriores deste documento e de `refatoracao-catalogo.md` conservam o contexto histórico, não o nome atual de exibição.
