@@ -16,6 +16,7 @@ import { resolveDisplayName } from './display-name.ts'
 import { defaultGiftPersonalFields } from './gift-consult.ts'
 import { getItem } from './get-item.ts'
 import { getRecipe as getLegacyRecipe } from './get-recipe.ts'
+import { canonicalRecipeTermId } from './recipe-term.ts'
 import { getRecipe, getRecipeProduct, listRecipeProducts, searchRecipes } from './recipes.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -305,6 +306,7 @@ test.each(['pt-BR', 'en'] as const)(
     expect(itemSheet.item.producingRecipes).toEqual([
       {
         recipeId,
+        recipeIds: [recipeId],
         recipeName: {
           text: expected,
           language,
@@ -320,6 +322,27 @@ test.each(['pt-BR', 'en'] as const)(
     expect(itemSheet.item.uses).toEqual([])
   },
 )
+
+test('T-213: a decisão da Acelga salteada preserva a tradução original como evidência no catálogo', () => {
+  const recipe = publicCatalog.recipes.find((entry) => entry.id === 'recipe-sauteed-chard')
+  if (!recipe) throw new Error('Receita ausente.')
+  const recipeTerm = publicCatalog.terms.find((entry) => entry.id === 'recipe-sauteed-chard')
+  const itemTerm = publicCatalog.terms.find((entry) => entry.id === 'sauteed-chard')
+
+  expect(canonicalRecipeTermId(publicCatalog, recipe)).toBe('sauteed-chard')
+  expect(recipeTerm).toMatchObject({
+    nameEn: 'Sauteed chard',
+    namePtBr: 'Acelga Refogada',
+    ptBrStatus: 'confirmed',
+    sourceId: 'game-text-coral-island',
+  })
+  expect(itemTerm).toMatchObject({
+    nameEn: 'Sauteed chard',
+    namePtBr: 'Acelga salteada',
+    ptBrStatus: 'confirmed',
+    sourceId: 'game-text-coral-island',
+  })
+})
 
 test('T-213: o nome antigo do prato não volta como alias na busca em português', () => {
   expect(searchRecipes({ catalog: publicCatalog, query: 'Acelga Refogada', language: 'pt-BR' })).toEqual({
@@ -431,7 +454,7 @@ test('T-213: item existente sem produção de cozinha não ganha receitas produt
 })
 
 test.each(['pt-BR', 'en'] as const)(
-  'T-213: métodos múltiplos são preservados e deduplicados por ID da receita em %s',
+  'T-213: métodos múltiplos do mesmo produto usam um acesso agregado e preservam todos na ficha em %s',
   (language) => {
     const catalog = edgeCatalog()
     const expected = language === 'pt-BR'
@@ -444,17 +467,13 @@ test.each(['pt-BR', 'en'] as const)(
 
     const itemSheet = getItem({ catalog: withDuplicate, itemId: 'stew', language })
     if (!itemSheet.ok) throw new Error('Ficha de ensopado ausente.')
-    expect(itemSheet.item.producingRecipes.map((entry) => entry.recipeId)).toEqual([
-      'cooking-a',
-      'cooking-b',
-    ])
-    expect(itemSheet.item.producingRecipes.map((entry) => entry.recipeName)).toEqual([
-      expect.objectContaining(expected),
-      expect.objectContaining(expected),
-    ])
-    expect(itemSheet.item.producingRecipes.map((entry) => entry.recipeIcon)).toEqual([
-      { status: 'informed', path: '/catalog/icons/recipe-stew-old.png' },
-      { status: 'informed', path: '/catalog/icons/recipe-stew-variant.png' },
+    expect(itemSheet.item.producingRecipes).toEqual([
+      {
+        recipeId: 'cooking-a',
+        recipeIds: ['cooking-a', 'cooking-b'],
+        recipeName: expect.objectContaining(expected),
+        recipeIcon: { status: 'informed', path: '/catalog/icons/stew-item.png' },
+      },
     ])
     expect(itemSheet.item.uses.map((entry) => entry.recipeId)).toEqual(['recipe-serving'])
     expect(itemSheet.item.uses[0]?.recipeName.text)
@@ -463,12 +482,16 @@ test.each(['pt-BR', 'en'] as const)(
     const product = getRecipeProduct({ catalog, recipeId: 'cooking-b', language })
     if (!product.ok) throw new Error('Produto de ensopado ausente.')
     expect(product.product.displayName).toEqual(expect.objectContaining(expected))
+    expect(product.product.icon).toEqual({ status: 'informed', path: '/catalog/icons/stew-item.png' })
     expect(product.product.blocks.flat().map((method) => method.id)).toEqual([
       'cooking-a',
       'cooking-b',
     ])
+    const methodNames = language === 'pt-BR'
+      ? ['Ensopado antigo', 'Ensopado variante']
+      : ['Hearty stew', 'Hearty stew']
     expect(product.product.blocks.flat().map((method) => method.displayName.text))
-      .toEqual([expected.text, expected.text])
+      .toEqual(methodNames)
 
     const listed = productRows(
       listRecipeProducts({ catalog, language, query: expected.text, kind: 'cooking', personalState: emptyState() }),
@@ -477,37 +500,142 @@ test.each(['pt-BR', 'en'] as const)(
     expect(stew?.displayName).toEqual(expect.objectContaining(expected))
     expect(stew?.id === 'cooking-a' || stew?.id === 'cooking-b').toBe(true)
 
-    const oldName = language === 'pt-BR' ? 'Ensopado variante' : 'Other house special'
-    expect(searchRecipes({ catalog, query: oldName, language }).hits.map((hit) => hit.id))
-      .not.toContain('cooking-b')
+    const methodName = language === 'pt-BR' ? 'Ensopado variante' : 'Hearty stew'
+    expect(searchRecipes({ catalog, query: methodName, language }).hits.map((hit) => hit.id))
+      .toContain('cooking-b')
+    expect(searchRecipes({ catalog, query: expected.text, language }).hits.map((hit) => hit.id))
+      .toEqual(expect.arrayContaining(['cooking-a', 'cooking-b']))
   },
 )
 
 test.each(['pt-BR', 'en'] as const)(
-  'T-213: homônimos com IDs distintos continuam separados em %s',
+  'T-213: divergência não aprovada em %s mantém nome, busca e vínculo com o termo original da receita',
   (language) => {
     const catalog = edgeCatalog()
-    const expected = language === 'pt-BR' ? 'Especial da casa' : 'House special'
+    const recipeName = language === 'pt-BR' ? 'Especial velho A' : 'Old house special'
+    const itemName = language === 'pt-BR' ? 'Especial da casa' : 'House special'
+    const recipe = catalog.recipes.find((entry) => entry.id === 'recipe-dish-a')
+    if (!recipe) throw new Error('Receita divergente ausente.')
+
+    expect(canonicalRecipeTermId(catalog, recipe)).toBe('recipe-dish-a')
+
+    const sheet = getRecipe({ catalog, recipeId: 'recipe-dish-a', language })
+    expect(sheet.ok && sheet.recipe.displayName.text).toBe(recipeName)
+    const legacy = getLegacyRecipe({ catalog, recipeId: 'recipe-dish-a', language })
+    expect(legacy.ok && legacy.recipe.displayName.text).toBe(recipeName)
+
+    const product = getRecipeProduct({ catalog, recipeId: 'recipe-dish-a', language })
+    expect(product.ok && product.product.displayName.text).toBe(recipeName)
+
+    const itemSheet = getItem({ catalog, itemId: 'dish-a', language })
+    if (!itemSheet.ok) throw new Error('Ficha do item divergente ausente.')
+    expect(itemSheet.item.displayName.text).toBe(itemName)
+    expect(itemSheet.item.producingRecipes[0]?.recipeName.text).toBe(recipeName)
+    expect(itemSheet.item.producingRecipes[0]?.recipeIds).toEqual(['recipe-dish-a'])
+
+    expect(searchRecipes({ catalog, query: recipeName, language }).hits.map((hit) => hit.id))
+      .toContain('recipe-dish-a')
+    const listed = productRows(
+      listRecipeProducts({ catalog, language, query: recipeName, kind: 'cooking', personalState: emptyState() }),
+    ).find((entry) => entry.key === 'item:dish-a')
+    expect(listed?.displayName.text).toBe(recipeName)
+  },
+)
+
+test('T-213: divergência apenas em inglês preserva o nome original da receita', () => {
+  const catalog = structuredClone(edgeCatalog())
+  const itemTerm = catalog.terms.find((entry) => entry.id === 'dish-a-item')
+  const recipe = catalog.recipes.find((entry) => entry.id === 'recipe-dish-a')
+  if (!itemTerm || !recipe) throw new Error('Termos divergentes ausentes.')
+  itemTerm.namePtBr = 'Especial velho A'
+
+  expect(canonicalRecipeTermId(catalog, recipe)).toBe('recipe-dish-a')
+  const sheet = getRecipe({ catalog, recipeId: 'recipe-dish-a', language: 'en' })
+  expect(sheet.ok && sheet.recipe.displayName.text).toBe('Old house special')
+  const itemSheet = getItem({ catalog, itemId: 'dish-a', language: 'en' })
+  if (!itemSheet.ok) throw new Error('Ficha do item divergente ausente.')
+  expect(itemSheet.item.displayName.text).toBe('House special')
+  expect(itemSheet.item.producingRecipes[0]?.recipeName.text).toBe('Old house special')
+  const legacy = getLegacyRecipe({ catalog, recipeId: 'recipe-dish-a', language: 'en' })
+  expect(legacy.ok && legacy.recipe.displayName.text).toBe('Old house special')
+})
+
+test('T-213: nomes confirmados e editoriais divergentes não se substituem sem decisão aprovada', () => {
+  const editorialSource = {
+    id: 'editorial-teste',
+    name: 'Editorial de teste',
+    kind: 'editorial',
+    capturedAt: '2027-01-01',
+  }
+  const itemEditorial = structuredClone(edgeCatalog())
+  itemEditorial.sources.push(editorialSource)
+  const itemTerm = itemEditorial.terms.find((entry) => entry.id === 'dish-a-item')
+  if (!itemTerm) throw new Error('Termo de item ausente.')
+  itemTerm.namePtBr = 'Especial editorial da casa'
+  itemTerm.ptBrStatus = 'editorial-approved'
+  itemTerm.ptBrSourceId = editorialSource.id
+  itemTerm.ptBrReference = 'Decisão editorial de teste'
+
+  const recipe = itemEditorial.recipes.find((entry) => entry.id === 'recipe-dish-a')
+  if (!recipe) throw new Error('Receita ausente.')
+  expect(canonicalRecipeTermId(itemEditorial, recipe)).toBe('recipe-dish-a')
+  const itemSheet = getItem({ catalog: itemEditorial, itemId: 'dish-a', language: 'pt-BR' })
+  if (!itemSheet.ok) throw new Error('Ficha do item editorial ausente.')
+  expect(itemSheet.item.displayName.text).toBe('Especial editorial da casa')
+  expect(itemSheet.item.producingRecipes[0]?.recipeName.text).toBe('Especial velho A')
+  const sheet = getRecipe({ catalog: itemEditorial, recipeId: 'recipe-dish-a', language: 'pt-BR' })
+  expect(sheet.ok && sheet.recipe.displayName.text).toBe('Especial velho A')
+
+  const recipeEditorial = structuredClone(edgeCatalog())
+  recipeEditorial.sources.push(editorialSource)
+  const recipeTerm = recipeEditorial.terms.find((entry) => entry.id === 'recipe-dish-a')
+  if (!recipeTerm) throw new Error('Termo de receita ausente.')
+  recipeTerm.namePtBr = 'Especial editorial A'
+  recipeTerm.ptBrStatus = 'editorial-approved'
+  recipeTerm.ptBrSourceId = editorialSource.id
+  recipeTerm.ptBrReference = 'Decisão editorial de teste'
+  const editorialRecipe = recipeEditorial.recipes.find((entry) => entry.id === 'recipe-dish-a')
+  if (!editorialRecipe) throw new Error('Receita ausente.')
+
+  expect(canonicalRecipeTermId(recipeEditorial, editorialRecipe)).toBe('recipe-dish-a')
+  const confirmedItem = getItem({ catalog: recipeEditorial, itemId: 'dish-a', language: 'pt-BR' })
+  if (!confirmedItem.ok) throw new Error('Ficha do item confirmado ausente.')
+  expect(confirmedItem.item.displayName.text).toBe('Especial da casa')
+  expect(confirmedItem.item.producingRecipes[0]?.recipeName.text).toBe('Especial editorial A')
+  const editorialSheet = getRecipe({ catalog: recipeEditorial, recipeId: 'recipe-dish-a', language: 'pt-BR' })
+  expect(editorialSheet.ok && editorialSheet.recipe.displayName.text).toBe('Especial editorial A')
+})
+
+test.each(['pt-BR', 'en'] as const)(
+  'T-213: homônimos com IDs distintos continuam separados e com nomes próprios em %s',
+  (language) => {
+    const catalog = edgeCatalog()
+    const expectedA = language === 'pt-BR' ? 'Especial velho A' : 'Old house special'
+    const expectedB = language === 'pt-BR' ? 'Especial velho B' : 'Other house special'
 
     const sheetA = getItem({ catalog, itemId: 'dish-a', language })
     const sheetB = getItem({ catalog, itemId: 'dish-b', language })
     if (!sheetA.ok || !sheetB.ok) throw new Error('Fichas homônimas ausentes.')
     expect(sheetA.item.producingRecipes.map((entry) => entry.recipeId)).toEqual(['recipe-dish-a'])
     expect(sheetB.item.producingRecipes.map((entry) => entry.recipeId)).toEqual(['recipe-dish-b'])
-    expect(sheetA.item.producingRecipes[0]?.recipeName.text).toBe(expected)
-    expect(sheetB.item.producingRecipes[0]?.recipeName.text).toBe(expected)
+    expect(sheetA.item.producingRecipes[0]?.recipeIds).toEqual(['recipe-dish-a'])
+    expect(sheetB.item.producingRecipes[0]?.recipeIds).toEqual(['recipe-dish-b'])
+    expect(sheetA.item.producingRecipes[0]?.recipeName.text).toBe(expectedA)
+    expect(sheetB.item.producingRecipes[0]?.recipeName.text).toBe(expectedB)
 
     const listed = productRows(
-      listRecipeProducts({ catalog, language, query: expected, kind: 'cooking', personalState: emptyState() }),
-    )
+      listRecipeProducts({ catalog, language, kind: 'cooking', personalState: emptyState() }),
+    ).filter((entry) => entry.key === 'item:dish-a' || entry.key === 'item:dish-b')
     expect(listed.map((entry) => entry.key).sort()).toEqual(['item:dish-a', 'item:dish-b'])
-    expect(listed.map((entry) => entry.displayName.text)).toEqual([expected, expected])
+    expect(listed.map((entry) => entry.displayName.text)).toEqual(
+      language === 'en' ? [expectedA, expectedB] : [expectedA, expectedB],
+    )
 
-    const hits = searchRecipes({ catalog, query: expected, language }).hits
+    const hits = searchRecipes({ catalog, query: language === 'pt-BR' ? 'Especial' : 'house special', language }).hits
     expect(hits.filter((hit) => hit.id === 'recipe-dish-a' || hit.id === 'recipe-dish-b'))
       .toMatchObject([
-        { id: 'recipe-dish-a', displayName: { text: expected } },
-        { id: 'recipe-dish-b', displayName: { text: expected } },
+        { id: 'recipe-dish-a', displayName: { text: expectedA } },
+        { id: 'recipe-dish-b', displayName: { text: expectedB } },
       ])
   },
 )

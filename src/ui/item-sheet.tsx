@@ -206,6 +206,9 @@ export function ItemSheetScreen({
                         {entry.recipeIcon.status === 'missing' ? (
                           <span className="alert">{text.iconMissing}</span>
                         ) : null}
+                        {entry.recipeIds.length > 1 ? (
+                          <span className="search-result-meta">{text.productionMultiple}</span>
+                        ) : null}
                         <span className="search-result-meta">{text.useOpensRecipe}</span>
                       </span>
                     </button>

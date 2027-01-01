@@ -107,7 +107,7 @@ function producingRecipesFor(
   item: CatalogItem,
   language: AppLanguage,
 ): ItemProducingRecipe[] {
-  const rows: ItemProducingRecipe[] = []
+  const recipes = []
   const seen = new Set<string>()
 
   for (const recipe of catalog.recipes) {
@@ -118,14 +118,33 @@ function producingRecipesFor(
       continue
     }
     seen.add(recipe.id)
-    rows.push({
-      recipeId: recipe.id,
-      recipeName: displayForTerm(catalog, canonicalRecipeTermId(catalog, recipe), language),
-      recipeIcon: iconForTerm(catalog, recipe.termId),
-    })
+    recipes.push(recipe)
   }
 
-  return rows
+  if (recipes.length === 0) {
+    return []
+  }
+
+  if (recipes.length === 1) {
+    const recipe = recipes[0]
+    return [
+      {
+        recipeId: recipe.id,
+        recipeIds: [recipe.id],
+        recipeName: displayForTerm(catalog, canonicalRecipeTermId(catalog, recipe), language),
+        recipeIcon: iconForTerm(catalog, recipe.termId),
+      },
+    ]
+  }
+
+  return [
+    {
+      recipeId: recipes[0].id,
+      recipeIds: recipes.map((recipe) => recipe.id),
+      recipeName: displayForTerm(catalog, item.termId, language),
+      recipeIcon: iconForTerm(catalog, item.termId),
+    },
+  ]
 }
 
 function artisanFor(

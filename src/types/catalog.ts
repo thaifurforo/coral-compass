@@ -319,6 +319,7 @@ export type ItemRecipeUse = {
 
 export type ItemProducingRecipe = {
   recipeId: string
+  recipeIds: string[]
   recipeName: DisplayName
   recipeIcon: ResolvedGameIcon
 }
