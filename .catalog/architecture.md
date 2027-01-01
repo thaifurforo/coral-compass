@@ -119,7 +119,7 @@ Sem sessão iniciada, `status` é `idle` e `hits` fica vazio. Sem texto na query
 
 ### `getItem`
 Entrada: `{ itemId: string }`
-Saída: ficha com preços, usos, museu, ofertas, preferência de vender ou manter, presentes de NPC (NPC, grau e nomes já resolvidos no idioma atual, filtrados pelo escopo de presentes), aviso de leitura de save quando o escopo for `save-known` e a leitura ainda não existir nesta release, quantidade em estoque, referência do ícone do item e dos nomes de receita, grupo e utensílio mostrados, e fatos ausentes marcados como não informados. Quantidade ausente no estado pessoal vale zero.
+Saída: ficha com preços, acesso às receitas de cozinha que produzem o item individual, usos como ingrediente, museu, ofertas, preferência de vender ou manter, presentes de NPC (NPC, grau e nomes já resolvidos no idioma atual, filtrados pelo escopo de presentes), aviso de leitura de save quando o escopo for `save-known` e a leitura ainda não existir nesta release, quantidade em estoque, referência do ícone do item e dos nomes de receita, grupo e utensílio mostrados, e fatos ausentes marcados como não informados. O Service resolve os vínculos de produção por `outputItemId`, sem repetir o mesmo id de receita, e reúne os métodos num único acesso à ficha de produto; não confunde produção com uso por nome ou grupo. Quantidade ausente no estado pessoal vale zero.
 Erro: item inexistente.
 
 ### `listGiftNpcs`

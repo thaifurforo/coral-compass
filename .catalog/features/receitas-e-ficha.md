@@ -113,6 +113,8 @@ Nenhuma no passo 1.
 **Estado:** aprovado
 **IDs:** RF-FU.1 a RF-FU.21, CA-FU.1 a CA-FU.20 (ver Rastreabilidade); CA-REC.9 a CA-REC.14 (derivados)
 
+> Registro histórico da proposta de ficha única: a issue 213 entrega apenas o acesso às receitas produtoras de cozinha na ficha existente, sem substituir a ficha de receita. A divergência de nome da acelga citada abaixo foi corrigida para exibição; as demais decisões desta seção não são automaticamente dadas como entregues.
+
 ## Objetivo e limite
 
 Uma ficha só, a do item. A ficha da receita deixa de ser tela.
@@ -337,6 +339,13 @@ Nenhuma.
 - O produto entra no melhor dos blocos de disponibilidade que um método completo alcança. Em caso de empate, a linha usa o método com menos faltas; persistindo o empate, mantém a ordem do catálogo.
 - A ficha de receita aberta pela lista ou por um vínculo de Usos mostra todos os métodos do produto. Métodos completos de um ingrediente podem compartilhar um bloco quando máquina, utensílio, rendimento, tempo e desbloqueio são iguais. Cada alternativa mantém sua quantidade e seu estoque. Conjuntos de vários ingredientes ficam separados.
 - Voltar restaura o foco na origem mesmo quando uma alteração de estoque muda o método que representa o produto na lista.
+
+## Acesso à produção de cozinha e nome da acelga (issue 213)
+
+- A ficha do item oferece em "Produção na cozinha" / "Cooking production" um único acesso à ficha do produto individual de cozinha, sem duplicar vínculos. Se houver várias receitas, o acesso avisa "Este item pode ser obtido por mais de uma receita." / "This item can be obtained from more than one recipe.", e a ficha de produto reúne os métodos válidos.
+- "Usos" continua reservado às receitas em que o item é ingrediente, inclusive por grupo; o caminho da receita para o item produzido permanece. O bloco de produção não amplia esse acesso a receitas de Criação ou processamento.
+- Para `recipe-sauteed-chard`, Busca, Receitas e ficha da receita exibem e encontram **Acelga salteada** em pt-BR; o nome canônico em inglês é preservado. O nome anterior "Acelga Refogada" não precisa ser alternativa de busca. Os registros anteriores deste documento e de `refatoracao-catalogo.md` conservam o contexto histórico, não o nome atual de exibição.
+- A substituição do termo de receita pelo do item limita-se ao par de acelga aprovado, identificado pelos termos e nomes esperados; não é uma regra geral para receitas de cozinha. Produtos distintos não devem ser fundidos; nomes legitimamente distintos de receitas e métodos devem continuar identificáveis. A proveniência original dos termos permanece no catálogo.
 
 ## Rastreabilidade
 
