@@ -298,16 +298,14 @@ export function ItemSheetScreen({
                       {use.methods?.map((method) => (
                         <span className="search-result-meta" key={method.recipeId}>{recipeUseLabel(method)}</span>
                       ))}
-                      {language === 'pt-BR' &&
-                      (!use.recipeName.ptBrResolved ||
-                        (use.groupName && !use.groupName.ptBrResolved) ||
-                        (use.utensilName && !use.utensilName.ptBrResolved) ||
-                        (use.machineName && !use.machineName.ptBrResolved)) ? (
+                      {language === 'pt-BR' && [use, ...(use.methods ?? [])].some((method) =>
+                        [method.recipeName, method.groupName, method.utensilName, method.machineName]
+                          .some((name) => name && !name.ptBrResolved)) ? (
                         <span className="alert">{text.ptBrUnconfirmed}</span>
                       ) : null}
-                      {[use.recipeIcon, use.groupIcon, use.utensilIcon, use.machineIcon].some(
-                        (icon) => icon?.status === 'missing',
-                      ) ? (
+                      {[use, ...(use.methods ?? [])].some((method) =>
+                        [method.recipeIcon, method.groupIcon, method.utensilIcon, method.machineIcon]
+                          .some((icon) => icon?.status === 'missing')) ? (
                         <span className="alert">{text.iconMissing}</span>
                       ) : null}
                       <span className="search-result-meta">{text.useOpensRecipe}</span>
@@ -322,8 +320,15 @@ export function ItemSheetScreen({
               <CatalogIcon icon={use.productIcon} name={use.productName.text} language={language} />
               <CatalogIcon icon={use.machineIcon} name={use.machineName.text} language={language} />
               <span>{use.productName.text} · {use.machineName.text}</span>
+              {language === 'pt-BR' && (!use.productName.ptBrResolved || !use.machineName.ptBrResolved) ? (
+                <span className="alert">{text.ptBrUnconfirmed}</span>
+              ) : null}
+              {[use.productIcon, use.machineIcon].some((icon) => icon.status === 'missing') ? (
+                <span className="alert">{text.iconMissing}</span>
+              ) : null}
             </p>
           ))}
+          {!item.artisanInformed ? <p className="body-text">{text.artisanTitle}: {text.artisanMissing}</p> : null}
         </section>
       </div>
 

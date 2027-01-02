@@ -20,7 +20,7 @@ import { defaultGiftPersonalFields, giftPreferencesForItem } from './gift-consul
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 import { resolveItemPrices } from './item-prices.ts'
-import { canonicalRecipeTermId } from './recipe-term.ts'
+import { canonicalRecipeTermId, recipeKindOf } from './recipe-term.ts'
 import { getRecipeProduct } from './recipes.ts'
 
 export const UNKNOWN_ITEM_MESSAGE = 'O item não está no catálogo.'
@@ -90,7 +90,7 @@ function usesFor(
       recipeId: recipe.id,
       recipeName: displayForTerm(catalog, canonicalRecipeTermId(catalog, recipe), language),
       recipeIcon: iconForTerm(catalog, recipe.termId),
-      kind: recipe.kind,
+      kind: recipeKindOf(recipe),
       via: named ? 'name' : 'group',
       groupName: group?.termId ? displayForTerm(catalog, group.termId, language) : null,
       groupIcon: group?.termId ? iconForTerm(catalog, group.termId) : null,
@@ -121,7 +121,6 @@ function producingRecipesFor(
 ): ItemProducingRecipe[] {
   const recipes = catalog.recipes.filter((recipe, index) =>
     !recipe.outputGroupId && recipe.outputItemId === item.id &&
-    ['cooking', 'processing', 'crafting'].includes(recipe.kind) &&
     catalog.recipes.findIndex((candidate) => candidate.id === recipe.id) === index)
 
   if (recipes.length === 0) {
@@ -138,7 +137,14 @@ function producingRecipesFor(
       recipeIcon: product.product.icon,
       methods: product.product.blocks.flat().filter((method, index, methods) =>
         recipes.some((recipe) => recipe.id === method.id) &&
-        methods.findIndex((candidate) => candidate.id === method.id) === index),
+        methods.findIndex((candidate) => candidate.id === method.id) === index)
+        .map((method) => ({
+          ...method,
+          utensil: method.utensil && catalog.utensils.some((entry) => entry.id === method.utensil?.utensilId)
+            ? method.utensil : null,
+          machine: method.machine && catalog.machines.some((entry) => entry.id === method.machine?.machineId)
+            ? method.machine : null,
+        })),
     },
   ]
 }

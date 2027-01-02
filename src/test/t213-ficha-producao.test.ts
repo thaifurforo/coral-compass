@@ -248,6 +248,74 @@ function multiMethodCatalog(): CatalogDocument {
   }
 }
 
+async function renderCatalogItem(catalog: CatalogDocument, language: 'pt-BR' | 'en' = 'pt-BR'): Promise<string> {
+  const started = await startApp({ catalogReader: createFileCatalogReader(seedRoot), personalStorage: createMemoryPersonalStorage() })
+  if (!started.ok) throw new Error('Catálogo indisponível')
+  rememberAppSession({ catalog, language, personalState: started.personalState })
+  try {
+    const { ItemSheetScreen } = await import(screenPath)
+    return renderToStaticMarkup(createElement(ItemSheetScreen, {
+      itemId: 'stew', language, started,
+      onStartedChange: () => undefined, onBack: () => undefined, onOpenRecipe: () => undefined,
+    }))
+  } finally {
+    clearAppSession()
+  }
+}
+
+test.each(['pt-BR', 'en'] as const)('Usos informa ausência de dados artesanais mesmo com receita em %s', async (language) => {
+  const uses = section(await renderCatalogItem(multiMethodCatalog(), language), 'sheet-block-uses')
+  expect(uses).toContain('use:0')
+  expect(uses.split(copy[language].artisanMissing)).toHaveLength(2)
+})
+
+test('produção omite utensílio e máquina não cadastrados sem alterar a ficha de receita', () => {
+  const catalog = multiMethodCatalog()
+  catalog.recipes[0].utensilId = 'utensilio-inexistente'
+  catalog.recipes[1].kind = 'processing'
+  catalog.recipes[1].machineId = 'maquina-inexistente'
+  const result = getItem({ catalog, itemId: 'stew', language: 'pt-BR' })
+  if (!result.ok) throw new Error('Ficha ausente')
+  expect(result.item.producingRecipes[0].methods.map((method) => [method.utensil, method.machine]))
+    .toEqual([[null, null], [null, null]])
+})
+
+test('Usos avisa sobre nome e ícone ausentes no segundo método', async () => {
+  const catalog = multiMethodCatalog()
+  catalog.recipes.push({ ...catalog.recipes[2], id: 'second-use', termId: 'recipe-stew-variant', utensilId: null })
+  catalog.recipeIngredients.push({ ...catalog.recipeIngredients[0], recipeId: 'second-use' })
+  const term = catalog.terms.find((entry) => entry.id === 'recipe-stew-variant')!
+  term.namePtBr = null
+  term.ptBrStatus = 'unconfirmed'
+  catalog.icons = catalog.icons.filter((icon) => icon.termId !== term.id)
+  const uses = section(await renderCatalogItem(catalog), 'sheet-block-uses')
+  expect(uses).toContain(copy['pt-BR'].ptBrUnconfirmed)
+  expect(uses).toContain(copy['pt-BR'].iconMissing)
+})
+
+test('Usos avisa sobre nome e ícone ausentes no fato artesanal sem link', async () => {
+  const catalog = multiMethodCatalog()
+  catalog.artisanUses = [{ itemId: 'stew', productItemId: 'serving', machineTermId: 'pot', sourceId: 'game' }]
+  const term = catalog.terms.find((entry) => entry.id === 'pot')!
+  term.namePtBr = null
+  term.ptBrStatus = 'unconfirmed'
+  catalog.icons = catalog.icons.filter((icon) => icon.termId !== 'pot')
+  const uses = section(await renderCatalogItem(catalog), 'sheet-block-uses')
+  const fact = uses.slice(uses.lastIndexOf('<p class="body-text artisan-row"'))
+  expect(fact).toContain(copy['pt-BR'].ptBrUnconfirmed)
+  expect(fact).toContain(copy['pt-BR'].iconMissing)
+})
+
+test('tipo legado de cozinha é normalizado na produção e nos usos', () => {
+  const catalog = multiMethodCatalog()
+  catalog.recipes[0].kind = 'legacy'
+  catalog.recipes[2].kind = 'legacy'
+  const result = getItem({ catalog, itemId: 'stew', language: 'en' })
+  if (!result.ok) throw new Error('Ficha ausente')
+  expect(result.item.producingRecipes[0].recipeIds).toContain('cooking-a')
+  expect(result.item.uses[0].kind).toBe('cooking')
+})
+
 test.each(['pt-BR', 'en'] as const)(
   'T-213: métodos múltiplos do mesmo produto mostram um único acesso que reúne os métodos em %s',
   async (language) => {
