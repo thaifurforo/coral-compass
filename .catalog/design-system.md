@@ -75,6 +75,7 @@ Não usar fonte serifada. A pilha de fallback só entra quando Trebuchet MS não
 - **Lista de presente.** Cada item é um botão no mesmo padrão de resultado de busca. Classe em estoque: opacidade 1 e cor plena. Classe fora de estoque: `filter: grayscale(1)` e opacidade `--gift-out-stock-opacity`, mantendo nome e ícone legíveis.
 - **Painel de configurações.** Mesmo `Surface` e campo de formulário. Fieldset com rádio para escopo de presentes. Nesta release não inclui interruptor de save nem upload de arquivo.
 - **Bloco de presentes na ficha.** Lista com divisor `--line`; cada linha mostra NPC e grau. Aviso de save usa o mesmo **Aviso** `--rose-deep`.
+- **Produção e Usos na ficha do item.** Os blocos compartilham superfície neutra e distinguem seus conteúdos por texto, não por cores de prontidão, posse ou estoque. Ingredientes e equipamentos usam ícones do catálogo quando disponíveis; a ausência não autoriza ícone inventado. A semântica de prontidão da aba Receitas permanece separada.
 
 ## Ícone do jogo e cromo
 

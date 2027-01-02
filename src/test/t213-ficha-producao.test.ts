@@ -74,13 +74,16 @@ test('T-213: produto e ingrediente ficam em seções e chaves de foco distintas'
   expect(uses).not.toContain('production-button')
 })
 
-test('T-213: item sem produção de cozinha não exibe a seção de produção', async () => {
-  for (const itemId of ['turnip', 'glass']) {
-    for (const language of ['pt-BR', 'en'] as const) {
-      const html = await renderItem(itemId, language)
-      expect(html).not.toContain('sheet-block-production')
-      expect(html).not.toContain(copy[language].productionTitle)
-    }
+test('T-213: item sem receita produtora fica sem seção e processamento não usa título de cozinha', async () => {
+  for (const language of ['pt-BR', 'en'] as const) {
+    const turnip = await renderItem('turnip', language)
+    expect(turnip).not.toContain('sheet-block-production')
+    expect(turnip).not.toContain(copy[language].productionTitle)
+
+    const glass = await renderItem('glass', language)
+    expect(glass).toContain('sheet-block-production')
+    expect(glass).toContain(`<h2>${copy[language].processingKind}</h2>`)
+    expect(glass).not.toContain(`<h2>${copy[language].productionTitle}</h2>`)
   }
 })
 

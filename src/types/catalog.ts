@@ -303,18 +303,56 @@ export type ItemPriceRow = {
 
 export type ItemUseVia = 'name' | 'group'
 
+export type ItemUseRelation = {
+  via: ItemUseVia
+  groupId: string | null
+  groupName: DisplayName | null
+  groupIcon: ResolvedGameIcon | null
+}
+
+export type ItemEquipment = {
+  kind: 'utensil' | 'machine'
+  id: string
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+}
+
+export type ItemProductionEquipment = Omit<ItemEquipment, 'id'>
+
 export type ItemRecipeUse = {
   recipeId: string
+  recipeIds: string[]
   recipeName: DisplayName
+  productName: DisplayName | null
   recipeIcon: ResolvedGameIcon
   kind: RecipeKind | string
   via: ItemUseVia
+  relations: ItemUseRelation[]
   groupName: DisplayName | null
   groupIcon: ResolvedGameIcon | null
+  equipment: ItemEquipment[]
   utensilName: DisplayName | null
   utensilIcon: ResolvedGameIcon | null
   machineName: DisplayName | null
   machineIcon: ResolvedGameIcon | null
+}
+
+export type ItemProductionIngredient = {
+  kind: 'item' | 'group' | 'alternative'
+  quantity: number
+  displayName: DisplayName
+  icon: ResolvedGameIcon
+  alternatives?: {
+    id: string
+    displayName: DisplayName
+    icon: ResolvedGameIcon
+  }[]
+}
+
+export type ItemProductionMethod = {
+  recipeId: string
+  ingredients: ItemProductionIngredient[]
+  equipment: ItemProductionEquipment[]
 }
 
 export type ItemProducingRecipe = {
@@ -322,13 +360,19 @@ export type ItemProducingRecipe = {
   recipeIds: string[]
   recipeName: DisplayName
   recipeIcon: ResolvedGameIcon
+  kind: RecipeKind
+  opensRecipe: boolean
+  methods: ItemProductionMethod[]
 }
 
 export type ItemArtisanUse = {
+  productItemId: string
+  machineTermId: string
   productName: DisplayName
   productIcon: ResolvedGameIcon
   machineName: DisplayName
   machineIcon: ResolvedGameIcon
+  recipeLinked: boolean
 }
 
 export type ItemMuseum = {

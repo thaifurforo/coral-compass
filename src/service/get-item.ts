@@ -2,16 +2,23 @@ import type {
   AppLanguage,
   CatalogDocument,
   CatalogItem,
+  CatalogRecipe,
   DisplayName,
   GameTerm,
   GetItemResult,
   ItemArtisanUse,
+  ItemEquipment,
   ItemMuseum,
   ItemOffering,
   ItemPreference,
   ItemProducingRecipe,
+  ItemProductionEquipment,
+  ItemProductionIngredient,
+  ItemProductionMethod,
   ItemRecipeUse,
+  ItemUseRelation,
   RecipeIngredient,
+  RecipeKind,
   ResolvedGameIcon,
 } from '../types/catalog.ts'
 import { PERSONAL_SCHEMA_VERSION } from '../config/app.ts'
@@ -20,7 +27,12 @@ import { defaultGiftPersonalFields, giftPreferencesForItem } from './gift-consul
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 import { resolveItemPrices } from './item-prices.ts'
-import { canonicalRecipeTermId, isIndividualCookingRecipe } from './recipe-term.ts'
+import { canonicalRecipeTermId } from './recipe-term.ts'
+import {
+  getRecipe as getResolvedRecipe,
+  getRecipeProduct,
+  type RecipeSheet as ResolvedRecipe,
+} from './recipes.ts'
 
 export const UNKNOWN_ITEM_MESSAGE = 'O item não está no catálogo.'
 
@@ -56,95 +68,282 @@ function memberOfGroup(catalog: CatalogDocument, groupId: string, itemId: string
   )
 }
 
+function equipmentFromRecipe(catalog: CatalogDocument, method: ResolvedRecipe): ItemEquipment[] {
+  const equipment: ItemEquipment[] = []
+  if (method.utensil) {
+    const utensil = method.utensil
+    if (catalog.utensils.some((entry) => entry.id === utensil.utensilId)) {
+      equipment.push({
+        kind: 'utensil',
+        id: utensil.utensilId,
+        displayName: utensil.displayName,
+        icon: utensil.icon,
+      })
+    }
+  }
+  if (method.machine) {
+    const machine = method.machine
+    if (catalog.machines.some((entry) => entry.id === machine.machineId)) {
+      equipment.push({
+        kind: 'machine',
+        id: machine.machineId,
+        displayName: machine.displayName,
+        icon: machine.icon,
+      })
+    }
+  }
+  return equipment
+}
+
+function productionIngredient(ingredient: ResolvedRecipe['ingredients'][number]): ItemProductionIngredient {
+  const base: ItemProductionIngredient = {
+    kind: ingredient.kind,
+    quantity: ingredient.quantity,
+    displayName: ingredient.displayName,
+    icon: ingredient.icon,
+  }
+  if (ingredient.kind === 'alternative') {
+    return {
+      ...base,
+      alternatives: (ingredient.alternatives ?? []).map((alternative) => ({
+        id: alternative.id,
+        displayName: alternative.displayName,
+        icon: alternative.icon,
+      })),
+    }
+  }
+  return base
+}
+
+function productionMethod(
+  catalog: CatalogDocument,
+  method: ResolvedRecipe,
+): ItemProductionMethod {
+  const equipment: ItemProductionEquipment[] = equipmentFromRecipe(catalog, method).map(
+    ({ kind, displayName, icon }) => ({ kind, displayName, icon }),
+  )
+  return {
+    recipeId: method.id,
+    ingredients: method.ingredients.map(productionIngredient),
+    equipment,
+  }
+}
+
+function destinationKey(recipe: CatalogRecipe): string {
+  return recipe.outputItemId && !recipe.outputGroupId
+    ? `item:${recipe.outputItemId}`
+    : `recipe:${recipe.id}`
+}
+
+type UseAccumulator = {
+  firstRecipe: CatalogRecipe
+  recipeIds: string[]
+  direct: boolean
+  groupIds: string[]
+  methods: ResolvedRecipe[]
+}
+
 function usesFor(
   catalog: CatalogDocument,
   item: CatalogItem,
   language: AppLanguage,
 ): ItemRecipeUse[] {
-  const uses: ItemRecipeUse[] = []
+  const accumulators = new Map<string, UseAccumulator>()
 
   for (const recipe of catalog.recipes) {
     const ingredients = ingredientsOf(catalog, recipe.id)
-    const named = ingredients.some((entry) => entry.itemId === item.id)
-    const groupIngredient = ingredients.find(
-      (entry) => entry.groupId !== null && memberOfGroup(catalog, entry.groupId, item.id),
-    )
-
-    if (!named && !groupIngredient) {
+    const direct = ingredients.some((entry) => entry.itemId === item.id)
+    const groupIds: string[] = []
+    for (const entry of ingredients) {
+      if (
+        entry.groupId !== null &&
+        !groupIds.includes(entry.groupId) &&
+        memberOfGroup(catalog, entry.groupId, item.id)
+      ) {
+        groupIds.push(entry.groupId)
+      }
+    }
+    if (!direct && groupIds.length === 0) {
       continue
     }
 
-    const group = groupIngredient?.groupId
-      ? catalog.ingredientGroups.find((entry) => entry.id === groupIngredient.groupId)
-      : undefined
-    const utensil = recipe.utensilId
-      ? catalog.utensils.find((entry) => entry.id === recipe.utensilId)
-      : undefined
-    const machine = recipe.machineId
-      ? catalog.machines.find((entry) => entry.id === recipe.machineId)
-      : undefined
+    const key = destinationKey(recipe)
+    let accumulator = accumulators.get(key)
+    if (!accumulator) {
+      accumulator = {
+        firstRecipe: recipe,
+        recipeIds: [],
+        direct: false,
+        groupIds: [],
+        methods: [],
+      }
+      accumulators.set(key, accumulator)
+    }
+    if (accumulator.recipeIds.includes(recipe.id)) {
+      continue
+    }
+
+    accumulator.recipeIds.push(recipe.id)
+    accumulator.direct = accumulator.direct || direct
+    for (const groupId of groupIds) {
+      if (!accumulator.groupIds.includes(groupId)) {
+        accumulator.groupIds.push(groupId)
+      }
+    }
+    const resolved = getResolvedRecipe({ catalog, recipeId: recipe.id, language })
+    if (resolved.ok) {
+      accumulator.methods.push(resolved.recipe)
+    }
+  }
+
+  const uses: ItemRecipeUse[] = []
+  for (const accumulator of accumulators.values()) {
+    const { firstRecipe, recipeIds } = accumulator
+    const multiple = recipeIds.length > 1
+    const outputItem =
+      firstRecipe.outputItemId && !firstRecipe.outputGroupId
+        ? catalog.items.find((entry) => entry.id === firstRecipe.outputItemId)
+        : undefined
+
+    const recipeName = multiple && outputItem
+      ? displayForTerm(catalog, outputItem.termId, language)
+      : displayForTerm(catalog, canonicalRecipeTermId(catalog, firstRecipe), language)
+    const productName = outputItem ? displayForTerm(catalog, outputItem.termId, language) : null
+    const recipeIcon = multiple && outputItem
+      ? iconForTerm(catalog, outputItem.termId)
+      : iconForTerm(catalog, firstRecipe.termId)
+
+    const relations: ItemUseRelation[] = []
+    if (accumulator.direct) {
+      relations.push({ via: 'name', groupId: null, groupName: null, groupIcon: null })
+    }
+    for (const groupId of accumulator.groupIds) {
+      const group = catalog.ingredientGroups.find((entry) => entry.id === groupId)
+      const termId = group?.termId
+      relations.push({
+        via: 'group',
+        groupId,
+        groupName: termId ? displayForTerm(catalog, termId, language) : null,
+        groupIcon: termId ? iconForTerm(catalog, termId) : null,
+      })
+    }
+
+    const equipment: ItemEquipment[] = []
+    const seenEquipment = new Set<string>()
+    for (const method of accumulator.methods) {
+      for (const entry of equipmentFromRecipe(catalog, method)) {
+        const equipmentKey = `${entry.kind}:${entry.id}`
+        if (seenEquipment.has(equipmentKey)) {
+          continue
+        }
+        seenEquipment.add(equipmentKey)
+        equipment.push(entry)
+      }
+    }
+
+    const groupRelation = relations.find((relation) => relation.via === 'group')
+    const utensil = equipment.find((entry) => entry.kind === 'utensil') ?? null
+    const machine = equipment.find((entry) => entry.kind === 'machine') ?? null
 
     uses.push({
-      recipeId: recipe.id,
-      recipeName: displayForTerm(catalog, canonicalRecipeTermId(catalog, recipe), language),
-      recipeIcon: iconForTerm(catalog, recipe.termId),
-      kind: recipe.kind,
-      via: named ? 'name' : 'group',
-      groupName: group?.termId ? displayForTerm(catalog, group.termId, language) : null,
-      groupIcon: group?.termId ? iconForTerm(catalog, group.termId) : null,
-      utensilName: utensil ? displayForTerm(catalog, utensil.termId, language) : null,
-      utensilIcon: utensil ? iconForTerm(catalog, utensil.termId) : null,
-      machineName: machine ? displayForTerm(catalog, machine.termId, language) : null,
-      machineIcon: machine ? iconForTerm(catalog, machine.termId) : null,
+      recipeId: firstRecipe.id,
+      recipeIds,
+      recipeName,
+      productName,
+      recipeIcon,
+      kind: firstRecipe.kind,
+      via: accumulator.direct ? 'name' : 'group',
+      relations,
+      groupName: groupRelation?.groupName ?? null,
+      groupIcon: groupRelation?.groupIcon ?? null,
+      equipment,
+      utensilName: utensil?.displayName ?? null,
+      utensilIcon: utensil?.icon ?? null,
+      machineName: machine?.displayName ?? null,
+      machineIcon: machine?.icon ?? null,
     })
   }
 
   return uses
 }
 
+const PRODUCTION_KINDS: readonly RecipeKind[] = ['cooking', 'processing', 'crafting']
+
 function producingRecipesFor(
   catalog: CatalogDocument,
   item: CatalogItem,
   language: AppLanguage,
 ): ItemProducingRecipe[] {
-  const recipes = []
+  const groups = new Map<RecipeKind, CatalogRecipe[]>()
   const seen = new Set<string>()
 
   for (const recipe of catalog.recipes) {
-    if (!isIndividualCookingRecipe(recipe) || recipe.outputItemId !== item.id) {
+    if (!PRODUCTION_KINDS.includes(recipe.kind as RecipeKind)) {
       continue
     }
-    if (seen.has(recipe.id)) {
+    if (recipe.outputGroupId || recipe.outputItemId !== item.id || seen.has(recipe.id)) {
       continue
     }
     seen.add(recipe.id)
-    recipes.push(recipe)
+    const kind = recipe.kind as RecipeKind
+    const entries = groups.get(kind)
+    if (entries) {
+      entries.push(recipe)
+    } else {
+      groups.set(kind, [recipe])
+    }
   }
 
-  if (recipes.length === 0) {
-    return []
-  }
+  const productions: ItemProducingRecipe[] = []
+  const destinationsWithControl = new Set<string>()
+  for (const [kind, recipes] of groups) {
+    const first = recipes[0]
+    const destination = destinationKey(first)
+    const productResult = getRecipeProduct({ catalog, recipeId: first.id, language })
+    const methodById = new Map<string, ResolvedRecipe>()
+    if (productResult.ok) {
+      for (const block of productResult.product.blocks) {
+        for (const method of block) {
+          if (!methodById.has(method.id)) {
+            methodById.set(method.id, method)
+          }
+        }
+      }
+    }
 
-  if (recipes.length === 1) {
-    const recipe = recipes[0]
-    return [
-      {
-        recipeId: recipe.id,
-        recipeIds: [recipe.id],
-        recipeName: displayForTerm(catalog, canonicalRecipeTermId(catalog, recipe), language),
-        recipeIcon: iconForTerm(catalog, recipe.termId),
-      },
-    ]
-  }
+    const methods: ItemProductionMethod[] = []
+    for (const recipe of recipes) {
+      const resolved =
+        methodById.get(recipe.id) ??
+        (() => {
+          const fallback = getResolvedRecipe({ catalog, recipeId: recipe.id, language })
+          return fallback.ok ? fallback.recipe : undefined
+        })()
+      if (resolved) {
+        methods.push(productionMethod(catalog, resolved))
+      }
+    }
+    if (methods.length === 0) {
+      continue
+    }
 
-  return [
-    {
-      recipeId: recipes[0].id,
+    productions.push({
+      recipeId: first.id,
       recipeIds: recipes.map((recipe) => recipe.id),
-      recipeName: displayForTerm(catalog, item.termId, language),
-      recipeIcon: iconForTerm(catalog, item.termId),
-    },
-  ]
+      recipeName: productResult.ok
+        ? productResult.product.displayName
+        : displayForTerm(catalog, canonicalRecipeTermId(catalog, first), language),
+      recipeIcon: productResult.ok
+        ? productResult.product.icon
+        : iconForTerm(catalog, first.termId),
+      kind,
+      opensRecipe: !destinationsWithControl.has(destination),
+      methods,
+    })
+    destinationsWithControl.add(destination)
+  }
+
+  return productions
 }
 
 function artisanFor(
@@ -162,11 +361,34 @@ function artisanFor(
     artisanUses: rows.map((row) => {
       const product = catalog.items.find((entry) => entry.id === row.productItemId)
       const productTermId = product?.termId ?? row.productItemId
+      const machineIds = catalog.machines
+        .filter((machine) => machine.termId === row.machineTermId)
+        .map((machine) => machine.id)
+      const recipeLinked = catalog.recipes.some((recipe) => {
+        if (
+          recipe.kind !== 'processing' ||
+          recipe.outputGroupId ||
+          recipe.outputItemId !== row.productItemId ||
+          !recipe.machineId ||
+          !machineIds.includes(recipe.machineId)
+        ) {
+          return false
+        }
+        return ingredientsOf(catalog, recipe.id).some(
+          (entry) =>
+            entry.itemId === item.id ||
+            (entry.groupId !== null && memberOfGroup(catalog, entry.groupId, item.id)),
+        )
+      })
+
       return {
+        productItemId: row.productItemId,
+        machineTermId: row.machineTermId,
         productName: displayForTerm(catalog, productTermId, language),
         productIcon: iconForTerm(catalog, productTermId),
         machineName: displayForTerm(catalog, row.machineTermId, language),
         machineIcon: iconForTerm(catalog, row.machineTermId),
+        recipeLinked,
       }
     }),
   }

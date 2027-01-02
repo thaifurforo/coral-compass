@@ -303,22 +303,24 @@ test.each(['pt-BR', 'en'] as const)(
     const itemSheet = getItem({ catalog: publicCatalog, itemId, language })
     if (!itemSheet.ok) throw new Error('Ficha do item ausente.')
     expect(itemSheet.item.displayName.text).toBe(expected)
-    expect(itemSheet.item.producingRecipes).toEqual([
-      {
-        recipeId,
-        recipeIds: [recipeId],
-        recipeName: {
-          text: expected,
-          language,
-          ptBrConfirmed: true,
-          ptBrResolved: true,
-        },
-        recipeIcon: {
-          status: 'informed',
-          path: '/catalog/icons/recipe-sauteed-chard.png',
-        },
+    expect(itemSheet.item.producingRecipes).toHaveLength(1)
+    expect(itemSheet.item.producingRecipes[0]).toMatchObject({
+      recipeId,
+      recipeIds: [recipeId],
+      recipeName: {
+        text: expected,
+        language,
+        ptBrConfirmed: true,
+        ptBrResolved: true,
       },
-    ])
+      recipeIcon: {
+        status: 'informed',
+        path: '/catalog/icons/recipe-sauteed-chard.png',
+      },
+      kind: 'cooking',
+    })
+    expect(itemSheet.item.producingRecipes[0]?.methods.map((method) => method.recipeId))
+      .toEqual([recipeId])
     expect(itemSheet.item.uses).toEqual([])
   },
 )
@@ -443,13 +445,17 @@ test.each(['pt-BR', 'en'] as const)(
   },
 )
 
-test('T-213: item existente sem produção de cozinha não ganha receitas produtoras', () => {
-  for (const itemId of ['turnip', 'glass']) {
-    for (const language of ['pt-BR', 'en'] as const) {
-      const result = getItem({ catalog: publicCatalog, itemId, language })
-      if (!result.ok) throw new Error(`Ficha ausente: ${itemId}.`)
-      expect(result.item.producingRecipes).toEqual([])
-    }
+test('T-213: item sem receita produtora fica vazio e processamento não vira cozinha', () => {
+  for (const language of ['pt-BR', 'en'] as const) {
+    const turnip = getItem({ catalog: publicCatalog, itemId: 'turnip', language })
+    if (!turnip.ok) throw new Error('Ficha de nabo ausente.')
+    expect(turnip.item.producingRecipes).toEqual([])
+
+    const glass = getItem({ catalog: publicCatalog, itemId: 'glass', language })
+    if (!glass.ok) throw new Error('Ficha de vidro ausente.')
+    expect(glass.item.producingRecipes).toHaveLength(1)
+    expect(glass.item.producingRecipes[0]?.kind).toBe('processing')
+    expect(glass.item.producingRecipes.map((entry) => entry.kind)).not.toContain('cooking')
   }
 })
 
@@ -467,14 +473,16 @@ test.each(['pt-BR', 'en'] as const)(
 
     const itemSheet = getItem({ catalog: withDuplicate, itemId: 'stew', language })
     if (!itemSheet.ok) throw new Error('Ficha de ensopado ausente.')
-    expect(itemSheet.item.producingRecipes).toEqual([
-      {
-        recipeId: 'cooking-a',
-        recipeIds: ['cooking-a', 'cooking-b'],
-        recipeName: expect.objectContaining(expected),
-        recipeIcon: { status: 'informed', path: '/catalog/icons/stew-item.png' },
-      },
-    ])
+    expect(itemSheet.item.producingRecipes).toHaveLength(1)
+    expect(itemSheet.item.producingRecipes[0]).toMatchObject({
+      recipeId: 'cooking-a',
+      recipeIds: ['cooking-a', 'cooking-b'],
+      recipeName: expect.objectContaining(expected),
+      recipeIcon: { status: 'informed', path: '/catalog/icons/stew-item.png' },
+      kind: 'cooking',
+    })
+    expect(itemSheet.item.producingRecipes[0]?.methods.map((method) => method.recipeId))
+      .toEqual(['cooking-a', 'cooking-b'])
     expect(itemSheet.item.uses.map((entry) => entry.recipeId)).toEqual(['recipe-serving'])
     expect(itemSheet.item.uses[0]?.recipeName.text)
       .toBe(language === 'pt-BR' ? 'Porção de ensopado' : 'Stew serving')
@@ -685,10 +693,26 @@ test.each(['pt-BR', 'en'] as const)(
     ).find((entry) => entry.key === 'recipe:recipe-group-dish')
     expect(productGroupRow?.displayName.text).toBe(groupName)
 
-    for (const itemId of ['chest', 'smelt']) {
-      const itemSheet = getItem({ catalog, itemId, language })
-      expect(itemSheet.ok && itemSheet.item.producingRecipes).toEqual([])
-    }
+    const chest = getItem({ catalog, itemId: 'chest', language })
+    if (!chest.ok) throw new Error('Ficha de baú ausente.')
+    expect(chest.item.producingRecipes).toHaveLength(1)
+    expect(chest.item.producingRecipes[0]).toMatchObject({
+      recipeId: 'recipe-chest',
+      kind: 'crafting',
+      recipeName: expect.objectContaining({ text: craftingName }),
+    })
+    expect(chest.item.producingRecipes[0]?.recipeName.text).not.toBe(craftingItemName)
+
+    const smelt = getItem({ catalog, itemId: 'smelt', language })
+    if (!smelt.ok) throw new Error('Ficha de barra ausente.')
+    expect(smelt.item.producingRecipes).toHaveLength(1)
+    expect(smelt.item.producingRecipes[0]).toMatchObject({
+      recipeId: 'recipe-smelt',
+      kind: 'processing',
+      recipeName: expect.objectContaining({ text: processingName }),
+    })
+    expect(smelt.item.producingRecipes[0]?.recipeName.text).not.toBe(processingItemName)
+
     const stew = getItem({ catalog, itemId: 'stew', language })
     expect(stew.ok && stew.item.producingRecipes.map((entry) => entry.recipeId))
       .not.toContain('recipe-group-dish')
