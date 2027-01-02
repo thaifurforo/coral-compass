@@ -347,6 +347,14 @@ Nenhuma.
 - Para `recipe-sauteed-chard`, Busca, Receitas e ficha da receita exibem e encontram **Acelga salteada** em pt-BR; o nome canônico em inglês é preservado. O nome anterior "Acelga Refogada" não precisa ser alternativa de busca. Os registros anteriores deste documento e de `refatoracao-catalogo.md` conservam o contexto histórico, não o nome atual de exibição.
 - A substituição do termo de receita pelo do item limita-se ao par de acelga aprovado, identificado pelos termos e nomes esperados; não é uma regra geral para receitas de cozinha. Produtos distintos não devem ser fundidos; nomes legitimamente distintos de receitas e métodos devem continuar identificáveis. A proveniência original dos termos permanece no catálogo.
 
+## Produção por tipo e Usos unificado (issue 216)
+
+Esta decisão atualiza o acesso limitado à cozinha da issue 213, preservado acima como histórico. A ficha agrupa a produção do item individual em cozinha, processamento e Criação, exibindo por método ingredientes, quantidades, grupos, alternativas e equipamento aplicável disponível. O acesso à ficha de receita não se repete para o mesmo destino e a volta retorna ao item. Métodos distintos não são misturados e produtos homônimos com IDs diferentes não se fundem.
+
+Usos reúne receitas nas quais o item é ingrediente, inclusive por grupo, e substitui o bloco separado de Uso artesanal. Fatos de processamento sem receita correspondente permanecem como texto, sem link inventado; os estados de fonte não informada e de ausência conhecida devem continuar distinguíveis. Os blocos têm superfície neutra, sem indicar prontidão, posse ou estoque; a aba Receitas conserva sua prontidão. O contrato contempla itens que são produto e ingrediente, ausência de receita e estados vazios, nos dois idiomas e em 360, 640 e 1280 px.
+
+Exemplos de aceite: Kimchi de Abóbora mostra Abóbora em Conserva e Barril de envelhecimento em Processamento; Apiário mostra Madeira e Minério de bronze em Criação; Acelga salteada mostra ingredientes e utensílio em Produção na cozinha. Abóbora em Conserva leva a Kimchi de Abóbora uma única vez em Usos.
+
 ## Rastreabilidade
 
 Os textos completos de RF-RD.1 a RF-RD.22, CA-RD.1 a CA-RD.22, RF-FU.1 a RF-FU.21, CA-FU.1 a CA-FU.20, RF-FT.1 a RF-FT.18 e CA-FT.1 a CA-FT.22 estavam em documentos de origem que não foram encontrados nesta migração. Este arquivo preserva as decisões e os textos aprovados que esses documentos declaram, e **não inventa** o texto dos requisitos e critérios originais.

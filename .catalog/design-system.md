@@ -66,6 +66,7 @@ Não usar fonte serifada. A pilha de fallback só entra quando Trebuchet MS não
 - **Input.** Rótulo visível acima do campo. Fundo `--paper`. Foco com contorno visível em `--sky-deep`.
 - **Select.** Mesmo tratamento do campo. Usado no idioma, na estação, na Classificação da Cidade e no NPC da aba Presentes.
 - **Link de navegação interna.** Resultado de busca, uso de receita e linha de plantio são botões com nome acessível, não links sem rótulo.
+- **Produção e Usos na ficha.** Usam a mesma superfície neutra dos blocos, sem cores que sugiram prontidão, posse de equipamento ou estoque suficiente. O tipo de produção é identificado por texto; a sinalização de prontidão da aba Receitas permanece independente.
 - **Heading.** Um `h1` por tela. Blocos da ficha usam `h2`.
 - **Surface.** Painel com fundo `--paper` ou `--sky-soft`, borda `--line` e raio de 16px.
 - **Aba.** Cinco abas: Busca, Presentes, Receitas, Inventário e Calendário. A ativa tem fundo `--rose-soft` e texto `--ink`, para o contraste ficar em pelo menos 4,5:1. As outras têm fundo `--paper` e texto `--ink`. No celular, cinco colunas na mesma faixa, com rótulo e ícone compactos.

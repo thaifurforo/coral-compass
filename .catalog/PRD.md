@@ -34,7 +34,7 @@ O MVP é um catálogo consultável com estado pessoal persistido. Ele não lê s
 - Seleção de idioma do aplicativo, com padrão pt-BR. Todo nome que o jogo mostra segue o idioma escolhido, não só o nome do item: receita, utensílio de cozinha, oferta, altar, grupo de ingrediente, qualidade, estação, Classificação da Cidade, máquina, Domínio, local e demais termos do jogo. Em pt-BR, o texto é o do jogo. Em inglês, é o nome original. No jogo, o menu de fabricação aparece como Criação, e o progresso que libera craft aparece como Domínio.
 - Ficha do item com preço de venda em Basic, Bronze, Silver, Gold e Osmium, quando a qualidade se aplica, ou indicação de que o item não tem qualidade ou não pode ser vendido.
 - Usos do item em receitas de cozinha, do menu Criação e de processamento em máquina, com caminho até a receita.
-- Usos artesanais como fato na ficha, por exemplo Turnip virar picles no Mason jar, derivados da mesma fonte da receita de processamento, sem planejador de máquinas.
+- Usos artesanais como fato no bloco Usos, por exemplo Turnip virar picles no Mason jar, derivados da mesma fonte da receita de processamento, sem planejador de máquinas.
 - Museu: informar se o item pode ser doado e permitir marcar ou desmarcar “já doei”.
 - Templo, o Lake Temple: informar em quais ofertas o item entra, a quantidade pedida e a exigência de qualidade quando houver, e permitir marcar ou desmarcar a oferta como concluída.
 - Preferência pessoal vender, manter ou sem preferência, editável a qualquer momento e visível na ficha e na busca.
@@ -143,7 +143,9 @@ O sistema deve listar as receitas de cozinha, do menu Criação e de processamen
 - [ ] CA-13: se a receita pede um grupo, como Any fish ou Any vegetable, a ficha de um item desse grupo mostra essa receita. O nome do grupo e da receita segue o idioma escolhido.
 - [ ] CA-14: cada uso leva à receita correspondente.
 - [ ] CA-15: item sem uso em cozinha, no menu Criação ou em processamento informa que não entra nessas receitas.
-- [ ] CA-16: a ficha também mostra uso artesanal conhecido, com o produto e a máquina, quando a fonte tiver esse dado. Esse fato vem da mesma fonte da receita de processamento. O nome do produto e da máquina segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
+- [ ] CA-16: Usos também preserva o uso artesanal conhecido, com produto e máquina, quando a fonte tiver esse dado. Quando houver receita correspondente, o fato aparece no acesso à receita, sem duplicação; sem receita, permanece como fato, sem link inventado. O estado de fonte não informada continua distinguível de uma lista comprovadamente vazia. O nome do produto e da máquina segue o idioma: em pt-BR, o texto do jogo; em inglês, o nome original.
+
+**Produção na ficha — issue 216:** para receitas que produzem o item individual, a ficha apresenta os métodos por tipo: Produção na cozinha, Processamento e Criação. Cada método preserva ingredientes, quantidades, grupos e alternativas, além de utensílio ou máquina quando aplicável e disponível. O acesso à receita existente não é repetido para o mesmo destino e permite voltar à ficha do item. Não há bloco para tipo sem receita. Produção e Usos usam superfície neutra e não indicam prontidão, posse ou estoque; a prontidão da aba Receitas permanece inalterada.
 
 ### RF-04 — Informar e marcar doação no museu
 O sistema deve informar se o item pode ser doado no museu e permitir marcar ou desmarcar essa doação.
