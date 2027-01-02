@@ -304,7 +304,7 @@ test.each(['pt-BR', 'en'] as const)(
     if (!itemSheet.ok) throw new Error('Ficha do item ausente.')
     expect(itemSheet.item.displayName.text).toBe(expected)
     expect(itemSheet.item.producingRecipes).toEqual([
-      {
+      expect.objectContaining({
         recipeId,
         recipeIds: [recipeId],
         recipeName: {
@@ -317,7 +317,7 @@ test.each(['pt-BR', 'en'] as const)(
           status: 'informed',
           path: '/catalog/icons/recipe-sauteed-chard.png',
         },
-      },
+      }),
     ])
     expect(itemSheet.item.uses).toEqual([])
   },
@@ -443,8 +443,8 @@ test.each(['pt-BR', 'en'] as const)(
   },
 )
 
-test('T-213: item existente sem produção de cozinha não ganha receitas produtoras', () => {
-  for (const itemId of ['turnip', 'glass']) {
+test('item existente sem receita não ganha receitas produtoras', () => {
+  for (const itemId of ['turnip']) {
     for (const language of ['pt-BR', 'en'] as const) {
       const result = getItem({ catalog: publicCatalog, itemId, language })
       if (!result.ok) throw new Error(`Ficha ausente: ${itemId}.`)
@@ -468,12 +468,12 @@ test.each(['pt-BR', 'en'] as const)(
     const itemSheet = getItem({ catalog: withDuplicate, itemId: 'stew', language })
     if (!itemSheet.ok) throw new Error('Ficha de ensopado ausente.')
     expect(itemSheet.item.producingRecipes).toEqual([
-      {
+      expect.objectContaining({
         recipeId: 'cooking-a',
         recipeIds: ['cooking-a', 'cooking-b'],
         recipeName: expect.objectContaining(expected),
         recipeIcon: { status: 'informed', path: '/catalog/icons/stew-item.png' },
-      },
+      }),
     ])
     expect(itemSheet.item.uses.map((entry) => entry.recipeId)).toEqual(['recipe-serving'])
     expect(itemSheet.item.uses[0]?.recipeName.text)
@@ -687,7 +687,7 @@ test.each(['pt-BR', 'en'] as const)(
 
     for (const itemId of ['chest', 'smelt']) {
       const itemSheet = getItem({ catalog, itemId, language })
-      expect(itemSheet.ok && itemSheet.item.producingRecipes).toEqual([])
+      expect(itemSheet.ok && itemSheet.item.producingRecipes).toHaveLength(1)
     }
     const stew = getItem({ catalog, itemId: 'stew', language })
     expect(stew.ok && stew.item.producingRecipes.map((entry) => entry.recipeId))

@@ -181,12 +181,50 @@ export function ItemSheetScreen({
 
         {item.producingRecipes.length > 0 ? (
           <section className="sheet-block sheet-block-production">
-            <h2>{text.productionTitle}</h2>
             <ul className="use-list">
               {item.producingRecipes.map((entry, index) => {
                 const controlKey = productionControlKey(index)
                 return (
                   <li key={entry.recipeId}>
+                    {(['cooking', 'processing', 'crafting'] as const).map((kind) => {
+                      const methods = entry.methods.filter((method) => method.kind === kind)
+                      if (!methods.length) return null
+                      return (
+                        <div key={kind}>
+                          <h2>{kind === 'cooking' ? text.productionTitle : kind === 'processing' ? text.processingKind : text.craftingKind}</h2>
+                          {methods.map((method, methodIndex) => (
+                            <div key={method.id}>
+                              {methods.length > 1 ? <p className="body-text">{text.recipeMethod} {methodIndex + 1}</p> : null}
+                              <ul className="ingredient-list">
+                                {method.ingredients.map((ingredient, ingredientIndex) => (
+                                  <li className="ingredient-row" key={ingredientIndex}>
+                                    {ingredient.alternatives?.length ? ingredient.alternatives.map((alternative, index) => (
+                                      <span key={alternative.id}>
+                                        {index > 0 ? ` ${text.recipeOr} ` : null}
+                                        <CatalogIcon icon={alternative.icon} name={alternative.displayName.text} language={language} />
+                                        {alternative.displayName.text}
+                                      </span>
+                                    )) : (
+                                      <span>
+                                        <CatalogIcon icon={ingredient.icon} name={ingredient.displayName.text} language={language} />
+                                        {ingredient.displayName.text}
+                                      </span>
+                                    )}
+                                    <span>× {ingredient.quantity}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                              {[method.utensil, method.machine].filter((equipment) => equipment !== null).map((equipment, index) => (
+                                <p className="artisan-row" key={index}>
+                                  <CatalogIcon icon={equipment.icon} name={equipment.displayName.text} language={language} />
+                                  {equipment.displayName.text}
+                                </p>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                      )
+                    })}
                     <button
                       className="production-button"
                       type="button"
@@ -221,7 +259,7 @@ export function ItemSheetScreen({
 
         <section className="sheet-block sheet-block-uses">
           <h2>{text.usesTitle}</h2>
-          {item.uses.length === 0 ? (
+          {item.uses.length === 0 && item.artisanUses.every((use) => use.matchedRecipe) ? (
             <p className="body-text">{text.noRecipeUse}</p>
           ) : (
             <ul className="use-list">
@@ -257,6 +295,9 @@ export function ItemSheetScreen({
                     ) : null}
                     <span className="use-button-body">
                       <span className="search-result-name">{recipeUseLabel(use)}</span>
+                      {use.methods?.map((method) => (
+                        <span className="search-result-meta" key={method.recipeId}>{recipeUseLabel(method)}</span>
+                      ))}
                       {language === 'pt-BR' &&
                       (!use.recipeName.ptBrResolved ||
                         (use.groupName && !use.groupName.ptBrResolved) ||
@@ -276,21 +317,15 @@ export function ItemSheetScreen({
               ))}
             </ul>
           )}
+          {item.artisanUses.filter((use) => !use.matchedRecipe).map((use, index) => (
+            <p className="body-text artisan-row" key={index}>
+              <CatalogIcon icon={use.productIcon} name={use.productName.text} language={language} />
+              <CatalogIcon icon={use.machineIcon} name={use.machineName.text} language={language} />
+              <span>{use.productName.text} · {use.machineName.text}</span>
+            </p>
+          ))}
         </section>
       </div>
-
-      <section className="sheet-block">
-        <h2>{text.artisanTitle}</h2>
-        {!item.artisanInformed ? <p className="alert">{text.artisanMissing}</p> : null}
-        {item.artisanUses.map((use) => (
-          <p className="body-text artisan-row" key={`${use.machineName.text}-${use.productName.text}`}>
-            <CatalogIcon icon={use.productIcon} name={use.productName.text} language={language} />
-            <span>
-              {use.productName.text} · {use.machineName.text}
-            </span>
-          </p>
-        ))}
-      </section>
 
       <div className="sheet-grid">
         <section className="sheet-block">

@@ -9,6 +9,7 @@ import { clearAppSession, rememberAppSession } from '../runtime/app-session.ts'
 import { startApp } from '../runtime/start-app.ts'
 import type { CatalogDocument, GameIcon, GameTerm } from '../types/catalog.ts'
 import { copy } from '../ui/copy.ts'
+import { getItem } from '../service/get-item.ts'
 
 const seedRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'catalog')
 const screenPath = '../ui/item-sheet.tsx'
@@ -74,14 +75,101 @@ test('T-213: produto e ingrediente ficam em seções e chaves de foco distintas'
   expect(uses).not.toContain('production-button')
 })
 
-test('T-213: item sem produção de cozinha não exibe a seção de produção', async () => {
-  for (const itemId of ['turnip', 'glass']) {
+test('item sem receita não exibe a seção de produção', async () => {
+  for (const itemId of ['turnip']) {
     for (const language of ['pt-BR', 'en'] as const) {
       const html = await renderItem(itemId, language)
       expect(html).not.toContain('sheet-block-production')
       expect(html).not.toContain(copy[language].productionTitle)
     }
   }
+})
+
+test.each(['pt-BR', 'en'] as const)('a ficha distingue produção e usos em %s', async (language) => {
+  const kimchi = await renderItem('pumpkin-kimchi', language)
+  expect(kimchi).toContain(language === 'pt-BR' ? 'Processamento' : 'Processing')
+  expect(kimchi).toContain(language === 'pt-BR' ? 'Abóbora em Conserva' : 'Pickled pumpkin')
+  expect(kimchi).toContain(language === 'pt-BR' ? 'Barril de envelhecimento' : 'Aging barrel')
+  const apiary = await renderItem('bee-house', language)
+  expect(apiary).toContain(language === 'pt-BR' ? 'Criação' : 'Crafting')
+  expect(apiary).toContain(language === 'pt-BR' ? 'Madeira' : 'Wood')
+  expect(apiary).toContain(language === 'pt-BR' ? 'Minério de bronze' : 'Bronze ore')
+  const chard = await renderItem('sauteed-chard', language)
+  const production = section(chard, 'sheet-block-production')
+  expect(production).toContain(language === 'pt-BR' ? 'Acelga' : 'Chard')
+  expect(production).toContain(language === 'pt-BR' ? 'Frigideira' : 'Skillet')
+})
+
+test('métodos de tipos diferentes preservam ingredientes e um único destino', () => {
+  const catalog = multiMethodCatalog()
+  catalog.recipes[1].kind = 'crafting'
+  catalog.recipeIngredients.push(
+    { recipeId: 'cooking-a', position: 1, quantity: 2, itemId: 'serving', groupId: null, alternativeKey: null },
+    { recipeId: 'cooking-b', position: 1, quantity: 3, itemId: 'stew', groupId: null, alternativeKey: null },
+  )
+  const result = getItem({ catalog, itemId: 'stew', language: 'en' })
+  expect(result.ok).toBe(true)
+  if (!result.ok) return
+  expect(result.item.producingRecipes).toHaveLength(1)
+  expect(result.item.producingRecipes[0].methods.map((method) => [method.kind, method.ingredients[0].quantity, method.ingredients[0].displayName.text])).toEqual([
+    ['cooking', 2, 'Stew serving'],
+    ['crafting', 3, 'Hearty stew'],
+  ])
+})
+
+test('alternativas e grupos permanecem associados ao método e usos separam produtos homônimos', () => {
+  const catalog = multiMethodCatalog()
+  catalog.items.push({ id: 'other', termId: 'serving-item', sellable: false, hasQuality: false, museumDonatable: false })
+  catalog.ingredientGroups.push({ id: 'foods', termId: 'serving-item' })
+  catalog.ingredientGroupMembers.push({ groupId: 'foods', itemId: 'stew' })
+  catalog.recipes.push({ ...catalog.recipes[2], id: 'other-recipe', outputItemId: 'other' })
+  catalog.recipeIngredients.push(
+    { recipeId: 'cooking-a', position: 1, quantity: 2, itemId: 'serving', groupId: null, alternativeKey: 'choice' },
+    { recipeId: 'cooking-a', position: 2, quantity: 2, itemId: null, groupId: 'foods', alternativeKey: 'choice' },
+    { recipeId: 'cooking-b', position: 1, quantity: 5, itemId: 'stew', groupId: null, alternativeKey: null },
+    { recipeId: 'other-recipe', position: 1, quantity: 1, itemId: null, groupId: 'foods', alternativeKey: null },
+  )
+  const result = getItem({ catalog, itemId: 'stew', language: 'en' })
+  if (!result.ok) throw new Error('Ficha ausente')
+  const methods = result.item.producingRecipes[0].methods
+  expect(methods[0].ingredients).toHaveLength(1)
+  expect(methods[0].ingredients[0].alternatives?.map((entry) => entry.displayName.text))
+    .toEqual(['Stew serving', 'Stew serving'])
+  expect(methods[1].ingredients[0].quantity).toBe(5)
+  expect(result.item.uses.map((use) => use.recipeId)).toEqual(['cooking-a', 'recipe-serving', 'other-recipe'])
+  expect(result.item.uses[0].methods?.map((method) => method.recipeId)).toEqual(['cooking-b'])
+})
+
+test('fato artesanal sem receita correspondente permanece sem link na seção Usos', async () => {
+  const started = await startApp({ catalogReader: createFileCatalogReader(seedRoot), personalStorage: createMemoryPersonalStorage() })
+  if (!started.ok) throw new Error('Catálogo indisponível')
+  const catalog = multiMethodCatalog()
+  catalog.artisanUses = [{ itemId: 'stew', productItemId: 'serving', machineTermId: 'pot', sourceId: 'game' }]
+  rememberAppSession({ catalog, language: 'en', personalState: started.personalState })
+  try {
+    const { ItemSheetScreen } = await import(screenPath)
+    const html = renderToStaticMarkup(createElement(ItemSheetScreen, {
+      itemId: 'stew', language: 'en', started,
+      onStartedChange: () => undefined, onBack: () => undefined, onOpenRecipe: () => undefined,
+    }))
+    const uses = section(html, 'sheet-block-uses')
+    expect(uses).toContain('Stew serving · Pot')
+    expect(uses.match(/class="use-button"/g)).toHaveLength(1)
+    expect(html).not.toContain('Artisan use')
+  } finally {
+    clearAppSession()
+  }
+})
+
+test.each(['pt-BR', 'en'] as const)('conserva tem um acesso a Kimchi e resina mostra três métodos em %s', async (language) => {
+  const pickled = section(await renderItem('pickled-pumpkin', language), 'sheet-block-uses')
+  expect(pickled.match(/class="use-button"/g)).toHaveLength(1)
+  expect(pickled).toContain(language === 'pt-BR' ? 'Kimchi de Abóbora' : 'Pumpkin kimchi')
+  const resin = section(await renderItem('resin', language), 'sheet-block-production')
+  for (const name of language === 'pt-BR' ? ['Pinheiro', 'Álamo', 'Mogno'] : ['Pine', 'Poplar', 'Mahogany']) {
+    expect(resin).toContain(name)
+  }
+  expect(resin.match(/class="production-button"/g)).toHaveLength(1)
 })
 
 function multiMethodCatalog(): CatalogDocument {

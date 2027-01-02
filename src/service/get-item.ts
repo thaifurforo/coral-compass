@@ -20,7 +20,8 @@ import { defaultGiftPersonalFields, giftPreferencesForItem } from './gift-consul
 import { resolveDisplayName } from './display-name.ts'
 import { resolveGameIcon } from './game-icon.ts'
 import { resolveItemPrices } from './item-prices.ts'
-import { canonicalRecipeTermId, isIndividualCookingRecipe } from './recipe-term.ts'
+import { canonicalRecipeTermId } from './recipe-term.ts'
+import { getRecipeProduct } from './recipes.ts'
 
 export const UNKNOWN_ITEM_MESSAGE = 'O item não está no catálogo.'
 
@@ -62,6 +63,7 @@ function usesFor(
   language: AppLanguage,
 ): ItemRecipeUse[] {
   const uses: ItemRecipeUse[] = []
+  const destinations = new Map<string, ItemRecipeUse>()
 
   for (const recipe of catalog.recipes) {
     const ingredients = ingredientsOf(catalog, recipe.id)
@@ -84,7 +86,7 @@ function usesFor(
       ? catalog.machines.find((entry) => entry.id === recipe.machineId)
       : undefined
 
-    uses.push({
+    const use: ItemRecipeUse = {
       recipeId: recipe.id,
       recipeName: displayForTerm(catalog, canonicalRecipeTermId(catalog, recipe), language),
       recipeIcon: iconForTerm(catalog, recipe.termId),
@@ -96,7 +98,17 @@ function usesFor(
       utensilIcon: utensil ? iconForTerm(catalog, utensil.termId) : null,
       machineName: machine ? displayForTerm(catalog, machine.termId, language) : null,
       machineIcon: machine ? iconForTerm(catalog, machine.termId) : null,
-    })
+    }
+    const key = recipe.outputItemId && !recipe.outputGroupId
+      ? `item:${recipe.outputItemId}` : `recipe:${recipe.id}`
+    const existing = destinations.get(key)
+    if (existing) {
+      existing.methods ??= []
+      existing.methods.push(use)
+    } else {
+      destinations.set(key, use)
+      uses.push(use)
+    }
   }
 
   return uses
@@ -107,42 +119,26 @@ function producingRecipesFor(
   item: CatalogItem,
   language: AppLanguage,
 ): ItemProducingRecipe[] {
-  const recipes = []
-  const seen = new Set<string>()
-
-  for (const recipe of catalog.recipes) {
-    if (!isIndividualCookingRecipe(recipe) || recipe.outputItemId !== item.id) {
-      continue
-    }
-    if (seen.has(recipe.id)) {
-      continue
-    }
-    seen.add(recipe.id)
-    recipes.push(recipe)
-  }
+  const recipes = catalog.recipes.filter((recipe, index) =>
+    !recipe.outputGroupId && recipe.outputItemId === item.id &&
+    ['cooking', 'processing', 'crafting'].includes(recipe.kind) &&
+    catalog.recipes.findIndex((candidate) => candidate.id === recipe.id) === index)
 
   if (recipes.length === 0) {
     return []
   }
 
-  if (recipes.length === 1) {
-    const recipe = recipes[0]
-    return [
-      {
-        recipeId: recipe.id,
-        recipeIds: [recipe.id],
-        recipeName: displayForTerm(catalog, canonicalRecipeTermId(catalog, recipe), language),
-        recipeIcon: iconForTerm(catalog, recipe.termId),
-      },
-    ]
-  }
-
+  const product = getRecipeProduct({ catalog, recipeId: recipes[0].id, language })
+  if (!product.ok) return []
   return [
     {
       recipeId: recipes[0].id,
       recipeIds: recipes.map((recipe) => recipe.id),
-      recipeName: displayForTerm(catalog, item.termId, language),
-      recipeIcon: iconForTerm(catalog, item.termId),
+      recipeName: product.product.displayName,
+      recipeIcon: product.product.icon,
+      methods: product.product.blocks.flat().filter((method, index, methods) =>
+        recipes.some((recipe) => recipe.id === method.id) &&
+        methods.findIndex((candidate) => candidate.id === method.id) === index),
     },
   ]
 }
@@ -167,6 +163,13 @@ function artisanFor(
         productIcon: iconForTerm(catalog, productTermId),
         machineName: displayForTerm(catalog, row.machineTermId, language),
         machineIcon: iconForTerm(catalog, row.machineTermId),
+        matchedRecipe: catalog.recipes.some((recipe) =>
+          recipe.kind === 'processing' && !recipe.outputGroupId &&
+          recipe.outputItemId === row.productItemId &&
+          catalog.machines.some((machine) => machine.id === recipe.machineId && machine.termId === row.machineTermId) &&
+          ingredientsOf(catalog, recipe.id).some((ingredient) =>
+            ingredient.itemId === item.id ||
+            (ingredient.groupId !== null && memberOfGroup(catalog, ingredient.groupId, item.id)))),
       }
     }),
   }

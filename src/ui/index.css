@@ -775,14 +775,6 @@ h1 {
   margin: 0 0 12px;
 }
 
-.sheet-block-uses {
-  background: var(--rose-soft);
-}
-
-.sheet-block-production {
-  background: var(--sky-soft);
-}
-
 .price-table {
   width: 100%;
   border-collapse: collapse;

@@ -315,6 +315,20 @@ export type ItemRecipeUse = {
   utensilIcon: ResolvedGameIcon | null
   machineName: DisplayName | null
   machineIcon: ResolvedGameIcon | null
+  methods?: ItemRecipeUse[]
+}
+
+export type ItemProductionMethod = {
+  id: string
+  kind: RecipeKind
+  ingredients: {
+    quantity: number
+    displayName: DisplayName
+    icon: ResolvedGameIcon
+    alternatives?: { id: string; displayName: DisplayName; icon: ResolvedGameIcon }[]
+  }[]
+  utensil: { displayName: DisplayName; icon: ResolvedGameIcon } | null
+  machine: { displayName: DisplayName; icon: ResolvedGameIcon } | null
 }
 
 export type ItemProducingRecipe = {
@@ -322,6 +336,7 @@ export type ItemProducingRecipe = {
   recipeIds: string[]
   recipeName: DisplayName
   recipeIcon: ResolvedGameIcon
+  methods: ItemProductionMethod[]
 }
 
 export type ItemArtisanUse = {
@@ -329,6 +344,7 @@ export type ItemArtisanUse = {
   productIcon: ResolvedGameIcon
   machineName: DisplayName
   machineIcon: ResolvedGameIcon
+  matchedRecipe: boolean
 }
 
 export type ItemMuseum = {
