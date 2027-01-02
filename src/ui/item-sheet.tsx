@@ -220,6 +220,23 @@ export function ItemSheetScreen({
                                   {equipment.displayName.text}
                                 </p>
                               ))}
+                              {(() => {
+                                const facts = [
+                                  ...method.ingredients.flatMap<Pick<ItemSheet, 'displayName' | 'icon'>>((ingredient) =>
+                                    ingredient.alternatives?.length ? ingredient.alternatives : [ingredient]),
+                                  ...[method.utensil, method.machine].filter((equipment) => equipment !== null),
+                                ]
+                                return (
+                                  <>
+                                    {language === 'pt-BR' && facts.some((fact) => !fact.displayName.ptBrResolved) ? (
+                                      <p className="alert">{text.ptBrUnconfirmed}</p>
+                                    ) : null}
+                                    {facts.some((fact) => fact.icon.status === 'missing') ? (
+                                      <p className="alert">{text.iconMissing}</p>
+                                    ) : null}
+                                  </>
+                                )
+                              })()}
                             </div>
                           ))}
                         </div>

@@ -280,6 +280,45 @@ test('produção omite utensílio e máquina não cadastrados sem alterar a fich
     .toEqual([[null, null], [null, null]])
 })
 
+test.each(['ingrediente', 'alternativa', 'utensílio', 'máquina'] as const)(
+  'produção avisa uma vez por método sobre nome e ícone ausentes em %s',
+  async (fact) => {
+    const catalog = multiMethodCatalog()
+    let termId = 'serving-item'
+    if (fact === 'ingrediente' || fact === 'alternativa') {
+      catalog.recipeIngredients.push(
+        { recipeId: 'cooking-a', position: 1, quantity: 1, itemId: fact === 'alternativa' ? 'stew' : 'serving', groupId: null, alternativeKey: fact === 'alternativa' ? 'choice' : null },
+      )
+      if (fact === 'alternativa') {
+        catalog.recipeIngredients.push(
+          { recipeId: 'cooking-a', position: 2, quantity: 1, itemId: 'serving', groupId: null, alternativeKey: 'choice' },
+        )
+      }
+    } else if (fact === 'utensílio') {
+      termId = 'pot'
+      catalog.recipes[1].utensilId = null
+    } else {
+      termId = 'machine'
+      catalog.terms.push({ id: termId, kind: 'machine', nameEn: 'Machine', namePtBr: null, ptBrStatus: 'unconfirmed', sourceId: 'game' })
+      catalog.machines.push({ id: termId, termId })
+      catalog.recipes[0].kind = 'processing'
+      catalog.recipes[0].machineId = termId
+      catalog.recipes[0].utensilId = null
+    }
+    const term = catalog.terms.find((entry) => entry.id === termId)!
+    term.namePtBr = null
+    term.ptBrStatus = 'unconfirmed'
+    catalog.icons = catalog.icons.filter((icon) => icon.termId !== termId)
+
+    const production = section(await renderCatalogItem(catalog), 'sheet-block-production')
+    expect(production.split(copy['pt-BR'].ptBrUnconfirmed)).toHaveLength(2)
+    expect(production.split(copy['pt-BR'].iconMissing)).toHaveLength(2)
+    const english = section(await renderCatalogItem(catalog, 'en'), 'sheet-block-production')
+    expect(english).not.toContain(copy.en.ptBrUnconfirmed)
+    expect(english.split(copy.en.iconMissing)).toHaveLength(2)
+  },
+)
+
 test('Usos avisa sobre nome e ícone ausentes no segundo método', async () => {
   const catalog = multiMethodCatalog()
   catalog.recipes.push({ ...catalog.recipes[2], id: 'second-use', termId: 'recipe-stew-variant', utensilId: null })
