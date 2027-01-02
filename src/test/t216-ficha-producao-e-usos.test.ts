@@ -369,6 +369,36 @@ test('T-216: fato artesanal sem receita mostra os avisos de nome pt-BR e ícone 
   }
 })
 
+test('T-216: ficha do item omite equipamento fora do catálogo em produção e Usos', async () => {
+  const catalog = t216Catalog()
+  const methodA = catalog.recipes.find((recipe) => recipe.id === 'recipe-method-a')
+  const mixed = catalog.recipes.find((recipe) => recipe.id === 'recipe-mixed')
+  if (!methodA || !mixed) throw new Error('Receitas do fixture ausentes.')
+  methodA.machineId = 'ghost-machine'
+  mixed.utensilId = 'ghost-utensil'
+
+  const processedHtml = await renderFixtureItem(catalog, 'processed', 'pt-BR')
+  expect(processedHtml).not.toContain('ghost-machine')
+  expect(section(processedHtml, 'sheet-block-production')).toContain('Máquina B')
+
+  const woodHtml = await renderFixtureItem(catalog, 'wood', 'pt-BR')
+  expect(woodHtml).not.toContain('ghost-utensil')
+  expect(section(woodHtml, 'sheet-block-uses')).toContain('Produto misto')
+})
+
+test('T-216: fato artesanal aparece quando só receita de outro tipo tem referência equivalente', async () => {
+  const catalog = t216Catalog()
+  const linkedRecipe = catalog.recipes.find((recipe) => recipe.id === 'recipe-linked')
+  if (!linkedRecipe) throw new Error('Receita do fixture ausente.')
+  linkedRecipe.kind = 'cooking'
+  linkedRecipe.utensilId = 'pot'
+
+  const html = await renderFixtureItem(catalog, 'artisan-item', 'pt-BR')
+  const uses = section(html, 'sheet-block-uses')
+  expect(uses.match(/class="body-text artisan-info"/g) ?? []).toHaveLength(2)
+  expect(uses).toContain('Produto ligado · Máquina A')
+})
+
 test('T-216: Usos e produção não usam superfícies de cor diferentes no CSS', () => {
   const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'ui', 'index.css'), 'utf8')
   expect(css).not.toMatch(/\.sheet-block-uses\s*\{[^}]*background/)

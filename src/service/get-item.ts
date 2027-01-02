@@ -68,23 +68,29 @@ function memberOfGroup(catalog: CatalogDocument, groupId: string, itemId: string
   )
 }
 
-function equipmentFromRecipe(method: ResolvedRecipe): ItemEquipment[] {
+function equipmentFromRecipe(catalog: CatalogDocument, method: ResolvedRecipe): ItemEquipment[] {
   const equipment: ItemEquipment[] = []
   if (method.utensil) {
-    equipment.push({
-      kind: 'utensil',
-      id: method.utensil.utensilId,
-      displayName: method.utensil.displayName,
-      icon: method.utensil.icon,
-    })
+    const utensil = method.utensil
+    if (catalog.utensils.some((entry) => entry.id === utensil.utensilId)) {
+      equipment.push({
+        kind: 'utensil',
+        id: utensil.utensilId,
+        displayName: utensil.displayName,
+        icon: utensil.icon,
+      })
+    }
   }
   if (method.machine) {
-    equipment.push({
-      kind: 'machine',
-      id: method.machine.machineId,
-      displayName: method.machine.displayName,
-      icon: method.machine.icon,
-    })
+    const machine = method.machine
+    if (catalog.machines.some((entry) => entry.id === machine.machineId)) {
+      equipment.push({
+        kind: 'machine',
+        id: machine.machineId,
+        displayName: machine.displayName,
+        icon: machine.icon,
+      })
+    }
   }
   return equipment
 }
@@ -109,8 +115,11 @@ function productionIngredient(ingredient: ResolvedRecipe['ingredients'][number])
   return base
 }
 
-function productionMethod(method: ResolvedRecipe): ItemProductionMethod {
-  const equipment: ItemProductionEquipment[] = equipmentFromRecipe(method).map(
+function productionMethod(
+  catalog: CatalogDocument,
+  method: ResolvedRecipe,
+): ItemProductionMethod {
+  const equipment: ItemProductionEquipment[] = equipmentFromRecipe(catalog, method).map(
     ({ kind, displayName, icon }) => ({ kind, displayName, icon }),
   )
   return {
@@ -222,7 +231,7 @@ function usesFor(
     const equipment: ItemEquipment[] = []
     const seenEquipment = new Set<string>()
     for (const method of accumulator.methods) {
-      for (const entry of equipmentFromRecipe(method)) {
+      for (const entry of equipmentFromRecipe(catalog, method)) {
         const equipmentKey = `${entry.kind}:${entry.id}`
         if (seenEquipment.has(equipmentKey)) {
           continue
@@ -311,7 +320,7 @@ function producingRecipesFor(
           return fallback.ok ? fallback.recipe : undefined
         })()
       if (resolved) {
-        methods.push(productionMethod(resolved))
+        methods.push(productionMethod(catalog, resolved))
       }
     }
     if (methods.length === 0) {
@@ -357,16 +366,12 @@ function artisanFor(
         .map((machine) => machine.id)
       const recipeLinked = catalog.recipes.some((recipe) => {
         if (
+          recipe.kind !== 'processing' ||
           recipe.outputGroupId ||
           recipe.outputItemId !== row.productItemId ||
-          !recipe.machineId
+          !recipe.machineId ||
+          !machineIds.includes(recipe.machineId)
         ) {
-          return false
-        }
-        const machineMatches = machineIds.length > 0
-          ? machineIds.includes(recipe.machineId)
-          : recipe.machineId === row.machineTermId
-        if (!machineMatches) {
           return false
         }
         return ingredientsOf(catalog, recipe.id).some(

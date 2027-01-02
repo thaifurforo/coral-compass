@@ -6,7 +6,7 @@ import { t216Catalog } from '../test/t216-fixture.ts'
 import type { CatalogDocument, ItemProducingRecipe, ItemRecipeUse } from '../types/catalog.ts'
 import { loadCatalog } from './catalog-load.ts'
 import { getItem } from './get-item.ts'
-import { getRecipeProduct } from './recipes.ts'
+import { getRecipe, getRecipeProduct } from './recipes.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const seedRoot = join(here, '..', '..', 'catalog')
@@ -227,6 +227,97 @@ test('T-216: Abóbora em Conserva → Kimchi de Abóbora aparece uma vez em Usos
   })
 })
 
+test('T-216: Tomate em Purê preserva os dois grupos do catálogo em Usos', () => {
+  const item = sheet(publicCatalog, 'tomato', 'pt-BR')
+  const use = useWithRecipe(item.uses, 'recipe-puree')
+
+  expect(use.recipeIds).toEqual(['recipe-puree'])
+  expect(use.kind).toBe('cooking')
+  expect(use.productName?.text).toBe('Purê')
+  expect(use.via).toBe('group')
+  expect(use.relations).toEqual([
+    {
+      via: 'group',
+      groupId: 'any-fruit',
+      groupName: expect.objectContaining({ text: 'Qualquer Fruta' }),
+      groupIcon: { status: 'informed', path: '/catalog/icons/any-fruit.png' },
+    },
+    {
+      via: 'group',
+      groupId: 'any-vegetable',
+      groupName: expect.objectContaining({ text: 'Qualquer Vegetal' }),
+      groupIcon: { status: 'informed', path: '/catalog/icons/any-vegetable.png' },
+    },
+  ])
+  expect(use.equipment).toMatchObject([
+    {
+      kind: 'utensil',
+      id: 'ceramic-bowl',
+      displayName: { text: 'Tigela de Cerâmica' },
+      icon: { status: 'informed', path: '/catalog/icons/ceramic-bowl.png' },
+    },
+  ])
+})
+
+test('T-216: equipamento fora do catálogo não aparece na produção nem em Usos e preserva os grupos', () => {
+  const catalog = t216Catalog()
+  const methodA = catalog.recipes.find((recipe) => recipe.id === 'recipe-method-a')
+  const mixed = catalog.recipes.find((recipe) => recipe.id === 'recipe-mixed')
+  if (!methodA || !mixed) throw new Error('Receitas do fixture ausentes.')
+  methodA.machineId = 'ghost-machine'
+  mixed.utensilId = 'ghost-utensil'
+
+  const processedProduction = producer(catalog, 'processed', 'pt-BR')
+  expect(processedProduction.methods.map((method) => method.recipeId)).toEqual([
+    'recipe-method-a',
+    'recipe-method-b',
+  ])
+  expect(processedProduction.methods[0].equipment).toEqual([])
+  expect(processedProduction.methods[1].equipment).toMatchObject([
+    { kind: 'machine', displayName: { text: 'Máquina B' } },
+  ])
+  expect(processedProduction.methods[1].ingredients).toMatchObject([
+    { kind: 'group', displayName: { text: 'Qualquer material' } },
+    { kind: 'alternative', displayName: { text: 'Alternativa A ou Alternativa B' } },
+  ])
+
+  const mixedProduction = producer(catalog, 'mixed-product', 'pt-BR')
+  expect(mixedProduction.methods[0].equipment).toEqual([])
+  expect(mixedProduction.methods[0].ingredients).toMatchObject([
+    { kind: 'item', displayName: { text: 'Madeira' } },
+    { kind: 'group', displayName: { text: 'Qualquer material' } },
+  ])
+
+  const wood = sheet(catalog, 'wood', 'pt-BR')
+  const processedUse = useWithRecipe(wood.uses, 'recipe-method-a')
+  expect(processedUse.recipeIds).toEqual(['recipe-method-a', 'recipe-method-b'])
+  expect(processedUse.relations).toMatchObject([
+    { via: 'name' },
+    { via: 'group', groupId: 'any-material' },
+  ])
+  expect(processedUse.equipment).toMatchObject([
+    { kind: 'machine', id: 'machine-b', displayName: { text: 'Máquina B' } },
+  ])
+  expect(processedUse.machineName?.text).toBe('Máquina B')
+
+  const mixedUse = useWithRecipe(wood.uses, 'recipe-mixed')
+  expect(mixedUse.relations).toMatchObject([
+    { via: 'name' },
+    { via: 'group', groupId: 'any-material' },
+  ])
+  expect(mixedUse.equipment).toEqual([])
+  expect(mixedUse.utensilName).toBeNull()
+
+  const recipeSheet = getRecipe({ catalog, recipeId: 'recipe-method-a', language: 'pt-BR' })
+  expect(recipeSheet.ok).toBe(true)
+  if (recipeSheet.ok) {
+    expect(recipeSheet.recipe.machine).toMatchObject({
+      machineId: 'ghost-machine',
+      displayName: { text: 'ghost-machine' },
+    })
+  }
+})
+
 test('T-216: homônimos com IDs distintos não compartilham produção nem usos', () => {
   const catalog = t216Catalog()
   const twinA = sheet(catalog, 'twin-a', 'pt-BR')
@@ -378,6 +469,33 @@ test('T-216: Usos agrega o mesmo destino preservando relação direta, grupo e e
       groupIcon: { status: 'informed', path: '/catalog/icons/any-material.png' },
     },
   ])
+})
+
+test('T-216: receita de outro tipo com referência equivalente não esconde fato artesanal', () => {
+  const catalog = t216Catalog()
+  const linkedRecipe = catalog.recipes.find((recipe) => recipe.id === 'recipe-linked')
+  if (!linkedRecipe) throw new Error('Receita do fixture ausente.')
+  linkedRecipe.kind = 'cooking'
+  linkedRecipe.utensilId = 'pot'
+
+  const item = sheet(catalog, 'artisan-item', 'pt-BR')
+  const linked = item.artisanUses.find((use) => use.productItemId === 'linked-product')
+  expect(linked).toMatchObject({ recipeLinked: false })
+})
+
+test('T-216: máquina sem cadastro não deduplica fato artesanal por texto literal', () => {
+  const catalog = t216Catalog()
+  const linkedRecipe = catalog.recipes.find((recipe) => recipe.id === 'recipe-linked')
+  const linkedRow = catalog.artisanUses.find(
+    (row) => row.itemId === 'artisan-item' && row.productItemId === 'linked-product',
+  )
+  if (!linkedRecipe || !linkedRow) throw new Error('Dados do fixture ausentes.')
+  linkedRecipe.machineId = 'ghost-machine'
+  linkedRow.machineTermId = 'ghost-machine'
+
+  const item = sheet(catalog, 'artisan-item', 'pt-BR')
+  const linked = item.artisanUses.find((use) => use.productItemId === 'linked-product')
+  expect(linked).toMatchObject({ recipeLinked: false })
 })
 
 test('T-216: fato artesanal sem receita equivalente fica marcado como sem link e o vinculado mantém o link', () => {
